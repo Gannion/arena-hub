@@ -323,6 +323,23 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "ene
     "Interferência exige evidência literal de alteração de habilidades, não apenas bloqueio defensivo: " +
       candidate.provider_ability_id + " — " + providerText);
 }
+const delayedInterferenceProviders = [...new Set(graph.candidates
+  .filter((item) => item.relation === "enemy_skill_interference")
+  .map((item) => item.provider_ability_id))].sort();
+assert.deepEqual(delayedInterferenceProviders, [
+  "sennin-kabuto-s--inorganic-reanimation-2",
+  "sennin-kabuto-s--sage-art-mystical-palm-5",
+  "yamanaka-ino-s--mind-body-switch-1"
+].sort(), "Interferência Delayed deve incluir término de Ino e cancelamentos Delayed de Kabuto, sem misturar outras supressões.");
+for (const id of [
+  "tobi-s--kamui-snare-2",
+  "edo-tensei-hanzo-s--salamander-swallow-2",
+  "young-konan-s--winding-paper-shuriken-1",
+  "edo-tensei-pakura-s--scorch-release-1"
+]) {
+  assert.equal(delayedInterferenceProviders.includes(id), false,
+    "Supressão de efeito não-danoso, benefício ou cura não é cancelamento de habilidade: " + id);
+}
 const namedTerminationInterference = graph.candidates.filter((item) =>
   item.relation === "enemy_named_skill_termination_interference");
 assert.equal(namedTerminationInterference.length, 12,
