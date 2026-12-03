@@ -421,7 +421,7 @@ assert.equal(counterReflectionImmunityEffects.length, 17,
 assert.ok(counterReflectionImmunityEffects.every((effect) => effect.target === "self_ability"),
   "Imunidade a counter/reflexão da própria habilidade não é provedor de counter/reflexão para aliado.");
 assert.equal(graph.candidates.some((item) =>
-  item.relation === "counter_reflection_payoff" && /reflect/i.test(String(item.provider_effect_type || "")), false,
+  item.relation === "counter_reflection_payoff" && /reflect/i.test(String(item.provider_effect_type || ""))), false,
   "Payoff de counter de Chojuro não pode ser satisfeito por imunidade à reflexão ou imunidade a counter.");
 const chojuroCounterCandidates = graph.candidates.filter((item) =>
   item.relation === "counter_reflection_payoff" &&
