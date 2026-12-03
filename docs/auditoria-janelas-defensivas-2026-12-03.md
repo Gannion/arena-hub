@@ -60,6 +60,11 @@ O grafo registra quatro conflitos condicionais:
 
 A cura pode neutralizar parte ou todo o dano do follow-up, dependendo do valor, da ordem e da duração. Isso não proíbe atacar o alvo, mas impede que a interação seja apresentada como sinergia positiva automática.
 
+## Interações adicionais por remoção e lockout
+
+- **Uzumaki Kushina — Adamantine Sealing Chains:** remove habilidades defensivas e atordoa o alvo, mas depois o torna invulnerável a quaisquer outras habilidades por 2 turnos. Foram registrados 4 conflitos condicionais com High Speed Taijutsu, Toad Oil Flame Bullet, Gai Nunchaku Style e Universal Pull. A ordem importa: efeitos de dano já aplicados podem continuar, mas uma nova habilidade durante o lockout não deve ser presumida como válida.
+- **Tsuchikage — Dust Implode:** quando o alvo está afetado por Detachment of Primitive World, remove todas as habilidades dele e causa 40 de dano. Foram registrados 2 follow-ups candidatos de dano persistente (High Speed Taijutsu e Toad Oil Flame Bullet) e 2 conflitos de gatilho (Gai Nunchaku Style e Universal Pull), pois ambos dependem de o inimigo usar uma nova habilidade.
+
 ## Regras preservadas
 
 - Bloqueio de redução de dano/invulnerabilidade não é tratado como cancelamento de habilidade.
