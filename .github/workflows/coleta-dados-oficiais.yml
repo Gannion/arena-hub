@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "scripts/coletar-dados-oficiais.mjs"
+      - "assets/js/app.js"
       - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
   schedule:
