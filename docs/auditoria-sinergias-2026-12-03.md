@@ -129,7 +129,7 @@ Na execução de coleta oficial de 03/12/2026, a etapa de gravação do snapshot
 
 ## Atualização de execução e reconciliação do grafo — 03/12/2026
 
-A validação integral mais recente foi concluída com sucesso no GitHub Actions **#363**. Sintaxe, interpretações, regras de sinergia, cobertura, geração do grafo, regressões, Montador de Equipes, Major Update 2.1.4, coleta oficial, gravação do snapshot e publicação do artefato passaram.
+A validação integral mais recente foi concluída com sucesso no GitHub Actions **#367**. Sintaxe, interpretações, regras de sinergia, cobertura, geração do grafo, regressões, Montador de Equipes, Major Update 2.1.4, coleta oficial, gravação do snapshot e publicação do artefato passaram.
 
 ### Snapshot validado
 
@@ -142,15 +142,15 @@ A validação integral mais recente foi concluída com sucesso no GitHub Actions
 | Condições | 5 |
 | Efeitos + condições revisados | 1.733 |
 | Destinatários mistos explícitos | 87 |
-| Relações candidatas | 2.401 |
+| Relações candidatas | 2.244 |
 | Variantes consumidoras com candidatos | 218 |
 
-### Distribuição atual das 2.401 relações
+### Distribuição atual das 2.244 relações
 
 | Família | Pares |
 |---|---:|
 | Amplificação de dano | 734 |
-| Suporte de cooldown aliado | 823 |
+| Suporte de cooldown aliado | 820 |
 | Janela de proteção/cura pós-custo | 252 |
 | Suporte de recurso | 66 |
 | Suporte de imunidade | 20 |
@@ -162,7 +162,7 @@ A validação integral mais recente foi concluída com sucesso no GitHub Actions
 | Interferência em habilidade inimiga | 36 |
 | Conflito por punição de efeito benéfico | 2 |
 | Setup por cooldown inimigo | 13 |
-| Preparação por marca | 154 |
+| Preparação por marca | 0 |
 | Conflito de cura no follow-up defensivo | 4 |
 | Terminação nomeada de habilidade inimiga | 12 |
 | Conflito de lockout no follow-up inimigo | 4 |
@@ -179,6 +179,7 @@ A validação integral mais recente foi concluída com sucesso no GitHub Actions
 - Os 20 pares de imunidade cobrem custos Affliction de 10 consumidoras com Kankuro (S) e Dodai (S). Chakra Transfer foi normalizada como efeito misto: Karin paga o custo, enquanto o aliado recebe a cura.
 - O ramo aliado de Chakra Transfer foi preservado de forma restrita: seus 14 pares de cura pós-custo voltaram a ser reconhecidos, sem habilitar globalmente todos os efeitos mistos como provedores aliados.
 - Os 13 pares de setup por cooldown distinguem aumento, paralisação, cooldown de habilidade específica e gatilhos condicionais.
+- A auditoria de marcas eliminou 154 falsos candidatos: os payoffs atuais dependem de marcas nominais do próprio kit ou de marcas aplicadas pelo próprio consumidor; não há consumidor externo de marca genérica no catálogo atual.
 - Os 36 conflitos de interferência Delayed, 12 de terminação Action/Control, 12 de atraso temporal e 12 de substituição continuam separados; nenhum foi promovido automaticamente a sinergia positiva.
 
-**Regra de interpretação:** as 2.401 relações são candidatos rastreáveis, não 2.401 sinergias comprovadas. O CI valida integridade, evidência, escopos e regressões estruturais; ordem real de resolução, competição entre counters e janelas temporais ainda exigem partidas documentadas.
+**Regra de interpretação:** as 2.244 relações são candidatos rastreáveis, não 2.244 sinergias comprovadas. O CI valida integridade, evidência, escopos e regressões estruturais; ordem real de resolução, competição entre counters e janelas temporais ainda exigem partidas documentadas.
