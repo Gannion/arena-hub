@@ -115,10 +115,9 @@ for (const consumer of abilities) {
       }
 
       const consumerText = ce.map(effectText).join(" ");
-      const consumerNeedsCountered = /counterad|countered|refletid|reflected/i.test(consumerText) &&
-        /se|quando|if|when|após|after/i.test(consumerText);
+      const consumerNeedsCountered = /(?:counterad|countered|refletido|reflected).{0,110}(?:receber|ganhar|ter|causar|atordo|dano|damage|habilidades)|(?:se bem-sucedida|se bem-sucedido|if successful).{0,110}(?:counter|reflet)/i.test(consumerText);
       const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
-        !/counter_immunity|ignore_counter|uncounterable|unreflectable/i.test(norm(pe.type));
+        !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
       if (consumerNeedsCountered && providerCounterReflect && (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
         add(consumer, provider, "counter_reflection_payoff", { evidence: ce.find((e) => /counterad|countered|refletid|reflected/i.test(effectText(e)))?.evidence || consumer.description_raw }, pe,
           "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
