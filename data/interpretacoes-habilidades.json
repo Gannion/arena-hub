@@ -6906,7 +6906,54 @@
       "ability_id": "shimura-danzo-s--izanagi-1",
       "character_variant_id": "shimura-danzo-s",
       "ability_name": "Izanagi",
-      "effects": []
+      "effects": [
+        {
+          "type": "resource_consumption",
+          "target": "self",
+          "evidence": "consome 2",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 2,
+          "resource": "Izanagi's Sharingan"
+        },
+        {
+          "type": "damage_immunity",
+          "target": "self",
+          "evidence": "ignorando permanentemente todo dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "todo dano recebido",
+          "trigger": "Izanagi ativo até Danzo ser afetado por 2 novas habilidades ofensivas"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self",
+          "evidence": "2 novas habilidades ofensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Danzo ser afetado por 2 novas habilidades ofensivas"
+        },
+        {
+          "type": "ability_lockout",
+          "target": "self_ability",
+          "evidence": "não poderá usá-la por 1 turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "Izanagi terminar"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Stolen Kotoamatsukami",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Izanagi ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Consome 2 Izanagi's Sharingan e ignora todo dano recebido. O efeito termina depois que Danzo é afetado por 2 novas habilidades ofensivas; então Izanagi fica indisponível por 1 turno. Enquanto ativo, a habilidade é substituída por Stolen Kotoamatsukami.",
+      "conditions": []
     },
     {
       "ability_id": "shimura-danzo-s--self-cursing-seal-2",
@@ -6914,46 +6961,200 @@
       "ability_name": "Self-Cursing Seal",
       "effects": [
         {
-          "type": "stun",
+          "type": "damage_over_time",
           "target": "enemy",
-          "evidence": "inimigo, causando 10 de dano affliction por 5 turnos. Se esta habilidade for removida, esse inimigo terá suas habilidades ofensivas atordoadas por 1 turno. Esta habilidade acumula.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 5 turno",
-          "target_classes": "habilidade for removida",
-          "conditional": true
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "duration": "5 turnos"
+        },
+        {
+          "type": "conditional_stun",
+          "target": "enemy",
+          "evidence": "habilidades ofensivas atordoadas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "Self-Cursing Seal ser removido"
+        },
+        {
+          "type": "stacking",
+          "target": "enemy",
+          "evidence": "acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 10 de dano affliction a um inimigo por 5 turnos. Se o efeito for removido, as habilidades ofensivas do alvo são atordoadas por 1 turno. Acumula.",
+      "conditions": []
     },
     {
       "ability_id": "shimura-danzo-s--summoning-baku-3",
       "character_variant_id": "shimura-danzo-s",
       "ability_name": "Summoning: Baku",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "50% a menos de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "unit": "percent",
+          "duration": "2 turnos",
+          "scope": "habilidades não-affliction do alvo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e, por 2 turnos, habilidades não-affliction do alvo causam 50% menos dano.",
+      "conditions": []
     },
     {
       "ability_id": "shimura-danzo-s--tree-birth-defense-4",
       "character_variant_id": "shimura-danzo-s",
       "ability_name": "Tree Birth Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Shimura Danzo (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shimura-danzo-s--izanagi-s-sharingan-5",
       "character_variant_id": "shimura-danzo-s",
       "ability_name": "Izanagi's Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "resource_gain",
+          "target": "self",
+          "evidence": "10 Sharingans",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "resource": "Izanagi's Sharingan",
+          "trigger": "início da partida"
+        },
+        {
+          "type": "resource_consumption",
+          "target": "self",
+          "evidence": "consome 2 Sharingans",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 2,
+          "resource": "Izanagi's Sharingan",
+          "trigger": "cada uso de Izanagi"
+        },
+        {
+          "type": "damage_immunity",
+          "target": "self",
+          "evidence": "ignorar todo dano recebido",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "até 2 novas habilidades ofensivas serem usadas contra Danzo"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Reverse Four Symbols Seal",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Danzo ficar sem Sharingans",
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Danzo começa com 10 Sharingans. Cada uso de Izanagi consome 2 para ignorar todo dano recebido até que 2 novas habilidades ofensivas sejam usadas contra ele. Sem Sharingans, Izanagi é permanentemente substituída por Reverse Four Symbols Seal.",
+      "conditions": []
     },
     {
       "ability_id": "shimura-danzo-s--stolen-kotoamatsukami-6",
       "character_variant_id": "shimura-danzo-s",
       "ability_name": "Stolen Kotoamatsukami",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "próxima nova habilidade ofensiva de um inimigo"
+        },
+        {
+          "type": "stun",
+          "target": "enemy",
+          "evidence": "habilidades ofensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "trigger": "habilidade ofensiva do inimigo counterada"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "habilidade counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource_cost": "sem custo"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "A próxima nova habilidade ofensiva usada por um inimigo é counterada. Pelos 2 turnos seguintes, as habilidades ofensivas desse inimigo são atordoadas. A habilidade é substituída pela habilidade counterada, sem custo. Não pode ser counterada ou refletida.",
+      "conditions": []
     },
     {
       "ability_id": "shimura-danzo-s--reverse-four-symbols-seal-7",
       "character_variant_id": "shimura-danzo-s",
       "ability_name": "Reverse Four Symbols Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "20 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction a todos os inimigos e 10 de dano affliction ao próprio Danzo.",
+      "conditions": []
     },
     {
       "ability_id": "chiyo-s--white-secret-attack-rampage-1",
@@ -8058,37 +8259,223 @@
       "ability_id": "fuuton-naruto-s--fuuton-rasengan-1",
       "character_variant_id": "fuuton-naruto-s",
       "ability_name": "Fuuton: Rasengan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_effect_application",
+          "target": "all_enemies",
+          "evidence": "Wind Destruction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Wind Destruction",
+          "applications": 1,
+          "trigger": "Mass Shadow Clones ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante. Durante Mass Shadow Clones, aplica Wind Destruction uma vez a todos os inimigos.",
+      "conditions": []
     },
     {
       "ability_id": "fuuton-naruto-s--fuuton-rasenshuuriken-2",
       "character_variant_id": "fuuton-naruto-s",
       "ability_name": "Fuuton: Rasenshuuriken",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "40 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 40,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_effect_application",
+          "target": "all_enemies",
+          "evidence": "Wind Destruction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Wind Destruction",
+          "applications": 2,
+          "trigger": "Mass Shadow Clones ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante. Durante Mass Shadow Clones, aplica Wind Destruction duas vezes a todos os inimigos.",
+      "conditions": []
     },
     {
       "ability_id": "fuuton-naruto-s--mass-shadow-clones-3",
       "character_variant_id": "fuuton-naruto-s",
       "ability_name": "Mass Shadow Clones",
-      "effects": []
+      "effects": [
+        {
+          "type": "resource_gain",
+          "target": "self",
+          "evidence": "5 clones",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "resource": "clones"
+        },
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "10% de redução de dano impenetrável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "unit": "percent",
+          "per_stack": "clone"
+        },
+        {
+          "type": "stack_loss",
+          "target": "self",
+          "evidence": "perderá 1 clone",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "nova habilidade de dano não-affliction usada em Naruto"
+        },
+        {
+          "type": "ability_improvement",
+          "target": "self_abilities",
+          "evidence": "melhora suas habilidades",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Mass Shadow Clones ativo"
+        },
+        {
+          "type": "stack_loss",
+          "target": "self",
+          "evidence": "perde 2 clones",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 2,
+          "trigger": "cada habilidade de Naruto usada durante o efeito"
+        },
+        {
+          "type": "use_restriction",
+          "target": "self_ability",
+          "evidence": "não pode ser usada enquanto estiver ativa",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ganha 5 clones e 10% de redução de dano impenetrável por clone. Perde 1 clone quando recebe nova habilidade de dano não-affliction; enquanto ativo, melhora suas habilidades e perde 2 clones sempre que usar uma delas. Não pode ser usada enquanto já estiver ativa.",
+      "conditions": []
     },
     {
       "ability_id": "fuuton-naruto-s--kyuubi-insight-4",
       "character_variant_id": "fuuton-naruto-s",
       "ability_name": "Kyuubi Insight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Fuuton Naruto invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "fuuton-naruto-s--wind-destruction-5",
       "character_variant_id": "fuuton-naruto-s",
       "ability_name": "Wind Destruction",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction_debuff",
+          "target": "all_enemies",
+          "evidence": "5 a menos de dano não affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "1 turno"
+        },
+        {
+          "type": "delayed_damage",
+          "target": "all_enemies",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing",
+          "trigger": "turno seguinte"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, todos os inimigos causam 5 a menos de dano não-affliction. No turno seguinte, recebem 10 de dano perfurante.",
+      "conditions": []
     },
     {
       "ability_id": "four-tail-kyuubi-naruto-s--four-tails-transformation-1",
       "character_variant_id": "four-tail-kyuubi-naruto-s",
       "ability_name": "Four Tails Transformation",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "redução",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "permanente"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "permanente"
+        },
+        {
+          "type": "stun_immunity",
+          "target": "self",
+          "evidence": "não pode ser atordoado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "enquanto transformação ativa"
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "perde 10 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "cada turno em que Naruto usar nova habilidade ofensiva",
+          "limitations": [
+            "O dano não pode matar Naruto."
+          ]
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Kyuubi Chakra Gather",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede permanentemente 15 de redução de dano e 20 de defesa destrutível. Naruto não pode ser atordoado; a cada turno em que usa nova habilidade ofensiva, perde 10 de vida, mas esse dano não pode matá-lo. É substituída por Kyuubi Chakra Gather.",
+      "conditions": []
     },
     {
       "ability_id": "four-tail-kyuubi-naruto-s--shockwave-smash-2",
@@ -8096,26 +8483,92 @@
       "ability_name": "Shockwave Smash",
       "effects": [
         {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
           "type": "cost_reduction",
-          "target": "enemy",
-          "evidence": "mage> a todos os inimigos. No próximo turno, <SkillName>'Four Tailed Beast Bomb'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>. Requer <SkillName>'Four Tails Transformation'<SkillName>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_ability",
+          "evidence": "1 chakra aleatório a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "affected_ability": "Four Tailed Beast Bomb",
+          "duration": "próximo turno"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self_ability",
+          "evidence": "Four Tails Transformation",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_ability": "Four Tails Transformation"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a todos os inimigos. No próximo turno, Four Tailed Beast Bomb custa 1 chakra aleatório a menos. Requer Four Tails Transformation.",
+      "conditions": []
     },
     {
       "ability_id": "four-tail-kyuubi-naruto-s--four-tailed-beast-bomb-3",
       "character_variant_id": "four-tail-kyuubi-naruto-s",
       "ability_name": "Four Tailed Beast Bomb",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "50 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "affected_ability": "Shockwave Smash",
+          "duration": "próximo turno"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self_ability",
+          "evidence": "Four Tails Transformation",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_ability": "Four Tails Transformation"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 50 de dano perfurante a um inimigo. No próximo turno, Shockwave Smash causa 5 de dano adicional. Requer Four Tails Transformation.",
+      "conditions": []
     },
     {
       "ability_id": "four-tail-kyuubi-naruto-s--kyuubi-chakra-skin-4",
       "character_variant_id": "four-tail-kyuubi-naruto-s",
       "ability_name": "Kyuubi Chakra Skin",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Four Tail Kyuubi Naruto (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "four-tail-kyuubi-naruto-s--kyuubi-chakra-gather-5",
@@ -8123,14 +8576,44 @@
       "ability_name": "Kyuubi Chakra Gather",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Naruto concentra uma quantidade imensa de chakra em sua boca, <Defense>ganhando 10 de defesa destrutível permanente<Defense> e <Improvements>aumentando<Impr",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "10 de defesa destrutível permanente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "permanente"
+        },
+        {
+          "type": "permanent_damage_bonus",
+          "target": "self_ability",
+          "evidence": "permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "affected_ability": "Four Tailed Beast Bomb",
+          "duration": "permanente"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self",
+          "evidence": "habilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "próxima nova habilidade ofensiva de Naruto"
+        },
+        {
+          "type": "stacking",
+          "target": "self_ability",
+          "evidence": "acumular 3 vezes",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_stacks": 3
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 10 de defesa destrutível permanente e aumenta permanentemente em 5 o dano de Four Tailed Beast Bomb. Termina quando Naruto usar a próxima nova habilidade ofensiva; pode acumular 3 vezes.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya-s--toad-oil-projectile-1",
@@ -13073,6 +13556,13 @@
       "yamanaka-fu-s--mind-puppet-switch-3",
       "yamanaka-fu-s--aggresive-retreat-4",
       "yamanaka-fu-s--mind-puppet-switch-attack-5",
+      "shimura-danzo-s--izanagi-1",
+      "shimura-danzo-s--self-cursing-seal-2",
+      "shimura-danzo-s--summoning-baku-3",
+      "shimura-danzo-s--tree-birth-defense-4",
+      "shimura-danzo-s--izanagi-s-sharingan-5",
+      "shimura-danzo-s--stolen-kotoamatsukami-6",
+      "shimura-danzo-s--reverse-four-symbols-seal-7",
       "chiyo-s--one-s-own-life-reincarnation-5",
       "kankuro-s--kuroari-trap-1",
       "kankuro-s--karasu-knives-2",
@@ -13092,6 +13582,16 @@
       "killer-bee-s--chakra-stream-3",
       "killer-bee-s--strong-defense-4",
       "killer-bee-s--final-kenjutsu-5",
+      "fuuton-naruto-s--fuuton-rasengan-1",
+      "fuuton-naruto-s--fuuton-rasenshuuriken-2",
+      "fuuton-naruto-s--mass-shadow-clones-3",
+      "fuuton-naruto-s--kyuubi-insight-4",
+      "fuuton-naruto-s--wind-destruction-5",
+      "four-tail-kyuubi-naruto-s--four-tails-transformation-1",
+      "four-tail-kyuubi-naruto-s--shockwave-smash-2",
+      "four-tail-kyuubi-naruto-s--four-tailed-beast-bomb-3",
+      "four-tail-kyuubi-naruto-s--kyuubi-chakra-skin-4",
+      "four-tail-kyuubi-naruto-s--kyuubi-chakra-gather-5",
       "raikage-s--lightning-release-1",
       "mizukage-s--lava-wall-1",
       "itachi-body-double-s--finger-genjutsu-1",
@@ -13103,7 +13603,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 184,
+    "reviewed_count": 201,
     "reviewed_at": "2026-12-03"
   }
 }
