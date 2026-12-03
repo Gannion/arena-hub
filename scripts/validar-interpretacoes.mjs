@@ -36,6 +36,9 @@ for (const record of interpretations.records) {
 
   for (const effect of [...(record.effects || []), ...(record.conditions || [])]) {
     if ((record.effects || []).includes(effect)) {
+      if (typeof effect.type !== "string" || !effect.type.trim()) {
+        errors.push(`Efeito sem tipo estruturado em ${record.ability_id}`);
+      }
       if (typeof effect.target !== "string" || !effect.target.trim()) {
         errors.push(`Efeito sem destinatário/alvo em ${record.ability_id}: ${effect.type || "efeito"}`);
       }
