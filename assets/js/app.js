@@ -709,7 +709,7 @@ function candidateInteractionMatches(profiles) {
         const directSelfDamage = /self_damage/.test(type) && !/reduction|immunity|defense|healing|removal/.test(type);
         const mixedSelfCost = target === "mixed" && /(?:também|also).{0,45}(?:recebe|sofre|receberá|sofrerá|takes|receives)/i.test(effect.evidence || "");
         return (/self|ally|aliad/i.test(target) || mixedSelfCost) && (explicitSelfCost || directSelfDamage);
-      }) || /(?:sofre|sofrerá|recebe|causa a si mesmo).{0,40}(?:dano|affliction|aflição)/i.test(description);
+      });
       const hasAllyTarget = /(?:um aliado|aliado escolhido|aliados|an ally|selected ally|allies)/i.test(description);
       const hasCooldownNeed = consumerEffects.some((effect) =>
         effectTypeIncludes(effect, ["cooldown_increase", "cooldown_penalty"]) &&
