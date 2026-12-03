@@ -142,11 +142,15 @@ for (const consumer of abilities) {
       }
 
       const consumerText = ce.map(effectText).join(" ");
-      const consumerNeedsCountered = /(?:inimigo|alvo|enemy|target).{0,35}(?:counterado|countered|refletido|reflected).{0,120}(?:receber|ganhar|ter|causar|atordo|dano|damage|habilidades|skills)|(?:se bem-sucedida|se bem-sucedido|if successful).{0,110}(?:counter|reflet)/i.test(consumerText);
+      const counterPayoffEffect = ce.find((effect) =>
+        !/counter_grant|counter_damage|reactive_counter|reactive_reflect|counter_reflect_immunity/i.test(norm(effect.type)) &&
+        /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test([effect.target, effect.trigger, effect.evidence].join(" ")) &&
+        /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
+      const consumerNeedsCountered = Boolean(counterPayoffEffect);
       const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
         !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
       if (consumerNeedsCountered && providerCounterReflect && (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
-        add(consumer, provider, "counter_reflection_payoff", { evidence: ce.find((e) => /counterad|countered|refletid|reflected/i.test(effectText(e)))?.evidence || consumer.description_raw }, pe,
+        add(consumer, provider, "counter_reflection_payoff", { evidence: counterPayoffEffect?.evidence || consumer.description_raw, type: counterPayoffEffect?.type, target: counterPayoffEffect?.target }, pe,
           "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
           ["Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
            "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita."]);
