@@ -792,7 +792,7 @@
           "resource": "random_chakra",
           "duration": "1 turno por ativação",
           "trigger": "quando um aliado usar uma nova habilidade; não pode ativar duas vezes seguidas no mesmo aliado",
-          "evidence": "se algum aliado de Obito usar uma nova habilidade, o custo de suas habilidades ofensivas será reduzido em 1 chakra aleatório por 1 turno.",
+          "evidence": "se algum <Classes>aliado de Obito usar uma nova habilidade<Classes>, o custo de suas <Invisible>habilidades ofensivas<Invisible> será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
@@ -1630,7 +1630,7 @@
           "resource": "random_chakra",
           "duration": "2 turnos",
           "trigger": "ganho de chakra por turno enquanto o efeito estiver ativo",
-          "evidence": "Por 2 turnos, Minato ganha 1 chakra aleatório.",
+          "evidence": "Por 2 turnos, Minato <Effects>ganha 1 chakra aleatório<Effects>.",
           "review_status": "manually_reviewed",
           "confidence": "high"
         }
@@ -1775,7 +1775,7 @@
           "amount": 1,
           "resource": "random_chakra",
           "trigger": "ao aplicar o selo",
-          "evidence": "em um aliado ou inimigo ... concedendo 1 chakra aleatório ao alvo.",
+          "evidence": "em um aliado ou inimigo, <Damage>causando 15 de dano affliction<Damage> e <Effects>concedendo 1 chakra aleatório<Effects> ao alvo.",
           "review_status": "manually_reviewed",
           "confidence": "high"
         }
@@ -2520,7 +2520,7 @@
           "amount": 1,
           "resource": "random_chakra",
           "trigger": "quando o chakra do aliado for removido ou roubado, durante 3 turnos",
-          "evidence": "qualquer aliado que tiver seu chakra removido/roubado ganhará 1 chakra aleatório",
+          "evidence": "qualquer aliado que tiver seu <Effects>chakra removido/roubado ganhará 1 chakra aleatório<Effects>",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
@@ -5833,7 +5833,7 @@
           "resource": "random_chakra",
           "duration": "2 turnos",
           "trigger": "a cada turno, após Yahiko sacrificar a própria vida para escolher o aliado",
-          "evidence": "Por 2 turnos, ele irá ... ganhar 1 random chakra cada turno.",
+          "evidence": "Por 2 turnos, ele irá <Improvements>causar 15 de dano adicional<Improvements>, <Defense>ignorar efeitos de atordoamento<Defense> e <Effects>ganhar 1 random chakra<Effects> cada turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
@@ -5886,7 +5886,7 @@
           "kind": "target_status",
           "status": "stunned",
           "target": "enemy",
-          "evidence": "causará 10 de dano adicional a esse inimigo se o inimigo estiver atordoado.",
+          "evidence": "Esta habilidade <Improvements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes>.",
           "review_status": "manually_reviewed",
           "confidence": "high"
         }
