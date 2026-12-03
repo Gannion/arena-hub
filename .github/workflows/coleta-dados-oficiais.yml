@@ -26,8 +26,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Verificar sintaxe do coletor
-        run: node --check scripts/coletar-dados-oficiais.mjs
+      - name: Verificar sintaxe do coletor e da aplicação
+        run: |
+          node --check scripts/coletar-dados-oficiais.mjs
+          node --check assets/js/app.js
 
       - name: Coletar catálogo e missões
         run: node scripts/coletar-dados-oficiais.mjs
