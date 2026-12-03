@@ -619,6 +619,22 @@ assert.ok(hasAmplification("uzumaki-naruto--uzumaki-naruto-combo-1", "tsuchi-kin
   "Unnerving Bells deve amplificar habilidades Melee.");
 assert.equal(hasAmplification("abumi-zaku--extreme-air-cutter-3", "tsuchi-kin--unnerving-bells-3"), false,
   "Unnerving Bells não deve amplificar habilidade Ranged sem classe Melee.");
+const kurenaiMentalPair = amplificationCandidates.find((item) =>
+  item.consumer_ability_id === "uchiha-itachi--tsukuyomi-3" &&
+  item.provider_ability_id === "yuhi-kurenai--demonic-illusion-tree-binding-death-3");
+assert.ok(kurenaiMentalPair?.caveats.some((item) => /counterar com sucesso/i.test(item)),
+  "A condição de counter bem-sucedido de Kurenai deve permanecer explícita.");
+const unnervingBellsPair = amplificationCandidates.find((item) =>
+  item.consumer_ability_id === "uzumaki-naruto--uzumaki-naruto-combo-1" &&
+  item.provider_ability_id === "tsuchi-kin--unnerving-bells-3");
+assert.ok(unnervingBellsPair?.caveats.some((item) => /Illusion Bell Needles/i.test(item)),
+  "A sequência interna de setup de Unnerving Bells deve permanecer explícita.");
+const poisonMistPair = amplificationCandidates.find((item) =>
+  item.consumer_ability_id === "maito-gai-s--asakuujaku-5" &&
+  item.provider_ability_id === "shizune--poison-mist-2");
+assert.ok(poisonMistPair?.caveats.some((item) => /3 turnos/i.test(item) && /1 turno/i.test(item)),
+  "A janela de 3 turnos e vulnerabilidade de 1 turno de Poison Mist devem permanecer explícitas.");
+
 const protectionWindowCandidates = graph.candidates.filter((item) => item.relation === "protection_window");
 assert.ok(protectionWindowCandidates.length < 300,
   "A família de custo próprio deve ser restringida a suporte de cura compatível, não a qualquer defesa/efeito protetor.");
