@@ -946,12 +946,33 @@
         {
           "type": "cost_increase",
           "target": "enemy",
-          "evidence": "évoa densa. Por 2 turnos, todas as <Classes>habilidades Physical e Mental<Classes> dos inimigos irão <Effects>custar 1 chakra aleatório adicional<Effects>; Esse efeito <Damage>não pode ser ignorado<Damage>. Nos próximos 2 turnos, Zabuza irá",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "scope": "physical_and_mental_abilities",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "2 turnos",
+          "trigger": "ao ativar Hidden Mist Technique",
+          "evidence": "Por 2 turnos, todas as <Classes>habilidades Physical e Mental<Classes> dos inimigos irão <Effects>custar 1 chakra aleatório adicional<Effects>;",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O custo adicional é imposto aos inimigos, não a Zabuza ou seus aliados.",
+            "Afeta somente habilidades Physical e Mental.",
+            "O efeito não pode ser ignorado."
+          ]
+        },
+        {
+          "type": "protection",
+          "target": "self",
+          "amount": 10,
+          "duration": "2 turnos",
+          "trigger": "após usar Hidden Mist Technique",
+          "evidence": "Nos próximos 2 turnos, Zabuza irá receber 10 <Defense>pontos de redução de dano<Defense>",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: Hidden Mist Technique aumenta o custo das habilidades Physical e Mental dos inimigos por 2 turnos; separadamente, concede 10 pontos de redução de dano a Zabuza."
     },
     {
       "ability_id": "momochi-zabuza--water-clone-zabuza-4",
@@ -3265,36 +3286,54 @@
         {
           "type": "cost_increase",
           "target": "enemy",
-          "evidence": "rante<Damage> a um inimigo. Por 1 turno, as <Classes>habilidades físicas<Classes> desse inimigo irão <Effects>custar 1 chakra taijutsu adicional<Effects>, suas <Classes>habilidades de chakra<Classes> irão <Effects>custar 1 chakra ninjutsu",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "scope": "physical_abilities",
+          "amount": 1,
+          "resource": "taijutsu_chakra",
+          "duration": "1 turno",
+          "trigger": "ao atingir o inimigo escolhido",
+          "evidence": "as <Classes>habilidades físicas<Classes> desse inimigo irão <Effects>custar 1 chakra taijutsu adicional<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         },
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": "fects>custar 1 chakra taijutsu adicional<Effects>, suas <Classes>habilidades de chakra<Classes> irão <Effects>custar 1 chakra ninjutsu adicional<Effects>, suas <Classes>habilidades mentais<Classes> irão <Effects>custar 1 chakra genjutsu ad",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "enemy",
+          "scope": "chakra_abilities",
+          "amount": 1,
+          "resource": "ninjutsu_chakra",
+          "duration": "1 turno",
+          "trigger": "ao atingir o inimigo escolhido",
+          "evidence": "suas <Classes>habilidades de chakra<Classes> irão <Effects>custar 1 chakra ninjutsu adicional<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         },
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": "Effects>custar 1 chakra ninjutsu adicional<Effects>, suas <Classes>habilidades mentais<Classes> irão <Effects>custar 1 chakra genjutsu adicional<Effects> e suas <Classes>habilidades de affliction<Classes> irão <Effects>custar 1 chakra bloo",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "enemy",
+          "scope": "mental_abilities",
+          "amount": 1,
+          "resource": "genjutsu_chakra",
+          "duration": "1 turno",
+          "trigger": "ao atingir o inimigo escolhido",
+          "evidence": "suas <Classes>habilidades mentais<Classes> irão <Effects>custar 1 chakra genjutsu adicional<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         },
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": ">custar 1 chakra genjutsu adicional<Effects> e suas <Classes>habilidades de affliction<Classes> irão <Effects>custar 1 chakra bloodline adicional<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "enemy",
+          "scope": "affliction_abilities",
+          "amount": 1,
+          "resource": "bloodline_chakra",
+          "duration": "1 turno",
+          "trigger": "ao atingir o inimigo escolhido",
+          "evidence": "e suas <Classes>habilidades de affliction<Classes> irão <Effects>custar 1 chakra bloodline adicional<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: Mind Shatter aumenta custos do inimigo escolhido por 1 turno, com o tipo de chakra adicional correspondente a cada classe de habilidade. Não é geração nem custo adicional para Inoichi."
     },
     {
       "ability_id": "yamanaka-inoichi-s--mental-invasion-3",
@@ -4978,22 +5017,43 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "umi Mei usa um muro de lava, <Damage>causando 25 de dano affliction<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno. Esta habilidade <Classes",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>physical e chakra<Classes> por 1 turno",
-          "conditional": false
+          "scope": "physical_and_chakra_abilities",
+          "duration": "1 turno",
+          "evidence": "Terumi Mei usa um muro de lava, <Damage>causando 25 de dano affliction<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Atordoa somente habilidades físicas e de chakra do inimigo."
+          ]
         },
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": "all'<SkillName>, esta habilidade irá <Improvements>causar 35 de dano affliction<Improvements> e <Improvements>custar 1 chakra aleatório adicional<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_ability",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "durante Prison Lava Wall",
+          "evidence": "Durante <SkillName>'Prison Lava Wall'<SkillName>, esta habilidade irá <Improvements>causar 35 de dano affliction<Improvements> e <Improvements>custar 1 chakra aleatório adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O custo adicional pertence a Lava Wall e depende de Prison Lava Wall estar ativo."
+          ]
+        },
+        {
+          "type": "damage_amplification",
+          "target": "enemy",
+          "amount": 10,
+          "trigger": "durante Prison Lava Wall",
+          "evidence": "Durante <SkillName>'Prison Lava Wall'<SkillName>, esta habilidade irá <Improvements>causar 35 de dano affliction<Improvements>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A descrição passa de 25 para 35 de dano affliction durante o aprimoramento."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: Lava Wall atordoa habilidades físicas e de chakra do inimigo; sob Prison Lava Wall, a própria habilidade custa 1 chakra aleatório adicional e causa 10 de dano affliction a mais."
     },
     {
       "ability_id": "mizukage-s--prison-lava-wall-2",
@@ -5739,12 +5799,22 @@
         {
           "type": "cost_increase",
           "target": "enemy",
-          "evidence": "n Gian <Damage>causa 35 de dano<Damage> a um inimigo e por 1 turno as habilidades desse inimigo irão <Effects>custar 1 adicional random chakra<Effects>. No próximo turno, essa habilidade irá se tornar <SkillName>'Inferno Gu",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "scope": "all_abilities",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "1 turno",
+          "trigger": "ao atingir o inimigo",
+          "evidence": "por 1 turno as habilidades desse inimigo irão <Effects>custar 1 adicional random chakra<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O aumento de custo afeta as habilidades do inimigo atingido.",
+            "No próximo turno, Raiton Gian se transforma em Inferno Gust."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: Raiton Gian aumenta em 1 chakra aleatório o custo das habilidades do inimigo por 1 turno; não é custo adicional de Kakuzu."
     },
     {
       "ability_id": "kakuzu-s--heart-steal-3",
@@ -6086,13 +6156,32 @@
       "effects": [
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": "vocados, <Effects>não podem ser pré-selecionados<Effects> nos próximos 3 turnos. Essa habilidade irá <Effects>custar 1 chakra aleatório adicional<Effects> para cada animal pré-selecionado. Esta habilidade <Classes>ignora invulnerabilidade<C",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_ability",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "por animal pré-selecionado",
+          "evidence": "Essa habilidade irá <Effects>custar 1 chakra aleatório adicional<Effects> para cada animal pré-selecionado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O custo adicional escala com a quantidade de animais pré-selecionados, não com usos repetidos."
+          ]
+        },
+        {
+          "type": "protection",
+          "target": "self",
+          "amount": 5,
+          "trigger": "para cada animal invocado",
+          "evidence": "Para cada animal invocado, Female Animal Path <Defense>ganha 5 de defesa destrutível<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A defesa destrutível depende da quantidade de animais efetivamente invocados."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: o custo adicional é da própria Animal Path Summoning e aumenta por animal pré-selecionado; cada animal invocado também concede 5 de defesa destrutível à Female Animal Path."
     },
     {
       "ability_id": "female-animal-path-pein-s--rampaging-buffalo-2",
@@ -6817,13 +6906,33 @@
       "effects": [
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": "sse tempo, ele irá counterar todas as novas habilidades physical e chakra usadas contra ele.* Esta habilidade aumentará o custo das habilidades de Chouji em 1 chakra aleatório por turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "target": "self_abilities",
+          "scope": "all_abilities",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "a cada turno enquanto Human Bullet Tank estiver ativo",
+          "duration": "2 turnos",
+          "evidence": "Esta habilidade aumentará o custo das habilidades de Chouji em 1 chakra aleatório por turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O aumento afeta as habilidades de Chouji, não as habilidades do inimigo.",
+            "O efeito está ligado à janela de 2 turnos de Human Bullet Tank."
+          ]
+        },
+        {
+          "type": "counter",
+          "target": "incoming_physical_and_chakra_abilities",
+          "scope": "new_physical_and_chakra_abilities_used_against_chouji",
+          "duration": "2 turnos",
+          "trigger": "enquanto Chouji estiver rolando",
+          "evidence": "Durante esse tempo, ele irá counterar todas as novas habilidades physical e chakra usadas contra ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: Human Bullet Tank countera novas habilidades físicas e de chakra usadas contra Chouji por 2 turnos e aumenta o custo das habilidades do próprio Chouji em 1 chakra aleatório por turno."
     },
     {
       "ability_id": "shinobi-alliance-chouji-s--butterfly-control-3",
@@ -9141,9 +9250,15 @@
       "akatsuchi-s--high-speed-assault-1",
       "akatsuchi-s--golem-2",
       "raikage-s--lightning-release-1",
-      "white-zetsu-s--clones-assault-2"
+      "white-zetsu-s--clones-assault-2",
+      "momochi-zabuza--hidden-mist-technique-3",
+      "yamanaka-inoichi-s--mind-shatter-2",
+      "kakuzu-s--raiton-gian-2",
+      "mizukage-s--lava-wall-1",
+      "female-animal-path-pein-s--animal-path-summoning-1",
+      "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 27,
+    "reviewed_count": 33,
     "reviewed_at": "2026-12-03"
   }
 }
