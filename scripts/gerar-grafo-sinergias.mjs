@@ -255,7 +255,7 @@ for (const consumer of abilities) {
           isExplicitAlly(pe) && immunityRecipientExplicit) {
         const risk = consumerSelfStatus[0] || consumerSelfDamageRisk[0];
         const parseTurnCount = (value) => {
-          const match = String(value || "").match(/(?:por|for)?\\s*(\\d+)\\s*turnos?/i);
+          const match = String(value || "").match(/(?:por|for)?\s*(\d+)\s*turnos?/i);
           return match ? Number(match[1]) : null;
         };
         const consumerRiskDuration = parseTurnCount(consumerSelfDamageRisk[0]?.duration) ??
