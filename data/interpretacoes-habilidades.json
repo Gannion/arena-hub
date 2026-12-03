@@ -610,41 +610,114 @@
       "ability_name": "Chakra Leach",
       "effects": [
         {
+          "type": "life_steal",
+          "target": "enemy",
+          "evidence": "<Damage>roubando 20 de vida<Damage>",
+          "amount": 20,
+          "resource": "life",
+          "recipient": "self",
+          "limitations": [
+            "A descrição informa roubo de vida, mas não explicita uma cura separada além do termo roubando."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
           "type": "chakra_disruption",
           "target": "enemy",
+          "evidence": "<Effects>1 chakra de taijutsu ou genjutsu<Effects> dele.",
           "amount": 1,
           "resource": "taijutsu_or_genjutsu_chakra",
           "transfer_to_ally": false,
-          "evidence": "<Effects>1 chakra de taijutsu ou genjutsu<Effects> dele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
           "limitations": [
-            "O chakra é removido do inimigo; a descrição não diz que Shino ou outro aliado recebe esse recurso."
-          ]
+            "O chakra é removido do inimigo; não há transferência descrita para Shino ou aliados."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado contra a descrição oficial literal. Chakra Leach remove 1 chakra de taijutsu ou genjutsu do inimigo; não há transferência descrita para Shino ou aliados."
+      "review_notes": "Revisado contra a descrição oficial literal. Chakra Leach rouba 20 de vida e remove 1 chakra de taijutsu ou genjutsu do inimigo. O texto não diz que o chakra removido é transferido para Shino ou para um aliado."
     },
     {
       "ability_id": "aburame-shino--female-bug-2",
       "character_variant_id": "aburame-shino",
       "ability_name": "Female Bug",
-      "effects": [],
+      "effects": [
+        {
+          "type": "life_steal_amplification",
+          "target": "enemy",
+          "evidence": "<SkillName>'Chakra Leach'<SkillName> irá <Improvements>roubar 5 de vida adicional<Improvements> desse inimigo.",
+          "amount": 5,
+          "resource": "life",
+          "trigger": "Chakra Leach contra o inimigo marcado",
+          "duration": "3 turnos",
+          "limitations": [
+            "O bônus depende de Chakra Leach atingir o mesmo inimigo marcado."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "conditional_damage_reduction",
+          "target": "enemy",
+          "evidence": "se esse inimigo <Classes>usar uma nova habilidade ofensiva<Classes>, ele irá <Effects>causar 5 a menos de dano não affliction<Effects> por 1 turno.",
+          "amount": 5,
+          "resource": "non_affliction_damage",
+          "trigger": "inimigo marcado usa uma nova habilidade ofensiva",
+          "duration": "1 turno",
+          "limitations": [
+            "A redução é aplicada ao dano não-affliction; não reduz dano affliction.",
+            "A descrição não esclarece se o efeito reduz apenas a próxima habilidade ofensiva ou todas as habilidades ofensivas durante a janela de 1 turno."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado contra a descrição oficial literal. Female Bug não rouba chakra: por 3 turnos, melhora a vida roubada por Chakra Leach e reduz o dano não affliction de uma nova habilidade ofensiva usada pelo inimigo."
+      "review_notes": "Revisado contra a descrição oficial literal. Female Bug aplica uma marca por 3 turnos; durante a marca, Chakra Leach rouba 5 de vida adicional do alvo. Se o alvo usar uma nova habilidade ofensiva, essa habilidade causa 5 a menos de dano não-affliction por 1 turno. Não pode reaplicar em alvo já marcado."
     },
     {
       "ability_id": "aburame-shino--bug-wall-3",
       "character_variant_id": "aburame-shino",
       "ability_name": "Bug Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_grant",
+          "target": "self_and_allies",
+          "evidence": "Shino chama milhões de insetos para criar uma parede protegendo a si e seus aliados e concedendo 25 <Defense>pontos de defesa destrutível permanente<Defense>.",
+          "amount": 25,
+          "resource": "destructible_defense",
+          "duration": "permanente",
+          "recipient": "self_and_allies",
+          "limitations": [
+            "A defesa é destrutível; não equivale a invulnerabilidade nem a redução de dano."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Bug Wall concede a Shino e seus aliados 25 pontos de defesa destrutível permanente. Não foi interpretado como invulnerabilidade nem como redução de dano."
     },
     {
       "ability_id": "aburame-shino--bug-clone-4",
       "character_variant_id": "aburame-shino",
       "ability_name": "Bug Clone",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Aburame Shino <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Bug Clone torna Aburame Shino invulnerável por 1 turno."
     },
     {
       "ability_id": "hyuuga-hinata--hinata-gentle-fist-1",
@@ -721,13 +794,55 @@
       "ability_id": "akimichi-chouji--partial-double-size-1",
       "character_variant_id": "akimichi-chouji",
       "ability_name": "Partial Double Size",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "<Damage>causando 20 de dano<Damage> a ele.",
+          "amount": 20,
+          "resource": "damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Partial Double Size causa 20 de dano a um inimigo; não há condição adicional descrita."
     },
     {
       "ability_id": "akimichi-chouji--meat-tank-2",
       "character_variant_id": "akimichi-chouji",
       "ability_name": "Meat Tank",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "se tornando <Defense>invulnerável<Defense> por 2 turnos*.",
+          "duration": "2 turnos",
+          "recipient": "self",
+          "limitations": [
+            "A descrição inclui um asterisco após a duração; o significado dessa marca não está explicado no texto fornecido."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "conditional_damage",
+          "target": "enemy",
+          "evidence": "Se alvejável, um inimigo irá <Damage>receber 10 de dano<Damage> por 2 turnos.",
+          "amount": 10,
+          "resource": "damage",
+          "duration": "2 turnos",
+          "trigger": "condição descrita como 'Se alvejável'",
+          "limitations": [
+            "A descrição não especifica o alvo exato nem explica o significado operacional de 'Se alvejável'."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Meat Tank torna Chouji invulnerável por 2 turnos e associa dano de 10 por 2 turnos a um inimigo quando Chouji está alvejável. A condição 'Se alvejável' foi preservada sem presumir regras adicionais de seleção ou retaliação."
     },
     {
       "ability_id": "akimichi-chouji--akimichi-pills-3",
@@ -735,30 +850,93 @@
       "ability_name": "Akimichi Pills",
       "effects": [
         {
+          "type": "self_affliction_damage",
+          "target": "self",
+          "evidence": "<Damage>recebendo 15 de dano affliction<Damage>.",
+          "amount": 15,
+          "resource": "affliction_damage",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "ability_damage_amplification",
+          "target": "self_ability",
+          "evidence": "<SkillName>'Partial Double Size'<SkillName> irá <Improvements>causar 20 de dano adicional<Improvements>",
+          "amount": 20,
+          "resource": "damage",
+          "trigger": "após consumir Akimichi Pills",
+          "duration": "permanente",
+          "recipient": "Partial Double Size",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "ability_damage_amplification",
+          "target": "self_ability",
+          "evidence": "<SkillName>'Meat Tank'<SkillName> irá <Improvements>causar 10 de dano adicional<Improvements> permanentemente.",
+          "amount": 10,
+          "resource": "damage",
+          "trigger": "após consumir Akimichi Pills",
+          "duration": "permanente",
+          "recipient": "Meat Tank",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "self_affliction_increase",
+          "target": "self",
+          "evidence": "Cada uso dessa habilidade irá <Damage>causar 5 de dano affliction a mais<Damage>",
+          "amount": 5,
+          "resource": "affliction_damage",
+          "trigger": "cada uso adicional",
+          "recipient": "self",
+          "limitations": [
+            "O dano affliction recebido aumenta a cada uso; a habilidade pode ser usada no máximo três vezes."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
           "type": "cost_increase",
           "target": "self_ability",
+          "evidence": "<Improvements>custará 2 chakra aleatório adicional<Improvements>. Chouji pode comer apenas <Classes>três<Classes> pílulas.",
           "amount": 2,
           "resource": "random_chakra",
-          "trigger": "em cada uso de Akimichi Pills",
-          "duration": "até o limite de três pílulas",
-          "evidence": "Cada uso dessa habilidade irá <Damage>causar 5 de dano affliction a mais<Damage> e <Improvements>custará 2 chakra aleatório adicional<Improvements>.",
-          "review_status": "manually_reviewed",
-          "confidence": "medium",
+          "trigger": "cada uso de Akimichi Pills",
+          "recipient": "Akimichi Pills",
           "limitations": [
-            "A habilidade pode ser usada no máximo três vezes.",
-            "O texto confirma o acréscimo de 2 chakra aleatório por uso, mas não detalha separadamente como o custo acumulado é exibido entre ativações.",
-            "Cada uso também aumenta em 5 o dano affliction recebido por Chouji."
-          ]
+            "O custo adicional pertence à própria Akimichi Pills, não às demais habilidades de Chouji.",
+            "O limite total é de três usos."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: o custo adicional pertence à própria habilidade Akimichi Pills, não ao inimigo. O efeito torna o uso repetido progressivamente mais caro e também aumenta o dano affliction recebido por Chouji."
+      "review_notes": "Revisado contra a descrição oficial literal. Cada pílula causa inicialmente 15 de dano affliction a Chouji, melhora permanentemente Partial Double Size em +20 de dano e Meat Tank em +10 de dano. Cada uso subsequente acrescenta 5 de dano affliction recebido e 2 chakra aleatório ao custo da própria Akimichi Pills. O limite total é de três pílulas."
     },
     {
       "ability_id": "akimichi-chouji--effortless-block-4",
       "character_variant_id": "akimichi-chouji",
       "ability_name": "Effortless Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Akimichi Chouji <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Effortless Block torna Akimichi Chouji invulnerável por 1 turno."
     },
     {
       "ability_id": "akimichi-chouji--passive-butterfly-mode-5",
@@ -766,14 +944,34 @@
       "ability_name": "Passive: Butterfly Mode",
       "effects": [
         {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "ganhando <Defense>75% de redução de dano intransponível<Defense> permanentemente",
+          "amount": 75,
+          "resource": "damage_reduction",
+          "duration": "permanente",
+          "recipient": "self",
+          "limitations": [
+            "O texto qualifica a redução como intransponível; não foi equiparada a invulnerabilidade."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "o Modo Borboleta, ganhando <Defense>75% de redução de dano intransponível<Defense> permanentemente e <Effects>ganhando 1 chakra aleatório<Effects> a cada turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self",
+          "evidence": "<Effects>ganhando 1 chakra aleatório<Effects> a cada turno.",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "a cada turno após ativar Butterfly Mode",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Ao consumir as três pílulas, Chouji ativa Butterfly Mode, recebe permanentemente 75% de redução de dano intransponível e ganha 1 chakra aleatório a cada turno."
     },
     {
       "ability_id": "yamanaka-ino--mind-body-disturbance-1",
@@ -7751,36 +7949,79 @@
       "ability_name": "Golem Chakra Devour",
       "effects": [
         {
+          "type": "piercing_damage",
+          "target": "enemy",
+          "evidence": "<Damage>causando 10 de dano perfurante<Damage>",
+          "amount": 10,
+          "resource": "piercing_damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
           "type": "chakra_disruption",
           "target": "enemy",
-          "evidence": "devora o chakra de um inimigo, <Damage>causando 10 de dano perfurante<Damage> e <Effects>roubando 1 chakra aleatório<Effects> dele. Nos 2 turnos seguintes, as habilidades de Ak",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "<Effects>roubando 1 chakra aleatório<Effects> dele.",
+          "amount": 1,
+          "resource": "random_chakra",
+          "transfer_to_ally": false,
+          "limitations": [
+            "O texto diz que o chakra é roubado do inimigo, mas não identifica transferência para aliado."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         },
         {
           "type": "cost_reduction",
-          "target": "enemy",
-          "evidence": ">roubando 1 chakra aleatório<Effects> dele. Nos 2 turnos seguintes, as habilidades de Akatsuchi <Improvements>custarão 1 chakra aleatório a menos<Improvements>. Esta habilidade <Improvements>custará 1 chakra aleatório a menos<Improvements>",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_all_abilities",
+          "evidence": "Nos 2 turnos seguintes, as habilidades de Akatsuchi <Improvements>custarão 1 chakra aleatório a menos<Improvements>.",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "2 turnos",
+          "recipient": "self",
+          "limitations": [
+            "A redução é aplicada às habilidades de Akatsuchi, não às habilidades inimigas."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         },
         {
-          "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "s de Akatsuchi <Improvements>custarão 1 chakra aleatório a menos<Improvements>. Esta habilidade <Improvements>custará 1 chakra aleatório a menos<Improvements> para cada stack ativo de <SkillName>'Golem'<SkillName> e <SkillName>'High Speed",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "conditional_cost_reduction",
+          "target": "self_ability",
+          "evidence": "Esta habilidade <Improvements>custará 1 chakra aleatório a menos<Improvements> para cada stack ativo de <SkillName>'Golem'<SkillName> e <SkillName>'High Speed Assault'<SkillName> em Akatsuchi.",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "cada stack ativo de Golem e High Speed Assault em Akatsuchi",
+          "recipient": "Golem Chakra Devour",
+          "limitations": [
+            "A redução adicional é específica de Golem Chakra Devour.",
+            "A descrição não detalha um limite máximo para a redução acumulada."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Golem Chakra Devour causa 10 de dano perfurante e rouba 1 chakra aleatório do inimigo. Em seguida, reduz em 1 chakra aleatório o custo de todas as habilidades de Akatsuchi por 2 turnos. A própria habilidade recebe redução adicional de 1 chakra aleatório por stack ativo de Golem e High Speed Assault em Akatsuchi; são reduções do custo do usuário, não do inimigo."
     },
     {
       "ability_id": "akatsuchi-s--akatsuchi-retreat-4",
       "character_variant_id": "akatsuchi-s",
       "ability_name": "Akatsuchi Retreat",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Akatsuchi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Akatsuchi Retreat torna Akatsuchi (S) invulnerável por 1 turno."
     },
     {
       "ability_id": "kurotsuchi-s--lava-quicklime-1",
@@ -19264,9 +19505,17 @@
       "edo-tensei-kimimaro-s--skeleton-splinters-2",
       "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
       "edo-tensei-kimimaro-s--shikotsumyaku-guard-4",
-      "edo-tensei-kimimaro-s--bone-spikes-5"
+      "edo-tensei-kimimaro-s--bone-spikes-5",
+      "aburame-shino--bug-wall-3",
+      "aburame-shino--bug-clone-4",
+      "akimichi-chouji--partial-double-size-1",
+      "akimichi-chouji--meat-tank-2",
+      "akimichi-chouji--effortless-block-4",
+      "akimichi-chouji--passive-butterfly-mode-5",
+      "akatsuchi-s--golem-chakra-devour-3",
+      "akatsuchi-s--akatsuchi-retreat-4"
     ],
-    "reviewed_count": 412,
+    "reviewed_count": 420,
     "reviewed_at": "2026-12-03"
   }
 }
