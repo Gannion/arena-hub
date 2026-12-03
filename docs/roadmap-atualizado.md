@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 821 habilidades revisadas manualmente (79,63%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 834 habilidades revisadas manualmente (80,89%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 821 habilidades revisadas manualmente (79,63%), distribuídas por 108/229 variantes.
-- 1.595 efeitos e condições estruturados identificados; 1.530 revisados manualmente e 65 ainda não revisados.
+- 834 habilidades revisadas manualmente (80,89%), distribuídas por 108/229 variantes.
+- 1.606 efeitos e condições estruturados identificados; 1.543 revisados manualmente e 63 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -270,3 +270,8 @@ Foram concluídos os kits de Sandaime Hokage, Sarutobi Asuma e Sarutobi Konohama
 ### Lote de revisão — 03/12/2026 (continuação 35)
 
 Foram concluídos os kits de Senju Hashirama, Sennin Jiraiya (S) e Sennin Kabuto (S). A análise registrou os modos anti-Chakra/anti-Physical de Hashirama e os aprimoramentos de True Thousand Hands; os custos distintos de Chou Oodama Rasengan de Jiraiya; e o acesso aleatório a habilidades dos Sound Four, cancelamento de habilidades atrasadas, equalização de vida e mudanças temporárias de kit de Kabuto. A cobertura chegou a 821/1.031 habilidades (79,63%), distribuídas por 185/229 variantes, com 178 variantes completas. A camada contém 1.595 efeitos/condições, dos quais 1.530 revisados manualmente e 65 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 36)
+
+Foram concluídos os kits de Shee (S), Shigure e Shinobi Alliance Bee (S). A análise registrou a resposta defensiva condicional de Sensor Awareness; a progressão de pré-requisitos e efeitos entre Umbrella Toss, Sprinkling Needles e Needle Barrage; e a sequência de marcação/drenagem/finalização de Bee, com gatilho de término de Hachibi Chakra Cloak. A cobertura chegou a 834/1.031 habilidades (80,89%), distribuídas por 188/229 variantes, com 181 variantes completas. A camada contém 1.606 efeitos/condições, dos quais 1.543 revisados manualmente e 63 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
