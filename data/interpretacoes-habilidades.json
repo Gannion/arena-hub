@@ -9255,43 +9255,278 @@
       "ability_id": "uchiha-sasuke-s--chidori-nagashi-1",
       "character_variant_id": "uchiha-sasuke-s",
       "ability_name": "Chidori Nagashi",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "evidence": "1 Lightning stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Lightning stack",
+          "duration": "permanente por turno"
+        },
+        {
+          "type": "resource_consumption",
+          "target": "self",
+          "evidence": "consumir todos os Lightning stacks",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource": "Lightning stack",
+          "trigger": "uso de habilidade de Sasuke"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "self_abilities",
+          "evidence": "10 de dano adicional por stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "Lightning stacks consumidos"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing",
+          "trigger": "primeiro inimigo por turno a usar nova habilidade em Sasuke"
+        },
+        {
+          "type": "stack_loss",
+          "target": "self",
+          "evidence": "consumir 1 Lightning stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "gatilho reativo acima"
+        },
+        {
+          "type": "activation_requirement",
+          "target": "self",
+          "evidence": "não tiver Lightning stacks",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_resource": "Lightning stack"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Gera 1 Lightning stack permanente por turno. Habilidades de Sasuke podem consumir todos os stacks para causar +10 de dano por stack. A cada turno, o primeiro inimigo que usar nova habilidade em Sasuke recebe 10 de dano perfurante e consome 1 stack; não ativa sem stacks.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke-s--lightning-shockwave-2",
       "character_variant_id": "uchiha-sasuke-s",
       "ability_name": "Lightning Shockwave",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage",
+          "target": "all_other_enemies",
+          "evidence": "5 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage_immunity",
+          "target": "self",
+          "evidence": "ignorar dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "dano affliction"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a um inimigo e 5 a todos os outros. Sasuke ignora dano affliction por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke-s--lightning-blade-3",
       "character_variant_id": "uchiha-sasuke-s",
       "ability_name": "Lightning Blade",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "10 a menos de dano não affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno"
+        },
+        {
+          "type": "cooldown_suppression",
+          "target": "enemy",
+          "evidence": "cooldowns ativos serão paralisados",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante. Por 1 turno, o alvo causa 10 a menos de dano não-affliction e seus cooldowns ativos ficam paralisados.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke-s--protective-summoning-4",
       "character_variant_id": "uchiha-sasuke-s",
       "ability_name": "Protective Summoning",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Uchiha Sasuke (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke-s--passive-cursed-seal-protection-5",
       "character_variant_id": "uchiha-sasuke-s",
       "ability_name": "Passive: Cursed Seal Protection",
-      "effects": []
+      "effects": [
+        {
+          "type": "trigger",
+          "target": "self",
+          "evidence": "50 de vida ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "threshold": 50,
+          "trigger": "vida de Sasuke atingir 50 ou menos"
+        },
+        {
+          "type": "effect_removal",
+          "target": "self",
+          "evidence": "todas as habilidades affliction ofensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades affliction ofensivas próprias"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "30 pontos de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_abilities",
+          "evidence": "versões alternativas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_abilities": [
+            "Lightning Shockwave",
+            "Lightning Blade"
+          ],
+          "duration": "3 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Quando Sasuke chega a 50 de vida ou menos, remove todas as habilidades affliction ofensivas dele e concede 30 de defesa destrutível por 3 turnos. Nos 3 turnos seguintes, Lightning Shockwave e Lightning Blade são substituídas por versões alternativas.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke-s--great-dragon-flame-jutsu-6",
       "character_variant_id": "uchiha-sasuke-s",
       "ability_name": "Great Dragon Flame Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "damage",
+          "target": "all_other_enemies",
+          "evidence": "15 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "damage_immunity",
+          "target": "self",
+          "evidence": "ignorar dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "dano affliction"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano affliction a um inimigo e 15 a todos os outros. Sasuke ignora dano affliction por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke-s--flying-corrupt-chidori-7",
       "character_variant_id": "uchiha-sasuke-s",
       "ability_name": "Flying Corrupt Chidori",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "20 a menos de dano não affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "1 turno"
+        },
+        {
+          "type": "cooldown_suppression",
+          "target": "enemy",
+          "evidence": "cooldowns ativos serão paralisados",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante. Por 1 turno, o alvo causa 20 a menos de dano não-affliction e seus cooldowns ativos ficam paralisados.",
+      "conditions": []
     },
     {
       "ability_id": "hozuki-suigetsu-s--muscle-expansion-1",
@@ -9474,40 +9709,185 @@
       "ability_name": "Sasuke Susano'o",
       "effects": [
         {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "50 pontos de defesa destrutível permanente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "duration": "permanente"
+        },
+        {
+          "type": "mechanic_immunity",
+          "target": "self",
+          "evidence": "ignorar quaisquer efeitos que destruam defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "efeitos que destroem defesa destrutível",
+          "trigger": "Sasuke Susano'o ativo"
+        },
+        {
           "type": "stun",
-          "target": "unspecified",
-          "evidence": "ignorar quaisquer efeitos que destruam defesa destrutível. Quando essa defesa for destruída, Sasuke será atordoado por 2 turnos.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": null,
-          "conditional": true
+          "target": "self",
+          "evidence": "atordoado por 2 turnos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "trigger": "defesa destrutível de Sasuke Susano'o ser destruída"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "substituída",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Susano'o ativo"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 50 de defesa destrutível permanente e permite que Sasuke use suas habilidades. Enquanto ativo, a habilidade é substituída e Sasuke ignora efeitos que destruam defesa destrutível. Quando a defesa é destruída, Sasuke é atordoado por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "susanoo-sasuke-s--susano-o-arrow-2",
       "character_variant_id": "susanoo-sasuke-s",
       "ability_name": "Susano'o Arrow",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction",
+          "target": "enemy",
+          "evidence": "destrói toda a defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 de dano adicional para cada 10 pontos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "cada 10 pontos de defesa destrutível de Sasuke Susano'o"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self_ability",
+          "evidence": "Sasuke Susano'o",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_ability": "Sasuke Susano'o"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível de um inimigo e causa 20 de dano perfurante mais 5 para cada 10 pontos de defesa destrutível que Sasuke Susano'o possui. Requer Sasuke Susano'o.",
+      "conditions": []
     },
     {
       "ability_id": "susanoo-sasuke-s--spreading-amaterasu-3",
       "character_variant_id": "susanoo-sasuke-s",
       "ability_name": "Spreading Amaterasu",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "2 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 2,
+          "duration": "permanente"
+        },
+        {
+          "type": "damage_scaling",
+          "target": "enemy",
+          "evidence": "dobrará seu dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "multiplier": 2,
+          "trigger": "inimigo usar nova habilidade"
+        },
+        {
+          "type": "removal_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser removida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self_ability",
+          "evidence": "Sasuke Susano'o",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_ability": "Sasuke Susano'o"
+        },
+        {
+          "type": "cooldown_reset",
+          "target": "self_ability",
+          "evidence": "tempo de recarga será reiniciado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "alvo morrer"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 2 de dano affliction permanente. O dano dobra toda vez que o inimigo usa nova habilidade. Não pode ser removida, requer Sasuke Susano'o e reinicia o cooldown se o alvo morrer.",
+      "conditions": []
     },
     {
       "ability_id": "susanoo-sasuke-s--mangekyo-insight-4",
       "character_variant_id": "susanoo-sasuke-s",
       "ability_name": "Mangekyo Insight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Susanoo Sasuke (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "susanoo-sasuke-s--sasuke-mangekyo-sharingan-5",
       "character_variant_id": "susanoo-sasuke-s",
       "ability_name": "Sasuke Mangekyo Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "25% de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "unit": "percent",
+          "scope": "impenetrável",
+          "duration": "até a defesa destrutível de Sasuke Susano'o ser destruída"
+        },
+        {
+          "type": "cooldown_reset",
+          "target": "self_ability",
+          "evidence": "tempo de recarga de 'Spreading Amaterasu' será reiniciado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Spreading Amaterasu"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 25% de redução de dano impenetrável até a defesa destrutível de Sasuke Susano'o ser destruída. Ao usar, reinicia o cooldown de Spreading Amaterasu.",
+      "conditions": []
     },
     {
       "ability_id": "raikage-s--lightning-release-1",
@@ -10163,31 +10543,181 @@
       "ability_id": "uchiha-madara--eternal-mangekyou-1",
       "character_variant_id": "uchiha-madara",
       "ability_name": "Eternal Mangekyou",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_cap",
+          "target": "self",
+          "evidence": "máximo de 25",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "scope": "dano não-affliction recebido",
+          "duration": "4 turnos"
+        },
+        {
+          "type": "effect_immunity",
+          "target": "self",
+          "evidence": "ignorar",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "reuso durante Eternal Mangekyou",
+          "limitations": [
+            "Não ignora dano."
+          ]
+        },
+        {
+          "type": "resource_cost",
+          "target": "self_ability",
+          "evidence": "sem custo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "reuso durante Eternal Mangekyou"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, todo dano não-affliction recebido é limitado a no máximo 25. Durante esse período, Madara pode reutilizar sem custo para ignorar todos os efeitos ofensivos, exceto dano, por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-madara--great-fire-annihilation-2",
       "character_variant_id": "uchiha-madara",
       "ability_name": "Great Fire Annihilation",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "all_other_enemies",
+          "evidence": "affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "inimigo usar nova habilidade defensiva durante o efeito"
+        },
+        {
+          "type": "ability_improvement",
+          "target": "self_ability",
+          "evidence": "aprimorada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Eternal Mangekyou ativo"
+        },
+        {
+          "type": "cooldown_suppression",
+          "target": "self_ability",
+          "evidence": "não terá tempo de recarga",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Eternal Mangekyou ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a um inimigo e 5 a todos os outros por 3 turnos. Durante a janela, se um inimigo usar nova habilidade defensiva, recebe 10 de dano affliction. Durante Eternal Mangekyou, a habilidade é aprimorada e não tem cooldown.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-madara--madara-susanoo-3",
       "character_variant_id": "uchiha-madara",
       "ability_name": "Madara: Susanoo",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "70 de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 70
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Armored Susanoo Assault",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "stack_reset",
+          "target": "self_ability",
+          "evidence": "reiniciará os acúmulos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Armored Susanoo Assault"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 70 de defesa destrutível e substitui a habilidade por Armored Susanoo Assault. Usar Madara: Susanoo reinicia os acúmulos de Armored Susanoo Assault.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-madara--emergency-susanoo-defense-4",
       "character_variant_id": "uchiha-madara",
       "ability_name": "Emergency Susanoo Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Uchiha Madara invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-madara--armored-susanoo-assault-5",
       "character_variant_id": "uchiha-madara",
       "ability_name": "Armored Susanoo Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 adicionais para cada turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "cada turno em que Madara: Susanoo esteve ativo"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano mais 5 para cada turno em que Madara: Susanoo esteve ativo. Não pode ser counterada.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-shisui-s--shisui-susanoo-1",
@@ -14347,6 +14877,18 @@
       "orochimaru-s--fast-skin-replacement-4",
       "orochimaru-s--triple-rashoumon-5",
       "orochimaru-s--wave-of-swords-6",
+      "uchiha-sasuke-s--chidori-nagashi-1",
+      "uchiha-sasuke-s--lightning-shockwave-2",
+      "uchiha-sasuke-s--lightning-blade-3",
+      "uchiha-sasuke-s--protective-summoning-4",
+      "uchiha-sasuke-s--passive-cursed-seal-protection-5",
+      "uchiha-sasuke-s--great-dragon-flame-jutsu-6",
+      "uchiha-sasuke-s--flying-corrupt-chidori-7",
+      "susanoo-sasuke-s--sasuke-susano-o-1",
+      "susanoo-sasuke-s--susano-o-arrow-2",
+      "susanoo-sasuke-s--spreading-amaterasu-3",
+      "susanoo-sasuke-s--mangekyo-insight-4",
+      "susanoo-sasuke-s--sasuke-mangekyo-sharingan-5",
       "raikage-s--lightning-release-1",
       "mizukage-s--lava-wall-1",
       "tsuchikage-s--detachment-of-primitive-world-1",
@@ -14364,6 +14906,11 @@
       "mifune-s--raiton-pierce-3",
       "mifune-s--samurai-guard-4",
       "mifune-s--flash-5",
+      "uchiha-madara--eternal-mangekyou-1",
+      "uchiha-madara--great-fire-annihilation-2",
+      "uchiha-madara--madara-susanoo-3",
+      "uchiha-madara--emergency-susanoo-defense-4",
+      "uchiha-madara--armored-susanoo-assault-5",
       "itachi-body-double-s--finger-genjutsu-1",
       "kakuzu-s--raiton-gian-2",
       "yahiko-s--final-command-3",
@@ -14373,7 +14920,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 233,
+    "reviewed_count": 250,
     "reviewed_at": "2026-12-03"
   }
 }
