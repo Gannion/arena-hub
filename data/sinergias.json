@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updated_at": "2026-12-03",
   "methodology": {
     "principle": "Interpretar condições, custos, alvos, duração e consequências das habilidades. Uma sinergia existe quando uma habilidade de um ninja prepara, habilita, potencializa, protege ou financia uma habilidade de outro.",
@@ -18,7 +18,57 @@
       "Só considerar personagens desbloqueados ao montar ou sugerir equipes.",
       "Não afirmar eficácia competitiva ou taxa de vitória sem resultados de partidas.",
       "Considerar compatibilidade de alvo, classe de habilidade, duração, cooldown, custo e pré-requisitos."
-    ]
+    ],
+    "coverage_policy": {
+      "scope": "O mecanismo é geral para todas as variantes cadastradas; exemplos individuais não definem o limite do sistema.",
+      "evidence_gate": "Efeitos parceiros só entram como compatibilidade revisada quando review_status é manually_reviewed e evidence é substring literal da descrição da própria habilidade.",
+      "candidate_gate": "Condições reconhecidas automaticamente podem sugerir relações candidatas, mas não se tornam sinergias confirmadas nem substituem revisão semântica individual.",
+      "interaction_families": [
+        {
+          "id": "setup_payoff",
+          "label": "Preparação e aproveitamento",
+          "description": "Uma habilidade prepara um estado no alvo que outra habilidade exige ou aproveita; conferir se é o mesmo alvo, duração, classe afetada e ordem."
+        },
+        {
+          "id": "resource_support",
+          "label": "Sustentação de recurso",
+          "description": "Geração destinada ao aliado e redução de custo podem sustentar habilidades de custo elevado ou crescente; conferir destinatário, recurso, escopo, gatilho, duração e condição."
+        },
+        {
+          "id": "reactive_support",
+          "label": "Suporte reativo",
+          "description": "Efeitos ativados por dano, remoção de chakra, destruição de defesa, counter ou outro evento só combinam quando o gatilho do parceiro corresponde ao evento real."
+        },
+        {
+          "id": "protection_window",
+          "label": "Janela de proteção",
+          "description": "Proteção, redução de dano, invulnerabilidade, limpeza ou prevenção devem ser comparadas com custos, duração, alvo e janela em que o aliado precisa sobreviver."
+        },
+        {
+          "id": "control_counterplay",
+          "label": "Controle e contrajogo",
+          "description": "Atordoamento, restrição de classes, aumento de custo, remoção de chakra e counters devem respeitar alvo, classe, duração e imunidades."
+        },
+        {
+          "id": "kit_sequence",
+          "label": "Sequência interna de kit",
+          "description": "Referências explícitas a outras habilidades do mesmo personagem podem indicar pré-requisito, aprimoramento, sequência ou payoff."
+        }
+      ],
+      "recommendation_order": [
+        "Interações entre personagens com regra revisada e evidência literal compatível.",
+        "Interações candidatas claramente identificadas, sempre rotuladas como não revisadas.",
+        "Cobertura de funções identificadas nas descrições, sem tratar isso como poder competitivo.",
+        "Diversidade entre as composições sugeridas."
+      ],
+      "limitations": [
+        "Uma compatibilidade textual não prova que as habilidades podem ser usadas na mesma janela de turnos.",
+        "Não presumir que chakra removido do inimigo é transferido para o aliado.",
+        "Não presumir que efeito em aliado escolhido também alcança todos os aliados.",
+        "Não presumir compatibilidade entre classes diferentes.",
+        "Não inferir eficácia competitiva, taxa de vitória ou melhor equipe sem dados de partidas."
+      ]
+    }
   },
   "rules": [
     {
