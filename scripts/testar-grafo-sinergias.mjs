@@ -78,7 +78,7 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "coo
     .find((item) => item.evidence === candidate.provider_evidence);
   assert.ok(Number(consumer.cooldown) > 0, "Suporte de cooldown exige habilidade consumidora com cooldown positivo.");
   assert.ok(effect && /cooldown_reduction|cooldown_reset|team_cooldown_reduction|cooldown_removal/i.test(effect.type));
-  assert.ok(/ally|allies|aliad|team|equipe/i.test(effect.target), "Cooldown de inimigo não é suporte aliado.");
+  assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""), "Cooldown de inimigo não é suporte aliado.");
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "immunity_support")) {
@@ -87,7 +87,14 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "imm
     ...(interpretationById.get(provider.id)?.conditions || [])]
     .find((item) => item.evidence === candidate.provider_evidence);
   assert.ok(effect && /immunity/i.test(effect.type), "Imunidade precisa estar explícita no efeito provedor.");
-  assert.ok(/ally|allies|aliad|team|equipe/i.test(effect.target), "Imunidade self não pode ser tratada como suporte externo.");
+  assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""), "Imunidade self não pode ser tratada como suporte externo.");
+}
+
+for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
+  assert.ok(/counter|reflect/i.test(String(candidate.provider_effect_type || "")),
+    "Provedor precisa aplicar counter/reflexão, não imunidade ou supressão dessas mecânicas.");
+  assert.ok(/counterad|countered|refletido|reflected/i.test(String(candidate.consumer_evidence || "")),
+    "Consumidora precisa explicitar condição de counter/reflexão.");
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "enemy_skill_interference")) {
@@ -101,7 +108,7 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "cle
     ...(interpretationById.get(provider.id)?.conditions || [])]
     .find((item) => item.evidence === candidate.provider_evidence);
   assert.ok(effect && /remov|cleanse/i.test(effect.type + " " + effect.evidence));
-  assert.ok(/ally|allies|aliad|team|equipe/i.test(effect.target));
+  assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""));
 }
 
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
