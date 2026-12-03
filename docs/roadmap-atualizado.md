@@ -23,7 +23,7 @@
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
 | Interpretação semântica | Concluída | 1.031/1.031 habilidades revisadas (100%); 1.733 efeitos/condições revisados; zero candidatos pendentes |
-| Banco de sinergias | Em expansão | Três regras curadas; motor atual cobre preparação por atordoamento e suporte de recurso; próxima tarefa é ampliar as seis famílias de interação e auditar alvos compostos |
+| Banco de sinergias | Em expansão | Quatro regras curadas; seis famílias, oito tipos de provedor, motor de candidatos ampliado e validação automática em CI |
 | Avaliação de pares e trios | Parcial | Montador e cobertura funcional ativos; falta ampliar relações entre personagens, testar conflitos e explicar pares antes de trios |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
 | Simulador | Não iniciado | Depende da consolidação das regras de jogo |
@@ -36,12 +36,14 @@
 - Revisar habilidades em lotes, não por personagem favorito: primeiro efeitos de controle/atordoamento, condições de dano e pré-requisitos; depois economia de chakra/custos; em seguida proteção, cura, counters, efeitos reativos, dano contínuo e área.
 - Para cada efeito, confirmar destinatário, alvo, classe, gatilho, duração, custo, cooldown, condição e limitações.
 - Manter a evidência como substring literal da descrição oficial.
-- Critério de aceite atingido para revisão individual: 1.031/1.031 habilidades e 1.733/1.733 efeitos/condições revisados, evidência literal validada e zero candidatos pendentes. A normalização atômica de alvos compostos permanece como auditoria técnica do M2.
+- Critério de aceite atingido para revisão individual: 1.031/1.031 habilidades e 1.733/1.733 efeitos/condições revisados, evidência literal validada e zero candidatos pendentes. A normalização de destinatários foi concluída para 590 efeitos; 86 preservam múltiplos destinatários. A decomposição de tipos compostos em componentes atômicos permanece como auditoria técnica do M2.
 
 ### M2 — Motor geral de relações entre habilidades
-- Expandir o motor para as famílias: preparação/aproveitamento, suporte de recurso, suporte reativo, proteção, controle/contrajogo e sequência interna de kit.
-- Separar relação revisada de relação candidata em todos os pontos da interface.
-- Evitar compatibilidade se alvo, classe, recurso, destinatário ou janela temporal forem incompatíveis.
+- Motor expandido para seis famílias: preparação/aproveitamento, suporte de recurso, suporte reativo, janela de proteção, controle/contrajogo e sequência interna de kit.
+- O matcher suporta oito tipos de provedor: stun inimigo, recurso/custo para aliado, ruptura de defesa inimiga, amplificação de dano recebido, marca inimiga, proteção/cura de aliado, counter/reflexão reativa e suporte de cooldown para aliado.
+- Quatro regras curadas; uma nova relação de alta confiança liga Tree Binding Death (Kurenai) a Tsukuyomi (Itachi), com classe Mental, alvo e janela de 2 turnos explicitados.
+- 590 alvos genéricos normalizados a partir de evidência literal e review_notes; 86 efeitos preservam escopos mistos em `recipient_options`.
+- Próxima tarefa: decompor tipos compostos em efeitos atômicos quando isso melhorar a correspondência, sem apagar limitações; testar pares, conflitos de alvo/tempo e falsos positivos.
 - Critério de aceite: cada relação exibida tem caminho de evidência e ressalvas; candidatos não entram como relações confirmadas.
 
 ### M3 — Avaliação explicável de pares e trios
@@ -72,6 +74,8 @@
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, todos revisados manualmente (100%).
 - 1.733 efeitos e condições estruturados; 1.733 revisados manualmente e zero candidatos pendentes.
+- 590 escopos de destinatário normalizados; 86 efeitos têm `recipient_options` com mais de um destinatário; zero alvos genéricos restantes.
+- Quatro regras curadas, três exemplos manuais, seis famílias de interação e oito tipos de provedor.
 - 229 variantes catalogadas; 228 possuem habilidades e estão completas. Roshi está cadastrado sem habilidades associadas.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
@@ -349,4 +353,11 @@ Concluída a revisão manual individual de 1.031/1.031 habilidades (100%), cobri
 
 ### Atualização de M1 e início de M2 — 03/12/2026
 
-M1 concluído: 1.031/1.031 habilidades revisadas manualmente (100%), 1.733/1.733 efeitos/condições revisados e nenhuma pendência candidata. A validação confirmou 1.031 registros sem IDs duplicados, variantes incorretas ou evidências fora das descrições originais. A auditoria técnica identificou que parte dos registros usa efeitos compostos e alvos descritivos genéricos; esses registros foram revisados individualmente, mas precisam ser normalizados em componentes atômicos para ampliar a cobertura automática de relações sem perder as ressalvas semânticas. M2 começa com três regras curadas e um motor de candidatos que atualmente reconhece preparação por atordoamento e suporte de recurso. A próxima expansão contempla suporte reativo, proteção, controle/contrajogo e sequência interna, com separação explícita entre relação confirmada e candidata.
+M1 concluído: 1.031/1.031 habilidades revisadas manualmente (100%), 1.733/1.733 efeitos/condições revisados e nenhuma pendência candidata. A validação confirmou 1.031 registros sem IDs duplicados, variantes incorretas ou evidências fora das descrições originais. A auditoria técnica identificou que parte dos registros usa efeitos compostos e alvos descritivos genéricos; esses registros foram revisados individualmente, mas precisam ser normalizados em componentes atômicos para ampliar a cobertura automática de relações sem perder as ressalvas semânticas. M2 está em expansão com quatro regras curadas, seis famílias de interação e oito tipos de provedor. O motor de candidatos cobre preparação por atordoamento, abertura de defesa, amplificação de dano recebido, marca, suporte de recurso, proteção de aliado, contrajogo reativo e suporte de recarga. Uma nova regra curada liga Tree Binding Death de Kurenai a Tsukuyomi de Itachi, exigindo classe Mental, mesmo alvo e janela de 2 turnos. Foram normalizados 590 escopos genéricos de destinatário, preservando 86 efeitos com múltiplos destinatários em `recipient_options`. A próxima tarefa é decompor tipos compostos em componentes atômicos onde isso aumentar a precisão do matcher, testar pares e controlar falsos positivos. Relações automáticas permanecem candidatas; não são confirmadas nem prova de vitória.
+
+
+### Atualização de M2 — 03/12/2026
+
+O banco de sinergias foi atualizado para a versão 3: quatro regras curadas e três exemplos manuais. O motor reconhece seis famílias de interação e oito tipos de provedor. A regra Kurenai → Itachi foi validada por classe: o efeito de Tree Binding Death dobra o dano de habilidades Mental no inimigo counterado, e Tsukuyomi é Mental; a aplicação exige counter bem-sucedido, mesmo alvo e janela temporal de 2 turnos. O escopo do provedor está limitado à habilidade exata de Kurenai.
+
+A normalização de destinatários foi concluída para 590 efeitos que antes tinham alvo genérico; 86 mantêm múltiplos destinatários explicitados em `recipient_options`. Zero alvos genéricos permanecem. Os tipos de efeito compostos foram preservados quando contêm múltiplos resultados; a próxima auditoria deve decompor componentes atômicos apenas quando isso melhorar a precisão das relações. O workflow do GitHub Actions executa `node --check` da aplicação, valida as interpretações e valida referências/regras do banco de sinergias.
