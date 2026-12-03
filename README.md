@@ -15,6 +15,7 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 - `data/analise-habilidades.json`: sinais táticos heurísticos para revisão.
 - `data/interpretacoes-habilidades.json`: interpretações estruturadas e estado de revisão de cada habilidade.
 - `scripts/validar-interpretacoes.mjs`: valida vínculos, evidências literais e consistência das revisões.
+- `scripts/validar-sinergias.mjs`: valida regras curadas, famílias de interação, referências de personagens/habilidades e suporte do motor.
 - `scripts/relatorio-revisao-semantica.mjs`: relatório de cobertura por variante para organizar a revisão do elenco completo.
 - `docs/roadmap-atualizado.md`: estado e próximos marcos do recomendador e do simulador.
 - `data/schemas/`: contratos JSON para validar cada conjunto de dados.
@@ -50,7 +51,7 @@ As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O m
 
 
 ### Sinergias semânticas
-O modelo cobre famílias gerais de interação: preparação/aproveitamento, suporte de recurso, suporte reativo, proteção, controle/contrajogo e sequências internas de kit. As três regras curadas iniciais são exemplos, não limites do sistema. O motor também identifica relações candidatas em outras variantes quando há sinais estruturais suficientes, sempre rotulando-as como não revisadas. Geração para aliado, redução de custo e remoção/roubo de chakra inimigo permanecem conceitos distintos. Evidências e limitações são exibidas; não há previsão de vitória.
+O modelo cobre seis famílias gerais: preparação/aproveitamento, suporte de recurso, suporte reativo, janela de proteção, controle/contrajogo e sequência interna de kit. Há quatro regras curadas, incluindo a interação de classe Mental entre Demonic Illusion: Tree Binding Death (Kurenai) e Tsukuyomi (Itachi). O motor suporta oito tipos de provedor e identifica relações candidatas em outras variantes, sempre rotuladas como não revisadas. Geração para aliado, redução de custo e remoção/roubo de chakra inimigo permanecem conceitos distintos. Evidências e limitações são exibidas; não há previsão de vitória.
 
 
 ### Leitura tática das habilidades
@@ -62,7 +63,7 @@ O projeto mantém uma camada separada de interpretações candidatas com alvo, d
 
 
 ### Revisão semântica do elenco completo
-A revisão não está restrita aos exemplos iniciais. O catálogo possui 229 variantes e 1.031 habilidades; todas as 1.031 habilidades passaram por revisão manual individual (100%). Foram interpretados 1.733 efeitos e condições, todos revisados manualmente e com evidência literal. Roshi permanece cadastrado sem habilidades associadas. A revisão das habilidades está concluída; a próxima etapa é ampliar e validar as relações entre personagens. Execute `node scripts/relatorio-revisao-semantica.mjs` para gerar uma fila auditável por variante e `node scripts/validar-interpretacoes.mjs` para verificar vínculos, evidências literais e consistência do resumo de revisão.
+A revisão não está restrita aos exemplos iniciais. O catálogo possui 229 variantes e 1.031 habilidades; todas as 1.031 habilidades passaram por revisão manual individual (100%). Foram interpretados 1.733 efeitos e condições, todos revisados manualmente e com evidência literal. Roshi permanece cadastrado sem habilidades associadas. A revisão das habilidades está concluída. A expansão do motor de sinergias está em andamento: quatro regras curadas, seis famílias de interação e oito tipos de provedor. Foram normalizados os escopos de destinatário de 590 efeitos que antes usavam rótulos genéricos; 86 preservam múltiplos destinatários em `recipient_options`, e não restam alvos genéricos. A normalização de alvo não decompõe automaticamente todos os tipos compostos em efeitos atômicos. Execute `node scripts/validar-interpretacoes.mjs` e `node scripts/validar-sinergias.mjs` para validar a base e o motor.
 
 
 Na rodada complementar de 03/12/2026, foram revisadas todas as habilidades de Abumi Zaku, Aburame Shino (S), Aburame Torune (S) e Akadou Yoroi. Em seguida, foram concluídos os kits de Uzumaki Naruto, Haruno Sakura, Uchiha Sasuke, Rock Lee e Uzumaki Kushina. Rodadas posteriores concluíram Umino Iruka, Mitarashi Anko, Demon Brothers, Jiraiya, Cursed Seal Mizuki, Inuzuka Kiba (S), Cursed Seal Sasuke, Shukaku Gaara, Tenten (S), Nara Shikamaru (S), Maito Gai (S), Sarutobi Asuma (S), Rock Lee (S), Izumo and Kotetsu (S) e Inuzuka Tsume (S). A cobertura atual é de 317/1.031 habilidades (30,75%), distribuídas por 82/229 variantes; 54 variantes estão completamente revisadas.
@@ -229,3 +230,10 @@ A revisão manual individual chegou a 1.031/1.031 habilidades (100%), abrangendo
 - Validação estrutural: **0 erros**.
 
 A revisão individual das habilidades está concluída. A etapa seguinte é ampliar o motor geral de relações entre habilidades, consolidar pares e avaliar trios sem confundir compatibilidade textual com eficácia competitiva.
+
+
+### Expansão do motor de sinergias — 03/12/2026
+
+O banco possui quatro regras curadas e três exemplos manuais, com seis famílias de interação e oito tipos de provedor suportados pelo motor. Foi adicionada uma regra semântica de alta confiança entre Demonic Illusion: Tree Binding Death (Yuhi Kurenai) e Tsukuyomi (Uchiha Itachi): após o counter bem-sucedido, o alvo recebe o dobro de dano de habilidades Mental por 2 turnos; Tsukuyomi é Mental e causa dano. A regra exige o mesmo alvo e a janela de 2 turnos, e restringe o provedor à habilidade exata de Kurenai.
+
+Também foram normalizados 590 escopos de destinatário anteriormente genéricos, com 86 efeitos mantendo múltiplos destinatários em `recipient_options`; não restam alvos genéricos. Os tipos de efeito compostos continuam preservados quando descrevem vários resultados da mesma habilidade, para não perder condições e ressalvas. O motor de candidatos agora cobre preparação por stun, abertura de defesa, amplificação de dano recebido, marca, suporte de recurso, proteção de aliado, contrajogo reativo e suporte de recarga. Todas as relações automáticas continuam rotuladas como candidatas.
