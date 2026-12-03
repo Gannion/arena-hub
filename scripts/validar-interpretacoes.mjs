@@ -71,11 +71,26 @@ for (const record of manuallyReviewedRecords) {
 }
 if (manuallyReviewedRecords.length !== manualIds.length) errors.push("Quantidade de registros revisados diverge do resumo manual.");
 
+const allEffects = interpretations.records.flatMap((record) => [...(record.effects || []), ...(record.conditions || [])]);
+const effectsOnly = interpretations.records.flatMap((record) => record.effects || []);
+const conditionsOnly = interpretations.records.flatMap((record) => record.conditions || []);
+const manuallyReviewedEffects = allEffects.filter((effect) => effect.review_status === "manually_reviewed").length;
+const normalizedTargets = allEffects.filter((effect) => effect.target_resolution === "normalized_from_literal_description_and_review_notes").length;
+const genericTargets = effectsOnly.filter((effect) => /^(as specified|as described)/i.test(effect.target || "")).length;
+const mixedRecipients = allEffects.filter((effect) => (effect.recipient_options || []).length > 1).length;
+const quality = interpretations.manual_review_summary || {};
+if (quality.reviewed_effects_count !== effectsOnly.length) errors.push("Contagem de efeitos diverge do resumo de qualidade.");
+if (quality.reviewed_conditions_count !== conditionsOnly.length) errors.push("Contagem de condições diverge do resumo de qualidade.");
+if (quality.reviewed_effects_and_conditions_count !== manuallyReviewedEffects) errors.push("Contagem de efeitos/condições revisados diverge do resumo de qualidade.");
+if (quality.normalized_target_scopes !== normalizedTargets) errors.push("Contagem de destinatários normalizados diverge do resumo de qualidade.");
+if (quality.generic_targets_remaining !== genericTargets || genericTargets !== 0) errors.push("Ainda existem alvos genéricos ou o resumo está divergente.");
+if (quality.mixed_recipient_effects !== mixedRecipients) errors.push("Contagem de destinatários múltiplos diverge do resumo de qualidade.");
+
 if (errors.length) {
   console.error("Validação das interpretações falhou:");
   errors.forEach((error) => console.error("- " + error));
   process.exitCode = 1;
 } else {
   const effects = interpretations.records.reduce((total, record) => total + (record.effects || []).length, 0);
-  console.log(`Interpretações válidas: ${seen.size} habilidades, ${effects} efeitos, ${manualIds.length} habilidades revisadas manualmente.`);
+  console.log(`Interpretações válidas: ${seen.size} habilidades, ${effects} efeitos, ${conditionsOnly.length} condições, ${manualIds.length} habilidades revisadas manualmente.`);
 }
