@@ -246,3 +246,6 @@ O Montador agora avalia separadamente as três duplas de uma equipe antes da lei
 
 
 A análise de pares também identifica possíveis interferências explicitamente nomeadas entre kits e pressão de custo sobre aliados quando a própria descrição aplica o aumento de custo a aliados. A checagem é conservadora: não confunde um efeito composto que aumenta custo do inimigo e concede defesa ao aliado com um aumento de custo no aliado. O validador de interpretações agora exige alvo não vazio e rejeita rótulos genéricos; destinatários múltiplos precisam estar preservados em `recipient_options`.
+
+
+A leitura do trio também ganhou uma síntese que agrega regras revisadas, provedores compatíveis, relações candidatas, cobertura funcional, lacunas, pressão de custo sobre aliados e possíveis interferências nominais. A síntese é explicativa, não uma pontuação de força ou previsão de vitória.
