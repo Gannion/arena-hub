@@ -1105,20 +1105,39 @@
       "ability_name": "Neji Gentle Fist",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "inimigo por 2 turnos. Cada turno, <Classes>as habilidades não-ofensivas<Classes> desse inimigo irão <Effects>custar 1 chakra aleatório adicional<Effects>. No próximo turno, <SkillName>'Eight Trigram Sixty-Four Palms'<SkillName> irá <Improv",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "repeated_damage_non_offensive_skill_cost_increase_and_next_skill_cost_change",
+          "target": "as specified in official description",
+          "evidence": "Usando a forma especial de taijutsu do Clã Hyuuga, Neji irá <Damage>causar 25 de dano<Damage> a um inimigo por 2 turnos. Cada turno, <Classes>as habilidades não-ofensivas<Classes> desse inimigo irão <Effects>custar 1 chakra aleatório adicional<Effects>. No próximo turno, <SkillName>'Eight Trigram Sixty-Four Palms'<SkillName> irá <Improvements>custar 1 taijutsu e 1 random chakra<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano por 2 turnos e aumenta em 1 chakra aleatório o custo das habilidades não-ofensivas do alvo a cada turno. No próximo turno, Eight Trigram Sixty-Four Palms passa a custar 1 Taijutsu + 1 chakra aleatório. É uma preparação de pressão de recurso e custo especial para o finalizador."
     },
     {
       "ability_id": "hyuuga-neji--eight-trigram-heavenly-spin-2",
       "character_variant_id": "hyuuga-neji",
       "ability_name": "Eight Trigram Heavenly Spin",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability_area_damage_and_next_skill_cost_change",
+          "target": "as specified in official description",
+          "evidence": "Neji se torna <Defense>invulnerável<Defense> por 1 turno enquanto irá <Damage>causar 15 de dano<Damage> a todos os inimigos. No próximo turno, <SkillName>'Eight Trigram Sixty-Four Palms'<SkillName> irá <Improvements>custar 1 bloodline e 1 random chakra<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Neji por 1 turno e causa 15 de dano a todos os inimigos. No próximo turno, Eight Trigram Sixty-Four Palms passa a custar 1 Bloodline + 1 chakra aleatório. Também prepara custo alternativo para o finalizador."
     },
     {
       "ability_id": "hyuuga-neji--eight-trigram-sixty-four-palms-3",
@@ -1126,20 +1145,39 @@
       "ability_name": "Eight Trigram Sixty-Four Palms",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "s os pontos de chakra de um inimigo, <Damage>causando 40 de dano<Damage> a ele e <Effects>removendo 1 chakra aleatório<Effects> dele por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "damage_and_chakra_removal_with_prepared_cost",
+          "target": "as specified in official description",
+          "evidence": "Neji fecha todos os pontos de chakra de um inimigo, <Damage>causando 40 de dano<Damage> a ele e <Effects>removendo 1 chakra aleatório<Effects> dele por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano e remove 1 chakra aleatório do alvo por 1 turno. Seu custo pode ser alterado por Neji Gentle Fist ou Eight Trigram Heavenly Spin; a descrição não indica que os dois custos modificados se acumulam."
     },
     {
       "ability_id": "hyuuga-neji--neji-byakugan-4",
       "character_variant_id": "hyuuga-neji",
       "ability_name": "Neji Byakugan",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hyuuga Neji <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hyuuga Neji por 1 turno."
     },
     {
       "ability_id": "rock-lee--high-speed-taijutsu-1",
@@ -5404,24 +5442,19 @@
       "ability_name": "Gentle Step Twin Lions Fist",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "hakra<Effects> dele. No turno seguinte, <SkillName>'Pressure Point Closure'<SkillName> irá <Effects>atordoar <Effects>habilidades <Classes>não-mental<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>não-mental<Classes> por 1 turno",
-          "conditional": false
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "s de chakra e ataca um inimigo, causando <Damage>30 de dano perfurante<Damage> e <Effects>removendo 1 taijutsu ou ninjutsu chakra<Effects> dele. No turno seguinte, <SkillName>'Pressure Point Closure'",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "piercing_damage_chakra_removal_and_next_turn_named_skill_stun",
+          "target": "as specified in official description",
+          "evidence": "Hinata cria dois leões de chakra e ataca um inimigo, causando <Damage>30 de dano perfurante<Damage> e <Effects>removendo 1 taijutsu ou ninjutsu chakra<Effects> dele. No turno seguinte, <SkillName>'Pressure Point Closure'<SkillName> irá <Effects>atordoar <Effects>habilidades <Classes>não-mental<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante, remove 1 chakra Taijutsu ou Ninjutsu e prepara Pressure Point Closure para atordoar habilidades não-Mental por 1 turno no turno seguinte. A habilidade prepara controle para o próximo golpe nomeado."
     },
     {
       "ability_id": "hyuuga-hinata-s--eight-trigrams-thirty-two-palms-2",
@@ -5429,36 +5462,59 @@
       "ability_name": "Eight Trigrams Thirty Two Palms",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "as Sessenta e Quatro Palmas, causando <Damage>30 de dano perfurante<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades não-Mental por 1 turno. No turno seguinte, <SkillName>'Pressure Point Clo",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não-Mental por 1 turno",
-          "conditional": false
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "l por 1 turno. No turno seguinte, <SkillName>'Pressure Point Closure'<SkillName> <Effects>removerá 1 taijutsu ou ninjutsu chakra<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "piercing_damage_non_mental_stun_and_next_turn_named_skill_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Hinata usa uma forma reduzida dos Oito Trigramas Sessenta e Quatro Palmas, causando <Damage>30 de dano perfurante<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades não-Mental por 1 turno. No turno seguinte, <SkillName>'Pressure Point Closure'<SkillName> <Effects>removerá 1 taijutsu ou ninjutsu chakra<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e atordoa habilidades não-Mental do alvo por 1 turno. No turno seguinte, Pressure Point Closure remove 1 chakra Taijutsu ou Ninjutsu. A habilidade prepara a versão de drenagem de chakra de Pressure Point Closure."
     },
     {
       "ability_id": "hyuuga-hinata-s--pressure-point-closure-3",
       "character_variant_id": "hyuuga-hinata-s",
       "ability_name": "Pressure Point Closure",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_with_conditional_prior_skill_effect",
+          "target": "as specified in official description",
+          "evidence": "Hinata fecha um dos pontos de pressão de um inimigo, <Damage>causando 20 de dano<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano. Seus efeitos adicionais dependem da habilidade anterior: pode atordoar habilidades não-Mental ou remover 1 chakra Taijutsu/Ninjutsu no turno seguinte."
     },
     {
       "ability_id": "hyuuga-hinata-s--byakugan-sight-4",
       "character_variant_id": "hyuuga-hinata-s",
       "ability_name": "Byakugan Sight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hyuuga Hinata (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hyuuga Hinata (S) por 1 turno."
     },
     {
       "ability_id": "nara-shikamaru-s--shadow-sewing-1",
@@ -5980,7 +6036,21 @@
       "ability_id": "hyuuga-neji-s--eight-trigams-sky-palm-1",
       "character_variant_id": "hyuuga-neji-s",
       "ability_name": "Eight Trigams Sky Palm",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_conditional_non_taijutsu_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Neji causa 20 de dano a um inimigo. Por 1 turno, se esse inimigo usar qualquer habilidade nova, ele perderá 1 chakra não-taijutsu.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano. Se o alvo usar qualquer nova habilidade no turno seguinte, perde 1 chakra não-Taijutsu. O gatilho abrange qualquer habilidade, mas o chakra removido é restrito a não-Taijutsu."
     },
     {
       "ability_id": "hyuuga-neji-s--mountain-crusher-palm-2",
@@ -5988,26 +6058,59 @@
       "ability_name": "Mountain Crusher Palm",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Neji destrói toda defesa destrutível de um inimigo e causa 30 de dano a ele, além de remover 1 chakra taijutsu e 1 genjutsu. Por 2 turnos, 'Eight Trigams Sky Palm' causará",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "destructible_defense_destruction_damage_chakra_removal_and_named_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Neji destrói toda defesa destrutível de um inimigo e causa 30 de dano a ele, além de remover 1 chakra taijutsu e 1 genjutsu. Por 2 turnos, 'Eight Trigams Sky Palm' causará 10 de dano adicional a esse inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível, causa 30 de dano, remove 1 chakra Taijutsu e 1 Genjutsu e concede +10 dano a Eight Trigams Sky Palm contra o alvo por 2 turnos. Sinergia explícita com a habilidade nomeada."
     },
     {
       "ability_id": "hyuuga-neji-s--reactive-rotation-3",
       "character_variant_id": "hyuuga-neji-s",
       "ability_name": "Reactive Rotation",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_and_protected_target_damage_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Neji protege a si mesmo ou um aliado por 1 turno. A primeira habilidade ofensiva não-mental usada no personagem protegido será counterada, e por 3 turnos ele receberá 10 de dano adicional das habilidades de Neji. Esta habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Neji ou um aliado por 1 turno; a primeira habilidade ofensiva não-Mental usada no protegido é counterada. Por 3 turnos, o protegido recebe +10 dano das habilidades de Neji. A habilidade é invisível."
     },
     {
       "ability_id": "hyuuga-neji-s--neji-insight-4",
       "character_variant_id": "hyuuga-neji-s",
       "ability_name": "Neji Insight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hyuuga Neji (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hyuuga Neji (S) por 1 turno."
     },
     {
       "ability_id": "rock-lee-s--leaf-great-whirlwind-1",
@@ -23060,9 +23163,21 @@
       "hyuuga-hinata--hinata-gentle-fist-1",
       "hyuuga-hinata--eight-trigrams-64-palms-protection-2",
       "hyuuga-hinata--byakugan-3",
-      "hyuuga-hinata--hinata-block-4"
+      "hyuuga-hinata--hinata-block-4",
+      "hyuuga-hinata-s--gentle-step-twin-lions-fist-1",
+      "hyuuga-hinata-s--eight-trigrams-thirty-two-palms-2",
+      "hyuuga-hinata-s--pressure-point-closure-3",
+      "hyuuga-hinata-s--byakugan-sight-4",
+      "hyuuga-neji--neji-gentle-fist-1",
+      "hyuuga-neji--eight-trigram-heavenly-spin-2",
+      "hyuuga-neji--eight-trigram-sixty-four-palms-3",
+      "hyuuga-neji--neji-byakugan-4",
+      "hyuuga-neji-s--eight-trigams-sky-palm-1",
+      "hyuuga-neji-s--mountain-crusher-palm-2",
+      "hyuuga-neji-s--reactive-rotation-3",
+      "hyuuga-neji-s--neji-insight-4"
     ],
-    "reviewed_count": 639,
+    "reviewed_count": 651,
     "reviewed_at": "2026-12-03"
   }
 }
