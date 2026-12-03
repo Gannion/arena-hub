@@ -194,7 +194,7 @@ O relatório ordena primeiro as variantes sem revisão manual e, dentro desse gr
 - exceções, imunidades, counters e limitações;
 - trecho literal que sustenta a interpretação.
 
-Em 03/12/2026, a base contém 229 variantes, 1.031 habilidades e 33 habilidades revisadas manualmente (3,20% das habilidades). Portanto, a camada semântica ainda está em fase inicial. A presença de 1.031 registros de interpretação não significa que as 1.031 habilidades foram compreendidas ou revisadas: a maior parte permanece candidata/heurística.
+Em 03/12/2026, a base contém 229 variantes, 1.031 habilidades e 51 habilidades revisadas manualmente (4,95% das habilidades). Portanto, a camada semântica ainda está em fase inicial. A presença de 1.031 registros de interpretação não significa que as 1.031 habilidades foram compreendidas ou revisadas: a maior parte permanece candidata/heurística.
 
 O motor atual só trata como relação revisada o efeito parceiro com `review_status: manually_reviewed` e evidência literal presente na descrição da habilidade. As relações candidatas são exibidas em área separada e não podem ser descritas como sinergias confirmadas. A expansão das famílias de interação depende de revisão semântica e testes de compatibilidade, não apenas de correspondência de palavras.
 
