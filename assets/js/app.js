@@ -539,6 +539,7 @@ function reviewedEffectsFor(ability) {
 }
 
 function effectTargetsEnemy(effect, ability) {
+  if ((effect?.recipient_options || []).some((option) => /enemy|inimig|alvo/i.test(option))) return true;
   const target = String(effect?.target || "").toLocaleLowerCase("pt-BR");
   if (["enemy", "all_enemies", "conditional_enemy", "enemy_abilities", "enemy_skills", "all_other_enemies", "primary_enemy", "marked_enemy", "enemy_countered"].includes(target)) return true;
   if (/(enemy|inimigo|alvo)/i.test(target) && !/(self|ally|aliad)/i.test(target)) return true;
@@ -549,13 +550,14 @@ function effectTargetsEnemy(effect, ability) {
 }
 
 function effectTargetsAlly(effect, ability) {
+  if ((effect?.recipient_options || []).some((option) => /ally|aliad|team|equipe/i.test(option))) return true;
   const target = String(effect?.target || "").toLocaleLowerCase("pt-BR");
   if (["ally", "selected_ally", "ally_or_team", "ally_or_self", "self_or_ally", "self_and_ally", "self_and_allies", "team", "ally_abilities"].includes(target)) return true;
   if (/(ally|aliad|equipe|team)/i.test(target) && !/(enemy|inimig)/i.test(target)) return true;
   const text = [effect?.evidence, ability?.description_raw].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
   const type = String(effect?.type || "").toLocaleLowerCase("pt-BR");
   return /(?:aliado|aliados|equipe|ally|allies|team)/i.test(text) &&
-    /(?:chakra|resource|cura|heal|defesa|defense|proteg|counter|reflect|reflet|invulner|redução|reduction|imunidade|immunity)/i.test(type);
+    /(?:chakra|resource|custo|cost|cura|heal|defesa|defense|proteg|counter|reflect|reflet|invulner|redução|reduction|imunidade|immunity)/i.test(type);
 }
 
 function effectTypeIncludes(effect, terms, excluded = []) {
@@ -775,19 +777,52 @@ function explicitCrossCharacterReferences(profiles) {
           if (!targetAbility) return;
           const key = sourceAbility.id + "|" + targetAbility.id;
           if (references.some((item) => item.key === key)) return;
+          const contextStart = Math.max(0, mention.index - 100);
+          const contextEnd = Math.min((sourceAbility.description_raw || "").length, mention.index + mention[0].length + 100);
+          const context = (sourceAbility.description_raw || "").slice(contextStart, contextEnd);
+          const isTermination = /(?:cancel|cancela|cancelar|termina|terminará|encerra|encerrar|remove|remover|destrói|destruir|desativa|desativar|substitui|substituir|impede)/i.test(context);
           references.push({
             key,
             sourceCharacter: sourceProfile.character.variant_name || sourceProfile.character.base_name,
             sourceAbility,
             targetCharacter: targetProfile.character.variant_name || targetProfile.character.base_name,
             targetAbility,
-            evidence: mention[0]
+            evidence: mention[0],
+            context,
+            isTermination
           });
         });
       });
     });
   });
   return references;
+}
+
+function pairResourceConflicts(profiles) {
+  const conflicts = [];
+  profiles.forEach((sourceProfile) => {
+    profiles.filter((targetProfile) => targetProfile.character.id !== sourceProfile.character.id).forEach((targetProfile) => {
+      const costSkills = targetProfile.skills.filter((ability) => {
+        const energy = ability.chakra_cost?.energy;
+        return Array.isArray(energy) ? energy.length > 0 : Boolean(energy);
+      });
+      if (!costSkills.length) return;
+      sourceProfile.skills.forEach((ability) => {
+        reviewedEffectsFor(ability).forEach((effect) => {
+          if (!effectTypeIncludes(effect, ["cost_increase", "offensive_cost_increase", "global_offensive_cost_increase"]) ||
+              !effectTargetsAlly(effect, ability)) return;
+          conflicts.push({
+            sourceCharacter: sourceProfile.character.variant_name || sourceProfile.character.base_name,
+            sourceAbility: ability,
+            targetCharacter: targetProfile.character.variant_name || targetProfile.character.base_name,
+            targetCostSkills: costSkills,
+            effect
+          });
+        });
+      });
+    });
+  });
+  return conflicts;
 }
 
 function pairAnalysisMarkup(profiles) {
@@ -800,6 +835,7 @@ function pairAnalysisMarkup(profiles) {
       const candidates = candidateInteractionMatches(pair);
       const roles = teamCoverage(pair).filter((role) => role.count > 0);
       const references = explicitCrossCharacterReferences(pair);
+      const resourceConflicts = pairResourceConflicts(pair);
       const names = pair.map((profile) => profile.character.variant_name || profile.character.base_name);
       pairs.push({
         names,
@@ -807,7 +843,8 @@ function pairAnalysisMarkup(profiles) {
         reviewedCount,
         candidates,
         roles,
-        references
+        references,
+        resourceConflicts
       });
     }
   }
@@ -817,9 +854,16 @@ function pairAnalysisMarkup(profiles) {
       (pair.roles.length ? pair.roles.map((role) => escapeHtml(role.label)).join(", ") : "nenhuma identificada") + '</p>' +
       (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
       (pair.references.length ? '<ul>' + pair.references.map((reference) => '<li>' +
+        (reference.isTermination ? '<b>Possível encerramento/interferência:</b> ' : '<b>Menção nominal:</b> ') +
         escapeHtml(reference.sourceCharacter) + ' — ' + escapeHtml(reference.sourceAbility.name) +
-        ' menciona o nome ' + escapeHtml(reference.targetCharacter) + ' — ' + escapeHtml(reference.targetAbility.name) +
+        ' menciona ' + escapeHtml(reference.targetCharacter) + ' — ' + escapeHtml(reference.targetAbility.name) +
         '</li>').join("") + '</ul>' : '<p class="meta">Nenhuma menção nominal entre habilidades desses dois kits foi encontrada no texto.</p>') +
+      (pair.resourceConflicts.length ? '<p class="meta"><b>Pressão de custo sobre aliado:</b></p><ul>' +
+        pair.resourceConflicts.map((conflict) => '<li>' + escapeHtml(conflict.sourceCharacter) + ' — ' +
+          escapeHtml(conflict.sourceAbility.name) + ' pode aumentar custos do aliado ' +
+          escapeHtml(conflict.targetCharacter) + '; esse aliado tem ' + conflict.targetCostSkills.length +
+          ' habilidade(s) com custo de chakra. <span class="meta">Evidência: ' + escapeHtml(conflict.effect.evidence) +
+          '</span></li>').join("") + '</ul>' : '') +
       '</div>').join("") + '</section>';
 }
 
