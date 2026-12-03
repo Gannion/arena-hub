@@ -55,14 +55,14 @@ for (const consumer of abilities) {
     /stun|atordo|mark|marcad/i.test([e.trigger, e.evidence, ...(e.limitations || [])].join(" ")));
   const costNeed = ce.filter((e) => typeIs(e, /cost_increase|cost_escalation|conditional_cost_increase/) &&
     /self|ability/i.test(norm(e.target)));
-  const damageNeed = ce.filter((e) => typeIs(e, /damage|piercing_damage|conditional_damage_bonus/) &&
-    (e.target === "enemy" || e.target === "all_enemies" || e.target === "mixed"));
+  const damageNeed = ce.filter((e) => typeIs(e, /^(damage|piercing_damage|affliction_damage|reactive_damage)$/) &&
+    (e.target === "enemy" || e.target === "all_enemies" || e.target === "mixed" || e.target === "primary_enemy"));
   const selfCostNeed = ce.filter((e) => typeIs(e, /self_damage|self_affliction|life_cost|health_cost/));
   const needsStun = targetStatusNeed.some((e) => /stun|atordo/i.test([e.trigger,e.evidence].join(" "))) ||
     /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}atordoado|(?:if|when|while).{0,70}(?:enemy|target).{0,45}stunned/i.test(description);
   const needsMark = targetStatusNeed.some((e) => /mark|marcad/i.test([e.trigger,e.evidence].join(" "))) ||
     /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,70}(?:enemy|target).{0,45}marked/i.test(description);
-  const needsDamageAmp = damageNeed.length > 0 && /receberá.{0,35}(?:mais dano|dano adicional)|recebe.{0,35}mais dano|damage taken|vulnerab/i.test(description);
+  const needsDamageAmp = damageNeed.length > 0;
   const needsResource = costNeed.length > 0 || /(?:custo|custará|custam|cost).{0,50}(?:adicional|a mais|extra|increase)/i.test(description);
   if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length) continue;
 
