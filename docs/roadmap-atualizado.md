@@ -415,3 +415,16 @@ Fonte: [notícia Major Update 2.1.4](https://www.naruto-arena.site/news/major-up
 - [ ] Coletar fichas e habilidades completas dos oito novos personagens, bem como os requisitos exatos da missão da skin exclusiva de Edo Tensei Madara.
 
 **Regra de versão:** análises e recomendações passam a considerar os overrides 2.1.4 quando disponíveis. Alterações condicionais, como Rehydration tornar-se Instant após Hydro Taijutsu, devem preservar a condição de sequência; não tratar a habilidade como Instant em todos os turnos. Rubber Wall agora concede redução de dano normal, portanto pode ser atravessada por efeitos de piercing; as demais proteções descritas não devem ser removidas sem evidência.
+
+
+## Execução M2/M3 — refinamento de interações semânticas (03/12/2026)
+
+- [x] A família ampla `defense_disruption` foi substituída por `defense_window_followup`: exige alvo inimigo explícito, bloqueio literal de redução de dano/invulnerabilidade, habilidade consumidora de dano não perfurante e classe Action/Delayed. Habilidades Instant e perfurantes não são cruzadas automaticamente com essa janela.
+- [x] A análise de destinatário para relações defensivas deixou de aceitar `mixed` sem evidência textual explícita do inimigo; efeitos mistos sem escopo comprovado são excluídos.
+- [x] Novas famílias candidatas: `cleanse_support`, `immunity_support`, `counter_reflection_payoff`, `cooldown_support` e `enemy_skill_interference`.
+- [x] `enemy_skill_interference` é explicitamente sinalizada como possível conflito/contrajogo, não como sinergia positiva: suprimir/cancelar habilidade inimiga pode impedir o gatilho reativo de outro kit.
+- [x] Testes de regressão adicionados para exigir classe/alvo compatíveis na janela defensiva, cooldown positivo e provedor de redução/reset aliado, imunidade compatível e limpeza destinada a aliado.
+- [ ] Executar CI e inspecionar a distribuição final de cada família; os registros continuam como candidatos e não serão promovidos automaticamente a sinergias confirmadas.
+- [ ] Expandir compatibilidade específica por classe, duração, ordem de resolução e alvo para counter/reflexão, imunidade, cancelamento, substituição e supressão; revisar pares prioritários com evidência oficial.
+
+**Critério semântico:** não inferir que counter equivale a reflexão, que remoção de Affliction limpa stun/marca, que imunidade a um efeito protege contra outros, ou que cooldown inimigo é suporte para aliado. Cada relação mantém evidência literal, escopo, ressalvas e status pendente de revisão de par.
