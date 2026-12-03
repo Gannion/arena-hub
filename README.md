@@ -249,3 +249,8 @@ A análise de pares também identifica possíveis interferências explicitamente
 
 
 A leitura do trio também ganhou uma síntese que agrega regras revisadas, provedores compatíveis, relações candidatas, cobertura funcional, lacunas, pressão de custo sobre aliados e possíveis interferências nominais. A síntese é explicativa, não uma pontuação de força ou previsão de vitória.
+
+
+### Recomendador com coleção — avanço de M4
+
+O recomendador gera composições somente com personagens marcados como desbloqueados na coleção local. A ordenação é lexicográfica, sem pesos ocultos: regras semânticas revisadas, relações candidatas, sequências internas, cobertura e profundidade de funções. Os cartões agora mostram funções cobertas e lacunas, sinais de interação e riscos a conferir (pressão de custo sobre aliado e possíveis interferências explícitas). Ao carregar a composição no Montador, a análise detalhada explica evidências e limitações. Ainda falta validar a diversidade das três sugestões em coleções de tamanhos diferentes e testar composições em partidas controladas.
