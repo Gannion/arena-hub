@@ -24,7 +24,7 @@
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
 | Interpretação semântica | Concluída | 1.031/1.031 habilidades revisadas (100%); 1.733 efeitos/condições revisados; zero candidatos pendentes |
 | Banco de sinergias | Em expansão | Quatro regras curadas; seis famílias, oito tipos de provedor, motor de candidatos ampliado e validação automática em CI |
-| Avaliação de pares e trios | Parcial | Montador e cobertura funcional ativos; falta ampliar relações entre personagens, testar conflitos e explicar pares antes de trios |
+| Avaliação de pares e trios | Em andamento | Análise pair-first implementada no Montador: três duplas avaliadas separadamente por regras, candidatas, funções e menções nominais; falta ampliar conflitos e validar combinações em partida |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
 | Simulador | Não iniciado | Depende da consolidação das regras de jogo |
 | Balanceamento/manutenção | Processo parcial | Coleta oficial e snapshots já existem; precisa manter rotina de reconciliação |
@@ -47,8 +47,9 @@
 - Critério de aceite: cada relação exibida tem caminho de evidência e ressalvas; candidatos não entram como relações confirmadas.
 
 ### M3 — Avaliação explicável de pares e trios
-- Avaliar pares antes de trios; identificar o que cada personagem prepara, aproveita, protege, sustenta ou neutraliza.
+- Implementado no Montador: avaliação separada das três duplas antes da leitura global do trio, com regras revisadas, relações candidatas, funções e menções nominais entre kits.
 - Apresentar cobertura funcional sem transformar cobertura em pontuação de força.
+- Próxima tarefa: detectar conflitos explícitos, concorrência de recurso e incompatibilidades de alvo/tempo; validar pares em partidas controladas antes de consolidar trios.
 - Incluir custo, ordem de uso, condição, duração, cooldown, dependência de alvo, vulnerabilidades e contrajogo.
 - Critério de aceite: análise de um trio explica interações positivas, conflitos, lacunas e dependências sem inferir vitória.
 
@@ -364,3 +365,8 @@ A normalização de destinatários foi concluída para 590 efeitos que antes tin
 
 
 Documento de apoio M2: `docs/sinergias-curadas.md` descreve as quatro regras curadas, seus alvos, condições, janelas e limitações. O README aponta para esse documento e para o validador de sinergias.
+
+
+### Início de M3 — Análise pair-first — 03/12/2026
+
+O Montador passou a analisar as três duplas de uma equipe separadamente antes de apresentar a leitura global do trio. Cada par exibe regras semânticas revisadas aplicáveis, relações candidatas, funções detectadas e menções nominais cruzadas entre habilidades. A interface identifica explicitamente menções nominais como pistas, não como prova de sinergia. Próximas tarefas: detectar conflitos explícitos e competição por recurso, verificar incompatibilidades de alvo/classe/janela e validar as interações em partidas controladas.
