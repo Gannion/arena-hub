@@ -97,10 +97,57 @@ for (const consumer of abilities) {
             ['A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.', 'Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.']);
         }
       }
-      if (needsDamageAmp && isEnemy(pe) && /effect_suppression|defense_lock|invulnerability_suppression|damage_reduction_suppression/.test(norm(pe.type))) {
-        add(consumer, provider, 'defense_disruption', { evidence: damageNeed[0].evidence }, pe,
-          'A consumidora causa dano e a provedora restringe defesa ou efeitos defensivos do inimigo.',
-          ['Confirmar se a restrição cobre o tipo de defesa usado contra a habilidade consumidora.', 'Não interpretar supressão de defesa como stun ou remoção universal de efeitos.']);
+      const providerText = effectText(pe);
+      const explicitDefenseLock = /não poderá.{0,70}(reduzir dano|ficar invulnerável|se tornar invulnerável)|incapaz.{0,50}(reduzir dano|invulnerável)|cannot.{0,70}(reduce damage|become invulnerable)|ignore todos os efeitos defensivos|ignorar todos os efeitos defensivos/i.test(providerText) ||
+        /defense_lock|damage_reduction_suppression|invulnerability_suppression/.test(norm(pe.type));
+      if (needsDamageAmp && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
+          !hasPiercing(consumer) && isSlowClass(consumer)) {
+        add(consumer, provider, "defense_window_followup", { evidence: damageNeed[0].evidence }, pe,
+          "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
+          ["Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
+           "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."]);
+      }
+
+      const consumerText = ce.map(effectText).join(" ");
+      const consumerNeedsCountered = /counterad|countered|refletid|reflected/i.test(consumerText) &&
+        /se|quando|if|when|após|after/i.test(consumerText);
+      const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
+        !/counter_immunity|ignore_counter|uncounterable|unreflectable/i.test(norm(pe.type));
+      if (consumerNeedsCountered && providerCounterReflect && (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
+        add(consumer, provider, "counter_reflection_payoff", { evidence: ce.find((e) => /counterad|countered|refletid|reflected/i.test(effectText(e)))?.evidence || consumer.description_raw }, pe,
+          "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+          ["Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
+           "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita."]);
+      }
+
+      const consumerSelfRisk = ce.filter((e) => /self_damage|self_affliction|life_cost|health_cost|self_stun/i.test(norm(e.type)) ||
+        (/self/i.test(norm(e.target)) && /self.{0,30}(damage|affliction|stun)|recebe.{0,20}dano/i.test(effectText(e))));
+      const providerCleanse = /effect_removal|affliction_removal|negative_effect_removal|conditional_effect_removal|cleanse/i.test(norm(pe.type)) &&
+        /remov|remove|limpa|cleanse/i.test(providerText);
+      if (consumerSelfRisk.length && providerCleanse && isExplicitAlly(pe)) {
+        add(consumer, provider, "cleanse_support", { evidence: consumerSelfRisk[0].evidence }, pe,
+          "A consumidora documenta risco/efeito negativo próprio e a provedora remove efeitos nocivos de aliado/equipe.",
+          ["Confirmar se a remoção alcança o efeito específico; remoção de Affliction não remove stun, marca ou outros efeitos por inferência.",
+           "Não considerar remoção aplicada a inimigo como limpeza de aliado."]);
+      }
+
+      const consumerCooldown = Number(consumer.cooldown);
+      const providerCooldownSupport = /cooldown_reduction|cooldown_reset|team_cooldown_reduction|cooldown_removal/i.test(norm(pe.type)) &&
+        isExplicitAlly(pe);
+      if (Number.isFinite(consumerCooldown) && consumerCooldown > 0 && providerCooldownSupport) {
+        add(consumer, provider, "cooldown_support", { evidence: consumer.description_raw }, pe,
+          "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
+          ["Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
+           "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."]);
+      }
+
+      const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
+      const providerSkillSuppression = /mechanic_suppression|effect_suppression|conditional_effect_suppression|offensive_skill_removal|ability_replacement|effect_termination|skill_cancellation|delayed_skill_termination/i.test(norm(pe.type));
+      if (consumerReactive && providerSkillSuppression && isExplicitEnemy(pe)) {
+        add(consumer, provider, "enemy_skill_interference", { evidence: consumer.description_raw }, pe,
+          "A consumidora reage ao uso de nova habilidade ofensiva pelo inimigo; a provedora interfere, suprime, termina, cancela ou substitui habilidades inimigas.",
+          ["Classificado como interação potencial de conflito/contrajogo, não como sinergia positiva automática.",
+           "A supressão pode impedir o gatilho da consumidora; validar a ordem de resolução e o efeito exato."]);
       }
       if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe)) {
         add(consumer, provider, "resource_support", { evidence: costNeed[0]?.evidence || consumer.description_raw }, pe,
