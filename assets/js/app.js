@@ -627,7 +627,7 @@ function candidateInteractionMatches(profiles) {
       ) || /(?:receberá|recebe|receber|recebem).{0,35}(?:dano adicional|mais dano)|(?:take|receives).{0,35}additional damage/i.test(description);
       const costIncreaseSignal = consumerEffects.find((effect) =>
         effectTypeIncludes(effect, ["cost_increase", "cost_escalation", "conditional_cost_increase"]) &&
-        !/(enemy|inimig)/i.test(String(effect.target || ""))
+        /^(self|self_ability|self_abilities|self_all_abilities)$/i.test(String(effect.target || ""))
       );
       const needsResourceSupport = Boolean(costIncreaseSignal) ||
         /(?:essa habilidade|esta habilidade|suas habilidades|as habilidades de (?:\w+)).{0,100}(?:custará|custara|custam|custarão|custa|custam|costs?|cost).{0,70}(?:adicional|a mais|extra|increased|more)/i.test(description);
