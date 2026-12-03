@@ -58,6 +58,15 @@ assert.equal(graph.summary.relation_counts.defense_disruption || 0, 0,
 assert.ok((graph.summary.relation_counts.defense_window_followup || 0) < 3697,
   "A revisão deve reduzir os 3.697 candidatos amplos de disrupção defensiva.");
 
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "defense_window_followup" &&
+  item.consumer_ability_id === "aburame-shino-s--insect-swarm-1"), false,
+  "Consumidora que já impede o uso de habilidades defensivas não precisa de outra janela de bloqueio defensivo.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "defense_window_followup" &&
+  item.consumer_ability_id === "konan-of-the-rain-s--explosive-papers-barrage-3"), false,
+  "Consumidora que já atordoa todas as habilidades do alvo não deve ser cruzada como se precisasse de nova supressão defensiva.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "defense_window_followup")) {
   const consumer = abilityById.get(candidate.consumer_ability_id);
   const provider = abilityById.get(candidate.provider_ability_id);
