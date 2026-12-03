@@ -4810,37 +4810,79 @@
       "ability_name": "Painful Sky Leg",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
+          "type": "damage_and_all_skill_stun",
+          "target": "as specified in official description",
           "evidence": "Tsunade aplica um chute descendente com sua força insana, <Damage>causando 35 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> suas <Classes>habilidades<Classes> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "duration": "por 1 turno",
           "limitations": [
-            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Atordoa as habilidades do inimigo escolhido por 1 turno; pode preparar o bônus de Konan se for o mesmo alvo."
+      "review_notes": "Causa 35 de dano e atordoa todas as habilidades do alvo por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "tsunade--revitalizing-heal-2",
       "character_variant_id": "tsunade",
       "ability_name": "Revitalizing Heal",
-      "effects": []
+      "effects": [
+        {
+          "type": "target_dependent_healing_or_self_cleanse_and_affliction_immunity",
+          "target": "as specified in official description",
+          "evidence": "Se usada <Invisible>em um aliado:<Invisible> Esse aliado irá <Defense>curar 30 de vida<Defense> por 1 turno. <br> Se usada <Invisible>na Tsunade:<Invisible> Ela irá aplicar <SkillName>'Creation Rebirth'<SkillName> em si mesma, <Effects>removendo<Effects> todas as <Classes>habilidades Affliction<Classes> dela, <Defense>curando 35 de vida<Defense> e se tornando <Improvements>imune a dano affliction<Improvements> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Se usada em aliado, cura 30 de vida por 1 turno. Se usada em Tsunade, ativa automaticamente Creation Rebirth, remove suas habilidades Affliction, cura 35 e concede imunidade a dano affliction por 1 turno. Os dois modos dependem do alvo selecionado."
     },
     {
       "ability_id": "tsunade--major-summoning-katsuyu-3",
       "character_variant_id": "tsunade",
       "ability_name": "Major Summoning: Katsuyu",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_healing_area_affliction_damage_permanent_recurring_healing_and_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Tsunade invoca a rainha das lesmas, Katsuyu, <Defense>curando<Defense> sua equipe <Defense>em 20 de vida<Defense> instantaneamente. Katsuyu também cospe ácido em todos os inimigos, <Damage>causando 20 de dano affliction<Damage> a eles. Pelo resto do jogo, Tsunade e seus alidaos irão <Defense>curar 5 de vida<Defense> e esta habilidade será substituída por <SkillName>'Tongue Tooth Sticky Acid'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca Katsuyu, cura instantaneamente toda a equipe em 20 e causa 20 de dano affliction a todos os inimigos. Pelo resto do jogo, Tsunade e aliados curam 5 de vida de forma recorrente; a habilidade é substituída por Tongue Tooth Sticky Acid."
     },
     {
       "ability_id": "tsunade--elbow-block-4",
       "character_variant_id": "tsunade",
       "ability_name": "Elbow Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Tsunade <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Tsunade por 1 turno."
     },
     {
       "ability_id": "tsunade--creation-rebirth-5",
@@ -4848,20 +4890,39 @@
       "ability_name": "Creation Rebirth",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Tsunade usa o seu chakra armazenado para <Effects>remover<Effects> todas as <Classes>habilidades Affliction ofensivas<Classes",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "automatic_self_affliction_removal_healing_and_affliction_immunity",
+          "target": "as specified in official description",
+          "evidence": "Tsunade usa o seu chakra armazenado para <Effects>remover<Effects> todas as <Classes>habilidades Affliction ofensivas<Classes> dela, c<Defense>urar 35 de vida<Defense> e se tornar <Improvements>imune a dano affliction<Improvements> por 1 turno. Essa habilidade é <Invisible>ativada automaticamente<Invisible> quando <SkillName>'Revitalizing Heal'<SkillName> é usada na Tsunade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "É ativada automaticamente quando Revitalizing Heal é usada em Tsunade. Remove todas as habilidades Affliction ofensivas de Tsunade, cura 35 e concede imunidade a dano affliction por 1 turno. Não é uma habilidade que o usuário escolhe ativar diretamente, segundo a descrição."
     },
     {
       "ability_id": "tsunade--tongue-tooth-sticky-acid-6",
       "character_variant_id": "tsunade",
       "ability_name": "Tongue Tooth Sticky Acid",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_and_team_healing",
+          "target": "as specified in official description",
+          "evidence": "Katsuyu libera uma pasta ácida de sua boca, causando 15 de dano affliction a todos os inimigos e curando 15 de vida de Tsunade e seus aliados.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Katsuyu causa 15 de dano affliction a todos os inimigos e cura Tsunade e aliados em 15 de vida. É a habilidade que substitui Major Summoning: Katsuyu."
     },
     {
       "ability_id": "sandaime-hokage--fire-dragon-flame-missile-1",
@@ -9072,46 +9133,19 @@
       "ability_name": "Armor of Venom",
       "effects": [
         {
-          "type": "skill_application",
-          "target": "enemy",
-          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
-          "amount": 1,
+          "type": "venom_mark_application_reapplication_destructible_defense_and_break_trigger",
+          "target": "as specified in official description",
           "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "limitations": []
-        },
-        {
-          "type": "destructible_defense",
-          "target": "self",
-          "amount": 15,
-          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": []
-        },
-        {
-          "type": "conditional_skill_reuse",
-          "target": "self",
-          "resource_cost": "1 chakra aleatório",
-          "condition": "durante a defesa destrutível concedida",
-          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": []
-        },
-        {
-          "type": "skill_application",
-          "target": "enemy_breaking_defense",
-          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
-          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": []
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Aplica Venom Beetle a um inimigo e concede 15 de defesa destrutível a Torune. Enquanto durar esse estado, pode ser reutilizada por 1 chakra aleatório para aplicar outro inseto. O inimigo que destruir a defesa recebe Venom Beetle."
+      "review_notes": "Aplica um Venom Beetle a um inimigo e concede 15 de defesa destrutível a Torune. Enquanto essa defesa estiver ativa, pode ser reutilizada por 1 chakra aleatório para aplicar outro Beetle a um inimigo. O inimigo que destruir a defesa também recebe um Beetle.",
+      "conditions": []
     },
     {
       "ability_id": "aburame-torune-s--jar-of-poison-2",
@@ -9119,46 +9153,19 @@
       "ability_name": "Jar of Poison",
       "effects": [
         {
-          "type": "skill_application",
-          "target": "all_enemies",
-          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
-          "amount": 1,
+          "type": "area_venom_mark_application_reapplication_destructible_defense_and_break_trigger",
+          "target": "as specified in official description",
           "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "limitations": []
-        },
-        {
-          "type": "destructible_defense",
-          "target": "self",
-          "amount": 35,
-          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": []
-        },
-        {
-          "type": "conditional_skill_reuse",
-          "target": "self",
-          "resource_cost": "2 chakras aleatórios",
-          "condition": "durante a defesa destrutível concedida",
-          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": []
-        },
-        {
-          "type": "skill_application",
-          "target": "enemy_breaking_defense",
-          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
-          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": []
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Aplica Venom Beetle a todos os inimigos e concede 35 de defesa destrutível a Torune. Enquanto durar, pode ser reutilizada por 2 chakras aleatórios. Inimigos que destruírem a defesa recebem Venom Beetle."
+      "review_notes": "Aplica um Venom Beetle a cada inimigo e concede 35 de defesa destrutível a Torune. Enquanto a defesa estiver ativa, pode ser reutilizada por 2 chakras aleatórios para aplicar outro Beetle a cada inimigo. O inimigo que destruir a defesa também recebe um Beetle.",
+      "conditions": []
     },
     {
       "ability_id": "aburame-torune-s--venom-explosion-3",
@@ -9166,22 +9173,19 @@
       "ability_name": "Venom Explosion",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "amount": "1 chakra aleatório por Venom Beetle aplicado",
-          "resource": "random_chakra",
-          "transfer_to_ally": false,
-          "condition": "alvo afetado por pelo menos um Venom Beetle",
+          "type": "per_mark_random_chakra_removal",
+          "target": "as specified in official description",
           "evidence": "Torune alveja qualquer inimigo afetado por pelo menos um <SkillName>'Venom Beetle'<SkillName>, <Effects>removendo 1 chakra aleatório<Effects> dele para cada <SkillName>'Venom Beetle'<SkillName> aplicado.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Remoção de chakra do inimigo não equivale a transferência para Yoroi ou aliados."
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Pode alvejar qualquer inimigo com ao menos um Venom Beetle e remove 1 chakra aleatório dele por inseto aplicado. A descrição não afirma transferência do recurso a Torune ou aliados."
+      "review_notes": "Pode alvejar qualquer inimigo afetado por pelo menos um Venom Beetle e remove 1 chakra aleatório dele por cada Beetle aplicado. A quantidade drenada escala com o número de marcas acumuladas.",
+      "conditions": []
     },
     {
       "ability_id": "aburame-torune-s--super-leap-4",
@@ -9190,16 +9194,18 @@
       "effects": [
         {
           "type": "invulnerability",
-          "target": "self",
-          "duration": "1 turno",
+          "target": "as specified in official description",
           "evidence": "Essa habilidade faz Aburame Torune (S) <Defense>invulnerável<Defense> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "limitations": []
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Torune (S) invulnerável por 1 turno."
+      "review_notes": "Concede invulnerabilidade a Aburame Torune (S) por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "aburame-torune-s--venom-beetle-5",
@@ -9207,19 +9213,19 @@
       "ability_name": "Venom Beetle",
       "effects": [
         {
-          "type": "damage_over_time",
-          "target": "enemy",
-          "amount": 5,
-          "damage_type": "affliction",
-          "duration": "permanente",
+          "type": "permanent_affliction_damage_over_time",
+          "target": "as specified in official description",
           "evidence": "Essa habilidade <Damage>causa 5 de dano affliction<Damage> permanentemente.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "limitations": []
+          "limitations": [
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+          ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 5 de dano affliction permanentemente, conforme a descrição."
+      "review_notes": "Cada Venom Beetle causa 5 de dano affliction permanentemente ao alvo. O texto não especifica limite de acúmulo nem condição de remoção.",
+      "conditions": []
     },
     {
       "ability_id": "yamanaka-fu-s--tanto-slash-1",
@@ -24348,19 +24354,19 @@
       "ability_name": "Demonic Melody",
       "effects": [
         {
-          "type": "area_affliction_damage_reactive_life_steal_and_doki_ghost_upgrade",
+          "type": "area_affliction_damage_reactive_life_steal_and_named_skill_upgrade",
           "target": "as specified in official description",
           "evidence": "Tayuya <Damage>causa 5 de dano affliction<Damage> a todos os inimigos por 3 turnos. Durante esse tempo, se eles usarem uma nova <Classes>habilidade ofensiva que cause dano<Classes>, Tayuya irá <Damage>roubar 5 de vida<Damage> deles. Nos próximos 3 turnos, <SkillName>'Doki Ghost'<SkillName> será <Improvements>aprimorada<Improvements>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
           ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Aplica 5 de dano affliction a todos os inimigos por 3 turnos. Durante esse período, se usarem nova habilidade ofensiva que cause dano, Tayuya rouba 5 de vida deles. Também aprimora Doki Ghost nos próximos 3 turnos. Sinergia explícita entre pressão global e roubo de vida reativo, além de preparar a habilidade de dano/roubo."
+      "review_notes": "Aplica 5 de dano affliction a todos os inimigos por 3 turnos. Durante esse período, se usarem nova habilidade ofensiva que cause dano, Tayuya rouba 5 de vida deles. Nos próximos 3 turnos, Doki Ghost é aprimorada."
     },
     {
       "ability_id": "edo-tensei-tayuya-s--doki-ghost-2",
@@ -24374,13 +24380,13 @@
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
           ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Causa 20 de dano affliction a um inimigo. Quando aprimorada por Demonic Melody, rouba 20 de vida e 1 chakra Ninjutsu ou Bloodline. A habilidade transforma-se de dano affliction em dano com roubo de vida e chakra."
+      "review_notes": "Causa 20 de dano affliction a um inimigo. Quando aprimorada por Demonic Melody, rouba 20 de vida e 1 chakra Ninjutsu ou Bloodline."
     },
     {
       "ability_id": "edo-tensei-tayuya-s--summoning-doki-demons-3",
@@ -24394,13 +24400,13 @@
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
           ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Por 1 turno, countera a primeira habilidade ofensiva que cause dano usada em Tayuya ou aliado. Se bem-sucedido, o atacante recebe 5 de dano e suas habilidades ofensivas são atordoadas por 1 turno. É invisível; o gatilho é limitado a habilidade ofensiva que cause dano."
+      "review_notes": "Por 1 turno, countera a primeira habilidade ofensiva que cause dano usada em Tayuya ou aliado. Se bem-sucedido, o atacante recebe 5 de dano e suas habilidades ofensivas são atordoadas por 1 turno. É invisível."
     },
     {
       "ability_id": "edo-tensei-tayuya-s--tayuya-chakra-unseal-4",
@@ -24414,7 +24420,7 @@
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+            "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
           ]
         }
       ],
@@ -26560,9 +26566,14 @@
       "tsuchi-kin--illusion-bell-needles-1",
       "tsuchi-kin--needle-and-bell-trap-2",
       "tsuchi-kin--unnerving-bells-3",
-      "tsuchi-kin--sharp-analysis-4"
+      "tsuchi-kin--sharp-analysis-4",
+      "tsunade--revitalizing-heal-2",
+      "tsunade--major-summoning-katsuyu-3",
+      "tsunade--elbow-block-4",
+      "tsunade--creation-rebirth-5",
+      "tsunade--tongue-tooth-sticky-acid-6"
     ],
-    "reviewed_count": 930,
+    "reviewed_count": 935,
     "reviewed_at": "2026-12-03"
   }
 }
