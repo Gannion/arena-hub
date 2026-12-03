@@ -58,7 +58,8 @@ assert.equal(externalAbilityReplacements.length, 1,
   "Somente uma substituição revisada deve atingir diretamente todas as habilidades do inimigo counterado.");
 assert.equal(externalAbilityReplacements[0].ability_id, "yamanaka-fu-s--mind-puppet-switch-3");
 const allEffectTerminations = interpretations.flatMap((item) =>
-  (item.effects || []).filter((effect) => effect.type === "effect_termination")
+  [...(item.effects || []), ...(item.conditions || [])]
+    .filter((effect) => effect.type === "effect_termination")
     .map((effect) => ({ ability_id: item.ability_id, ...effect })));
 assert.equal(allEffectTerminations.length, 20, "A varredura deve manter 20 registros de término de efeito na versão auditada.");
 const namedEnemySkillTerminations = allEffectTerminations.filter((item) =>
