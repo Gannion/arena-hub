@@ -152,10 +152,11 @@ Esses casos não são descartados: permanecem no índice de 27 operações e pod
 - 56 conflitos de cura e 52 de defesa destrutível causados pelo campo global de Hanzo.
 - 4 conflitos de lockout de Kushina; 2 follow-ups e 2 conflitos de gatilho para Dust Implode.
 
-**Trabalho de cruzamento ainda pendente:**
-- `enemy_effect_suppression_or_reversal`: identificar consumidores que dependem explicitamente de efeitos não-danosos ou benéficos; não tratar supressão de efeito como cancelamento da habilidade.
-- `enemy_healing_suppression`: cruzar Pakura com efeitos de cura do lado inimigo; não gerar pares genéricos com qualquer habilidade de dano.
-- `chakra_removal_protection`: avaliar a proteção de Kisame Body Double contra remoção/roubo de chakra e quais estratégias aliadas dependem desse recurso.
-- Validar em partidas controladas a ordem de resolução dos gatilhos reativos diante de atraso, counter, substituição e terminação.
+**Validação final ainda pendente em partidas controladas:**
+- White Rage, Mind Puppet Switch e Toad Oil Projectile: confirmar se os gatilhos reativos são registrados no uso, no counter, na substituição ou na resolução final.
+- Kushina: confirmar se efeitos de dano persistente já aplicados continuam durante a invulnerabilidade de 2 turnos.
+- Dust Implode: confirmar exatamente quais habilidades/defesas ativas são removidas e por quanto tempo.
+- Contaminated Battlefield: confirmar em partida que a supressão global também bloqueia cura e ganho de defesa destrutível dos aliados.
+- Os utilitários de supressão de efeitos, cura inimiga e proteção contra roubo de chakra foram revisados; permanecem sem pares específicos enquanto não houver consumidor textual explícito.
 
 Manter `ability_replacement` e `ability_unlock` internos ao kit, salvo o caso explícito de Mind Puppet Switch. Toda relação candidata deve conter alvo, classe, gatilho, duração e ressalva, e continuar não confirmada até revisão de par.
