@@ -176,6 +176,7 @@ A validação integral mais recente foi concluída com sucesso no GitHub Actions
 
 - As janelas defensivas foram reconciliadas em 96 pares: 89 follow-ups positivos candidatos, 3 conflitos de gatilho de Universal Pull e 4 conflitos condicionais de cura.
 - O payoff de Chojuro (S) foi reduzido a 27 pares após excluir sete provedores com destinatário fixo incompatível. Os 27 permanecem condicionais e agora registram alvo, interseção de classe e concorrência entre counters.
+- A reflexão foi auditada separadamente: não há consumidor com payoff explícito por inimigo refletido; os 17 registros de imunidade a counter/reflexão protegem a própria habilidade e não são provedores de sinergia externa.
 - Os 20 pares de imunidade cobrem custos Affliction de 10 consumidoras com Kankuro (S) e Dodai (S). Chakra Transfer foi normalizada como efeito misto: Karin paga o custo, enquanto o aliado recebe a cura.
 - O ramo aliado de Chakra Transfer foi preservado de forma restrita: seus 14 pares de cura pós-custo voltaram a ser reconhecidos, sem habilitar globalmente todos os efeitos mistos como provedores aliados.
 - Os 13 pares de setup por cooldown distinguem aumento, paralisação, cooldown de habilidade específica e gatilhos condicionais.
