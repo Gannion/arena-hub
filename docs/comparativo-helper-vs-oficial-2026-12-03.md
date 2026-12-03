@@ -271,6 +271,15 @@ O usuário também esclareceu que os demais nomes da lista preliminar de candida
 
 O arquivo estruturado de mapeamento e validação é data/importacao-helper/mapeamento-aliases.json.
 
+## Resolução adicional: Tobi e Roshi
+
+A assinatura de habilidades do registro histórico `Tobi` do Helper corresponde com alta confiança a `Tobi (S)`: ambos incluem `Kamui` e `Hidden Izanagi`. Já `Shinobi War Tobi (S)` possui um conjunto distinto, incluindo `Demonic Chakra Chains`, `Demonic Statue of the Outer Path` e `Six Paths Connection`. Assim, o mapeamento foi atualizado para:
+
+- Helper `Tobi` → oficial `Tobi (S)`
+- `Shinobi War Tobi (S)` → registro oficial distinto, sem correspondência identificada no snapshot histórico do Helper.
+
+**Roshi permanece como divergência de coleta:** o usuário confirma sua presença na pool oficial, mas o snapshot do endpoint público consultado em 03/12/2026 não contém a entrada. Essa confirmação foi preservada em `data/importacao-oficial/validacoes-usuario.json`; não será descartada nem inserida silenciosamente no catálogo bruto. A próxima investigação deve verificar se a interface do jogo carrega esse personagem por outra fonte ou se o endpoint de seleção está incompleto.
+
 ## Limitações importantes
 
 1. O arquivo do Helper é histórico e não representa necessariamente a versão atualmente hospedada em `na-helper.vercel.app`.
