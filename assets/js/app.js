@@ -6,6 +6,7 @@ let missions = [];
 let sources = [];
 let synergyRules = [];
 let abilitySignalRecords = [];
+let abilityInterpretations = [];
 let activeMissionSection = "character";
 const COLLECTION_STORAGE_KEY = "arenaHub.collection.v1";
 let unlockedCharacterIds = new Set();
@@ -26,7 +27,7 @@ async function loadData() {
   status.textContent = "Carregando base de dados…";
 
   try {
-    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades"];
+    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades"];
     const responses = await Promise.all(files.map((name) => fetch("./data/" + name + ".json")));
     const failed = responses.find((response) => !response.ok);
     if (failed) throw new Error("Falha ao carregar um dos arquivos de dados.");
@@ -38,6 +39,7 @@ async function loadData() {
     sources = Array.isArray(datasets[3].records) ? datasets[3].records : [];
     synergyRules = Array.isArray(datasets[4].rules) ? datasets[4].rules : [];
     abilitySignalRecords = Array.isArray(datasets[5].records) ? datasets[5].records : [];
+    abilityInterpretations = Array.isArray(datasets[6].records) ? datasets[6].records : [];
 
     status.textContent = "Base carregada · " + characters.length + " personagens · " +
       abilities.length + " habilidades · " + missions.length + " missões";
@@ -433,6 +435,10 @@ function renderSuggestions() {
   });
 }
 
+function interpretationFor(abilityId) {
+  return abilityInterpretations.find((record) => record.ability_id === abilityId) || null;
+}
+
 function semanticSynergyMatches(profiles) {
   const matches = [];
   synergyRules.forEach((rule) => {
@@ -444,21 +450,26 @@ function semanticSynergyMatches(profiles) {
     const providerHits = [];
     providers.forEach((profile) => {
       profile.skills.forEach((ability) => {
-        const description = ability.description_raw || "";
-        let compatible = false;
-        if (rule.provider_match.kind === "enemy_stun") {
-          compatible = /\b(?:atordoa|atordoando|atordoar|atordoado|atordoadas|atordoados|atordoará)\b/i.test(description);
-        } else if (rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction") {
-          const grantsToAlly = /(?:o aliado escolhido|esse aliado|qualquer aliado)[\s\S]{0,220}(?:ganha|ganhará|ganhar|recebe|receberá)[\s\S]{0,60}chakra/i.test(description) ||
-            /aliado ou inimigo[\s\S]{0,120}concedendo[\s\S]{0,40}chakra[\s\S]{0,40}ao alvo/i.test(description) ||
-            /qualquer aliado que tiver seu chakra removido\/roubado ganhará[\s\S]{0,40}chakra|aliado ou inimigo[\s\S]{0,120}concedendo[\s\S]{0,40}chakra[\s\S]{0,40}ao alvo/i.test(description);
-          const reducesAllyCost = /aliad[\s\S]{0,180}(?:usar|usarem|for usada|receber)[\s\S]{0,160}(?:custo|custar|custarão|custará)[\s\S]{0,100}(?:menos|reduz|diminu)/i.test(description);
-          compatible = grantsToAlly || reducesAllyCost;
-        }
-        if (compatible) providerHits.push({
-          character: profile.character.variant_name || profile.character.base_name,
-          characterId: profile.character.id,
-          ability
+        const interpretation = interpretationFor(ability.id);
+        (interpretation?.effects || []).forEach((effect) => {
+          let compatible = false;
+          if (rule.provider_match.kind === "enemy_stun") {
+            compatible = effect.type === "stun" &&
+              ["enemy", "all_enemies", "conditional_enemy"].includes(effect.target);
+          } else if (rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction") {
+            const suppliesAlly = effect.type === "chakra_gain" &&
+              ["ally", "selected_ally", "selected_target"].includes(effect.target);
+            const reducesAllyCost = effect.type === "cost_reduction" &&
+              ["ally", "ally_or_team"].includes(effect.target);
+            compatible = suppliesAlly || reducesAllyCost;
+          }
+          if (compatible) providerHits.push({
+            character: profile.character.variant_name || profile.character.base_name,
+            characterId: profile.character.id,
+            ability,
+            effect,
+            interpretation
+          });
         });
       });
     });
@@ -476,7 +487,11 @@ function semanticSynergyMarkup(profiles) {
     const providerMarkup = providerHits.length
       ? '<ul>' + providerHits.map((hit) => '<li><b>' + escapeHtml(hit.character) + ' — ' +
         escapeHtml(hit.ability.name) + '</b><p class="meta">' + escapeHtml(hit.ability.description_raw || "") +
-        '</p></li>').join("") + '</ul>'
+        '</p><p class="meta">Leitura candidata: ' + escapeHtml(hit.effect.type) + ' · Destinatário/alvo: ' + escapeHtml(hit.effect.target) +
+        (hit.effect.duration ? ' · Duração: ' + escapeHtml(hit.effect.duration) : '') +
+        (hit.effect.trigger ? ' · Gatilho: ' + escapeHtml(hit.effect.trigger) : '') +
+        (hit.effect.limitations?.length ? ' · Limitações: ' + escapeHtml(hit.effect.limitations.join("; ")) : '') +
+        ' · Revisão: ' + escapeHtml(hit.effect.review_status || 'heurística; revisar') + '</p></li>').join("") + '</ul>'
       : '<p class="meta">Nenhum provedor compatível foi identificado entre os outros dois personagens desta equipe. A habilidade do próprio personagem pode oferecer suporte interno.</p>';
     let internalNote = "";
     if (rule.id === "minato-flying-thunder-god-resource-loop") {
