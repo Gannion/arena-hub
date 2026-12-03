@@ -492,6 +492,10 @@ assert.equal(ameyuriFreezePayoffs.some((item) => item.provider_ability_id === "s
 const ameyuriConditionalPayoffs = graph.candidates.filter((item) =>
   item.relation === "enemy_cooldown_setup" &&
   item.consumer_ability_id === "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1");
+assert.ok(ameyuriConditionalPayoffs.some((item) => item.provider_ability_id === "kidoumaru--summoning-kyodaigumo-2"),
+  "Aumento do cooldown da habilidade nova usada pelo inimigo deve ser reconhecido mesmo em evidência com alvo mixed.");
+assert.equal(ameyuriConditionalPayoffs.some((item) => item.provider_ability_id === "kidoumaru--spider-web-3"), false,
+  "Penalidade de cooldown da própria Spider Web não é aumento de cooldown inimigo.");
 assert.ok(ameyuriConditionalPayoffs.some((item) => item.provider_ability_id === "karatachi-yagura--bloodshed-2"),
   "Cooldown adicional condicional sobre inimigos também é um aumento de cooldown elegível.");
 assert.ok(ameyuriConditionalPayoffs.length >= 8,
