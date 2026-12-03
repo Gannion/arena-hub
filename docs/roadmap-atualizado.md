@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 480 habilidades revisadas manualmente (46,56%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 492 habilidades revisadas manualmente (47,72%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 480 habilidades revisadas manualmente (46,56%), distribuídas por 108/229 variantes.
-- 1.352 efeitos e condições estruturados identificados; 1.195 revisados manualmente e 157 ainda não revisados.
+- 492 habilidades revisadas manualmente (47,72%), distribuídas por 108/229 variantes.
+- 1.362 efeitos e condições estruturados identificados; 1.207 revisados manualmente e 155 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -125,3 +125,8 @@ Foram concluídos os kits de Darui (S), Deidara (S) e Dodai (S). A revisão cobr
 ### Lote de revisão — 03/12/2026 (continuação 6)
 
 Foram concluídos os kits de Drunken Lee, Edo Tensei Ameyuri (S) e Edo Tensei Chiyo (S). A análise registrou ataque que escala permanentemente e cura por gatilho ofensivo, supressão de dano e counter invisível de Drunken Lee; sinergias internas de Ameyuri entre cooldown aumentado/paralisado e dano bônus; e controle condicional, dano aleatório e imunidade a habilidades ofensivas de Edo Tensei Chiyo. A cobertura chegou a 480/1.031 habilidades (46,56%), distribuídas por 114/229 variantes, com 91 variantes completas. A camada contém 1.352 efeitos/condições, dos quais 1.195 revisados manualmente e 157 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 7)
+
+Foram concluídos os kits de Edo Tensei Chukichi (S), Edo Tensei Deidara (S) e Edo Tensei Fuu (S). Foram documentados os efeitos persistentes e aleatórios de Frozen Veil, a interação de Chakra Tracing com Soundless Execution, a preparação mútua das bombas de Deidara e a escala de Katsu, além da marca/armadilha invisível; no kit de Fuu, foram interpretados o dano escalonado, bloqueio de defesas e cópia contextual da última habilidade. A cobertura chegou a 492/1.031 habilidades (47,72%), distribuídas por 117/229 variantes, com 94 variantes completas. A camada contém 1.362 efeitos/condições, dos quais 1.207 revisados manualmente e 155 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
