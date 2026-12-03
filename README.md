@@ -13,6 +13,8 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 - `data/fontes.json`: fontes e evidências dos registros.
 - `data/schemas/`: contratos JSON para validar cada conjunto de dados.
 - `docs/modelo-de-dados.md`: modelo de dados e princípios de evidência.
+- `scripts/coletar-dados-oficiais.mjs`: coleta pública de personagens, habilidades e missões do próprio jogo para staging.
+- `docs/coleta-dados-oficiais.md`: instruções, limites e checklist de validação da coleta.
 
 ## Princípios de dados
 
@@ -30,7 +32,7 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 
 A enciclopédia já carrega os quatro conjuntos JSON, oferece busca por nome/variante/vila, filtro por status e ficha expansível. A ficha consulta habilidades e missões pelo ID da variante e exibe as fontes associadas.
 
-A investigação do Naruto Helper identificou um snapshot histórico de 2022 com 313 personagens e 1.453 habilidades, mas ele não será importado como base atual. A importação em massa aguarda acesso verificável aos dados atuais do Helper. Consulte `docs/importacao-naruto-helper.md`.
+A investigação identificou um caminho melhor: o catálogo oficial do jogo é disponibilizado pelo endpoint público `/api/selection-catalog`, e as missões estão presentes nos bundles públicos do cliente. Foi criado um coletor inicial que salva os dados em `data/importacao-oficial/`, sem sobrescrever a base canônica. A execução contra o site atual e a validação dos snapshots ainda estão pendentes. Consulte `docs/coleta-dados-oficiais.md`. O snapshot histórico do Naruto Helper de 2022 permanece descartado como base atual; detalhes em `docs/importacao-naruto-helper.md`.
 
 O cadastro de habilidades ainda está vazio intencionalmente. As missões têm registros-piloto documentados, com requisitos pendentes quando não foram publicados. Os módulos Missões, Minha coleção e Montador permanecem desativados até que seus fluxos estejam implementados e testados.
 
