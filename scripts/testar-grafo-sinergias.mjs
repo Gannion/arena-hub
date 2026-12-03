@@ -236,6 +236,12 @@ assert.equal(graph.candidates.some((item) =>
   item.provider_ability_id === "sai-s--great-beast-painting-snake-2"), false,
   "Atordoamento restrito a Physical/Chakra não deve ser tratado como bloqueio total de qualquer habilidade ofensiva.");
 
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "defense_window_followup_trigger_conflict" &&
+  item.consumer_ability_id === "deva-path-pein-s--universal-pull-3" &&
+  item.provider_ability_id === "edo-tensei-fuu-s--scale-powder-blinding-attack-3"), false,
+  "Atordoamento que só ocorre no turno seguinte não bloqueia o gatilho reativo durante a janela defensiva atual.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "defense_window_followup")) {
   const consumer = abilityById.get(candidate.consumer_ability_id);
   const provider = abilityById.get(candidate.provider_ability_id);
