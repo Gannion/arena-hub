@@ -17305,7 +17305,21 @@
       "ability_id": "edo-tensei-haku-s--silent-piercing-murder-1",
       "character_variant_id": "edo-tensei-haku-s",
       "ability_name": "Silent Piercing Murder",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_delayed_damage_and_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Haku <Damage>causa 20 de dano perfurante<Damage> a um inimigo. No próximo turno, esse inimigo irá <Damage>receber 10 de dano perfurante<Damage>. Por 1 turno, ele irá <Effects>perder 1 chakra Bloodline ou Ninjutsu<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e prepara mais 10 de dano perfurante no turno seguinte; também remove 1 chakra Bloodline ou Ninjutsu do alvo por 1 turno. O tipo de chakra removido é limitado aos dois indicados."
     },
     {
       "ability_id": "edo-tensei-haku-s--cristal-ice-mirrors-execution-2",
@@ -17313,14 +17327,19 @@
       "ability_name": "Cristal Ice Mirrors Execution",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "ela será refletida em outro inimigo aleatório. Se nenhuma habilidade for refletida, Haku roubará 1 chakra do tipo Bloodline desse inimigo.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "damage_conditional_reflection_or_chakra_steal",
+          "target": "as specified in official description",
+          "evidence": "Haku causa 20 de dano a um inimigo. Por 1 turno, se esse inimigo usar uma nova habilidade ofensiva que não seja do tipo Mental, ela será refletida em outro inimigo aleatório. Se nenhuma habilidade for refletida, Haku roubará 1 chakra do tipo Bloodline desse inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano. Se o alvo usar nova habilidade ofensiva não Mental por 1 turno, ela é refletida em outro inimigo aleatório. Se nenhuma habilidade for refletida, Haku rouba 1 chakra Bloodline do alvo. A drenagem é alternativa à reflexão, conforme condição textual."
     },
     {
       "ability_id": "edo-tensei-haku-s--low-temperature-enhancement-3",
@@ -17328,20 +17347,39 @@
       "ability_name": "Low Temperature Enhancement",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "or 2 turnos. Nos próximos 2 turnos, ele irá <Improvements>causar 5 de dano adicional<Improvements> e <Effects>ganhar 1 chakra aleatório<Effects> a cada turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "destructible_defense_damage_bonus_and_chakra_gain",
+          "target": "as specified in official description",
+          "evidence": "Haku <Defense>concede a si mesmo 15 de defesa destrutível<Defense> por 2 turnos. Nos próximos 2 turnos, ele irá <Improvements>causar 5 de dano adicional<Improvements> e <Effects>ganhar 1 chakra aleatório<Effects> a cada turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 15 de defesa destrutível por 2 turnos. Nos próximos 2 turnos, Haku causa +5 dano e ganha 1 chakra aleatório a cada turno. É uma preparação defensiva e de economia de recurso com duração alinhada."
     },
     {
       "ability_id": "edo-tensei-haku-s--et-haku-block-4",
       "character_variant_id": "edo-tensei-haku-s",
       "ability_name": "ET Haku Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Haku (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Haku (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-zabuza-s--demon-shroud-1",
@@ -17474,7 +17512,21 @@
       "ability_id": "edo-tensei-jinin-s--silent-killing-axe-1",
       "character_variant_id": "edo-tensei-jinin-s",
       "ability_name": "Silent Killing Axe",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_mark_and_defense_lock",
+          "target": "as specified in official description",
+          "evidence": "ET Jinin causa 20 de dano perfurante a um inimigo e o marca por 2 turnos. Enquanto marcado, esse inimigo não poderá reduzir dano ou se tornar invulnerável. Se o alvo estiver marcado por 'Silent Killing Hammer', sua duração será estendida em 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e marca o alvo por 2 turnos, impedindo redução de dano e invulnerabilidade. Se o alvo já estiver marcado por Silent Killing Hammer, estende a duração dessa marca em 1 turno. Sinergia direta com o Hammer e com Axe & Hammer Smash."
     },
     {
       "ability_id": "edo-tensei-jinin-s--silent-killing-hammer-2",
@@ -17482,16 +17534,19 @@
       "ability_name": "Silent Killing Hammer",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ET Jinin causa 20 de dano a um inimigo, atordoa suas habilidades não mentais e o marca por 1 turno. Enquanto marcado, ele receberá 5 de dano não-af",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais e o marca por 1 turno",
-          "conditional": false
+          "type": "damage_stun_mark_and_non_affliction_damage_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "ET Jinin causa 20 de dano a um inimigo, atordoa suas habilidades não mentais e o marca por 1 turno. Enquanto marcado, ele receberá 5 de dano não-affliction adicional. Se o alvo estiver marcado por 'Silent Killing Axe', sua duração será estendida em 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano, atordoa habilidades não mentais e marca o alvo por 1 turno; enquanto marcado, recebe +5 dano não-affliction. Se já estiver marcado por Silent Killing Axe, estende a duração dessa marca em 1 turno. Prepara o bônus de Axe & Hammer Smash."
     },
     {
       "ability_id": "edo-tensei-jinin-s--axe-hammer-smash-3",
@@ -17499,22 +17554,39 @@
       "ability_name": "Axe & Hammer Smash",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "adicional não affliction. Se estiver marcado por ambos, esta habilidade causará 10 de dano extra e atordoará o inimigo por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade causará 10 de dano extra e atordoará o inimigo por 1 tu",
-          "conditional": true
+          "type": "conditional_mark_consumption_defense_destruction_damage_conversion_and_stun",
+          "target": "as specified in official description",
+          "evidence": "ET Jinin causa 30 de dano a um inimigo. Antes de causar o dano, se o alvo estiver marcado por 'Silent Killing Axe', sua defesa destrutível será destruída. Se estiver marcado por 'Silent Killing Hammer', qualquer redução de dano será convertida em dano adicional não affliction. Se estiver marcado por ambos, esta habilidade causará 10 de dano extra e atordoará o inimigo por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano após checar as marcas: Silent Killing Axe destrói defesa destrutível antes do dano; Silent Killing Hammer converte redução de dano em dano adicional não-affliction; com ambas as marcas, Smash recebe +10 dano e atordoa por 1 turno. É o payoff explícito da combinação das duas marcas."
     },
     {
       "ability_id": "edo-tensei-jinin-s--skilled-evasion-4",
       "character_variant_id": "edo-tensei-jinin-s",
       "ability_name": "Skilled Evasion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Jinin (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Jinin (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1",
@@ -18223,7 +18295,21 @@
       "ability_id": "edo-tensei-ginkaku-s--shichiseiken-slash-1",
       "character_variant_id": "edo-tensei-ginkaku-s",
       "ability_name": "Shichiseiken Slash",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_stun_duration_amplification",
+          "target": "as specified in official description",
+          "evidence": "Ginkaku causa 20 de dano perfurante a um inimigo. Por este turno, qualquer novo efeito de atordoamento usado nesse inimigo durará 1 turno adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e prepara os efeitos de atordoamento aplicados ao alvo neste turno para durarem +1 turno. Sinergia direta com habilidades que atordoam, inclusive Silence is Golden, embora o texto diga 'novo efeito de atordoamento' e a aplicação concreta deve respeitar o timing do jogo."
     },
     {
       "ability_id": "edo-tensei-ginkaku-s--silence-is-golden-2",
@@ -18231,28 +18317,59 @@
       "ability_name": "Silence is Golden",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Ginkaku se aproxima educadamente de um inimigo, causando 10 de dano perfurante a esse inimigo e atordoando suas habilidades por 1 turno. Durante esse tempo, esse inimigo se tornará invulnerável a habilidade",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno",
-          "conditional": true
+          "type": "piercing_damage_stun_selective_immunity_and_melee_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Ginkaku se aproxima educadamente de um inimigo, causando 10 de dano perfurante a esse inimigo e atordoando suas habilidades por 1 turno. Durante esse tempo, esse inimigo se tornará invulnerável a habilidades úteis e receberá 5 de dano adicional de ataques corpo a corpo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante, atordoa as habilidades do alvo por 1 turno e, durante esse período, torna-o invulnerável a habilidades úteis e vulnerável a +5 dano de ataques corpo a corpo. A invulnerabilidade a habilidades úteis é uma proteção seletiva, não invulnerabilidade geral."
     },
     {
       "ability_id": "edo-tensei-ginkaku-s--benihisago-3",
       "character_variant_id": "edo-tensei-ginkaku-s",
       "ability_name": "Benihisago",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_random_skill_counter_and_permanent_damage_scaling",
+          "target": "as specified in official description",
+          "evidence": "Ginkaku seleciona um inimigo, escolhendo uma habilidade aleatória desse inimigo por 3 turnos. Na próxima vez que esse inimigo usar a habilidade selecionada, ele será contra-atacado e Shichiseiken Slash causará 5 de dano adicional ao inimigo contra-atacado permanentemente. A habilidade selecionada é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Escolhe uma habilidade aleatória do inimigo por 3 turnos; na próxima vez que ele a usar, contra-ataca e aumenta permanentemente em 5 o dano de Shichiseiken Slash contra esse alvo. A habilidade escolhida é invisível. Sinergia interna com Shichiseiken Slash e sua extensão de atordoamentos."
     },
     {
       "ability_id": "edo-tensei-ginkaku-s--shichiseiken-defense-4",
       "character_variant_id": "edo-tensei-ginkaku-s",
       "ability_name": "Shichiseiken Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Ginkaku (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Ginkaku (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-deidara-s--katsu-1",
@@ -21311,9 +21428,21 @@
       "edo-tensei-fuu-s--majestic-sting-1",
       "edo-tensei-fuu-s--nanabi-flying-assault-2",
       "edo-tensei-fuu-s--scale-powder-blinding-attack-3",
-      "edo-tensei-fuu-s--fuu-rinnegan-awareness-4"
+      "edo-tensei-fuu-s--fuu-rinnegan-awareness-4",
+      "edo-tensei-ginkaku-s--shichiseiken-slash-1",
+      "edo-tensei-ginkaku-s--silence-is-golden-2",
+      "edo-tensei-ginkaku-s--benihisago-3",
+      "edo-tensei-ginkaku-s--shichiseiken-defense-4",
+      "edo-tensei-haku-s--silent-piercing-murder-1",
+      "edo-tensei-haku-s--cristal-ice-mirrors-execution-2",
+      "edo-tensei-haku-s--low-temperature-enhancement-3",
+      "edo-tensei-haku-s--et-haku-block-4",
+      "edo-tensei-jinin-s--silent-killing-axe-1",
+      "edo-tensei-jinin-s--silent-killing-hammer-2",
+      "edo-tensei-jinin-s--axe-hammer-smash-3",
+      "edo-tensei-jinin-s--skilled-evasion-4"
     ],
-    "reviewed_count": 492,
+    "reviewed_count": 504,
     "reviewed_at": "2026-12-03"
   }
 }
