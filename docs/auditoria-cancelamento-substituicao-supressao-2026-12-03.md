@@ -125,6 +125,11 @@ O arquivo `data/utilitarios-disrupcao-inimiga.json` registra **27 operações/pr
 
 A suíte oficial compara os 27 registros com os efeitos revisados em `data/interpretacoes-habilidades.json` e com a descrição literal da habilidade.
 
+## Campos globais e compatibilidade de cooldown
+
+- **Edo Tensei Hanzo — Contaminated Battlefield:** o campo ignora cura e suprime defesa destrutível de todos os personagens, inclusive aliados de Hanzo. O grafo registra **56 conflitos** com habilidades que curam aliados/próprio usuário e **52 conflitos** com habilidades que concedem defesa destrutível. A filtragem exclui cura aplicada ao inimigo, supressão de cura e habilidades que destroem defesa inimiga.
+- **Edo Tensei Ameyuri — Lightning Rain:** o bônus de 10 de dano exige cooldown inimigo paralisado, não simplesmente aumentado nem personagem paralisado. Foram identificados exatamente dois provedores compatíveis: Uchiha Sasuke (S) — Lightning Blade e Flying Corrupt Chidori. O conjunto de relações `enemy_cooldown_setup` contém 13 candidatos após separar aumento de cooldown de congelamento/paralisação.
+
 ## Próxima ação no motor
 
 O índice de provedores está estruturado; falta cruzar cada operação com consumidores compatíveis sem transformar utilidade genérica em sinergia inventada:
