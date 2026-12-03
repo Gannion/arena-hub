@@ -22461,20 +22461,53 @@
       "ability_name": "Hachibi Chakra Cloak",
       "effects": [
         {
-          "type": "destructible_defense_healing_over_time_and_team_damage_bonus_on_break",
-          "target": "ally_or_team",
-          "evidence": "Bee libera seu chakra de jinchuuriki, <Defense>ganhando 20 pontos de defesa destrutível<Defense>. Durante esse tempo, ele irá <Defense>recuperar 10 de vida<Defense> a cada turno. Quando for <Classes>destruída<Classes>, essa habilidade irá <SkillText>terminar<SkillText> e, por 1 turno, toda a equipe de Bee irá <Improvements>causar 5 de dano não-affliction adicional<Improvements>. Enquanto estiver ativa, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Fatal Sting'<SkillName>.",
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "amount": 20,
+          "evidence": "ganhando 20 pontos de defesa destrutível",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "self_healing_over_time",
+          "target": "self",
+          "amount": 10,
+          "trigger": "a cada turno enquanto Hachibi Chakra Cloak estiver ativa",
+          "evidence": "Durante esse tempo, ele irá <Defense>recuperar 10 de vida<Defense> a cada turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
-          ],
-          "target_resolution": "normalized_from_literal_description_and_review_notes"
+            "A cura por turno é aplicada somente a Bee; não cura aliados."
+          ]
+        },
+        {
+          "type": "team_damage_bonus_on_defense_break",
+          "target": "all_allies",
+          "amount": 5,
+          "resource": "damage",
+          "trigger": "a defesa destrutível de Hachibi Chakra Cloak ser destruída",
+          "duration": "1 turno",
+          "evidence": "Quando for <Classes>destruída<Classes>, essa habilidade irá <SkillText>terminar<SkillText> e, por 1 turno, toda a equipe de Bee irá <Improvements>causar 5 de dano não-affliction adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus de dano é da equipe inteira, mas não inclui cura para aliados."
+          ]
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "trigger": "Hachibi Chakra Cloak estiver ativa",
+          "evidence": "Enquanto estiver ativa, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Fatal Sting'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Concede 20 de defesa destrutível e cura Bee em 10 por turno enquanto ativa. Quando a defesa é destruída, a habilidade termina e toda a equipe de Bee causa +5 dano não-affliction por 1 turno. Enquanto ativa, é substituída por Fatal Sting. É uma postura defensiva com gatilho de término e bônus ofensivo de equipe."
+      "review_notes": "Efeito composto de Hachibi Chakra Cloak foi decomposto em quatro operações revisadas: Bee recebe 20 de defesa destrutível; Bee recupera 10 de vida a cada turno enquanto a habilidade está ativa; quando a defesa é destruída, toda a equipe de Bee causa 5 de dano não-Affliction adicional por 1 turno; enquanto ativa, a habilidade é substituída por Fatal Sting. A cura é exclusiva de Bee e não pode ser usada como suporte de cura a outro aliado."
     },
     {
       "ability_id": "shinobi-alliance-bee-s--bee-block-4",
@@ -28708,9 +28741,9 @@
     ],
     "reviewed_count": 1031,
     "reviewed_at": "2026-12-03",
-    "reviewed_effects_count": 1728,
+    "reviewed_effects_count": 1731,
     "reviewed_conditions_count": 5,
-    "reviewed_effects_and_conditions_count": 1733,
+    "reviewed_effects_and_conditions_count": 1736,
     "normalized_target_scopes": 590,
     "generic_targets_remaining": 0,
     "mixed_recipient_effects": 87
