@@ -291,12 +291,12 @@ async function importCollection(file) {
 }
 
 const ROLE_DEFINITIONS = [
-  { id: "damage", label: "Dano", pattern: /<Damage>[\\s\\S]*?(?:dano|damage)/i },
-  { id: "control", label: "Controle", pattern: /atordo|stun|incapaz|imped.{0,20}habilidade|silenci|cegando|cegando|roubando? \\d+ chakra|removendo? \\d+ chakra|counterad/i },
+  { id: "damage", label: "Dano", pattern: /<Damage>[\s\S]*?(?:dano|damage)/i },
+  { id: "control", label: "Controle", pattern: /atordo|stun|incapaz|imped.{0,20}habilidade|silenci|cegando|cegando|roubando? \d+ chakra|removendo? \d+ chakra|counterad/i },
   { id: "protection", label: "Proteção", pattern: /invulner|redução de dano|defesa destrutível|protegendo|proteger|counterad/i },
-  { id: "sustain", label: "Sustentação", pattern: /curando|cura(?:r)?|recupera(?:r)? \\d+ de vida|heal/i },
+  { id: "sustain", label: "Sustentação", pattern: /curando|cura(?:r)?|recupera(?:r)? \d+ de vida|heal/i },
   { id: "teamSupport", label: "Suporte à equipe", pattern: /aliad|equipe|time/i, support: true },
-  { id: "area", label: "Pressão em área", pattern: /todos os inimigos|todos inimigos|equipe inimiga|time inimigo|inimigos.{0,30}por \\d+ turnos/i }
+  { id: "area", label: "Pressão em área", pattern: /todos os inimigos|todos inimigos|equipe inimiga|time inimigo|inimigos.{0,30}por \d+ turnos/i }
 ];
 
 function profileCharacter(character) {
@@ -441,8 +441,9 @@ function renderTeamAnalysis(team) {
       const name = profile.character.variant_name || profile.character.base_name;
       const roles = coverage.filter((role) => role.count && profile.roles[role.id]);
       return '<p><b>' + escapeHtml(name) + '</b>: ' +
-        (roles.length ? roles.map((role) => escapeHtml(role.label) + ' (' +
-          escapeHtml(profile.roles[role.id].slice(0, 2).map((ability) => ability.name).join(", ")) + ')').join("; ")
+        (roles.length ? roles.map((role) => escapeHtml(role.label) + '<ul>' +
+          profile.roles[role.id].slice(0, 2).map((ability) => '<li><b>' + escapeHtml(ability.name) + '</b><br><span class="meta">' +
+            escapeHtml(ability.description_raw || "Descrição não disponível.") + '</span></li>').join("") + '</ul>').join("")
           : 'nenhuma função identificada pelos critérios atuais') + '</p>';
     }).join("") + '</div>' +
     '<div class="analysis-evidence"><strong>Interações explícitas dentro do kit</strong>' +
