@@ -398,7 +398,6 @@ function generateTeamSuggestions() {
     return;
   }
   const profiles = available.map(profileCharacter);
-  const byId = new Map(profiles.map((profile) => [profile.character.id, profile]));
   const candidates = [];
   profiles.forEach((first) => {
     let chosen = [first];
@@ -479,18 +478,19 @@ function semanticSynergyMatches(profiles) {
     providers.forEach((profile) => {
       profile.skills.forEach((ability) => {
         const interpretation = interpretationFor(ability.id);
-        (interpretation?.effects || []).forEach((effect) => {
+        reviewedEffectsFor(ability).forEach((effect) => {
           let compatible = false;
-          if (effect.review_status !== "manually_reviewed") return;
+          if (effect.review_status !== "manually_reviewed" || !effect.evidence || !ability.description_raw?.includes(effect.evidence)) return;
           if (rule.provider_match.kind === "enemy_stun") {
             compatible = effect.type === "stun" &&
               ["enemy", "all_enemies", "conditional_enemy"].includes(effect.target);
           } else if (rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction") {
             const suppliesAlly = effect.type === "chakra_gain" &&
-              ["ally", "selected_ally", "selected_target"].includes(effect.target);
+              ["ally", "selected_ally", "ally_or_team"].includes(effect.target);
             const reducesAllyCost = effect.type === "cost_reduction" &&
               ["ally", "ally_or_team"].includes(effect.target);
-            compatible = suppliesAlly || reducesAllyCost;
+            const resourceMatches = !effect.resource || effect.resource === "random_chakra" || effect.resource === rule.consumer_condition.resource;
+            compatible = (suppliesAlly || reducesAllyCost) && resourceMatches;
           }
           if (compatible) providerHits.push({
             character: profile.character.variant_name || profile.character.base_name,
@@ -524,9 +524,9 @@ function candidateInteractionMatches(profiles) {
   profiles.forEach((consumerProfile) => {
     consumerProfile.skills.forEach((consumerAbility) => {
       const description = consumerAbility.description_raw || "";
-      const lower = description.toLocaleLowerCase("en");
       const hasStunnedTargetCondition =
-        /(?:if|when|while)\\s+(?:the\\s+)?(?:enemy|target)\\s+(?:is\\s+)?stunned/i.test(description) ||
+        /(?:if|when|while)\\s+(?:(?:the|an?)\\s+)?(?:enemy|target)\\s+(?:is|remains|has been)\\s+stunned/i.test(description) ||
+        /against\\s+(?:a|an|the)\\s+stunned\\s+(?:enemy|target)/i.test(description) ||
         /(?:se|quando|enquanto)\\s+(?:o\\s+)?(?:inimigo|alvo)\\s+(?:estiver\\s+)?atordoado/i.test(description);
       const hasDamagePayoff = /(?:additional damage|dano adicional|caus(?:e|a|ará)\\s+\\d+\\s+(?:de\\s+)?dano)/i.test(description);
       const interpretation = interpretationFor(consumerAbility.id);
@@ -607,7 +607,12 @@ function candidateInteractionMarkup(profiles) {
       escapeHtml(match.consumer.variant_name || match.consumer.base_name) + ' — ' +
       escapeHtml(match.consumerAbility.name) + '</b><p class="meta">Relação candidata: ' +
       escapeHtml(match.relation) + '. ' + escapeHtml(match.reason) + '</p><p class="meta">Evidência do parceiro: ' +
-      escapeHtml(match.effect.evidence) + '</p><p class="meta">Descrição da habilidade beneficiada: ' +
+      escapeHtml(match.effect.evidence) + '</p>' +
+      (match.effect.trigger ? '<p class="meta">Gatilho: ' + escapeHtml(match.effect.trigger) + '</p>' : '') +
+      (match.effect.scope ? '<p class="meta">Escopo: ' + escapeHtml(match.effect.scope) + '</p>' : '') +
+      (match.effect.duration ? '<p class="meta">Duração: ' + escapeHtml(match.effect.duration) + '</p>' : '') +
+      (match.effect.limitations?.length ? '<p class="meta">Limitações: ' + escapeHtml(match.effect.limitations.join("; ")) + '</p>' : '') +
+      '<p class="meta">Descrição da habilidade beneficiada: ' +
       escapeHtml(match.consumerAbility.description_raw || "") + '</p></li>').join("") +
     '</ul></section>';
 }
