@@ -1,4 +1,5 @@
 name: Coletar dados oficiais do jogo
+# Semantic graph generation and regression checks run before refreshing official snapshots.
 
 on:
   push:
