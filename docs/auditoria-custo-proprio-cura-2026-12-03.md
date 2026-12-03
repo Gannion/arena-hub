@@ -63,3 +63,25 @@ Resultado validado no workflow **#363**:
 - total do grafo: 2.401 relações candidatas.
 
 Os 14 pares de cura exigem que Karin escolha o personagem que sofreu o custo como destinatário da cura. Chakra Transfer não impede o custo e a própria Karin continua pagando 5 de dano Affliction.
+
+
+## Nova revisão de destinatário de cura — Hachibi Chakra Cloak — 03/12/2026
+
+A auditoria dos provedores de cura encontrou mais um falso positivo: **Hachibi Chakra Cloak**, de Shinobi Alliance Bee (S), recupera 10 de vida por turno somente para Bee. O bônus de dano não-Affliction após a destruição da defesa é aplicado à equipe, mas não é cura para aliados. O efeito composto havia sido classificado como `ally_or_team`, permitindo indevidamente que a cura própria aparecesse como provedor externo.
+
+A interpretação foi decomposta em quatro operações:
+1. Bee recebe 20 de defesa destrutível (`self`).
+2. Bee recupera 10 de vida por turno (`self`).
+3. A equipe recebe +5 de dano não-Affliction por 1 turno quando a defesa é destruída (`all_allies`).
+4. A habilidade é substituída por Fatal Sting enquanto ativa (`self_ability`).
+
+A cura própria deixou de gerar 15 pares de `protection_window`. O total atual da família é **237 pares**, com 16 provedores de cura elegíveis; Hachibi Chakra Cloak não está entre eles.
+
+**Validação:** GitHub Actions **#383** passou integralmente:
+- 1.031 habilidades revisadas;
+- 1.731 efeitos e 5 condições (1.736 efeitos/condições);
+- 589 escopos de destinatário normalizados;
+- 87 efeitos com destinatários mistos;
+- 2.218 relações candidatas;
+- 237 pares `protection_window`;
+- regressão confirma a ausência de Hachibi Chakra Cloak como provedor de cura aliada.
