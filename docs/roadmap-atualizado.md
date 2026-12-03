@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 33 habilidades revisadas manualmente; demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 65 habilidades revisadas manualmente (6,30%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 33 habilidades revisadas manualmente (3,20%).
-- 282 efeitos estruturados identificados; 241 permanecem não revisados.
+- 65 habilidades revisadas manualmente (6,30%), distribuídas por 35/229 variantes.
+- 341 efeitos estruturados identificados; 108 revisados manualmente e 233 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -84,3 +84,8 @@ A rodada adicional também revisou condições de Finishing Raikiri (Kakashi S),
 
 
 A revisão também corrigiu destinatários de efeitos de custo: Hidden Mist Technique (Zabuza), Mind Shatter (Inoichi S) e Raiton Gian (Kakuzu S) afetam recursos do inimigo; não devem ser tratados como custos adicionais do próprio ninja. Foram ainda interpretados efeitos condicionais de Lava Wall, Animal Path Summoning e Human Bullet Tank.
+
+
+### Lote de revisão — 03/12/2026 (kits completos)
+
+Foram revisadas individualmente as 14 habilidades de Uzumaki Naruto (5), Haruno Sakura (4) e Uchiha Sasuke (5). A leitura registrou, entre outros pontos, a condição de Shadow Clones para Rasengan e seu bônus no combo de Naruto; os efeitos próprios de Inner Sakura sobre dano, cura e proteção; e a distinção entre Sharingan ativo em Sasuke para habilitar Chidori e Sharingan aplicado ao inimigo para conceder bônus de dano. O total acumulado passou a 65/1.031 habilidades revisadas, em 35/229 variantes. A camada contém 341 efeitos estruturados, dos quais 108 revisados manualmente e 233 pendentes.
