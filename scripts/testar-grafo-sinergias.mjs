@@ -312,6 +312,8 @@ assert.ok(chojuroCounterCandidates.length > 0 && chojuroCounterCandidates.every(
   item.consumer_evidence.includes("Qualquer inimigo counterado") &&
   item.consumer_evidence.includes("habilidades não chakra")),
   "Candidatos de payoff de Chojuro devem preservar a descrição completa que delimita o counter e o alvo do bônus.");
+assert.equal(chojuroCounterCandidates.length, 27,
+  "A matriz de Chojuro deve manter somente os 27 provedores com destinatário potencialmente compatível após excluir sete alvos fixos incompatíveis.");
 
 assert.equal(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
@@ -352,10 +354,12 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "cou
     candidate.consumer_evidence, candidate.consumer_effect_type, candidate.consumer_effect_target,
     candidate.consumer_effect_trigger
   ].join(" ")), "Consumidora precisa explicitar condição de counter/reflexão.");
-  assert.ok(candidate.caveats.some((item) => /qualquer aliado|própria habilidade consumidora/i.test(item)),
-    "Payoff de counter deve manter explícita a dúvida sobre gatilho interno versus counter de aliado.");
-  assert.ok(candidate.caveats.some((item) => /ordem de resolução|janela do payoff/i.test(item)),
-    "Payoff de counter deve preservar a ressalva de ordem e janela temporal.");
+  assert.ok(candidate.caveats.some((item) => /Chojuro/.test(item)),
+    "Cada par de counter deve explicitar como alinhar o alvo do provedor com Chojuro.");
+  assert.ok(candidate.caveats.some((item) => /não-Chakra|não-Chakra|Physical/.test(item)),
+    "Cada par de counter deve preservar a compatibilidade de classe com a janela não-Chakra de Chojuro.");
+  assert.ok(candidate.caveats.some((item) => /disputar a mesma ação|ordem de resolução/i.test(item)),
+    "Payoff de counter deve preservar o risco de concorrência e ordem entre counters.");
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "enemy_skill_interference")) {
