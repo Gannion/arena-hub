@@ -391,6 +391,71 @@ for (const consumerId of [gaiNunchakuStyle, universalPull]) {
      "Conflito potencial de gatilho, não bloqueio absoluto de todo o dano da habilidade consumidora."]);
 }
 
+// Efeitos globais de Hanzo também atingem aliados: registrar conflitos com curas e defesa destrutível do próprio time.
+const contaminatedBattlefieldId = "edo-tensei-hanzo-s--passive-contaminated-battlefield-5";
+const contaminatedBattlefield = abilityById.get(contaminatedBattlefieldId);
+const contaminatedEffects = reviewed(contaminatedBattlefieldId);
+const globalHealingSuppression = contaminatedEffects.find((effect) => effect.type === "healing_suppression");
+const globalDefenseSuppression = contaminatedEffects.find((effect) => effect.type === "destructible_defense_suppression");
+const selfHealingExceptions = new Set([
+  "sakon--parasite-demon-technique-2",
+  "drunken-lee--unpredictable-assault-1",
+  "hachibi-bee-s--lariat-2",
+  "hachibi-bee-s--hachibi-tailed-beast-bomb-3",
+  "karatachi-yagura--isobu-tailed-beast-bomb-1",
+  "kakuzu-s--heart-steal-3",
+  "white-snake-kabuto-s--snake-coil-1",
+  "nii-yugito-s--nibi-transformation-1"
+]);
+const excludedHealingUtilityIds = new Set([
+  "shinobi-alliance-shino-s--insect-coffin-2",
+  "yakushi-kabuto-s--dead-soul-jutsu-2"
+]);
+const reviewedEffectsFor = (abilityId) => {
+  const record = interpretationById.get(abilityId);
+  return [...(record?.effects || []), ...(record?.conditions || [])]
+    .filter((effect) => effect.review_status === "manually_reviewed");
+};
+for (const ability of abilities) {
+  if (!contaminatedBattlefield || ability.character_variant_id === contaminatedBattlefield.character_variant_id) continue;
+  const effects = reviewedEffectsFor(ability.id);
+  const healingEffect = effects.find((effect) => {
+    const type = norm(effect.type || "");
+    const evidence = norm(effect.evidence || "");
+    const target = norm(effect.target || "");
+    if (/healing_suppression|healing_immunity|health_swap|health_set|health_snapshot/.test(type)) return false;
+    if (excludedHealingUtilityIds.has(ability.id)) return false;
+    if (!/healing|heal|regenerat|health_restore|life_heal|cura|curar|recuperar|restaurar/.test(type + " " + evidence)) return false;
+    const teamRecipient = /self|ally|team|mixed|marked_ally/.test(target);
+    return teamRecipient || selfHealingExceptions.has(ability.id);
+  });
+  if (healingEffect && globalHealingSuppression) {
+    add(ability, contaminatedBattlefield, "global_healing_suppression_conflict", healingEffect, globalHealingSuppression,
+      "Contaminated Battlefield ignora efeitos de cura de todos os personagens; se Hanzo estiver no mesmo time, o componente de cura desta habilidade fica indisponível.",
+      ["Conflito de composição de equipe: o campo global também afeta os aliados de Hanzo enquanto ele estiver vivo.",
+       "Somente o componente de cura é suprimido; dano, remoção de efeitos e outros componentes podem continuar resolvendo.",
+       "Curas condicionais só são afetadas quando o gatilho de cura ocorre durante a presença do campo."]);
+  }
+  const defenseGainEffect = effects.find((effect) => {
+    const type = norm(effect.type || "");
+    const evidence = norm(effect.evidence || "");
+    const target = norm(effect.target || "");
+    if (!/destructible_defense/.test(type) || /destruction|suppression|removal/.test(type)) return false;
+    const teamRecipient = /self|ally|team|mixed|marked_ally/.test(target);
+    const characterTokens = norm(ability.character_variant_id || "").split(/[-_\s]+/).filter((token) => token.length >= 4);
+    const evidenceMentionsUser = characterTokens.some((token) => evidence.includes(token));
+    const evidenceShowsGain = /ganha|ganham|ganhando|recebe|recebem|concede|concedendo|conceder|gains|gain|grants|grant/.test(evidence);
+    return teamRecipient || (evidenceMentionsUser && evidenceShowsGain);
+  });
+  if (defenseGainEffect && globalDefenseSuppression) {
+    add(ability, contaminatedBattlefield, "global_destructible_defense_suppression_conflict", defenseGainEffect, globalDefenseSuppression,
+      "Contaminated Battlefield suprime defesa destrutível de todos os personagens; se Hanzo estiver no mesmo time, o ganho de defesa desta habilidade não pode ser considerado disponível.",
+      ["Conflito de composição de equipe: a supressão global também atinge os aliados de Hanzo enquanto ele estiver vivo.",
+       "Somente o componente de ganho de defesa destrutível é suprimido; dano, controle e outros efeitos podem continuar resolvendo.",
+       "Habilidades que destroem defesa inimiga não são classificadas como conflito de ganho de defesa."]);
+  }
+}
+
 const byConsumer = {};
 for (const item of candidates) {
   byConsumer[item.consumer_character_variant_id] = (byConsumer[item.consumer_character_variant_id] || 0) + 1;
