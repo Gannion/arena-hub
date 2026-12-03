@@ -65,6 +65,8 @@ A varredura encontrou provedores de limpeza para aliados, embora o grafo de pare
 **Limpezas que não são suporte externo:**
 - Tsunade — Revitalizing Heal/Creation Rebirth e Yakushi Kabuto — Secret Healing Wound Destruction: limpeza própria.
 - Shinobi Alliance Chouji — Super-Punch: remove efeitos negativos de Chouji, apenas self.
+- Uchiha Sasuke (S) — Passive: Cursed Seal Protection: remove habilidades Affliction ofensivas próprias quando chega a 50 de vida ou menos.
+- Shinobi Alliance Sakura (S) — Strength of a Hundred Seal: durante o selo, pode reutilizar a habilidade para remover efeitos ofensivos sobre si.
 - Omoi (S) — Crescent Moon Beheading e Shinobi Alliance Kiba (S) — Three Headed Wolf: removem habilidades ofensivas dos próprios aliados; isso pode retirar ferramentas do kit e não deve ser apresentado como cleanse positivo.
 - Young Nagato (S) — Amateur Shinra Tensei: após a proteção, remove habilidades ofensivas do aliado; tratar como remoção de habilidades do kit, não como limpeza genérica de debuffs.
 - Kushina — Adamantine Sealing Chains: remove habilidades defensivas do inimigo; é disrupção ofensiva, não cleanse aliado.
@@ -74,6 +76,14 @@ A varredura encontrou provedores de limpeza para aliados, embora o grafo de pare
 - Remover efeitos de dano Affliction não equivale a remover stun, marca ou qualquer efeito negativo.
 - Remover todos os efeitos ofensivos é mais amplo, mas ainda depende do destinatário e da janela.
 - Remoção de habilidades do próprio aliado pode ser um custo/contrapartida, não benefício.
+
+## Índice estruturado criado
+
+O arquivo `data/utilitarios-remocao-efeitos.json` agora registra **13 utilitários** com ID, variante, tipo de remoção, destinatário, evidência literal, duração, gatilho e ressalvas:
+- 8 utilitários para aliado ou modo de alvo em aliado (inclui remoção de Affliction, efeitos ofensivos e habilidades de dano).
+- 5 limpezas próprias/self-only.
+- A suíte de regressão valida cada entrada contra a habilidade e a interpretação revisada de origem.
+- Remoção de habilidades de dano (Trained Healing) permanece separada de cleanse universal; modos self-only não são apresentados como suporte a parceiro.
 
 ## Próxima ação no motor
 
