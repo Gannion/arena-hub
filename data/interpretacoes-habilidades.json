@@ -1725,7 +1725,21 @@
       "ability_id": "kinuta-dosu--resonating-echo-drill-1",
       "character_variant_id": "kinuta-dosu",
       "ability_name": "Resonating Echo Drill",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_defense_lock_and_named_skill_damage_setup",
+          "target": "as specified in official description",
+          "evidence": "Dosu ataca com sua broca, <Damage>causando 20 de dano<Damage> a um inimigo, que ficará <Effects>incapaz de reduzir dano ou se tornar invulnerável<Effects> por 2 turnos. Nos próximos 2 turnos, esse inimigo irá <Improvements>receber 10 de dano adicional<Improvements> de <SkillName>'Sound Manipulation'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e impede o alvo de reduzir dano ou ficar invulnerável por 2 turnos. Nos próximos 2 turnos, Sound Manipulation causa +10 dano contra ele. A habilidade prepara o uso seguinte de Sound Manipulation."
     },
     {
       "ability_id": "kinuta-dosu--sound-manipulation-2",
@@ -1733,31 +1747,59 @@
       "ability_name": "Sound Manipulation",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Dosu manipula o som para desorientar diretamente um inimigo, <Damage>causando 10 de dano<Damage> a ele e <Effects>atordoando<Effects> suas <Classes>habilidades<Classes> por 1 turno.",
+          "type": "damage_all_skill_stun_and_next_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Dosu manipula o som para desorientar diretamente um inimigo, <Damage>causando 10 de dano<Damage> a ele e <Effects>atordoando<Effects> suas <Classes>habilidades<Classes> por 1 turno. No próximo turno, <SkillName>'Resonating Echo Drill'<SkillName> irá <Improvements>causar 10 de dano adicional<Improvements>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "duration": "por 1 turno",
           "limitations": [
-            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Atordoa as habilidades do inimigo escolhido por 1 turno; pode preparar o bônus de Konan contra o mesmo alvo."
+      "review_notes": "Causa 10 de dano e atordoa todas as habilidades do alvo por 1 turno. No próximo turno, Resonating Echo Drill causa +10 dano. Sinergia alternada entre as duas habilidades.",
+      "conditions": []
     },
     {
       "ability_id": "kinuta-dosu--melody-arm-tuning-3",
       "character_variant_id": "kinuta-dosu",
       "ability_name": "Melody Arm Tuning",
-      "effects": []
+      "effects": [
+        {
+          "type": "five_turn_named_skill_damage_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Dosu ajusta finamente seu Melody Arm para produzir vibrações sonoras debilitantes. Nos próximos 5 turnos, <SkillName>'Resonating Echo Drill'<SkillName> irá <Improvements>causar 20 de dano adicional<Improvements> e <SkillName>'Sound Manipulation'<SkillName> irá <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Nos próximos 5 turnos, Resonating Echo Drill causa +20 dano e Sound Manipulation causa +10 dano. É uma preparação global do kit ofensivo que se soma aos bônus condicionais entre as duas habilidades; o texto não indica exclusão dos bônus."
     },
     {
       "ability_id": "kinuta-dosu--dosu-hide-4",
       "character_variant_id": "kinuta-dosu",
       "ability_name": "Dosu Hide",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kinuta Dosu <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kinuta Dosu por 1 turno."
     },
     {
       "ability_id": "haku--flying-water-needles-of-death-1",
@@ -9635,25 +9677,81 @@
       "ability_id": "kitsuchi-s--granite-fist-1",
       "character_variant_id": "kitsuchi-s",
       "ability_name": "Granite Fist",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_non_damage_effect_negation",
+          "target": "as specified in official description",
+          "evidence": "Kitsuchi escolhe um inimigo, causando 20 de dano a ele. Por 1 turno, os <Effects>efeitos que não causam dano<Effects> de qualquer nova habilidade utilizada por esse inimigo serão <Invisible>anulados<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano. Por 1 turno, anula efeitos que não causam dano de qualquer nova habilidade usada pelo alvo. A anulação é limitada a efeitos não-danosos; não implica cancelar o dano da habilidade."
     },
     {
       "ability_id": "kitsuchi-s--earth-rising-excavation-jutsu-2",
       "character_variant_id": "kitsuchi-s",
       "ability_name": "Earth Rising Excavation Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_team_unpierceable_damage_reduction_and_stun_immunity",
+          "target": "as specified in official description",
+          "evidence": "Kitsuchi <Damage>causa 10 de dano<Damage> a todos os inimigos. Por 1 turno, Kitsuchi e seus aliados <Defense>ganham 10 pontos de redução de dano impenetrável<Defense> e <Defense>ignoram efeitos atordoantes<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a todos os inimigos e concede à equipe 10 de redução de dano impenetrável e imunidade a efeitos atordoantes por 1 turno."
     },
     {
       "ability_id": "kitsuchi-s--earth-sandwich-jutsu-3",
       "character_variant_id": "kitsuchi-s",
       "ability_name": "Earth Sandwich Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_non_mental_stun_and_next_skill_cost",
+          "target": "as specified in official description",
+          "evidence": "Kitsuchi esmaga um inimigo entre duas enormes paredes de terra, <Damage>causando 40 de dano perfurante<Damage> a ele. Por 2 turnos, as <Classes>habilidades não mentais<Classes> desse inimigo serão <Effects>atordoadas<Effects>. Próximo turno <SkillName>'Earth Rising Excavation Jutsu'<SkillName> irá <Improvements>custar 1 random chakra<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante e atordoa habilidades não mentais do alvo por 2 turnos. No próximo turno, Earth Rising Excavation Jutsu custa 1 chakra aleatório. A descrição indica um custo definido, não redução explícita."
     },
     {
       "ability_id": "kitsuchi-s--earth-shelter-4",
       "character_variant_id": "kitsuchi-s",
       "ability_name": "Earth Shelter",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Kitsuchi <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kitsuchi (S) por 1 turno."
     },
     {
       "ability_id": "nii-yugito-s--nibi-transformation-1",
@@ -14606,14 +14704,19 @@
       "ability_name": "Five Man-Eating Sharks",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "ffliction<Effects>. Durante <SkillName>'Explosive Water Shock Wave'<SkillName>, esta habilidade <Improvements>custará 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "repeated_damage_target_damage_reduction_and_conditional_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Kisame invoca cinco tubarões de água, <Damage>causando 25 de dano<Damage> a um inimigo por 2 turnos. Durante esse tempo, esse inimigo <Effects>causará 10 a menos de dano não-affliction<Effects>. Durante <SkillName>'Explosive Water Shock Wave'<SkillName>, esta habilidade <Improvements>custará 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano ao alvo por 2 turnos e reduz em 10 o dano não-affliction que ele causa durante esse período. Durante Explosive Water Shock Wave, custa 1 chakra aleatório a menos."
     },
     {
       "ability_id": "kisame-body-double-s--water-prison-technique-2",
@@ -14621,16 +14724,19 @@
       "ability_name": "Water Prison Technique",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "sando uma bolha de água, Kisame <Damage>causa 15 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades não-Mental<Classes> por 1 turno. Durante esse tempo, esse inimig",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não-Mental<Classes> por 1 turno",
-          "conditional": true
+          "type": "affliction_damage_non_mental_stun_and_defensive_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "Usando uma bolha de água, Kisame <Damage>causa 15 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades não-Mental<Classes> por 1 turno. Durante esse tempo, esse inimigo ficará <Defense>invulnerável<Defense> a <Classes>habilidades defensivas<Classes>. Durante <SkillName>'Explosive Water Shock Wave'<SkillName>, esta habilidade <Improvements>custará 1 chakra aleatório<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction e atordoa habilidades não-Mental do alvo por 1 turno; durante essa janela, o alvo fica invulnerável a habilidades defensivas. Durante Explosive Water Shock Wave, passa a custar 1 chakra aleatório (o texto não diz 'a menos', então não tratar como redução)."
     },
     {
       "ability_id": "kisame-body-double-s--explosive-water-shock-wave-3",
@@ -14638,20 +14744,39 @@
       "ability_name": "Explosive Water Shock Wave",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "nche o campo de batalha com água. Por 4 turnos, Kisame e seus aliados <Effects>perderão 1 chakra a menos<Effects> devido a efeitos de <Classes>remoção ou roubo de chakra<Classes> usados neles e todos os inimigos que <Classes>usa",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "team_chakra_removal_protection_and_enemy_cooldown_increase",
+          "target": "as specified in official description",
+          "evidence": "Kisame enche o campo de batalha com água. Por 4 turnos, Kisame e seus aliados <Effects>perderão 1 chakra a menos<Effects> devido a efeitos de <Classes>remoção ou roubo de chakra<Classes> usados neles e todos os inimigos que <Classes>usarem uma nova habilidade<Classes> terão o <Effects>tempo de recarga dessa habilidade aumentado em 1 turno<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, Kisame e aliados perdem 1 chakra a menos por efeitos de remoção/roubo de chakra. Durante o mesmo período, inimigos que usarem nova habilidade recebem +1 turno de cooldown nessa habilidade. A habilidade protege recursos da equipe e pune o uso de habilidades inimigas."
     },
     {
       "ability_id": "kisame-body-double-s--kisame-water-clone-4",
       "character_variant_id": "kisame-body-double-s",
       "ability_name": "Kisame Water Clone",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kisame Body Double (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kisame Body Double (S) por 1 turno."
     },
     {
       "ability_id": "itachi-body-double-s--finger-genjutsu-1",
@@ -23792,9 +23917,20 @@
       "kimimaro--dance-of-the-camellia-1",
       "kimimaro--dance-of-the-clematis-2",
       "kimimaro--dance-of-the-seedling-fern-3",
-      "kimimaro--bone-defense-4"
+      "kimimaro--bone-defense-4",
+      "kinuta-dosu--resonating-echo-drill-1",
+      "kinuta-dosu--melody-arm-tuning-3",
+      "kinuta-dosu--dosu-hide-4",
+      "kisame-body-double-s--five-man-eating-sharks-1",
+      "kisame-body-double-s--water-prison-technique-2",
+      "kisame-body-double-s--explosive-water-shock-wave-3",
+      "kisame-body-double-s--kisame-water-clone-4",
+      "kitsuchi-s--granite-fist-1",
+      "kitsuchi-s--earth-rising-excavation-jutsu-2",
+      "kitsuchi-s--earth-sandwich-jutsu-3",
+      "kitsuchi-s--earth-shelter-4"
     ],
-    "reviewed_count": 697,
+    "reviewed_count": 708,
     "reviewed_at": "2026-12-03"
   }
 }
