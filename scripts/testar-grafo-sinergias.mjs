@@ -10,6 +10,8 @@ const abilityById = new Map(abilities.map((item) => [item.id, item]));
 const interpretationById = new Map(interpretations.map((item) => [item.ability_id, item]));
 const characterIds = new Set(characters.map((item) => item.id));
 const ids = new Set();
+assert.equal(graph.methodology.balance_version, "2.1.4",
+  "O grafo semântico deve declarar e consumir o balanceamento oficial 2.1.4.");
 
 for (const candidate of graph.candidates) {
   assert.ok(!ids.has(candidate.id), "ID de candidato duplicado: " + candidate.id);
