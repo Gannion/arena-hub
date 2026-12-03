@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 719 habilidades revisadas manualmente (69,74%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 731 habilidades revisadas manualmente (70,90%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 719 habilidades revisadas manualmente (69,74%), distribuídas por 108/229 variantes.
-- 1.523 efeitos e condições estruturados identificados; 1.432 revisados manualmente e 91 ainda não revisados.
+- 731 habilidades revisadas manualmente (70,90%), distribuídas por 108/229 variantes.
+- 1.533 efeitos e condições estruturados identificados; 1.444 revisados manualmente e 89 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -225,3 +225,8 @@ Foram concluídos os kits de Kinuta Dosu, Kisame Body Double (S) e Kitsuchi (S).
 ### Lote de revisão — 03/12/2026 (continuação 26)
 
 Foram concluídos os kits de Konan (S), Kurotsuchi (S) e Kyuubi Naruto. A revisão cobriu a sinergia stun → dano/execução de Sword of Paper, o controle e restrição de respostas de Origami Blanket; os bônus entre Lava Quicklime e Water Trumpet; e os modos incompatíveis Kyuubi Rage/Chakra que alteram o Rasengan. A cobertura chegou a 719/1.031 habilidades (69,74%), distribuídas por 166/229 variantes, com 151 variantes completas. A camada contém 1.523 efeitos/condições, dos quais 1.432 revisados manualmente e 91 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 27)
+
+Foram concluídos os kits de Maito Gai, Maki (S) e Mangekyou Sasuke (S). Foram documentados o custo de vida de Sixth Gate Opening e o ataque aprimorado de Gai; as duas condições de bônus de Cloth Binding; e os efeitos persistentes/individuais de Amaterasu Wave e a punição de Enton Amaterasu. A cobertura chegou a 731/1.031 habilidades (70,90%), distribuídas por 169/229 variantes, com 154 variantes completas. A camada contém 1.533 efeitos/condições, dos quais 1.444 revisados manualmente e 89 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
