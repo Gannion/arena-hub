@@ -487,6 +487,8 @@ assert.equal(ameyuriFreezePayoffs.length, 2,
 assert.ok(ameyuriFreezePayoffs.every((item) =>
   ["uchiha-sasuke-s--lightning-blade-3", "uchiha-sasuke-s--flying-corrupt-chidori-7"].includes(item.provider_ability_id)),
   "A condição de cooldown paralisado não pode ser satisfeita por aumento simples de cooldown.");
+assert.equal(ameyuriFreezePayoffs.some((item) => item.provider_ability_id === "sennin-kabuto-s--sage-art-white-rage-3"), false,
+  "Paralisia do personagem não equivale a cooldown paralisado.");
 const ameyuriConditionalPayoffs = graph.candidates.filter((item) =>
   item.relation === "enemy_cooldown_setup" &&
   item.consumer_ability_id === "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1");
