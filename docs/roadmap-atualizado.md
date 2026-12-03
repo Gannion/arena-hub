@@ -382,3 +382,8 @@ A etapa pair-first foi complementada por uma síntese do trio: agrega regras rev
 ### Atualização de M3/M4 — 03/12/2026
 
 M3 agora apresenta uma síntese do trio após a avaliação individual dos três pares: regras semânticas, provedores compatíveis, candidatos, cobertura, lacunas, pressão de custo e possíveis interferências explícitas. M4 já usa apenas personagens desbloqueados na coleção local, aplica ordenação lexicográfica transparente e mostra cobertura/lacunas e riscos nos cartões de sugestão. A análise detalhada é carregada no Montador. Permanecem pendentes testes de diversidade das três composições em coleções pequenas/médias/grandes e validação competitiva controlada; o recomendador não é tratado como preditor de vitória.
+
+
+### Prontidão de M5 — 03/12/2026
+
+A auditoria de prontidão está registrada em docs/simulador-prontidao.md. O catálogo de habilidade e custo/classe está completo, mas há sete cooldowns ausentes e a camada semântica ainda não estrutura todas as durações, gatilhos, valores e classes afetadas. A implementação do simulador permanece bloqueada até que esses dados e a ordem de resolução sejam verificados. O princípio obrigatório é retornar não simulável/indeterminado quando a regra não estiver comprovada, nunca preencher lacunas com suposições.
