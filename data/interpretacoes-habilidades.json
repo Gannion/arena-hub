@@ -7,7 +7,33 @@
       "ability_id": "uzumaki-naruto--uzumaki-naruto-combo-1",
       "character_variant_id": "uzumaki-naruto",
       "ability_name": "Uzumaki Naruto Combo",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "amount": 20,
+          "evidence": "<Damage>causa 20 de dano<Damage> a um inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "amount": 10,
+          "resource": "damage",
+          "trigger": "Shadow Clones ativo",
+          "evidence": "Durante <SkillName>'Shadow Clones'<SkillName>, essa habilidade irá causar <Improvements>10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus só vale enquanto Shadow Clones estiver ativo."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 20 de dano a um inimigo. Enquanto Shadow Clones estiver ativo, causa 10 de dano adicional. O bônus depende do estado do próprio kit de Naruto.",
+      "conditions": []
     },
     {
       "ability_id": "uzumaki-naruto--rasengan-2",
@@ -15,14 +41,34 @@
       "ability_name": "Rasengan",
       "effects": [
         {
-          "type": "stun",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "Naruto atinge um inimigo com uma esfera de chakra, <Damage>causando 45 de dano<Damage> e <Effects>atordoando<Effects> todas as suas habilidades por 1 turno. Essa habilidade requer <SkillName>'Shadow Clones'<S",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno",
-          "conditional": false
+          "amount": 45,
+          "evidence": "<Damage>causando 45 de dano<Damage>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "stun",
+          "target": "enemy_abilities",
+          "duration": "1 turno",
+          "evidence": "<Effects>atordoando<Effects> todas as suas habilidades por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O texto especifica atordoamento das habilidades do inimigo; não afirma que o personagem fica impedido de toda e qualquer ação."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 45 de dano a um inimigo e atordoa todas as habilidades dele por 1 turno. A habilidade exige Shadow Clones; o atordoamento é sobre habilidades, não uma confirmação de incapacidade total de agir.",
+      "conditions": [
+        {
+          "type": "required_ability_state",
+          "ability_name": "Shadow Clones",
+          "state": "ativo",
+          "evidence": "Essa habilidade requer <SkillName>'Shadow Clones'<SkillName>."
         }
       ]
     },
@@ -30,19 +76,144 @@
       "ability_id": "uzumaki-naruto--shadow-clones-3",
       "character_variant_id": "uzumaki-naruto",
       "ability_name": "Shadow Clones",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "amount": 15,
+          "duration": "5 turnos",
+          "evidence": "Naruto ganha 15 <Defense>pontos de redução de dano<Defense> por 5 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "self_ability",
+          "affected_ability_id": "uzumaki-naruto--uzumaki-naruto-combo-1",
+          "amount": 10,
+          "duration": "enquanto Shadow Clones estiver ativo",
+          "evidence": "Durante esse tempo, <SkillName>'Uzumaki Naruto Combo'<SkillName> irá <Improvements>causar 10 de dano adicional<Improvements>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus afeta apenas Uzumaki Naruto Combo."
+          ]
+        },
+        {
+          "type": "ability_unlock",
+          "target": "self_ability",
+          "affected_ability_id": "uzumaki-naruto--rasengan-2",
+          "duration": "enquanto Shadow Clones estiver ativo",
+          "evidence": "e <SkillName>'Rasengan'<SkillName> poderá ser usado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Rasengan exige que Shadow Clones esteja ativo."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Concede a Naruto 15 pontos de redução de dano por 5 turnos. Durante a janela, Uzumaki Naruto Combo causa +10 de dano e Rasengan fica habilitado. Não concede chakra.",
+      "conditions": []
     },
     {
       "ability_id": "uzumaki-naruto--sexy-technique-4",
       "character_variant_id": "uzumaki-naruto",
       "ability_name": "Sexy Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "Essa habilidade torna Uzumaki Naruto <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "affected_ability_name": "Kyuubi's Presence",
+          "trigger": "durante Kyuubi's Chakra Awakening",
+          "evidence": "Durante <SkillName>'Kyuubi's Chakra Awakening'<SkillName>, essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Kyuubi's Presence'<SkillName>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A descrição indica substituição da habilidade, não uso simultâneo das duas."
+          ]
+        },
+        {
+          "type": "class_change",
+          "target": "self_ability",
+          "resource": "Mental",
+          "trigger": "durante Kyuubi's Chakra Awakening",
+          "evidence": "e será classificada como <Classes>Mental<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A classe Mental é descrita para a versão substituta durante o estado indicado."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Naruto invulnerável por 1 turno. Quando Kyuubi's Chakra Awakening estiver ativo, a habilidade é substituída por Kyuubi's Presence e passa a ser Mental.",
+      "conditions": []
     },
     {
       "ability_id": "uzumaki-naruto--passive-kyuubi-s-chakra-awakening-5",
       "character_variant_id": "uzumaki-naruto",
       "ability_name": "Passive: Kyuubi's Chakra Awakening",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing_over_time",
+          "target": "self",
+          "amount": 5,
+          "resource": "life",
+          "duration": "permanente após ativação",
+          "trigger": "a cada turno após atingir 50 de vida pela primeira vez",
+          "evidence": "<Defense>curando<Defense> Naruto <Defense>em 5 de vida<Defense> permanentemente a cada turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A ativação ocorre na primeira vez que Naruto atinge 50 de vida."
+          ]
+        },
+        {
+          "type": "ability_upgrade",
+          "target": "self_ability",
+          "affected_ability_id": "uzumaki-naruto--shadow-clones-3",
+          "trigger": "Kyuubi's Chakra Awakening ativo",
+          "evidence": "Durante esse tempo, <SkillName>'Shadow Clones'<SkillName> será <Improvements>aprimorada<Improvements>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "amount": 10,
+          "resource": "impenetrable_damage_reduction",
+          "trigger": "Shadow Clones aprimorada durante Kyuubi's Chakra Awakening",
+          "evidence": "e concederá 10 <Defense>pontos de redução de dano impenetrável<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O texto vincula esse bônus à versão aprimorada de Shadow Clones."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Na primeira vez que Naruto atingir 50 de vida, desperta a passiva: cura 5 de vida em Naruto permanentemente a cada turno. Nesse estado, Shadow Clones é aprimorada e concede 10 pontos de redução de dano impenetrável. A descrição não informa um limite de duração.",
+      "conditions": [
+        {
+          "type": "threshold_first_reach",
+          "target": "self",
+          "amount": 50,
+          "resource": "life",
+          "evidence": "Quando Naruto <Improvements>atingir 50 de vida<Improvements> pela primeira vez"
+        }
+      ]
     },
     {
       "ability_id": "haruno-sakura--ko-punch-1",
@@ -50,64 +221,335 @@
       "ability_name": "KO Punch",
       "effects": [
         {
-          "type": "stun",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "Sakura soca um inimigo com toda a sua força, <Damage>causando 20 de dano<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>physical e mental<Classes> por 1 turno. Durante <SkillName>'Inne",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>physical e mental<Classes> por 1 turno",
-          "conditional": true
+          "amount": 20,
+          "evidence": "<Damage>causando 20 de dano<Damage>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "stun",
+          "target": "enemy_abilities",
+          "scope": [
+            "physical",
+            "mental"
+          ],
+          "duration": "1 turno",
+          "evidence": "<Effects>atordoando<Effects> suas habilidades <Classes>physical e mental<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Atordoa apenas habilidades físicas e mentais; não declara bloquear todas as classes."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "amount": 10,
+          "trigger": "Inner Sakura ativo",
+          "evidence": "Durante <SkillName>'Inner Sakura'<SkillName>, essa habilidade irá <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus depende de Inner Sakura."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 20 de dano a um inimigo e atordoa as habilidades físicas e mentais dele por 1 turno. Durante Inner Sakura, causa 10 de dano adicional.",
+      "conditions": []
     },
     {
       "ability_id": "haruno-sakura--cure-2",
       "character_variant_id": "haruno-sakura",
       "ability_name": "Cure",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing",
+          "target": "self_or_ally",
+          "amount": 20,
+          "resource": "life",
+          "evidence": "<Defense>cura<Defense> a si mesma ou um aliado <Defense>em 20 de vida<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_healing_bonus",
+          "target": "self_or_ally",
+          "amount": 10,
+          "resource": "life",
+          "trigger": "Inner Sakura ativo",
+          "evidence": "Durante <SkillName>'Inner Sakura'<SkillName>, essa habilidade irá <Improvements>curar 10 de vida adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A cura adicional só se aplica durante Inner Sakura."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Cura Sakura ou um aliado em 20 de vida; durante Inner Sakura, a cura aumenta em 10. O destinatário pode ser Sakura ou um aliado, não apenas a própria usuária.",
+      "conditions": []
     },
     {
       "ability_id": "haruno-sakura--inner-sakura-3",
       "character_variant_id": "haruno-sakura",
       "ability_name": "Inner Sakura",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "amount": 10,
+          "duration": "4 turnos",
+          "evidence": "Por 4 turnos, Sakura ganhará <Defense>10 pontos de redução de dano<Defense>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "effect_immunity",
+          "target": "self",
+          "scope": "todos os efeitos exceto dano",
+          "duration": "4 turnos",
+          "evidence": "e irá <Defense>ignorar todos os efeitos exceto dano<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A descrição exclui dano da imunidade; não significa invulnerabilidade a dano."
+          ]
+        },
+        {
+          "type": "ability_upgrade",
+          "target": "self_abilities",
+          "duration": "4 turnos",
+          "evidence": "Durante esse tempo, as <SkillText>habilidades<SkillText> de Sakura serão <Improvements>aprimoradas<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O texto não detalha nesta habilidade quais são os valores aprimorados; eles devem ser lidos nas descrições individuais das habilidades."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Por 4 turnos, Sakura recebe 10 pontos de redução de dano e ignora todos os efeitos exceto dano. Durante o mesmo período, suas habilidades são aprimoradas.",
+      "conditions": []
     },
     {
       "ability_id": "haruno-sakura--sakura-replacement-technique-4",
       "character_variant_id": "haruno-sakura",
       "ability_name": "Sakura Replacement Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "Essa habilidade faz Haruno Sakura <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Haruno Sakura invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke--lion-combo-1",
       "character_variant_id": "uchiha-sasuke",
       "ability_name": "Lion Combo",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "amount": 30,
+          "evidence": "Sasuke <Damage>causa 30 de dano<Damage> a um inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "amount": 15,
+          "trigger": "alvo afetado por Sharingan",
+          "evidence": "Essa habilidade irá<Improvements> causar 15 de dano adicional<Improvements> a um inimigo afetado por <SkillName>'Sharingan'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus depende do alvo estar afetado por Sharingan; o texto não exige que Sharingan esteja ativo em Sasuke para Lion Combo."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 30 de dano a um inimigo e recebe bônus de 15 de dano se o alvo estiver afetado por Sharingan. O estado de Sharingan no alvo é a condição relevante.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke--chidori-2",
       "character_variant_id": "uchiha-sasuke",
       "ability_name": "Chidori",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage",
+          "target": "enemy",
+          "amount": 40,
+          "evidence": "<Damage>causa 40 de dano perfurante<Damage> a um inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "amount": 15,
+          "trigger": "alvo afetado por Sharingan",
+          "evidence": "Essa habilidade irá <Improvements>causar 15 de dano adicional<Improvements> a um inimigo afetado por <SkillName>'Sharingan'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus depende do inimigo estar marcado por Sharingan; o uso de Chidori também exige Sharingan ativo em Sasuke."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 40 de dano perfurante a um inimigo e +15 contra inimigo afetado por Sharingan. Além disso, exige que Sharingan esteja ativo em Sasuke. São duas condições distintas: marca no alvo para o bônus e estado ativo no usuário para habilitar o uso.",
+      "conditions": [
+        {
+          "type": "required_ability_state",
+          "ability_name": "Sharingan",
+          "state": "ativo em Sasuke",
+          "evidence": "Essa habilidade requer que <SkillName>'Sharingan'<SkillName> esteja ativo em Sasuke."
+        }
+      ]
     },
     {
       "ability_id": "uchiha-sasuke--sharingan-3",
       "character_variant_id": "uchiha-sasuke",
       "ability_name": "Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "mark",
+          "target": "enemy",
+          "duration": "4 turnos",
+          "evidence": "Sasuke marca um inimigo. Por 4 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A marca é aplicada a um inimigo escolhido."
+          ]
+        },
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "amount": 5,
+          "duration": "4 turnos",
+          "evidence": "Sasuke ganhará <Defense>5 pontos de redução de dano<Defense>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "ability_unlock",
+          "target": "self_ability",
+          "affected_ability_id": "uchiha-sasuke--chidori-2",
+          "duration": "enquanto Sharingan estiver ativo",
+          "evidence": "e <SkillName>'Chidori'<SkillName> poderá ser usado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Chidori fica habilitado durante o estado; sua descrição também declara o requisito de Sharingan ativo."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy_marked",
+          "amount": 15,
+          "scope": [
+            "uchiha-sasuke--lion-combo-1",
+            "uchiha-sasuke--chidori-2"
+          ],
+          "duration": "4 turnos",
+          "evidence": "Durante esse tempo, esse inimigo irá <Improvements>receber 15 de dano adicional<Improvements> de <SkillName>'Lion Combo'<SkillName> e <SkillName>'Chidori'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus se aplica ao inimigo marcado e às duas habilidades citadas."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Marca um inimigo por 4 turnos. Enquanto isso, Sasuke recebe 5 pontos de redução de dano, Chidori fica habilitado e o inimigo marcado recebe +15 de dano de Lion Combo e Chidori.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke--swift-block-4",
       "character_variant_id": "uchiha-sasuke",
       "ability_name": "Swift Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "Essa habilidade faz Uchiha Sasuke <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Uchiha Sasuke invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-sasuke--passive-cursed-seal-awakening-5",
       "character_variant_id": "uchiha-sasuke",
       "ability_name": "Passive: Cursed Seal Awakening",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "amount": 10,
+          "resource": "impenetrable_damage_reduction",
+          "duration": "permanente após ativação",
+          "trigger": "atingir 50 de vida pela primeira vez",
+          "evidence": "concedendo a Sasuke 10 <Defense>pontos de redução de dano impenetrável<Defense> permanentemente.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A ativação ocorre na primeira vez que Sasuke atinge 50 de vida."
+          ]
+        },
+        {
+          "type": "effect_suppression",
+          "target": "enemy",
+          "scope": [
+            "damage_reduction",
+            "invulnerability"
+          ],
+          "trigger": "Sharingan usado/ativo durante Cursed Seal Awakening",
+          "evidence": "Durante esse tempo, <SkillName>'Sharingan'<SkillName> também fará com que o inimigo não possa <Defense>reduzir dano<Defense> ou <Defense>se tornar invulnerável<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "medium",
+          "limitations": [
+            "O texto vincula a supressão ao uso de Sharingan durante o estado da Marca da Maldição; não especifica duração própria além da janela desse estado.",
+            "Não confundir com atordoamento: o efeito impede redução de dano e invulnerabilidade no inimigo."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Na primeira vez que Sasuke atingir 50 de vida, recebe permanentemente 10 pontos de redução de dano impenetrável. Enquanto esse estado estiver ativo, Sharingan também impede que o inimigo reduza dano ou fique invulnerável.",
+      "conditions": [
+        {
+          "type": "threshold_first_reach",
+          "target": "self",
+          "amount": 50,
+          "resource": "life",
+          "evidence": "Quando Sasuke <Improvements>atingir 50 de vida<Improvements> pela primeira vez"
+        }
+      ]
     },
     {
       "ability_id": "inuzuka-kiba--garouga-1",
@@ -9643,9 +10085,23 @@
       "akadou-yoroi--chakra-and-life-absorption-1",
       "akadou-yoroi--energy-drain-2",
       "akadou-yoroi--draining-assault-3",
-      "akadou-yoroi--chakra-block-4"
+      "akadou-yoroi--chakra-block-4",
+      "uzumaki-naruto--uzumaki-naruto-combo-1",
+      "uzumaki-naruto--rasengan-2",
+      "uzumaki-naruto--shadow-clones-3",
+      "uzumaki-naruto--sexy-technique-4",
+      "uzumaki-naruto--passive-kyuubi-s-chakra-awakening-5",
+      "haruno-sakura--ko-punch-1",
+      "haruno-sakura--cure-2",
+      "haruno-sakura--inner-sakura-3",
+      "haruno-sakura--sakura-replacement-technique-4",
+      "uchiha-sasuke--lion-combo-1",
+      "uchiha-sasuke--chidori-2",
+      "uchiha-sasuke--sharingan-3",
+      "uchiha-sasuke--swift-block-4",
+      "uchiha-sasuke--passive-cursed-seal-awakening-5"
     ],
-    "reviewed_count": 51,
+    "reviewed_count": 65,
     "reviewed_at": "2026-12-03"
   }
 }
