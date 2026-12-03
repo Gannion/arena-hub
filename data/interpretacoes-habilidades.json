@@ -18610,7 +18610,21 @@
       "ability_id": "edo-tensei-sasori-s--chakra-threads-1",
       "character_variant_id": "edo-tensei-sasori-s",
       "ability_name": "Chakra Threads",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_and_two_skill_bonuses",
+          "target": "as specified in official description",
+          "evidence": "Sasori manipula suas marionetes, ganhando 10 pontos de defesa destrutível por 3 turnos. Durante esse tempo, 'Puppet Manipulation' causa 5 de dano adicional e 'Chakra Threads: Puppet Trap' irá refletir todas as habilidades ofensivas.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 10 de defesa destrutível por 3 turnos. Durante essa janela, Puppet Manipulation causa +5 dano e Chakra Threads: Puppet Trap reflete todas as habilidades ofensivas usadas no aliado selecionado. A preparação fortalece simultaneamente a ofensiva e a proteção por reflexão."
     },
     {
       "ability_id": "edo-tensei-sasori-s--puppet-manipulation-2",
@@ -18618,28 +18632,58 @@
       "ability_name": "Puppet Manipulation",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "a menos. Se a vida desse inimigo cair para 35 ou menos, suas habilidades do tipo Physical e Chakra serão atordoadas por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades do tipo Physical e Chakra serão atordoadas por 1 turno",
-          "conditional": true
+          "type": "damage_damage_reduction_and_threshold_stun",
+          "target": "as specified in official description",
+          "evidence": "Edo Tensei Sasori causa 15 de dano a um inimigo. Por 1 turno, esse inimigo causará 10 de dano não affliction a menos. Se a vida desse inimigo cair para 35 ou menos, suas habilidades do tipo Physical e Chakra serão atordoadas por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e reduz em 10 o dano não-affliction causado pelo alvo por 1 turno. Se a vida do alvo cair para 35 ou menos, atordoa suas habilidades Physical e Chakra por 1 turno. Recebe +5 dano durante Chakra Threads."
     },
     {
       "ability_id": "edo-tensei-sasori-s--chakra-threads-puppet-trap-3",
       "character_variant_id": "edo-tensei-sasori-s",
       "ability_name": "Chakra Threads: Puppet Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_ally_offensive_skill_reflection",
+          "target": "as specified in official description",
+          "evidence": "Edo Tensei Sasori seleciona um aliado por 1 turno. A primeira habilidade ofensiva usada nesse aliado será refletida contra o inimigo. Esta habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Seleciona um aliado por 1 turno; a primeira habilidade ofensiva usada nele é refletida contra o inimigo. É invisível. Durante Chakra Threads, a descrição amplia para refletir todas as habilidades ofensivas, não apenas a primeira."
     },
     {
       "ability_id": "edo-tensei-sasori-s--falling-guard-4",
       "character_variant_id": "edo-tensei-sasori-s",
       "ability_name": "Falling Guard",
-      "effects": []
+      "effects": [
+        {
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Sasori (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Sasori (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-kakuzu-s--jiongu-deadly-embrace-1",
@@ -20377,7 +20421,21 @@
       "ability_id": "edo-tensei-tayuya-s--demonic-melody-1",
       "character_variant_id": "edo-tensei-tayuya-s",
       "ability_name": "Demonic Melody",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_reactive_life_steal_and_doki_ghost_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Tayuya <Damage>causa 5 de dano affliction<Damage> a todos os inimigos por 3 turnos. Durante esse tempo, se eles usarem uma nova <Classes>habilidade ofensiva que cause dano<Classes>, Tayuya irá <Damage>roubar 5 de vida<Damage> deles. Nos próximos 3 turnos, <SkillName>'Doki Ghost'<SkillName> será <Improvements>aprimorada<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 5 de dano affliction a todos os inimigos por 3 turnos. Durante esse período, se usarem nova habilidade ofensiva que cause dano, Tayuya rouba 5 de vida deles. Também aprimora Doki Ghost nos próximos 3 turnos. Sinergia explícita entre pressão global e roubo de vida reativo, além de preparar a habilidade de dano/roubo."
     },
     {
       "ability_id": "edo-tensei-tayuya-s--doki-ghost-2",
@@ -20385,26 +20443,59 @@
       "ability_name": "Doki Ghost",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "ano affliction<Damage> a um inimigo. Quando aprimorada, essa habilidade irá <Improvements>roubar 20 de vida e 1 chakra ninjutsu ou bloodline<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "affliction_damage_and_conditional_life_chakra_steal",
+          "target": "as specified in official description",
+          "evidence": "Tayuya invoca seus fantasmas doki, <Damage>causando 20 de dano affliction<Damage> a um inimigo. Quando aprimorada, essa habilidade irá <Improvements>roubar 20 de vida e 1 chakra ninjutsu ou bloodline<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction a um inimigo. Quando aprimorada por Demonic Melody, rouba 20 de vida e 1 chakra Ninjutsu ou Bloodline. A habilidade transforma-se de dano affliction em dano com roubo de vida e chakra."
     },
     {
       "ability_id": "edo-tensei-tayuya-s--summoning-doki-demons-3",
       "character_variant_id": "edo-tensei-tayuya-s",
       "ability_name": "Summoning: Doki Demons",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_and_offensive_skill_stun",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, a primeira <Classes>habilidade ofensiva que cause dano<Classes> usada nela ou em um aliado será <Defense>counterada<Defense>. Se for bem-sucedido, o inimigo counterado irá <Damage>receber 5 de dano<Damage> e terá suas <Classes>habilidades ofensivas<Classes> <Effects>atordoadas<Effects> por 1 turno. Essa habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, countera a primeira habilidade ofensiva que cause dano usada em Tayuya ou aliado. Se bem-sucedido, o atacante recebe 5 de dano e suas habilidades ofensivas são atordoadas por 1 turno. É invisível; o gatilho é limitado a habilidade ofensiva que cause dano."
     },
     {
       "ability_id": "edo-tensei-tayuya-s--tayuya-chakra-unseal-4",
       "character_variant_id": "edo-tensei-tayuya-s",
       "ability_name": "Tayuya: Chakra Unseal",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Tayuya (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Tayuya (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-sakon-s--enhanced-gatling-punch-1",
@@ -20811,31 +20902,101 @@
       "ability_id": "edo-tensei-yagura-s--water-mirror-1",
       "character_variant_id": "edo-tensei-yagura-s",
       "ability_name": "Water Mirror",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_ignores_invulnerability_mark_and_permanent_skill_storage",
+          "target": "as specified in official description",
+          "evidence": "Yagura marca um inimigo por 3 turnos. Se esse inimigo usar uma nova <Classes>habilidade ofensiva<Classes>, essa habilidade será <Effects>armazenada permanentemente<Effects> por <SkillName>'Water Mirror'<SkillName> e ele irá <Effects>causar 5 de dano não-affliction a menos<Effects> por 1 turno. Essa habilidade é <Invisible>invisível<Invisible>, <Defense>ignora invulnerabilidade<Defense> e <Effects>não pode ser usada no mesmo alvo<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 3 turnos. Se usar nova habilidade ofensiva, essa habilidade é armazenada permanentemente por Water Mirror e o alvo causa 5 menos dano não-affliction por 1 turno. A marca é invisível, ignora invulnerabilidade e não pode ser reaplicada ao mesmo alvo. A habilidade armazenada é recurso para Hook Staff Tilt."
     },
     {
       "ability_id": "edo-tensei-yagura-s--hook-staff-tilt-2",
       "character_variant_id": "edo-tensei-yagura-s",
       "ability_name": "Hook Staff Tilt",
-      "effects": []
+      "effects": [
+        {
+          "type": "stored_random_skill_recast_and_consumption",
+          "target": "as specified in official description",
+          "evidence": "Yagura conjura uma habilidade aleatória armazenada por <SkillName>'Water Mirror'<SkillName> em um inimigo. A habilidade armazenada é <Effects>removida<Effects>. Essa habilidade <Effects>só pode ser usada<Effects> se <SkillName>'Water Mirror'<SkillName> tiver pelo menos uma habilidade armazenada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Conjura uma habilidade aleatória armazenada por Water Mirror em um inimigo e remove essa habilidade da reserva. Só pode ser usada se houver pelo menos uma habilidade armazenada. O desempenho depende de coletar habilidades com Water Mirror ou Mirror Image."
     },
     {
       "ability_id": "edo-tensei-yagura-s--mirror-image-3",
       "character_variant_id": "edo-tensei-yagura-s",
       "ability_name": "Mirror Image",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_damage_reduction_skill_storage_and_double_recast_setup",
+          "target": "as specified in official description",
+          "evidence": "Yagura usa Mirror Image em um inimigo, <Damage>causando 30 de dano<Damage> a ele. Por 1 turno, ele irá <Effects>causar 5 de dano não-affliction a menos<Effects> e uma <Classes>habilidade ofensiva<Classes> aleatória desse inimigo será <Effects>armazenada<Effects> por <SkillName>'Water Mirror'<SkillName>. No próximo turno, <SkillName>'Hook Staff Tilt'<SkillName> irá <Improvements>conjurar 2 habilidades aleatórias<Improvements> armazenadas por <SkillName>'Water Mirror'<SkillName> ao mesmo tempo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e reduz em 5 o dano não-affliction causado pelo alvo por 1 turno. Armazena uma habilidade ofensiva aleatória do alvo por Water Mirror. No próximo turno, Hook Staff Tilt conjura 2 habilidades aleatórias armazenadas ao mesmo tempo. Sinergia direta de geração de recurso e payoff."
     },
     {
       "ability_id": "edo-tensei-yagura-s--yagura-partial-tailed-beast-mode-4",
       "character_variant_id": "edo-tensei-yagura-s",
       "ability_name": "Yagura Partial Tailed Beast Mode",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability_and_next_turn_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Edo Tensei Yagura (S) <Defense>invulnerável<Defense> por 1 turno. No próximo turno, <SkillName>'Hook Staff Tilt'<SkillName> será <Improvements>aprimorada e irá custar 1 chakra aleatório<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Yagura (S) por 1 turno. No próximo turno, Hook Staff Tilt é aprimorada e custa 1 chakra aleatório."
     },
     {
       "ability_id": "edo-tensei-yagura-s--reflective-mirror-5",
       "character_variant_id": "edo-tensei-yagura-s",
       "ability_name": "Reflective Mirror",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_class_limited_skill_negation_and_storage_passive",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade será ativada sempre que Yagura usar <SkillName>'Hook Staff Tilt'<SkillName> ou <SkillName>'Mirror Image'<SkillName>. Por 1 turno, Yagura irá <Defense>ignorar<Defense> a primeira <Classes>habilidade ofensiva física ou de chakra<Classes> usada contra ele. Se ativada com sucesso, a habilidade ignorada será <Effects>armazenada<Effects> por <SkillName>'Water Mirror'<SkillName>. Essa habilidade ficará <Effects>desativada por 2 turnos<Effects> quando for ativada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Passiva ativada quando Yagura usa Hook Staff Tilt ou Mirror Image. Por 1 turno, ignora a primeira habilidade ofensiva Physical ou Chakra usada contra ele; se ativar, armazena essa habilidade por Water Mirror. Depois fica desativada por 2 turnos. Sinergia automática com as duas habilidades que ativam a passiva, adicionando proteção e mais cartas/habilidades armazenadas."
     },
     {
       "ability_id": "edo-tensei-roshi-s--multiple-scorching-rocks-1",
@@ -21852,9 +22013,22 @@
       "edo-tensei-sakon-s--enhanced-gatling-punch-1",
       "edo-tensei-sakon-s--parasite-demon-2",
       "edo-tensei-sakon-s--summoning-triple-rashoman-3",
-      "edo-tensei-sakon-s--sakon-chakra-unseal-4"
+      "edo-tensei-sakon-s--sakon-chakra-unseal-4",
+      "edo-tensei-sasori-s--chakra-threads-1",
+      "edo-tensei-sasori-s--puppet-manipulation-2",
+      "edo-tensei-sasori-s--chakra-threads-puppet-trap-3",
+      "edo-tensei-sasori-s--falling-guard-4",
+      "edo-tensei-tayuya-s--demonic-melody-1",
+      "edo-tensei-tayuya-s--doki-ghost-2",
+      "edo-tensei-tayuya-s--summoning-doki-demons-3",
+      "edo-tensei-tayuya-s--tayuya-chakra-unseal-4",
+      "edo-tensei-yagura-s--water-mirror-1",
+      "edo-tensei-yagura-s--hook-staff-tilt-2",
+      "edo-tensei-yagura-s--mirror-image-3",
+      "edo-tensei-yagura-s--yagura-partial-tailed-beast-mode-4",
+      "edo-tensei-yagura-s--reflective-mirror-5"
     ],
-    "reviewed_count": 541,
+    "reviewed_count": 554,
     "reviewed_at": "2026-12-03"
   }
 }
