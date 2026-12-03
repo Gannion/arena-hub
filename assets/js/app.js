@@ -5,6 +5,7 @@ let abilities = [];
 let missions = [];
 let sources = [];
 let synergyRules = [];
+let abilitySignalRecords = [];
 let activeMissionSection = "character";
 const COLLECTION_STORAGE_KEY = "arenaHub.collection.v1";
 let unlockedCharacterIds = new Set();
@@ -25,7 +26,7 @@ async function loadData() {
   status.textContent = "Carregando base de dados…";
 
   try {
-    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias"];
+    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades"];
     const responses = await Promise.all(files.map((name) => fetch("./data/" + name + ".json")));
     const failed = responses.find((response) => !response.ok);
     if (failed) throw new Error("Falha ao carregar um dos arquivos de dados.");
@@ -36,6 +37,7 @@ async function loadData() {
     missions = Array.isArray(datasets[2].records) ? datasets[2].records : [];
     sources = Array.isArray(datasets[3].records) ? datasets[3].records : [];
     synergyRules = Array.isArray(datasets[4].rules) ? datasets[4].rules : [];
+    abilitySignalRecords = Array.isArray(datasets[5].records) ? datasets[5].records : [];
 
     status.textContent = "Base carregada · " + characters.length + " personagens · " +
       abilities.length + " habilidades · " + missions.length + " missões";
@@ -611,8 +613,16 @@ function saveTeam(event) {
 }
 
 function renderAbility(ability) {
+  const analysis = abilitySignalRecords.find((item) => item.ability_id === ability.id);
+  const signals = (analysis?.signals || []).map((signal) =>
+    '<span class="tactical-signal">' + escapeHtml(signal.label) + '</span>'
+  ).join("");
+  const signalMarkup = signals
+    ? '<div class="tactical-signals"><strong>Sinais táticos para revisão</strong><div class="signal-list">' + signals +
+      '</div><p class="meta">Identificação automática por texto. São pistas de interpretação, não conclusões confirmadas.</p></div>'
+    : "";
   return '<article class="record-detail"><strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
-    '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' +
+    '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + signalMarkup +
     '<p class="meta">Status: ' + escapeHtml(statusLabels[ability.status] || ability.status || "Pendente") +
     ' · Tipos: ' + escapeHtml((ability.effect_type || []).join(", ") || "Não classificados") + '</p>' +
     '<p class="meta">Fontes:</p>' + sourceList(ability.sources) + '</article>';
