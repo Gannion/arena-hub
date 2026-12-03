@@ -32,7 +32,7 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 
 A enciclopédia já carrega os quatro conjuntos JSON, oferece busca por nome/variante/vila, filtro por status e ficha expansível. A ficha consulta habilidades e missões pelo ID da variante e exibe as fontes associadas.
 
-A investigação identificou um caminho melhor: o catálogo oficial do jogo é disponibilizado pelo endpoint público `/api/selection-catalog`, e as missões estão presentes nos bundles públicos do cliente. Foi criado um coletor inicial que salva os dados em `data/importacao-oficial/`, sem sobrescrever a base canônica. A execução contra o site atual e a validação dos snapshots ainda estão pendentes. Consulte `docs/coleta-dados-oficiais.md`. O snapshot histórico do Naruto Helper de 2022 permanece descartado como base atual; detalhes em `docs/importacao-naruto-helper.md`.
+A coleta oficial já foi executada com sucesso pelo GitHub Actions, sem exigir computador local. O snapshot atual contém 228 personagens/variantes, 1.031 habilidades e 239 missões (incluindo missões de personagens, skins e bordas de perfil), em `data/importacao-oficial/`. Os dados continuam em staging: ainda precisam ser normalizados e validados antes de substituir os registros-piloto. Consulte `docs/coleta-dados-oficiais.md`. O snapshot histórico do Naruto Helper de 2022 permanece descartado como base atual; detalhes em `docs/importacao-naruto-helper.md`.
 
 O cadastro de habilidades ainda está vazio intencionalmente. As missões têm registros-piloto documentados, com requisitos pendentes quando não foram publicados. Os módulos Missões, Minha coleção e Montador permanecem desativados até que seus fluxos estejam implementados e testados.
 
