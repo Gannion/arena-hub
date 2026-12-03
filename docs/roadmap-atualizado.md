@@ -402,3 +402,16 @@ A auditoria de prontidão está registrada em docs/simulador-prontidao.md. O cat
 Snapshot validado nesta execução: 229 variantes, 1.031 habilidades, 1.031 interpretações revisadas, 6.889 relações candidatas em 114 variantes consumidoras. Distribuição: 3.697 candidatos de disrupção defensiva, 1.578 de proteção, 1.201 de preparação por stun, 237 de amplificação de dano, 154 de preparação por marca e 22 de suporte de recurso.
 
 **Importante:** os registros continuam como candidatos pendentes de revisão de par; não são sinergias confirmadas. O volume de candidatos de disrupção defensiva ainda exige refinamento de alvo, classe e janela. Próxima etapa: reduzir falsos positivos nessa família e ampliar regras específicas para cura, remoção de efeitos, counter/reflexão, imunidade, cooldown, cancelamento/substituição/supressão de habilidades, custos e sequências entre kits. O recomendador não deve tratar candidatos como confirmação até que a validação semântica e testes de jogo sustentem a relação.
+
+
+## Reconciliação oficial — Major Update 2.1.4 (02/12/2026)
+
+Fonte: [notícia Major Update 2.1.4](https://www.naruto-arena.site/news/major-update-214) e [balance changes Major Update 2.1.4](https://www.naruto-arena.site/balance-changes/major-update-214).
+
+- [x] Transcritas as oito entradas de balanceamento (boosts, tweaks e nerfs) em `data/updates/major-update-2.1.4.json`, preservando valores anteriores e novos, variante exata e condições.
+- [x] Registrados os oito personagens anunciados e cinco skins Road to Ninja como conteúdo anunciado, sem inventar habilidades ou missões ainda não verificadas nas fichas oficiais.
+- [ ] Resolver o ID da habilidade passiva Jiongu Heart Collection de Edo Tensei Kakuzu (S) e vincular a redução da vida dos corações para 10 (antes 15).
+- [ ] Aplicar os overrides na camada efetiva consumida pelo Montador, grafo semântico e recomendador; a transcrição não deve ser confundida com atualização automática de descrições históricas.
+- [ ] Coletar fichas e habilidades completas dos oito novos personagens, bem como os requisitos exatos da missão da skin exclusiva de Edo Tensei Madara.
+
+**Regra de versão:** análises e recomendações passam a considerar os overrides 2.1.4 quando disponíveis. Alterações condicionais, como Rehydration tornar-se Instant após Hydro Taijutsu, devem preservar a condição de sequência; não tratar a habilidade como Instant em todos os turnos. Rubber Wall agora concede redução de dano normal, portanto pode ser atravessada por efeitos de piercing; as demais proteções descritas não devem ser removidas sem evidência.
