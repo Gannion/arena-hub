@@ -17,7 +17,36 @@
       "format": "date"
     },
     "methodology": {
-      "type": "object"
+      "type": "object",
+      "properties": {
+        "coverage_policy": {
+          "type": "object",
+          "properties": {
+            "interaction_families": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "label",
+                  "description"
+                ],
+                "additionalProperties": true
+              }
+            },
+            "engine_support": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "target_normalization": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
     },
     "rules": {
       "type": "array",
@@ -49,13 +78,78 @@
             "type": "string"
           },
           "consumer_condition": {
-            "type": "object"
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              },
+              "damage_class": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "timing": {
+                "type": "string"
+              },
+              "resource": {
+                "type": "string"
+              },
+              "description": {
+                "type": "string"
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "description"
+            ],
+            "additionalProperties": true
           },
           "provider_match": {
-            "type": "object"
+            "type": "object",
+            "required": [
+              "kind",
+              "description"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "enemy_stun",
+                  "ally_chakra_supply_or_cost_reduction",
+                  "enemy_defense_disruption",
+                  "enemy_damage_taken_amplification",
+                  "enemy_mark",
+                  "ally_protection_or_healing",
+                  "ally_reactive_counter_or_reflect",
+                  "ally_cooldown_support"
+                ]
+              },
+              "description": {
+                "type": "string"
+              },
+              "required_character_variant_id": {
+                "type": "string"
+              },
+              "required_ability_id": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": true
           },
           "relation": {
-            "type": "string"
+            "enum": [
+              "setup_payoff",
+              "resource_support",
+              "reactive_support",
+              "protection_window",
+              "control_counterplay",
+              "kit_sequence"
+            ]
           },
           "evidence_level": {
             "enum": [
@@ -72,6 +166,32 @@
             ]
           },
           "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "manual_examples": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "summary",
+          "related_rule_id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "reported_by_user": {
+            "type": "boolean"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "related_rule_id": {
             "type": "string"
           }
         },
