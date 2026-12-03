@@ -196,6 +196,12 @@
       "reported_by_user": true,
       "summary": "Minato tem custo adicional temporário em Flying Thunder God; geração de chakra ou redução de custo pode sustentar a estratégia de continuar atacando.",
       "related_rule_id": "minato-flying-thunder-god-resource-loop"
+    },
+    {
+      "id": "reviewed-example-kurenai-itachi",
+      "reported_by_user": false,
+      "summary": "Demonic Illusion: Tree Binding Death, de Yuhi Kurenai, dobra por 2 turnos o dano de habilidades Mental contra o inimigo counterado com sucesso. Tsukuyomi, de Itachi, é Mental e causa dano; precisa atingir exatamente esse inimigo dentro da janela.",
+      "related_rule_id": "kurenai-tree-binding-itachi-tsukuyomi"
     }
   ]
 }
