@@ -118,10 +118,16 @@ for (const consumer of abilities) {
     /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,70}(?:enemy|target).{0,45}marked/i.test(description);
   const needsDamageAmp = damageNeed.length > 0;
   const needsResource = costNeed.length > 0 || /(?:custo|custará|custam|cost).{0,50}(?:adicional|a mais|extra|increase)/i.test(description);
-  const counterPayoffNeed = ce.find((effect) =>
-    !/(counter|reflect)/i.test(norm(effect.type)) &&
-    /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test([effect.target, effect.trigger, effect.evidence].join(" ")) &&
-    /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal|cooldown/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
+  const counterPayoffNeed = ce.find((effect) => {
+    const conditionText = [effect.target, effect.trigger].join(" ");
+    const payoffText = [effect.type, effect.trigger, effect.evidence].join(" ");
+    const refersToCounteredTarget = /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test(conditionText);
+    const hasPayoff = /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal|cooldown/i.test(payoffText);
+    const isSameSkillResolution = /^(skill_application|cooldown_increase)$/i.test(norm(effect.type)) &&
+      /counter bem-sucedido|counter success/i.test(norm(effect.trigger)) &&
+      /enemy_countered|countered_ability/i.test(norm(effect.target));
+    return !/(counter|reflect)/i.test(norm(effect.type)) && refersToCounteredTarget && hasPayoff && !isSameSkillResolution;
+  });
   if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length && !counterPayoffNeed) continue;
 
   for (const provider of abilities) {
