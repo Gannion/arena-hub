@@ -760,10 +760,74 @@ function semanticSynergyMarkup(profiles) {
   }).join("");
 }
 
+function explicitCrossCharacterReferences(profiles) {
+  const references = [];
+  profiles.forEach((sourceProfile) => {
+    profiles.filter((targetProfile) => targetProfile.character.id !== sourceProfile.character.id).forEach((targetProfile) => {
+      const targetSkills = new Map(targetProfile.skills.map((ability) => [
+        ability.name.toLocaleLowerCase("pt-BR"), ability
+      ]));
+      sourceProfile.skills.forEach((sourceAbility) => {
+        const mentions = [...(sourceAbility.description_raw || "").matchAll(/<SkillName>([\\s\\S]*?)<SkillName>/g)];
+        mentions.forEach((mention) => {
+          const name = mention[1].replace(/['"]/g, "").trim();
+          const targetAbility = targetSkills.get(name.toLocaleLowerCase("pt-BR"));
+          if (!targetAbility) return;
+          const key = sourceAbility.id + "|" + targetAbility.id;
+          if (references.some((item) => item.key === key)) return;
+          references.push({
+            key,
+            sourceCharacter: sourceProfile.character.variant_name || sourceProfile.character.base_name,
+            sourceAbility,
+            targetCharacter: targetProfile.character.variant_name || targetProfile.character.base_name,
+            targetAbility,
+            evidence: mention[0]
+          });
+        });
+      });
+    });
+  });
+  return references;
+}
+
+function pairAnalysisMarkup(profiles) {
+  const pairs = [];
+  for (let i = 0; i < profiles.length; i += 1) {
+    for (let j = i + 1; j < profiles.length; j += 1) {
+      const pair = [profiles[i], profiles[j]];
+      const reviewed = semanticSynergyMatches(pair).filter((match) => match.providerHits.length);
+      const reviewedCount = reviewed.reduce((total, match) => total + match.providerHits.length, 0);
+      const candidates = candidateInteractionMatches(pair);
+      const roles = teamCoverage(pair).filter((role) => role.count > 0);
+      const references = explicitCrossCharacterReferences(pair);
+      const names = pair.map((profile) => profile.character.variant_name || profile.character.base_name);
+      pairs.push({
+        names,
+        reviewed,
+        reviewedCount,
+        candidates,
+        roles,
+        references
+      });
+    }
+  }
+  return '<section class="analysis-evidence"><strong>Análise dos pares</strong><p class="meta">Cada dupla é avaliada separadamente antes da leitura do trio. A ausência de uma relação detectada não prova incompatibilidade.</p>' +
+    pairs.map((pair) => '<div class="pair-analysis"><b>' + escapeHtml(pair.names.join(" + ")) + '</b><p class="meta">Regras revisadas aplicáveis: ' +
+      pair.reviewedCount + ' · Relações candidatas: ' + pair.candidates.length + ' · Funções cobertas: ' +
+      (pair.roles.length ? pair.roles.map((role) => escapeHtml(role.label)).join(", ") : "nenhuma identificada") + '</p>' +
+      (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
+      (pair.references.length ? '<ul>' + pair.references.map((reference) => '<li>' +
+        escapeHtml(reference.sourceCharacter) + ' — ' + escapeHtml(reference.sourceAbility.name) +
+        ' referencia ' + escapeHtml(reference.targetCharacter) + ' — ' + escapeHtml(reference.targetAbility.name) +
+        '</li>').join("") + '</ul>' : '<p class="meta">Nenhuma referência direta entre habilidades desses dois personagens foi encontrada no texto.</p>') +
+      '</div>').join("") + '</section>';
+}
+
 function renderTeamAnalysis(team) {
   const profiles = teamProfiles(team.character_ids);
   const semanticSynergies = semanticSynergyMarkup(profiles);
   const candidateInteractions = candidateInteractionMarkup(profiles);
+  const pairAnalysis = pairAnalysisMarkup(profiles);
   const coverage = teamCoverage(profiles);
   const internalCombos = profiles.flatMap((profile) => explicitInternalCombos(profile.character.id).map((combo) => ({
     character: profile.character.variant_name || profile.character.base_name,
@@ -771,7 +835,7 @@ function renderTeamAnalysis(team) {
     to: combo.to.name
   })));
   const abilitySources = [...new Set(profiles.flatMap((profile) => profile.skills.flatMap((ability) => ability.sources || [])))];
-  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div>' + candidateInteractions + '<div class="coverage-grid">' +
+  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div>' + candidateInteractions + pairAnalysis + '<div class="coverage-grid">' +
     coverage.map((role) => '<div class="coverage-item"><span>' + escapeHtml(role.label) + '</span><strong>' +
       role.count + '/3</strong><div class="coverage-track"><i style="width:' + (role.count / 3 * 100) + '%"></i></div></div>').join("") +
     '</div><div class="analysis-evidence"><strong>O que sustenta a leitura</strong>' +
