@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset",
+    "game",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "game": {
+      "const": "Naruto Arena Classic"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "character_variant_id",
+          "description_raw",
+          "status",
+          "evidence",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "character_variant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description_raw": {
+            "type": "string"
+          },
+          "chakra_cost": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effect_type": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "duration": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cooldown": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "conditions": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timing": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "pending",
+              "disputed",
+              "retired"
+            ]
+          },
+          "evidence": {
+            "enum": [
+              "proven",
+              "documented",
+              "reported",
+              "pending",
+              "disputed"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dataset": {
+      "const": "habilidades"
+    }
+  },
+  "title": "Arena Hub — Habilidades"
+}
