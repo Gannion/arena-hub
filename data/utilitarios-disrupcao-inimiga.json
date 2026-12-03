@@ -27,9 +27,9 @@
         "conditional_extension_to_2_turns_while_tobi_sharingan_active"
       ],
       "caveats": [
-        "Does not cancel the skill itself; the skill can still resolve its damage component."
+        "Não cancela a habilidade em si; o componente de dano ainda pode resolver."
       ],
-      "interpretation_notes": "Suppresses non-damaging effects of the target's next offensive skill; Tobi Sharingan extends the suppression window to 2 turns.",
+      "interpretation_notes": "Suprime os efeitos não-danosos da próxima habilidade ofensiva do alvo; Tobi Sharingan amplia a janela para 2 turnos.",
       "source_limitations": []
     },
     {
@@ -50,9 +50,9 @@
         "reactive_affliction_damage_20"
       ],
       "caveats": [
-        "The suppression affects non-damaging effects, not necessarily the damage component or the skill activation itself."
+        "A supressão afeta os efeitos não-danosos, não necessariamente o componente de dano nem a ativação da habilidade."
       ],
-      "interpretation_notes": "Suppresses non-damaging effects of the next non-Mental offensive skill used by the target during the window.",
+      "interpretation_notes": "Suprime os efeitos não-danosos da próxima habilidade ofensiva não-Mental usada pelo alvo durante a janela.",
       "source_limitations": []
     },
     {
@@ -72,9 +72,9 @@
         "reactive_affliction_damage_20"
       ],
       "caveats": [
-        "This is duration reduction, not skill cancellation."
+        "Redução de duração não é cancelamento da habilidade."
       ],
-      "interpretation_notes": "Reduces the duration of the marked skill when it activates.",
+      "interpretation_notes": "Reduz a duração da habilidade marcada quando ela é ativada.",
       "source_limitations": []
     },
     {
@@ -92,9 +92,9 @@
       "review_status": "manually_reviewed",
       "secondary_operations": [],
       "caveats": [
-        "Ignoring beneficial effects is not the same as removing effects already applied."
+        "Ignorar efeitos benéficos não equivale a remover efeitos já aplicados."
       ],
-      "interpretation_notes": "The target ignores beneficial effects for 1 turn.",
+      "interpretation_notes": "O alvo ignora efeitos benéficos por 1 turno.",
       "source_limitations": [
         "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
       ]
@@ -117,9 +117,9 @@
         "affliction_damage_20"
       ],
       "caveats": [
-        "Healing suppression is distinct from general effect removal and from damage immunity."
+        "Supressão de cura é distinta de remoção geral de efeitos e de imunidade a dano."
       ],
-      "interpretation_notes": "The target ignores healing effects and its healing skills are stunned for 1 turn.",
+      "interpretation_notes": "O alvo ignora efeitos de cura e tem suas habilidades de cura atordoadas por 1 turno.",
       "source_limitations": [
         "Efeito composto; condições e interações estão discriminadas em review_notes."
       ]
@@ -142,9 +142,9 @@
         "affliction_damage_if_character_becomes_invulnerable"
       ],
       "caveats": [
-        "This is global and also affects Hanzo's own allies; do not present it as enemy-only support."
+        "Efeito global também atinge os aliados de Hanzo; não apresentar como suporte exclusivo contra inimigos."
       ],
-      "interpretation_notes": "Healing effects are ignored by all characters while the Toxic battlefield remains active.",
+      "interpretation_notes": "Efeitos de cura são ignorados por todos os personagens enquanto o campo Tóxico estiver ativo.",
       "source_limitations": []
     },
     {
@@ -165,9 +165,9 @@
         "affliction_damage_if_character_becomes_invulnerable"
       ],
       "caveats": [
-        "This is global and also affects Hanzo's own allies; do not present it as enemy-only support."
+        "Efeito global também atinge os aliados de Hanzo; não apresentar como suporte exclusivo contra inimigos."
       ],
-      "interpretation_notes": "Destructible defense is suppressed for all characters while Hanzo remains alive.",
+      "interpretation_notes": "Defesa destrutível é suprimida em todos os personagens enquanto Hanzo permanecer vivo.",
       "source_limitations": []
     },
     {
@@ -189,9 +189,9 @@
         "self_ability_replacement_with_sage_art_mystical_palm"
       ],
       "caveats": [
-        "The replacement next turn affects Kabuto's own White Rage ability, not the enemy's skill. The enemy skill is delayed, not canceled."
+        "A substituição no próximo turno afeta a própria habilidade White Rage do Kabuto, não a habilidade inimiga. A habilidade inimiga é atrasada, não cancelada."
       ],
-      "interpretation_notes": "All enemies receive +1 cooldown and paralysis for 1 turn; a new offensive skill used during the window is delayed by 1 turn.",
+      "interpretation_notes": "Todos os inimigos recebem +1 de cooldown e ficam paralisados por 1 turno; habilidade ofensiva nova usada nessa janela é atrasada por 1 turno.",
       "source_limitations": [
         "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
       ]
@@ -214,9 +214,9 @@
         "per_target_effect_ends_when_enemy_uses_new_skill"
       ],
       "caveats": [
-        "The effect ending when an enemy uses a new skill is termination of the debuff on that target, not cancellation of the enemy skill."
+        "O efeito terminar no alvo quando ele usa nova habilidade não significa que essa nova habilidade foi cancelada."
       ],
-      "interpretation_notes": "Enemy skill cooldowns are increased by 2 while the effect remains on each target.",
+      "interpretation_notes": "O cooldown das habilidades inimigas aumenta em 2 enquanto o efeito permanece em cada alvo.",
       "source_limitations": [
         "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
       ]
@@ -240,9 +240,9 @@
         "bypasses_invulnerability"
       ],
       "caveats": [
-        "This removes defensive abilities, not every enemy effect or skill."
+        "Remove habilidades defensivas, não todos os efeitos ou habilidades do inimigo."
       ],
-      "interpretation_notes": "Removes defensive abilities from the enemy and applies control; the ability bypasses invulnerability.",
+      "interpretation_notes": "Remove habilidades defensivas do inimigo e aplica controle; a habilidade atravessa invulnerabilidade.",
       "source_limitations": []
     },
     {
@@ -263,9 +263,9 @@
         "uncounterable_and_unignorable"
       ],
       "caveats": [
-        "Requires the named Detachment of Primitive World condition on the same target."
+        "Exige que o mesmo alvo esteja sob Detachment of Primitive World."
       ],
-      "interpretation_notes": "Removes the target's abilities only when the target is affected by Detachment of Primitive World.",
+      "interpretation_notes": "Remove as habilidades do alvo somente quando ele está afetado por Detachment of Primitive World.",
       "source_limitations": []
     },
     {
@@ -286,9 +286,9 @@
         "enemy_stun_for_1_turn"
       ],
       "caveats": [
-        "Terminates delayed skills only; do not generalize to Action or Instant skills."
+        "Encerra apenas habilidades Delayed; não generalizar para Action ou Instant."
       ],
-      "interpretation_notes": "Ends any delayed skill the target currently has, then stuns the target.",
+      "interpretation_notes": "Encerra qualquer habilidade Delayed que o alvo possua e, em seguida, o atordoa.",
       "source_limitations": [
         "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
       ]
@@ -312,9 +312,9 @@
         "conditional_non_mental_stun"
       ],
       "caveats": [
-        "Only delayed skills are canceled; the cost increase and stun have their own conditions and windows."
+        "Somente habilidades Delayed são canceladas; aumento de custo e stun têm condições/janelas próprias."
       ],
-      "interpretation_notes": "Cancels delayed skills on all enemies; successful cancellation also stuns their non-Mental skills.",
+      "interpretation_notes": "Cancela habilidades Delayed de todos os inimigos; o cancelamento bem-sucedido também atordoa as habilidades não-Mentais do usuário.",
       "source_limitations": [
         "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
       ]
@@ -337,9 +337,9 @@
         "conditional_stun_for_1_turn"
       ],
       "caveats": [
-        "Only delayed skills are canceled; an enemy with no delayed skill does not produce the cancellation payoff."
+        "Somente habilidades Delayed são canceladas; sem uma habilidade Delayed ativa, não há payoff de cancelamento."
       ],
-      "interpretation_notes": "Cancels any delayed skill on the selected enemy; successful cancellation stuns the user.",
+      "interpretation_notes": "Cancela qualquer habilidade Delayed do inimigo selecionado; cancelamento bem-sucedido atordoa o usuário.",
       "source_limitations": [
         "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
       ]
@@ -362,9 +362,9 @@
         "permanent_self_destructible_defense_gain_10_per_turn"
       ],
       "caveats": [
-        "The cooldown penalty applies to new skills used during the window, not retroactively to every active cooldown."
+        "A penalidade aplica-se a habilidades novas usadas durante a janela; não altera retroativamente todos os cooldowns ativos."
       ],
-      "interpretation_notes": "Any new enemy skill used during the 5-turn window has its cooldown increased by 1.",
+      "interpretation_notes": "Toda habilidade nova usada por inimigo durante a janela de 5 turnos recebe +1 de cooldown.",
       "source_limitations": [
         "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
       ]
@@ -387,9 +387,9 @@
         "bypasses_invulnerability"
       ],
       "caveats": [
-        "The source interpretation does not specify the duration of the cooldown increase."
+        "A interpretação de origem não especifica a duração do aumento."
       ],
-      "interpretation_notes": "Increases the target enemy's skill cooldowns by 2.",
+      "interpretation_notes": "Aumenta em 2 o cooldown das habilidades do inimigo.",
       "source_limitations": [
         "Aumenta recarga por 1 turno."
       ]
@@ -412,9 +412,9 @@
         "non_affliction_damage_reduction_10_for_1_turn"
       ],
       "caveats": [
-        "Freezes active cooldowns; it does not reset or remove them."
+        "Congela cooldowns ativos; não os reinicia nem remove."
       ],
-      "interpretation_notes": "Paralyzes the target's active cooldowns for 1 turn.",
+      "interpretation_notes": "Paralisa os cooldowns ativos do alvo por 1 turno.",
       "source_limitations": []
     },
     {
@@ -435,9 +435,9 @@
         "non_affliction_damage_reduction_20_for_1_turn"
       ],
       "caveats": [
-        "Freezes active cooldowns; it does not reset or remove them."
+        "Congela cooldowns ativos; não os reinicia nem remove."
       ],
-      "interpretation_notes": "Paralyzes the target's active cooldowns for 1 turn.",
+      "interpretation_notes": "Paralisa os cooldowns ativos do alvo por 1 turno.",
       "source_limitations": []
     },
     {
@@ -458,9 +458,9 @@
         "if_enemy_uses_new_skill_isobu_healing_bonus_5_permanently"
       ],
       "caveats": [
-        "The cooldown penalty and the permanent healing upgrade are mutually exclusive branches."
+        "O aumento de cooldown e a melhoria permanente de cura são ramos mutuamente exclusivos."
       ],
-      "interpretation_notes": "If an enemy does not use a new skill during the 2-turn condition, its skills receive +1 cooldown for 1 turn; otherwise Isobu's Tailed Beast Bomb gains permanent healing.",
+      "interpretation_notes": "Se um inimigo não usar habilidade nova durante a condição de 2 turnos, suas habilidades recebem +1 de cooldown por 1 turno; caso contrário, a Tailed Beast Bomb de Isobu recebe cura permanente adicional.",
       "source_limitations": [
         "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
       ]
@@ -482,9 +482,9 @@
         "ally_chakra_removal_and_steal_protection_for_4_turns"
       ],
       "caveats": [
-        "This is a mixed team-support and enemy-disruption effect; preserve both sides of the ability."
+        "Efeito misto de suporte à equipe e disrupção inimiga; preservar os dois lados da habilidade."
       ],
-      "interpretation_notes": "For 4 turns, each new enemy skill has its cooldown increased by 1; allies also lose 1 less chakra to removal or theft.",
+      "interpretation_notes": "Durante 4 turnos, cada nova habilidade inimiga recebe +1 de cooldown; aliados também perdem 1 chakra a menos por remoção ou roubo.",
       "source_limitations": [
         "Efeito composto; condições, custos e interações estão discriminados em review_notes."
       ]
@@ -507,7 +507,7 @@
         "cooldown_increase_by_1_for_1_turn"
       ],
       "caveats": [],
-      "interpretation_notes": "Increases the target enemy's skill cooldowns by 1 for 1 turn.",
+      "interpretation_notes": "Aumenta em 1 o cooldown das habilidades do alvo por 1 turno.",
       "source_limitations": [
         "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
       ]
@@ -530,9 +530,9 @@
         "conditional_damage_bonus_10_if_cooldowns_already_increased_or_frozen"
       ],
       "caveats": [
-        "The effect does not stack."
+        "O efeito não acumula."
       ],
-      "interpretation_notes": "Paralyzes the target's cooldowns for 2 turns.",
+      "interpretation_notes": "Paralisa os cooldowns do alvo por 2 turnos.",
       "source_limitations": [
         "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
       ]
@@ -555,7 +555,7 @@
         "bonus_damage_10_against_enemies_with_frozen_cooldowns"
       ],
       "caveats": [],
-      "interpretation_notes": "Increases all enemy skill cooldowns by 1 for 1 turn.",
+      "interpretation_notes": "Aumenta em 1 o cooldown de todos os inimigos por 1 turno.",
       "source_limitations": [
         "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
       ]
@@ -577,9 +577,9 @@
         "conditional_damage_bonus_10_if_enemy_does_not_use_new_skill"
       ],
       "caveats": [
-        "Cooldown increase and conditional damage bonus have separate triggers."
+        "Aumento de cooldown e bônus de dano condicional têm gatilhos separados."
       ],
-      "interpretation_notes": "Increases all enemy cooldowns by 1 for 1 turn; enemies that do not use a new skill receive 10 additional damage from Ameyuri's skills.",
+      "interpretation_notes": "Aumenta em 1 o cooldown de todos os inimigos por 1 turno; inimigos que não usarem habilidade nova recebem 10 de dano adicional das habilidades de Ameyuri.",
       "source_limitations": [
         "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
       ]
@@ -603,9 +603,9 @@
         "self_ability_ends_after_successful_counter"
       ],
       "caveats": [
-        "This penalty applies only to the ability successfully countered; it is not a global cooldown increase."
+        "A penalidade aplica-se apenas à habilidade counterada com sucesso; não é aumento global de cooldown."
       ],
-      "interpretation_notes": "After Izanami successfully counters an enemy skill, the current cooldown of that countered ability increases by 3.",
+      "interpretation_notes": "Após counterar uma habilidade inimiga com sucesso, aumenta em 3 o cooldown atual daquela habilidade.",
       "source_limitations": []
     }
   ]
