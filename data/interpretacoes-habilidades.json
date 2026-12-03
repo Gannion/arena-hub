@@ -6348,25 +6348,111 @@
       "ability_id": "nara-shikaku-s--master-shadow-imitation-1",
       "character_variant_id": "nara-shikaku-s",
       "ability_name": "Master Shadow Imitation",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "stun",
+          "target": "enemy",
+          "evidence": "atordoadas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "habilidades não-mentais"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Shadow Dispersion",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "turno seguinte"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e atordoa habilidades não-mentais por 2 turnos. No turno seguinte, vira Shadow Dispersion.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikaku-s--black-spider-lily-2",
       "character_variant_id": "nara-shikaku-s",
       "ability_name": "Black Spider Lily",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemies",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "3 turnos",
+          "scope": "habilidades de Shikaku"
+        },
+        {
+          "type": "stun_duration_bonus",
+          "target": "enemy",
+          "evidence": "1 turno a mais",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "inimigo usa nova habilidade de atordoamento e é atordoado por Shikaku dentro da janela"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, habilidades de Shikaku causam 10 de dano adicional aos inimigos. Se um inimigo usar nova habilidade de atordoamento e for atordoado por Shikaku durante a janela, o atordoamento dura 1 turno adicional.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikaku-s--problem-analysis-3",
       "character_variant_id": "nara-shikaku-s",
       "ability_name": "Problem Analysis",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_prevention",
+          "target": "self_or_ally",
+          "evidence": "não causará dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira habilidade ofensiva não-affliction de dano contra o protegido"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self_or_ally",
+          "evidence": "defesa destrutível igual ao dano original",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "habilidade interceptada",
+          "scope": "valor igual ao dano original prevenido"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Shikaku ou um aliado por 1 turno. A primeira habilidade ofensiva de dano não-affliction usada contra o protegido não causa dano; ele ganha defesa destrutível igual ao dano original.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikaku-s--human-barricade-4",
       "character_variant_id": "nara-shikaku-s",
       "ability_name": "Human Barricade",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Nara Shikaku (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikaku-s--shadow-dispersion-5",
@@ -6374,46 +6460,155 @@
       "ability_name": "Shadow Dispersion",
       "effects": [
         {
+          "type": "damage",
+          "target": "all_enemies_without_master_shadow",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
           "type": "stun",
-          "target": "unspecified",
-          "evidence": "os os inimigos que não estão afetados por <SkillName>'Master Shadow Imitation'<SkillName>, <Effects>atordoando<Effects> suas habilidades <Classes>não-mentais<Classes> por 1 turno e <Damage>causando 20 de dano<D",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>não-mentais<Classes> por 1 turno e <Damage>causando 20 ",
-          "conditional": false
+          "target": "all_enemies_without_master_shadow",
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não-mentais",
+          "limitations": [
+            "Não afeta inimigos sob Master Shadow Imitation."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atinge todos os inimigos que não estejam afetados por Master Shadow Imitation, atordoando habilidades não-mentais por 1 turno e causando 20 de dano.",
+      "conditions": []
     },
     {
       "ability_id": "shizune-s--full-team-recovery-1",
       "character_variant_id": "shizune-s",
       "ability_name": "Full Team Recovery",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing",
+          "target": "self_and_allies",
+          "evidence": "em 15 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        },
+        {
+          "type": "conditional_healing_bonus",
+          "target": "self_and_allies",
+          "evidence": "curar Shizune e seus aliados em 20 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "trigger": "Chakra Reinforcement ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Shizune e todos os aliados em 15 de vida; durante Chakra Reinforcement, cura 20.",
+      "conditions": []
     },
     {
       "ability_id": "shizune-s--katsuyu-interception-2",
       "character_variant_id": "shizune-s",
       "ability_name": "Katsuyu Interception",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira habilidade ofensiva usada no aliado protegido"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Shizune ou um aliado por 1 turno; a primeira habilidade ofensiva usada no protegido é counterada.",
+      "conditions": []
     },
     {
       "ability_id": "shizune-s--chakra-reinforcement-3",
       "character_variant_id": "shizune-s",
       "ability_name": "Chakra Reinforcement",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "redução",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "ability_improvement",
+          "target": "self_ability",
+          "evidence": "Full Team Recovery",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Chakra Reinforcement ativo"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Four-Corner Sealing Barrier",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "próximos 3 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, Shizune recebe 10 de redução de dano e Full Team Recovery é aprimorada. Nos 3 turnos seguintes, vira Four-Corner Sealing Barrier.",
+      "conditions": []
     },
     {
       "ability_id": "shizune-s--sliding-dodge-4",
       "character_variant_id": "shizune-s",
       "ability_name": "Sliding Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Shizune (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shizune-s--four-corner-sealing-barrier-5",
       "character_variant_id": "shizune-s",
       "ability_name": "Four-Corner Sealing Barrier",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "após causar dano"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a um inimigo e depois torna Shizune invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "aburame-torune-s--armor-of-venom-1",
@@ -6574,31 +6769,138 @@
       "ability_id": "yamanaka-fu-s--tanto-slash-1",
       "character_variant_id": "yamanaka-fu-s",
       "ability_name": "Tanto Slash",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "15 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "alvo counterado por Mind Puppet Switch"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano; causa 15 adicional se o inimigo tiver sido counterado por Mind Puppet Switch.",
+      "conditions": []
     },
     {
       "ability_id": "yamanaka-fu-s--quickened-mind-body-switch-2",
       "character_variant_id": "yamanaka-fu-s",
       "ability_name": "Quickened Mind Body Switch",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades defensivas"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "15 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "affected_ability": "Tanto Slash",
+          "duration": "próximo turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e torna o inimigo invulnerável a habilidades defensivas por 1 turno. No próximo turno, Tanto Slash causa 15 de dano adicional a esse inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "yamanaka-fu-s--mind-puppet-switch-3",
       "character_variant_id": "yamanaka-fu-s",
       "ability_name": "Mind Puppet Switch",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira habilidade ofensiva física ou de chakra contra Fu ou aliado"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "attacking_enemy",
+          "evidence": "Mind Puppet Switch - Attack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "todas as habilidades do inimigo counterado"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self_ability",
+          "evidence": "terminar",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "após counterar o primeiro atacante"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, a primeira habilidade ofensiva física ou de chakra usada contra Fu ou um aliado é counterada. Todas as habilidades do atacante são substituídas por Mind Puppet Switch - Attack por 2 turnos; a armadilha termina.",
+      "conditions": []
     },
     {
       "ability_id": "yamanaka-fu-s--aggresive-retreat-4",
       "character_variant_id": "yamanaka-fu-s",
       "ability_name": "Aggresive Retreat",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Yamanaka Fu (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "yamanaka-fu-s--mind-puppet-switch-attack-5",
       "character_variant_id": "yamanaka-fu-s",
       "ability_name": "Mind Puppet Switch - Attack",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a um inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "shimura-danzo-s--izanagi-1",
@@ -12751,11 +13053,26 @@
       "inuzuka-tsume-s--man-beast-defense-4",
       "inuzuka-tsume-s--fierce-bite-5",
       "yamanaka-inoichi-s--mind-shatter-2",
+      "nara-shikaku-s--master-shadow-imitation-1",
+      "nara-shikaku-s--black-spider-lily-2",
+      "nara-shikaku-s--problem-analysis-3",
+      "nara-shikaku-s--human-barricade-4",
+      "nara-shikaku-s--shadow-dispersion-5",
+      "shizune-s--full-team-recovery-1",
+      "shizune-s--katsuyu-interception-2",
+      "shizune-s--chakra-reinforcement-3",
+      "shizune-s--sliding-dodge-4",
+      "shizune-s--four-corner-sealing-barrier-5",
       "aburame-torune-s--armor-of-venom-1",
       "aburame-torune-s--jar-of-poison-2",
       "aburame-torune-s--venom-explosion-3",
       "aburame-torune-s--super-leap-4",
       "aburame-torune-s--venom-beetle-5",
+      "yamanaka-fu-s--tanto-slash-1",
+      "yamanaka-fu-s--quickened-mind-body-switch-2",
+      "yamanaka-fu-s--mind-puppet-switch-3",
+      "yamanaka-fu-s--aggresive-retreat-4",
+      "yamanaka-fu-s--mind-puppet-switch-attack-5",
       "chiyo-s--one-s-own-life-reincarnation-5",
       "kankuro-s--kuroari-trap-1",
       "kankuro-s--karasu-knives-2",
@@ -12786,7 +13103,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 169,
+    "reviewed_count": 184,
     "reviewed_at": "2026-12-03"
   }
 }
