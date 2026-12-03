@@ -129,7 +129,7 @@ Na execução de coleta oficial de 03/12/2026, a etapa de gravação do snapshot
 
 ## Atualização de execução e reconciliação do grafo — 03/12/2026
 
-A validação integral mais recente foi concluída com sucesso no GitHub Actions **#376**. Sintaxe, interpretações, regras de sinergia, cobertura, geração do grafo, regressões, Montador de Equipes, Major Update 2.1.4, coleta oficial, gravação do snapshot e publicação do artefato passaram.
+A validação integral mais recente foi concluída com sucesso no GitHub Actions **#383**. Sintaxe, interpretações, regras de sinergia, cobertura, geração do grafo, regressões, Montador de Equipes, Major Update 2.1.4, coleta oficial, gravação do snapshot e publicação do artefato passaram.
 
 ### Snapshot validado
 
@@ -138,20 +138,21 @@ A validação integral mais recente foi concluída com sucesso no GitHub Actions
 | Variantes | 229 |
 | Habilidades | 1.031 |
 | Habilidades revisadas manualmente | 1.031 |
-| Efeitos | 1.728 |
+| Efeitos | 1.731 |
 | Condições | 5 |
-| Efeitos + condições revisados | 1.733 |
+| Efeitos + condições revisados | 1.736 |
+| Escopos de destinatário normalizados | 589 |
 | Destinatários mistos explícitos | 87 |
-| Relações candidatas | 2.233 |
+| Relações candidatas | 2.218 |
 | Variantes consumidoras com candidatos | 218 |
 
-### Distribuição atual das 2.233 relações
+### Distribuição atual das 2.218 relações
 
 | Família | Pares |
 |---|---:|
 | Amplificação de dano | 734 |
 | Suporte de cooldown aliado | 820 |
-| Janela de proteção/cura pós-custo | 252 |
+| Janela de proteção/cura pós-custo | 237 |
 | Suporte de recurso | 55 |
 | Suporte de imunidade | 20 |
 | Limpeza de efeitos | 0 |
@@ -179,10 +180,11 @@ A validação integral mais recente foi concluída com sucesso no GitHub Actions
 - A reflexão foi auditada separadamente: não há consumidor com payoff explícito por inimigo refletido; os 17 registros de imunidade a counter/reflexão protegem a própria habilidade e não são provedores de sinergia externa.
 - Os 20 pares de imunidade cobrem custos Affliction de 10 consumidoras com Kankuro (S) e Dodai (S). Chakra Transfer foi normalizada como efeito misto: Karin paga o custo, enquanto o aliado recebe a cura.
 - O ramo aliado de Chakra Transfer foi preservado de forma restrita: seus 14 pares de cura pós-custo voltaram a ser reconhecidos, sem habilitar globalmente todos os efeitos mistos como provedores aliados.
+- A família de cura pós-custo foi refinada para 237 pares. Hachibi Chakra Cloak foi decomposta: a cura é exclusiva de Bee, enquanto o bônus de dano é da equipe; 15 falsos pares foram removidos.
 - Os 13 pares de setup por cooldown distinguem aumento, paralisação, cooldown de habilidade específica e gatilhos condicionais.
 - A auditoria de marcas eliminou 154 falsos candidatos: os payoffs atuais dependem de marcas nominais do próprio kit ou de marcas aplicadas pelo próprio consumidor; não há consumidor externo de marca genérica no catálogo atual.
 - A auditoria de recurso excluiu 11 falsos pares em que Kankuro (S) reduz o custo da própria Puppet Manipulation, não do aliado protegido.
 - A amplificação de dano permanece restrita às quatro classes/condições dos provedores e agora sinaliza explicitamente componentes Affliction em habilidades híbridas.
 - Os 36 conflitos de interferência Delayed, 12 de terminação Action/Control, 12 de atraso temporal e 12 de substituição continuam separados; nenhum foi promovido automaticamente a sinergia positiva.
 
-**Regra de interpretação:** as 2.233 relações são candidatos rastreáveis, não 2.233 sinergias comprovadas. O CI valida integridade, evidência, escopos e regressões estruturais; ordem real de resolução, competição entre counters e janelas temporais ainda exigem partidas documentadas.
+**Regra de interpretação:** as 2.218 relações são candidatos rastreáveis, não 2.218 sinergias comprovadas. O CI valida integridade, evidência, escopos e regressões estruturais; ordem real de resolução, competição entre counters e janelas temporais ainda exigem partidas documentadas.
