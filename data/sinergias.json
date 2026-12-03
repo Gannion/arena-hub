@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-03",
+  "methodology": {
+    "principle": "Interpretar condições, custos, alvos, duração e consequências das habilidades. Uma sinergia existe quando uma habilidade de um ninja prepara, habilita, potencializa, protege ou financia uma habilidade de outro.",
+    "evidence_levels": {
+      "direct": "A descrição de uma habilidade nomeia explicitamente a outra habilidade ou seu efeito.",
+      "semantic": "A relação é inferida a partir de efeitos e condições descritos nas habilidades, com justificativa textual.",
+      "candidate": "Existe uma compatibilidade possível, mas depende de alvo, tempo, custo, escolha ou validação em partida."
+    },
+    "chakra_semantics": {
+      "generation": "Ganhar ou conceder chakra ao próprio personagem/aliado pode sustentar custos futuros.",
+      "cost_reduction": "Reduzir o custo de habilidades do aliado sustenta diretamente uma estratégia de uso repetido.",
+      "enemy_disruption": "Remover ou roubar chakra do inimigo pressiona o recurso adversário, mas não deve ser tratado como chakra recebido pelo aliado, a menos que a descrição diga explicitamente que o chakra é transferido."
+    },
+    "constraints": [
+      "Variantes normais e (S) são entidades distintas.",
+      "Só considerar personagens desbloqueados ao montar ou sugerir equipes.",
+      "Não afirmar eficácia competitiva ou taxa de vitória sem resultados de partidas.",
+      "Considerar compatibilidade de alvo, classe de habilidade, duração, cooldown, custo e pré-requisitos."
+    ]
+  },
+  "rules": [
+    {
+      "id": "konan-sword-of-paper-stun",
+      "title": "Preparar alvo atordoado para Konan",
+      "consumer_character_variant_id": "konan-s",
+      "consumer_ability_id": "konan-s--sword-of-paper-1",
+      "consumer_condition": {
+        "kind": "target_status",
+        "status": "stunned",
+        "description": "Sword of Paper causa 10 de dano adicional se o inimigo estiver atordoado."
+      },
+      "provider_match": {
+        "kind": "enemy_stun",
+        "description": "Outra habilidade da equipe precisa atordoar habilidades do mesmo inimigo antes de Konan usar Sword of Paper."
+      },
+      "relation": "setup_payoff",
+      "evidence_level": "semantic",
+      "confidence": "high",
+      "notes": "A condição e o bônus estão explícitos na habilidade de Konan (S). A compatibilidade depende de o atordoamento ainda estar ativo no momento do ataque e de a habilidade provedora afetar o alvo escolhido."
+    },
+    {
+      "id": "minato-flying-thunder-god-resource-loop",
+      "title": "Sustentar os custos crescentes de Flying Thunder God",
+      "consumer_character_variant_id": "namikaze-minato",
+      "consumer_ability_id": "namikaze-minato--flying-thunder-god-1",
+      "consumer_condition": {
+        "kind": "escalating_cost",
+        "resource": "chakra",
+        "description": "Após o uso, Flying Thunder God custa 1 chakra aleatório adicional pelos próximos 3 turnos e causa 15 de dano adicional."
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Habilidades que concedem chakra a um aliado ou reduzem custos de habilidades do aliado podem ajudar a sustentar a sequência de ataques."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Space-Time Kunai Scatter também gera 1 chakra aleatório para o próprio Minato por 2 turnos. Suportes externos precisam ser avaliados conforme alvo, tipo de chakra, duração e custo. Remover/roubar chakra do inimigo é pressão de recurso, não geração para Minato, salvo transferência explícita."
+    }
+  ],
+  "manual_examples": [
+    {
+      "id": "user-example-konan",
+      "reported_by_user": true,
+      "summary": "Konan causa mais dano em alvo atordoado; portanto, ninjas que atordoem o mesmo alvo podem preparar o bônus.",
+      "related_rule_id": "konan-sword-of-paper-stun"
+    },
+    {
+      "id": "user-example-minato",
+      "reported_by_user": true,
+      "summary": "Minato tem custo adicional temporário em Flying Thunder God; geração de chakra ou redução de custo pode sustentar a estratégia de continuar atacando.",
+      "related_rule_id": "minato-flying-thunder-god-resource-loop"
+    }
+  ]
+}
