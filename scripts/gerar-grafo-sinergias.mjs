@@ -126,6 +126,11 @@ const delayedSkillConsumers = [
   ["edo-tensei-hanzo-s--poison-sickle-1", "reactive_damage"]
 ];
 const delayedSkillConsumerIds = new Set(delayedSkillConsumers.map(([abilityId]) => abilityId));
+const delayedSkillCancellationProviderIds = new Set([
+  "yamanaka-ino-s--mind-body-switch-1",
+  "sennin-kabuto-s--inorganic-reanimation-2",
+  "sennin-kabuto-s--sage-art-mystical-palm-5"
+]);
 
 for (const consumer of abilities) {
   if (consumer.status !== "confirmed") continue;
@@ -369,10 +374,10 @@ for (const consumer of abilities) {
       }
 
       const providerTypeForInterference = norm(pe.type);
-      const providerSkillSuppression = /ability_replacement|skill_cancellation|delayed_skill_termination|delayed_skill_cancellation|offensive_skill_removal|offensive_skill_suppression|skill_suppression/i.test(providerTypeForInterference) &&
-        !/ally_offensive_skill_removal|self_offensive_skill_removal/i.test(providerTypeForInterference) &&
+      const providerSkillSuppression = delayedSkillCancellationProviderIds.has(provider.id) &&
+        /delayed_skill_termination|delayed_skill_cancellation|skill_cancellation/i.test(providerTypeForInterference) &&
         /habilidade|habilidades|skill|skills/i.test(providerText) &&
-        /anulad|remov|cancel|termin|substitu|atordo|incapaz|suppress|stun|replace/i.test(providerText);
+        /anulad|remov|cancel|termin/i.test(providerText);
       if (consumerReactive && providerSkillSuppression && isExplicitEnemy(pe)) {
         add(consumer, provider, "enemy_skill_interference", { evidence: consumer.description_raw }, pe,
           "A consumidora reage ao uso de nova habilidade ofensiva pelo inimigo; a provedora pode cancelar, terminar, remover ou substituir uma habilidade inimiga antes de sua resolução.",
