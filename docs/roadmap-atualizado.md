@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 516 habilidades revisadas manualmente (50,05%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 528 habilidades revisadas manualmente (51,21%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 516 habilidades revisadas manualmente (50,05%), distribuídas por 108/229 variantes.
-- 1.377 efeitos e condições estruturados identificados; 1.231 revisados manualmente e 146 ainda não revisados.
+- 528 habilidades revisadas manualmente (51,21%), distribuídas por 108/229 variantes.
+- 1.382 efeitos e condições estruturados identificados; 1.243 revisados manualmente e 139 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -140,3 +140,8 @@ Foram concluídos os kits de Edo Tensei Ginkaku (S), Edo Tensei Haku (S) e Edo T
 ### Lote de revisão — 03/12/2026 (continuação 9)
 
 Foram concluídos os kits de Edo Tensei Jinpachi (S), Edo Tensei Kinkaku (S) e Edo Tensei Mangetsu (S). A análise registrou as preparações distintas de Jinpachi para dano perfurante ou affliction permanente, com retaliação se a defesa for destruída; o dano affliction persistente e o counter condicional invisível de Kinkaku; e a regeneração acumulável, além dos sete efeitos aleatórios de espada que modificam Hydrification Technique de Mangetsu. A cobertura chegou a 516/1.031 habilidades (50,05%), distribuídas por 123/229 variantes, com 100 variantes completas. A camada contém 1.377 efeitos/condições, dos quais 1.231 revisados manualmente e 146 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 10)
+
+Foram concluídos os kits de Edo Tensei Muu (S), Edo Tensei Nagato (S) e Edo Tensei Pakura (S). A análise registrou a proteção reativa e vulnerabilidade permanente gerada por Fission, os efeitos de Chameleon Covering sobre Atomic Detachment; o aprimoramento de Human Path e Preta Path por Animal Path; e as sinergias de Scorch Release, Searing Combat e Steaming Murder com dano affliction, bloqueio de cura, stun e amplificações condicionais. A cobertura chegou a 528/1.031 habilidades (51,21%), distribuídas por 126/229 variantes, com 103 variantes completas. A camada contém 1.382 efeitos/condições, dos quais 1.243 revisados manualmente e 139 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
