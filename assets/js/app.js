@@ -530,12 +530,11 @@ function candidateInteractionMatches(profiles) {
         /(?:se|quando|enquanto)\s+(?:o\s+)?(?:inimigo|alvo)\s+(?:estiver\s+)?atordoado/i.test(description);
       const hasDamagePayoff = /(?:additional damage|dano adicional|caus(?:e|a|ará)\s+\d+\s+(?:de\s+)?dano)/i.test(description);
       const interpretation = interpretationFor(consumerAbility.id);
-      const reviewedCostIncrease = (interpretation?.effects || []).some((effect) =>
-        effect.review_status === "manually_reviewed" &&
-        effect.type === "cost_increase" && effect.target === "self_ability"
+      const costIncreaseSignal = (interpretation?.effects || []).find((effect) =>
+        effect.type === "cost_increase" && ["self_ability", "self_or_actor"].includes(effect.target)
       );
-      const possibleCostIncrease = /(?:costs?|custará|custara|custa)\s+(?:\d+\s+)?(?:random\s+)?(?:chakra|chakra aleatório)\s+(?:more|additional|adicional)/i.test(description);
-      const needsResourceSupport = reviewedCostIncrease || possibleCostIncrease;
+      const possibleCostIncrease = /(?:this ability|essa habilidade).{0,100}(?:costs?|custará|custara|custa).{0,60}(?:additional|more|adicional)/i.test(description);
+      const needsResourceSupport = Boolean(costIncreaseSignal) || possibleCostIncrease;
 
       if (!hasStunnedTargetCondition && !needsResourceSupport) return;
       profiles.filter((profile) => profile.character.id !== consumerProfile.character.id).forEach((providerProfile) => {
@@ -553,7 +552,11 @@ function candidateInteractionMatches(profiles) {
                 ["ally", "selected_ally", "ally_or_team"].includes(effect.target);
               const allyCostReduction = effect.type === "cost_reduction" &&
                 ["ally", "ally_or_team"].includes(effect.target);
-              if (allySupply || allyCostReduction) {
+              const consumerResource = costIncreaseSignal?.resource;
+              const resourceCompatible = !consumerResource || !effect.resource ||
+                effect.resource === consumerResource ||
+                (consumerResource === "chakra" && effect.resource === "random_chakra");
+              if ((allySupply || allyCostReduction) && resourceCompatible) {
                 relation = "suporte de recurso";
                 reason = "O parceiro possui um efeito revisado que pode conceder chakra a um aliado ou reduzir custo. Compatibilidade de tipo de chakra, classe, alvo, gatilho e duração ainda precisa ser conferida.";
               }
@@ -582,12 +585,10 @@ function candidateInteractionMatches(profiles) {
     if (!consumerAbility) return;
     profiles.filter((profile) => profile.character.id !== consumer.character.id).forEach((profile) => {
       profile.skills.forEach((ability) => {
-        const interpretation = interpretationFor(ability.id);
-        (interpretation?.effects || []).forEach((effect) => {
+        reviewedEffectsFor(ability).forEach((effect) => {
           const isStun = rule.provider_match.kind === "enemy_stun" &&
-            effect.review_status === "manually_reviewed" && effect.type === "stun" && effectTargetsEnemy(effect);
+            effect.type === "stun" && effectTargetsEnemy(effect);
           const isResource = rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction" &&
-            effect.review_status === "manually_reviewed" &&
             ((effect.type === "chakra_gain" && ["ally", "selected_ally", "ally_or_team"].includes(effect.target)) ||
              (effect.type === "cost_reduction" && ["ally", "ally_or_team"].includes(effect.target)));
           if (isStun || isResource) curatedPairs.add(consumerAbility.id + "|" + ability.id);
