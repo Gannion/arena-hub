@@ -346,6 +346,51 @@ for (const consumer of abilities) {
   }
 }
 
+// Regras de par revisadas manualmente: remoção/lockout muda se o follow-up pode resolver.
+const addReviewedPair = (consumerId, providerId, consumerEffectType, providerEffectType, relation, reason, caveats) => {
+  const consumer = abilityById.get(consumerId);
+  const provider = abilityById.get(providerId);
+  const consumerEffect = reviewed(consumerId).find((effect) => effect.type === consumerEffectType);
+  const providerEffect = reviewed(providerId).find((effect) => effect.type === providerEffectType);
+  if (consumer && provider && consumerEffect && providerEffect) {
+    add(consumer, provider, relation, consumerEffect, providerEffect, reason, caveats);
+  }
+};
+const highSpeedTaijutsu = "rock-lee--high-speed-taijutsu-1";
+const toadOilFlameBullet = "jiraiya--toad-oil-flame-bullet-5";
+const gaiNunchakuStyle = "maito-gai-s--gai-nunchaku-style-1";
+const universalPull = "deva-path-pein-s--universal-pull-3";
+const kushinaChains = "uzumaki-kushina--adamantine-sealing-chains-3";
+const dustImplode = "tsuchikage-s--dust-implode-5";
+
+for (const consumerId of [highSpeedTaijutsu, toadOilFlameBullet, gaiNunchakuStyle, universalPull]) {
+  const consumerEffectType = consumerId === gaiNunchakuStyle ? "reactive_damage" :
+    consumerId === universalPull ? "reactive_counter" : "damage_over_time";
+  addReviewedPair(consumerId, kushinaChains, consumerEffectType, "invulnerability",
+    "enemy_followup_lockout_conflict",
+    "Kushina remove as habilidades defensivas, mas depois torna o alvo invulnerável a quaisquer outras habilidades por 2 turnos; um follow-up no mesmo alvo pode não resolver.",
+    ["Conflito condicional à ordem: habilidades aplicadas antes do lockout podem continuar seus efeitos; novas habilidades usadas durante a invulnerabilidade não devem ser presumidas como válidas.",
+     "A invulnerabilidade dura 2 turnos; fora dessa janela, a remoção defensiva pode ter valor próprio.",
+     "Não tratar a remoção inicial de defesas como janela ofensiva sem considerar a invulnerabilidade subsequente."]);
+}
+for (const consumerId of [highSpeedTaijutsu, toadOilFlameBullet]) {
+  addReviewedPair(consumerId, dustImplode, "damage_over_time", "effect_removal",
+    "enemy_ability_removal_followup",
+    "Dust Implode remove as habilidades do inimigo afetado por Detachment of Primitive World; pressão de dano posterior pode aproveitar a ausência de habilidades defensivas.",
+    ["Exige que o mesmo alvo esteja afetado por Detachment of Primitive World quando Dust Implode resolve.",
+     "A remoção de habilidades não equivale a remover efeitos já aplicados; confirmar quais defesas ativas são removidas.",
+     "Toad Oil Flame Bullet atinge todos os inimigos; o benefício específico é apenas no alvo marcado."]);
+}
+for (const consumerId of [gaiNunchakuStyle, universalPull]) {
+  const consumerEffectType = consumerId === gaiNunchakuStyle ? "reactive_damage" : "reactive_counter";
+  addReviewedPair(consumerId, dustImplode, consumerEffectType, "effect_removal",
+    "enemy_ability_removal_trigger_conflict",
+    "Dust Implode remove todas as habilidades do alvo; isso pode impedir o uso de nova habilidade exigido pelo gatilho reativo da consumidora.",
+    ["Exige o alvo afetado por Detachment of Primitive World.",
+     "Gai Nunchaku Style precisa que o inimigo use uma nova habilidade Physical; Universal Pull precisa de uma nova habilidade ofensiva.",
+     "Conflito potencial de gatilho, não bloqueio absoluto de todo o dano da habilidade consumidora."]);
+}
+
 const byConsumer = {};
 for (const item of candidates) {
   byConsumer[item.consumer_character_variant_id] = (byConsumer[item.consumer_character_variant_id] || 0) + 1;
