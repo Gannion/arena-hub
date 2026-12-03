@@ -361,3 +361,6 @@ M1 concluído: 1.031/1.031 habilidades revisadas manualmente (100%), 1.733/1.733
 O banco de sinergias foi atualizado para a versão 3: quatro regras curadas e três exemplos manuais. O motor reconhece seis famílias de interação e oito tipos de provedor. A regra Kurenai → Itachi foi validada por classe: o efeito de Tree Binding Death dobra o dano de habilidades Mental no inimigo counterado, e Tsukuyomi é Mental; a aplicação exige counter bem-sucedido, mesmo alvo e janela temporal de 2 turnos. O escopo do provedor está limitado à habilidade exata de Kurenai.
 
 A normalização de destinatários foi concluída para 590 efeitos que antes tinham alvo genérico; 86 mantêm múltiplos destinatários explicitados em `recipient_options`. Zero alvos genéricos permanecem. Os tipos de efeito compostos foram preservados quando contêm múltiplos resultados; a próxima auditoria deve decompor componentes atômicos apenas quando isso melhorar a precisão das relações. O workflow do GitHub Actions executa `node --check` da aplicação, valida as interpretações e valida referências/regras do banco de sinergias.
+
+
+Documento de apoio M2: `docs/sinergias-curadas.md` descreve as quatro regras curadas, seus alvos, condições, janelas e limitações. O README aponta para esse documento e para o validador de sinergias.
