@@ -333,6 +333,31 @@ assert.ok(namedTerminationInterference.every((item) =>
   item.caveats.some((caveat) => /Wild Lion Mane/i.test(caveat)) &&
   item.caveats.some((caveat) => /Action e Control/i.test(caveat))),
   "A terminação nomeada deve preservar marca, classes Action/Control e ressalva de ordem de resolução.");
+const whiteRageTiming = graph.candidates.filter((item) =>
+  item.relation === "enemy_skill_delay_timing_interaction");
+const expectedDelayedConsumers = [
+  "inuzuka-tsume-s--summon-kuromaru-1",
+  "maki-s--weighted-net-scroll-3",
+  "orochimaru-s--snake-horde-2",
+  "utakata-s--soap-bubble-1",
+  "true-art-deidara-s--c2-dragon-2",
+  "sasori-of-the-red-sand-s--poison-gas-2",
+  "sasori-of-the-red-sand-s--iron-sand-3",
+  "deva-path-pein-s--universal-pull-3",
+  "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
+  "shinobi-alliance-kiba-s--three-headed-wolf-2",
+  "edo-tensei-fuguki-s--ranged-supression-3",
+  "edo-tensei-hanzo-s--poison-sickle-1"
+];
+assert.equal(whiteRageTiming.length, 12,
+  "White Rage deve ser cruzada com os 12 consumidores que reagem ao uso de nova habilidade ofensiva.");
+assert.deepEqual(whiteRageTiming.map((item) => item.consumer_ability_id).sort(), expectedDelayedConsumers.sort());
+assert.ok(whiteRageTiming.every((item) =>
+  item.provider_ability_id === "sennin-kabuto-s--sage-art-white-rage-3" &&
+  item.caveats.some((caveat) => /Atraso não é cancelamento/i.test(caveat)) &&
+  item.caveats.some((caveat) => /uso da habilidade ou apenas na resolução/i.test(caveat))),
+  "White Rage deve permanecer como atraso com ordem de gatilho pendente, nunca como cancelamento.");
+
 const kushinaFollowupLockouts = graph.candidates.filter((item) =>
   item.relation === "enemy_followup_lockout_conflict" &&
   item.provider_ability_id === "uzumaki-kushina--adamantine-sealing-chains-3");
