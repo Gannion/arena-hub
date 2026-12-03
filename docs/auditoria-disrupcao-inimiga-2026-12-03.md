@@ -137,3 +137,29 @@ O grafo atual não registra conflito com os seguintes provedores:
 Outros supressores limitados à próxima habilidade ofensiva — Tobi (S) Kamui Snare, Edo Tensei Hanzo (S) Salamander Swallow e Yamanaka Inoichi (S) Mental Invasion — podem bloquear o componente benéfico quando a habilidade ofensiva usada pelo inimigo também concede esse tipo de efeito. Esses casos exigem ressalva explícita e não devem ser generalizados para qualquer habilidade benéfica.
 
 **Proposta de relação:** `beneficial_effect_punishment_trigger_conflict`, com evidência do gatilho consumidor e do efeito supressor, e ressalvas sobre mesmo inimigo, origem aliada do buff e sobreposição temporal. Essa relação deve ser classificada como conflito, nunca como sinergia positiva.
+
+
+## Implementação concluída: conflito de gatilho de efeito benéfico
+
+A análise foi convertida em código e dados:
+
+- Nova família de relação: `beneficial_effect_punishment_trigger_conflict`.
+- Dois pares adicionados para Konohamaru (S) — Shuriken Shadow Clone Barrage:
+  - Young Konan (S) — Winding Paper Shuriken;
+  - Yamashiro Aoba (S) — Chakra Imbued Kunai.
+- Aoba (S) foi incluída no índice de utilitários como `conditional_enemy_beneficial_effect_suppression`, com escopo condicional após counter, reflexão ou invulnerabilidade.
+- O grafo passou de 2.399 para 2.401 relações candidatas.
+- O índice de disrupção passou de 27 para 28 registros.
+- O teste automatizado foi atualizado para exigir os dois pares, validar o gatilho condicional de Aoba e rejeitar Kitsuchi (S) — Granite Fist como falso positivo.
+
+### Validação realizada nesta atualização
+
+A conferência estrutural dos arquivos atualizados confirmou:
+- total do resumo igual ao número real de relações;
+- IDs sequenciais e sem duplicidade;
+- exatamente dois pares na nova família;
+- evidência de consumidor e provedores presente nas descrições oficiais e em interpretações revisadas manualmente;
+- nenhum par indevido com Granite Fist;
+- índice com 28 registros e Aoba no escopo condicional correto.
+
+**Limitação:** o script Node `scripts/testar-grafo-sinergias.mjs` foi atualizado, mas não foi executado neste ambiente. A validação acima foi feita sobre os dados e as condições de teste; não deve ser confundida com uma execução integral do script.
