@@ -14617,26 +14617,40 @@
       "ability_name": "Sixty-Four Palms",
       "effects": [
         {
-          "type": "stun",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "Hinata desfere uma série de ataques em um inimigo, causando 25 de dano perfurante a ele e atordoando suas habilidades chakra por 1 turno. Quando aprimorada, essa habilidade irá atordoar habilidades nã",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades chakra por 1 turno",
-          "conditional": true
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
         },
         {
           "type": "stun",
-          "target": "unspecified",
-          "evidence": "ante a ele e atordoando suas habilidades chakra por 1 turno. Quando aprimorada, essa habilidade irá atordoar habilidades não-mental por 1 turno em vez disso.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades chakra por 1 turno",
-          "conditional": true
+          "target": "enemy",
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades Chakra"
+        },
+        {
+          "type": "conditional_stun",
+          "target": "enemy",
+          "evidence": "habilidades não-mental",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não-mentais",
+          "trigger": "habilidade aprimorada",
+          "limitations": [
+            "Substitui o escopo Chakra, não se soma a ele."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e atordoa habilidades Chakra por 1 turno. Quando aprimorada, atordoa habilidades não-mentais em vez disso.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-hinata-s--gentle-step-twin-lion-fists-2",
@@ -14644,34 +14658,108 @@
       "ability_name": "Gentle Step Twin Lion Fists",
       "effects": [
         {
-          "type": "chakra_disruption",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "Hinata ataca um inimigo com seus punhos de leão gêmeos, causando 30 de dano perfurante e removendo 1 taijutsu ou ninjutsu chakra dele. Nos próximos 2 turnos, essa habilidade será substituída por 'Ch",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing"
         },
         {
-          "type": "chakra_disruption",
+          "type": "chakra_removal",
           "target": "enemy",
-          "evidence": "'Chakra Lion Attack'. Quando aprimorada, essa habilidade causará 35 de dano perfurante e removerá 1 chakra aleatório em vez disso.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "taijutsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Taijutsu ou Ninjutsu"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Chakra Lion Attack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos seguintes"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "35 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "trigger": "habilidade aprimorada"
+        },
+        {
+          "type": "conditional_chakra_removal",
+          "target": "enemy",
+          "evidence": "1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "trigger": "habilidade aprimorada"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e remove 1 chakra Taijutsu ou Ninjutsu. Nos 2 turnos seguintes, vira Chakra Lion Attack. Quando aprimorada, causa 35 de dano perfurante e remove 1 chakra aleatório.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-hinata-s--byakugan-enhanced-vision-3",
       "character_variant_id": "shinobi-alliance-hinata-s",
       "ability_name": "Byakugan: Enhanced Vision",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_immunity",
+          "target": "self_abilities",
+          "evidence": "não podem ser ignorados",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "4 turnos",
+          "scope": "efeitos não-danosos"
+        },
+        {
+          "type": "ability_improvement",
+          "target": "self_abilities",
+          "evidence": "habilidades serão aprimoradas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "4 turnos"
+        },
+        {
+          "type": "reveal",
+          "target": "enemy_team",
+          "evidence": "revelar qualquer habilidade invisível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "habilidade invisível usada pelo time inimigo",
+          "duration": "durante o efeito"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, efeitos não-danosos das habilidades de Hinata não podem ser ignorados e suas habilidades são aprimoradas. Revela habilidades invisíveis usadas pelo time inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-hinata-s--byakugan-focus-4",
       "character_variant_id": "shinobi-alliance-hinata-s",
       "ability_name": "Byakugan: Focus",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Shinobi Alliance Hinata (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-hinata-s--chakra-lion-attack-5",
@@ -14679,34 +14767,129 @@
       "ability_name": "Chakra Lion Attack",
       "effects": [
         {
-          "type": "chakra_disruption",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "Essa habilidade causa 25 de dano perfurante a um inimigo e remove 1 taijutsu ou ninjutsu chakra. Quando aprimorada, essa habilidade removerá 1 chakra aleatório em ve",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
         },
         {
-          "type": "chakra_disruption",
+          "type": "chakra_removal",
           "target": "enemy",
-          "evidence": "e a um inimigo e remove 1 taijutsu ou ninjutsu chakra. Quando aprimorada, essa habilidade removerá 1 chakra aleatório em vez disso.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "remove 1 taijutsu ou ninjutsu chakra",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Taijutsu ou Ninjutsu"
+        },
+        {
+          "type": "conditional_chakra_removal",
+          "target": "enemy",
+          "evidence": "1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "trigger": "habilidade aprimorada"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e remove 1 chakra Taijutsu ou Ninjutsu. Quando aprimorada, remove 1 chakra aleatório.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-kiba-s--tornado-fang-1",
       "character_variant_id": "shinobi-alliance-kiba-s",
       "ability_name": "Tornado Fang",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "cause 10 de dano não-affliction a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "Three Headed Wolf ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e reduz em 10 o dano não-affliction do alvo por 1 turno. Durante Three Headed Wolf, causa 10 de dano adicional.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-kiba-s--three-headed-wolf-2",
       "character_variant_id": "shinobi-alliance-kiba-s",
       "ability_name": "Three Headed Wolf",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_removal",
+          "target": "self_and_allies",
+          "evidence": "remove todas as habilidades ofensivas físicas e mentais",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades ofensivas físicas e mentais da equipe de Kiba"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "5 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "piercing",
+          "duration": "3 turnos",
+          "trigger": "inimigo usar nova habilidade ofensiva"
+        },
+        {
+          "type": "permanent_damage_amplification",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente",
+          "scope": "habilidades físicas",
+          "trigger": "inimigo usar nova habilidade ofensiva durante Three Headed Wolf"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Tail Rotating Fang",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self",
+          "evidence": "acaba quando Kiba morre",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Kiba"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove todas as habilidades ofensivas físicas e mentais da equipe de Kiba. Por 3 turnos, atinge todos os inimigos; inimigos que usem nova habilidade ofensiva recebem 5 de dano perfurante e passam a receber permanentemente 5 de dano adicional de habilidades físicas. Vira Tail Rotating Fang e termina se Kiba morrer.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-kiba-s--man-animal-tatics-3",
@@ -14714,26 +14897,85 @@
       "ability_name": "Man Animal Tatics",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "enemy",
-          "evidence": "dade ofensiva<Classes> inimiga for usada neles, as <SkillText>habilidades deles<SkillText> irão <Improvements>custar 1 chakra aleatório a menos<Improvements> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "team_damage_bonus",
+          "target": "self_and_ally",
+          "evidence": "causar 5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "2 turnos",
+          "scope": "habilidades não-affliction"
+        },
+        {
+          "type": "conditional_cost_reduction",
+          "target": "self_and_ally",
+          "evidence": "custar 1 chakra aleatório a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "1 turno",
+          "trigger": "nova habilidade ofensiva inimiga usada em Kiba ou aliado"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Kiba e um aliado causam 5 de dano adicional com habilidades não-affliction por 2 turnos. Durante esse tempo, quando nova habilidade ofensiva inimiga é usada neles, as habilidades de ambos custam 1 chakra aleatório a menos por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-kiba-s--kiba-block-4",
       "character_variant_id": "shinobi-alliance-kiba-s",
       "ability_name": "Kiba Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Shinobi War Kiba (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-kiba-s--tail-rotating-fang-5",
       "character_variant_id": "shinobi-alliance-kiba-s",
       "ability_name": "Tail Rotating Fang",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "45 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 45,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "permanent_damage_reduction",
+          "target": "self_and_enemy",
+          "evidence": "causar 5 de dano não-aflitivo a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente",
+          "scope": "dano não-affliction causado"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 45 de dano perfurante e torna Kiba invulnerável por 1 turno. Permanentemente, Kiba e o alvo causam 5 a menos de dano não-affliction.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-tenten-s--bashousen-coil-of-fire-1",
@@ -14787,7 +15029,27 @@
       "ability_id": "shinobi-alliance-neji-s--heavenly-palm-rotation-1",
       "character_variant_id": "shinobi-alliance-neji-s",
       "ability_name": "Heavenly Palm Rotation",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano a todos os inimigos e torna Neji invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-neji-s--airborne-palm-crush-2",
@@ -14795,22 +15057,26 @@
       "ability_name": "Airborne Palm Crush",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Neji libera uma poderosa onda de chakra que acerta um inimigo a distância. O inimigo recebe <Damage>30 de dano<Damage> e tem <Effects>1 chakra aleatório removido<Effects>",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
         },
         {
-          "type": "chakra_disruption",
+          "type": "chakra_removal",
           "target": "enemy",
-          "evidence": "erta um inimigo a distância. O inimigo recebe <Damage>30 de dano<Damage> e tem <Effects>1 chakra aleatório removido<Effects> dele.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "1 chakra aleatório removido",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a um inimigo e remove 1 chakra aleatório dele.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-neji-s--gentle-fist-art-one-blow-body-3",
@@ -14818,40 +15084,114 @@
       "ability_name": "Gentle Fist Art: One Blow Body",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Neji libera uma explosão de chakra de cada tenketsu em seu corpo, <Effects>removendo todas as habilidades ofensivas<Effects> de si mesmo. As habilidad",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "effect_removal",
+          "target": "self",
+          "evidence": "removendo todas as habilidades ofensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades ofensivas próprias"
         },
         {
           "type": "cost_reduction",
-          "target": "enemy",
-          "evidence": "u corpo, <Effects>removendo todas as habilidades ofensivas<Effects> de si mesmo. As habilidades dele <Effects>custarão 1 chakra aleatório a menos<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_abilities",
+          "evidence": "custarão 1 chakra aleatório a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "1 turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove todas as habilidades ofensivas de Neji e reduz em 1 chakra aleatório o custo de suas habilidades por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-neji-s--eight-trigrams-vanishing-step-4",
       "character_variant_id": "shinobi-alliance-neji-s",
       "ability_name": "Eight Trigrams: Vanishing Step",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Neji invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-neji-s--passive-the-price-of-perseverance-5",
       "character_variant_id": "shinobi-alliance-neji-s",
       "ability_name": "Passive: The Price of Perseverance",
-      "effects": []
+      "effects": [
+        {
+          "type": "cooldown_increase",
+          "target": "self_abilities",
+          "evidence": "aumentados em 1 turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "cada nova habilidade usada por Neji",
+          "scope": "cooldowns base de todas as habilidades"
+        },
+        {
+          "type": "ability_restriction",
+          "target": "self_abilities",
+          "evidence": "apenas causarão dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Neji usar 6 habilidades na partida",
+          "affected_abilities": [
+            "Heavenly Palm Rotation",
+            "Airborne Palm Crush"
+          ]
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "A Fate of His Own",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Neji usar 6 habilidades na partida",
+          "affected_ability": "Eight Trigrams: Vanishing Step",
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cada nova habilidade usada por Neji aumenta em 1 turno o cooldown base de todas as suas habilidades. Após usar 6 habilidades na partida, Heavenly Palm Rotation e Airborne Palm Crush passam a apenas causar dano e Eight Trigrams: Vanishing Step é substituída permanentemente por A Fate of His Own.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-neji-s--a-fate-of-his-own-6",
       "character_variant_id": "shinobi-alliance-neji-s",
       "ability_name": "A Fate of His Own",
-      "effects": []
+      "effects": [
+        {
+          "type": "reflect",
+          "target": "ally",
+          "evidence": "será refletida para Neji",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "resto da partida",
+          "trigger": "habilidade ofensiva usada no aliado protegido"
+        },
+        {
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "só pode ser usada uma vez",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 1
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pelo resto da partida, toda habilidade ofensiva usada no aliado protegido é refletida para Neji. Só pode ser usada uma vez.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-gaara-s--sand-binding-prison-1",
@@ -17149,9 +17489,25 @@
       "shinobi-alliance-shikamaru-s--ally-shadow-control-3",
       "shinobi-alliance-shikamaru-s--hide-and-thinking-4",
       "shinobi-alliance-shikamaru-s--tatical-shadow-bind-5",
-      "shinobi-alliance-chouji-s--human-bullet-tank-2"
+      "shinobi-alliance-chouji-s--human-bullet-tank-2",
+      "shinobi-alliance-hinata-s--sixty-four-palms-1",
+      "shinobi-alliance-hinata-s--gentle-step-twin-lion-fists-2",
+      "shinobi-alliance-hinata-s--byakugan-enhanced-vision-3",
+      "shinobi-alliance-hinata-s--byakugan-focus-4",
+      "shinobi-alliance-hinata-s--chakra-lion-attack-5",
+      "shinobi-alliance-kiba-s--tornado-fang-1",
+      "shinobi-alliance-kiba-s--three-headed-wolf-2",
+      "shinobi-alliance-kiba-s--man-animal-tatics-3",
+      "shinobi-alliance-kiba-s--kiba-block-4",
+      "shinobi-alliance-kiba-s--tail-rotating-fang-5",
+      "shinobi-alliance-neji-s--heavenly-palm-rotation-1",
+      "shinobi-alliance-neji-s--airborne-palm-crush-2",
+      "shinobi-alliance-neji-s--gentle-fist-art-one-blow-body-3",
+      "shinobi-alliance-neji-s--eight-trigrams-vanishing-step-4",
+      "shinobi-alliance-neji-s--passive-the-price-of-perseverance-5",
+      "shinobi-alliance-neji-s--a-fate-of-his-own-6"
     ],
-    "reviewed_count": 333,
+    "reviewed_count": 349,
     "reviewed_at": "2026-12-03"
   }
 }
