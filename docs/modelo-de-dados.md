@@ -144,3 +144,21 @@ A semântica de chakra é separada em três conceitos:
 3. **Remoção/roubo do inimigo:** é disrupção da economia adversária; não é tratada como chakra recebido pelo aliado, salvo quando o texto explicita transferência.
 
 As regras iniciais são uma camada curada e auditável, não uma IA que inventa relações. Novas regras devem ser adicionadas após leitura das descrições, com evidência textual, alvo, duração, tipo de chakra e limitações. Compatibilidade sugerida não equivale a sinergia competitiva comprovada.
+
+
+## 12. Sinais táticos extraídos das habilidades
+
+`data/analise-habilidades.json` contém uma leitura heurística de todas as 1.031 habilidades. O processo identificou trechos candidatos em 11 dimensões:
+- atordoamento e controle;
+- geração/concessão e remoção/roubo de chakra;
+- alteração de custo de recurso;
+- aumento de dano;
+- cura e proteção;
+- cooldown;
+- dano contínuo;
+- efeitos em múltiplos alvos;
+- efeitos condicionais.
+
+Cada sinal guarda o trecho literal que motivou a classificação e permanece marcado como `heuristic_candidate`, com revisão obrigatória. Isso permite localizar habilidades relevantes sem fingir que uma busca por palavras compreendeu alvo, duração, condição, classe, exceções ou transferência de recurso. A ficha do ninja exibe esses sinais para apoiar a leitura humana.
+
+A interpretação estratégica definitiva continua em `data/sinergias.json`, que contém regras curadas com condição, habilidade beneficiada, parceiro procurado, evidência e ressalvas. Os sinais heurísticos não são automaticamente promovidos a sinergias.
