@@ -132,6 +132,16 @@ A suíte oficial compara os 27 registros com os efeitos revisados em `data/inter
 - **Sennin Kabuto — Sage Art: White Rage:** foram criados 12 candidatos de interação temporal com habilidades que reagem ao uso de uma nova habilidade ofensiva inimiga. White Rage atrasa a habilidade por 1 turno e paralisa o inimigo; não a cancela. A ordem entre registro do uso, gatilho reativo e resolução continua pendente de validação.
 - **Yamanaka Fu — Mind Puppet Switch:** foram criados 12 candidatos de interação temporal com os mesmos gatilhos reativos. A primeira habilidade Física/Chakra contra Fu ou aliado é counterada e o kit do atacante é substituído por 2 turnos; o grafo não presume que isso cancele todas as habilidades nem que o gatilho reativo deixe de registrar o uso.
 
+## Operações mantidas como utilitários sem par específico
+
+Para evitar sinergias genéricas ou falsas relações, estas operações permanecem disponíveis como utilitários, mas sem par positivo/conflictivo específico até existir um consumidor textual compatível:
+- **Kamui Snare (Tobi)** e **Salamander Swallow (Hanzo):** suprimem efeitos não-danosos da habilidade inimiga, mas não cancelam a habilidade nem necessariamente seu dano. A relação de interferência Delayed fica restrita a Ino e Kabuto.
+- **Winding Paper Shuriken (Konan):** faz o alvo ignorar efeitos benéficos; não foi identificado um consumidor aliado que exija explicitamente esse bloqueio.
+- **Scorch Release (Pakura):** bloqueia cura inimiga e atordoa habilidades de cura; não criar pares com qualquer habilidade de dano apenas por reduzir a recuperação do alvo.
+- **Explosive Water Shock Wave (Kisame Body Double):** a proteção contra remoção/roubo de chakra é suporte amplo de equipe, sem consumidor de habilidade específico identificado; o componente separado de aumento de cooldown participa dos setups de Ameyuri.
+
+Esses casos não são descartados: permanecem no índice de 27 operações e podem receber relações quando uma dependência concreta for encontrada.
+
 ## Próxima ação no motor
 
 **Cruzamentos já registrados e cobertos por regressão:**
