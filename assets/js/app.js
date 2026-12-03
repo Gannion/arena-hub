@@ -768,7 +768,7 @@ function explicitCrossCharacterReferences(profiles) {
         ability.name.toLocaleLowerCase("pt-BR"), ability
       ]));
       sourceProfile.skills.forEach((sourceAbility) => {
-        const mentions = [...(sourceAbility.description_raw || "").matchAll(/<SkillName>([\\s\\S]*?)<SkillName>/g)];
+        const mentions = [...(sourceAbility.description_raw || "").matchAll(/<SkillName>([\s\S]*?)<SkillName>/g)];
         mentions.forEach((mention) => {
           const name = mention[1].replace(/['"]/g, "").trim();
           const targetAbility = targetSkills.get(name.toLocaleLowerCase("pt-BR"));
