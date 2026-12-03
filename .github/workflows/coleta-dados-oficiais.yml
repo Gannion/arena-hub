@@ -66,7 +66,12 @@ jobs:
           else
             git commit -m "Update official game data staging snapshot"
             for attempt in 1 2 3; do
-              git pull --rebase origin main
+              if ! git pull --rebase origin main; then
+                echo "Conflito em arquivos gerados; preservando o snapshot deste job e concluindo o rebase."
+                git checkout --theirs -- data/importacao-oficial/ data/relacoes-sinergias-candidatas.json
+                git add data/importacao-oficial/ data/relacoes-sinergias-candidatas.json
+                GIT_EDITOR=true git rebase --continue
+              fi
               if git push; then
                 exit 0
               fi
