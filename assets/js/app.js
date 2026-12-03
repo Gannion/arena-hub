@@ -703,6 +703,14 @@ function candidateInteractionMarkup(profiles) {
 function semanticSynergyMarkup(profiles) {
   const matches = semanticSynergyMatches(profiles);
   if (!matches.length) return '<p class="meta">Nenhuma regra semântica cadastrada se aplica a esta equipe.</p>';
+  const familyLabels = {
+    setup_payoff: "Preparação e aproveitamento",
+    resource_support: "Suporte de recurso",
+    reactive_support: "Suporte reativo",
+    protection_window: "Janela de proteção",
+    control_counterplay: "Controle e contrajogo",
+    kit_sequence: "Sequência interna de kit"
+  };
   return matches.map(({ rule, consumer, consumerAbility, providerHits }) => {
     const consumerName = consumer.character.variant_name || consumer.character.base_name;
     const providers = profiles.filter((profile) => profile.character.id !== consumer.character.id);
@@ -742,7 +750,8 @@ function semanticSynergyMarkup(profiles) {
         '</ul><p class="meta">Remover ou roubar chakra do adversário não reabastece Minato automaticamente. Só conte como geração se a descrição transferir chakra para um aliado.</p></div>'
       : "";
     return '<section class="semantic-synergy"><h5>' + escapeHtml(rule.title) + '</h5><p><b>Personagem que aproveita:</b> ' +
-      escapeHtml(consumerName) + ' — ' + escapeHtml(consumerAbility.name) + '</p><p class="meta">' +
+      escapeHtml(consumerName) + ' — ' + escapeHtml(consumerAbility.name) + '</p><p class="meta">Família: ' +
+      escapeHtml(familyLabels[rule.relation] || rule.relation) + '</p><p class="meta">' +
       escapeHtml(rule.consumer_condition.description) + '</p><p><b>Possíveis parceiros na equipe:</b></p>' +
       providerMarkup + internalNote + disruptionMarkup + '<p class="analysis-disclaimer">' +
       escapeHtml(rule.notes) + ' · Confiança: ' + escapeHtml(rule.confidence) +
