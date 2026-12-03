@@ -2,8 +2,31 @@ import fs from "node:fs";
 
 const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
 const characters = read("../data/personagens.json").records || [];
-const abilities = read("../data/habilidades.json").records || [];
+const rawAbilities = read("../data/habilidades.json").records || [];
 const interpretations = read("../data/interpretacoes-habilidades.json").records || [];
+const balanceUpdate = read("../data/updates/major-update-2.1.4.json");
+const balanceOverrides = new Map(
+  ["boosts", "tweaks", "nerfs"].flatMap((group) => (balanceUpdate[group] || []).map((item) => [item.ability_id, { ...item, group }]))
+);
+const abilities = rawAbilities.map((ability) => {
+  const override = balanceOverrides.get(ability.id);
+  if (!override) return ability;
+  const effectType = [...(ability.effect_type || [])];
+  if (override.class) {
+    const previous = String(override.previous_class || "").toLowerCase();
+    const index = effectType.findIndex((value) => String(value).toLowerCase() === previous);
+    if (index >= 0) effectType[index] = override.class;
+    else if (!effectType.some((value) => String(value).toLowerCase() === String(override.class).toLowerCase())) effectType.push(override.class);
+  }
+  return {
+    ...ability,
+    effect_type: effectType,
+    cooldown: override.cooldown != null ? String(override.cooldown) : ability.cooldown,
+    balance_update: override,
+    conditional_class: override.conditional_class || null,
+    target_scope: override.target_scope || null
+  };
+});
 const characterById = new Map(characters.map((item) => [item.id, item]));
 const abilityById = new Map(abilities.map((item) => [item.id, item]));
 const interpretationById = new Map(interpretations.map((item) => [item.ability_id, item]));
@@ -192,6 +215,8 @@ const output = {
   methodology: {
     scope: "Catálogo completo; pares entre variantes distintas; somente efeitos/condições revisados manualmente com evidência literal.",
     status: "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
+    balance_version: balanceUpdate.version,
+    balance_source: balanceUpdate.source,
     exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram como candidatos e exigem conferência do destinatário real."],
     review_dimensions: ["alvo", "destinatário", "classe", "recurso", "gatilho", "duração", "ordem", "custo", "limitações"]
   },
