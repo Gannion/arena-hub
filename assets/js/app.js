@@ -7,6 +7,7 @@ let sources = [];
 let activeMissionSection = "character";
 const COLLECTION_STORAGE_KEY = "arenaHub.collection.v1";
 let unlockedCharacterIds = new Set();
+let savedTeams = [];
 let collectionStorageAvailable = true;
 
 const statusLabels = {
@@ -38,6 +39,7 @@ async function loadData() {
     loadCollection();
     renderCharacters();
     renderCollection();
+    renderBuilder();
   } catch (error) {
     status.textContent = "Não foi possível carregar a base de dados";
     status.classList.remove("ok");
@@ -133,24 +135,43 @@ function loadCollection() {
     const saved = localStorage.getItem(COLLECTION_STORAGE_KEY);
     if (!saved) {
       unlockedCharacterIds = new Set();
+      savedTeams = [];
       collectionStorageAvailable = true;
       return;
     }
     const parsed = JSON.parse(saved);
-    if (!Array.isArray(parsed)) throw new Error("Formato de coleção inválido.");
     const validIds = new Set(characters.map((character) => character.id));
-    unlockedCharacterIds = new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
+    if (Array.isArray(parsed)) {
+      // Migração automática da primeira versão, que armazenava apenas uma lista de IDs.
+      unlockedCharacterIds = new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
+      savedTeams = [];
+    } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.unlocked_character_ids)) {
+      unlockedCharacterIds = new Set(parsed.unlocked_character_ids.filter((id) => typeof id === "string" && validIds.has(id)));
+      const unlocked = unlockedCharacterIds;
+      savedTeams = Array.isArray(parsed.saved_teams) ? parsed.saved_teams
+        .filter((team) => team && typeof team.name === "string" && Array.isArray(team.character_ids) &&
+          team.character_ids.length === 3 && new Set(team.character_ids).size === 3 &&
+          team.character_ids.every((id) => validIds.has(id) && unlocked.has(id)))
+        .map((team) => ({ id: String(team.id || Date.now()), name: team.name.slice(0, 50), character_ids: team.character_ids })) : [];
+    } else {
+      throw new Error("Formato de coleção inválido.");
+    }
     collectionStorageAvailable = true;
   } catch (error) {
     collectionStorageAvailable = false;
     unlockedCharacterIds = new Set();
+    savedTeams = [];
     console.warn("Não foi possível ler a coleção salva.", error);
   }
 }
 
 function saveCollection() {
   try {
-    localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify([...unlockedCharacterIds]));
+    localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify({
+      format_version: 2,
+      unlocked_character_ids: [...unlockedCharacterIds],
+      saved_teams: savedTeams
+    }));
     collectionStorageAvailable = true;
     return true;
   } catch (error) {
@@ -160,6 +181,7 @@ function saveCollection() {
   }
 }
 
+
 function toggleCollectionCharacter(id) {
   if (!characters.some((character) => character.id === id)) return;
   if (unlockedCharacterIds.has(id)) unlockedCharacterIds.delete(id);
@@ -167,6 +189,7 @@ function toggleCollectionCharacter(id) {
   const saved = saveCollection();
   renderCollection();
   if (!$("#encyclopedia-panel").classList.contains("hidden")) renderCharacters();
+  renderBuilder();
   if (!saved) window.alert("O navegador não permitiu salvar a coleção. Verifique as permissões de armazenamento.");
 }
 
@@ -211,15 +234,16 @@ function renderCollection() {
 function exportCollection() {
   const backup = {
     app: "Arena Hub",
-    format_version: 1,
+    format_version: 2,
     exported_at: new Date().toISOString(),
-    unlocked_character_ids: [...unlockedCharacterIds]
+    unlocked_character_ids: [...unlockedCharacterIds],
+    saved_teams: savedTeams
   };
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "arena-hub-minha-colecao.json";
+  link.download = "arena-hub-backup.json";
   document.body.appendChild(link);
   link.click();
   link.remove();
@@ -230,7 +254,7 @@ async function importCollection(file) {
   if (!file) return;
   try {
     const parsed = JSON.parse(await file.text());
-    const ids = Array.isArray(parsed) ? parsed : parsed.unlocked_character_ids;
+    const ids = Array.isArray(parsed) ? parsed : parsed?.unlocked_character_ids;
     if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) {
       throw new Error("O arquivo não tem o formato de backup do Arena Hub.");
     }
@@ -238,16 +262,91 @@ async function importCollection(file) {
     const accepted = ids.filter((id) => validIds.has(id));
     const rejected = ids.length - accepted.length;
     unlockedCharacterIds = new Set(accepted);
+    const rawTeams = Array.isArray(parsed) ? [] : Array.isArray(parsed.saved_teams) ? parsed.saved_teams : [];
+    savedTeams = rawTeams.filter((team) => team && typeof team.name === "string" &&
+      Array.isArray(team.character_ids) && team.character_ids.length === 3 &&
+      new Set(team.character_ids).size === 3 &&
+      team.character_ids.every((id) => validIds.has(id) && unlockedCharacterIds.has(id)))
+      .map((team, index) => ({ id: String(team.id || Date.now() + "-" + index),
+        name: team.name.slice(0, 50), character_ids: team.character_ids }));
     if (!saveCollection()) throw new Error("O navegador não permitiu salvar o backup importado.");
     renderCollection();
     renderCharacters();
-    window.alert("Backup importado. " + accepted.length + " personagem(ns) reconhecido(s)." +
-      (rejected ? " " + rejected + " registro(s) ignorado(s) por não corresponderem à base atual." : ""));
+    renderBuilder();
+    window.alert("Backup importado. " + accepted.length + " personagem(ns) e " + savedTeams.length +
+      " equipe(s) reconhecidos." + (rejected ? " " + rejected + " registro(s) ignorado(s) por não corresponderem à base atual." : ""));
   } catch (error) {
     window.alert("Não foi possível importar o backup: " + error.message);
   } finally {
     $("#import-collection-file").value = "";
   }
+}
+
+function renderBuilder() {
+  if (!$("#builder-panel")) return;
+  const available = characters.filter((character) => unlockedCharacterIds.has(character.id));
+  const selectMarkup = '<option value="">Selecione um personagem</option>' + available
+    .map((character) => '<option value="' + escapeHtml(character.id) + '">' +
+      escapeHtml(character.variant_name || character.base_name) + '</option>').join("");
+  document.querySelectorAll(".team-select").forEach((select) => {
+    const previous = select.value;
+    select.innerHTML = selectMarkup;
+    if (available.some((character) => character.id === previous)) select.value = previous;
+    select.disabled = available.length < 3;
+  });
+  $("#team-name").disabled = available.length < 3;
+  $("#save-team-button").disabled = available.length < 3;
+  $("#builder-hint").textContent = available.length < 3
+    ? "Você precisa marcar pelo menos três personagens como desbloqueados na Minha coleção para montar uma equipe."
+    : available.length + " personagem(ns) disponíveis na sua coleção.";
+  $("#saved-team-count").textContent = savedTeams.length + (savedTeams.length === 1 ? " equipe salva" : " equipes salvas");
+  if (!savedTeams.length) {
+    $("#saved-teams").innerHTML = '<div class="empty"><div class="empty-mark">⚔</div><h3>Nenhuma equipe salva</h3><p>Monte sua primeira equipe usando os personagens desbloqueados.</p></div>';
+    return;
+  }
+  $("#saved-teams").innerHTML = '<div class="cards">' + savedTeams.map((team) => {
+    const names = team.character_ids.map((id) => {
+      const character = characters.find((item) => item.id === id);
+      return character ? character.variant_name || character.base_name : "Personagem indisponível";
+    });
+    return '<article class="card saved-team"><div class="card-topline"><span class="tag status-confirmed">Equipe salva</span></div>' +
+      '<h3>' + escapeHtml(team.name) + '</h3><ol>' + names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") +
+      '</ol><button class="remove-team-button" type="button" data-remove-team="' + escapeHtml(team.id) + '">Excluir equipe</button></article>';
+  }).join("") + '</div>';
+  $("#saved-teams").querySelectorAll("[data-remove-team]").forEach((button) => {
+    button.addEventListener("click", () => {
+      savedTeams = savedTeams.filter((team) => team.id !== button.dataset.removeTeam);
+      saveCollection();
+      renderBuilder();
+    });
+  });
+}
+
+function saveTeam(event) {
+  event.preventDefault();
+  const name = $("#team-name").value.trim();
+  const ids = [$("#team-slot-1").value, $("#team-slot-2").value, $("#team-slot-3").value];
+  if (!name) {
+    window.alert("Dê um nome para a equipe.");
+    return;
+  }
+  if (ids.some((id) => !id) || new Set(ids).size !== 3) {
+    window.alert("Selecione três personagens diferentes.");
+    return;
+  }
+  if (ids.some((id) => !unlockedCharacterIds.has(id))) {
+    window.alert("O Montador só aceita personagens marcados como desbloqueados na sua coleção.");
+    renderBuilder();
+    return;
+  }
+  savedTeams.push({ id: String(Date.now()) + "-" + savedTeams.length, name: name.slice(0, 50), character_ids: ids });
+  if (!saveCollection()) {
+    savedTeams.pop();
+    window.alert("Não foi possível salvar a equipe no navegador.");
+    return;
+  }
+  $("#team-form").reset();
+  renderBuilder();
 }
 
 function renderAbility(ability) {
@@ -341,7 +440,8 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     const isEncyclopedia = button.dataset.tab === "encyclopedia";
     const isMissions = button.dataset.tab === "missions";
     const isCollection = button.dataset.tab === "collection";
-    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : button.textContent.trim();
+    const isBuilder = button.dataset.tab === "builder";
+    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : isBuilder ? "Montador" : button.textContent.trim();
     $("#section-description").textContent = isEncyclopedia
       ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
       : isMissions ? "Escolha entre missões para desbloquear personagens ou recompensas cosméticas."
@@ -352,7 +452,7 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     $("#collection-panel").classList.toggle("hidden", !isCollection);
     $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection);
     if (isMissions) renderMissions();
-    if (isCollection) renderCollection();
+    if (isCollection) renderCollection();\n    if (isBuilder) renderBuilder();
   });
 });
 
@@ -378,3 +478,5 @@ $("#collection-filter").addEventListener("change", renderCollection);
 $("#export-collection").addEventListener("click", exportCollection);
 $("#import-collection-button").addEventListener("click", () => $("#import-collection-file").click());
 $("#import-collection-file").addEventListener("change", (event) => importCollection(event.target.files[0]));
+
+$("#team-form").addEventListener("submit", saveTeam);
