@@ -725,32 +725,79 @@
       "ability_name": "Hinata Gentle Fist",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": ". Durante <SkillName>'Byakugan'<SkillName>, essa habilidade irá instantaneamente <Effects>remover 1 chakra taijutsu ou ninjutsu<Effects> dele. Permanentemente, esse inimigo irá",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "damage_conditional_chakra_removal_and_permanent_damage_taken_increase",
+          "target": "as specified in official description",
+          "evidence": "Usando o estilo de taijutsu do clã Hyuuga, Hinata <Damage>causa 15 de dano<Damage> a um inimigo. Durante <SkillName>'Byakugan'<SkillName>, essa habilidade irá instantaneamente <Effects>remover 1 chakra taijutsu ou ninjutsu<Effects> dele. Permanentemente, esse inimigo irá <Improvements>receber 10 de dano adicional<Improvements> das <SkillText>habilidades de Hinata<SkillText>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e, durante Byakugan, remove instantaneamente 1 chakra Taijutsu ou Ninjutsu do alvo. O alvo passa permanentemente a receber +10 dano das habilidades de Hinata. Sinergia com Byakugan para drenagem e com o próprio kit para amplificar dano futuro."
     },
     {
       "ability_id": "hyuuga-hinata--eight-trigrams-64-palms-protection-2",
       "character_variant_id": "hyuuga-hinata",
       "ability_name": "Eight Trigrams 64 Palms Protection",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_damage_and_team_unpierceable_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Hinata <Damage>causa 10 de dano perfurante<Damage> a todos os inimigos por 2 turnos, e todos os aliados, incluindo ela, irão <Effects>ganhar<Effects> 10 pontos de <Defense>redução de dano impenetravel<Defense> por 2 turnos. Durante <SkillName>'Byakugan'<SkillName>, essa habilidade será <Improvements>aprimorada<Improvements> e <Improvements>causará 5 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante a todos os inimigos por 2 turnos e concede 10 de redução de dano impenetrável a todos os aliados por 2 turnos. Durante Byakugan, recebe +5 dano. Combina pressão em área e proteção de equipe."
     },
     {
       "ability_id": "hyuuga-hinata--byakugan-3",
       "character_variant_id": "hyuuga-hinata",
       "ability_name": "Byakugan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction_invisibility_reveal_and_named_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Hinata ativa seu Byakugan e ganha 5 <Defense>pontos de redução de dano<Defense> por 3 turnos. Nos próximos 3 turnos, <SkillName>'Byakugan'<SkillName> irá <Effects>revelar qualquer habilidade invisível<Effects> usada pela equipe inimiga, e as <skillText>habilidades de Hinata<skillText> serão <Improvements>melhoradas<Improvements>. Essa habilidade <Classes>não pode ser counterada<Classes> e termina se Hinata <Classes>morrer<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 5 de redução de dano por 3 turnos. Nos próximos 3 turnos, revela habilidades invisíveis usadas pela equipe inimiga e aprimora as habilidades de Hinata. Não pode ser counterada e termina se Hinata morrer. É a preparação que ativa o roubo de chakra de Gentle Fist e o bônus de dano de 64 Palms Protection."
     },
     {
       "ability_id": "hyuuga-hinata--hinata-block-4",
       "character_variant_id": "hyuuga-hinata",
       "ability_name": "Hinata Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hyuuga Hinata <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hyuuga Hinata por 1 turno."
     },
     {
       "ability_id": "nara-shikamaru--meditate-1",
@@ -1789,25 +1836,81 @@
       "ability_id": "hyuuga-hanabi--hanabi-gentle-fist-1",
       "character_variant_id": "hyuuga-hanabi",
       "ability_name": "Hanabi Gentle Fist",
-      "effects": []
+      "effects": [
+        {
+          "type": "staged_damage_and_conditional_non_chakra_skill_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Hanabi <Damage>causa 20 de dano<Damage> a um inimigo por 1 turno, e <Damage>10 de dano<Damage> no turno seguinte. Por 1 turno, se esse inimigo <Classes>usar uma nova habilidade não-chakra<Classes>, ele irá <Effects>perder 1 chakra não-genjutsu<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano por 1 turno e mais 10 no turno seguinte. Se o alvo usar nova habilidade não-chakra durante 1 turno, perde 1 chakra não-genjutsu. Dano em dois momentos com punição condicional por classe."
     },
     {
       "ability_id": "hyuuga-hanabi--hanabi-kaiten-2",
       "character_variant_id": "hyuuga-hanabi",
       "ability_name": "Hanabi Kaiten",
-      "effects": []
+      "effects": [
+        {
+          "type": "staged_damage_and_conditional_non_physical_skill_stun",
+          "target": "as specified in official description",
+          "evidence": "Hanabi gira em direção a um inimigo, <Damage>causando 20 de dano<Damage> a ele por 1 turno, e <Damage>10 de dano<Damage> no turno seguinte. Por 1 turno, se esse inimigo <Classes>usar uma nova habilidade não-physical<Classes>, as habilidades dele serão <Effects>atordoadas<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano por 1 turno e mais 10 no turno seguinte. Se o alvo usar nova habilidade não-physical durante 1 turno, suas habilidades são atordoadas por 1 turno. A condição afeta classes diferentes da Gentle Fist."
     },
     {
       "ability_id": "hyuuga-hanabi--unyielding-tenacity-3",
       "character_variant_id": "hyuuga-hanabi",
       "ability_name": "Unyielding Tenacity",
-      "effects": []
+      "effects": [
+        {
+          "type": "cannot_be_killed_stun_immunity_and_skill_cost_damage_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Hanabi luta até o fim. Por 2 turnos, Hanabi não <Defense>poderá ser morta<Defense> e irá <Defense>ignorar todos os efeitos de atordoamento<Defense>. Durante esse tempo, <SkillName>'Hanabi Gentle Fist'<SkillName> e <SkillName>'Hanabi Kaiten'<SkillName> irão <Improvements>custar 1 chakra aleatório<Improvements> e Hanabi irá <Improvements>causar 5 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, Hanabi não pode ser morta e ignora todos os efeitos de stun. Durante a janela, Gentle Fist e Kaiten custam 1 chakra aleatório e Hanabi causa +5 dano. Não interpretar 'não pode ser morta' como imunidade a todo dano/efeito; o texto não afirma invulnerabilidade."
     },
     {
       "ability_id": "hyuuga-hanabi--byakugan-insight-4",
       "character_variant_id": "hyuuga-hanabi",
       "ability_name": "Byakugan Insight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hyuuga Hanabi <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hyuuga Hanabi por 1 turno."
     },
     {
       "ability_id": "demon-brothers--chain-wrap-1",
@@ -7229,32 +7332,79 @@
       "ability_name": "Master Gentle Fist",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Hiashi golpeia um inimigo com seus punhos, causando 25 de dano e removendo 1 chakra aleatório dele. No turno seguinte, outro inimigo aleatório receberá 2",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "invisible_target_damage_chakra_removal_and_delayed_random_target_damage",
+          "target": "as specified in official description",
+          "evidence": "Hiashi golpeia um inimigo com seus punhos, causando 25 de dano e removendo 1 chakra aleatório dele. No turno seguinte, outro inimigo aleatório receberá 20 de dano e perderá 1 chakra taijutsu ou ninjutsu. O alvo dessa habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e remove 1 chakra aleatório do alvo invisível. No turno seguinte, outro inimigo aleatório recebe 20 de dano e perde 1 chakra Taijutsu ou Ninjutsu. Há dois alvos e duas aplicações em turnos distintos."
     },
     {
       "ability_id": "hyuuga-hiashi-s--master-revolving-heaven-2",
       "character_variant_id": "hyuuga-hiashi-s",
       "ability_name": "Master Revolving Heaven",
-      "effects": []
+      "effects": [
+        {
+          "type": "two_turn_invulnerability_and_repeated_area_damage",
+          "target": "as specified in official description",
+          "evidence": "Hiashi gira, tornando-se invulnerável por 2 turnos e causando 15 de dano a um inimigo e 10 a todos os outros a cada turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Hiashi fica invulnerável por 2 turnos. Em cada turno, causa 15 de dano a um inimigo e 10 de dano a todos os outros. A proteção e o dano são mantidos por dois turnos."
     },
     {
       "ability_id": "hyuuga-hiashi-s--eight-trigrams-vacuum-wall-palm-3",
       "character_variant_id": "hyuuga-hiashi-s",
       "ability_name": "Eight Trigrams Vacuum Wall Palm",
-      "effects": []
+      "effects": [
+        {
+          "type": "delayed_reactive_offensive_skill_reflection",
+          "target": "as specified in official description",
+          "evidence": "Hiashi se prepara para rebater um ataque inimigo. No próximo turno, o primeiro inimigo que usar uma nova habilidade ofensiva em um aliado ou nele mesmo terá essa habilidade refletida para um inimigo aleatório.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Prepara reflexão para o turno seguinte: o primeiro inimigo que usar nova habilidade ofensiva em Hiashi ou aliado tem essa habilidade refletida para um inimigo aleatório. O alvo da reflexão é aleatório."
     },
     {
       "ability_id": "hyuuga-hiashi-s--hiashi-byakugan-4",
       "character_variant_id": "hyuuga-hiashi-s",
       "ability_name": "Hiashi Byakugan",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hyuuga Hiashi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hyuuga Hiashi (S) por 1 turno."
     },
     {
       "ability_id": "nara-shikaku-s--master-shadow-imitation-1",
@@ -22898,9 +23048,21 @@
       "hozuki-suigetsu-s--muscle-expansion-1",
       "hozuki-suigetsu-s--hydro-taijutsu-2",
       "hozuki-suigetsu-s--rehydration-3",
-      "hozuki-suigetsu-s--zanbato-deflection-4"
+      "hozuki-suigetsu-s--zanbato-deflection-4",
+      "hyuuga-hanabi--hanabi-gentle-fist-1",
+      "hyuuga-hanabi--hanabi-kaiten-2",
+      "hyuuga-hanabi--unyielding-tenacity-3",
+      "hyuuga-hanabi--byakugan-insight-4",
+      "hyuuga-hiashi-s--master-gentle-fist-1",
+      "hyuuga-hiashi-s--master-revolving-heaven-2",
+      "hyuuga-hiashi-s--eight-trigrams-vacuum-wall-palm-3",
+      "hyuuga-hiashi-s--hiashi-byakugan-4",
+      "hyuuga-hinata--hinata-gentle-fist-1",
+      "hyuuga-hinata--eight-trigrams-64-palms-protection-2",
+      "hyuuga-hinata--byakugan-3",
+      "hyuuga-hinata--hinata-block-4"
     ],
-    "reviewed_count": 627,
+    "reviewed_count": 639,
     "reviewed_at": "2026-12-03"
   }
 }
