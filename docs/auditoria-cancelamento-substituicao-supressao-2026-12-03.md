@@ -87,7 +87,7 @@ O arquivo `data/utilitarios-remocao-efeitos.json` agora registra **13 utilitári
 
 ## Índice estruturado de disrupção inimiga
 
-O arquivo `data/utilitarios-disrupcao-inimiga.json` registra **25 operações/provedores** com evidência literal, tipo interpretado, destinatário, duração, gatilho, operações secundárias e ressalvas. Ele mantém separadas:
+O arquivo `data/utilitarios-disrupcao-inimiga.json` registra **27 operações/provedores** com evidência literal, tipo interpretado, destinatário, duração, gatilho, operações secundárias e ressalvas. Ele mantém separadas:
 - Supressão de efeitos não-danosos, supressão de efeitos benéficos e redução de duração.
 - Supressão de cura e supressão global de defesa destrutível.
 - Aumento de cooldown, congelamento/paralisia de cooldown e penalidade aplicada apenas à habilidade counterada.
@@ -101,8 +101,11 @@ O arquivo `data/utilitarios-disrupcao-inimiga.json` registra **25 operações/pr
 - Contaminated Battlefield afeta todos os personagens, inclusive aliados de Hanzo.
 - Izanami aumenta em 3 o cooldown da habilidade que foi counterada com sucesso, não todos os cooldowns do inimigo.
 - Dust Implode só remove habilidades quando o alvo está afetado por Detachment of Primitive World.
+- Mind Puppet Switch (Fu) é uma substituição real das habilidades do atacante counterado por 2 turnos; é diferente de substituições do próprio kit.
+- Toad Oil Projectile (Jiraiya) encerra habilidades Action e Control de inimigos marcados por Wild Lion Mane; a substituição posterior por Katon Endan é da própria habilidade de Jiraiya.
+- Término de armadilhas/prisões próprias (por exemplo Iruka e Gaara) não é cancelamento da habilidade inimiga.
 
-A suíte oficial compara os 25 registros com os efeitos revisados em `data/interpretacoes-habilidades.json` e com a descrição literal da habilidade.
+A suíte oficial compara os 27 registros com os efeitos revisados em `data/interpretacoes-habilidades.json` e com a descrição literal da habilidade.
 
 ## Próxima ação no motor
 
