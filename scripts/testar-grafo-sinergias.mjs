@@ -52,6 +52,7 @@ assert.ok(enemyDisruptionUtilities.providers.some((item) =>
 const allAbilityReplacements = interpretations.flatMap((item) =>
   (item.effects || []).filter((effect) => effect.type === "ability_replacement")
     .map((effect) => ({ ability_id: item.ability_id, ...effect })));
+assert.equal(allAbilityReplacements.length, 75, "A varredura deve manter 75 registros de substituição de habilidade na versão auditada.");
 const externalAbilityReplacements = allAbilityReplacements.filter((item) => item.target === "attacking_enemy");
 assert.equal(externalAbilityReplacements.length, 1,
   "Somente uma substituição revisada deve atingir diretamente todas as habilidades do inimigo counterado.");
@@ -59,6 +60,7 @@ assert.equal(externalAbilityReplacements[0].ability_id, "yamanaka-fu-s--mind-pup
 const allEffectTerminations = interpretations.flatMap((item) =>
   (item.effects || []).filter((effect) => effect.type === "effect_termination")
     .map((effect) => ({ ability_id: item.ability_id, ...effect })));
+assert.equal(allEffectTerminations.length, 20, "A varredura deve manter 20 registros de término de efeito na versão auditada.");
 const namedEnemySkillTerminations = allEffectTerminations.filter((item) =>
   item.target === "marked_enemies" && /habilidades Action e Control/i.test(item.scope || ""));
 assert.equal(namedEnemySkillTerminations.length, 1,
