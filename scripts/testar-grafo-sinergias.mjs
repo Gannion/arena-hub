@@ -48,6 +48,26 @@ assert.ok(enemyDisruptionUtilities.providers.some((item) =>
   item.ability_id === "edo-tensei-itachi-s--izanami-7" &&
   item.operation === "countered_ability_cooldown_penalty"),
   "Izanami aumenta o cooldown apenas da habilidade que foi counterada com sucesso.");
+
+const allAbilityReplacements = interpretations.flatMap((item) =>
+  (item.effects || []).filter((effect) => effect.type === "ability_replacement")
+    .map((effect) => ({ ability_id: item.ability_id, ...effect })));
+const externalAbilityReplacements = allAbilityReplacements.filter((item) => item.target === "attacking_enemy");
+assert.equal(externalAbilityReplacements.length, 1,
+  "Somente uma substituição revisada deve atingir diretamente todas as habilidades do inimigo counterado.");
+assert.equal(externalAbilityReplacements[0].ability_id, "yamanaka-fu-s--mind-puppet-switch-3");
+const allEffectTerminations = interpretations.flatMap((item) =>
+  (item.effects || []).filter((effect) => effect.type === "effect_termination")
+    .map((effect) => ({ ability_id: item.ability_id, ...effect })));
+const namedEnemySkillTerminations = allEffectTerminations.filter((item) =>
+  item.target === "marked_enemies" && /habilidades Action e Control/i.test(item.scope || ""));
+assert.equal(namedEnemySkillTerminations.length, 1,
+  "Somente Toad Oil Projectile deve ser tratado como terminação direta de habilidades inimigas por classe.");
+assert.equal(namedEnemySkillTerminations[0].ability_id, "jiraiya-s--toad-oil-projectile-1");
+assert.equal(allEffectTerminations.some((item) =>
+  ["umino-iruka--sealed-bombs-square-formation-3", "shukaku-gaara--constricting-sand-prison-2"].includes(item.ability_id) &&
+  item.target === "enemy"), true,
+  "Iruka e Gaara encerram o próprio efeito aplicado ao inimigo; isso não os torna canceladores de habilidade inimiga.");
 assert.ok(enemyDisruptionUtilities.providers.some((item) =>
   item.ability_id === "yamanaka-fu-s--mind-puppet-switch-3" &&
   item.operation === "enemy_ability_replacement" &&
