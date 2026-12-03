@@ -444,6 +444,6 @@ Fonte: [notícia Major Update 2.1.4](https://www.naruto-arena.site/news/major-up
 - [x] Grafo completo revalidado por verificações de integridade, lastro literal, variantes e casos positivos/negativos; 4.093 relações candidatas no snapshot atual.
 - [x] Suíte oficial Node/CI executada com sucesso nos workflows #241, #244 e #250; o #250 validou conflitos de follow-up, pré-requisitos de janela e custos próprios dos provedores. Validação de interpretações, sinergias, cobertura, geração do grafo, regressões semânticas e Major Update 2.1.4 concluíram sem falhas.
 - [ ] Revisar manualmente os 34 pares de counter/reflexão e 36 de interferência antes de qualquer promoção a sinergia confirmada.
-- [ ] Próxima revisão: separar os provedores de cancelamento, substituição e supressão por operação/classe/destinatário; melhorar a modelagem de duração e validar ordem de resolução em partidas controladas.
+- [ ] Próxima revisão: cruzar os 27 utilitários de disrupção com consumidores compatíveis por classe, alvo e duração; modelar substituição externa (Fu), terminação nomeada (Jiraiya) e supressão de efeitos sem confundir com cancelamento de habilidade; validar ordem de resolução em partidas controladas.
 
 **Critério semântico:** não inferir que counter equivale a reflexão, que remoção de Affliction limpa stun/marca, que imunidade a um efeito protege contra outros, ou que cooldown inimigo é suporte para aliado. Cada relação mantém evidência literal, escopo, ressalvas e status pendente de revisão de par.
