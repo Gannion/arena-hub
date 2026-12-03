@@ -458,9 +458,9 @@ Fonte: [notícia Major Update 2.1.4](https://www.naruto-arena.site/news/major-up
 
 ### Atualização M2/M3/M4 — 03/12/2026 (validação de conflitos e recomendador)
 
-O snapshot vigente foi regenerado e contém **4.240 relações candidatas**, 229 variantes, 1.031 habilidades, 1.031 interpretações revisadas e 152 variantes consumidoras. Distribuição relevante da auditoria complementar:
+O snapshot vigente foi regenerado e contém **4.252 relações candidatas**, 229 variantes, 1.031 habilidades, 1.031 interpretações revisadas e 152 variantes consumidoras. Distribuição relevante da auditoria complementar:
 - 27 candidatos de payoff de counter/reflexão, após excluir sete provedores com alvo fixo incompatível com Chojuro (S).
-- 36 candidatos de interferência/cancelamento Delayed e 12 interações de temporização por atraso/substituição de Sage Art: White Rage.
+- 36 candidatos de interferência/cancelamento Delayed, 12 interações de atraso/substituição por Sage Art: White Rage e 12 interações de substituição do kit inimigo por Mind Puppet Switch (Fu S).
 - 13 preparações por cooldown inimigo: 11 para Silent Dual Sword Rampage e 2 para Lightning Rain.
 - 4 conflitos de invulnerabilidade subsequente de Kushina; 2 follow-ups condicionais após Dust Implode.
 - 56 conflitos com supressão global de cura e 52 com supressão global de defesa destrutível de Hanzo.
@@ -475,3 +475,6 @@ O recomendador foi corrigido para não convergir para apenas uma ou duas composi
 Foi criado `scripts/testar-montador-equipes.mjs`, executado no workflow oficial, com casos de 2, 3, 4 e 8 personagens, incluindo coleção parcialmente desbloqueada. O teste confirma: zero equipes com menos de três desbloqueados; uma única composição com exatamente três; três composições distintas com quatro; e nenhuma inclusão de personagem bloqueado. Também verifica exposição dos conflitos do grafo no ranking e na análise.
 
 Workflow oficial **#295** passou com o novo teste do Montador; os workflows **#290** e **#292** também passaram para exclusões de counter e temporização de White Rage. Os candidatos seguem pendentes de confirmação em partidas reais. O simulador continua bloqueado pelas lacunas de duração, gatilho, valores, recursos, classes afetadas e sete cooldowns ausentes descritos em `docs/simulador-prontidao.md`.
+
+
+A relação de Mind Puppet Switch foi validada em CI: countera a primeira habilidade ofensiva Physical/Chakra usada contra Fu/aliado e substitui o kit do atacante por 2 turnos. O Montador a apresenta como risco temporal, não cancelamento genérico. O workflow #302 também passou com os testes de M4 e com a exibição dos riscos de atraso/substituição na análise de equipes.
