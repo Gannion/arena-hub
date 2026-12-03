@@ -8,6 +8,8 @@ let activeMissionSection = "character";
 const COLLECTION_STORAGE_KEY = "arenaHub.collection.v1";
 let unlockedCharacterIds = new Set();
 let savedTeams = [];
+let activeAnalysisTeamId = null;
+let generatedSuggestions = [];
 let collectionStorageAvailable = true;
 
 const statusLabels = {
@@ -288,6 +290,168 @@ async function importCollection(file) {
   }
 }
 
+const ROLE_DEFINITIONS = [
+  { id: "damage", label: "Dano", pattern: /<Damage>[\\s\\S]*?(?:dano|damage)/i },
+  { id: "control", label: "Controle", pattern: /atordo|stun|incapaz|imped.{0,20}habilidade|silenci|cegando|cegando|roubando? \\d+ chakra|removendo? \\d+ chakra|counterad/i },
+  { id: "protection", label: "Proteção", pattern: /invulner|redução de dano|defesa destrutível|protegendo|proteger|counterad/i },
+  { id: "sustain", label: "Sustentação", pattern: /curando|cura(?:r)?|recupera(?:r)? \\d+ de vida|heal/i },
+  { id: "teamSupport", label: "Suporte à equipe", pattern: /aliad|equipe|time/i, support: true },
+  { id: "area", label: "Pressão em área", pattern: /todos os inimigos|todos inimigos|equipe inimiga|time inimigo|inimigos.{0,30}por \\d+ turnos/i }
+];
+
+function profileCharacter(character) {
+  const characterSkills = abilities.filter((ability) => ability.character_variant_id === character.id && ability.status === "confirmed");
+  const matched = {};
+  ROLE_DEFINITIONS.forEach((role) => {
+    const hits = characterSkills.filter((ability) => {
+      const description = ability.description_raw || "";
+      if (role.support) return role.pattern.test(description) &&
+        /cura|cur|defesa|redução|invulner|proteg|chakra|remov|ganhar|conced/i.test(description);
+      return role.pattern.test(description);
+    });
+    if (hits.length) matched[role.id] = hits;
+  });
+  return { character, skills: characterSkills, roles: matched };
+}
+
+function teamProfiles(ids) {
+  return ids.map((id) => {
+    const character = characters.find((item) => item.id === id);
+    return character ? profileCharacter(character) : null;
+  }).filter(Boolean);
+}
+
+function teamCoverage(profiles) {
+  return ROLE_DEFINITIONS.map((role) => ({
+    ...role,
+    count: profiles.filter((profile) => profile.roles[role.id]?.length).length,
+    evidence: profiles.flatMap((profile) => (profile.roles[role.id] || []).map((ability) => ({
+      character: profile.character.variant_name || profile.character.base_name,
+      ability: ability.name,
+      description: ability.description_raw
+    })))
+  }));
+}
+
+function explicitInternalCombos(characterId) {
+  const ownSkills = abilities.filter((ability) => ability.character_variant_id === characterId && ability.status === "confirmed");
+  const names = new Map(ownSkills.map((ability) => [ability.name.toLocaleLowerCase("pt-BR"), ability]));
+  const combos = [];
+  ownSkills.forEach((ability) => {
+    const references = [...(ability.description_raw || "").matchAll(/<SkillName>([\\s\\S]*?)<SkillName>/g)];
+    references.forEach((match) => {
+      const mentioned = match[1].replace(/['"]/g, "").trim();
+      const target = names.get(mentioned.toLocaleLowerCase("pt-BR"));
+      if (target && target.id !== ability.id && !combos.some((item) => item.from.id === target.id && item.to.id === ability.id)) {
+        combos.push({ from: target, to: ability });
+      }
+    });
+  });
+  return combos;
+}
+
+function scoreProfiles(profiles) {
+  const coverage = teamCoverage(profiles);
+  const coveredRoles = coverage.filter((role) => role.count > 0).length;
+  const multiRoleDepth = coverage.reduce((sum, role) => sum + Math.max(0, role.count - 1), 0);
+  return coveredRoles * 10 + multiRoleDepth * 1.5;
+}
+
+function generateTeamSuggestions() {
+  const available = characters.filter((character) => unlockedCharacterIds.has(character.id));
+  if (available.length < 3) {
+    generatedSuggestions = [];
+    $("#recommendations").innerHTML = '<p class="meta">Marque pelo menos três personagens como desbloqueados para gerar sugestões.</p>';
+    return;
+  }
+  const profiles = available.map(profileCharacter);
+  const byId = new Map(profiles.map((profile) => [profile.character.id, profile]));
+  const candidates = [];
+  profiles.forEach((first) => {
+    let chosen = [first];
+    while (chosen.length < 3) {
+      let best = null;
+      let bestScore = -Infinity;
+      profiles.forEach((candidate) => {
+        if (chosen.some((item) => item.character.id === candidate.character.id)) return;
+        const score = scoreProfiles([...chosen, candidate]);
+        if (score > bestScore) {
+          bestScore = score;
+          best = candidate;
+        }
+      });
+      if (!best) return;
+      chosen = [...chosen, best];
+    }
+    const ids = chosen.map((profile) => profile.character.id);
+    const key = [...ids].sort().join("|");
+    if (!candidates.some((item) => item.key === key)) {
+      candidates.push({ key, ids, score: scoreProfiles(chosen), profiles: chosen });
+    }
+  });
+  candidates.sort((a, b) => b.score - a.score);
+  generatedSuggestions = [];
+  candidates.forEach((candidate) => {
+    if (generatedSuggestions.length >= 3) return;
+    const diverse = generatedSuggestions.every((selected) =>
+      selected.ids.filter((id) => candidate.ids.includes(id)).length < 3);
+    if (diverse) generatedSuggestions.push(candidate);
+  });
+  renderSuggestions();
+}
+
+function renderSuggestions() {
+  if (!generatedSuggestions.length) {
+    $("#recommendations").innerHTML = '<p class="meta">Nenhuma sugestão disponível. Verifique sua coleção.</p>';
+    return;
+  }
+  $("#recommendations").innerHTML = '<div class="suggestion-list">' + generatedSuggestions.map((suggestion, index) => {
+    const names = suggestion.profiles.map((profile) => profile.character.variant_name || profile.character.base_name);
+    const roles = teamCoverage(suggestion.profiles).filter((role) => role.count).map((role) => role.label);
+    return '<article class="suggestion-item"><div class="card-topline"><strong>Composição ' + (index + 1) +
+      '</strong><span class="meta">' + roles.length + '/6 funções cobertas</span></div><ol>' +
+      names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") + '</ol><p class="meta">' +
+      escapeHtml(roles.join(" · ")) + '</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
+      index + '">Usar no montador</button></article>';
+  }).join("") + '</div><p class="analysis-disclaimer">Sugestões por cobertura textual das habilidades, não por taxa de vitória. Não são simulações nem comprovam sinergia competitiva.</p>';
+  $("#recommendations").querySelectorAll("[data-suggestion-index]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const suggestion = generatedSuggestions[Number(button.dataset.suggestionIndex)];
+      if (!suggestion) return;
+      $("#team-name").value = "Sugestão " + (Number(button.dataset.suggestionIndex) + 1);
+      suggestion.ids.forEach((id, index) => { $("#team-slot-" + (index + 1)).value = id; });
+      $("#team-name").focus();
+    });
+  });
+}
+
+function renderTeamAnalysis(team) {
+  const profiles = teamProfiles(team.character_ids);
+  const coverage = teamCoverage(profiles);
+  const internalCombos = profiles.flatMap((profile) => explicitInternalCombos(profile.character.id).map((combo) => ({
+    character: profile.character.variant_name || profile.character.base_name,
+    from: combo.from.name,
+    to: combo.to.name
+  })));
+  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="coverage-grid">' +
+    coverage.map((role) => '<div class="coverage-item"><span>' + escapeHtml(role.label) + '</span><strong>' +
+      role.count + '/3</strong><div class="coverage-track"><i style="width:' + (role.count / 3 * 100) + '%"></i></div></div>').join("") +
+    '</div><div class="analysis-evidence"><strong>O que sustenta a leitura</strong>' +
+    profiles.map((profile) => {
+      const name = profile.character.variant_name || profile.character.base_name;
+      const roles = coverage.filter((role) => role.count && profile.roles[role.id]);
+      return '<p><b>' + escapeHtml(name) + '</b>: ' +
+        (roles.length ? roles.map((role) => escapeHtml(role.label) + ' (' +
+          escapeHtml(profile.roles[role.id].slice(0, 2).map((ability) => ability.name).join(", ")) + ')').join("; ")
+          : 'nenhuma função identificada pelos critérios atuais') + '</p>';
+    }).join("") + '</div>' +
+    '<div class="analysis-evidence"><strong>Interações explícitas dentro do kit</strong>' +
+    (internalCombos.length ? '<ul>' + internalCombos.slice(0, 8).map((combo) => '<li>' +
+      escapeHtml(combo.character) + ': ' + escapeHtml(combo.from) + ' → ' + escapeHtml(combo.to) + '</li>').join("") + '</ul>'
+      : '<p>Nenhuma referência explícita entre habilidades da mesma variante foi identificada nesta equipe.</p>') +
+    '</div><p class="analysis-disclaimer">A cobertura é uma classificação automática do texto das habilidades. Não mede velocidade, custo real em partida, counterplay ou taxa de vitória. Nenhum combo entre personagens diferentes foi confirmado pela base atual.</p></div>';
+}
+
 function renderBuilder() {
   if (!$("#builder-panel")) return;
   const available = characters.filter((character) => unlockedCharacterIds.has(character.id));
@@ -315,13 +479,23 @@ function renderBuilder() {
       const character = characters.find((item) => item.id === id);
       return character ? character.variant_name || character.base_name : "Personagem indisponível";
     });
+    const analysis = activeAnalysisTeamId === team.id ? renderTeamAnalysis(team) : "";
     return '<article class="card saved-team"><div class="card-topline"><span class="tag status-confirmed">Equipe salva</span></div>' +
       '<h3>' + escapeHtml(team.name) + '</h3><ol>' + names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") +
-      '</ol><button class="remove-team-button" type="button" data-remove-team="' + escapeHtml(team.id) + '">Excluir equipe</button></article>';
+      '</ol><button class="action-button analyze-team-button" type="button" data-analyze-team="' + escapeHtml(team.id) + '">' +
+      (activeAnalysisTeamId === team.id ? "Ocultar análise" : "Analisar equipe") + '</button>' + analysis +
+      '<button class="remove-team-button" type="button" data-remove-team="' + escapeHtml(team.id) + '">Excluir equipe</button></article>';
   }).join("") + '</div>';
+  $("#saved-teams").querySelectorAll("[data-analyze-team]").forEach((button) => {
+    button.addEventListener("click", () => {
+      activeAnalysisTeamId = activeAnalysisTeamId === button.dataset.analyzeTeam ? null : button.dataset.analyzeTeam;
+      renderBuilder();
+    });
+  });
   $("#saved-teams").querySelectorAll("[data-remove-team]").forEach((button) => {
     button.addEventListener("click", () => {
       savedTeams = savedTeams.filter((team) => team.id !== button.dataset.removeTeam);
+      if (activeAnalysisTeamId === button.dataset.removeTeam) activeAnalysisTeamId = null;
       saveCollection();
       renderBuilder();
     });
@@ -489,3 +663,4 @@ $("#import-collection-button").addEventListener("click", () => $("#import-collec
 $("#import-collection-file").addEventListener("change", (event) => importCollection(event.target.files[0]));
 
 $("#team-form").addEventListener("submit", saveTeam);
+$("#generate-recommendations").addEventListener("click", generateTeamSuggestions);
