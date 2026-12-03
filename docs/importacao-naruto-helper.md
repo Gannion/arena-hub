@@ -24,6 +24,8 @@ O snapshot é útil para entender o formato de dados utilizado por uma versão a
 
 O arquivo também usa IDs numéricos/compostos próprios do Helper. Esses IDs não devem ser usados como IDs permanentes do Arena Hub sem uma tabela de correspondência e validação.
 
+A comparação com o catálogo visível na página atual já demonstra a defasagem: variantes como `Shinobi Alliance Tsunade (S)` e `Shinobi Alliance Sakura (S)` aparecem no Helper atual, mas não existem no snapshot de 2022. Isso confirma que o arquivo antigo não cobre o elenco atual.
+
 ## Estratégia de importação
 
 1. Usar a página atual do Helper como referência para personagens e habilidades.
