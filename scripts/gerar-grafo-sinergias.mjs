@@ -581,10 +581,33 @@ for (const consumer of abilities) {
            "Só afeta habilidades Action e Control em alvos marcados por Wild Lion Mane; não extrapolar para Instant ou Delayed.",
            "Validar a ordem de resolução: o gatilho reativo pode ocorrer antes ou depois da terminação da habilidade."]);
       }
-      if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe)) {
+      const providerResourceText = String(pe.evidence || "");
+      const providerSelfAbilityCostOnly = /(?:essa|esta) habilidade (?:irá|vai) custar|this ability will cost/i.test(providerResourceText) &&
+        !/(?:habilidades|skills) (?:dele|deles|do aliado|dos aliados|of the ally|of allies)/i.test(providerResourceText);
+      if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe) && !providerSelfAbilityCostOnly) {
+        const resourceSupportCaveats = [
+          "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
+          "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        ];
+        if (provider.id === "uchiha-obito--obito-sharingan-3") {
+          resourceSupportCaveats.push("Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.");
+          resourceSupportCaveats.push("A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado.");
+        }
+        if (provider.id === "chiyo-s--one-s-own-life-reincarnation-5") {
+          resourceSupportCaveats.push("O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto.");
+        }
+        if (provider.id === "yahiko-s--final-command-3") {
+          resourceSupportCaveats.push("Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos.");
+        }
+        if (provider.id === "zetsu-s--spore-technique-1") {
+          resourceSupportCaveats.push("O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata.");
+        }
+        if (provider.id === "shinobi-alliance-kiba-s--man-animal-tatics-3") {
+          resourceSupportCaveats.push("Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido.");
+        }
         add(consumer, provider, "resource_support", { evidence: costNeed[0]?.evidence || consumer.description_raw }, pe,
           "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
-          ["Não considerar roubo/remoção de chakra inimigo como geração para aliado.", "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."]);
+          resourceSupportCaveats);
       }
       if (selfCostNeed.length && isExplicitAlly(pe) && typeIs(pe, /healing|ally_heal|conditional_heal/)) {
         const protectionWindowCaveats = [
