@@ -212,11 +212,16 @@ for (const consumer of abilities) {
       if (needsDamageAmp && isEnemy(pe) && /damage_taken_increase|damage_vulnerability|damage_amplification|target_damage_amplification/.test(norm(pe.type))) {
         const scopeText = [pe.evidence, pe.trigger, ...(pe.limitations || [])].join(' ');
         const namedSkill = [...scopeText.matchAll(/<SkillName>(.*?)<SkillName>/gi)].map((match) => norm(match[1]).replace(/['’]/g, '').trim());
-        const classMatch = scopeText.match(/<Classes>([^<]+)<Classes>/i);
-        const classScope = classMatch ? classMatch[1].split(/,| e | ou /i).map(norm) : [];
+        const classTags = [...scopeText.matchAll(/<Classes>([^<]+)<Classes>/gi)].map((match) => match[1].trim());
+        const classScopeText = classTags[classTags.length - 1] || "";
+        const classScope = classScopeText.split(/,| e | ou /i).map(norm);
         const explicitlyGeneric = /todas as habilidades|qualquer habilidade|all (?:of the )?abilities|all skills/i.test(scopeText);
         const namedMatch = namedSkill.some((name) => norm(consumer.name).replace(/['’]/g, '').trim() === name);
-        const classMatchOk = classScope.length > 0 && [...abilityClasses(consumer)].some((value) => classScope.some((scope) => scope.includes(value) || value.includes(scope)));
+        const consumerClasses = [...abilityClasses(consumer)].map(norm);
+        const nonAfflictionScope = /não[-\s]?affliction|non[-\s]?affliction/i.test(classScopeText);
+        const classMatchOk = nonAfflictionScope
+          ? (!consumerClasses.includes("affliction") || ["physical", "chakra", "mental"].some((value) => consumerClasses.includes(value)))
+          : classScope.length > 0 && consumerClasses.some((value) => classScope.some((scope) => scope.includes(value) || value.includes(scope)));
         if ((namedMatch || classMatchOk || explicitlyGeneric) && hasDamage(consumer)) {
           add(consumer, provider, 'damage_amplification', { evidence: damageNeed[0].evidence }, pe,
             'A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.',
