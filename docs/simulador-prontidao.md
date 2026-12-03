@@ -1,0 +1,61 @@
+# Prontidão para o simulador — Arena Hub
+
+Auditoria de estrutura realizada em 03/12/2026. Este documento mede o que a base permite simular hoje; não define regras de combate que ainda não foram confirmadas.
+
+## Cobertura atual
+
+| Dado | Cobertura | Uso no simulador |
+|---|---:|---|
+| Habilidades cadastradas | 1.031/1.031 | Catálogo completo |
+| Custo de chakra | 1.031/1.031 | Recurso de execução; os custos são categorias/tipos de chakra, não necessariamente números |
+| Classe da habilidade | 1.031/1.031 | Classe ofensiva/mental/physical/chakra etc. |
+| Cooldown | 1.024/1.031 | Sete habilidades ainda sem valor estruturado |
+| Efeitos revisados | 1.728/1.728 | Evidência e tipo registrados |
+| Condições revisadas | 5/5 | Condições adicionais registradas |
+| Total efeitos/condições | 1.733/1.733 | Revisão manual completa |
+| Alvo/destinatário em efeitos | 1.728/1.728 | Todos preenchidos; zero alvos genéricos |
+| Escopos normalizados | 590 | Destinatário inferido da descrição e notas |
+| Efeitos com destinatários múltiplos | 86 | Escopos preservados em recipient_options |
+| Duração estruturada | 472/1.728 | Demais casos precisam ser classificados como instantâneo, permanente, não aplicável ou desconhecido |
+| Gatilho estruturado | 347/1.728 | Outros gatilhos permanecem na evidência/notas ou não se aplicam |
+| Quantidade/valor estruturado | 600/1.728 | Efeitos sem valor numérico não devem ser tratados como zero |
+| Recurso estruturado | 119/1.728 | Apenas parte dos efeitos envolve recurso explícito |
+| Limitações registradas | 730/1.728 | Ressalvas não devem ser descartadas |
+| Classes afetadas estruturadas | 0 | Restrições de classe ainda aparecem principalmente no texto/evidência |
+
+Os campos de alvo, duração, condições e timing dos registros brutos de habilidade não são a fonte semântica principal; a camada de interpretações é a referência para esses detalhes.
+
+## Sete habilidades sem cooldown estruturado
+
+- Dosu Kinuta — Melody Arm Tuning
+- Hanabi Hyuuga — Unyielding Tenacity
+- Kidoumaru — Spider Web
+- Kyuubi Naruto — Kyuubi Chakra
+- Naruto (S) — Kyuubi Boost
+- Naruto (S) — Passive: Three Tails Release
+- Yakushi Kabuto (S) — Orochimaru Cells Takeover
+
+Não assumir cooldown zero. Resolver pela fonte oficial/helper ou manter unknown explícito até confirmação.
+
+## Bloqueios para simulação fiel
+
+1. **Duração:** campo ausente não significa efeito instantâneo. Diferenciar duração por turnos, permanente, até gatilho, até o fim da partida e desconhecida.
+2. **Gatilhos:** registrar evento disparador, condição, ordem e se o gatilho é consumido.
+3. **Classes afetadas:** separar classe da habilidade usada da classe de habilidades que o efeito afeta. Criar campo estruturado para classes afetadas quando houver evidência literal.
+4. **Valores:** diferenciar dano, cura, defesa, redução, percentual, custo e valor por stack.
+5. **Efeitos compostos:** alguns registros descrevem vários resultados em um único tipo composto. Decompor apenas quando cada componente puder manter seu próprio alvo, condição, duração e evidência.
+6. **Resolução:** documentar ordem de aplicação, counter, reflexão, bypass de invulnerabilidade, dano affliction, remoção de defesa, cooldown, stacks e efeitos simultâneos com base em regras verificadas.
+7. **Dados ausentes:** cooldown, duração, alvo ou custo desconhecido não podem ser substituídos por zero ou por comportamento presumido.
+
+## Próximas tarefas M5
+
+1. Resolver os sete cooldowns ausentes por fonte verificável ou manter unknown explícito.
+2. Adicionar campos estruturados para classe(s) afetada(s), duração semântica e gatilho.
+3. Criar uma tabela de ordem de resolução com evidência oficial para cada mecânica.
+4. Definir um motor determinístico de turnos apenas para mecânicas verificadas.
+5. Criar testes unitários para efeitos simples, compostos, simultâneos, counters, reflexões, invulnerabilidade, affliction e stacks.
+6. Só então implementar simulação de partidas e comparar resultados com partidas reais.
+
+## Regra de segurança do modelo
+
+O simulador não pode interpretar ausência de informação como ausência de efeito. Quando uma regra não estiver comprovada, a execução deve retornar **não simulável/indeterminado** e explicar o dado faltante, em vez de inventar uma resolução.
