@@ -3709,25 +3709,143 @@
       "ability_id": "cursed-seal-sasuke--corrupt-chidori-1",
       "character_variant_id": "cursed-seal-sasuke",
       "ability_name": "Corrupt Chidori",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "45 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 45,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "20 de dano não-affliction a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "2 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 45 de dano perfurante e reduz em 20 o dano não-affliction causado pelo alvo por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-sasuke--katon-goukakyuu-no-jutsu-2",
       "character_variant_id": "cursed-seal-sasuke",
       "ability_name": "Katon: Goukakyuu no Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "alvo usar uma habilidade durante 1 turno"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "Cursed Seal ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction. Se o alvo usar uma habilidade no turno seguinte, recebe 10 de dano affliction. Durante Cursed Seal, a habilidade causa 10 de dano adicional.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-sasuke--cursed-seal-3",
       "character_variant_id": "cursed-seal-sasuke",
       "ability_name": "Cursed Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "20 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction",
+          "limitations": [
+            "A descrição afirma que esse dano não pode matar Sasuke."
+          ]
+        },
+        {
+          "type": "cost_increase",
+          "target": "self_ability",
+          "evidence": "custará 1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "affected_ability": "Corrupt Chidori",
+          "duration": "turno seguinte"
+        },
+        {
+          "type": "cost_reduction",
+          "target": "self_ability",
+          "evidence": "nenhum custo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": "custo zero",
+          "affected_ability": "Katon: Goukakyuu no Jutsu",
+          "duration": "turno seguinte"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Dark Void",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "turno seguinte"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Sasuke invulnerável por 1 turno e causa 20 de dano affliction nele, mas esse dano não pode matá-lo. No turno seguinte, Corrupt Chidori custa 1 chakra aleatório, Katon fica sem custo e a habilidade é substituída por Dark Void.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-sasuke--sharingan-evasion-4",
       "character_variant_id": "cursed-seal-sasuke",
       "ability_name": "Sharingan Evasion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Cursed Seal Sasuke invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-sasuke--dark-void-5",
@@ -3737,26 +3855,113 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Expulsando o chakra corrompido, Sasuke envolve um inimigo, <Effects>atordoando-o<Effects> por 2 turnos e tornando-o <Defense>invulnerável<Defense> a <Effects>todas as habilidades",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": null,
-          "conditional": false
+          "evidence": "atordoando-o",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "invulnerability",
+          "target": "enemy",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "todas as habilidades"
+        },
+        {
+          "type": "delayed_damage",
+          "target": "enemy",
+          "evidence": "55 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 55,
+          "trigger": "quando Dark Void terminar"
+        },
+        {
+          "type": "effect_termination",
+          "target": "enemy",
+          "evidence": "terminará",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Sasuke"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa um inimigo por 2 turnos e o torna invulnerável a todas as habilidades. Quando o efeito termina, o inimigo recebe 55 de dano. O efeito termina se Sasuke morrer.",
+      "conditions": []
     },
     {
       "ability_id": "shukaku-gaara--sand-claw-1",
       "character_variant_id": "shukaku-gaara",
       "ability_name": "Sand Claw",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "5 de",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano a um inimigo e concede 5 de defesa destrutível a Gaara.",
+      "conditions": []
     },
     {
       "ability_id": "shukaku-gaara--constricting-sand-prison-2",
       "character_variant_id": "shukaku-gaara",
       "ability_name": "Constricting Sand Prison",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "por turno"
+        },
+        {
+          "type": "reactive_counter",
+          "target": "enemy",
+          "evidence": "primeira habilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "primeira habilidade usada pelo alvo durante o efeito"
+        },
+        {
+          "type": "effect_termination",
+          "target": "enemy",
+          "evidence": "terminará",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "primeira habilidade counterada"
+        },
+        {
+          "type": "conditional_damage_amplification",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "1 turno",
+          "trigger": "counter bem-sucedido",
+          "scope": "habilidades não-affliction"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano por turno. A primeira habilidade usada pelo alvo é counterada e encerra o efeito; se o counter for bem-sucedido, o alvo recebe 5 de dano adicional de habilidades não-affliction por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shukaku-gaara--sand-transformation-3",
@@ -3764,32 +3969,106 @@
       "ability_name": "Sand Transformation",
       "effects": [
         {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "15 de",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "a cada turno por 3 turnos"
+        },
+        {
+          "type": "transformation",
+          "target": "self",
+          "evidence": "Shukaku",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "trigger": "quando Sand Transformation terminar"
+        },
+        {
           "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "ando esta habilidade <Effects>terminar<Effects>, Gaara se transformará no Shukaku por 3 turnos, <Improvements>reduzindo o custo<Improvements> de <SkillName>'Sand Claw'<SkillName> em <Improvements>1 chakra aleatório<Improve",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "target": "self_ability",
+          "evidence": "1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "affected_ability": "Sand Claw",
+          "duration": "durante a transformação"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "A cada turno, por 3 turnos, Gaara ganha 15 de defesa destrutível. Quando a habilidade termina, transforma-se em Shukaku por 3 turnos; Sand Claw tem custo reduzido em 1 chakra aleatório. A parte final da descrição sobre outras melhorias está truncada/ambígua e não é inferida.",
+      "conditions": []
     },
     {
       "ability_id": "shukaku-gaara--thick-sand-coat-4",
       "character_variant_id": "shukaku-gaara",
       "ability_name": "Thick Sand Coat",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Shukaku Gaara invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shukaku-gaara--drilling-air-bullet-5",
       "character_variant_id": "shukaku-gaara",
       "ability_name": "Drilling Air Bullet",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "45 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 45,
+          "damage_type": "piercing"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 45 de dano perfurante a um inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "shukaku-gaara--true-awakening-6",
       "character_variant_id": "shukaku-gaara",
       "ability_name": "True Awakening",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "dobro de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "multiplier": 2,
+          "affected_abilities": [
+            "Sand Claw",
+            "Drilling Air Bullet"
+          ],
+          "duration": "turno seguinte"
+        },
+        {
+          "type": "cost_reduction",
+          "target": "self_ability",
+          "evidence": "não terá custo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": "custo zero"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "No turno seguinte, Sand Claw e Drilling Air Bullet causam o dobro de dano e esta habilidade não tem custo.",
+      "conditions": []
     },
     {
       "ability_id": "hoshigaki-kisame--samehada-slash-1",
@@ -4569,38 +4848,142 @@
       "ability_name": "Weapon Upgrade",
       "effects": [
         {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "10 pontos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno"
+        },
+        {
           "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "e, <SkillName>'Kunai Grenade'<SkillName> e <SkillName>'Heavenly Chain Disaster'<SkillName> irão <Improvements>custar 1 chakra Random a menos<Improvements>. Esta habilidade será <Improvements>substituída<Improvements> por <SkillName>'Ex",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_abilities",
+          "evidence": "1 chakra Random a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "affected_abilities": [
+            "Kunai Grenade",
+            "Heavenly Chain Disaster"
+          ],
+          "duration": "turno seguinte"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Explosive Kunais Wave",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 10 de defesa destrutível por 1 turno. No turno seguinte, Kunai Grenade e Heavenly Chain Disaster custam 1 chakra aleatório a menos. A habilidade é substituída por Explosive Kunais Wave por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "tenten-s--kunai-grenade-2",
       "character_variant_id": "tenten-s",
       "ability_name": "Kunai Grenade",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        },
+        {
+          "type": "damage",
+          "target": "all_other_enemies",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10
+        },
+        {
+          "type": "conditional_damage",
+          "target": "enemies",
+          "evidence": "35 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "trigger": "inimigo com 35 de vida ou menos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a um inimigo e 10 a todos os outros. Inimigos com 35 de vida ou menos também recebem 5 de dano affliction.",
+      "conditions": []
     },
     {
       "ability_id": "tenten-s--heavenly-chain-disaster-3",
       "character_variant_id": "tenten-s",
       "ability_name": "Heavenly Chain Disaster",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante a todos os inimigos.",
+      "conditions": []
     },
     {
       "ability_id": "tenten-s--leaping-dodge-4",
       "character_variant_id": "tenten-s",
       "ability_name": "Leaping Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Tenten (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "tenten-s--explosive-kunais-wave-5",
       "character_variant_id": "tenten-s",
       "ability_name": "Explosive Kunais Wave",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "all_enemies",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "3 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos e, pelos 3 turnos seguintes, eles recebem 5 de dano affliction por turno.",
+      "conditions": []
     },
     {
       "ability_id": "hyuuga-neji-s--eight-trigams-sky-palm-1",
@@ -11109,6 +11492,17 @@
       "cursed-seal-mizuki--puppets-genjutsu-3",
       "cursed-seal-mizuki--evil-intentions-4",
       "cursed-seal-mizuki--curse-seal-tiger-bomb-5",
+      "cursed-seal-sasuke--corrupt-chidori-1",
+      "cursed-seal-sasuke--katon-goukakyuu-no-jutsu-2",
+      "cursed-seal-sasuke--cursed-seal-3",
+      "cursed-seal-sasuke--sharingan-evasion-4",
+      "cursed-seal-sasuke--dark-void-5",
+      "shukaku-gaara--sand-claw-1",
+      "shukaku-gaara--constricting-sand-prison-2",
+      "shukaku-gaara--sand-transformation-3",
+      "shukaku-gaara--thick-sand-coat-4",
+      "shukaku-gaara--drilling-air-bullet-5",
+      "shukaku-gaara--true-awakening-6",
       "sai-s--great-beast-painting-snake-2",
       "sai-s--adaptive-painting-3",
       "inuzuka-kiba-s--man-beast-clone-1",
@@ -11121,6 +11515,11 @@
       "aburame-shino-s--parasitic-giant-beetle-infestation-3",
       "aburame-shino-s--insect-cocoon-4",
       "aburame-shino-s--insect-consumption-5",
+      "tenten-s--weapon-upgrade-1",
+      "tenten-s--kunai-grenade-2",
+      "tenten-s--heavenly-chain-disaster-3",
+      "tenten-s--leaping-dodge-4",
+      "tenten-s--explosive-kunais-wave-5",
       "hatake-kakashi-s--finishing-raikiri-5",
       "yamanaka-inoichi-s--mind-shatter-2",
       "aburame-torune-s--armor-of-venom-1",
@@ -11142,7 +11541,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 105,
+    "reviewed_count": 121,
     "reviewed_at": "2026-12-03"
   }
 }
