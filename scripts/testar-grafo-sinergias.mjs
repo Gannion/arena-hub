@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
 const graph = read("../data/relacoes-sinergias-candidatas.json");
+const removalUtilities = read("../data/utilitarios-remocao-efeitos.json");
 assert.equal(graph.summary.candidate_relations, graph.candidates.length,
   "O total do resumo precisa corresponder ao número real de relações candidatas.");
 assert.ok(graph.candidates.every((item) =>
@@ -14,6 +15,31 @@ const characters = read("../data/personagens.json").records || [];
 const abilityById = new Map(abilities.map((item) => [item.id, item]));
 const interpretationById = new Map(interpretations.map((item) => [item.ability_id, item]));
 const characterIds = new Set(characters.map((item) => item.id));
+
+assert.equal(removalUtilities.schema_version, 1, "Índice de utilitários de remoção precisa declarar schema version.");
+assert.equal(removalUtilities.providers.length, 13, "Índice deve manter os 13 provedores de limpeza/remoção revisados.");
+assert.equal(removalUtilities.providers.filter((item) => item.utility_type.startsWith("ally_")).length, 8,
+  "Oito registros devem representar utilidade de limpeza/remoção para aliado.");
+assert.equal(removalUtilities.providers.filter((item) => item.utility_type.startsWith("self_")).length, 5,
+  "Cinco registros devem permanecer classificados como limpeza própria.");
+for (const utility of removalUtilities.providers) {
+  const ability = abilityById.get(utility.ability_id);
+  const interpretation = interpretationById.get(utility.ability_id);
+  assert.ok(ability && interpretation, "Utilitário sem habilidade/interpretação de origem: " + utility.ability_id);
+  assert.equal(ability.character_variant_id, utility.character_variant_id);
+  assert.ok(ability.description_raw.includes(utility.evidence),
+    "Evidência do utilitário sem lastro literal: " + utility.ability_id);
+  const sourceEffect = [...(interpretation.effects || []), ...(interpretation.conditions || [])]
+    .find((item) => item.type === utility.effect_type && item.evidence === utility.evidence);
+  assert.ok(sourceEffect, "Efeito de origem ausente no índice: " + utility.ability_id);
+  assert.equal(sourceEffect.review_status, "manually_reviewed");
+  assert.ok(utility.utility_type && utility.recipient_scope && utility.removal_scope.length > 0);
+}
+assert.equal(removalUtilities.providers.some((item) =>
+  ["omoi-s--crescent-moon-beheading-1", "shinobi-alliance-kiba-s--three-headed-wolf-2", "young-nagato-s--amateur-shinra-tensei-3"].includes(item.ability_id)), false,
+  "Remoção de habilidades ofensivas do próprio aliado não deve ser promovida a cleanse positivo.");
+assert.equal(graph.candidates.filter((item) => item.relation === "cleanse_support").length, 0,
+  "Cleanses genéricos ficam no índice de utilitários; não inventar habilidade consumidora sem risco específico.");
 const ids = new Set();
 assert.equal(graph.methodology.balance_version, "2.1.4",
   "O grafo semântico deve declarar e consumir o balanceamento oficial 2.1.4.");
