@@ -27,13 +27,13 @@ Os campos de alvo, duração, condições e timing dos registros brutos de habil
 
 ## Sete habilidades sem cooldown estruturado
 
-- Dosu Kinuta — Melody Arm Tuning
-- Hanabi Hyuuga — Unyielding Tenacity
-- Kidoumaru — Spider Web
-- Kyuubi Naruto — Kyuubi Chakra
-- Naruto (S) — Kyuubi Boost
-- Naruto (S) — Passive: Three Tails Release
-- Yakushi Kabuto (S) — Orochimaru Cells Takeover
+- Umino Iruka — Concealed Attack
+- Tsunade (S) — Network Healing
+- Yahiko (S) — Final Command
+- Shinobi Alliance Bee (S) — Fatal Sting
+- Young Nagato (S) — Wind Style: Air Bullets
+- Young Konan (S) — Winding Paper Shuriken
+- Hanzo of the Salamander (S) — Explosive Tag Wrap
 
 Não assumir cooldown zero. Resolver pela fonte oficial/helper ou manter unknown explícito até confirmação.
 
