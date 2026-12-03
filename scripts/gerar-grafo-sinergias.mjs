@@ -222,9 +222,25 @@ for (const consumer of abilities) {
           ? (!consumerClasses.includes("affliction") || ["physical", "chakra", "mental"].some((value) => consumerClasses.includes(value)))
           : classScope.length > 0 && consumerClasses.some((value) => classScope.some((scope) => scope.includes(value) || value.includes(scope)));
         if ((namedMatch || classMatchOk || explicitlyGeneric) && hasDamage(consumer)) {
+          const amplificationCaveats = [
+            'A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.',
+            'Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.'
+          ];
+          if (provider.id === "yuhi-kurenai--demonic-illusion-tree-binding-death-3") {
+            amplificationCaveats.push("O bônus só começa após Kurenai counterar com sucesso a primeira habilidade Physical/Chakra usada nela ou em aliado; confirmar que o inimigo consumidor é o counterado.");
+          }
+          if (provider.id === "tsuchi-kin--unnerving-bells-3") {
+            amplificationCaveats.push("Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente.");
+          }
+          if (provider.id === "shizune--poison-mist-2") {
+            amplificationCaveats.push("O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno.");
+          }
+          if (provider.id === "hatake-kakashi--summoning-ninja-dogs-2") {
+            amplificationCaveats.push("O stun afeta habilidades não-Mental, mas a amplificação de dano é exclusivamente para habilidades Chakra.");
+          }
           add(consumer, provider, 'damage_amplification', { evidence: damageNeed[0].evidence }, pe,
             'A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.',
-            ['A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.', 'Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.']);
+            amplificationCaveats);
         }
       }
       const providerText = effectText(pe);
