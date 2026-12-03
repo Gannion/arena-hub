@@ -3,6 +3,11 @@ import assert from "node:assert/strict";
 
 const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
 const graph = read("../data/relacoes-sinergias-candidatas.json");
+assert.equal(graph.summary.candidate_relations, graph.candidates.length,
+  "O total do resumo precisa corresponder ao número real de relações candidatas.");
+assert.ok(graph.candidates.every((item) =>
+  item.evidence_level === "candidate" && item.review_status === "requires_manual_pair_review"),
+  "Nenhuma relação heurística pode ser promovida automaticamente a sinergia confirmada.");
 const abilities = read("../data/habilidades.json").records || [];
 const interpretations = read("../data/interpretacoes-habilidades.json").records || [];
 const characters = read("../data/personagens.json").records || [];
