@@ -162,3 +162,17 @@ As regras iniciais são uma camada curada e auditável, não uma IA que inventa 
 Cada sinal guarda o trecho literal que motivou a classificação e permanece marcado como `heuristic_candidate`, com revisão obrigatória. Isso permite localizar habilidades relevantes sem fingir que uma busca por palavras compreendeu alvo, duração, condição, classe, exceções ou transferência de recurso. A ficha do ninja exibe esses sinais para apoiar a leitura humana.
 
 A interpretação estratégica definitiva continua em `data/sinergias.json`, que contém regras curadas com condição, habilidade beneficiada, parceiro procurado, evidência e ressalvas. Os sinais heurísticos não são automaticamente promovidos a sinergias.
+
+
+## 13. Interpretações estruturadas das habilidades
+
+`data/interpretacoes-habilidades.json` associa cada habilidade a efeitos candidatos com alvo/destinatário, condição, gatilho, duração, evidência literal e estado de revisão. A estrutura separa:
+- atordoar um inimigo de exigir que o inimigo já esteja atordoado;
+- chakra recebido pelo próprio usuário de chakra concedido a um aliado;
+- seleção de alvo que pode ser aliado ou inimigo;
+- roubo/remoção de chakra de geração ou transferência;
+- redução de custo de aliados de redução de custo do próprio usuário.
+
+As anotações automáticas permanecem `candidate` e exigem revisão. Interpretações revisadas individualmente recebem `review_status: manually_reviewed`, com confiança e ressalvas. A ausência de anotação não significa ausência do efeito: significa que o extrator ainda não o identificou com segurança.
+
+O analisador de equipe usa essas interpretações para filtrar possíveis parceiros. Um parceiro pode aparecer como candidato quando a compatibilidade depende de alvo, gatilho ou duração; a interface mostra essas limitações e a descrição original. A análise não afirma taxa de vitória ou eficácia competitiva.
