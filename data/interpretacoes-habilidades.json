@@ -627,13 +627,43 @@
       "ability_id": "abumi-zaku--air-cutter-1",
       "character_variant_id": "abumi-zaku",
       "ability_name": "Air Cutter",
-      "effects": []
+      "effects": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 20 de dano a um inimigo e habilita Extreme Air Cutter no próximo turno."
     },
     {
       "ability_id": "abumi-zaku--wall-of-air-2",
       "character_variant_id": "abumi-zaku",
       "ability_name": "Wall of Air",
-      "effects": []
+      "effects": [
+        {
+          "type": "counter",
+          "target": "ally",
+          "scope": [
+            "offensive"
+          ],
+          "duration": "1 turno",
+          "trigger": "primeira habilidade ofensiva usada no aliado",
+          "evidence": "para proteger um aliado por 1 turno. A primeira habilidade <Classes>ofensiva<Classes> que for <Invisible>usada nesse<Invisible> aliado será <Defense>counterada<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Se o counter for bem-sucedido, Air Cutter é aplicado ao inimigo counterado."
+          ]
+        },
+        {
+          "type": "skill_application",
+          "target": "enemy_countered",
+          "affected_ability_id": "abumi-zaku--air-cutter-1",
+          "trigger": "counter bem-sucedido",
+          "evidence": "Se for bem-sucedido, Zaku irá aplicar instantaneamente <SkillName>'Air Cutter'<SkillName> no inimigo counterado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Countera a primeira habilidade ofensiva usada no aliado protegido por 1 turno; se funcionar, aplica Air Cutter ao atacante. Invisível."
     },
     {
       "ability_id": "abumi-zaku--extreme-air-cutter-3",
@@ -641,20 +671,47 @@
       "ability_name": "Extreme Air Cutter",
       "effects": [
         {
+          "type": "damage",
+          "target": "all_enemies",
+          "amount": 45,
+          "evidence": "<Damage>causa 45 de dano<Damage> a todos os inimigos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "ar a um nível assustador e <Damage>causa 45 de dano<Damage> a todos os inimigos. Depois disso, Zaku <Effects>ganha 1 chakra aleatório<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self",
+          "amount": 1,
+          "resource": "random_chakra",
+          "evidence": "Zaku <Effects>ganha 1 chakra aleatório<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Chakra concedido a Zaku, não a aliados."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 45 de dano a todos os inimigos e depois concede 1 chakra aleatório a Zaku."
     },
     {
       "ability_id": "abumi-zaku--airwave-deflection-4",
       "character_variant_id": "abumi-zaku",
       "ability_name": "Airwave Deflection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "Essa habilidade torna Abumi Zaku <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Zaku invulnerável por 1 turno."
     },
     {
       "ability_id": "kinuta-dosu--resonating-echo-drill-1",
@@ -9256,9 +9313,13 @@
       "kakuzu-s--raiton-gian-2",
       "mizukage-s--lava-wall-1",
       "female-animal-path-pein-s--animal-path-summoning-1",
-      "shinobi-alliance-chouji-s--human-bullet-tank-2"
+      "shinobi-alliance-chouji-s--human-bullet-tank-2",
+      "abumi-zaku--air-cutter-1",
+      "abumi-zaku--wall-of-air-2",
+      "abumi-zaku--extreme-air-cutter-3",
+      "abumi-zaku--airwave-deflection-4"
     ],
-    "reviewed_count": 33,
+    "reviewed_count": 37,
     "reviewed_at": "2026-12-03"
   }
 }
