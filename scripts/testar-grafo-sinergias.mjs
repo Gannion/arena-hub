@@ -125,6 +125,17 @@ assert.equal(graph.candidates.some((item) =>
   item.provider_ability_id === "tsurugi-misumi--soft-physique-modification-2"), false,
   "Uma habilidade que apenas reflete ataques não satisfaz payoff que exige inimigo counterado.");
 
+assert.ok(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
+  item.provider_ability_id === "akimichi-chouji-s--spiked-meat-tank-2"),
+  "Um efeito counter_grant explícito é um provedor válido para payoff de inimigo counterado.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
+  item.provider_ability_id === "sennin-jiraiya-s--bath-of-burning-oil-1"), false,
+  "Reduzir a duração de counters inimigos não significa aplicar counter e não pode ser provedor.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
   assert.ok(/counter|reflect/i.test(String(candidate.provider_effect_type || "")),
     "Provedor precisa aplicar counter/reflexão, não imunidade ou supressão dessas mecânicas.");
