@@ -1377,7 +1377,23 @@
       "ability_id": "akadou-yoroi--chakra-and-life-absorption-1",
       "character_variant_id": "akadou-yoroi",
       "ability_name": "Chakra and Life Absorption",
-      "effects": []
+      "effects": [
+        {
+          "type": "unlock_skills",
+          "target": "self",
+          "affected_ability_ids": [
+            "akadou-yoroi--draining-assault-3",
+            "akadou-yoroi--energy-drain-2"
+          ],
+          "duration": "próximos 3 turnos",
+          "evidence": "Yoroi concede poder a seus ataques. Nos próximos 3 turnos, <SkillName>'Draining Assault'<SkillName> e <SkillName>'Energy Drain'<SkillName> poderão ser usados.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Habilita Draining Assault e Energy Drain para uso nos próximos 3 turnos. Não concede chakra nem causa drenagem por si só."
     },
     {
       "ability_id": "akadou-yoroi--energy-drain-2",
@@ -1385,14 +1401,43 @@
       "ability_name": "Energy Drain",
       "effects": [
         {
+          "type": "life_steal",
+          "target": "enemy",
+          "amount": 20,
+          "duration": "1 turno",
+          "evidence": "Yoroi toca um inimigo, <Damage>roubando 20 de vida<Damage> dele por 1 turno e <Effects>reduzindo o dano não-aflição dele em 5<Effects> até que esse inimigo use uma nova habilidade <Effects>que cause dano<Effects>. Durante <SkillName>'Draining Assault'<SkillName>, essa habilidade irá <Effects>roubar 1 bloodline chakra<Effects>. Requer <SkillName>'Chakra and Life Absorption'<SkillName> para ser usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "damage_reduction",
+          "target": "enemy",
+          "amount": 5,
+          "damage_type": "non_affliction",
+          "duration": "até o inimigo usar nova habilidade que cause dano",
+          "evidence": "Yoroi toca um inimigo, <Damage>roubando 20 de vida<Damage> dele por 1 turno e <Effects>reduzindo o dano não-aflição dele em 5<Effects> até que esse inimigo use uma nova habilidade <Effects>que cause dano<Effects>. Durante <SkillName>'Draining Assault'<SkillName>, essa habilidade irá <Effects>roubar 1 bloodline chakra<Effects>. Requer <SkillName>'Chakra and Life Absorption'<SkillName> para ser usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
           "type": "chakra_disruption",
           "target": "enemy",
-          "evidence": "<Effects>. Durante <SkillName>'Draining Assault'<SkillName>, essa habilidade irá <Effects>roubar 1 bloodline chakra<Effects>. Requer <SkillName>'Chakra and Life Absorption'<SkillName> para ser usada.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "amount": 1,
+          "resource": "bloodline_chakra",
+          "condition": "durante Draining Assault",
+          "transfer_to_ally": false,
+          "evidence": "Yoroi toca um inimigo, <Damage>roubando 20 de vida<Damage> dele por 1 turno e <Effects>reduzindo o dano não-aflição dele em 5<Effects> até que esse inimigo use uma nova habilidade <Effects>que cause dano<Effects>. Durante <SkillName>'Draining Assault'<SkillName>, essa habilidade irá <Effects>roubar 1 bloodline chakra<Effects>. Requer <SkillName>'Chakra and Life Absorption'<SkillName> para ser usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Remoção de chakra do inimigo não equivale a transferência para Yoroi ou aliados."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Rouba 20 de vida do inimigo por 1 turno e reduz em 5 o dano não-affliction dele até que use uma nova habilidade que cause dano. Durante Draining Assault, também rouba 1 chakra Bloodline do alvo; não há transferência descrita."
     },
     {
       "ability_id": "akadou-yoroi--draining-assault-3",
@@ -1400,20 +1445,62 @@
       "ability_name": "Draining Assault",
       "effects": [
         {
+          "type": "life_steal",
+          "target": "enemy",
+          "amount": 12,
+          "duration": "3 turnos",
+          "trigger": "durante o efeito",
+          "evidence": "Yoroi carrega contra um inimigo com múltiplos drenos de energia, <Damage>roubando 12 de vida<Damage> deles por 3 turnos e roubando <Effects>1 bloodline ou ninjutsu chakra<Effects> a cada turno. Durante esse tempo, <SkillName>'Energy Drain'<SkillName> irá <Improvements>aprimorada<Improvements>. Requer o uso de <SkillName>'Chakra and Life Absorption'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "medium",
+          "limitations": []
+        },
+        {
           "type": "chakra_disruption",
           "target": "enemy",
-          "evidence": "com múltiplos drenos de energia, <Damage>roubando 12 de vida<Damage> deles por 3 turnos e roubando <Effects>1 bloodline ou ninjutsu chakra<Effects> a cada turno. Durante esse tempo, <SkillName>'Energy Drain'<",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "amount": 1,
+          "resource": "bloodline_or_ninjutsu_chakra",
+          "duration": "3 turnos",
+          "trigger": "a cada turno",
+          "transfer_to_ally": false,
+          "evidence": "Yoroi carrega contra um inimigo com múltiplos drenos de energia, <Damage>roubando 12 de vida<Damage> deles por 3 turnos e roubando <Effects>1 bloodline ou ninjutsu chakra<Effects> a cada turno. Durante esse tempo, <SkillName>'Energy Drain'<SkillName> irá <Improvements>aprimorada<Improvements>. Requer o uso de <SkillName>'Chakra and Life Absorption'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Remoção de chakra do inimigo não equivale a transferência para Yoroi ou aliados."
+          ]
+        },
+        {
+          "type": "skill_improvement",
+          "target": "self_ability",
+          "affected_ability_id": "akadou-yoroi--energy-drain-2",
+          "condition": "durante esse tempo",
+          "evidence": "Yoroi carrega contra um inimigo com múltiplos drenos de energia, <Damage>roubando 12 de vida<Damage> deles por 3 turnos e roubando <Effects>1 bloodline ou ninjutsu chakra<Effects> a cada turno. Durante esse tempo, <SkillName>'Energy Drain'<SkillName> irá <Improvements>aprimorada<Improvements>. Requer o uso de <SkillName>'Chakra and Life Absorption'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Drena vida do inimigo durante 3 turnos e rouba 1 chakra Bloodline ou Ninjutsu a cada turno. Energy Drain é aprimorada durante esse período. O texto não deixa totalmente explícito se os 12 pontos de vida são por turno ou no total; essa periodicidade não foi presumida."
     },
     {
       "ability_id": "akadou-yoroi--chakra-block-4",
       "character_variant_id": "akadou-yoroi",
       "ability_name": "Chakra Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "Essa habilidade faz Akadou Yoroi <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Akadou Yoroi invulnerável por 1 turno."
     },
     {
       "ability_id": "tsurugi-misumi--flexible-twisting-joints-1",
@@ -3678,13 +3765,95 @@
       "ability_id": "aburame-torune-s--armor-of-venom-1",
       "character_variant_id": "aburame-torune-s",
       "ability_name": "Armor of Venom",
-      "effects": []
+      "effects": [
+        {
+          "type": "skill_application",
+          "target": "enemy",
+          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
+          "amount": 1,
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "destructible_defense",
+          "target": "self",
+          "amount": 15,
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_skill_reuse",
+          "target": "self",
+          "resource_cost": "1 chakra aleatório",
+          "condition": "durante a defesa destrutível concedida",
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "skill_application",
+          "target": "enemy_breaking_defense",
+          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo e <Defense>ganha 15 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 1 chakra aleatório para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a um inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Aplica Venom Beetle a um inimigo e concede 15 de defesa destrutível a Torune. Enquanto durar esse estado, pode ser reutilizada por 1 chakra aleatório para aplicar outro inseto. O inimigo que destruir a defesa recebe Venom Beetle."
     },
     {
       "ability_id": "aburame-torune-s--jar-of-poison-2",
       "character_variant_id": "aburame-torune-s",
       "ability_name": "Jar of Poison",
-      "effects": []
+      "effects": [
+        {
+          "type": "skill_application",
+          "target": "all_enemies",
+          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
+          "amount": 1,
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "destructible_defense",
+          "target": "self",
+          "amount": 35,
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_skill_reuse",
+          "target": "self",
+          "resource_cost": "2 chakras aleatórios",
+          "condition": "durante a defesa destrutível concedida",
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "skill_application",
+          "target": "enemy_breaking_defense",
+          "affected_ability_id": "aburame-torune-s--venom-beetle-5",
+          "evidence": "Torune <Effects>aplica um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo e <Defense>ganha 35 de defesa destrutível<Defense>. Durante esse tempo, Torune poderá usar essa habilidade novamente por 2 chakras aleatórios para <Effects>aplicar um<Effects> <SkillName>'Venom Beetle'<SkillName> a cada inimigo. O inimigo que destruir essa <Defense>defesa destrutível<Defense> terá um <SkillName>'Venom Beetle'<SkillName> <Effects>aplicado<Effects> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Aplica Venom Beetle a todos os inimigos e concede 35 de defesa destrutível a Torune. Enquanto durar, pode ser reutilizada por 2 chakras aleatórios. Inimigos que destruírem a defesa recebem Venom Beetle."
     },
     {
       "ability_id": "aburame-torune-s--venom-explosion-3",
@@ -3694,24 +3863,58 @@
         {
           "type": "chakra_disruption",
           "target": "enemy",
-          "evidence": "qualquer inimigo afetado por pelo menos um <SkillName>'Venom Beetle'<SkillName>, <Effects>removendo 1 chakra aleatório<Effects> dele para cada <SkillName>'Venom Beetle'<SkillName",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "amount": "1 chakra aleatório por Venom Beetle aplicado",
+          "resource": "random_chakra",
+          "transfer_to_ally": false,
+          "condition": "alvo afetado por pelo menos um Venom Beetle",
+          "evidence": "Torune alveja qualquer inimigo afetado por pelo menos um <SkillName>'Venom Beetle'<SkillName>, <Effects>removendo 1 chakra aleatório<Effects> dele para cada <SkillName>'Venom Beetle'<SkillName> aplicado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Remoção de chakra do inimigo não equivale a transferência para Yoroi ou aliados."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Pode alvejar qualquer inimigo com ao menos um Venom Beetle e remove 1 chakra aleatório dele por inseto aplicado. A descrição não afirma transferência do recurso a Torune ou aliados."
     },
     {
       "ability_id": "aburame-torune-s--super-leap-4",
       "character_variant_id": "aburame-torune-s",
       "ability_name": "Super Leap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "Essa habilidade faz Aburame Torune (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Torune (S) invulnerável por 1 turno."
     },
     {
       "ability_id": "aburame-torune-s--venom-beetle-5",
       "character_variant_id": "aburame-torune-s",
       "ability_name": "Venom Beetle",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "permanente",
+          "evidence": "Essa habilidade <Damage>causa 5 de dano affliction<Damage> permanentemente.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 5 de dano affliction permanentemente, conforme a descrição."
     },
     {
       "ability_id": "yamanaka-fu-s--tanto-slash-1",
@@ -9431,9 +9634,18 @@
       "aburame-shino-s--insect-barricade-2",
       "aburame-shino-s--parasitic-giant-beetle-infestation-3",
       "aburame-shino-s--insect-cocoon-4",
-      "aburame-shino-s--insect-consumption-5"
+      "aburame-shino-s--insect-consumption-5",
+      "aburame-torune-s--armor-of-venom-1",
+      "aburame-torune-s--jar-of-poison-2",
+      "aburame-torune-s--venom-explosion-3",
+      "aburame-torune-s--super-leap-4",
+      "aburame-torune-s--venom-beetle-5",
+      "akadou-yoroi--chakra-and-life-absorption-1",
+      "akadou-yoroi--energy-drain-2",
+      "akadou-yoroi--draining-assault-3",
+      "akadou-yoroi--chakra-block-4"
     ],
-    "reviewed_count": 42,
+    "reviewed_count": 51,
     "reviewed_at": "2026-12-03"
   }
 }
