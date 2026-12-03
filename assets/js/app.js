@@ -702,9 +702,14 @@ function candidateInteractionMatches(profiles) {
       );
       const needsResourceSupport = Boolean(costIncreaseSignal) ||
         /(?:essa habilidade|esta habilidade|suas habilidades|as habilidades de (?:\w+)).{0,100}(?:custará|custara|custam|custarão|custa|custam|costs?|cost).{0,70}(?:adicional|a mais|extra|increased|more)/i.test(description);
-      const hasSelfCost = consumerEffects.some((effect) =>
-        effectTypeIncludes(effect, ["self_damage", "self_affliction", "life_cost", "health_cost", "self_health_cost"])
-      ) || /(?:sofre|sofrerá|recebe|causa a si mesmo).{0,40}(?:dano|affliction|aflição)/i.test(description);
+      const hasSelfCost = consumerEffects.some((effect) => {
+        const type = String(effect.type || "").toLowerCase();
+        const target = String(effect.target || "").toLowerCase();
+        const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_affliction_increase|self_health_cost|life_cost|health_cost/.test(type);
+        const directSelfDamage = /self_damage/.test(type) && !/reduction|immunity|defense|healing|removal/.test(type);
+        const mixedSelfCost = target === "mixed" && /(?:também|also).{0,45}(?:recebe|sofre|receberá|sofrerá|takes|receives)/i.test(effect.evidence || "");
+        return (/self|ally|aliad/i.test(target) || mixedSelfCost) && (explicitSelfCost || directSelfDamage);
+      }) || /(?:sofre|sofrerá|recebe|causa a si mesmo).{0,40}(?:dano|affliction|aflição)/i.test(description);
       const hasAllyTarget = /(?:um aliado|aliado escolhido|aliados|an ally|selected ally|allies)/i.test(description);
       const hasCooldownNeed = consumerEffects.some((effect) =>
         effectTypeIncludes(effect, ["cooldown_increase", "cooldown_penalty"]) &&
@@ -723,7 +728,7 @@ function candidateInteractionMatches(profiles) {
             const providerDefenseLock = isDefenseDisruptionEffect(effect) && enemyTarget;
             const providerDamageAmp = effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]) && enemyTarget;
             const providerMark = effectTypeIncludes(effect, ["mark", "marca"]) && enemyTarget;
-            const allyProtection = allyTarget && effectTypeIncludes(effect, ["damage_reduction", "defense", "invulnerability", "counter", "reflect", "healing", "heal", "immunity", "protection", "cura"]);
+            const allyHealing = allyTarget && effectTypeIncludes(effect, ["healing", "heal", "cura"]);
             const cooldownSupport = effectTypeIncludes(effect, ["cooldown_reduction", "cooldown_reset", "cooldown_suppression"]) && allyTarget;
             const providerCooldownText = String(effect.evidence || "");
             const providerMixedEnemyCooldown = String(effect.target || "").toLowerCase() === "mixed" &&
@@ -761,11 +766,8 @@ function candidateInteractionMatches(profiles) {
                 (consumerResource === "chakra" && ["random_chakra", "random chakra"].includes(effect.resource));
               if (resourceCompatible) add("sustentação de recurso", "O parceiro concede recurso a um aliado ou reduz custo de habilidade aliada. Confirmar destinatário exato, tipo de chakra, custo, gatilho e duração; remoção de chakra inimigo não conta como geração.", "resource_support");
             }
-            if (hasSelfCost && allyProtection) {
-              add("proteção para habilidade com custo próprio", "O personagem beneficiado possui custo/dano próprio e o parceiro pode oferecer proteção ou sustentação a aliado. Conferir se o efeito protetor pode ser aplicado ao personagem correto e cobre a janela do custo.", "protection_window");
-            }
-            if (hasAllyTarget && allyProtection) {
-              add("proteção complementar de aliado", "Ambas as habilidades interagem com aliados: uma oferece proteção/recuperação e a outra tem alvo aliado. A compatibilidade depende de o mesmo aliado poder receber os dois efeitos.", "protection_window");
+            if (hasSelfCost && allyHealing) {
+              add("cura para custo próprio", "A consumidora sofre dano/perda de vida própria e o parceiro pode curar o mesmo aliado após o custo. Confirmar alvo, ordem, quantidade e se a cura pode ser recebida.", "protection_window");
             }
             if ((hasAllyTarget || hasSelfCost) && reactiveSupport) {
               add("contrajogo reativo", "O parceiro possui counter/reflexão ou efeito reativo direcionado a aliado, enquanto a outra habilidade envolve aliado ou custo próprio. Confirmar o alvo protegido, a classe que aciona o gatilho e a janela de duração.", "reactive_support");
@@ -795,7 +797,7 @@ function candidateInteractionMarkup(profiles) {
     setup_payoff: "Preparação e aproveitamento",
     resource_support: "Suporte de recurso",
     reactive_support: "Suporte reativo",
-    protection_window: "Janela de proteção",
+    protection_window: "Cura para custo próprio",
     control_counterplay: "Controle e contrajogo",
     kit_sequence: "Sequência interna de kit"
   };
@@ -823,7 +825,7 @@ function semanticSynergyMarkup(profiles) {
     setup_payoff: "Preparação e aproveitamento",
     resource_support: "Suporte de recurso",
     reactive_support: "Suporte reativo",
-    protection_window: "Janela de proteção",
+    protection_window: "Cura para custo próprio",
     control_counterplay: "Controle e contrajogo",
     kit_sequence: "Sequência interna de kit"
   };
