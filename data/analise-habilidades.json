@@ -2471,7 +2471,7 @@
         {
           "category": "protection",
           "label": "Proteção / defesa",
-          "evidence": "Essa habilidade torna Sakon <Defense>invulnerável<Defense> por 1 turno.",
+          "evidence": "Essa habilidade torna Sakon  <Defense>invulnerável<Defense> por 1 turno.",
           "classification": "heuristic_candidate",
           "review_required": true
         }
