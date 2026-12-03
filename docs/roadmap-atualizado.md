@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 796 habilidades revisadas manualmente (77,21%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 807 habilidades revisadas manualmente (78,27%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 796 habilidades revisadas manualmente (77,21%), distribuídas por 108/229 variantes.
-- 1.575 efeitos e condições estruturados identificados; 1.504 revisados manualmente e 71 ainda não revisados.
+- 807 habilidades revisadas manualmente (78,27%), distribuídas por 108/229 variantes.
+- 1.585 efeitos e condições estruturados identificados; 1.516 revisados manualmente e 69 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -260,3 +260,8 @@ Foram concluídos os kits de Orochimaru, Preta Path Pein (S) e Raikage (S). A re
 ### Lote de revisão — 03/12/2026 (continuação 33)
 
 Foram concluídos os kits de Sai (S), Sakon e Samehada Fusion Kisame (S). A análise registrou os três gatilhos independentes de Adaptive Painting; o vínculo persistente de Parasite Demon Technique e a decisão de encerrar o efeito com Rest; e o aumento/redução global de custos de habilidades ofensivas por Water Prison Shark Dance, com exceção do próprio Kisame. A cobertura chegou a 796/1.031 habilidades (77,21%), distribuídas por 180/229 variantes, com 172 variantes completas. A camada contém 1.575 efeitos/condições, dos quais 1.504 revisados manualmente e 71 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 34)
+
+Foram concluídos os kits de Sandaime Hokage, Sarutobi Asuma e Sarutobi Konohamaru (S). A análise registrou o alto risco e o dano recorrente de Dead Demon Consuming Seal, a progressão de dano/mitigação de Flying Swallow e as condições específicas por turno de Finishing Blow; também foi documentada a sinergia Ash Pile Diversion → Unexpected Rasengan que substitui a marca atrasada por dano imediato. A cobertura chegou a 807/1.031 habilidades (78,27%), distribuídas por 182/229 variantes, com 175 variantes completas. A camada contém 1.585 efeitos/condições, dos quais 1.516 revisados manualmente e 69 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
