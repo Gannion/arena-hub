@@ -47,7 +47,7 @@ const isAlly = (effect) => allyTargets.has(norm(effect.target)) || /ally|aliad|t
 const isExplicitEnemy = (effect) => enemyOnlyTargets.has(norm(effect.target)) ||
   (norm(effect.target) === "mixed" && /inimig|enemy|opponent/i.test(String(effect.evidence || "")));
 const isExplicitAlly = (effect) => isAlly(effect) && !/enemy|inimig/i.test(norm(effect.target));
-const hasPiercing = (ability) => /pierc|perfurant/i.test([...(ability.effect_type || []), ability.description_raw].join(" "));
+const hasPiercing = (ability) => /piercing|perfurante|dano perfurante/i.test([...(ability.effect_type || []), ability.description_raw].join(" "));
 const isSlowClass = (ability) => (ability.effect_type || []).some((value) => /^(action|delayed)$/i.test(value));
 const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ...(effect.limitations || [])].filter(Boolean).join(" ");
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
