@@ -61,13 +61,19 @@ assert.ok((graph.summary.relation_counts.defense_window_followup || 0) < 3697,
 for (const candidate of graph.candidates.filter((item) => item.relation === "defense_window_followup")) {
   const consumer = abilityById.get(candidate.consumer_ability_id);
   const provider = abilityById.get(candidate.provider_ability_id);
-  assert.ok((consumer.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)),
-    "Janela defensiva só deve apoiar habilidades Action/Delayed.");
+  assert.ok((consumer.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)) &&
+    !(consumer.effect_type || []).some((value) => /instant/i.test(value)),
+    "Janela defensiva só deve apoiar habilidades Action/Delayed que não tenham classe Instant.");
   assert.ok(!/piercing|perfurante|dano perfurante/i.test([...(consumer.effect_type || []), consumer.description_raw].join(" ")),
     "Habilidade perfurante não deve ser candidata a benefício de bloqueio de redução de dano.");
   assert.ok(/reduzir dano|invulnerável|defensivos|defense_lock/i.test(candidate.provider_evidence),
     "Provedor precisa evidenciar bloqueio defensivo explícito.");
   assert.ok(provider.character_variant_id !== consumer.character_variant_id);
+  const consumerInterpretation = interpretationById.get(consumer.id);
+  assert.ok(!(consumerInterpretation?.effects || []).some((effect) =>
+    /defense_lock|damage_reduction_suppression|invulnerability_suppression/i.test(effect.type || "") ||
+    /não poderá.{0,70}(reduzir dano|ficar invulnerável|se tornar invulnerável)|cannot.{0,70}(reduce damage|become invulnerable)/i.test(effect.evidence || "")),
+    "Habilidade que já abre sua própria janela de disrupção não deve ser consumidora de outra janela.");
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "cooldown_support")) {
