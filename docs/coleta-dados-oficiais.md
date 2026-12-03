@@ -1,6 +1,6 @@
 # Coleta de dados oficiais do Naruto Arena Classic
 
-**Status:** coletor inicial implementado; execução real pendente.  
+**Status:** primeira execução real validada em 03/12/2026; snapshots em staging, promoção para os dados canônicos pendente.  
 **Fonte primária:** https://www.naruto-arena.site/
 
 ## Objetivo
@@ -40,7 +40,7 @@ Arquivos gerados:
 
 ## Limitações conhecidas
 
-- O coletor foi implementado a partir da estrutura documentada publicamente pelo projeto comunitário [Naruto Arena Team Builder](https://github.com/Brunkx1/naruto-arena-team-builder), mas ainda precisa ser executado contra o site atual.
+- O coletor foi implementado a partir da estrutura documentada publicamente pelo projeto comunitário [Naruto Arena Team Builder](https://github.com/Brunkx1/naruto-arena-team-builder) e executado com sucesso contra o site atual em 03/12/2026. Mudanças futuras na estrutura do site ainda podem exigir ajustes.
 - O site pode alterar nomes de bundles, formato do catálogo ou estrutura das missões. Nesses casos, o script falha de forma explícita e preserva os JSONs canônicos.
 - A identificação de versão depende do código público do cliente. Se não for encontrada, o snapshot registra a versão como desconhecida.
 - Missões temporárias, skins e condições específicas precisam ser analisadas para não confundir recompensas cosméticas com desbloqueio de personagens.
@@ -48,7 +48,7 @@ Arquivos gerados:
 
 ## Próxima validação
 
-Após executar o script, conferir:
+Após cada execução, conferir:
 
 1. Quantidade de personagens e nomes duplicados.
 2. Se todas as variantes (normal e `(S)`) aparecem separadamente.
@@ -102,3 +102,8 @@ A amostra foi conferida para variantes importantes: Tsunade, Tsunade (S), Shinob
 ### Próxima etapa
 
 Construir um conversor com IDs internos estáveis, preservar textos originais e metadados do jogo, separar missões de personagem/skin/borda, mapear recompensas e pré-requisitos, e validar os dados contra os schemas antes de importar qualquer registro canônico.
+
+
+### Estado atual do staging — 03/12/2026
+
+A execução real foi concluída e os snapshots estão versionados em `data/importacao-oficial/`. O catálogo bruto retornou 228 variantes e 1.031 habilidades; a base canônica contém 229 variantes, incluindo Roshi sem array de habilidades. Essa diferença deve ser reconciliada antes da promoção. As 239 missões extraídas incluem recompensas de personagem, borda e missões de skin, portanto ainda precisam ser separadas e verificadas por tipo de recompensa, pré-requisito e grupo. A coleta técnica está concluída; a conversão/validação semântica das missões e a promoção controlada para os arquivos canônicos permanecem pendentes.
