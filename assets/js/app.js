@@ -675,11 +675,20 @@ function candidateInteractionMatches(profiles) {
 function candidateInteractionMarkup(profiles) {
   const matches = candidateInteractionMatches(profiles);
   if (!matches.length) return "";
+  const familyLabels = {
+    setup_payoff: "Preparação e aproveitamento",
+    resource_support: "Suporte de recurso",
+    reactive_support: "Suporte reativo",
+    protection_window: "Janela de proteção",
+    control_counterplay: "Controle e contrajogo",
+    kit_sequence: "Sequência interna de kit"
+  };
   return '<section class="analysis-evidence"><strong>Interações possíveis que ainda exigem revisão</strong><p class="meta">Estas relações foram localizadas por sinais estruturais e efeitos parceiros revisados. Não são sinergias confirmadas: alvo, classe, duração, custo, ordem e condições precisam ser validados.</p><ul>' +
     matches.map((match) => '<li><b>' + escapeHtml(match.provider.variant_name || match.provider.base_name) + ' — ' +
       escapeHtml(match.providerAbility.name) + '</b> → <b>' +
       escapeHtml(match.consumer.variant_name || match.consumer.base_name) + ' — ' +
-      escapeHtml(match.consumerAbility.name) + '</b><p class="meta">Relação candidata: ' +
+      escapeHtml(match.consumerAbility.name) + '</b><p class="meta">Família: ' +
+      escapeHtml(familyLabels[match.family] || match.family || "não classificada") + '. Relação candidata: ' +
       escapeHtml(match.relation) + '. ' + escapeHtml(match.reason) + '</p><p class="meta">Evidência do parceiro: ' +
       escapeHtml(match.effect.evidence) + '</p>' +
       (match.effect.trigger ? '<p class="meta">Gatilho: ' + escapeHtml(match.effect.trigger) + '</p>' : '') +
