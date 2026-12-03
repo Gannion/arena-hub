@@ -227,6 +227,15 @@ A comparação normalizou maiúsculas/minúsculas, acentos, espaços e o sufixo 
 - Young Nagato (S)
 - Young Konan (S)
 
+## Distinções de identidade já confirmadas
+
+O usuário confirmou que **Gaara** e **Rehabilitated Gaara** são personagens diferentes no jogo. Portanto:
+
+- Não tratar `Gaara` e `Rehabilitated Gaara` como aliases entre si.
+- A semelhança temática ou a relação entre as versões não autoriza fundir os registros.
+- Os nomes oficiais `Gaara of the Desert` e `Gaara Rehabilitated` devem ser avaliados separadamente como possíveis correspondências, respectivamente, e não como prova de que os dois registros do Helper sejam a mesma entidade.
+- Cada forma/versão deve manter seu próprio ID no Arena Hub. Uma equivalência de nome entre fontes só será aceita quando a identidade da versão estiver confirmada por evidências adicionais (habilidades, descrição, imagem ou documentação do jogo).
+
 ## Limitações importantes
 
 1. O arquivo do Helper é histórico e não representa necessariamente a versão atualmente hospedada em `na-helper.vercel.app`.
