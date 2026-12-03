@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 651 habilidades revisadas manualmente (63,14%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 660 habilidades revisadas manualmente (64,02%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 651 habilidades revisadas manualmente (63,14%), distribuídas por 108/229 variantes.
-- 1.468 efeitos e condições estruturados identificados; 1.363 revisados manualmente e 105 ainda não revisados.
+- 660 habilidades revisadas manualmente (64,02%), distribuídas por 108/229 variantes.
+- 1.478 efeitos e condições estruturados identificados; 1.373 revisados manualmente e 105 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -195,3 +195,8 @@ Foram concluídos os kits de Hyuuga Hanabi, Hyuuga Hiashi (S) e Hyuuga Hinata. A
 ### Lote de revisão — 03/12/2026 (continuação 20)
 
 Foram concluídos os kits de Hyuuga Hinata (S), Hyuuga Neji e Hyuuga Neji (S). Foram registradas as preparações cruzadas de Pressure Point Closure, as alterações de custo de Eight Trigram Sixty-Four Palms e os efeitos de Mountain Crusher Palm sobre defesa, chakra e dano de Sky Palm. A cobertura chegou a 651/1.031 habilidades (63,14%), distribuídas por 153/229 variantes, com 133 variantes completas. A camada contém 1.468 efeitos/condições, dos quais 1.363 revisados manualmente e 105 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 21)
+
+Foram concluídos os kits de Inuzuka Kiba, Itachi Body Double (S) e Ittan (S). Foram registrados os bônus de Garouga e a marca ofensiva de Kiba; a distinção entre counter por Finger Genjutsu e reflexão de Genjutsu Reversal; e os efeitos globais de amplificação/redução de dano, além da proteção por classe de Ittan. A cobertura chegou a 660/1.031 habilidades (64,02%), distribuídas por 154/229 variantes, com 136 variantes completas. A camada contém 1.478 efeitos/condições, dos quais 1.373 revisados manualmente e 105 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
