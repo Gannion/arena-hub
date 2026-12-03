@@ -1,8 +1,9 @@
 const $ = (selector) => document.querySelector(selector);
 
 let characters = [];
+let abilities = [];
+let missions = [];
 let sources = [];
-let currentTab = "encyclopedia";
 
 const statusLabels = {
   confirmed: "Confirmado",
@@ -16,41 +17,33 @@ async function loadData() {
   status.textContent = "Carregando base de dados…";
 
   try {
-    const [charactersResponse, sourcesResponse] = await Promise.all([
-      fetch("./data/personagens.json"),
-      fetch("./data/fontes.json")
-    ]);
+    const files = ["personagens", "habilidades", "missoes", "fontes"];
+    const responses = await Promise.all(files.map((name) => fetch("./data/" + name + ".json")));
+    const failed = responses.find((response) => !response.ok);
+    if (failed) throw new Error("Falha ao carregar um dos arquivos de dados.");
 
-    if (!charactersResponse.ok) throw new Error("Não foi possível carregar personagens.json");
-    if (!sourcesResponse.ok) throw new Error("Não foi possível carregar fontes.json");
+    const datasets = await Promise.all(responses.map((response) => response.json()));
+    characters = Array.isArray(datasets[0].records) ? datasets[0].records : [];
+    abilities = Array.isArray(datasets[1].records) ? datasets[1].records : [];
+    missions = Array.isArray(datasets[2].records) ? datasets[2].records : [];
+    sources = Array.isArray(datasets[3].records) ? datasets[3].records : [];
 
-    const [characterData, sourceData] = await Promise.all([
-      charactersResponse.json(),
-      sourcesResponse.json()
-    ]);
-
-    characters = Array.isArray(characterData.records) ? characterData.records : [];
-    sources = Array.isArray(sourceData.records) ? sourceData.records : [];
-
-    status.textContent = "Base carregada · " + characters.length + " registros";
+    status.textContent = "Base carregada · " + characters.length + " personagens · " +
+      abilities.length + " habilidades · " + missions.length + " missões";
     status.classList.add("ok");
     renderCharacters();
   } catch (error) {
     status.textContent = "Não foi possível carregar a base de dados";
     status.classList.remove("ok");
     $("#result-count").textContent = "Indisponível";
-    $("#results").innerHTML = '<div class="empty"><div class="empty-mark">!</div><h3>Falha ao carregar os dados</h3><p>Verifique os arquivos em /data e tente novamente.</p></div>';
+    $("#results").innerHTML = '<div class="empty"><div class="empty-mark">!</div><h3>Falha ao carregar os dados</h3><p>Verifique os arquivos JSON da pasta /data e tente novamente.</p></div>';
     console.error(error);
   }
 }
 
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 }
 
@@ -58,18 +51,45 @@ function sourceFor(id) {
   return sources.find((source) => source.id === id);
 }
 
+function sourceList(ids) {
+  const linked = (ids || []).map(sourceFor).filter(Boolean);
+  if (!linked.length) return "<p class=\"meta\">Fonte ainda não vinculada.</p>";
+
+  return '<ul>' + linked.map((source) =>
+    '<li><a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
+    escapeHtml(source.source_name || source.id) + '</a><span class="meta"> · ' +
+    escapeHtml(source.game_version ? "Versão " + source.game_version : source.retrieved_at || "Data não informada") +
+    '</span>' + (source.notes ? '<p class="meta">' + escapeHtml(source.notes) + '</p>' : '') + '</li>'
+  ).join("") + '</ul>';
+}
+
+function renderMission(mission) {
+  const requirements = (mission.requirements || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
+  const requiredCharacters = (mission.required_characters || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
+  return '<article class="record-detail"><strong>' + escapeHtml(mission.name) + '</strong>' +
+    (mission.description ? '<p>' + escapeHtml(mission.description) + '</p>' : '') +
+    (requirements ? '<p class="meta">Requisitos</p><ul>' + requirements + '</ul>' : '') +
+    (requiredCharacters ? '<p class="meta">Personagens necessários</p><ul>' + requiredCharacters + '</ul>' : '') +
+    '<p class="meta">Vitórias necessárias: ' + (mission.required_wins == null ? "Não informado" : escapeHtml(mission.required_wins)) +
+    ' · Status: ' + escapeHtml(statusLabels[mission.status] || mission.status || "Pendente") + '</p>' +
+    '<p class="meta">Fontes:</p>' + sourceList(mission.sources) + '</article>';
+}
+
+function renderAbility(ability) {
+  return '<article class="record-detail"><strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
+    '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' +
+    '<p class="meta">Status: ' + escapeHtml(statusLabels[ability.status] || ability.status || "Pendente") +
+    ' · Tipos: ' + escapeHtml((ability.effect_type || []).join(", ") || "Não classificados") + '</p>' +
+    '<p class="meta">Fontes:</p>' + sourceList(ability.sources) + '</article>';
+}
+
 function renderCharacters() {
   const term = $("#search").value.trim().toLocaleLowerCase("pt-BR");
   const status = $("#status-filter").value;
 
   const filtered = characters.filter((character) => {
-    const searchable = [
-      character.base_name,
-      character.variant_name,
-      character.village,
-      character.variant_code
-    ].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
-
+    const searchable = [character.base_name, character.variant_name, character.village, character.variant_code]
+      .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
     return searchable.includes(term) && (!status || character.status === status);
   });
 
@@ -87,15 +107,17 @@ function renderCharacters() {
   $("#results").innerHTML = '<div class="cards">' + filtered.map((character) => {
     const safeId = escapeHtml(character.id);
     const label = statusLabels[character.status] || "Sem classificação";
-    const sourceCount = Array.isArray(character.sources) ? character.sources.length : 0;
+    const abilityCount = abilities.filter((item) => item.character_variant_id === character.id).length;
+    const missionCount = missions.filter((item) => item.reward_character_variant_id === character.id).length;
 
     return '<article class="card">' +
       '<div class="card-topline"><span class="tag status-' + escapeHtml(character.status || "pending") + '">' + escapeHtml(label) + '</span>' +
-      '<span class="meta">' + sourceCount + ' fonte(s)</span></div>' +
+      '<span class="meta">' + abilityCount + ' habilidade(s)</span></div>' +
       '<h3>' + escapeHtml(character.variant_name || character.base_name) + '</h3>' +
       '<div class="meta">' + escapeHtml(character.base_name) +
       (character.village ? " · " + escapeHtml(character.village) : "") + '</div>' +
-      '<button class="text-button" type="button" data-details="' + safeId + '">Ver ficha e fontes <span aria-hidden="true">→</span></button>' +
+      '<div class="meta card-submeta">' + missionCount + ' missão(ões) vinculada(s)</div>' +
+      '<button class="text-button" type="button" data-details="' + safeId + '">Ver ficha completa <span aria-hidden="true">→</span></button>' +
       '<div class="character-details hidden" id="details-' + safeId + '"></div>' +
       '</article>';
   }).join("") + '</div>';
@@ -114,40 +136,33 @@ function toggleDetails(id) {
   panel.classList.toggle("hidden", !willOpen);
   if (!willOpen) return;
 
-  const characterSources = (character.sources || []).map(sourceFor).filter(Boolean);
-  const sourceMarkup = characterSources.length
-    ? characterSources.map((source) =>
-        '<li><a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
-        escapeHtml(source.title || source.source_name || source.id) + '</a><span class="meta"> · ' + escapeHtml(source.published_at || source.retrieved_at || "Data não informada") + '</span></li>'
-      ).join("")
-    : "<li>Fonte ainda não vinculada.</li>";
-
-  const mission = character.mission;
-  const missionMarkup = mission && mission.status === "verified"
-    ? '<p>' + escapeHtml(mission.summary || "Consulte os requisitos registrados.") + '</p>'
-    : '<p class="meta">Requisitos da missão ainda não cadastrados e verificados. Nenhum requisito será presumido.</p>';
+  const characterAbilities = abilities.filter((item) => item.character_variant_id === id);
+  const characterMissions = missions.filter((item) => item.reward_character_variant_id === id);
+  const abilityMarkup = characterAbilities.length
+    ? characterAbilities.map(renderAbility).join("")
+    : '<p class="meta">Habilidades ainda não cadastradas e verificadas.</p>';
+  const missionMarkup = characterMissions.length
+    ? characterMissions.map(renderMission).join("")
+    : '<p class="meta">Missão de obtenção ainda não cadastrada e verificada. Nenhum requisito será presumido.</p>';
 
   panel.innerHTML =
     '<div class="detail-block"><strong>Identificação</strong><p>' +
     escapeHtml(character.variant_name || character.base_name) + '</p></div>' +
-    '<div class="detail-block"><strong>Missão de obtenção</strong>' + missionMarkup + '</div>' +
-    '<div class="detail-block"><strong>Fontes de verificação</strong><ul>' + sourceMarkup + '</ul></div>' +
+    '<div class="detail-block"><strong>Habilidades</strong>' + abilityMarkup + '</div>' +
+    '<div class="detail-block"><strong>Missões e desbloqueio</strong>' + missionMarkup + '</div>' +
+    '<div class="detail-block"><strong>Fontes do personagem</strong>' + sourceList(character.sources) + '</div>' +
     '<div class="detail-block meta">Última verificação: ' + escapeHtml(character.last_verified_at || "Não informada") + '</div>';
 }
 
 document.querySelectorAll("[data-tab]").forEach((button) => {
   button.addEventListener("click", () => {
     if (button.disabled) return;
-
-    document.querySelectorAll("[data-tab]").forEach((item) => {
-      item.classList.toggle("active", item === button);
-    });
-
-    currentTab = button.dataset.tab;
-    $("#section-title").textContent = currentTab === "encyclopedia" ? "Enciclopédia" : currentTab;
+    document.querySelectorAll("[data-tab]").forEach((item) => item.classList.toggle("active", item === button));
+    const isEncyclopedia = button.dataset.tab === "encyclopedia";
+    $("#section-title").textContent = button.textContent.trim();
     $("#section-description").textContent = "Este módulo será conectado à base de dados em uma próxima etapa.";
-    $("#encyclopedia-panel").classList.toggle("hidden", currentTab !== "encyclopedia");
-    $("#coming-soon").classList.toggle("hidden", currentTab === "encyclopedia");
+    $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
+    $("#coming-soon").classList.toggle("hidden", isEncyclopedia);
   });
 });
 
