@@ -311,6 +311,16 @@ assert.ok(immunitySupportCandidates.every((item) =>
 const karinTransferInterpretation = interpretationById.get("karin-s--chakra-transfer-3");
 assert.equal(karinTransferInterpretation.effects[0].target, "mixed",
   "Chakra Transfer deve preservar o destinatário misto: aliado beneficiado e Karin pagando o custo.");
+assert.deepEqual(karinTransferInterpretation.effects[0].recipient_options, ["self", "ally"],
+  "Chakra Transfer precisa explicitar os dois destinatários do efeito composto.");
+const karinHealingProtectionCandidates = graph.candidates.filter((item) =>
+  item.relation === "protection_window" &&
+  item.provider_ability_id === "karin-s--chakra-transfer-3");
+assert.equal(karinHealingProtectionCandidates.length, 14,
+  "O ramo de cura aliada de Chakra Transfer deve continuar disponível como proteção pós-custo para 14 consumidores elegíveis.");
+assert.ok(karinHealingProtectionCandidates.every((item) =>
+  item.caveats.some((caveat) => /cura o aliado escolhido em 35, mas Karin paga 5 de dano Affliction/i.test(caveat))),
+  "A proteção por cura de Chakra Transfer deve registrar o custo próprio de Karin e o destinatário exato da cura.");
 const yondaimeMixedImmunityCandidates = immunitySupportCandidates.filter((item) =>
   item.consumer_ability_id === "yondaime-hokage--partial-dead-demon-consuming-seal-3");
 assert.equal(yondaimeMixedImmunityCandidates.length, 2,
