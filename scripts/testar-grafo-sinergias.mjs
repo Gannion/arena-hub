@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
 const graph = read("../data/relacoes-sinergias-candidatas.json");
 const removalUtilities = read("../data/utilitarios-remocao-efeitos.json");
+const enemyDisruptionUtilities = read("../data/utilitarios-disrupcao-inimiga.json");
 assert.equal(graph.summary.candidate_relations, graph.candidates.length,
   "O total do resumo precisa corresponder ao número real de relações candidatas.");
 assert.ok(graph.candidates.every((item) =>
@@ -16,6 +17,37 @@ const abilityById = new Map(abilities.map((item) => [item.id, item]));
 const interpretationById = new Map(interpretations.map((item) => [item.ability_id, item]));
 const characterIds = new Set(characters.map((item) => item.id));
 
+assert.equal(enemyDisruptionUtilities.schema_version, 1, "Índice de disrupção inimiga precisa declarar schema version.");
+assert.equal(enemyDisruptionUtilities.providers.length, 25, "Índice deve manter os 25 provedores/operações de disrupção revisados.");
+for (const utility of enemyDisruptionUtilities.providers) {
+  const ability = abilityById.get(utility.ability_id);
+  const interpretation = interpretationById.get(utility.ability_id);
+  assert.ok(ability && interpretation, "Utilitário de disrupção sem habilidade/interpretação de origem: " + utility.ability_id);
+  assert.equal(ability.character_variant_id, utility.character_variant_id);
+  assert.ok(ability.description_raw.includes(utility.evidence),
+    "Evidência do utilitário de disrupção sem lastro literal: " + utility.ability_id);
+  const sourceEffect = [...(interpretation.effects || []), ...(interpretation.conditions || [])]
+    .find((item) => item.type === utility.effect_type && item.evidence === utility.evidence);
+  assert.ok(sourceEffect, "Efeito de disrupção ausente na interpretação: " + utility.ability_id);
+  assert.equal(sourceEffect.review_status, "manually_reviewed");
+  assert.ok(utility.operation && utility.target_scope && Array.isArray(utility.secondary_operations));
+}
+assert.ok(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "sennin-kabuto-s--sage-art-white-rage-3" &&
+  item.caveats.some((caveat) => /substituição.*própria|própria.*habilidade/i.test(caveat))),
+  "White Rage deve distinguir atraso da habilidade inimiga da substituição da própria habilidade do Kabuto.");
+assert.ok(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "edo-tensei-kinkaku-s--bashosen-coil-of-fire-2" &&
+  item.caveats.some((caveat) => /não.*cancelamento/i.test(caveat))),
+  "Fim do efeito de Kinkaku após nova habilidade do inimigo não é cancelamento dessa habilidade.");
+assert.ok(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "edo-tensei-hanzo-s--passive-contaminated-battlefield-5" &&
+  item.target_scope === "all_characters_including_allies"),
+  "Contaminated Battlefield precisa permanecer identificado como efeito global que também atinge aliados.");
+assert.ok(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "edo-tensei-itachi-s--izanami-7" &&
+  item.operation === "countered_ability_cooldown_penalty"),
+  "Izanami aumenta o cooldown apenas da habilidade que foi counterada com sucesso.");
 assert.equal(removalUtilities.schema_version, 1, "Índice de utilitários de remoção precisa declarar schema version.");
 assert.equal(removalUtilities.providers.length, 13, "Índice deve manter os 13 provedores de limpeza/remoção revisados.");
 assert.equal(removalUtilities.providers.filter((item) => item.utility_type.startsWith("ally_")).length, 8,
