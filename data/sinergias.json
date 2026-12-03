@@ -108,6 +108,30 @@
       "evidence_level": "semantic",
       "confidence": "medium",
       "notes": "Space-Time Kunai Scatter também gera 1 chakra aleatório para o próprio Minato por 2 turnos. Suportes externos precisam ser avaliados conforme alvo, tipo de chakra, duração e custo. Remover/roubar chakra do inimigo é pressão de recurso, não geração para Minato, salvo transferência explícita."
+    },
+    {
+      "id": "hatake-kakashi-s-finishing-raikiri-stun",
+      "title": "Preparar alvo para Finishing Raikiri de Kakashi (S)",
+      "consumer_character_variant_id": "hatake-kakashi-s",
+      "consumer_ability_id": "hatake-kakashi-s--finishing-raikiri-5",
+      "consumer_condition": {
+        "kind": "target_status_or_previous_skill",
+        "status": "stunned",
+        "description": "Finishing Raikiri causa 10 de dano adicional se o mesmo inimigo estiver atordoado ou se Lightning Beast Fang tiver sido usada nele no turno anterior.",
+        "alternative_internal_prerequisite": {
+          "ability_name": "Lightning Beast Fang",
+          "target": "same_enemy",
+          "timing": "turn_previous"
+        }
+      },
+      "provider_match": {
+        "kind": "enemy_stun",
+        "description": "Uma habilidade de outro personagem pode atordoar o mesmo inimigo antes de Finishing Raikiri; conferir classes afetadas e duração."
+      },
+      "relation": "setup_payoff",
+      "evidence_level": "semantic",
+      "confidence": "high",
+      "notes": "A condição de bônus de dano está explícita na descrição oficial e foi revisada manualmente. A interação com outro personagem só existe se o atordoamento afetar as habilidades relevantes do mesmo inimigo e continuar ativo no momento do ataque. Lightning Beast Fang é uma rota alternativa interna ao kit de Kakashi (S), não um parceiro externo."
     }
   ],
   "manual_examples": [
