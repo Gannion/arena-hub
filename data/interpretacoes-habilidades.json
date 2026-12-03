@@ -2482,25 +2482,81 @@
       "ability_id": "shigure--umbrella-toss-1",
       "character_variant_id": "shigure",
       "ability_name": "Umbrella Toss",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction_reactive_piercing_retaliation_and_skill_unlock",
+          "target": "as specified in official description",
+          "evidence": "Shigure lança seus guarda-chuvas para o alto, ganhando 5 <Defense>pontos de redução de dano<Defense> por 3 turnos. Durante esse tempo, qualquer inimigo que <Classes>usar uma nova habilidade<Classes> em <Improvements>Shigure<Improvements> ou em seus <Improvements>aliados<Improvements> irá <Damage>receber 5 de dano perfurante<Damage>; É ativada uma vez por inimigo cada turno. Nos próximos 3 turnos, <SkillName>'Sprinkling Needles'<SkillName> poderá ser <Improvements>usada<Improvements>. Essa habilidade <Effects>termina<Effects> quando <Invisible>Shigure morrer<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 5 de redução de dano a Shigure por 3 turnos. Durante esse período, cada inimigo que usar nova habilidade em Shigure ou aliado recebe 5 de dano perfurante, uma vez por inimigo a cada turno. Também habilita Sprinkling Needles pelos próximos 3 turnos. Termina se Shigure morrer."
     },
     {
       "ability_id": "shigure--sprinkling-needles-2",
       "character_variant_id": "shigure",
       "ability_name": "Sprinkling Needles",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_damage_over_time_and_named_skill_unlock",
+          "target": "as specified in official description",
+          "evidence": "Agulhas caiem dos guarda-chuvas de Shigure, <Damage>causando 10 de dano perfurante<Damage> a todos os inimigos por 3 turnos. Nos próximos 2 turnos, <SkillName>'Needle Barrage'<SkillName> <Improvements>poderá ser usado<Improvements> em inimigos afetados por essa habilidade. Essa habilidade não pode ser <Invisible>counterada<Invisible> e requer o uso de <SkillName>'Umbrella Toss'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante a todos os inimigos por 3 turnos. Nos próximos 2 turnos, Needle Barrage pode ser usada contra inimigos afetados. Não pode ser counterada e requer Umbrella Toss."
     },
     {
       "ability_id": "shigure--needle-barrage-3",
       "character_variant_id": "shigure",
       "ability_name": "Needle Barrage",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_single_target_damage",
+          "target": "as specified in official description",
+          "evidence": "Shigure direciona especificamente agulhas a um inimigo, <Damage>causando 30 de dano<Damage> a ele. Essa habilidade só pode atingir inimigos que estão afetados por <SkillName>'Sprinkling Needles'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a um inimigo, mas só pode atingir alvos afetados por Sprinkling Needles. É o payoff direcionado da preparação em área."
     },
     {
       "ability_id": "shigure--umbrella-block-4",
       "character_variant_id": "shigure",
       "ability_name": "Umbrella Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shigure <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shigure por 1 turno."
     },
     {
       "ability_id": "shiore-orochimaru--five-elements-seal-1",
@@ -11004,25 +11060,81 @@
       "ability_id": "shee-s--sensor-awareness-1",
       "character_variant_id": "shee-s",
       "ability_name": "Sensor Awareness",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_conditional_self_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Shee usa seu sensor, causando 25 de dano a um inimigo. Por 1 turno, se uma nova habilidade ofensiva for usada em Shee, ele se tornará invulnerável por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a um inimigo. Por 1 turno, se uma nova habilidade ofensiva for usada em Shee, ele fica invulnerável por 1 turno. É uma resposta defensiva condicional, não invulnerabilidade imediata."
     },
     {
       "ability_id": "shee-s--ally-heal-2",
       "character_variant_id": "shee-s",
       "ability_name": "Ally Heal",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing",
+          "target": "as specified in official description",
+          "evidence": "Usando Ally Heal, Shee cura a si mesmo ou um aliado em 25 de vida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Shee ou um aliado em 25 de vida."
     },
     {
       "ability_id": "shee-s--lightning-illusion-flash-3",
       "character_variant_id": "shee-s",
       "ability_name": "Lightning Illusion Flash",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_defensive_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "Shee cega um inimigo usando uma ilusão de relâmpago, <Damage>causando 35 de dano<Damage> e tornando-o <Defense>invulnerável a habilidades defensivas<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano e torna o alvo invulnerável a habilidades defensivas por 1 turno. Bloqueia respostas defensivas, sem conceder invulnerabilidade geral ao alvo."
     },
     {
       "ability_id": "shee-s--defensive-reaction-4",
       "character_variant_id": "shee-s",
       "ability_name": "Defensive Reaction",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shee (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shee (S) por 1 turno."
     },
     {
       "ability_id": "atsui-s--blazing-sword-stance-1",
@@ -19785,7 +19897,21 @@
       "ability_id": "shinobi-alliance-bee-s--sting-pierce-1",
       "character_variant_id": "shinobi-alliance-bee-s",
       "ability_name": "Sting Pierce",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_mark_and_conditional_counter",
+          "target": "as specified in official description",
+          "evidence": "Bee <Damage>causa 15 de dano perfurante<Damage> a um inimigo, <Invisible>marcando-o<Invisible> por 3 turnos. Por 1 turno, Bee irá <Defense>anular<Defense> a primeira <Classes>habilidade physical ou chakra ofensiva<Classes> usada nele. Essa habilidade <Invisible>não pode ser usada<Invisible> em um <SkillText>inimigo já marcado<SkillText>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante e marca o inimigo por 3 turnos. Por 1 turno, Bee anula a primeira habilidade ofensiva Physical ou Chakra usada nele. Não pode ser usada em alvo já marcado."
     },
     {
       "ability_id": "shinobi-alliance-bee-s--samehada-monstruous-drain-2",
@@ -19793,14 +19919,19 @@
       "ability_name": "Samehada Monstruous Drain",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "inimigos <Invisible>marcados<Invisible> por <SkillName>'Sting Pierce'<SkillName>, <Damage>roubando 15 de vida<Damage> e <Effects>1 chakra bloodline ou ninjutsu<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "multi_target_life_and_chakra_steal",
+          "target": "as specified in official description",
+          "evidence": "Bee tem como alvo todos os inimigos <Invisible>marcados<Invisible> por <SkillName>'Sting Pierce'<SkillName>, <Damage>roubando 15 de vida<Damage> e <Effects>1 chakra bloodline ou ninjutsu<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Para todos os inimigos marcados por Sting Pierce, rouba 15 de vida e 1 chakra Bloodline ou Ninjutsu. É um payoff em área que consome/usa as marcas de múltiplos alvos."
     },
     {
       "ability_id": "shinobi-alliance-bee-s--hachibi-chakra-cloak-3",
@@ -19808,26 +19939,59 @@
       "ability_name": "Hachibi Chakra Cloak",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Bee libera seu chakra de jinchuuriki, <Defense>ganhando 20 pontos de defesa destrutível<Defense>. Durante esse tempo, ele irá <Defen",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "destructible_defense_healing_over_time_and_team_damage_bonus_on_break",
+          "target": "as specified in official description",
+          "evidence": "Bee libera seu chakra de jinchuuriki, <Defense>ganhando 20 pontos de defesa destrutível<Defense>. Durante esse tempo, ele irá <Defense>recuperar 10 de vida<Defense> a cada turno. Quando for <Classes>destruída<Classes>, essa habilidade irá <SkillText>terminar<SkillText> e, por 1 turno, toda a equipe de Bee irá <Improvements>causar 5 de dano não-affliction adicional<Improvements>. Enquanto estiver ativa, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Fatal Sting'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 20 de defesa destrutível e cura Bee em 10 por turno enquanto ativa. Quando a defesa é destruída, a habilidade termina e toda a equipe de Bee causa +5 dano não-affliction por 1 turno. Enquanto ativa, é substituída por Fatal Sting. É uma postura defensiva com gatilho de término e bônus ofensivo de equipe."
     },
     {
       "ability_id": "shinobi-alliance-bee-s--bee-block-4",
       "character_variant_id": "shinobi-alliance-bee-s",
       "ability_name": "Bee Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Shinobi Alliance Bee (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Bee (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-bee-s--fatal-sting-5",
       "character_variant_id": "shinobi-alliance-bee-s",
       "ability_name": "Fatal Sting",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_non_affliction_damage_cap_and_mark_bonus",
+          "target": "as specified in official description",
+          "evidence": "Bee <Damage>causa 25 de dano perfurante<Damage> a um inimigo e <Effects>reduz o dano não-affliction dele a um máximo de 10<Effects> por 1 turno. Se esse inimigo estiver <Invisible>marcado<Invisible> por <SkillName>'Sting Pierce'<SkillName>, ele irá <Improvements>receber 15 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e limita a 10 o dano não-affliction causado pelo alvo por 1 turno. Se o alvo estiver marcado por Sting Pierce, recebe +15 dano adicional. A marca aumenta o dano do finalizador."
     },
     {
       "ability_id": "shinobi-alliance-tsunade-s--heavenly-spear-kick-1",
@@ -25266,9 +25430,22 @@
       "sennin-kabuto-s--sage-art-white-rage-3",
       "sennin-kabuto-s--cursed-seal-life-giving-4",
       "sennin-kabuto-s--sage-art-mystical-palm-5",
-      "sennin-kabuto-s--white-snake-bite-6"
+      "sennin-kabuto-s--white-snake-bite-6",
+      "shee-s--sensor-awareness-1",
+      "shee-s--ally-heal-2",
+      "shee-s--lightning-illusion-flash-3",
+      "shee-s--defensive-reaction-4",
+      "shigure--umbrella-toss-1",
+      "shigure--sprinkling-needles-2",
+      "shigure--needle-barrage-3",
+      "shigure--umbrella-block-4",
+      "shinobi-alliance-bee-s--sting-pierce-1",
+      "shinobi-alliance-bee-s--samehada-monstruous-drain-2",
+      "shinobi-alliance-bee-s--hachibi-chakra-cloak-3",
+      "shinobi-alliance-bee-s--bee-block-4",
+      "shinobi-alliance-bee-s--fatal-sting-5"
     ],
-    "reviewed_count": 821,
+    "reviewed_count": 834,
     "reviewed_at": "2026-12-03"
   }
 }
