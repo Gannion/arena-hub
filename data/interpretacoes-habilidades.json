@@ -15779,43 +15779,254 @@
       "ability_id": "edo-tensei-fuguki-s--hair-needle-senbon-1",
       "character_variant_id": "edo-tensei-fuguki-s",
       "ability_name": "Hair Needle Senbon",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "reactive_stack_application",
+          "target": "attacking_enemy",
+          "evidence": "receberá um acúmulo de 'Hair Spikes'",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Hair Spikes",
+          "duration": "1 turno",
+          "trigger": "inimigo usar nova habilidade em Fuguki ou aliado",
+          "limitations": [
+            "No máximo 1 stack por inimigo por turno."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante. Por 1 turno, inimigos que usem nova habilidade em Fuguki ou aliados recebem Hair Spikes; limita a 1 stack por inimigo por turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-fuguki-s--hardened-spikes-2",
       "character_variant_id": "edo-tensei-fuguki-s",
       "ability_name": "Hardened Spikes",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_application",
+          "target": "all_enemies",
+          "evidence": "um acúmulo de 'Hair Spikes'",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Hair Spikes",
+          "amount": 1
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self_and_allies",
+          "evidence": "15 pontos de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "2 turnos"
+        },
+        {
+          "type": "reactive_stack_application",
+          "target": "enemy",
+          "evidence": "receberá um acúmulo de 'Hair Spikes'",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Hair Spikes",
+          "trigger": "inimigo destruir a defesa destrutível da equipe"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 1 Hair Spikes a toda a equipe inimiga e concede 15 de defesa destrutível à equipe de Fuguki por 2 turnos. Inimigos que destruírem essa defesa recebem Hair Spikes.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-fuguki-s--ranged-supression-3",
       "character_variant_id": "edo-tensei-fuguki-s",
       "ability_name": "Ranged Supression",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "primary_enemy",
+          "evidence": "5 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "piercing",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "stack_application",
+          "target": "primary_enemy",
+          "evidence": "um acúmulo de 'Hair Spikes' a cada turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Hair Spikes",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "all_other_enemies",
+          "evidence": "5 de dano perfurante por turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "piercing",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "reactive_stack_application",
+          "target": "attacking_enemy",
+          "evidence": "um acúmulo de 'Hair Spikes'",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Hair Spikes",
+          "trigger": "inimigo usar nova habilidade ofensiva durante o efeito"
+        },
+        {
+          "type": "effect_termination",
+          "target": "all_targets",
+          "evidence": "termina se Fuguki morrer",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Fuguki"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, um inimigo recebe 5 de dano perfurante por turno e ganha Hair Spikes a cada turno; os outros recebem 5 de dano perfurante por turno. Qualquer inimigo que use nova habilidade ofensiva recebe Hair Spikes. Termina se Fuguki morrer.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-fuguki-s--spiked-hair-defense-4",
       "character_variant_id": "edo-tensei-fuguki-s",
       "ability_name": "Spiked Hair Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Edo Tensei Fuguki (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-fuguki-s--hair-spikes-5",
       "character_variant_id": "edo-tensei-fuguki-s",
       "ability_name": "Hair Spikes",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "2 de dano perfurante a cada turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 2,
+          "damage_type": "piercing",
+          "duration": "resto da partida"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "affected_ability": "Hair Needle Senbon"
+        },
+        {
+          "type": "stacking",
+          "target": "enemy",
+          "evidence": "acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Inimigo afetado recebe 2 de dano perfurante por turno pelo resto da partida e recebe 5 de dano adicional de Hair Needle Senbon. Acumula.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kuriarare-s--spider-sewing-1",
       "character_variant_id": "edo-tensei-kuriarare-s",
       "ability_name": "Spider Sewing",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_application",
+          "target": "all_enemies",
+          "evidence": "1 stack de 'Wire String'",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Wire String",
+          "amount": 1
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "all_enemies",
+          "evidence": "5 a menos de dano não-affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "1 turno"
+        },
+        {
+          "type": "conditional_damage_reduction",
+          "target": "enemies_with_3_wire_string",
+          "evidence": "10 a menos de dano não-affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno",
+          "trigger": "alvo com 3 ou mais stacks de Wire String"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 1 Wire String a todos os inimigos. Por 1 turno, alvos marcados causam 5 a menos de dano não-affliction; se tiverem 3 ou mais stacks, causam 10 a menos.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kuriarare-s--silent-stiching-2",
       "character_variant_id": "edo-tensei-kuriarare-s",
       "ability_name": "Silent Stiching",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "stack_application",
+          "target": "all_other_enemies",
+          "evidence": "1 stack de 'Wire String'",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Wire String",
+          "amount": 1
+        },
+        {
+          "type": "conditional_instant_kill",
+          "target": "primary_enemy",
+          "evidence": "15 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "alvo principal com 3 ou mais Wire String e vida cair para 15 ou menos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante ao alvo e aplica 1 Wire String a todos os outros inimigos. Se o alvo principal tiver 3 ou mais stacks, será morto instantaneamente se sua vida cair para 15 ou menos.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kuriarare-s--wire-crucifixion-3",
@@ -15823,28 +16034,72 @@
       "ability_name": "Wire Crucifixion",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction"
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Kuriarare corta um inimigo preso em seus fios de arame, causando 15 de dano affliction a ele e atordoando suas habilidades não-mental. Se usada em um inimigo com 3 ou mais stacks de 'Wire String', ele será",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades não-mental",
-          "conditional": true
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades não-mentais"
+        },
+        {
+          "type": "conditional_full_stun",
+          "target": "enemy",
+          "evidence": "completamente atordoado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "alvo com 3 ou mais stacks de Wire String"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction e atordoa habilidades não-mentais. Se o alvo tiver 3 ou mais Wire String, fica completamente atordoado.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kuriarare-s--senbon-block-4",
       "character_variant_id": "edo-tensei-kuriarare-s",
       "ability_name": "Senbon Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Edo Tensei Kuriarare (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kuriarare-s--wire-string-5",
       "character_variant_id": "edo-tensei-kuriarare-s",
       "ability_name": "Wire String",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_damage_amplification",
+          "target": "marked_enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente",
+          "scope": "habilidades de Kuriarare"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Inimigos marcados por Wire String recebem permanentemente 5 de dano adicional das habilidades de Kuriarare.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-chiyo-s--white-secret-technique-ten-puppets-1",
@@ -15885,31 +16140,194 @@
       "ability_id": "edo-tensei-hanzo-s--poison-sickle-1",
       "character_variant_id": "edo-tensei-hanzo-s",
       "ability_name": "Poison Sickle",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "10 de dano normal",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "normal"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "alvo usar nova habilidade ofensiva durante 1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano normal e 10 de dano affliction. Por 1 turno, se o alvo usar nova habilidade ofensiva, recebe 10 de dano.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-hanzo-s--salamander-swallow-2",
       "character_variant_id": "edo-tensei-hanzo-s",
       "ability_name": "Salamander Swallow",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_suppression",
+          "target": "enemy",
+          "evidence": "efeitos não-danosos anulados",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "próxima habilidade ofensiva não-mental do alvo durante 1 turno"
+        },
+        {
+          "type": "duration_reduction",
+          "target": "enemy",
+          "evidence": "reduzida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "habilidade marcada ativada"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "20 de dano por aflição",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction",
+          "trigger": "habilidade marcada ativada"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 1 turno. A próxima habilidade ofensiva não-mental dele tem efeitos não-danosos anulados e duração reduzida em 1 turno; se ativar, recebe 20 de dano affliction.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-hanzo-s--venom-sac-3",
       "character_variant_id": "edo-tensei-hanzo-s",
       "ability_name": "Venom Sac",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "redução",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "unit": "percent",
+          "duration": "1 turno",
+          "scope": "impenetrável"
+        },
+        {
+          "type": "damage_immunity",
+          "target": "self",
+          "evidence": "ignora dano por aflição",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "dano affliction"
+        },
+        {
+          "type": "reactive_damage_over_time",
+          "target": "attacking_enemy",
+          "evidence": "5 de dano por aflição",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "3 turnos",
+          "trigger": "inimigo usar nova habilidade em Hanzo"
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "invisível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, Hanzo recebe 50% de redução de dano impenetrável e ignora dano affliction. Durante esse tempo, inimigos que usem nova habilidade nele recebem 5 de dano affliction por 3 turnos. Invisível até ser ativada pela primeira vez.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-hanzo-s--ibuse-guard-4",
       "character_variant_id": "edo-tensei-hanzo-s",
       "ability_name": "Ibuse Guard",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Hanzo invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-hanzo-s--passive-contaminated-battlefield-5",
       "character_variant_id": "edo-tensei-hanzo-s",
       "ability_name": "Passive: Contaminated Battlefield",
-      "effects": []
+      "effects": [
+        {
+          "type": "global_effect",
+          "target": "all_characters",
+          "evidence": "campo de batalha se torna Tóxico",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "início da partida",
+          "duration": "até Hanzo morrer"
+        },
+        {
+          "type": "healing_suppression",
+          "target": "all_characters",
+          "evidence": "ignorados",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "até Hanzo morrer"
+        },
+        {
+          "type": "destructible_defense_suppression",
+          "target": "all_characters",
+          "evidence": "destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "até Hanzo morrer"
+        },
+        {
+          "type": "reactive_damage_over_time",
+          "target": "all_characters",
+          "evidence": "3 de dano affliction permanente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 3,
+          "damage_type": "affliction",
+          "duration": "permanente",
+          "trigger": "personagem se tornar invulnerável enquanto Tóxico ativo"
+        },
+        {
+          "type": "ignore_immunity",
+          "target": "self_ability",
+          "evidence": "ignored",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "No início da partida, o campo fica Tóxico para todos até Hanzo morrer. Enquanto ativo, cura e defesa destrutível são ignoradas por todos; qualquer personagem que fique invulnerável recebe 3 de dano affliction permanente. A passiva não pode ser ignorada.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kinkaku-s--bashousen-assault-1",
@@ -17505,9 +17923,24 @@
       "shinobi-alliance-neji-s--gentle-fist-art-one-blow-body-3",
       "shinobi-alliance-neji-s--eight-trigrams-vanishing-step-4",
       "shinobi-alliance-neji-s--passive-the-price-of-perseverance-5",
-      "shinobi-alliance-neji-s--a-fate-of-his-own-6"
+      "shinobi-alliance-neji-s--a-fate-of-his-own-6",
+      "edo-tensei-fuguki-s--hair-needle-senbon-1",
+      "edo-tensei-fuguki-s--hardened-spikes-2",
+      "edo-tensei-fuguki-s--ranged-supression-3",
+      "edo-tensei-fuguki-s--spiked-hair-defense-4",
+      "edo-tensei-fuguki-s--hair-spikes-5",
+      "edo-tensei-kuriarare-s--spider-sewing-1",
+      "edo-tensei-kuriarare-s--silent-stiching-2",
+      "edo-tensei-kuriarare-s--wire-crucifixion-3",
+      "edo-tensei-kuriarare-s--senbon-block-4",
+      "edo-tensei-kuriarare-s--wire-string-5",
+      "edo-tensei-hanzo-s--poison-sickle-1",
+      "edo-tensei-hanzo-s--salamander-swallow-2",
+      "edo-tensei-hanzo-s--venom-sac-3",
+      "edo-tensei-hanzo-s--ibuse-guard-4",
+      "edo-tensei-hanzo-s--passive-contaminated-battlefield-5"
     ],
-    "reviewed_count": 349,
+    "reviewed_count": 364,
     "reviewed_at": "2026-12-03"
   }
 }
