@@ -142,3 +142,12 @@ O zero de `cleanse_support` é, portanto, coerente com a regra de não tratar cu
 - `scripts/testar-grafo-sinergias.mjs`: regressão para impedir que a evidência do payoff de Chojuro seja truncada para “permanentemente”.
 
 A execução automatizada fica a cargo do workflow oficial disparado pelos commits. Até a conclusão do workflow, esta alteração de gerador/teste ainda não deve ser declarada validada em CI.
+
+
+## Complemento de temporização e substituição — 03/12/2026
+
+A revisão de interferência foi refinada com duas famílias adicionais, sem fundir suas operações:
+- `enemy_skill_delay_timing_interaction`: 12 pares com Sage Art: White Rage (Kabuto S), que atrasa por 1 turno e depois substitui a habilidade ofensiva inimiga; atraso não é cancelamento.
+- `enemy_ability_replacement_timing_interaction`: 12 pares com Mind Puppet Switch (Fu S), que countera a primeira habilidade Physical/Chakra usada contra Fu/aliado e substitui o kit do atacante por 2 turnos.
+
+Ambas são relações temporais condicionais, não sinergias positivas automáticas. O Montador agora as inclui nos riscos de dupla/trio. A confirmação depende de verificar se os gatilhos reativos ocorrem no uso, no counter, no atraso ou na resolução da habilidade substituta.
