@@ -115,3 +115,14 @@ Foi localizado o repositório público histórico https://github.com/Patryqss/NA
 A página atual do Helper não apresentou, na consulta, exportação pública, changelog, número de versão ou data de atualização publicada. Não registrar a data de consulta como data de atualização da ferramenta.
 
 A importação atual deverá aguardar um conjunto de dados público e verificável ou ser realizada em lotes a partir das fichas atuais. Regras detalhadas em `docs/importacao-naruto-helper.md`.
+
+
+## 10. Análise tática e recomendações do MVP
+
+O analisador atual trabalha somente com habilidades confirmadas vinculadas às variantes da equipe. Ele identifica, por padrões no texto oficial, seis dimensões: dano, controle, proteção, sustentação, suporte à equipe e pressão em área.
+
+Essas dimensões são **indicadores textuais**, não uma simulação das regras completas. Cada equipe exibe a cobertura por função, as habilidades que justificam a classificação e as fontes associadas. Referências explícitas entre habilidades do mesmo personagem podem ser exibidas como interações internas do kit.
+
+As sugestões automáticas consideram exclusivamente IDs marcados como desbloqueados na coleção local e priorizam a cobertura de funções. Não devem ser apresentadas como melhores equipes, previsão de vitória ou sinergia entre personagens. A base atual não contém relações cruzadas comprovadas entre kits de personagens diferentes. Para afirmar sinergias entre ninjas, será necessário cadastrar evidência específica, como interações observadas em jogo, regras de alvo/efeito e resultados documentados.
+
+Evidência de habilidade e evidência de eficácia competitiva permanecem separadas. Nenhuma pontuação de cobertura substitui teste em partidas reais.
