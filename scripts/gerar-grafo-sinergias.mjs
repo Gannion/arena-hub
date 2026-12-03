@@ -105,7 +105,6 @@ for (const item of candidates) {
 }
 const output = {
   version: 1,
-  generated_at: new Date().toISOString(),
   methodology: {
     scope: "Catálogo completo; pares entre variantes distintas; somente efeitos/condições revisados manualmente com evidência literal.",
     status: "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
