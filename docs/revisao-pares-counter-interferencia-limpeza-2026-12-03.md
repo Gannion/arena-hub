@@ -12,7 +12,7 @@ Este lote revisa as famílias:
 
 Nenhum candidato é promovido a regra confirmada. A confirmação de ordem de resolução exige teste no jogo; a descrição textual não resolve sozinha a precedência entre dois efeitos reativos.
 
-## 1. Counter/reflexão — 34 candidatos
+## 1. Counter/payoff de Chojuro — 27 pares atuais (34 antes da exclusão)
 
 Todos os 34 candidatos têm a mesma consumidora: **Chojuro (S) — Hiramekarei Kenjutsu**.
 
@@ -122,7 +122,7 @@ O zero de `cleanse_support` é, portanto, coerente com a regra de não tratar cu
 
 | Família | Candidatos | Resultado da revisão documental |
 |---|---:|---|
-| Counter/reflexão | 34 | 7 descartados por alvo fixo incompatível; 27 condicionais; ordem do counter requer teste |
+| Counter/payoff de Chojuro | 27 | 27 condicionais após excluir 7 alvos fixos incompatíveis; ordem do counter requer teste |
 | Interferência Delayed | 36 | Manter como conflito condicional; ordem de resolução requer teste |
 | Terminação Action/Control nomeada | 12 | Manter como conflito condicional; depende de Wild Lion Mane e classe |
 | Limpeza | 0 | Nenhum par elegível; zero coerente com os escopos revisados |
