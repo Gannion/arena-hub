@@ -53,10 +53,10 @@ const hasDamage = (ability) => {
 };
 const abilityClasses = (ability) => new Set((ability.effect_type || []).map((value) => norm(value)).filter((value) => !["instant", "passive", "delayed"].includes(value)));
 const isEnemy = (effect) => enemyTargets.has(norm(effect.target));
-const isAlly = (effect) => allyTargets.has(norm(effect.target)) || /ally|allies|aliad|team|equipe|self_and_allies/i.test(norm(effect.target)) || (norm(effect.target) === "mixed" && Array.isArray(effect.recipient_options) && effect.recipient_options.some((recipient) => allyTargets.has(norm(recipient)) || /ally|allies|aliad|team|equipe/i.test(norm(recipient))));
+const isAlly = (effect) => allyTargets.has(norm(effect.target)) || /ally|allies|aliad|team|equipe|self_and_allies/i.test(norm(effect.target));
 const isExplicitEnemy = (effect) => enemyOnlyTargets.has(norm(effect.target)) ||
   (norm(effect.target) === "mixed" && /inimig|enemy|opponent/i.test(String(effect.evidence || "")));
-const isExplicitAlly = (effect) => isAlly(effect) && !/enemy|inimig/i.test(norm(effect.target));
+const isExplicitAlly = (effect) => (isAlly(effect) && !/enemy|inimig/i.test(norm(effect.target))) || (norm(effect.target) === "mixed" && effect.type === "ally_healing_and_chakra_transfer_with_self_affliction_cost" && Array.isArray(effect.recipient_options) && effect.recipient_options.includes("ally") && /aliado será <Defense>curado|ally.{0,80}heal/i.test(String(effect.evidence || "")));
 const hasPiercing = (ability) => /piercing|perfurante|dano perfurante/i.test([...(ability.effect_type || []), ability.description_raw].join(" "));
 const isSlowClass = (ability) => (ability.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)) &&
   !(ability.effect_type || []).some((value) => /instant/i.test(value));
@@ -542,7 +542,7 @@ for (const consumer of abilities) {
           "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
           ["Não considerar roubo/remoção de chakra inimigo como geração para aliado.", "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."]);
       }
-      if (selfCostNeed.length && isAlly(pe) && typeIs(pe, /healing|ally_heal|conditional_heal/)) {
+      if (selfCostNeed.length && isExplicitAlly(pe) && typeIs(pe, /healing|ally_heal|conditional_heal/)) {
         const protectionWindowCaveats = [
           "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
           "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
