@@ -71,6 +71,7 @@ const add = (consumer, provider, relation, consumerEffect, providerEffect, reaso
     consumer_evidence: consumerEffect.evidence,
     consumer_effect_type: consumerEffect.type || null,
     consumer_effect_target: consumerEffect.target || null,
+    consumer_effect_trigger: consumerEffect.trigger || null,
     provider_evidence: providerEffect.evidence,
     provider_effect_type: providerEffect.type || null,
     provider_effect_target: providerEffect.target || null,
