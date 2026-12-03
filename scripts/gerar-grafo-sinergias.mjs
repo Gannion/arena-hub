@@ -175,6 +175,8 @@ for (const consumer of abilities) {
     const modifierOnly = /damage_(?:bonus|amplification|vulnerability|taken_increase|reduction|immunity|suppression|synergy|prevention)/.test(type);
     return directDamage && !modifierOnly && isExplicitEnemy(e);
   });
+  const defenseDamageNeed = ce.filter((e) =>
+    typeIs(e, /^(damage|piercing_damage|affliction_damage|reactive_damage|damage_over_time)$/) && isExplicitEnemy(e));
   const selfCostNeed = ce.filter((e) => {
     const type = norm(e.type);
     const target = norm(e.target);
@@ -268,11 +270,11 @@ for (const consumer of abilities) {
       });
       const providerPunishesAllyFollowup = /conditional_target_healing|conditional_enemy_healing_on_ally_action/i.test(norm(pe.type)) &&
         /ally|aliad/i.test(providerText) && /heal|cura|curará|curará/i.test(providerText);
-      const defenseWindowEligible = needsDamageAmp && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
+      const defenseWindowEligible = defenseDamageNeed.length > 0 && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
         !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock &&
         !consumerAlreadyDisablesDefenses;
       if (defenseWindowEligible && providerPunishesAllyFollowup) {
-        add(consumer, provider, "defense_window_followup_conflict", { evidence: damageNeed[0].evidence }, pe,
+        add(consumer, provider, "defense_window_followup_conflict", { evidence: defenseDamageNeed[0].evidence }, pe,
           "O follow-up ofensivo no mesmo alvo ativa uma cura condicional do inimigo; a janela de bloqueio defensivo não é uma sinergia positiva automática.",
           ["O alvo inimigo recupera vida quando o aliado usa habilidade danosa ou nova ação nele durante o efeito.",
            "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
@@ -291,7 +293,7 @@ for (const consumer of abilities) {
         if (/sandaime também.{0,80}(dano affliction|atordoado)|self_damage|self_affliction/i.test(providerText)) {
           defenseWindowCaveats.push("A provedora também impõe dano Affliction/atordoamento ao próprio usuário; avaliar esse custo antes de recomendar a janela.");
         }
-        add(consumer, provider, "defense_window_followup", { evidence: damageNeed[0].evidence }, pe,
+        add(consumer, provider, "defense_window_followup", { evidence: defenseDamageNeed[0].evidence }, pe,
           "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
           defenseWindowCaveats);
       }
