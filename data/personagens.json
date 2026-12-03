@@ -8,7 +8,7 @@
       "base_name": "Tsunade",
       "variant_name": "Tsunade (S)",
       "variant_code": "S",
-      "village": "Konohagakure",
+      "village": null,
       "status": "confirmed",
       "evidence": "proven",
       "sources": [
@@ -21,7 +21,20 @@
       "base_name": "Haruno Sakura",
       "variant_name": "Haruno Sakura (S)",
       "variant_code": "S",
-      "village": "Konohagakure",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "naruto-arena-balance-update-2-1-3"
+      ],
+      "last_verified_at": "2026-12-03T00:00:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-tsunade-s",
+      "base_name": "Tsunade",
+      "variant_name": "Shinobi Alliance Tsunade (S)",
+      "variant_code": "S",
+      "village": null,
       "status": "confirmed",
       "evidence": "proven",
       "sources": [
