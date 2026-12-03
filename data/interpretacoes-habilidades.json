@@ -2224,7 +2224,21 @@
       "ability_id": "momochi-zabuza--silent-homicide-technique-1",
       "character_variant_id": "momochi-zabuza",
       "ability_name": "Silent Homicide Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_conditional_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Usando uma técnica de assassinato avançada, Zabuza <Damage>causa 30 de dano perfurante<Damage> a um inimigo. Durante <SkillName>'Hidden Mist Technique'<SkillName>, essa habilidade será <Improvements>aprimorada<Improvements> e irá <Damage>causar 45 de dano perfurante<Damage> a um inimigo, <Invisible>ignorando invulnerabilidade<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante; durante Hidden Mist Technique, causa 45 de dano perfurante e ignora invulnerabilidade. É a principal recompensa ofensiva da preparação."
     },
     {
       "ability_id": "momochi-zabuza--great-waterfall-technique-2",
@@ -2232,16 +2246,19 @@
       "ability_name": "Great Waterfall Technique",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "dos os inimigos com uma onda gigante de água, <Damage>causando 10 de dano<Damage> a eles e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Affliction<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical e Affliction<Classes> por 1 turno",
-          "conditional": false
+          "type": "area_damage_and_physical_affliction_stun",
+          "target": "as specified in official description",
+          "evidence": "Zabuza derruba todos os inimigos com uma onda gigante de água, <Damage>causando 10 de dano<Damage> a eles e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Affliction<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a todos os inimigos e atordoa habilidades Physical e Affliction por 1 turno."
     },
     {
       "ability_id": "momochi-zabuza--hidden-mist-technique-3",
@@ -2249,41 +2266,39 @@
       "ability_name": "Hidden Mist Technique",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "scope": "physical_and_mental_abilities",
-          "amount": 1,
-          "resource": "random_chakra",
-          "duration": "2 turnos",
-          "trigger": "ao ativar Hidden Mist Technique",
-          "evidence": "Por 2 turnos, todas as <Classes>habilidades Physical e Mental<Classes> dos inimigos irão <Effects>custar 1 chakra aleatório adicional<Effects>;",
+          "type": "enemy_class_cost_increase_and_self_damage_reduction_named_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Zabuza cria uma névoa densa. Por 2 turnos, todas as <Classes>habilidades Physical e Mental<Classes> dos inimigos irão <Effects>custar 1 chakra aleatório adicional<Effects>; Esse efeito <Damage>não pode ser ignorado<Damage>. Nos próximos 2 turnos, Zabuza irá receber 10 <Defense>pontos de redução de dano<Defense>, e <SkillName>'Silent Homicide Technique'<SkillName> será aprimorado. Essa habilidade <Classes>ignora invulnerabilidade<Classes>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "O custo adicional é imposto aos inimigos, não a Zabuza ou seus aliados.",
-            "Afeta somente habilidades Physical e Mental.",
-            "O efeito não pode ser ignorado."
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
           ]
-        },
-        {
-          "type": "protection",
-          "target": "self",
-          "amount": 10,
-          "duration": "2 turnos",
-          "trigger": "após usar Hidden Mist Technique",
-          "evidence": "Nos próximos 2 turnos, Zabuza irá receber 10 <Defense>pontos de redução de dano<Defense>",
-          "review_status": "manually_reviewed",
-          "confidence": "high"
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: Hidden Mist Technique aumenta o custo das habilidades Physical e Mental dos inimigos por 2 turnos; separadamente, concede 10 pontos de redução de dano a Zabuza."
+      "review_notes": "Por 2 turnos, aumenta em 1 chakra aleatório o custo das habilidades Physical e Mental de todos os inimigos; o efeito não pode ser ignorado. Nos próximos 2 turnos, Zabuza recebe 10 de redução de dano e Silent Homicide Technique é aprimorada. A habilidade ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "momochi-zabuza--water-clone-zabuza-4",
       "character_variant_id": "momochi-zabuza",
       "ability_name": "Water Clone Zabuza",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Momochi Zabuza <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Momochi Zabuza por 1 turno."
     },
     {
       "ability_id": "oboro--underground-ambush-1",
@@ -7611,32 +7626,79 @@
       "ability_name": "Payback",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "fects>. Enquanto estiver ativa, as outras <Classes>habilidades ofensivas<Classes> de Ibiki irão <Improvements>custar 1 chakra aleatório a menos<Improvements>. Essa habilidade termina quando Ibiki ou o alvo morrer e <Effects>não pode ser u",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "permanent_affliction_execution_threshold_and_offensive_skill_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Ibiki <Damage>causa 5 de dano affliction<Damage> permanentemente a um inimigo. Durante esse tempo, se a vida desse inimigo cair para 15 ou menos, ele será <Effects>morto instantaneamente<Effects>. Enquanto estiver ativa, as outras <Classes>habilidades ofensivas<Classes> de Ibiki irão <Improvements>custar 1 chakra aleatório a menos<Improvements>. Essa habilidade termina quando Ibiki ou o alvo morrer e <Effects>não pode ser usada enquanto estiver ativa<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 5 de dano affliction permanente a um inimigo e o executa se sua vida cair para 15 ou menos. Enquanto a marca estiver ativa, outras habilidades ofensivas de Ibiki custam 1 chakra aleatório a menos. Termina se Ibiki ou o alvo morrer e não pode ser reaplicada enquanto ativa. É pressão de execução e desconto de custo simultâneos."
     },
     {
       "ability_id": "morino-ibiki-s--summoning-iron-maiden-2",
       "character_variant_id": "morino-ibiki-s",
       "ability_name": "Summoning: Iron Maiden",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_defense_gain_and_reactive_offensive_action_damage",
+          "target": "as specified in official description",
+          "evidence": "Ibiki invoca um gato gigante e aprisiona um inimigo dentro dele, <Damage>causando 20 de dano perfurante<Damage> a esse inimigo. Por 2 turnos, a cada turno em que esse inimigo usar uma nova <Classes>habilidade ofensiva<Classes>, ele irá <Damage>receber 20 de dano perfurante<Damage>. Ibiki também irá <Defense>ganhar 20 de defesa destrutível<Defense> quando essa habilidade for usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e concede 20 de defesa destrutível a Ibiki. Por 2 turnos, cada nova habilidade ofensiva usada pelo alvo causa mais 20 de dano perfurante a ele. Pune o alvo por agir ofensivamente."
     },
     {
       "ability_id": "morino-ibiki-s--summoning-torture-chamber-3",
       "character_variant_id": "morino-ibiki-s",
       "ability_name": "Summoning: Torture Chamber",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_defense_gain_and_reactive_inactivity_damage",
+          "target": "as specified in official description",
+          "evidence": "Ibiki aprisiona um inimigo em suas câmaras de tortura, <Damage>causando 20 de dano perfurante<Damage> a esse inimigo. Por 2 turnos, a cada turno em que esse inimigo não usar uma nova habilidade, ele irá <Damage>receber 20 de dano perfurante<Damage>. Ibiki também irá <Defense>ganhar 20 de defesa destrutível<Defense> quando essa habilidade for usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e concede 20 de defesa destrutível a Ibiki. Por 2 turnos, cada turno em que o alvo não usar nova habilidade causa mais 20 de dano perfurante. Pune a inatividade, em contraste com Iron Maiden, que pune ações ofensivas."
     },
     {
       "ability_id": "morino-ibiki-s--sliding-evasion-4",
       "character_variant_id": "morino-ibiki-s",
       "ability_name": "Sliding Evasion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Morino Ibiki (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Morino Ibiki (S) por 1 turno."
     },
     {
       "ability_id": "akimichi-chouza-s--chain-bind-1",
@@ -12934,63 +12996,79 @@
       "ability_name": "Lava Wall",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "scope": "physical_and_chakra_abilities",
-          "duration": "1 turno",
-          "evidence": "Terumi Mei usa um muro de lava, <Damage>causando 25 de dano affliction<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno.",
+          "type": "affliction_damage_class_stun_uncounterable_and_conditional_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Terumi Mei usa um muro de lava, <Damage>causando 25 de dano affliction<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno. Esta habilidade <Classes>não pode ser counterada ou refletida<Classes>. Durante <SkillName>'Prison Lava Wall'<SkillName>, esta habilidade irá <Improvements>causar 35 de dano affliction<Improvements> e <Improvements>custar 1 chakra aleatório adicional<Improvements>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Atordoa somente habilidades físicas e de chakra do inimigo."
-          ]
-        },
-        {
-          "type": "cost_increase",
-          "target": "self_ability",
-          "amount": 1,
-          "resource": "random_chakra",
-          "trigger": "durante Prison Lava Wall",
-          "evidence": "Durante <SkillName>'Prison Lava Wall'<SkillName>, esta habilidade irá <Improvements>causar 35 de dano affliction<Improvements> e <Improvements>custar 1 chakra aleatório adicional<Improvements>.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": [
-            "O custo adicional pertence a Lava Wall e depende de Prison Lava Wall estar ativo."
-          ]
-        },
-        {
-          "type": "damage_amplification",
-          "target": "enemy",
-          "amount": 10,
-          "trigger": "durante Prison Lava Wall",
-          "evidence": "Durante <SkillName>'Prison Lava Wall'<SkillName>, esta habilidade irá <Improvements>causar 35 de dano affliction<Improvements>",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": [
-            "A descrição passa de 25 para 35 de dano affliction durante o aprimoramento."
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: Lava Wall atordoa habilidades físicas e de chakra do inimigo; sob Prison Lava Wall, a própria habilidade custa 1 chakra aleatório adicional e causa 10 de dano affliction a mais."
+      "review_notes": "Causa 25 de dano affliction e atordoa habilidades Physical e Chakra por 1 turno. Não pode ser counterada nem refletida. Durante Prison Lava Wall, causa 35 affliction e custa +1 chakra aleatório. A preparação aumenta dano, mas também encarece a habilidade.",
+      "conditions": []
     },
     {
       "ability_id": "mizukage-s--prison-lava-wall-2",
       "character_variant_id": "mizukage-s",
       "ability_name": "Prison Lava Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_over_time_random_defensive_skill_immunity_and_named_skill_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Terumi Mei cria uma prisão de lava, <Damage>causando 5 de dano affliction<Damage> a todos os inimigos por 3 turnos. Durante esse período, a cada turno um inimigo aleatório irá <Defense>se tornar invulnerável a habilidades defensivas<Defense>. <SkillName>'Lava Wall'<SkillName> e <SkillName>'Skilled Mist'<SkillName> serão <Improvements>aprimoradas<Improvements> durante esta habilidade*.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 5 de dano affliction a todos os inimigos por 3 turnos. A cada turno, um inimigo aleatório fica invulnerável a habilidades defensivas. Durante essa prisão, Lava Wall e Skilled Mist ficam aprimoradas. É a preparação central do kit."
     },
     {
       "ability_id": "mizukage-s--skilled-mist-3",
       "character_variant_id": "mizukage-s",
       "ability_name": "Skilled Mist",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_destructible_defense_destruction_affliction_damage_and_uncounterable",
+          "target": "as specified in official description",
+          "evidence": "Terumi Mei usa Névoa Habilidosa para <Defense>destruir toda a defesa destrutível dos inimigos<Defense> e <Damage>causar 15 de dano affliction<Damage> a eles por 2 turnos. Esta habilidade <Classes>não pode ser counterada, refletida ou removida<Classes>. Durante <SkillName>'Prison Lava Wall'<SkillName>, esta habilidade irá <Improvements>causar 5 de dano affliction adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível dos inimigos e aplica 15 de dano affliction por 2 turnos. Não pode ser counterada, refletida ou removida. Durante Prison Lava Wall, causa +5 dano affliction. Sinergia direta com a preparação de prisão."
     },
     {
       "ability_id": "mizukage-s--fast-evade-4",
       "character_variant_id": "mizukage-s",
       "ability_name": "Fast Evade",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Mizukage (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Mizukage (S) por 1 turno."
     },
     {
       "ability_id": "tsuchikage-s--detachment-of-primitive-world-1",
@@ -24214,9 +24292,19 @@
       "mangekyou-sasuke-s--amaterasu-wave-1",
       "mangekyou-sasuke-s--enton-amaterasu-2",
       "mangekyou-sasuke-s--dark-genjutsu-3",
-      "mangekyou-sasuke-s--hawk-summoning-4"
+      "mangekyou-sasuke-s--hawk-summoning-4",
+      "mizukage-s--prison-lava-wall-2",
+      "mizukage-s--skilled-mist-3",
+      "mizukage-s--fast-evade-4",
+      "momochi-zabuza--silent-homicide-technique-1",
+      "momochi-zabuza--great-waterfall-technique-2",
+      "momochi-zabuza--water-clone-zabuza-4",
+      "morino-ibiki-s--payback-1",
+      "morino-ibiki-s--summoning-iron-maiden-2",
+      "morino-ibiki-s--summoning-torture-chamber-3",
+      "morino-ibiki-s--sliding-evasion-4"
     ],
-    "reviewed_count": 731,
+    "reviewed_count": 741,
     "reviewed_at": "2026-12-03"
   }
 }
