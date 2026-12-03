@@ -65,11 +65,11 @@
     },
     {
       "character_variant_id": "edo-tensei-kakuzu-s",
-      "ability_id": null,
+      "ability_id": "edo-tensei-kakuzu-s--passive-jiongu-heart-collection-5",
       "ability_name": "Passive: Jiongu Heart Collection",
       "heart_health": 10,
       "previous_heart_health": 15,
-      "record_status": "ability_record_id_to_resolve"
+      "record_status": "matched"
     }
   ],
   "new_characters": [
