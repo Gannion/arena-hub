@@ -320,6 +320,17 @@ for (const consumer of abilities) {
            "A supressão pode impedir o gatilho da consumidora; validar a ordem de resolução e o efeito exato.",
            "Os provedores Delayed identificados só interferem em habilidades atrasadas; não extrapolar para Action ou Instant."]);
       }
+      const providerNamedSkillTermination = /effect_termination/.test(providerTypeForInterference) &&
+        norm(pe.target) === "markedenemies" &&
+        /action.{0,30}control|control.{0,30}action/i.test(providerText) &&
+        /wild lion mane/i.test(providerText);
+      if (consumerReactive && providerNamedSkillTermination) {
+        add(consumer, provider, "enemy_named_skill_termination_interference", { evidence: consumer.description_raw }, pe,
+          "A consumidora reage ao uso de nova habilidade ofensiva; a provedora pode encerrar habilidades Action/Control do mesmo inimigo quando ele está marcado por Wild Lion Mane.",
+          ["Interação potencial de conflito/contrajogo, não sinergia positiva automática.",
+           "Só afeta habilidades Action e Control em alvos marcados por Wild Lion Mane; não extrapolar para Instant ou Delayed.",
+           "Validar a ordem de resolução: o gatilho reativo pode ocorrer antes ou depois da terminação da habilidade."]);
+      }
       if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe)) {
         add(consumer, provider, "resource_support", { evidence: costNeed[0]?.evidence || consumer.description_raw }, pe,
           "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
