@@ -198,7 +198,7 @@ for (const consumer of abilities) {
     return (/self|ally|aliad/i.test(target) || mixedSelfCost || (target === "mixed" && explicitSelfCost)) && (explicitSelfCost || directSelfDamage);
   });
   const needsStun = stunPayoffConsumerIds.has(consumer.id);
-  const namedMarkRequirements = [...String(consumer.description_raw || "").matchAll(/(?:marcad[oa]s?|marked)\\s+por\\s*(?:<SkillName>)?\\s*['"]?([^<.'"]+?)['"]?\\s*(?:<SkillName>)?/gi)]
+  const namedMarkRequirements = [...String(consumer.description_raw || "").matchAll(/(?:marcad[oa]s?|marked)\\s+por\\s*(?:<SkillName>)?\\s*['"]([^'"]+)['"]/gi)]
     .map((match) => norm(match[1]).replace(/['’"]/g, "").trim())
     .filter(Boolean);
   const genericMarkCondition = /\\b(?:se|quando|enquanto|if|when|while)\\s+(?:(?:esse|este|the|this)\\s+)?(?:inimigo|alvo|enemy|target)\\b.{0,65}\\b(?:estiver|for|is|be|becomes)?\\s*(?:marcado|marked)\\b/i.test(consumer.description_raw || "") ||
