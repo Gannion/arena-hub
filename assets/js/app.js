@@ -118,7 +118,7 @@ function toggleDetails(id) {
   const sourceMarkup = characterSources.length
     ? characterSources.map((source) =>
         '<li><a href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">' +
-        escapeHtml(source.title) + '</a><span class="meta"> · ' + escapeHtml(source.published_at || "Data não informada") + '</span></li>'
+        escapeHtml(source.title || source.source_name || source.id) + '</a><span class="meta"> · ' + escapeHtml(source.published_at || source.retrieved_at || "Data não informada") + '</span></li>'
       ).join("")
     : "<li>Fonte ainda não vinculada.</li>";
 
