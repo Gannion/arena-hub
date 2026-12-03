@@ -294,6 +294,20 @@ assert.ok(karinChakraTransferCandidates.every((item) =>
   item.consumer_effect_target === "mixed" &&
   item.caveats.some((caveat) => /Karin recebe os 5 de dano Affliction.*própria Karin/i.test(caveat))),
   "O custo Affliction de Chakra Transfer é recebido por Karin, não pelo aliado que recebe a cura.");
+const akimichiPillsImmunityCandidates = immunitySupportCandidates.filter((item) =>
+  item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3");
+assert.equal(akimichiPillsImmunityCandidates.length, 2);
+assert.ok(akimichiPillsImmunityCandidates.every((item) =>
+  item.caveats.some((caveat) => /aumenta em 5 o dano Affliction de cada uso adicional/i.test(caveat))),
+  "A imunidade para Akimichi Pills deve considerar a escalada de custo nos usos seguintes.");
+const sanshouoImmunityCandidates = immunitySupportCandidates.filter((item) =>
+  item.provider_ability_id === "kankuro-s--sanshouo-shield-3");
+assert.ok(sanshouoImmunityCandidates.every((item) =>
+  item.caveats.some((caveat) => /termina se Kankuro morrer/i.test(caveat))),
+  "A imunidade de Sanshouo Shield termina antecipadamente se Kankuro morrer.");
+assert.ok(immunitySupportCandidates.every((item) =>
+  item.caveats.some((caveat) => /não recupera vida já perdida/i.test(caveat))),
+  "Imunidade a dano Affliction não pode ser descrita como cura ou recuperação de dano anterior.");
 const karinTransferInterpretation = interpretationById.get("karin-s--chakra-transfer-3");
 assert.equal(karinTransferInterpretation.effects[0].target, "mixed",
   "Chakra Transfer deve preservar o destinatário misto: aliado beneficiado e Karin pagando o custo.");
