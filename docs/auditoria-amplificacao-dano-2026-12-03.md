@@ -30,3 +30,6 @@ O grafo agora registra caveat explícito para não atribuir o bônus ao componen
 ## Limites
 
 Os 734 pares não são sinergias confirmadas. A correspondência de classe não garante identidade do alvo, coincidência temporal nem que o dano extra seja aplicado à parcela correta de uma habilidade híbrida. A validação estrutural foi adicionada à suíte; a ordem real e a divisão de dano precisam ser confirmadas em partidas.
+
+
+**Validação:** workflow GitHub Actions **#371** concluiu com sucesso a regressão de escopo de classe dos 734 pares, incluindo ressalvas para habilidades híbridas com Affliction.
