@@ -17225,7 +17225,21 @@
       "ability_id": "edo-tensei-chukichi-s--frozen-veil-1",
       "character_variant_id": "edo-tensei-chukichi-s",
       "ability_name": "Frozen Veil",
-      "effects": []
+      "effects": [
+        {
+          "type": "persistent_random_class_invulnerability_and_recast_immunity",
+          "target": "as specified in official description",
+          "evidence": "Ao se cercar com um véu de ar gelado, Chukichi esconde sua presença de seus inimigos. Pelo resto do jogo, a cada turno ele se tornará<Defense> invulnerável<Defense> a uma <Classes>classe principal<Classes> aleatória de habilidades por 1 turno. Essa habilidade pode ser usada enquanto ativa para deixar Chukichi <Defense>imortal <Defense>por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Efeito persistente pelo resto da partida: a cada turno, Chukichi recebe invulnerabilidade contra uma classe principal aleatória por 1 turno. A habilidade pode ser reativada enquanto ativa para conceder imortalidade por 1 turno. Não presumir que a proteção aleatória cubra todas as classes ou que imortalidade tenha o mesmo escopo de invulnerabilidade."
     },
     {
       "ability_id": "edo-tensei-chukichi-s--chakra-tracing-2",
@@ -17233,26 +17247,59 @@
       "ability_name": "Chakra Tracing",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Usando suas habilidades sensoriais excepcionais, Chukichi detecta o tipo de chakra de seus inimigos, <Effects>aumentando o custo das habilidades deles em 1 chakra aleatório<Effects> por 1 turno. Qualquer habilidade invisíve",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "enemy_random_chakra_cost_increase_and_reveal",
+          "target": "as specified in official description",
+          "evidence": "Usando suas habilidades sensoriais excepcionais, Chukichi detecta o tipo de chakra de seus inimigos, <Effects>aumentando o custo das habilidades deles em 1 chakra aleatório<Effects> por 1 turno. Qualquer habilidade invisível ativa neles <Effects>será revelada<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aumenta em 1 chakra aleatório o custo das habilidades de todos os inimigos por 1 turno e revela habilidades invisíveis ativas neles. Combina com o perfil defensivo/oculto de Chukichi ao dificultar a resposta adversária e expor ameaças invisíveis."
     },
     {
       "ability_id": "edo-tensei-chukichi-s--soundless-execution-3",
       "character_variant_id": "edo-tensei-chukichi-s",
       "ability_name": "Soundless Execution",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_cooldown_reduction_unblockable",
+          "target": "as specified in official description",
+          "evidence": "Tomando vantagem de sua presença escondida, Chukichi ataca um inimigo silenciosamente, causando <Damage>35 de dano perfurante<Damage> a ele. O tempo de recarga ativo de <SkillName>'Chakra Tracing'<SkillName> será <Effects>reduzido<Effects> em 1 turno. Essa habilidade <Effects>ignora invulnerabilidade<Effects> e <Effects>não pode ser anulada ou refletida<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante, reduz em 1 turno o cooldown ativo de Chakra Tracing, ignora invulnerabilidade e não pode ser anulada ou refletida. Sinergia interna direta: usar Chakra Tracing e depois Soundless Execution acelera a disponibilidade da habilidade sensorial."
     },
     {
       "ability_id": "edo-tensei-chukichi-s--swift-withdrawal-4",
       "character_variant_id": "edo-tensei-chukichi-s",
       "ability_name": "Swift Withdrawal",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Chukichi invulnerável por 1 turn.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Chukichi por 1 turno."
     },
     {
       "ability_id": "edo-tensei-haku-s--silent-piercing-murder-1",
@@ -18211,25 +18258,81 @@
       "ability_id": "edo-tensei-deidara-s--katsu-1",
       "character_variant_id": "edo-tensei-deidara-s",
       "ability_name": "Katsu!",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability_area_piercing_damage_stack_consumption",
+          "target": "as specified in official description",
+          "evidence": "Deidara detona todas as suas bombas criando uma grande explosão, primeiro tornando-se invulnerável por 1 turno e depois causando 5 de dano perfurante a todos os inimigos. Após isso, todos os stacks das habilidades de Deidara serão removidos. Esta habilidade não pode ser counterada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Primeiro concede invulnerabilidade a Deidara por 1 turno; depois causa 5 de dano perfurante a todos os inimigos e remove todos os stacks das habilidades de Deidara. Não pode ser counterada. É um finalizador/reset: exige ponderar o valor dos stacks acumulados antes de detoná-los."
     },
     {
       "ability_id": "edo-tensei-deidara-s--bat-bombs-2",
       "character_variant_id": "edo-tensei-deidara-s",
       "ability_name": "Bat Bombs",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_permanent_katsu_scaling_and_delayed_bonus",
+          "target": "as specified in official description",
+          "evidence": "Deidara causa 10 de dano de affliction a todos os inimigos. Permanentemente, 'Katsu!' causará 5 de dano adicional a eles. Por 1 turno, qualquer inimigo que usar uma nova habilidade receberá 15 de dano adicional de 'Katsu!'. No turno seguinte, 'Jellyfish Explosives' causará 5 de dano adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction em todos os inimigos. Aumenta permanentemente em 5 o dano de Katsu contra eles. Por 1 turno, inimigos que usarem nova habilidade recebem +15 dano adicional de Katsu; no turno seguinte, Jellyfish Explosives recebe +5 dano. Prepara Katsu e Jellyfish Explosives."
     },
     {
       "ability_id": "edo-tensei-deidara-s--jellyfish-explosives-3",
       "character_variant_id": "edo-tensei-deidara-s",
       "ability_name": "Jellyfish Explosives",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_permanent_katsu_scaling_and_delayed_bonus",
+          "target": "as specified in official description",
+          "evidence": "Deidara causa 25 de dano perfurante a um inimigo. Permanentemente, 'Katsu!' causará 10 de dano adicional a esse inimigo. Por 1 turno, qualquer inimigo que usar uma nova habilidade receberá permanentemente 10 de dano adicional de 'Katsu!'. No turno seguinte, 'Bat Bombs' causará 5 de dano adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante a um inimigo e aumenta permanentemente em 10 o dano de Katsu contra ele. Por 1 turno, inimigos que usarem nova habilidade passam permanentemente a receber +10 dano adicional de Katsu. No turno seguinte, Bat Bombs recebe +5 dano. Alterna preparação entre as duas bombas e acumula vulnerabilidade específica a Katsu."
     },
     {
       "ability_id": "edo-tensei-deidara-s--chakra-clay-trap-4",
       "character_variant_id": "edo-tensei-deidara-s",
       "ability_name": "Chakra Clay Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_piercing_damage_and_katsu_mark",
+          "target": "as specified in official description",
+          "evidence": "Deidara cria uma armadilha para um inimigo. Por 1 turno, se esse inimigo usar uma nova habilidade ofensiva, será counterado e receberá 10 de dano perfurante. Permanentemente, o inimigo counterado receberá 10 de dano adicional de 'Katsu!'. A habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Armadilha invisível: se o alvo usar nova habilidade ofensiva em 1 turno, é counterado e recebe 10 de dano perfurante. O alvo counterado passa permanentemente a receber +10 dano de Katsu. Sinergia direta com o finalizador Katsu; a invisibilidade pode dificultar que o adversário antecipe o gatilho."
     },
     {
       "ability_id": "edo-tensei-sasori-s--chakra-threads-1",
@@ -20346,13 +20449,41 @@
       "ability_id": "edo-tensei-fuu-s--majestic-sting-1",
       "character_variant_id": "edo-tensei-fuu-s",
       "ability_name": "Majestic Sting",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_delayed_damage_amplification",
+          "target": "as specified in official description",
+          "evidence": "Fuu <Damage>causa 15 de dano<Damage> a um inimigo. No turno seguinte, esse inimigo <Improvements>receberá 10 de dano adicional<Improvements> das habilidades de Fuu.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e prepara +10 dano das habilidades de Fuu contra o alvo no turno seguinte. É uma marca ofensiva que potencializa a sequência de dano de Fuu."
     },
     {
       "ability_id": "edo-tensei-fuu-s--nanabi-flying-assault-2",
       "character_variant_id": "edo-tensei-fuu-s",
       "ability_name": "Nanabi: Flying Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "self_invulnerability_and_damage_bypassing_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Fuu se torna <Defense>invulnerável<Defense> por 1 turno e <Damage>causa 30 de dano<Damage> a um inimigo, <Classes>ignorando a invulnerabilidade<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Fuu fica invulnerável por 1 turno e causa 30 de dano a um inimigo, ignorando a invulnerabilidade do alvo. Combina proteção própria e ataque que atravessa invulnerabilidade adversária."
     },
     {
       "ability_id": "edo-tensei-fuu-s--scale-powder-blinding-attack-3",
@@ -20360,22 +20491,39 @@
       "ability_name": "Scale Powder Blinding Attack",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "vel<Defense> por 1 turno. No turno seguinte, esse inimigo <Damage>sofrerá mais 10 de dano<Damage> e ficará <Effects>atordoado<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": true
+          "type": "piercing_damage_defense_lock_delayed_damage_and_stun",
+          "target": "as specified in official description",
+          "evidence": "Fuu <Damage>causa 10 de dano perfurante<Damage> a um inimigo e o torna incapaz de <Defense>reduzir o dano<Defense> ou <Defense>invulnerável<Defense> por 1 turno. No turno seguinte, esse inimigo <Damage>sofrerá mais 10 de dano<Damage> e ficará <Effects>atordoado<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante e impede o alvo de reduzir dano ou ficar invulnerável por 1 turno. No turno seguinte, causa mais 10 de dano e atordoa por 1 turno. A sequência cria janela para ataques subsequentes, removendo a capacidade de defesa do alvo antes do dano/controle atrasado."
     },
     {
       "ability_id": "edo-tensei-fuu-s--fuu-rinnegan-awareness-4",
       "character_variant_id": "edo-tensei-fuu-s",
       "ability_name": "Fuu: Rinnegan Awareness",
-      "effects": []
+      "effects": [
+        {
+          "type": "repeat_last_skill_with_bonus_and_temporary_lockout",
+          "target": "as specified in official description",
+          "evidence": "Esta habilidade pode ser usada para conjurar a última habilidade usada por Fuu, <Improvements>custando random chakra<Improvements> e <Improvements>causando 5 de dano adicional<Improvements>. Depois disso, a versão original da habilidade usada não poderá ser usada por Fuu por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Repete a última habilidade usada por Fuu, pagando chakra aleatório e adicionando 5 de dano. Após a cópia, a habilidade original fica indisponível para Fuu por 1 turno. É uma habilidade de repetição contextual: o valor depende da última habilidade usada e da disponibilidade de chakra aleatório."
     },
     {
       "ability_id": "sennin-kabuto-s--dna-assimilation-1",
@@ -21151,9 +21299,21 @@
       "edo-tensei-chiyo-s--white-secret-technique-ten-puppets-1",
       "edo-tensei-chiyo-s--possum-2",
       "edo-tensei-chiyo-s--white-secret-art-illusion-3",
-      "edo-tensei-chiyo-s--chiyo-evade-4"
+      "edo-tensei-chiyo-s--chiyo-evade-4",
+      "edo-tensei-chukichi-s--frozen-veil-1",
+      "edo-tensei-chukichi-s--chakra-tracing-2",
+      "edo-tensei-chukichi-s--soundless-execution-3",
+      "edo-tensei-chukichi-s--swift-withdrawal-4",
+      "edo-tensei-deidara-s--katsu-1",
+      "edo-tensei-deidara-s--bat-bombs-2",
+      "edo-tensei-deidara-s--jellyfish-explosives-3",
+      "edo-tensei-deidara-s--chakra-clay-trap-4",
+      "edo-tensei-fuu-s--majestic-sting-1",
+      "edo-tensei-fuu-s--nanabi-flying-assault-2",
+      "edo-tensei-fuu-s--scale-powder-blinding-attack-3",
+      "edo-tensei-fuu-s--fuu-rinnegan-awareness-4"
     ],
-    "reviewed_count": 480,
+    "reviewed_count": 492,
     "reviewed_at": "2026-12-03"
   }
 }
