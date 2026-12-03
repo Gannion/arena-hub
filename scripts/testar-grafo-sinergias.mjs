@@ -108,6 +108,17 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "imm
   }
 }
 
+assert.ok(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
+  item.provider_ability_id === "maito-gai--counter-punch-3"),
+  "Payoff separado de dano contra inimigos counterados pode consumir o counter de um aliado, mesmo que Chojuro também tenha counter próprio.");
+assert.ok(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
+  item.provider_ability_id === "shizune-s--katsuyu-interception-2"),
+  "O alvo attacking_enemy representa o inimigo efetivamente counterado e deve ser elegível como provedor.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
   assert.ok(/counter|reflect/i.test(String(candidate.provider_effect_type || "")),
     "Provedor precisa aplicar counter/reflexão, não imunidade ou supressão dessas mecânicas.");
