@@ -779,7 +779,7 @@ function renderTeamAnalysis(team) {
     (internalCombos.length ? '<ul>' + internalCombos.slice(0, 8).map((combo) => '<li>' +
       escapeHtml(combo.character) + ': ' + escapeHtml(combo.from) + ' → ' + escapeHtml(combo.to) + '</li>').join("") + '</ul>'
       : '<p>Nenhuma referência explícita entre habilidades da mesma variante foi identificada nesta equipe.</p>') +
-    '</div><div class="analysis-evidence"><strong>Fonte das descrições</strong>' + sourceList(abilitySources) + '</div><p class="analysis-disclaimer">A cobertura é uma classificação automática do texto das habilidades. Não mede velocidade, custo real em partida, counterplay ou taxa de vitória. Nenhum combo entre personagens diferentes foi confirmado pela base atual.</p></div>';
+    '</div><div class="analysis-evidence"><strong>Fonte das descrições</strong>' + sourceList(abilitySources) + '</div><p class="analysis-disclaimer">A cobertura é uma classificação automática do texto das habilidades. Não mede velocidade, custo real em partida, counterplay ou taxa de vitória. As relações entre personagens são compatibilidades semânticas, não combos comprovados por partidas nem previsões de vitória.</p></div>';
 }
 
 function renderBuilder() {
