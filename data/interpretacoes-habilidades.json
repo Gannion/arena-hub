@@ -250,13 +250,16 @@
           "type": "stun",
           "target": "all_enemies",
           "evidence": "Shikamaru captura todos os inimigos nas sombras, <Effects>atordoando<Effects> suas habilidades <Classes>não mentais<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
+          "review_status": "manually_reviewed",
+          "confidence": "high",
           "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>não mentais<Classes> por 1 turno",
-          "conditional": false
+          "limitations": [
+            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades não mentais de todos os inimigos por 1 turno; pode preparar o bônus de Konan contra um alvo, desde que o efeito ainda esteja ativo."
     },
     {
       "ability_id": "nara-shikamaru--shikamaru-hide-4",
@@ -320,14 +323,17 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Usando essa habilidade, Ino <Effects>atordoa<Effects> as <Classes>habilidades Não-Mental<Classes> de um inimigo por 1 turno. Durante esse tempo,",
-          "confidence": "candidate",
-          "review_required": true,
+          "evidence": "Usando essa habilidade, Ino <Effects>atordoa<Effects> as <Classes>habilidades Não-Mental<Classes> de um inimigo por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
           "duration": "por 1 turno",
-          "target_classes": "habilidades Não-Mental<Classes> de um inimigo por 1 turno",
-          "conditional": true
+          "limitations": [
+            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades não mentais do inimigo escolhido por 1 turno; também impede redução de dano e invulnerabilidade durante esse período."
     },
     {
       "ability_id": "yamanaka-ino--change-of-heart-2",
@@ -654,14 +660,17 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "o som para desorientar diretamente um inimigo, <Damage>causando 10 de dano<Damage> a ele e <Effects>atordoando<Effects> suas <Classes>habilidades<Classes> por 1 turno. No próximo turno, <SkillName>'Resonating E",
-          "confidence": "candidate",
-          "review_required": true,
+          "evidence": "Dosu manipula o som para desorientar diretamente um inimigo, <Damage>causando 10 de dano<Damage> a ele e <Effects>atordoando<Effects> suas <Classes>habilidades<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
           "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": false
+          "limitations": [
+            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa as habilidades do inimigo escolhido por 1 turno; pode preparar o bônus de Konan contra o mesmo alvo."
     },
     {
       "ability_id": "kinuta-dosu--melody-arm-tuning-3",
@@ -1859,14 +1868,17 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "chute descendente com sua força insana, <Damage>causando 35 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> suas <Classes>habilidades<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
+          "evidence": "Tsunade aplica um chute descendente com sua força insana, <Damage>causando 35 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> suas <Classes>habilidades<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
           "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": false
+          "limitations": [
+            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa as habilidades do inimigo escolhido por 1 turno; pode preparar o bônus de Konan se for o mesmo alvo."
     },
     {
       "ability_id": "tsunade--revitalizing-heal-2",
@@ -2499,14 +2511,17 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Sai cria uma cobra feita de tinta para prender um inimigo, <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno. Durante esse tempo, o in",
-          "confidence": "candidate",
-          "review_required": true,
+          "evidence": "Sai cria uma cobra feita de tinta para prender um inimigo, <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
           "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>physical e chakra<Classes> por 1 turno",
-          "conditional": true
+          "limitations": [
+            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades físicas e de chakra do inimigo escolhido por 1 turno; também impede redução de dano e invulnerabilidade durante o efeito."
     },
     {
       "ability_id": "sai-s--adaptive-painting-3",
@@ -8960,9 +8975,14 @@
       "inuzuka-kiba--double-headed-wolf-2",
       "inuzuka-kiba--garouga-1",
       "aburame-shino--chakra-leach-1",
-      "aburame-shino--female-bug-2"
+      "aburame-shino--female-bug-2",
+      "nara-shikamaru--shadow-imitation-3",
+      "tsunade--painful-sky-leg-1",
+      "kinuta-dosu--sound-manipulation-2",
+      "yamanaka-ino--mind-body-disturbance-1",
+      "sai-s--great-beast-painting-snake-2"
     ],
-    "reviewed_count": 16,
+    "reviewed_count": 21,
     "reviewed_at": "2026-12-03"
   }
 }
