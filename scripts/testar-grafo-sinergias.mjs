@@ -36,6 +36,8 @@ const falseDamageAmp = graph.candidates.some((item) =>
   item.consumer_ability_id === "namikaze-minato--space-time-marking-2" &&
   item.relation === "damage_amplification");
 assert.equal(falseDamageAmp, false, "Caso negativo: habilidade de marcação sem dano direto não pode consumir amplificação de dano.");
+assert.ok(graph.summary.relation_counts.damage_amplification < 2000, "Escopo de amplificação deve evitar cruzamento indiscriminado com qualquer habilidade que causa dano.");
+assert.ok(graph.candidates.every((item) => item.consumer_character_variant_id !== item.provider_character_variant_id), "Nenhuma relação externa pode ser intrakit.");
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "resource_support")) {
   const providerEffects = [
