@@ -129,7 +129,11 @@ for (const consumer of abilities) {
       /enemy_countered|countered_ability/i.test(norm(effect.target));
     return !/(counter|reflect)/i.test(norm(effect.type)) && refersToCounteredTarget && hasPayoff && !isSameSkillResolution;
   });
-  if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length && !counterPayoffNeed) continue;
+  const consumerCooldownText = [consumer.description_raw, ...ce.map(effectText)].join(" ");
+  const needsEnemyCooldownIncrease = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)/i.test(consumerCooldownText);
+  const needsEnemyCooldownFreeze = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)/i.test(consumerCooldownText);
+  if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length &&
+      !counterPayoffNeed && !needsEnemyCooldownIncrease && !needsEnemyCooldownFreeze) continue;
 
   for (const provider of abilities) {
     if (provider.status !== "confirmed" || provider.character_variant_id === consumer.character_variant_id) continue;
@@ -308,9 +312,6 @@ for (const consumer of abilities) {
            "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."]);
       }
 
-      const consumerCooldownText = [consumer.description_raw, ...ce.map(effectText)].join(" ");
-      const needsEnemyCooldownIncrease = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)/i.test(consumerCooldownText);
-      const needsEnemyCooldownFreeze = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)/i.test(consumerCooldownText);
       const providerCooldownText = [pe.type, pe.evidence, pe.trigger, ...(pe.limitations || [])].join(" ");
       const providerCooldownTarget = ["enemy", "all_enemies", "enemy skills", "enemy_active_cooldowns", "new_enemy_skills", "countered_ability"].includes(norm(pe.target)) ||
         (norm(pe.target) === "mixed" && /inimig|enemy|opponent/i.test(providerCooldownText));
