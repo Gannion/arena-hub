@@ -183,9 +183,9 @@ for (const consumer of abilities) {
       const payoffNeedsReflection = /refletido|reflected/i.test(payoffConditionText);
       const providerType = norm(pe.type);
       const providerCanCounter = /counter/i.test(providerType) &&
-        !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(providerType);
+        !/counter_damage|counter_duration_reduction|counter_immunity|counter_reflect_immunity|counter_reflect_suppression|counter_reflection_bypass|counter_bypass|immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(providerType);
       const providerCanReflect = /reflect/i.test(providerType) &&
-        !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(providerType);
+        !/counter_damage|counter_duration_reduction|counter_immunity|counter_reflect_immunity|counter_reflect_suppression|counter_reflection_bypass|reflection_bypass|reflect_immunity|unreflectable|suppression/i.test(providerType);
       const mechanicMatches = (payoffNeedsCounter && providerCanCounter) ||
         (payoffNeedsReflection && providerCanReflect);
       const namedCounterSkill = String(counterPayoffEffect?.trigger || "").match(/(?:counterado|countered|refletido|reflected) por ['"]?([^.;,]+)/i)?.[1]?.trim();
