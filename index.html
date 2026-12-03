@@ -12,7 +12,7 @@
 <button class="active" data-tab="encyclopedia">✦ Enciclopédia</button>
 <button data-tab="missions">⌖ Missões</button>
 <button data-tab="collection">▦ Minha coleção</button>
-<button disabled data-tab="builder">⚔ Montador<small>Próxima etapa</small></button>
+<button data-tab="builder">⚔ Montador</button>
 </nav><main class="content">
 <div class="section-head"><div><h2 id="section-title">Enciclopédia</h2><p id="section-description">Consulte personagens e variantes cadastrados no jogo.</p></div><span class="count" id="result-count">Carregando…</span></div>
 <section id="encyclopedia-panel"><div class="notice"><strong id="data-status">Carregando base de dados…</strong> · Os registros só serão exibidos após cadastro e verificação de fonte.</div>
@@ -28,5 +28,24 @@
 <div class="collection-toolbar"><div class="collection-stats"><strong id="collection-count">0 desbloqueados</strong><span id="collection-total" class="meta">de 229 personagens</span></div><div class="collection-actions"><button class="action-button" id="export-collection" type="button">Exportar backup</button><button class="action-button" id="import-collection-button" type="button">Importar backup</button><input id="import-collection-file" type="file" accept="application/json,.json" hidden></div></div>
 <div class="filters"><input class="field" id="collection-search" type="search" placeholder="Buscar personagem ou variante…" aria-label="Buscar na coleção"><select class="field" id="collection-filter" aria-label="Filtrar coleção"><option value="all">Todos os personagens</option><option value="unlocked">Já desbloqueados</option><option value="locked">Ainda não desbloqueados</option></select></div>
 <div id="collection-results" aria-live="polite"></div>
+</section><section id="builder-panel" class="hidden">
+<div class="notice"><strong>Montador de equipes</strong> · Cada equipe tem três ninjas. Só aparecem personagens que você marcou como desbloqueados na Minha coleção. As equipes são salvas neste navegador.</div>
+<div class="builder-create card">
+<h3>Montar nova equipe</h3>
+<p class="meta">Escolha três personagens diferentes da sua coleção e dê um nome para a equipe.</p>
+<form id="team-form">
+<label class="form-label" for="team-name">Nome da equipe</label>
+<input class="field" id="team-name" type="text" maxlength="50" placeholder="Ex.: Time de controle" required>
+<div class="team-slots">
+<div><label class="form-label" for="team-slot-1">Ninja 1</label><select class="field team-select" id="team-slot-1" required></select></div>
+<div><label class="form-label" for="team-slot-2">Ninja 2</label><select class="field team-select" id="team-slot-2" required></select></div>
+<div><label class="form-label" for="team-slot-3">Ninja 3</label><select class="field team-select" id="team-slot-3" required></select></div>
+</div>
+<button class="action-button primary-action" id="save-team-button" type="submit">Salvar equipe</button>
+</form>
+<p id="builder-hint" class="meta" aria-live="polite"></p>
+</div>
+<div class="saved-teams-head"><h3>Minhas equipes salvas</h3><span id="saved-team-count" class="meta">0 equipes</span></div>
+<div id="saved-teams" aria-live="polite"></div>
 </section><section id="coming-soon" class="empty hidden"><div class="empty-mark">✧</div><h3>Módulo em desenvolvimento</h3><p>Esta área será liberada quando sua estrutura e seus dados estiverem prontos.</p></section>
 </main></div><footer class="footer"><span>ARENA HUB · PROJETO INDEPENDENTE</span><span>Dados com fonte e histórico de verificação</span></footer></div><script src="./assets/js/app.js" defer></script></body></html>
