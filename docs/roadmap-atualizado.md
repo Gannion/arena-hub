@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 785 habilidades revisadas manualmente (76,14%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 796 habilidades revisadas manualmente (77,21%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 785 habilidades revisadas manualmente (76,14%), distribuídas por 108/229 variantes.
-- 1.569 efeitos e condições estruturados identificados; 1.493 revisados manualmente e 76 ainda não revisados.
+- 796 habilidades revisadas manualmente (77,21%), distribuídas por 108/229 variantes.
+- 1.575 efeitos e condições estruturados identificados; 1.504 revisados manualmente e 71 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -255,3 +255,8 @@ Foram concluídos os kits de Nohara Rin, Oboro e Omoi (S). A revisão registrou 
 ### Lote de revisão — 03/12/2026 (continuação 32)
 
 Foram concluídos os kits de Orochimaru, Preta Path Pein (S) e Raikage (S). A revisão cobriu a transformação do kit de Orochimaru após a invocação de Manda, o efeito de negação de dano/roubo reativo de chakra de Rinnegan Absorption e a escalada cumulativa de Lightning Release, com aumento simultâneo de custo, dano e redução de dano. A cobertura chegou a 785/1.031 habilidades (76,14%), distribuídas por 178/229 variantes, com 169 variantes completas. A camada contém 1.569 efeitos/condições, dos quais 1.493 revisados manualmente e 76 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 33)
+
+Foram concluídos os kits de Sai (S), Sakon e Samehada Fusion Kisame (S). A análise registrou os três gatilhos independentes de Adaptive Painting; o vínculo persistente de Parasite Demon Technique e a decisão de encerrar o efeito com Rest; e o aumento/redução global de custos de habilidades ofensivas por Water Prison Shark Dance, com exceção do próprio Kisame. A cobertura chegou a 796/1.031 habilidades (77,21%), distribuídas por 180/229 variantes, com 172 variantes completas. A camada contém 1.575 efeitos/condições, dos quais 1.504 revisados manualmente e 71 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
