@@ -1145,13 +1145,41 @@
       "ability_id": "tenten--twin-rising-dragons-1",
       "character_variant_id": "tenten",
       "ability_name": "Twin Rising Dragons",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_and_recast_split_damage",
+          "target": "as specified in official description",
+          "evidence": "Tenten cria diversas armas de seu pergaminho, <Damage>causando 10 de dano<Damage> a todos os inimigos por 2 turnos. Nos próximos 2 turnos, essa habilidade <Improvements>poderá ser usada novamente<Improvements> para <Damage>causar 20 de dano<Damage> a um inimigo e <Damage>10 de dano<Damage> a todos os outros inimigos. Esta habilidade <Invisible>não pode ser counterada<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a todos os inimigos por 2 turnos. Nos 2 turnos seguintes, pode ser reutilizada para causar 20 de dano a um inimigo e 10 a todos os demais. Não pode ser counterada. Cada aplicação de dano pode contribuir para os stacks contabilizados por Twin Rising Dragons Trap."
     },
     {
       "ability_id": "tenten--twin-rising-dragons-trap-2",
       "character_variant_id": "tenten",
       "ability_name": "Twin Rising Dragons Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_damage_per_hit_stack_conversion_and_stack_consumption",
+          "target": "as specified in official description",
+          "evidence": "Tenten usa múltiplos projéteis em todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles <Improvements>e 5 de dano adicional<Improvements> para <Invisible>cada vez<Invisible> que eles <Damage>receberam dano<Damage> de <SkillName>'Twin Rising Dragons'<SkillName>, <Effects>removendo<Effects> todos os <Invisible>stacks<Invisible> depois. Esta habilidade <Classes>não pode ser counterada<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a todos os inimigos, mais 5 por cada vez que cada alvo recebeu dano de Twin Rising Dragons. Depois remove todos os stacks. Não pode ser counterada. É o finalizador que converte os acertos prévios de Twin Rising Dragons em dano adicional."
     },
     {
       "ability_id": "tenten--twin-rising-dragons-full-release-3",
@@ -1159,22 +1187,39 @@
       "ability_name": "Twin Rising Dragons Full Release",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ano adicional<Improvements>, e <SkillName>'Twin Rising Dragons Trap'<SkillName> também irá <Effects>atordoar<Effects> todas as habilidades <Classes>Physical e Chakra<Classes> por 1 turno. Essa habilidade <Inv",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical e Chakra<Classes> por 1 turno",
-          "conditional": false
+          "type": "non_mental_skill_immunity_and_three_use_named_skill_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Tenten se torna <Defense>invulnerável a habilidades não-mentais<Defense> por 1 turno e <Improvements>aprimora suas habilidades<Improvements> pelas <Classes>próximas 3 vezes<Classes> que forem usadas. <SkillName>'Twin Rising Dragons'<SkillName> irá <Improvements>causar 5 de dano adicional<Improvements>, e <SkillName>'Twin Rising Dragons Trap'<SkillName> também irá <Effects>atordoar<Effects> todas as habilidades <Classes>Physical e Chakra<Classes> por 1 turno. Essa habilidade <Invisible>não acumula<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Tenten fica invulnerável a habilidades não-Mentais por 1 turno e aprimora suas habilidades pelas próximas 3 utilizações. Twin Rising Dragons causa +5 dano; Twin Rising Dragons Trap atordoa habilidades Physical e Chakra por 1 turno. Não acumula."
     },
     {
       "ability_id": "tenten--spiked-boulder-shield-4",
       "character_variant_id": "tenten",
       "ability_name": "Spiked Boulder Shield",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Tenten <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Tenten por 1 turno."
     },
     {
       "ability_id": "hyuuga-neji--neji-gentle-fist-1",
@@ -1609,7 +1654,21 @@
       "ability_id": "temari--cutting-whirlwind-1",
       "character_variant_id": "temari",
       "ability_name": "Cutting Whirlwind",
-      "effects": []
+      "effects": [
+        {
+          "type": "split_target_piercing_damage_and_self_non_mental_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "Temari cria um vento cortante afiado, <Damage>causando 20 de dano perfurante<Damage> a um inimigo e 10 <Damage>de dano perfurante<Damage> a todos os outros inimigos. Por 1 turno, Temari se tornará <Defense>invulnerável<Defense> a <Classes>habilidades não-Mental<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante ao alvo principal e 10 perfurante a todos os outros inimigos. Por 1 turno, Temari fica invulnerável a habilidades não-Mental."
     },
     {
       "ability_id": "temari--summoning-quick-beheading-dance-2",
@@ -1617,26 +1676,59 @@
       "ability_name": "Summoning Quick Beheading Dance",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "enemy",
-          "evidence": "inimigos. Se usada um turno após <SkillName>'Cutting Whirlwind'<SkillName>, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "area_damage_and_conditional_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Temari invoca a doninha do vento Kamatari no campo de batalha, <Damage>causando 35 de dano<Damage> a todos os inimigos. Se usada um turno após <SkillName>'Cutting Whirlwind'<SkillName>, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano a todos os inimigos. Se usada um turno após Cutting Whirlwind, custa 1 chakra aleatório a menos."
     },
     {
       "ability_id": "temari--dust-wind-3",
       "character_variant_id": "temari",
       "ability_name": "Dust Wind",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_invulnerability_and_conditional_enemy_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Temari levanta poeira, tornando sua equipe <Defense>invulnerável<Defense> por 1 turno. Se alvejável, todos os inimigos irão <Effects>causar 20 a menos de dano não-affliction<Effects> por 1 turno. Se usada um turno após <SkillName>'Cutting Whirlwind'<SkillName>, essa habilidade <Improvements>irá reduzir dano por 2 turnos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a toda a equipe por 1 turno. Se Temari puder ser alvo, todos os inimigos causam 20 menos dano não-affliction por 1 turno. Se usada um turno após Cutting Whirlwind, a redução de dano dura 2 turnos. É proteção de equipe com efeito ofensivo condicionado à possibilidade de Temari ser alvo."
     },
     {
       "ability_id": "temari--fan-defence-technique-4",
       "character_variant_id": "temari",
       "ability_name": "Fan Defence Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Temari <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Temari por 1 turno."
     },
     {
       "ability_id": "tsuchi-kin--illusion-bell-needles-1",
@@ -2882,7 +2974,21 @@
       "ability_id": "tayuya--summoning-doki-1",
       "character_variant_id": "tayuya",
       "ability_name": "Summoning: Doki",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_damage_over_time_self_damage_reduction_and_named_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Tayuya invoca os Demônios Doki. Os Demônios Doki irão <Damage>causar 15 de dano perfurante<Damage> a todos os inimigos por 2 turnos. Nos próximos 2 turnos, Tayuya terá <Defense>10 pontos de redução de dano<Defense>. Por 1 turno, <SkillName>'Doki Ghosts'<SkillName> será <Improvements>aprimorada<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca os Demônios Doki, que causam 15 de dano perfurante a todos os inimigos por 2 turnos. Tayuya recebe 10 de redução de dano pelos próximos 2 turnos e Doki Ghosts fica aprimorada por 1 turno. Prepara a habilidade de dano affliction e seus efeitos adicionais."
     },
     {
       "ability_id": "tayuya--doki-ghosts-2",
@@ -2890,24 +2996,19 @@
       "ability_name": "Doki Ghosts",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "a um turno após <SkillName>'Demonic Flute Illusion'<SkillName>, essa habilidade também irá <Effects>atordoar completamente<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade também irá <Effects>atordoar completamente<Effects> por",
-          "conditional": false
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "m turno após <SkillName>'Summoning: Doki'<SkillName>, essa habilidade também irá <Effects>remover 1 chakra aleatório<Effects>. Se usada um turno após <SkillName>'Demonic Flute",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "affliction_damage_and_two_conditional_effects",
+          "target": "as specified in official description",
+          "evidence": "Os fantasmas Doki <Damage>causam 15 de dano affliction<Damage> a um inimigo. Se usada um turno após <SkillName>'Summoning: Doki'<SkillName>, essa habilidade também irá <Effects>remover 1 chakra aleatório<Effects>. Se usada um turno após <SkillName>'Demonic Flute Illusion'<SkillName>, essa habilidade também irá <Effects>atordoar completamente<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction a um inimigo. Se usada um turno após Summoning: Doki, remove 1 chakra aleatório; se usada um turno após Demonic Flute Illusion, atordoa completamente por 1 turno. Os dois bônus dependem de preparações diferentes."
     },
     {
       "ability_id": "tayuya--demonic-flute-illusion-3",
@@ -2915,22 +3016,39 @@
       "ability_name": "Demonic Flute Illusion",
       "effects": [
         {
-          "type": "stun",
-          "target": "all_enemies",
-          "evidence": "Tocando uma melodia de genjutsu em sua flauta, Tayuya <Effects>atordoa<Effects> as <Classes>habilidades Physical e Chakra<Classes> de todos os inimigos por 1 turno. No pr",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades Physical e Chakra<Classes> de todos os inimigos por 1 t",
-          "conditional": false
+          "type": "uncounterable_area_physical_chakra_stun_and_named_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Tocando uma melodia de genjutsu em sua flauta, Tayuya <Effects>atordoa<Effects> as <Classes>habilidades Physical e Chakra<Classes> de todos os inimigos por 1 turno. No próximo turno, <SkillName>'Doki Ghosts'<SkillName> será <Improvements>aprimorada<Improvements>. Essa habilidade <Invisible>não pode ser counterada<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades Physical e Chakra de todos os inimigos por 1 turno e prepara Doki Ghosts para ficar aprimorada no turno seguinte. Não pode ser counterada. É a preparação que concede o atordoamento completo à habilidade nomeada."
     },
     {
       "ability_id": "tayuya--tayuya-insight-4",
       "character_variant_id": "tayuya",
       "ability_name": "Tayuya Insight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Tayuya <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequências e stacks estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Tayuya por 1 turno."
     },
     {
       "ability_id": "kimimaro--dance-of-the-camellia-1",
@@ -26283,9 +26401,21 @@
       "susanoo-itachi-s--susanoo-activation-1",
       "susanoo-itachi-s--totsuka-sword-2",
       "susanoo-itachi-s--yata-mirror-3",
-      "susanoo-itachi-s--susanoo-defense-4"
+      "susanoo-itachi-s--susanoo-defense-4",
+      "tayuya--summoning-doki-1",
+      "tayuya--doki-ghosts-2",
+      "tayuya--demonic-flute-illusion-3",
+      "tayuya--tayuya-insight-4",
+      "temari--cutting-whirlwind-1",
+      "temari--summoning-quick-beheading-dance-2",
+      "temari--dust-wind-3",
+      "temari--fan-defence-technique-4",
+      "tenten--twin-rising-dragons-1",
+      "tenten--twin-rising-dragons-trap-2",
+      "tenten--twin-rising-dragons-full-release-3",
+      "tenten--spiked-boulder-shield-4"
     ],
-    "reviewed_count": 906,
+    "reviewed_count": 918,
     "reviewed_at": "2026-12-03"
   }
 }
