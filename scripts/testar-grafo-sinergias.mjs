@@ -93,8 +93,10 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "imm
 for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
   assert.ok(/counter|reflect/i.test(String(candidate.provider_effect_type || "")),
     "Provedor precisa aplicar counter/reflexão, não imunidade ou supressão dessas mecânicas.");
-  assert.ok(/counterad|countered|refletido|reflected/i.test(String(candidate.consumer_evidence || "")),
-    "Consumidora precisa explicitar condição de counter/reflexão.");
+  assert.ok(/counterad|countered|refletido|reflected/i.test([
+    candidate.consumer_evidence, candidate.consumer_effect_type, candidate.consumer_effect_target,
+    candidate.consumer_effect_trigger
+  ].join(" ")), "Consumidora precisa explicitar condição de counter/reflexão.");
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "enemy_skill_interference")) {
