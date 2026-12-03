@@ -18,7 +18,7 @@ const interpretationById = new Map(interpretations.map((item) => [item.ability_i
 const characterIds = new Set(characters.map((item) => item.id));
 
 assert.equal(enemyDisruptionUtilities.schema_version, 1, "Índice de disrupção inimiga precisa declarar schema version.");
-assert.equal(enemyDisruptionUtilities.providers.length, 25, "Índice deve manter os 25 provedores/operações de disrupção revisados.");
+assert.equal(enemyDisruptionUtilities.providers.length, 27, "Índice deve manter os 27 provedores/operações de disrupção revisados.");
 for (const utility of enemyDisruptionUtilities.providers) {
   const ability = abilityById.get(utility.ability_id);
   const interpretation = interpretationById.get(utility.ability_id);
@@ -48,6 +48,21 @@ assert.ok(enemyDisruptionUtilities.providers.some((item) =>
   item.ability_id === "edo-tensei-itachi-s--izanami-7" &&
   item.operation === "countered_ability_cooldown_penalty"),
   "Izanami aumenta o cooldown apenas da habilidade que foi counterada com sucesso.");
+assert.ok(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "yamanaka-fu-s--mind-puppet-switch-3" &&
+  item.operation === "enemy_ability_replacement" &&
+  item.target_scope === "attacking_enemy_after_counter"),
+  "Mind Puppet Switch é substituição real das habilidades do inimigo counterado, não troca interna do kit.");
+assert.ok(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "jiraiya-s--toad-oil-projectile-1" &&
+  item.operation === "conditional_enemy_skill_termination" &&
+  item.target_scope === "marked_enemies_action_and_control"),
+  "Toad Oil Projectile encerra Action/Control do inimigo marcado por Wild Lion Mane; não é término do próprio efeito.");
+assert.equal(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "umino-iruka--sealed-bombs-square-formation-3" ||
+  item.ability_id === "shukaku-gaara--constricting-sand-prison-2"),
+  false,
+  "Encerrar a própria armadilha/prisão após ação ou counter do inimigo não é cancelamento da habilidade inimiga.");
 assert.equal(removalUtilities.schema_version, 1, "Índice de utilitários de remoção precisa declarar schema version.");
 assert.equal(removalUtilities.providers.length, 13, "Índice deve manter os 13 provedores de limpeza/remoção revisados.");
 assert.equal(removalUtilities.providers.filter((item) => item.utility_type.startsWith("ally_")).length, 8,
