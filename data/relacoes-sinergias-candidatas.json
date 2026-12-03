@@ -37,14 +37,14 @@
     "character_variants": 229,
     "abilities": 1031,
     "reviewed_interpretations": 1031,
-    "candidate_relations": 4100,
+    "candidate_relations": 4093,
     "consumer_variants_with_candidates": 117,
     "relation_counts": {
       "damage_amplification": 286,
       "cooldown_support": 377,
       "protection_window": 1825,
       "resource_support": 66,
-      "immunity_support": 25,
+      "immunity_support": 18,
       "cleanse_support": 0,
       "setup_payoff_stun": 1201,
       "defense_window_followup": 96,
@@ -104319,34 +104319,6 @@
       "id": "candidate-003873",
       "consumer_character_variant_id": "edo-tensei-yota-s",
       "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
-      "provider_character_variant_id": "baki",
-      "provider_ability_id": "baki--flak-jacket-3",
-      "relation": "immunity_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "adicional",
-      "consumer_effect_type": "conditional_stack_gain",
-      "consumer_effect_target": "self",
-      "consumer_effect_trigger": "Yota ser atordoado",
-      "consumer_effect_duration": null,
-      "provider_evidence": "Durante esse tempo, o personagem irá <Defense>ignorar todos os efeitos nocivos, exceto dano<Defense>, até que essa <Effects>defesa seja destruída<Effects>.",
-      "provider_effect_type": "harmful_effect_immunity",
-      "provider_effect_target": "self_or_ally",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": "até defesa destruída ou fim dos 4 turnos",
-      "provider_effect_limitations": [
-        "O personagem continua sujeito a dano; não é invulnerabilidade."
-      ],
-      "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-      "caveats": [
-        "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
-      ]
-    },
-    {
-      "id": "candidate-003874",
-      "consumer_character_variant_id": "edo-tensei-yota-s",
-      "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "provider_character_variant_id": "hatake-kakashi-s",
       "provider_ability_id": "hatake-kakashi-s--team-tactics-3",
       "relation": "cooldown_support",
@@ -104372,61 +104344,7 @@
       ]
     },
     {
-      "id": "candidate-003875",
-      "consumer_character_variant_id": "edo-tensei-yota-s",
-      "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
-      "provider_character_variant_id": "dodai-s",
-      "provider_ability_id": "dodai-s--rubber-wall-1",
-      "relation": "immunity_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "adicional",
-      "consumer_effect_type": "conditional_stack_gain",
-      "consumer_effect_target": "self",
-      "consumer_effect_trigger": "Yota ser atordoado",
-      "consumer_effect_duration": null,
-      "provider_evidence": "ignorarão efeitos atordoantes",
-      "provider_effect_type": "stun_immunity",
-      "provider_effect_target": "self and allies",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Imunidade a stun por 3 turnos."
-      ],
-      "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-      "caveats": [
-        "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
-      ]
-    },
-    {
-      "id": "candidate-003876",
-      "consumer_character_variant_id": "edo-tensei-yota-s",
-      "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
-      "provider_character_variant_id": "animal-path-pein-s",
-      "provider_ability_id": "animal-path-pein-s--invisible-chameleon-3",
-      "relation": "immunity_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "adicional",
-      "consumer_effect_type": "conditional_stack_gain",
-      "consumer_effect_target": "self",
-      "consumer_effect_trigger": "Yota ser atordoado",
-      "consumer_effect_duration": null,
-      "provider_evidence": "Por 4 turnos, esse aliado irá ignorar efeitos de atordoamento",
-      "provider_effect_type": "stun_immunity",
-      "provider_effect_target": "self_or_ally",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": "4 turnos",
-      "provider_effect_limitations": [],
-      "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-      "caveats": [
-        "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
-      ]
-    },
-    {
-      "id": "candidate-003877",
+      "id": "candidate-003874",
       "consumer_character_variant_id": "edo-tensei-yota-s",
       "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
@@ -104452,89 +104370,7 @@
       ]
     },
     {
-      "id": "candidate-003878",
-      "consumer_character_variant_id": "edo-tensei-yota-s",
-      "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
-      "provider_character_variant_id": "shinobi-alliance-ino-s",
-      "provider_ability_id": "shinobi-alliance-ino-s--mind-clone-switch-3",
-      "relation": "immunity_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "adicional",
-      "consumer_effect_type": "conditional_stack_gain",
-      "consumer_effect_target": "self",
-      "consumer_effect_trigger": "Yota ser atordoado",
-      "consumer_effect_duration": null,
-      "provider_evidence": "Ino entra na mente de seus dois aliados, fazendo com que seus corpos continuem lutando independentemente de sua condição. Por 3 turnos, ambos os aliados de Ino ignorarão todos os efeitos ofensivas, exceto dano e alterações no custo de chakra. Esta habilidade é invisível e terminará se Ino morrer.",
-      "provider_effect_type": "invisible_two_ally_offensive_effect_immunity_with_exceptions",
-      "provider_effect_target": "ally",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
-      ],
-      "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-      "caveats": [
-        "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
-      ]
-    },
-    {
-      "id": "candidate-003879",
-      "consumer_character_variant_id": "edo-tensei-yota-s",
-      "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
-      "provider_character_variant_id": "edo-tensei-muu-s",
-      "provider_ability_id": "edo-tensei-muu-s--chameleon-covering-3",
-      "relation": "immunity_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "adicional",
-      "consumer_effect_type": "conditional_stack_gain",
-      "consumer_effect_target": "self",
-      "consumer_effect_trigger": "Yota ser atordoado",
-      "consumer_effect_duration": null,
-      "provider_evidence": "ET Muu faz com que ele mesmo ou um aliado <Defense>ignore todos os efeitos ofensivos exceto dano<Defense> por 1 turno. Se o personagem protegido receber uma nova habilidade <Classes>ofensiva<Classes>, <SkillName>'Atomic Detachment'<SkillName> <Improvements>custará 2 chakras aleatórios<Improvements> por 1 turno. <Invisible>Esta habilidade é invisível<Invisible>.",
-      "provider_effect_type": "invisible_offensive_effect_immunity_and_conditional_atomic_detachment_cost",
-      "provider_effect_target": "self_and_allies",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; condições e interações estão discriminadas em review_notes."
-      ],
-      "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-      "caveats": [
-        "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
-      ]
-    },
-    {
-      "id": "candidate-003880",
-      "consumer_character_variant_id": "edo-tensei-yota-s",
-      "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
-      "provider_character_variant_id": "et-nidaime-mizukage-s",
-      "provider_ability_id": "et-nidaime-mizukage-s--steam-imp-3",
-      "relation": "immunity_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "adicional",
-      "consumer_effect_type": "conditional_stack_gain",
-      "consumer_effect_target": "self",
-      "consumer_effect_trigger": "Yota ser atordoado",
-      "consumer_effect_duration": null,
-      "provider_evidence": "atordoamento",
-      "provider_effect_type": "stun_immunity",
-      "provider_effect_target": "self_and_allies",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": "1 turno",
-      "provider_effect_limitations": [],
-      "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-      "caveats": [
-        "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
-      ]
-    },
-    {
-      "id": "candidate-003881",
+      "id": "candidate-003875",
       "consumer_character_variant_id": "edo-tensei-yota-s",
       "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -104562,35 +104398,7 @@
       ]
     },
     {
-      "id": "candidate-003882",
-      "consumer_character_variant_id": "edo-tensei-yota-s",
-      "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
-      "provider_character_variant_id": "young-kushina",
-      "provider_ability_id": "young-kushina--red-hot-habanero-1",
-      "relation": "immunity_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "adicional",
-      "consumer_effect_type": "conditional_stack_gain",
-      "consumer_effect_target": "self",
-      "consumer_effect_trigger": "Yota ser atordoado",
-      "consumer_effect_duration": null,
-      "provider_evidence": "Kushina usa sua força para proteger um aliado. Nos próximos 3 turnos, se Kushina usar 'Fierce Punch' ou 'Dropping Kick', o aliado protegido irá curar 15 de vida. Durante esse tempo, ela irá ignorar efeitos atordoantes.",
-      "provider_effect_type": "ally_heal_triggered_by_named_skills_and_stun_immunity",
-      "provider_effect_target": "ally",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
-      ],
-      "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-      "caveats": [
-        "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
-      ]
-    },
-    {
-      "id": "candidate-003883",
+      "id": "candidate-003876",
       "consumer_character_variant_id": "edo-tensei-jiroubou-s",
       "consumer_ability_id": "edo-tensei-jiroubou-s--flying-strike-1",
       "provider_character_variant_id": "tsuchi-kin",
@@ -104618,7 +104426,7 @@
       ]
     },
     {
-      "id": "candidate-003884",
+      "id": "candidate-003877",
       "consumer_character_variant_id": "edo-tensei-jiroubou-s",
       "consumer_ability_id": "edo-tensei-jiroubou-s--flying-strike-1",
       "provider_character_variant_id": "yuhi-kurenai",
@@ -104646,7 +104454,7 @@
       ]
     },
     {
-      "id": "candidate-003885",
+      "id": "candidate-003878",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-gold-kunai-2",
       "provider_character_variant_id": "yuhi-kurenai",
@@ -104674,7 +104482,7 @@
       ]
     },
     {
-      "id": "candidate-003886",
+      "id": "candidate-003879",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-gold-kunai-2",
       "provider_character_variant_id": "hatake-kakashi-s",
@@ -104702,7 +104510,7 @@
       ]
     },
     {
-      "id": "candidate-003887",
+      "id": "candidate-003880",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-gold-kunai-2",
       "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
@@ -104728,7 +104536,7 @@
       ]
     },
     {
-      "id": "candidate-003888",
+      "id": "candidate-003881",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-gold-kunai-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -104756,7 +104564,7 @@
       ]
     },
     {
-      "id": "candidate-003889",
+      "id": "candidate-003882",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-golden-arrow-5",
       "provider_character_variant_id": "yuhi-kurenai",
@@ -104784,7 +104592,7 @@
       ]
     },
     {
-      "id": "candidate-003890",
+      "id": "candidate-003883",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-golden-arrow-5",
       "provider_character_variant_id": "hatake-kakashi-s",
@@ -104812,7 +104620,7 @@
       ]
     },
     {
-      "id": "candidate-003891",
+      "id": "candidate-003884",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-golden-arrow-5",
       "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
@@ -104838,7 +104646,7 @@
       ]
     },
     {
-      "id": "candidate-003892",
+      "id": "candidate-003885",
       "consumer_character_variant_id": "edo-tensei-kidoumaru-s",
       "consumer_ability_id": "edo-tensei-kidoumaru-s--sticky-golden-arrow-5",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -104847,6 +104655,200 @@
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
       "consumer_evidence": "Usando a Sticky Golden Arrow, Kidoumaru <Effects>destrói toda a<Effects> <Defense>defesa destrutível<Defense> de um inimigo e <Damage>causa 25 de dano perfurante<Damage> a ele, <Effects>consumindo todos os<Effects> <SkillName>'Web Stacks'<SkillName> que ele tiver para <Improvements>causar 10 de dano adicional por stack<Improvements>.",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Kabuto <Effects>iguala a vida<Effects> dele e a de um aliado. Depois disso, esse aliado <Defense>cura 15 de vida<Defense> e tem seus <Effects>cooldowns ativos reduzidos em 1 turno<Effects>. Por 3 turnos, essa habilidade será <Effects>substituída<Effects> por <SkillName>'White Snake Bite'<SkillName>.",
+      "provider_effect_type": "ally_life_equalization_healing_cooldown_reduction_and_skill_replacement",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
+      "caveats": [
+        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
+        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
+      ]
+    },
+    {
+      "id": "candidate-003886",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--bone-rush-1",
+      "provider_character_variant_id": "tsuchi-kin",
+      "provider_ability_id": "tsuchi-kin--unnerving-bells-3",
+      "relation": "damage_amplification",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "25 de dano",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Um inimigo <Effects>perde 1 chakra aleatório<Effects>. Se usado um turno após <SkillName>'Illusion Bell Needles'<SkillName>, esse inimigo irá <Improvements>receber 5 de dano não-affliction adicional<Improvements> de <Classes>habilidades Melee<Classes> permanentemente.",
+      "provider_effect_type": "random_chakra_removal_and_conditional_permanent_melee_damage_vulnerability",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+      ],
+      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
+      "caveats": [
+        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
+        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
+      ]
+    },
+    {
+      "id": "candidate-003887",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--bone-rush-1",
+      "provider_character_variant_id": "yuhi-kurenai",
+      "provider_ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
+      "relation": "damage_amplification",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "25 de dano",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, a primeira habilidade <Classes>physical ou chakra<Classes> usada <Invisible>nela<Invisible> ou em um <Invisible>aliado<Invisible> será <Defense>counterada<Defense>. Se bem-sucedida, então, por 2 turnos, o inimigo <Defense>counterado<Defense> terá as habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Effects> e irá <Improvements>receber o dobro de dano<Improvements> de habilidades <Classes>mental<Classes>.",
+      "provider_effect_type": "conditional_counter_stun_and_mental_damage_amplification",
+      "provider_effect_target": "mixed",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ],
+      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
+      "caveats": [
+        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
+        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
+      ]
+    },
+    {
+      "id": "candidate-003888",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
+      "provider_character_variant_id": "tsuchi-kin",
+      "provider_ability_id": "tsuchi-kin--unnerving-bells-3",
+      "relation": "damage_amplification",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "15 de dano perfurante",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Um inimigo <Effects>perde 1 chakra aleatório<Effects>. Se usado um turno após <SkillName>'Illusion Bell Needles'<SkillName>, esse inimigo irá <Improvements>receber 5 de dano não-affliction adicional<Improvements> de <Classes>habilidades Melee<Classes> permanentemente.",
+      "provider_effect_type": "random_chakra_removal_and_conditional_permanent_melee_damage_vulnerability",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+      ],
+      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
+      "caveats": [
+        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
+        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
+      ]
+    },
+    {
+      "id": "candidate-003889",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
+      "provider_character_variant_id": "yuhi-kurenai",
+      "provider_ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
+      "relation": "damage_amplification",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "15 de dano perfurante",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, a primeira habilidade <Classes>physical ou chakra<Classes> usada <Invisible>nela<Invisible> ou em um <Invisible>aliado<Invisible> será <Defense>counterada<Defense>. Se bem-sucedida, então, por 2 turnos, o inimigo <Defense>counterado<Defense> terá as habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Effects> e irá <Improvements>receber o dobro de dano<Improvements> de habilidades <Classes>mental<Classes>.",
+      "provider_effect_type": "conditional_counter_stun_and_mental_damage_amplification",
+      "provider_effect_target": "mixed",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ],
+      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
+      "caveats": [
+        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
+        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
+      ]
+    },
+    {
+      "id": "candidate-003890",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
+      "provider_character_variant_id": "hatake-kakashi-s",
+      "provider_ability_id": "hatake-kakashi-s--team-tactics-3",
+      "relation": "cooldown_support",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Kimimaro libera fragmentos ósseos afiados contra todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles e <Effects>ganhando 1 stack<Effects> de <SkillName>'Bone Spikes'<SkillName>. Essa habilidade irá <Improvements>causar 5 de dano adicional a cada 3 stacks<Improvements> de <SkillName>'Bone Spikes'<SkillName>.",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 3 turnos, <Defense>os aliados de Kakashi<Defense> terão o <Classes>cooldown<Classes> de <Classes>suas habilidades<Classes> <Improvements>reduzido em 1<Improvements> por 3 turnos. Nos próximos 3 turnos, <SkillName>'Kakashi Kamui'<SkillName> será <Improvements>aprimorada<Improvements> e irá <Invisible>custar 1 bloodline e 1 random chakra<Invisible>.",
+      "provider_effect_type": "team_cooldown_reduction_and_kamui_upgrade",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
+      "caveats": [
+        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
+        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
+      ]
+    },
+    {
+      "id": "candidate-003891",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
+      "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
+      "provider_ability_id": "shinobi-alliance-shikamaru-s--ally-shadow-control-3",
+      "relation": "cooldown_support",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Kimimaro libera fragmentos ósseos afiados contra todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles e <Effects>ganhando 1 stack<Effects> de <SkillName>'Bone Spikes'<SkillName>. Essa habilidade irá <Improvements>causar 5 de dano adicional a cada 3 stacks<Improvements> de <SkillName>'Bone Spikes'<SkillName>.",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "1 turno a menos de recarga",
+      "provider_effect_type": "cooldown_reduction",
+      "provider_effect_target": "ally_abilities",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": "3 turnos",
+      "provider_effect_limitations": [],
+      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
+      "caveats": [
+        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
+        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
+      ]
+    },
+    {
+      "id": "candidate-003892",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
+      "relation": "cooldown_support",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Kimimaro libera fragmentos ósseos afiados contra todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles e <Effects>ganhando 1 stack<Effects> de <SkillName>'Bone Spikes'<SkillName>. Essa habilidade irá <Improvements>causar 5 de dano adicional a cada 3 stacks<Improvements> de <SkillName>'Bone Spikes'<SkillName>.",
       "consumer_effect_type": null,
       "consumer_effect_target": null,
       "consumer_effect_trigger": null,
@@ -104868,13 +104870,13 @@
     {
       "id": "candidate-003893",
       "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--bone-rush-1",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
       "provider_character_variant_id": "tsuchi-kin",
       "provider_ability_id": "tsuchi-kin--unnerving-bells-3",
       "relation": "damage_amplification",
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "25 de dano",
+      "consumer_evidence": "50 de dano perfurante",
       "consumer_effect_type": null,
       "consumer_effect_target": null,
       "consumer_effect_trigger": null,
@@ -104896,13 +104898,13 @@
     {
       "id": "candidate-003894",
       "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--bone-rush-1",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
       "provider_character_variant_id": "yuhi-kurenai",
       "provider_ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
       "relation": "damage_amplification",
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "25 de dano",
+      "consumer_evidence": "50 de dano perfurante",
       "consumer_effect_type": null,
       "consumer_effect_target": null,
       "consumer_effect_trigger": null,
@@ -104924,69 +104926,13 @@
     {
       "id": "candidate-003895",
       "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
-      "provider_character_variant_id": "tsuchi-kin",
-      "provider_ability_id": "tsuchi-kin--unnerving-bells-3",
-      "relation": "damage_amplification",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "15 de dano perfurante",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Um inimigo <Effects>perde 1 chakra aleatório<Effects>. Se usado um turno após <SkillName>'Illusion Bell Needles'<SkillName>, esse inimigo irá <Improvements>receber 5 de dano não-affliction adicional<Improvements> de <Classes>habilidades Melee<Classes> permanentemente.",
-      "provider_effect_type": "random_chakra_removal_and_conditional_permanent_melee_damage_vulnerability",
-      "provider_effect_target": "enemy",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
-      ],
-      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
-      "caveats": [
-        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
-        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
-      ]
-    },
-    {
-      "id": "candidate-003896",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
-      "provider_character_variant_id": "yuhi-kurenai",
-      "provider_ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
-      "relation": "damage_amplification",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "15 de dano perfurante",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Por 1 turno, a primeira habilidade <Classes>physical ou chakra<Classes> usada <Invisible>nela<Invisible> ou em um <Invisible>aliado<Invisible> será <Defense>counterada<Defense>. Se bem-sucedida, então, por 2 turnos, o inimigo <Defense>counterado<Defense> terá as habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Effects> e irá <Improvements>receber o dobro de dano<Improvements> de habilidades <Classes>mental<Classes>.",
-      "provider_effect_type": "conditional_counter_stun_and_mental_damage_amplification",
-      "provider_effect_target": "mixed",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
-      ],
-      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
-      "caveats": [
-        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
-        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
-      ]
-    },
-    {
-      "id": "candidate-003897",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
       "provider_character_variant_id": "hatake-kakashi-s",
       "provider_ability_id": "hatake-kakashi-s--team-tactics-3",
       "relation": "cooldown_support",
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "Kimimaro libera fragmentos ósseos afiados contra todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles e <Effects>ganhando 1 stack<Effects> de <SkillName>'Bone Spikes'<SkillName>. Essa habilidade irá <Improvements>causar 5 de dano adicional a cada 3 stacks<Improvements> de <SkillName>'Bone Spikes'<SkillName>.",
+      "consumer_evidence": "Kimimaro empala seus oponentes, <Damage>causando 50 de dano perfurante<Damage> a um inimigo e <Damage>15 de dano perfurante<Damage> a todos os outros inimigos. Essa habilidade <Invisible>não pode ser counterada<Invisible> e requer pelo menos <Effects>5 stacks<Effects> de <SkillName>'Bone Spikes'<SkillName> para ser usada.",
       "consumer_effect_type": null,
       "consumer_effect_target": null,
       "consumer_effect_trigger": null,
@@ -104998,6 +104944,60 @@
       "provider_effect_duration": null,
       "provider_effect_limitations": [
         "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
+      "caveats": [
+        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
+        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
+      ]
+    },
+    {
+      "id": "candidate-003896",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
+      "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
+      "provider_ability_id": "shinobi-alliance-shikamaru-s--ally-shadow-control-3",
+      "relation": "cooldown_support",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Kimimaro empala seus oponentes, <Damage>causando 50 de dano perfurante<Damage> a um inimigo e <Damage>15 de dano perfurante<Damage> a todos os outros inimigos. Essa habilidade <Invisible>não pode ser counterada<Invisible> e requer pelo menos <Effects>5 stacks<Effects> de <SkillName>'Bone Spikes'<SkillName> para ser usada.",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "1 turno a menos de recarga",
+      "provider_effect_type": "cooldown_reduction",
+      "provider_effect_target": "ally_abilities",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": "3 turnos",
+      "provider_effect_limitations": [],
+      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
+      "caveats": [
+        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
+        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
+      ]
+    },
+    {
+      "id": "candidate-003897",
+      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
+      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
+      "relation": "cooldown_support",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Kimimaro empala seus oponentes, <Damage>causando 50 de dano perfurante<Damage> a um inimigo e <Damage>15 de dano perfurante<Damage> a todos os outros inimigos. Essa habilidade <Invisible>não pode ser counterada<Invisible> e requer pelo menos <Effects>5 stacks<Effects> de <SkillName>'Bone Spikes'<SkillName> para ser usada.",
+      "consumer_effect_type": null,
+      "consumer_effect_target": null,
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Kabuto <Effects>iguala a vida<Effects> dele e a de um aliado. Depois disso, esse aliado <Defense>cura 15 de vida<Defense> e tem seus <Effects>cooldowns ativos reduzidos em 1 turno<Effects>. Por 3 turnos, essa habilidade será <Effects>substituída<Effects> por <SkillName>'White Snake Bite'<SkillName>.",
+      "provider_effect_type": "ally_life_equalization_healing_cooldown_reduction_and_skill_replacement",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
       ],
       "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
       "caveats": [
@@ -105007,198 +105007,6 @@
     },
     {
       "id": "candidate-003898",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
-      "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
-      "provider_ability_id": "shinobi-alliance-shikamaru-s--ally-shadow-control-3",
-      "relation": "cooldown_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "Kimimaro libera fragmentos ósseos afiados contra todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles e <Effects>ganhando 1 stack<Effects> de <SkillName>'Bone Spikes'<SkillName>. Essa habilidade irá <Improvements>causar 5 de dano adicional a cada 3 stacks<Improvements> de <SkillName>'Bone Spikes'<SkillName>.",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "1 turno a menos de recarga",
-      "provider_effect_type": "cooldown_reduction",
-      "provider_effect_target": "ally_abilities",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": "3 turnos",
-      "provider_effect_limitations": [],
-      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
-      "caveats": [
-        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
-        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
-      ]
-    },
-    {
-      "id": "candidate-003899",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
-      "provider_character_variant_id": "sennin-kabuto-s",
-      "provider_ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
-      "relation": "cooldown_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "Kimimaro libera fragmentos ósseos afiados contra todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles e <Effects>ganhando 1 stack<Effects> de <SkillName>'Bone Spikes'<SkillName>. Essa habilidade irá <Improvements>causar 5 de dano adicional a cada 3 stacks<Improvements> de <SkillName>'Bone Spikes'<SkillName>.",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Kabuto <Effects>iguala a vida<Effects> dele e a de um aliado. Depois disso, esse aliado <Defense>cura 15 de vida<Defense> e tem seus <Effects>cooldowns ativos reduzidos em 1 turno<Effects>. Por 3 turnos, essa habilidade será <Effects>substituída<Effects> por <SkillName>'White Snake Bite'<SkillName>.",
-      "provider_effect_type": "ally_life_equalization_healing_cooldown_reduction_and_skill_replacement",
-      "provider_effect_target": "ally",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
-      ],
-      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
-      "caveats": [
-        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
-        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
-      ]
-    },
-    {
-      "id": "candidate-003900",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
-      "provider_character_variant_id": "tsuchi-kin",
-      "provider_ability_id": "tsuchi-kin--unnerving-bells-3",
-      "relation": "damage_amplification",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "50 de dano perfurante",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Um inimigo <Effects>perde 1 chakra aleatório<Effects>. Se usado um turno após <SkillName>'Illusion Bell Needles'<SkillName>, esse inimigo irá <Improvements>receber 5 de dano não-affliction adicional<Improvements> de <Classes>habilidades Melee<Classes> permanentemente.",
-      "provider_effect_type": "random_chakra_removal_and_conditional_permanent_melee_damage_vulnerability",
-      "provider_effect_target": "enemy",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
-      ],
-      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
-      "caveats": [
-        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
-        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
-      ]
-    },
-    {
-      "id": "candidate-003901",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
-      "provider_character_variant_id": "yuhi-kurenai",
-      "provider_ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
-      "relation": "damage_amplification",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "50 de dano perfurante",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Por 1 turno, a primeira habilidade <Classes>physical ou chakra<Classes> usada <Invisible>nela<Invisible> ou em um <Invisible>aliado<Invisible> será <Defense>counterada<Defense>. Se bem-sucedida, então, por 2 turnos, o inimigo <Defense>counterado<Defense> terá as habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Effects> e irá <Improvements>receber o dobro de dano<Improvements> de habilidades <Classes>mental<Classes>.",
-      "provider_effect_type": "conditional_counter_stun_and_mental_damage_amplification",
-      "provider_effect_target": "mixed",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
-      ],
-      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
-      "caveats": [
-        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
-        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano."
-      ]
-    },
-    {
-      "id": "candidate-003902",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
-      "provider_character_variant_id": "hatake-kakashi-s",
-      "provider_ability_id": "hatake-kakashi-s--team-tactics-3",
-      "relation": "cooldown_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "Kimimaro empala seus oponentes, <Damage>causando 50 de dano perfurante<Damage> a um inimigo e <Damage>15 de dano perfurante<Damage> a todos os outros inimigos. Essa habilidade <Invisible>não pode ser counterada<Invisible> e requer pelo menos <Effects>5 stacks<Effects> de <SkillName>'Bone Spikes'<SkillName> para ser usada.",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Por 3 turnos, <Defense>os aliados de Kakashi<Defense> terão o <Classes>cooldown<Classes> de <Classes>suas habilidades<Classes> <Improvements>reduzido em 1<Improvements> por 3 turnos. Nos próximos 3 turnos, <SkillName>'Kakashi Kamui'<SkillName> será <Improvements>aprimorada<Improvements> e irá <Invisible>custar 1 bloodline e 1 random chakra<Invisible>.",
-      "provider_effect_type": "team_cooldown_reduction_and_kamui_upgrade",
-      "provider_effect_target": "ally",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; condições, modos e interações estão discriminados em review_notes."
-      ],
-      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
-      "caveats": [
-        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
-        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
-      ]
-    },
-    {
-      "id": "candidate-003903",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
-      "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
-      "provider_ability_id": "shinobi-alliance-shikamaru-s--ally-shadow-control-3",
-      "relation": "cooldown_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "Kimimaro empala seus oponentes, <Damage>causando 50 de dano perfurante<Damage> a um inimigo e <Damage>15 de dano perfurante<Damage> a todos os outros inimigos. Essa habilidade <Invisible>não pode ser counterada<Invisible> e requer pelo menos <Effects>5 stacks<Effects> de <SkillName>'Bone Spikes'<SkillName> para ser usada.",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "1 turno a menos de recarga",
-      "provider_effect_type": "cooldown_reduction",
-      "provider_effect_target": "ally_abilities",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": "3 turnos",
-      "provider_effect_limitations": [],
-      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
-      "caveats": [
-        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
-        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
-      ]
-    },
-    {
-      "id": "candidate-003904",
-      "consumer_character_variant_id": "edo-tensei-kimimaro-s",
-      "consumer_ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
-      "provider_character_variant_id": "sennin-kabuto-s",
-      "provider_ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
-      "relation": "cooldown_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "Kimimaro empala seus oponentes, <Damage>causando 50 de dano perfurante<Damage> a um inimigo e <Damage>15 de dano perfurante<Damage> a todos os outros inimigos. Essa habilidade <Invisible>não pode ser counterada<Invisible> e requer pelo menos <Effects>5 stacks<Effects> de <SkillName>'Bone Spikes'<SkillName> para ser usada.",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Kabuto <Effects>iguala a vida<Effects> dele e a de um aliado. Depois disso, esse aliado <Defense>cura 15 de vida<Defense> e tem seus <Effects>cooldowns ativos reduzidos em 1 turno<Effects>. Por 3 turnos, essa habilidade será <Effects>substituída<Effects> por <SkillName>'White Snake Bite'<SkillName>.",
-      "provider_effect_type": "ally_life_equalization_healing_cooldown_reduction_and_skill_replacement",
-      "provider_effect_target": "ally",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
-      ],
-      "reason": "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
-      "caveats": [
-        "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
-        "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
-      ]
-    },
-    {
-      "id": "candidate-003905",
       "consumer_character_variant_id": "edo-tensei-kimimaro-s",
       "consumer_ability_id": "edo-tensei-kimimaro-s--bone-spikes-5",
       "provider_character_variant_id": "yuhi-kurenai",
@@ -105226,7 +105034,7 @@
       ]
     },
     {
-      "id": "candidate-003906",
+      "id": "candidate-003899",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uzumaki-naruto",
@@ -105254,7 +105062,7 @@
       ]
     },
     {
-      "id": "candidate-003907",
+      "id": "candidate-003900",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "haruno-sakura",
@@ -105282,7 +105090,7 @@
       ]
     },
     {
-      "id": "candidate-003908",
+      "id": "candidate-003901",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "nara-shikamaru",
@@ -105310,7 +105118,7 @@
       ]
     },
     {
-      "id": "candidate-003909",
+      "id": "candidate-003902",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yamanaka-ino",
@@ -105338,7 +105146,7 @@
       ]
     },
     {
-      "id": "candidate-003910",
+      "id": "candidate-003903",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yamanaka-ino",
@@ -105366,7 +105174,7 @@
       ]
     },
     {
-      "id": "candidate-003911",
+      "id": "candidate-003904",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "gaara-of-the-desert",
@@ -105394,7 +105202,7 @@
       ]
     },
     {
-      "id": "candidate-003912",
+      "id": "candidate-003905",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "tsuchi-kin",
@@ -105422,7 +105230,7 @@
       ]
     },
     {
-      "id": "candidate-003913",
+      "id": "candidate-003906",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kinuta-dosu",
@@ -105450,7 +105258,7 @@
       ]
     },
     {
-      "id": "candidate-003914",
+      "id": "candidate-003907",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "haku",
@@ -105478,7 +105286,7 @@
       ]
     },
     {
-      "id": "candidate-003915",
+      "id": "candidate-003908",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "haku",
@@ -105506,7 +105314,7 @@
       ]
     },
     {
-      "id": "candidate-003916",
+      "id": "candidate-003909",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "young-kakashi",
@@ -105534,7 +105342,7 @@
       ]
     },
     {
-      "id": "candidate-003917",
+      "id": "candidate-003910",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hyuuga-hanabi",
@@ -105562,7 +105370,7 @@
       ]
     },
     {
-      "id": "candidate-003918",
+      "id": "candidate-003911",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "demon-brothers",
@@ -105588,7 +105396,7 @@
       ]
     },
     {
-      "id": "candidate-003919",
+      "id": "candidate-003912",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "momochi-zabuza",
@@ -105616,7 +105424,7 @@
       ]
     },
     {
-      "id": "candidate-003920",
+      "id": "candidate-003913",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "oboro",
@@ -105644,7 +105452,7 @@
       ]
     },
     {
-      "id": "candidate-003921",
+      "id": "candidate-003914",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shiore-orochimaru",
@@ -105672,7 +105480,7 @@
       ]
     },
     {
-      "id": "candidate-003922",
+      "id": "candidate-003915",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "tayuya",
@@ -105700,7 +105508,7 @@
       ]
     },
     {
-      "id": "candidate-003923",
+      "id": "candidate-003916",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kimimaro",
@@ -105728,7 +105536,7 @@
       ]
     },
     {
-      "id": "candidate-003924",
+      "id": "candidate-003917",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "tsurugi-misumi",
@@ -105756,7 +105564,7 @@
       ]
     },
     {
-      "id": "candidate-003925",
+      "id": "candidate-003918",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yakushi-kabuto",
@@ -105784,7 +105592,7 @@
       ]
     },
     {
-      "id": "candidate-003926",
+      "id": "candidate-003919",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hatake-kakashi",
@@ -105812,7 +105620,7 @@
       ]
     },
     {
-      "id": "candidate-003927",
+      "id": "candidate-003920",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yuhi-kurenai",
@@ -105840,7 +105648,7 @@
       ]
     },
     {
-      "id": "candidate-003928",
+      "id": "candidate-003921",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yuhi-kurenai",
@@ -105868,7 +105676,7 @@
       ]
     },
     {
-      "id": "candidate-003929",
+      "id": "candidate-003922",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yuhi-kurenai",
@@ -105896,7 +105704,7 @@
       ]
     },
     {
-      "id": "candidate-003930",
+      "id": "candidate-003923",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "sarutobi-asuma",
@@ -105924,7 +105732,7 @@
       ]
     },
     {
-      "id": "candidate-003931",
+      "id": "candidate-003924",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -105950,7 +105758,7 @@
       ]
     },
     {
-      "id": "candidate-003932",
+      "id": "candidate-003925",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -105976,7 +105784,7 @@
       ]
     },
     {
-      "id": "candidate-003933",
+      "id": "candidate-003926",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "orochimaru",
@@ -106004,7 +105812,7 @@
       ]
     },
     {
-      "id": "candidate-003934",
+      "id": "candidate-003927",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "tsunade",
@@ -106032,7 +105840,7 @@
       ]
     },
     {
-      "id": "candidate-003935",
+      "id": "candidate-003928",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "sandaime-hokage",
@@ -106060,7 +105868,7 @@
       ]
     },
     {
-      "id": "candidate-003936",
+      "id": "candidate-003929",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shodai-hokage",
@@ -106088,7 +105896,7 @@
       ]
     },
     {
-      "id": "candidate-003937",
+      "id": "candidate-003930",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "nidaime-hokage",
@@ -106116,7 +105924,7 @@
       ]
     },
     {
-      "id": "candidate-003938",
+      "id": "candidate-003931",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yondaime-hokage",
@@ -106144,7 +105952,7 @@
       ]
     },
     {
-      "id": "candidate-003939",
+      "id": "candidate-003932",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kyuubi-naruto",
@@ -106172,7 +105980,7 @@
       ]
     },
     {
-      "id": "candidate-003940",
+      "id": "candidate-003933",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "cursed-seal-sasuke",
@@ -106198,7 +106006,7 @@
       ]
     },
     {
-      "id": "candidate-003941",
+      "id": "candidate-003934",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hoshigaki-kisame",
@@ -106226,7 +106034,7 @@
       ]
     },
     {
-      "id": "candidate-003942",
+      "id": "candidate-003935",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hoshigaki-kisame",
@@ -106254,7 +106062,7 @@
       ]
     },
     {
-      "id": "candidate-003943",
+      "id": "candidate-003936",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uchiha-itachi",
@@ -106282,7 +106090,7 @@
       ]
     },
     {
-      "id": "candidate-003944",
+      "id": "candidate-003937",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uzumaki-naruto-s",
@@ -106310,7 +106118,7 @@
       ]
     },
     {
-      "id": "candidate-003945",
+      "id": "candidate-003938",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uzumaki-naruto-s",
@@ -106338,7 +106146,7 @@
       ]
     },
     {
-      "id": "candidate-003946",
+      "id": "candidate-003939",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uzumaki-naruto-s",
@@ -106366,7 +106174,7 @@
       ]
     },
     {
-      "id": "candidate-003947",
+      "id": "candidate-003940",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "sai-s",
@@ -106394,7 +106202,7 @@
       ]
     },
     {
-      "id": "candidate-003948",
+      "id": "candidate-003941",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "sai-s",
@@ -106422,7 +106230,7 @@
       ]
     },
     {
-      "id": "candidate-003949",
+      "id": "candidate-003942",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "inuzuka-kiba-s",
@@ -106448,7 +106256,7 @@
       ]
     },
     {
-      "id": "candidate-003950",
+      "id": "candidate-003943",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hyuuga-hinata-s",
@@ -106476,7 +106284,7 @@
       ]
     },
     {
-      "id": "candidate-003951",
+      "id": "candidate-003944",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hyuuga-hinata-s",
@@ -106504,7 +106312,7 @@
       ]
     },
     {
-      "id": "candidate-003952",
+      "id": "candidate-003945",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "nara-shikamaru-s",
@@ -106530,7 +106338,7 @@
       ]
     },
     {
-      "id": "candidate-003953",
+      "id": "candidate-003946",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "nara-shikamaru-s",
@@ -106556,7 +106364,7 @@
       ]
     },
     {
-      "id": "candidate-003954",
+      "id": "candidate-003947",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yamanaka-ino-s",
@@ -106584,7 +106392,7 @@
       ]
     },
     {
-      "id": "candidate-003955",
+      "id": "candidate-003948",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hatake-kakashi-s",
@@ -106612,7 +106420,7 @@
       ]
     },
     {
-      "id": "candidate-003956",
+      "id": "candidate-003949",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hatake-kakashi-s",
@@ -106640,7 +106448,7 @@
       ]
     },
     {
-      "id": "candidate-003957",
+      "id": "candidate-003950",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yamato-s",
@@ -106668,7 +106476,7 @@
       ]
     },
     {
-      "id": "candidate-003958",
+      "id": "candidate-003951",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "maito-gai-s",
@@ -106694,7 +106502,7 @@
       ]
     },
     {
-      "id": "candidate-003959",
+      "id": "candidate-003952",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "izumo-and-kotetsu-s",
@@ -106720,7 +106528,7 @@
       ]
     },
     {
-      "id": "candidate-003960",
+      "id": "candidate-003953",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "inuzuka-tsume-s",
@@ -106746,7 +106554,7 @@
       ]
     },
     {
-      "id": "candidate-003961",
+      "id": "candidate-003954",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yamanaka-inoichi-s",
@@ -106774,7 +106582,7 @@
       ]
     },
     {
-      "id": "candidate-003962",
+      "id": "candidate-003955",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "nara-shikaku-s",
@@ -106800,7 +106608,7 @@
       ]
     },
     {
-      "id": "candidate-003963",
+      "id": "candidate-003956",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "nara-shikaku-s",
@@ -106826,7 +106634,7 @@
       ]
     },
     {
-      "id": "candidate-003964",
+      "id": "candidate-003957",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shimura-danzo-s",
@@ -106852,7 +106660,7 @@
       ]
     },
     {
-      "id": "candidate-003965",
+      "id": "candidate-003958",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shimura-danzo-s",
@@ -106878,7 +106686,7 @@
       ]
     },
     {
-      "id": "candidate-003966",
+      "id": "candidate-003959",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kazekage-gaara-s",
@@ -106906,7 +106714,7 @@
       ]
     },
     {
-      "id": "candidate-003967",
+      "id": "candidate-003960",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "maki-s",
@@ -106934,7 +106742,7 @@
       ]
     },
     {
-      "id": "candidate-003968",
+      "id": "candidate-003961",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "maki-s",
@@ -106962,7 +106770,7 @@
       ]
     },
     {
-      "id": "candidate-003969",
+      "id": "candidate-003962",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "uzuki-yugao",
@@ -106990,7 +106798,7 @@
       ]
     },
     {
-      "id": "candidate-003970",
+      "id": "candidate-003963",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kurotsuchi-s",
@@ -107018,7 +106826,7 @@
       ]
     },
     {
-      "id": "candidate-003971",
+      "id": "candidate-003964",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kitsuchi-s",
@@ -107046,7 +106854,7 @@
       ]
     },
     {
-      "id": "candidate-003972",
+      "id": "candidate-003965",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kitsuchi-s",
@@ -107074,7 +106882,7 @@
       ]
     },
     {
-      "id": "candidate-003973",
+      "id": "candidate-003966",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "omoi-s",
@@ -107102,7 +106910,7 @@
       ]
     },
     {
-      "id": "candidate-003974",
+      "id": "candidate-003967",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "omoi-s",
@@ -107130,7 +106938,7 @@
       ]
     },
     {
-      "id": "candidate-003975",
+      "id": "candidate-003968",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "fukasaku-and-shima-s",
@@ -107158,7 +106966,7 @@
       ]
     },
     {
-      "id": "candidate-003976",
+      "id": "candidate-003969",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "sennin-naruto-s",
@@ -107184,7 +106992,7 @@
       ]
     },
     {
-      "id": "candidate-003977",
+      "id": "candidate-003970",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "sennin-naruto-s",
@@ -107212,7 +107020,7 @@
       ]
     },
     {
-      "id": "candidate-003978",
+      "id": "candidate-003971",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "orochimaru-s",
@@ -107238,7 +107046,7 @@
       ]
     },
     {
-      "id": "candidate-003979",
+      "id": "candidate-003972",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "orochimaru-s",
@@ -107264,7 +107072,7 @@
       ]
     },
     {
-      "id": "candidate-003980",
+      "id": "candidate-003973",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yakushi-kabuto-s",
@@ -107292,7 +107100,7 @@
       ]
     },
     {
-      "id": "candidate-003981",
+      "id": "candidate-003974",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "yakushi-kabuto-s",
@@ -107320,7 +107128,7 @@
       ]
     },
     {
-      "id": "candidate-003982",
+      "id": "candidate-003975",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "karin-s",
@@ -107348,7 +107156,7 @@
       ]
     },
     {
-      "id": "candidate-003983",
+      "id": "candidate-003976",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "juugo-s",
@@ -107376,7 +107184,7 @@
       ]
     },
     {
-      "id": "candidate-003984",
+      "id": "candidate-003977",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "mangekyou-sasuke-s",
@@ -107404,7 +107212,7 @@
       ]
     },
     {
-      "id": "candidate-003985",
+      "id": "candidate-003978",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "raikage-s",
@@ -107432,7 +107240,7 @@
       ]
     },
     {
-      "id": "candidate-003986",
+      "id": "candidate-003979",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "mizukage-s",
@@ -107460,7 +107268,7 @@
       ]
     },
     {
-      "id": "candidate-003987",
+      "id": "candidate-003980",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "tsuchikage-s",
@@ -107486,7 +107294,7 @@
       ]
     },
     {
-      "id": "candidate-003988",
+      "id": "candidate-003981",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "mifune-s",
@@ -107512,7 +107320,7 @@
       ]
     },
     {
-      "id": "candidate-003989",
+      "id": "candidate-003982",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "guren-s",
@@ -107538,7 +107346,7 @@
       ]
     },
     {
-      "id": "candidate-003990",
+      "id": "candidate-003983",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kisame-body-double-s",
@@ -107566,7 +107374,7 @@
       ]
     },
     {
-      "id": "candidate-003991",
+      "id": "candidate-003984",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "true-form-sasori",
@@ -107594,7 +107402,7 @@
       ]
     },
     {
-      "id": "candidate-003992",
+      "id": "candidate-003985",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "true-form-sasori",
@@ -107622,7 +107430,7 @@
       ]
     },
     {
-      "id": "candidate-003993",
+      "id": "candidate-003986",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "hidan-s",
@@ -107650,7 +107458,7 @@
       ]
     },
     {
-      "id": "candidate-003994",
+      "id": "candidate-003987",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "kakuzu-s",
@@ -107678,7 +107486,7 @@
       ]
     },
     {
-      "id": "candidate-003995",
+      "id": "candidate-003988",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "nagato-s",
@@ -107706,7 +107514,7 @@
       ]
     },
     {
-      "id": "candidate-003996",
+      "id": "candidate-003989",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "konan-s",
@@ -107734,7 +107542,7 @@
       ]
     },
     {
-      "id": "candidate-003997",
+      "id": "candidate-003990",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "konan-s",
@@ -107762,7 +107570,7 @@
       ]
     },
     {
-      "id": "candidate-003998",
+      "id": "candidate-003991",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "human-path-pein-s",
@@ -107788,7 +107596,7 @@
       ]
     },
     {
-      "id": "candidate-003999",
+      "id": "candidate-003992",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "human-path-pein-s",
@@ -107814,7 +107622,7 @@
       ]
     },
     {
-      "id": "candidate-004000",
+      "id": "candidate-003993",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "preta-path-pein-s",
@@ -107842,7 +107650,7 @@
       ]
     },
     {
-      "id": "candidate-004001",
+      "id": "candidate-003994",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "zetsu-s",
@@ -107870,7 +107678,7 @@
       ]
     },
     {
-      "id": "candidate-004002",
+      "id": "candidate-003995",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "konan-of-the-rain-s",
@@ -107896,7 +107704,7 @@
       ]
     },
     {
-      "id": "candidate-004003",
+      "id": "candidate-003996",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shinobi-alliance-sai-s",
@@ -107924,7 +107732,7 @@
       ]
     },
     {
-      "id": "candidate-004004",
+      "id": "candidate-003997",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
@@ -107950,7 +107758,7 @@
       ]
     },
     {
-      "id": "candidate-004005",
+      "id": "candidate-003998",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shinobi-alliance-hinata-s",
@@ -107976,7 +107784,7 @@
       ]
     },
     {
-      "id": "candidate-004006",
+      "id": "candidate-003999",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shinobi-alliance-gaara-s",
@@ -108004,7 +107812,7 @@
       ]
     },
     {
-      "id": "candidate-004007",
+      "id": "candidate-004000",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shinobi-alliance-temari-s",
@@ -108032,7 +107840,7 @@
       ]
     },
     {
-      "id": "candidate-004008",
+      "id": "candidate-004001",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shinobi-alliance-mei-s",
@@ -108060,7 +107868,7 @@
       ]
     },
     {
-      "id": "candidate-004009",
+      "id": "candidate-004002",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "shinobi-alliance-mei-s",
@@ -108088,7 +107896,7 @@
       ]
     },
     {
-      "id": "candidate-004010",
+      "id": "candidate-004003",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-pakura-s",
@@ -108116,7 +107924,7 @@
       ]
     },
     {
-      "id": "candidate-004011",
+      "id": "candidate-004004",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-pakura-s",
@@ -108144,7 +107952,7 @@
       ]
     },
     {
-      "id": "candidate-004012",
+      "id": "candidate-004005",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-jinin-s",
@@ -108172,7 +107980,7 @@
       ]
     },
     {
-      "id": "candidate-004013",
+      "id": "candidate-004006",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-jinin-s",
@@ -108200,7 +108008,7 @@
       ]
     },
     {
-      "id": "candidate-004014",
+      "id": "candidate-004007",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-kuriarare-s",
@@ -108226,7 +108034,7 @@
       ]
     },
     {
-      "id": "candidate-004015",
+      "id": "candidate-004008",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-chiyo-s",
@@ -108254,7 +108062,7 @@
       ]
     },
     {
-      "id": "candidate-004016",
+      "id": "candidate-004009",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-chiyo-s",
@@ -108282,7 +108090,7 @@
       ]
     },
     {
-      "id": "candidate-004017",
+      "id": "candidate-004010",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-ginkaku-s",
@@ -108310,7 +108118,7 @@
       ]
     },
     {
-      "id": "candidate-004018",
+      "id": "candidate-004011",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-ginkaku-s",
@@ -108338,7 +108146,7 @@
       ]
     },
     {
-      "id": "candidate-004019",
+      "id": "candidate-004012",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-sasori-s",
@@ -108366,7 +108174,7 @@
       ]
     },
     {
-      "id": "candidate-004020",
+      "id": "candidate-004013",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-kakuzu-s",
@@ -108392,7 +108200,7 @@
       ]
     },
     {
-      "id": "candidate-004021",
+      "id": "candidate-004014",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-kakuzu-s",
@@ -108418,7 +108226,7 @@
       ]
     },
     {
-      "id": "candidate-004022",
+      "id": "candidate-004015",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-nagato-s",
@@ -108446,7 +108254,7 @@
       ]
     },
     {
-      "id": "candidate-004023",
+      "id": "candidate-004016",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-itachi-s",
@@ -108472,7 +108280,7 @@
       ]
     },
     {
-      "id": "candidate-004024",
+      "id": "candidate-004017",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "et-susanoo-itachi-s",
@@ -108498,7 +108306,7 @@
       ]
     },
     {
-      "id": "candidate-004025",
+      "id": "candidate-004018",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-kidoumaru-s",
@@ -108524,7 +108332,7 @@
       ]
     },
     {
-      "id": "candidate-004026",
+      "id": "candidate-004019",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-tayuya-s",
@@ -108552,7 +108360,7 @@
       ]
     },
     {
-      "id": "candidate-004027",
+      "id": "candidate-004020",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-sakon-s",
@@ -108580,7 +108388,7 @@
       ]
     },
     {
-      "id": "candidate-004028",
+      "id": "candidate-004021",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-sakon-s",
@@ -108608,7 +108416,7 @@
       ]
     },
     {
-      "id": "candidate-004029",
+      "id": "candidate-004022",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "white-snake-kabuto-s",
@@ -108636,7 +108444,7 @@
       ]
     },
     {
-      "id": "candidate-004030",
+      "id": "candidate-004023",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "white-snake-kabuto-s",
@@ -108664,7 +108472,7 @@
       ]
     },
     {
-      "id": "candidate-004031",
+      "id": "candidate-004024",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "white-snake-kabuto-s",
@@ -108692,7 +108500,7 @@
       ]
     },
     {
-      "id": "candidate-004032",
+      "id": "candidate-004025",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-yugito-s",
@@ -108720,7 +108528,7 @@
       ]
     },
     {
-      "id": "candidate-004033",
+      "id": "candidate-004026",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "edo-tensei-fuu-s",
@@ -108748,7 +108556,7 @@
       ]
     },
     {
-      "id": "candidate-004034",
+      "id": "candidate-004027",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "young-kushina",
@@ -108776,7 +108584,7 @@
       ]
     },
     {
-      "id": "candidate-004035",
+      "id": "candidate-004028",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "young-yahiko-s",
@@ -108804,7 +108612,7 @@
       ]
     },
     {
-      "id": "candidate-004036",
+      "id": "candidate-004029",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "young-nagato-s",
@@ -108832,7 +108640,7 @@
       ]
     },
     {
-      "id": "candidate-004037",
+      "id": "candidate-004030",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "young-konan-s",
@@ -108860,7 +108668,7 @@
       ]
     },
     {
-      "id": "candidate-004038",
+      "id": "candidate-004031",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "provider_character_variant_id": "young-konan-s",
@@ -108888,7 +108696,7 @@
       ]
     },
     {
-      "id": "candidate-004039",
+      "id": "candidate-004032",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "haruno-sakura",
@@ -108913,7 +108721,7 @@
       ]
     },
     {
-      "id": "candidate-004040",
+      "id": "candidate-004033",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "aburame-shino",
@@ -108940,7 +108748,7 @@
       ]
     },
     {
-      "id": "candidate-004041",
+      "id": "candidate-004034",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "hyuuga-hinata",
@@ -108967,7 +108775,7 @@
       ]
     },
     {
-      "id": "candidate-004042",
+      "id": "candidate-004035",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "gaara-of-the-desert",
@@ -108994,7 +108802,7 @@
       ]
     },
     {
-      "id": "candidate-004043",
+      "id": "candidate-004036",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "uchiha-obito",
@@ -109021,7 +108829,7 @@
       ]
     },
     {
-      "id": "candidate-004044",
+      "id": "candidate-004037",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "nohara-rin",
@@ -109048,7 +108856,7 @@
       ]
     },
     {
-      "id": "candidate-004045",
+      "id": "candidate-004038",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "umino-iruka",
@@ -109073,7 +108881,7 @@
       ]
     },
     {
-      "id": "candidate-004046",
+      "id": "candidate-004039",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "umino-iruka",
@@ -109098,7 +108906,7 @@
       ]
     },
     {
-      "id": "candidate-004047",
+      "id": "candidate-004040",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shizune",
@@ -109125,7 +108933,7 @@
       ]
     },
     {
-      "id": "candidate-004048",
+      "id": "candidate-004041",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "sarutobi-asuma",
@@ -109152,7 +108960,7 @@
       ]
     },
     {
-      "id": "candidate-004049",
+      "id": "candidate-004042",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -109177,7 +108985,7 @@
       ]
     },
     {
-      "id": "candidate-004050",
+      "id": "candidate-004043",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "baki",
@@ -109202,7 +109010,7 @@
       ]
     },
     {
-      "id": "candidate-004051",
+      "id": "candidate-004044",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "jiraiya",
@@ -109227,7 +109035,7 @@
       ]
     },
     {
-      "id": "candidate-004052",
+      "id": "candidate-004045",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "nidaime-hokage",
@@ -109254,7 +109062,7 @@
       ]
     },
     {
-      "id": "candidate-004053",
+      "id": "candidate-004046",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "gaara-rehabilitated",
@@ -109281,7 +109089,7 @@
       ]
     },
     {
-      "id": "candidate-004054",
+      "id": "candidate-004047",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "sai-s",
@@ -109308,7 +109116,7 @@
       ]
     },
     {
-      "id": "candidate-004055",
+      "id": "candidate-004048",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "inuzuka-kiba-s",
@@ -109333,7 +109141,7 @@
       ]
     },
     {
-      "id": "candidate-004056",
+      "id": "candidate-004049",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "yamanaka-ino-s",
@@ -109360,7 +109168,7 @@
       ]
     },
     {
-      "id": "candidate-004057",
+      "id": "candidate-004050",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "hatake-kakashi-s",
@@ -109388,7 +109196,7 @@
       ]
     },
     {
-      "id": "candidate-004058",
+      "id": "candidate-004051",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "izumo-and-kotetsu-s",
@@ -109413,7 +109221,7 @@
       ]
     },
     {
-      "id": "candidate-004059",
+      "id": "candidate-004052",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "inuzuka-tsume-s",
@@ -109438,7 +109246,7 @@
       ]
     },
     {
-      "id": "candidate-004060",
+      "id": "candidate-004053",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "akimichi-chouza-s",
@@ -109465,7 +109273,7 @@
       ]
     },
     {
-      "id": "candidate-004061",
+      "id": "candidate-004054",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "akimichi-chouza-s",
@@ -109490,7 +109298,7 @@
       ]
     },
     {
-      "id": "candidate-004062",
+      "id": "candidate-004055",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "nara-shikaku-s",
@@ -109515,7 +109323,7 @@
       ]
     },
     {
-      "id": "candidate-004063",
+      "id": "candidate-004056",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shizune-s",
@@ -109540,7 +109348,7 @@
       ]
     },
     {
-      "id": "candidate-004064",
+      "id": "candidate-004057",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "kankuro-s",
@@ -109565,7 +109373,7 @@
       ]
     },
     {
-      "id": "candidate-004065",
+      "id": "candidate-004058",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "kankuro-s",
@@ -109590,7 +109398,7 @@
       ]
     },
     {
-      "id": "candidate-004066",
+      "id": "candidate-004059",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "kazekage-gaara-s",
@@ -109617,7 +109425,7 @@
       ]
     },
     {
-      "id": "candidate-004067",
+      "id": "candidate-004060",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "temari-s",
@@ -109642,7 +109450,7 @@
       ]
     },
     {
-      "id": "candidate-004068",
+      "id": "candidate-004061",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "dodai-s",
@@ -109669,7 +109477,7 @@
       ]
     },
     {
-      "id": "candidate-004069",
+      "id": "candidate-004062",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "dodai-s",
@@ -109696,7 +109504,7 @@
       ]
     },
     {
-      "id": "candidate-004070",
+      "id": "candidate-004063",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shee-s",
@@ -109723,7 +109531,7 @@
       ]
     },
     {
-      "id": "candidate-004071",
+      "id": "candidate-004064",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "fukasaku-and-shima-s",
@@ -109750,7 +109558,7 @@
       ]
     },
     {
-      "id": "candidate-004072",
+      "id": "candidate-004065",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "karin-s",
@@ -109777,7 +109585,7 @@
       ]
     },
     {
-      "id": "candidate-004073",
+      "id": "candidate-004066",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "juugo-s",
@@ -109804,7 +109612,7 @@
       ]
     },
     {
-      "id": "candidate-004074",
+      "id": "candidate-004067",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "tsunade-s",
@@ -109829,7 +109637,7 @@
       ]
     },
     {
-      "id": "candidate-004075",
+      "id": "candidate-004068",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "tsunade-s",
@@ -109854,7 +109662,7 @@
       ]
     },
     {
-      "id": "candidate-004076",
+      "id": "candidate-004069",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "senju-hashirama",
@@ -109881,7 +109689,7 @@
       ]
     },
     {
-      "id": "candidate-004077",
+      "id": "candidate-004070",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "yahiko-s",
@@ -109908,7 +109716,7 @@
       ]
     },
     {
-      "id": "candidate-004078",
+      "id": "candidate-004071",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "nagato-s",
@@ -109935,7 +109743,7 @@
       ]
     },
     {
-      "id": "candidate-004079",
+      "id": "candidate-004072",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "animal-path-pein-s",
@@ -109960,7 +109768,7 @@
       ]
     },
     {
-      "id": "candidate-004080",
+      "id": "candidate-004073",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "female-animal-path-pein-s",
@@ -109987,7 +109795,7 @@
       ]
     },
     {
-      "id": "candidate-004081",
+      "id": "candidate-004074",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "deva-path-pein-s",
@@ -110012,7 +109820,7 @@
       ]
     },
     {
-      "id": "candidate-004082",
+      "id": "candidate-004075",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "tobi-s",
@@ -110037,7 +109845,7 @@
       ]
     },
     {
-      "id": "candidate-004083",
+      "id": "candidate-004076",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
@@ -110063,7 +109871,7 @@
       ]
     },
     {
-      "id": "candidate-004084",
+      "id": "candidate-004077",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-alliance-shikamaru-s",
@@ -110088,7 +109896,7 @@
       ]
     },
     {
-      "id": "candidate-004085",
+      "id": "candidate-004078",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-alliance-ino-s",
@@ -110115,7 +109923,7 @@
       ]
     },
     {
-      "id": "candidate-004086",
+      "id": "candidate-004079",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-alliance-shino-s",
@@ -110142,7 +109950,7 @@
       ]
     },
     {
-      "id": "candidate-004087",
+      "id": "candidate-004080",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-alliance-kankuro-s",
@@ -110169,7 +109977,7 @@
       ]
     },
     {
-      "id": "candidate-004088",
+      "id": "candidate-004081",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-alliance-bee-s",
@@ -110196,7 +110004,7 @@
       ]
     },
     {
-      "id": "candidate-004089",
+      "id": "candidate-004082",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-alliance-tsunade-s",
@@ -110223,7 +110031,7 @@
       ]
     },
     {
-      "id": "candidate-004090",
+      "id": "candidate-004083",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "edo-tensei-fuguki-s",
@@ -110248,7 +110056,7 @@
       ]
     },
     {
-      "id": "candidate-004091",
+      "id": "candidate-004084",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "edo-tensei-sasori-s",
@@ -110275,7 +110083,7 @@
       ]
     },
     {
-      "id": "candidate-004092",
+      "id": "candidate-004085",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "edo-tensei-itachi-s",
@@ -110300,7 +110108,7 @@
       ]
     },
     {
-      "id": "candidate-004093",
+      "id": "candidate-004086",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "edo-tensei-muu-s",
@@ -110327,7 +110135,7 @@
       ]
     },
     {
-      "id": "candidate-004094",
+      "id": "candidate-004087",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "et-nidaime-mizukage-s",
@@ -110352,7 +110160,7 @@
       ]
     },
     {
-      "id": "candidate-004095",
+      "id": "candidate-004088",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "et-nidaime-mizukage-s",
@@ -110377,7 +110185,7 @@
       ]
     },
     {
-      "id": "candidate-004096",
+      "id": "candidate-004089",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -110405,7 +110213,7 @@
       ]
     },
     {
-      "id": "candidate-004097",
+      "id": "candidate-004090",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -110432,7 +110240,7 @@
       ]
     },
     {
-      "id": "candidate-004098",
+      "id": "candidate-004091",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "shinobi-war-tobi-s",
@@ -110459,7 +110267,7 @@
       ]
     },
     {
-      "id": "candidate-004099",
+      "id": "candidate-004092",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "young-kushina",
@@ -110486,7 +110294,7 @@
       ]
     },
     {
-      "id": "candidate-004100",
+      "id": "candidate-004093",
       "consumer_character_variant_id": "young-konan-s",
       "consumer_ability_id": "young-konan-s--paper-origami-3",
       "provider_character_variant_id": "young-nagato-s",
