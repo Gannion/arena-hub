@@ -3503,25 +3503,81 @@
       "ability_id": "shizune--prepared-needle-shot-1",
       "character_variant_id": "shizune",
       "ability_name": "Prepared Needle Shot",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "as specified in official description",
+          "evidence": "Shizune dispara agulhas escondidas em um inimigo, <Damage>causando 15 de dano<Damage> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a um inimigo."
     },
     {
       "ability_id": "shizune--poison-mist-2",
       "character_variant_id": "shizune",
       "ability_name": "Poison Mist",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_over_time_and_conditional_non_affliction_damage_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Shizune exala uma nuvem de veneno em um inimigo, que irá <Damage>receber 10 de dano affliction<Damage> por 3 turnos. Durante esse tempo, se esse inimigo <Invisible>usar uma nova habilidade ofensiva<Invisible>, ele irá <Improvements>receber 10 de dano adicional<Improvements> de <Classes>habilidades não-Affliction<Classes> por 1 turn.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 10 de dano affliction ao alvo por 3 turnos. Durante essa janela, se o alvo usar nova habilidade ofensiva, recebe +10 dano de habilidades não-Affliction por 1 turno. É dano recorrente com vulnerabilidade reativa condicional."
     },
     {
       "ability_id": "shizune--healing-resuscitation-regeneration-3",
       "character_variant_id": "shizune",
       "ability_name": "Healing Resuscitation Regeneration",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_healing_and_affliction_skill_removal",
+          "target": "as specified in official description",
+          "evidence": "Usando essa técnica avançada de cura, Shizune <Defense>cura<Defense> um aliado <Defense>em 35 de vida<Defense> e <Effects>remove<Effects> todas as <Classes>habilidades Affliction inimigas<Classes> dele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura um aliado em 35 de vida e remove todas as habilidades Affliction inimigas dele. Suporte que combina cura e remoção da categoria Affliction."
     },
     {
       "ability_id": "shizune--shizune-dodge-4",
       "character_variant_id": "shizune",
       "ability_name": "Shizune Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shizune <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shizune por 1 turno."
     },
     {
       "ability_id": "yakushi-kabuto--mystical-palm-technique-1",
@@ -4674,30 +4730,39 @@
       "ability_name": "Tree Strangulation",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "e esmaga um inimigo com galhos gigantes, <Damage>causando 25 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Chakra<Classes> por 1 turno. Durante <SkillName>'Birt",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical e Chakra<Classes> por 1 turno",
-          "conditional": true
-        },
-        {
-          "type": "cost_reduction",
-          "target": "unspecified",
-          "evidence": "lasses>Physical e Chakra<Classes> por 1 turno. Durante <SkillName>'Birth of the Trees'<SkillName>, essa skill custará 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "piercing_damage_physical_chakra_stun_and_conditional_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Hashirama captura e esmaga um inimigo com galhos gigantes, <Damage>causando 25 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Chakra<Classes> por 1 turno. Durante <SkillName>'Birth of the Trees'<SkillName>, essa skill custará 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e atordoa habilidades Physical e Chakra do alvo por 1 turno. Durante Birth of the Trees, custa 1 chakra aleatório a menos."
     },
     {
       "ability_id": "shodai-hokage--branch-manipulation-2",
       "character_variant_id": "shodai-hokage",
       "ability_name": "Branch Manipulation",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_permanent_team_defense_and_conditional_cooldown_removal",
+          "target": "as specified in official description",
+          "evidence": "Hashirama envia suas árvores em todas as direções, <Damage>causando 10 de dano affliction<Damage> a todos os inimigos e concedendo <Defense>5 pontos de defesa destrutiva permanente<Defense> para si mesmo e aliados. Durante <SkillName>'Birth of the Trees'<SkillName>, essa habilidade <Improvements>não terá cooldown<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos e concede 5 de defesa destrutível permanente a Hashirama e aliados. Durante Birth of the Trees, não tem cooldown. A preparação transforma essa habilidade em ferramenta repetível de dano em área e geração de defesa."
     },
     {
       "ability_id": "shodai-hokage--birth-of-the-trees-3",
@@ -4705,20 +4770,39 @@
       "ability_name": "Birth of the Trees",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "vores. Por 3 turnos, qualquer inimigo que <Classes>usar uma nova habilidade ofensiva<Classes> terá o <Effects>custo<Effects> de suas habilidades <Classes>ofensivas<Classes> <Improvements>aumentado em 2 chakra aleatório<Improvements> por 1 turno. Por 3 turns, Hashirama e seus aliados são <De",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "team_destructible_defense_enemy_offensive_cost_increase_and_named_skill_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Hashirama invoca um enorme campo de árvores. Por 3 turnos, qualquer inimigo que <Classes>usar uma nova habilidade ofensiva<Classes> terá o <Effects>custo<Effects> de suas habilidades <Classes>ofensivas<Classes> <Improvements>aumentado em 2 chakra aleatório<Improvements> por 1 turno. Por 3 turns, Hashirama e seus aliados são <Defense>concedidos 10 pontos de defesa destrutiva<Defense>..",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, inimigos que usarem nova habilidade ofensiva têm o custo de suas habilidades ofensivas aumentado em 2 chakras aleatórios por 1 turno. Hashirama e aliados recebem 10 de defesa destrutível por 3 turnos. Também aprimora Tree Strangulation (custo -1) e Branch Manipulation (sem cooldown)."
     },
     {
       "ability_id": "shodai-hokage--deflection-4",
       "character_variant_id": "shodai-hokage",
       "ability_name": "Deflection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa skill torna Shodai Hokage <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shodai Hokage por 1 turno."
     },
     {
       "ability_id": "nidaime-hokage--water-assault-1",
@@ -16776,7 +16860,21 @@
       "ability_id": "susanoo-itachi-s--susanoo-activation-1",
       "character_variant_id": "susanoo-itachi-s",
       "ability_name": "Susanoo Activation",
-      "effects": []
+      "effects": [
+        {
+          "type": "self_affliction_cost_per_turn_permanent_defense_stacking_and_skill_unlock",
+          "target": "as specified in official description",
+          "evidence": "Uchiha Itachi ativa Susanoo e sofre 20 de dano affliction*. A cada turno ele ganha 5 de defesa destrutível permanente que acumula e suas habilidades ficam utilizáveis pelo resto do jogo. Esta habilidade não pode ser usada enquanto estiver ativa.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Itachi recebe 20 de dano affliction ao ativar. Depois, a cada turno ganha 5 de defesa destrutível permanente, acumulando, e suas habilidades ficam disponíveis pelo resto da partida. Não pode ser usada enquanto já estiver ativa. É uma transformação permanente com custo inicial de vida e escalada defensiva por turno."
     },
     {
       "ability_id": "susanoo-itachi-s--totsuka-sword-2",
@@ -16784,14 +16882,19 @@
       "ability_name": "Totsuka Sword",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
+          "type": "piercing_damage_and_genjutsu_bloodline_chakra_removal",
+          "target": "as specified in official description",
           "evidence": "Itachi usa a lâmina lendária do Susanoo, causando 25 de dano perfurante a um inimigo e removendo 1 genjutsu ou bloodline chakra dele. Esta habilidade requer 'Susanoo Activation'.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e remove 1 chakra Genjutsu ou Bloodline do alvo. Requer Susanoo Activation."
     },
     {
       "ability_id": "susanoo-itachi-s--yata-mirror-3",
@@ -16799,20 +16902,39 @@
       "ability_name": "Yata Mirror",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "efeitos nocivos aplicados a ele por 1 turno. Qualquer inimigo que usar uma nova habilidade contra ele terá o custo de suas habilidades aumentado em 1 chakra aleatório por 1 turno. Esta habilidade é invisível e requer 'Susanoo Activation'.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "invisible_harmful_effect_immunity_and_reactive_enemy_cost_increase",
+          "target": "as specified in official description",
+          "evidence": "Usando o lendário escudo do Susanoo, Itachi (S) ignora todos os efeitos nocivos aplicados a ele por 1 turno. Qualquer inimigo que usar uma nova habilidade contra ele terá o custo de suas habilidades aumentado em 1 chakra aleatório por 1 turno. Esta habilidade é invisível e requer 'Susanoo Activation'.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, Itachi ignora todos os efeitos nocivos aplicados a ele. Inimigo que usar nova habilidade contra Itachi durante a janela tem o custo de suas habilidades aumentado em 1 chakra aleatório por 1 turno. É invisível e requer Susanoo Activation. Não confundir ignorar efeitos nocivos com invulnerabilidade a dano."
     },
     {
       "ability_id": "susanoo-itachi-s--susanoo-defense-4",
       "character_variant_id": "susanoo-itachi-s",
       "ability_name": "Susanoo Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Susanoo Itachi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Susanoo Itachi (S) por 1 turno."
     },
     {
       "ability_id": "yahiko-s--wild-rip-wave-1",
@@ -26149,9 +26271,21 @@
       "shiore-orochimaru--five-elements-seal-1",
       "shiore-orochimaru--giant-snake-bind-2",
       "shiore-orochimaru--curse-seal-3",
-      "shiore-orochimaru--snake-body-replacement-4"
+      "shiore-orochimaru--snake-body-replacement-4",
+      "shizune--prepared-needle-shot-1",
+      "shizune--poison-mist-2",
+      "shizune--healing-resuscitation-regeneration-3",
+      "shizune--shizune-dodge-4",
+      "shodai-hokage--tree-strangulation-1",
+      "shodai-hokage--branch-manipulation-2",
+      "shodai-hokage--birth-of-the-trees-3",
+      "shodai-hokage--deflection-4",
+      "susanoo-itachi-s--susanoo-activation-1",
+      "susanoo-itachi-s--totsuka-sword-2",
+      "susanoo-itachi-s--yata-mirror-3",
+      "susanoo-itachi-s--susanoo-defense-4"
     ],
-    "reviewed_count": 894,
+    "reviewed_count": 906,
     "reviewed_at": "2026-12-03"
   }
 }
