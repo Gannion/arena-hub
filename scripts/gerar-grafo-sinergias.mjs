@@ -146,8 +146,9 @@ for (const consumer of abilities) {
       const counterPayoffEffect = ce.find((effect) =>
         !/(counter|reflect)/i.test(norm(effect.type)) &&
         /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test([effect.target, effect.trigger, effect.evidence].join(" ")) &&
-        /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
-      const consumerNeedsCountered = Boolean(counterPayoffEffect);
+        /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal|cooldown/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
+      const consumerGrantsOwnCounter = ce.some((effect) => /(counter|reflect)/i.test(norm(effect.type)));
+      const consumerNeedsCountered = Boolean(counterPayoffEffect) && !consumerGrantsOwnCounter;
       const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
         !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
       if (consumerNeedsCountered && providerCounterReflect && (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
