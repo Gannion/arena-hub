@@ -118,7 +118,11 @@ for (const consumer of abilities) {
     /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,70}(?:enemy|target).{0,45}marked/i.test(description);
   const needsDamageAmp = damageNeed.length > 0;
   const needsResource = costNeed.length > 0 || /(?:custo|custará|custam|cost).{0,50}(?:adicional|a mais|extra|increase)/i.test(description);
-  if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length) continue;
+  const counterPayoffNeed = ce.find((effect) =>
+    !/(counter|reflect)/i.test(norm(effect.type)) &&
+    /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test([effect.target, effect.trigger, effect.evidence].join(" ")) &&
+    /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal|cooldown/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
+  if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length && !counterPayoffNeed) continue;
 
   for (const provider of abilities) {
     if (provider.status !== "confirmed" || provider.character_variant_id === consumer.character_variant_id) continue;
@@ -170,10 +174,7 @@ for (const consumer of abilities) {
       }
 
       const consumerText = ce.map(effectText).join(" ");
-      const counterPayoffEffect = ce.find((effect) =>
-        !/(counter|reflect)/i.test(norm(effect.type)) &&
-        /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test([effect.target, effect.trigger, effect.evidence].join(" ")) &&
-        /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal|cooldown/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
+      const counterPayoffEffect = counterPayoffNeed;
       // Um kit pode ter counter próprio e, ainda assim, possuir payoff separado que também
       // é ativado por counters de aliados. A existência do counter próprio não invalida esse payoff.
       const consumerNeedsCountered = Boolean(counterPayoffEffect);
