@@ -9,6 +9,7 @@ on:
       - "assets/js/app.js"
       - "data/interpretacoes-habilidades.json"
       - "data/utilitarios-remocao-efeitos.json"
+      - "data/utilitarios-disrupcao-inimiga.json"
       - "data/habilidades.json"
       - "data/personagens.json"
       - "data/updates/**"
