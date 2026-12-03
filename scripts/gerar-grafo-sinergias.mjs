@@ -288,7 +288,7 @@ for (const consumer of abilities) {
       const providerBlocksReactiveAction = Boolean(reactiveTriggerEffect) &&
         reviewed(provider.id).some((effect) => {
           const text = String(effect.evidence || "");
-          const plainText = text.replace(/<[^>]+>/g, " ");
+          const plainText = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
           return isExplicitEnemy(effect) &&
             /stun|atordo/i.test(norm(effect.type + " " + plainText)) &&
             /(?:será|é|ficará) atordoado|will be stunned/i.test(plainText) &&
