@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 75 habilidades revisadas manualmente (7,27%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 90 habilidades revisadas manualmente (8,73%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 75 habilidades revisadas manualmente (7,27%), distribuídas por 37/229 variantes.
-- 371 efeitos estruturados identificados; 140 revisados manualmente e 231 ainda não revisados.
+- 90 habilidades revisadas manualmente (8,73%), distribuídas por 40/229 variantes.
+- 405 efeitos estruturados identificados; 174 revisados manualmente e 231 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -91,3 +91,5 @@ A revisão também corrigiu destinatários de efeitos de custo: Hidden Mist Tech
 Foram revisadas individualmente as 14 habilidades de Uzumaki Naruto (5), Haruno Sakura (4) e Uchiha Sasuke (5). A leitura registrou, entre outros pontos, a condição de Shadow Clones para Rasengan e seu bônus no combo de Naruto; os efeitos próprios de Inner Sakura sobre dano, cura e proteção; e a distinção entre Sharingan ativo em Sasuke para habilitar Chidori e Sharingan aplicado ao inimigo para conceder bônus de dano. O total acumulado passou a 65/1.031 habilidades revisadas, em 35/229 variantes. A camada continha 341 efeitos estruturados, dos quais 108 revisados manualmente e 233 pendentes.
 
 Na rodada seguinte, foram revisadas integralmente as cinco habilidades de Rock Lee e as cinco habilidades de Uzumaki Kushina. A revisão registrou o escalonamento de Front Lotus por High Speed Taijutsu, os riscos e janela de Fifth Gate Opening/Final Lotus, a mecânica de morte vinculada de Life Link e a diferença entre remover habilidades defensivas e conceder invulnerabilidade ao alvo com Adamantine Sealing Chains. A cobertura chegou a 75/1.031 habilidades (7,27%), distribuídas por 37/229 variantes. São 371 efeitos estruturados, 140 revisados manualmente e 231 ainda candidatos.
+
+Na rodada seguinte, foram revisados integralmente os kits de Umino Iruka, Mitarashi Anko e Demon Brothers. A análise documentou a proteção de aliado de Iruka que bloqueia dano sem presumir imunidade a efeitos, a armadilha melee reativa, a sinergia de Dual Pin com as demais habilidades de Anko e a janela de Chain Wrap que prepara Chain Shred. O acumulado chegou a 90/1.031 habilidades (8,73%), em 40/229 variantes; 12 variantes estão completas. A camada contém 405 efeitos, 174 revisados manualmente e 231 ainda candidatos.
