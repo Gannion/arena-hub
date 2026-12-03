@@ -53,7 +53,7 @@ const hasDamage = (ability) => {
 };
 const abilityClasses = (ability) => new Set((ability.effect_type || []).map((value) => norm(value)).filter((value) => !["instant", "passive", "delayed"].includes(value)));
 const isEnemy = (effect) => enemyTargets.has(norm(effect.target));
-const isAlly = (effect) => allyTargets.has(norm(effect.target)) || /ally|allies|aliad|team|equipe|self_and_allies/i.test(norm(effect.target));
+const isAlly = (effect) => allyTargets.has(norm(effect.target)) || /ally|allies|aliad|team|equipe|self_and_allies/i.test(norm(effect.target)) || (norm(effect.target) === "mixed" && Array.isArray(effect.recipient_options) && effect.recipient_options.some((recipient) => allyTargets.has(norm(recipient)) || /ally|allies|aliad|team|equipe/i.test(norm(recipient))));
 const isExplicitEnemy = (effect) => enemyOnlyTargets.has(norm(effect.target)) ||
   (norm(effect.target) === "mixed" && /inimig|enemy|opponent/i.test(String(effect.evidence || "")));
 const isExplicitAlly = (effect) => isAlly(effect) && !/enemy|inimig/i.test(norm(effect.target));
@@ -522,9 +522,20 @@ for (const consumer of abilities) {
           ["Não considerar roubo/remoção de chakra inimigo como geração para aliado.", "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."]);
       }
       if (selfCostNeed.length && isAlly(pe) && typeIs(pe, /healing|ally_heal|conditional_heal/)) {
+        const protectionWindowCaveats = [
+          "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+          "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+          "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."
+        ];
+        if (norm(pe.target) === "mixed" && Array.isArray(pe.recipient_options) && pe.recipient_options.some((recipient) => /ally|aliad/i.test(norm(recipient)))) {
+          protectionWindowCaveats.push("O efeito tem destinatários mistos; usar o modo aliado e selecionar o personagem que sofreu o custo, não o modo inimigo.");
+        }
+        if (provider.id === "karin-s--chakra-transfer-3") {
+          protectionWindowCaveats.push("Chakra Transfer cura o aliado escolhido em 35, mas Karin paga 5 de dano Affliction; o destinatário da cura precisa ser o personagem que sofreu o custo da habilidade consumidora.");
+        }
         add(consumer, provider, "protection_window", { evidence: selfCostNeed[0].evidence }, pe,
           "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
-          ["Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.", "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.", "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."]);
+          protectionWindowCaveats);
       }
     }
   }
