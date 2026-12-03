@@ -19604,25 +19604,81 @@
       "ability_id": "edo-tensei-rasa-s--magnet-release-1",
       "character_variant_id": "edo-tensei-rasa-s",
       "ability_name": "Magnet Release",
-      "effects": []
+      "effects": [
+        {
+          "type": "team? self_damage_reduction_affliction_immunity_and_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Rasa manipula seu pó de ouro, fortalecendo a si mesmo. Por 4 turnos, ele <Defense>ganhará 5 pontos de redução de dano<Defense> e <Defense>ignorará dano affliction inimigo<Defense>. Durante esse tempo, <SkillName>'Gold Dust Waterfall'<SkillName> irá <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, Rasa recebe 5 de redução de dano e ignora dano affliction inimigo. Durante essa janela, Gold Dust Waterfall causa +10 dano. É uma preparação defensiva que habilita um bônus ofensivo na habilidade nomeada."
     },
     {
       "ability_id": "edo-tensei-rasa-s--gold-dust-waterfall-2",
       "character_variant_id": "edo-tensei-rasa-s",
       "ability_name": "Gold Dust Waterfall",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_defensive_effect_bypass",
+          "target": "as specified in official description",
+          "evidence": "Rasa envolve um inimigo em uma enorme cachoeira de pó de ouro, <Damage>causando 40 de dano perfurante<Damage> a ele. Por 1 turno, esse inimigo irá <Defense>ignorar efeitos defensivos<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante e faz o alvo ignorar efeitos defensivos por 1 turno. A janela de vulnerabilidade pode combinar com o bônus de +10 de Magnet Release."
     },
     {
       "ability_id": "edo-tensei-rasa-s--gold-dust-shield-3",
       "character_variant_id": "edo-tensei-rasa-s",
       "ability_name": "Gold Dust Shield",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_damage_reduction_affliction_immunity_and_conditional_area_damage",
+          "target": "as specified in official description",
+          "evidence": "Rasa ergue um enorme escudo de pó de ouro para proteger sua equipe. Por 2 turnos, eles <Defense>ganharão 10 pontos de redução de dano<Defense> e ficarão <Defense>imunes a dano affliction<Defense>. Se Rasa puder ser alvo, todos os inimigos irão <Damage>receber 10 de dano<Damage> por 2 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede à equipe 10 de redução de dano e imunidade a dano affliction por 2 turnos. Se Rasa puder ser alvo, todos os inimigos recebem 10 de dano por 2 turnos. O dano global é condicionado à possibilidade de Rasa ser alvo."
     },
     {
       "ability_id": "edo-tensei-rasa-s--gold-dust-manipulation-4",
       "character_variant_id": "edo-tensei-rasa-s",
       "ability_name": "Gold Dust Manipulation",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Rasa (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Rasa (S) por 1 turno."
     },
     {
       "ability_id": "et-nidaime-mizukage-s--major-summoning-giant-clam-1",
@@ -20356,16 +20412,19 @@
       "ability_name": "Enhanced Gatling Punch",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ects>. No próximo turno, <SkillName>'Parasite Demon'<SkillName> será <Improvements>aprimorada e irá atordoar completamente o alvo<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": false
+          "type": "damage_piercing_damage_damage_reduction_and_next_skill_stun_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Sakon golpeia rapidamente um inimigo, <Damage>causando 20 de dano e 15 de dano perfurante<Damage> a ele. Por 1 turno, esse inimigo irá <Effects>causar 15 de dano não-affliction a menos<Effects>. No próximo turno, <SkillName>'Parasite Demon'<SkillName> será <Improvements>aprimorada e irá atordoar completamente o alvo<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e 15 piercing, reduz em 15 o dano não-affliction causado pelo alvo por 1 turno e prepara Parasite Demon para atordoar completamente o alvo no turno seguinte. A preparação é explicitamente para a habilidade nomeada."
     },
     {
       "ability_id": "edo-tensei-sakon-s--parasite-demon-2",
@@ -20373,28 +20432,59 @@
       "ability_name": "Parasite Demon",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Sakon entra no corpo de um inimigo, <Damage>causando 20 de dano affliction<Damage> e <Effects>atordoando<Effects> suas <Classes>habilidades físicas e de chakra<Classes> por 1 turno. Essa habilidade <Effec",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades físicas e de chakra<Classes> por 1 turno",
-          "conditional": false
+          "type": "affliction_damage_class_stun_target_lockout_and_next_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Sakon entra no corpo de um inimigo, <Damage>causando 20 de dano affliction<Damage> e <Effects>atordoando<Effects> suas <Classes>habilidades físicas e de chakra<Classes> por 1 turno. Essa habilidade <Effects>não pode ser usada no mesmo alvo<Effects> no próximo turno. No próximo turno, <SkillName>'Enhanced Gatling Punch'<SkillName> irá <Improvements>causar 5 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction e atordoa habilidades físicas e de chakra do alvo por 1 turno. Não pode ser usado no mesmo alvo no turno seguinte. No próximo turno, Enhanced Gatling Punch causa +5 dano. As duas habilidades se preparam mutuamente, com restrição temporária de repetição no mesmo alvo."
     },
     {
       "ability_id": "edo-tensei-sakon-s--summoning-triple-rashoman-3",
       "character_variant_id": "edo-tensei-sakon-s",
       "ability_name": "Summoning: Triple Rashoman",
-      "effects": []
+      "effects": [
+        {
+          "type": "offensive_skill_removal_and_scaling_destructible_defense_with_cooldown_tradeoff",
+          "target": "as specified in official description",
+          "evidence": "Sakon invoca as paredes do Triplo Rashoman, <Defense>removendo todas as habilidades ofensivas<Defense> de si mesmo e <Defense>ganhando 15 pontos de defesa destrutível<Defense> para cada habilidade que usou na partida. Essa habilidade irá <Effects>aumentar seu cooldown atual em 1<Effects> para cada 15 de defesa destrutível concedida. Esses stacks <Effects>são resetados quando usada<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove todas as habilidades ofensivas de Sakon e concede 15 de defesa destrutível por cada habilidade que Sakon usou na partida. O cooldown atual aumenta em 1 por cada 15 de defesa concedida. Os stacks são resetados quando a habilidade é usada; portanto, o valor defensivo e o cooldown escalam com o número de habilidades previamente usadas."
     },
     {
       "ability_id": "edo-tensei-sakon-s--sakon-chakra-unseal-4",
       "character_variant_id": "edo-tensei-sakon-s",
       "ability_name": "Sakon: Chakra Unseal",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Sakon <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Sakon por 1 turno."
     },
     {
       "ability_id": "edo-tensei-kimimaro-s--bone-rush-1",
@@ -20751,13 +20841,41 @@
       "ability_id": "edo-tensei-roshi-s--multiple-scorching-rocks-1",
       "character_variant_id": "edo-tensei-roshi-s",
       "ability_name": "Multiple Scorching Rocks",
-      "effects": []
+      "effects": [
+        {
+          "type": "split_affliction_damage_and_permanent_passive_scaling",
+          "target": "as specified in official description",
+          "evidence": "Roshi causa 30 de dano affliction a um inimigo e 10 de dano affliction a um inimigo aleatório diferente. 'Passive: Fiery Body' causa 1 de dano adicional permanentemente (acumula).",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano affliction a um inimigo e 10 de dano affliction a outro inimigo aleatório. Cada uso também aumenta permanentemente em 1 o dano de Passive: Fiery Body; o aumento acumula."
     },
     {
       "ability_id": "edo-tensei-roshi-s--lava-armor-2",
       "character_variant_id": "edo-tensei-roshi-s",
       "ability_name": "Lava Armor",
-      "effects": []
+      "effects": [
+        {
+          "type": "unpierceable_defense_reactive_affliction_damage_and_permanent_passive_scaling",
+          "target": "as specified in official description",
+          "evidence": "Roshi ganha 15 de defesa unpierceable e causa 10 de dano affliction a qualquer inimigo que usar uma nova habilidade não-mental nele por 4 turnos. 'Passive: Fiery Body' causa 1 de dano adicional permanentemente (acumula).",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Roshi ganha 15 de defesa unpierceable e, por 4 turnos, causa 10 de dano affliction a inimigos que usarem nova habilidade não-mental nele. Também aumenta permanentemente em 1 o dano de Passive: Fiery Body, acumulando. A defesa é explicitamente unpierceable, distinta de defesa destrutível."
     },
     {
       "ability_id": "edo-tensei-roshi-s--magma-field-3",
@@ -20765,34 +20883,59 @@
       "ability_name": "Magma Field",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "e 'Passive: Fiery Body' no final de cada turno. Nos próximos 3 turnos, o time inimigo irá remover/roubar 1 chakra a menos com suas habilidades. Durante esse tempo, 'Multiple Scorching",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
-        },
-        {
-          "type": "cost_reduction",
-          "target": "unspecified",
-          "evidence": "migo irá remover/roubar 1 chakra a menos com suas habilidades. Durante esse tempo, 'Multiple Scorching Rocks' custará 1 energia aleatória a menos. 'Passive: Fiery Body' causa 1 de dano adicional permanentemente (acumula).",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "passive_auto_trigger_enemy_chakra_theft_reduction_cost_reduction_and_passive_scaling",
+          "target": "as specified in official description",
+          "evidence": "Por 3 turnos, Roshi ativará automaticamente 'Passive: Fiery Body' no final de cada turno. Nos próximos 3 turnos, o time inimigo irá remover/roubar 1 chakra a menos com suas habilidades. Durante esse tempo, 'Multiple Scorching Rocks' custará 1 energia aleatória a menos. 'Passive: Fiery Body' causa 1 de dano adicional permanentemente (acumula).",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, ativa automaticamente Passive: Fiery Body ao final de cada turno. Também reduz em 1 a quantidade de chakra que o time inimigo remove/rouba com habilidades por 3 turnos e reduz em 1 energia aleatória o custo de Multiple Scorching Rocks durante esse período. A habilidade também concede +1 permanente acumulável ao dano de Fiery Body."
     },
     {
       "ability_id": "edo-tensei-roshi-s--roshi-partial-tailed-beast-defense-4",
       "character_variant_id": "edo-tensei-roshi-s",
       "ability_name": "Roshi Partial-Tailed Beast Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability_and_permanent_passive_scaling",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Roshi invulnerável por 1 turno. 'Passive: Fiery Body' causa 1 de dano adicional permanentemente (acumula).",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Roshi por 1 turno e aumenta permanentemente em 1 o dano de Passive: Fiery Body, acumulando. O texto associa o stack ao uso desta habilidade defensiva."
     },
     {
       "ability_id": "edo-tensei-roshi-s--passive-fiery-body-5",
       "character_variant_id": "edo-tensei-roshi-s",
       "ability_name": "Passive: Fiery Body",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_team_affliction_damage_bypassing_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Toda vez que Roshi usa uma nova habilidade, ele causa 1 de dano affliction ao time inimigo ignorando invulnerabilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Passiva: toda vez que Roshi usa uma nova habilidade, causa 1 de dano affliction a toda a equipe inimiga, ignorando invulnerabilidade. O dano aumenta permanentemente por stacks concedidos pelas outras habilidades do kit."
     },
     {
       "ability_id": "edo-tensei-fuu-s--majestic-sting-1",
@@ -21696,9 +21839,22 @@
       "edo-tensei-pakura-s--scorch-release-1",
       "edo-tensei-pakura-s--searing-combat-2",
       "edo-tensei-pakura-s--steaming-murder-3",
-      "edo-tensei-pakura-s--experienced-defense-4"
+      "edo-tensei-pakura-s--experienced-defense-4",
+      "edo-tensei-rasa-s--magnet-release-1",
+      "edo-tensei-rasa-s--gold-dust-waterfall-2",
+      "edo-tensei-rasa-s--gold-dust-shield-3",
+      "edo-tensei-rasa-s--gold-dust-manipulation-4",
+      "edo-tensei-roshi-s--multiple-scorching-rocks-1",
+      "edo-tensei-roshi-s--lava-armor-2",
+      "edo-tensei-roshi-s--magma-field-3",
+      "edo-tensei-roshi-s--roshi-partial-tailed-beast-defense-4",
+      "edo-tensei-roshi-s--passive-fiery-body-5",
+      "edo-tensei-sakon-s--enhanced-gatling-punch-1",
+      "edo-tensei-sakon-s--parasite-demon-2",
+      "edo-tensei-sakon-s--summoning-triple-rashoman-3",
+      "edo-tensei-sakon-s--sakon-chakra-unseal-4"
     ],
-    "reviewed_count": 528,
+    "reviewed_count": 541,
     "reviewed_at": "2026-12-03"
   }
 }
