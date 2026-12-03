@@ -51,7 +51,18 @@ async function loadData() {
       ["boosts", "tweaks", "nerfs"].forEach((group) => (balanceUpdate[group] || []).forEach((item) => {
         if (item.ability_id) balanceOverridesByAbilityId.set(item.ability_id, { ...item, group, version: balanceUpdate.version });
       }));
-      abilities = abilities.map((ability) => ({ ...ability, balance_update: balanceOverridesByAbilityId.get(ability.id) || null }));
+      abilities = abilities.map((ability) => {
+        const update = balanceOverridesByAbilityId.get(ability.id);
+        if (!update) return ability;
+        const effectType = [...(ability.effect_type || [])];
+        if (update.class) {
+          const previous = String(update.previous_class || "").toLowerCase();
+          const index = effectType.findIndex((value) => String(value).toLowerCase() === previous);
+          if (index >= 0) effectType[index] = update.class;
+          else if (!effectType.some((value) => String(value).toLowerCase() === String(update.class).toLowerCase())) effectType.push(update.class);
+        }
+        return { ...ability, effect_type: effectType, balance_update: update };
+      });
     }
     abilitiesById = new Map(abilities.map((ability) => [ability.id, ability]));
     abilitiesByCharacterId = new Map();
@@ -61,7 +72,7 @@ async function loadData() {
     });
     interpretationsByAbilityId = new Map(abilityInterpretations.map((record) => [record.ability_id, record]));
 
-    status.textContent = "Base carregada · " + characters.length + " personagens · " +
+    status.textContent = "Base carregada · Naruto Arena " + (balanceUpdate?.version || "versão não informada") + " · " + characters.length + " personagens · " +
       abilities.length + " habilidades · " + missions.length + " missões";
     status.classList.add("ok");
     loadCollection();
