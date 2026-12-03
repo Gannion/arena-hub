@@ -45,3 +45,7 @@ As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O m
 
 ### Sinergias semânticas
 O Montador cruza condições e custos das habilidades com efeitos de outros personagens. As primeiras regras cobrem a preparação de alvos atordoados para Konan (S) e o suporte de recursos para os custos crescentes de Flying Thunder God de Namikaze Minato. Geração de chakra, redução de custo e remoção/roubo de chakra inimigo são categorias distintas. As sugestões mostram as descrições e fontes que justificam a relação; não representam taxa de vitória.
+
+
+### Leitura tática das habilidades
+A enciclopédia agora exibe sinais táticos candidatos em 11 dimensões, com trechos das descrições que justificam cada pista. Esses marcadores são heurísticos e exigem revisão; não são sinergias confirmadas. As regras estratégicas curadas continuam separadas em `data/sinergias.json`.
