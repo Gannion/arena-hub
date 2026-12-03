@@ -2025,25 +2025,81 @@
       "ability_id": "nohara-rin--pit-trap-1",
       "character_variant_id": "nohara-rin",
       "ability_name": "Pit Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_conditional_action_punishment",
+          "target": "as specified in official description",
+          "evidence": "Rin <Effects>prende<Effects> um inimigo, <Damage>causando 20 de dano perfurante<Damage> a ele. Por 1 turno, se esse inimigo <Classes>usar uma nova habilidade<Classes>, ele irá <Damage>receber mais 20 de dano perfurante<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Prende um inimigo e causa 20 de dano perfurante. Por 1 turno, se ele usar nova habilidade, recebe mais 20 de dano perfurante. É uma punição reativa por ação, sem restrição de classe na descrição."
     },
     {
       "ability_id": "nohara-rin--healing-touch-2",
       "character_variant_id": "nohara-rin",
       "ability_name": "Healing Touch",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing_and_offensive_affliction_skill_removal",
+          "target": "as specified in official description",
+          "evidence": "Rin <Defense>cura<Defense> si mesma ou um aliado <Defense>por 25 de vida<Defense> e <Effects>remove<Effects> todas as <Classes>habilidades affliction ofensivas<Classes> dele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Rin ou um aliado em 25 de vida e remove todas as habilidades affliction ofensivas do alvo. O efeito remove habilidades dessa categoria, não está descrito como imunidade geral a affliction."
     },
     {
       "ability_id": "nohara-rin--medical-kit-3",
       "character_variant_id": "nohara-rin",
       "ability_name": "Medical Kit",
-      "effects": []
+      "effects": [
+        {
+          "type": "three_turn_damage_reduction_and_healing_over_time",
+          "target": "as specified in official description",
+          "evidence": "Rin entrega seu kit médico a si mesma ou a um aliado, concedendo <Defense>15 pontos de redução de dano<Defense> e <Defense>curando 15 de vida<Defense> por 3 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 15 de redução de dano e cura 15 de vida por turno durante 3 turnos ao próprio Rin ou aliado escolhido. Suporte defensivo e cura recorrente."
     },
     {
       "ability_id": "nohara-rin--flee-4",
       "character_variant_id": "nohara-rin",
       "ability_name": "Flee",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Nohara Rin <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Nohara Rin por 1 turno."
     },
     {
       "ability_id": "hyuuga-hanabi--hanabi-gentle-fist-1",
@@ -2348,34 +2404,79 @@
       "ability_name": "Underground Ambush",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Escondido no chão, Oboro ataca um inimigo por trás, <Damage>causando 20 de dano<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Mental<Classes> por 1 turno. Durante <SkillName>'Haze",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical e Mental<Classes> por 1 turno",
-          "conditional": true
+          "type": "damage_physical_mental_stun_and_conditional_area_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Escondido no chão, Oboro ataca um inimigo por trás, <Damage>causando 20 de dano<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Mental<Classes> por 1 turno. Durante <SkillName>'Haze Clones'<SkillName>, essa habilidade é <Improvements>aprimorada<Improvements> e <Improvements>atinge todos os inimigos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e atordoa habilidades Physical e Mental por 1 turno. Durante Haze Clones, o ataque aprimorado atinge todos os inimigos. É um controle de alvo único que vira controle/dano em área durante a preparação."
     },
     {
       "ability_id": "oboro--exploding-kunai-2",
       "character_variant_id": "oboro",
       "ability_name": "Exploding Kunai",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_and_conditional_damage_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Oboro lança um kunai com uma etiqueta explosiva, <Damage>causando 15 de dano a todos os inimigos<Damage>. Durante <SkillName>'Haze Clones'<SkillName>, essa habilidade é <Improvements>aprimorada<Improvements> e <Damage>causa 20 de dano<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a todos os inimigos; durante Haze Clones, o dano aumenta para 20. Recebe bônus de dano durante a preparação."
     },
     {
       "ability_id": "oboro--haze-clones-3",
       "character_variant_id": "oboro",
       "ability_name": "Haze Clones",
-      "effects": []
+      "effects": [
+        {
+          "type": "three_turn_named_skill_upgrades_destructible_defense_and_mental_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "Oboro cria duplicatas ilusórias de si mesmo. Nos próximos 3 turnos, <SkillName>'Exploding Kunai'<SkillName> e <SkillName>'Underground Ambush'<SkillName> serão <Improvements>aprimorados<Improvements>. Durante esse tempo, Oboro ganha 30 <Defense>pontos de defesa destrutível<Defense> e se torna <Defense>invulnerável<Defense> a habilidades <Classes>Mental<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Nos próximos 3 turnos, aprimora Exploding Kunai e Underground Ambush. Durante o mesmo período, Oboro ganha 30 de defesa destrutível e fica invulnerável a habilidades Mental. É preparação ofensiva e defensiva de duração alinhada."
     },
     {
       "ability_id": "oboro--fleet-of-foot-4",
       "character_variant_id": "oboro",
       "ability_name": "Fleet of Foot",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Oboro <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Oboro por 1 turno."
     },
     {
       "ability_id": "shigure--umbrella-toss-1",
@@ -10570,7 +10671,21 @@
       "ability_id": "omoi-s--crescent-moon-beheading-1",
       "character_variant_id": "omoi-s",
       "ability_name": "Crescent Moon Beheading",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_invulnerability_lock_and_ally_offensive_skill_removal",
+          "target": "as specified in official description",
+          "evidence": "Usando sua espada para golpear o inimigo e libertar seus aliados, Omoi <Damage>causa 20 de dano perfurante<Damage> a um inimigo e o impede de se tornar <Defense>invulnerável<Defense> por 1 turno. Em seguida, todos os aliados de Omoi terão todas as <Classes>habilidades ofensivas<Classes> <Effects>removidas<Effects> deles.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e impede o alvo de ficar invulnerável por 1 turno. Em seguida, remove todas as habilidades ofensivas de todos os aliados de Omoi. A descrição não esclarece se remove habilidades ofensivas já aplicadas como efeitos ou desativa habilidades do kit; manter a interpretação literal sem supor limpeza de debuffs."
     },
     {
       "ability_id": "omoi-s--lightning-chakra-stab-2",
@@ -10578,28 +10693,59 @@
       "ability_name": "Lightning Chakra Stab",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "mobilizar um inimigo com apenas um golpe, <Damage>causando 20 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>defensivas<Classes>. Por 1 turno, esse inimigo também fica <Defe",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": "habilidades <Classes>defensivas<Classes>",
-          "conditional": true
+          "type": "piercing_damage_defensive_skill_stun_and_defensive_skill_lock",
+          "target": "as specified in official description",
+          "evidence": "Omoi envolve sua espada com chakra de relâmpago para imobilizar um inimigo com apenas um golpe, <Damage>causando 20 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>defensivas<Classes>. Por 1 turno, esse inimigo também fica <Defense>invulnerável<Defense> a novas habilidades <Classes>defensivas<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante, atordoa habilidades defensivas do alvo e o torna invulnerável a novas habilidades defensivas por 1 turno. Controle direcionado a respostas defensivas."
     },
     {
       "ability_id": "omoi-s--crescent-moon-reverse-beheading-3",
       "character_variant_id": "omoi-s",
       "ability_name": "Crescent Moon Reverse Beheading",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_piercing_damage_and_physical_stun",
+          "target": "as specified in official description",
+          "evidence": "Omoi usa seu kenjutsu reativo para contra-atacar um inimigo. Se esse inimigo <Classes>usar uma nova habilidade ofensiva de dano<Classes>, ele será <Defense>counterado<Defense>, <Damage>sofrerá 10 de dano perfurante<Damage> e terá as habilidades <Classes>Physical<Classes> dele <Effects>atordoadas<Effects>. O alvo desta habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo invisivelmente. Se ele usar nova habilidade ofensiva que cause dano, é counterado, recebe 10 de dano perfurante e tem habilidades Physical atordoadas. O gatilho é restrito a habilidades ofensivas de dano."
     },
     {
       "ability_id": "omoi-s--guard-position-4",
       "character_variant_id": "omoi-s",
       "ability_name": "Guard Position",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Omoi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Omoi (S) por 1 turno."
     },
     {
       "ability_id": "shee-s--sensor-awareness-1",
@@ -24597,9 +24743,21 @@
       "nii-yugito-s--nibi-transformation-1",
       "nii-yugito-s--claw-swipe-2",
       "nii-yugito-s--spectral-fireball-3",
-      "nii-yugito-s--rage-4"
+      "nii-yugito-s--rage-4",
+      "nohara-rin--pit-trap-1",
+      "nohara-rin--healing-touch-2",
+      "nohara-rin--medical-kit-3",
+      "nohara-rin--flee-4",
+      "oboro--underground-ambush-1",
+      "oboro--exploding-kunai-2",
+      "oboro--haze-clones-3",
+      "oboro--fleet-of-foot-4",
+      "omoi-s--crescent-moon-beheading-1",
+      "omoi-s--lightning-chakra-stab-2",
+      "omoi-s--crescent-moon-reverse-beheading-3",
+      "omoi-s--guard-position-4"
     ],
-    "reviewed_count": 762,
+    "reviewed_count": 774,
     "reviewed_at": "2026-12-03"
   }
 }
