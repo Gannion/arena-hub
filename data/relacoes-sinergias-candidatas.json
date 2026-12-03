@@ -39,7 +39,7 @@
     "character_variants": 229,
     "abilities": 1031,
     "reviewed_interpretations": 1031,
-    "candidate_relations": 4105,
+    "candidate_relations": 4113,
     "consumer_variants_with_candidates": 117,
     "relation_counts": {
       "damage_amplification": 286,
@@ -54,7 +54,10 @@
       "enemy_skill_interference": 36,
       "setup_payoff_mark": 154,
       "defense_window_followup_conflict": 4,
-      "enemy_named_skill_termination_interference": 12
+      "enemy_named_skill_termination_interference": 12,
+      "enemy_followup_lockout_conflict": 4,
+      "enemy_ability_removal_followup": 2,
+      "enemy_ability_removal_trigger_conflict": 2
     }
   },
   "candidates": [
@@ -110664,6 +110667,230 @@
       "reason": "A consumidora impõe custo/risco próprio e a provedora pode proteger ou curar aliados.",
       "caveats": [
         "A proteção não necessariamente anula custos próprios; confirmar se cobre o tipo de dano/efeito e a janela."
+      ]
+    },
+    {
+      "id": "candidate-004106",
+      "consumer_character_variant_id": "rock-lee",
+      "consumer_ability_id": "rock-lee--high-speed-taijutsu-1",
+      "provider_character_variant_id": "uzumaki-kushina",
+      "provider_ability_id": "uzumaki-kushina--adamantine-sealing-chains-3",
+      "relation": "enemy_followup_lockout_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "causa 10 de dano",
+      "consumer_effect_type": "damage_over_time",
+      "consumer_effect_target": "enemy",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": "3 turnos",
+      "provider_evidence": "invulnerável",
+      "provider_effect_type": "invulnerability",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": "2 turnos",
+      "provider_effect_limitations": [
+        "Não afirma imunidade a dano direto ou efeitos que não sejam habilidades."
+      ],
+      "reason": "Kushina remove as habilidades defensivas, mas depois torna o alvo invulnerável a quaisquer outras habilidades por 2 turnos; um follow-up no mesmo alvo pode não resolver.",
+      "caveats": [
+        "Conflito condicional à ordem: habilidades aplicadas antes do lockout podem continuar seus efeitos; novas habilidades usadas durante a invulnerabilidade não devem ser presumidas como válidas.",
+        "A invulnerabilidade dura 2 turnos; fora dessa janela, a remoção defensiva pode ter valor próprio.",
+        "Não tratar a remoção inicial de defesas como janela ofensiva sem considerar a invulnerabilidade subsequente."
+      ]
+    },
+    {
+      "id": "candidate-004107",
+      "consumer_character_variant_id": "jiraiya",
+      "consumer_ability_id": "jiraiya--toad-oil-flame-bullet-5",
+      "provider_character_variant_id": "uzumaki-kushina",
+      "provider_ability_id": "uzumaki-kushina--adamantine-sealing-chains-3",
+      "relation": "enemy_followup_lockout_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "15 de dano affliction",
+      "consumer_effect_type": "damage_over_time",
+      "consumer_effect_target": "all_enemies",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": "2 turnos",
+      "provider_evidence": "invulnerável",
+      "provider_effect_type": "invulnerability",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": "2 turnos",
+      "provider_effect_limitations": [
+        "Não afirma imunidade a dano direto ou efeitos que não sejam habilidades."
+      ],
+      "reason": "Kushina remove as habilidades defensivas, mas depois torna o alvo invulnerável a quaisquer outras habilidades por 2 turnos; um follow-up no mesmo alvo pode não resolver.",
+      "caveats": [
+        "Conflito condicional à ordem: habilidades aplicadas antes do lockout podem continuar seus efeitos; novas habilidades usadas durante a invulnerabilidade não devem ser presumidas como válidas.",
+        "A invulnerabilidade dura 2 turnos; fora dessa janela, a remoção defensiva pode ter valor próprio.",
+        "Não tratar a remoção inicial de defesas como janela ofensiva sem considerar a invulnerabilidade subsequente."
+      ]
+    },
+    {
+      "id": "candidate-004108",
+      "consumer_character_variant_id": "maito-gai-s",
+      "consumer_ability_id": "maito-gai-s--gai-nunchaku-style-1",
+      "provider_character_variant_id": "uzumaki-kushina",
+      "provider_ability_id": "uzumaki-kushina--adamantine-sealing-chains-3",
+      "relation": "enemy_followup_lockout_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "15 de dano",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade Physical contra Gai",
+      "consumer_effect_duration": null,
+      "provider_evidence": "invulnerável",
+      "provider_effect_type": "invulnerability",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": "2 turnos",
+      "provider_effect_limitations": [
+        "Não afirma imunidade a dano direto ou efeitos que não sejam habilidades."
+      ],
+      "reason": "Kushina remove as habilidades defensivas, mas depois torna o alvo invulnerável a quaisquer outras habilidades por 2 turnos; um follow-up no mesmo alvo pode não resolver.",
+      "caveats": [
+        "Conflito condicional à ordem: habilidades aplicadas antes do lockout podem continuar seus efeitos; novas habilidades usadas durante a invulnerabilidade não devem ser presumidas como válidas.",
+        "A invulnerabilidade dura 2 turnos; fora dessa janela, a remoção defensiva pode ter valor próprio.",
+        "Não tratar a remoção inicial de defesas como janela ofensiva sem considerar a invulnerabilidade subsequente."
+      ]
+    },
+    {
+      "id": "candidate-004109",
+      "consumer_character_variant_id": "deva-path-pein-s",
+      "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
+      "provider_character_variant_id": "uzumaki-kushina",
+      "provider_ability_id": "uzumaki-kushina--adamantine-sealing-chains-3",
+      "relation": "enemy_followup_lockout_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "counterado",
+      "consumer_effect_type": "reactive_counter",
+      "consumer_effect_target": "enemy",
+      "consumer_effect_trigger": "alvo usar nova habilidade ofensiva",
+      "consumer_effect_duration": "1 turno",
+      "provider_evidence": "invulnerável",
+      "provider_effect_type": "invulnerability",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": "2 turnos",
+      "provider_effect_limitations": [
+        "Não afirma imunidade a dano direto ou efeitos que não sejam habilidades."
+      ],
+      "reason": "Kushina remove as habilidades defensivas, mas depois torna o alvo invulnerável a quaisquer outras habilidades por 2 turnos; um follow-up no mesmo alvo pode não resolver.",
+      "caveats": [
+        "Conflito condicional à ordem: habilidades aplicadas antes do lockout podem continuar seus efeitos; novas habilidades usadas durante a invulnerabilidade não devem ser presumidas como válidas.",
+        "A invulnerabilidade dura 2 turnos; fora dessa janela, a remoção defensiva pode ter valor próprio.",
+        "Não tratar a remoção inicial de defesas como janela ofensiva sem considerar a invulnerabilidade subsequente."
+      ]
+    },
+    {
+      "id": "candidate-004110",
+      "consumer_character_variant_id": "rock-lee",
+      "consumer_ability_id": "rock-lee--high-speed-taijutsu-1",
+      "provider_character_variant_id": "tsuchikage-s",
+      "provider_ability_id": "tsuchikage-s--dust-implode-5",
+      "relation": "enemy_ability_removal_followup",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "causa 10 de dano",
+      "consumer_effect_type": "damage_over_time",
+      "consumer_effect_target": "enemy",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": "3 turnos",
+      "provider_evidence": "habilidades",
+      "provider_effect_type": "effect_removal",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": "alvo afetado por Detachment of Primitive World",
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [],
+      "reason": "Dust Implode remove as habilidades do inimigo afetado por Detachment of Primitive World; pressão de dano posterior pode aproveitar a ausência de habilidades defensivas.",
+      "caveats": [
+        "Exige que o mesmo alvo esteja afetado por Detachment of Primitive World quando Dust Implode resolve.",
+        "A remoção de habilidades não equivale a remover efeitos já aplicados; confirmar quais defesas ativas são removidas.",
+        "Toad Oil Flame Bullet atinge todos os inimigos; o benefício específico é apenas no alvo marcado."
+      ]
+    },
+    {
+      "id": "candidate-004111",
+      "consumer_character_variant_id": "jiraiya",
+      "consumer_ability_id": "jiraiya--toad-oil-flame-bullet-5",
+      "provider_character_variant_id": "tsuchikage-s",
+      "provider_ability_id": "tsuchikage-s--dust-implode-5",
+      "relation": "enemy_ability_removal_followup",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "15 de dano affliction",
+      "consumer_effect_type": "damage_over_time",
+      "consumer_effect_target": "all_enemies",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": "2 turnos",
+      "provider_evidence": "habilidades",
+      "provider_effect_type": "effect_removal",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": "alvo afetado por Detachment of Primitive World",
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [],
+      "reason": "Dust Implode remove as habilidades do inimigo afetado por Detachment of Primitive World; pressão de dano posterior pode aproveitar a ausência de habilidades defensivas.",
+      "caveats": [
+        "Exige que o mesmo alvo esteja afetado por Detachment of Primitive World quando Dust Implode resolve.",
+        "A remoção de habilidades não equivale a remover efeitos já aplicados; confirmar quais defesas ativas são removidas.",
+        "Toad Oil Flame Bullet atinge todos os inimigos; o benefício específico é apenas no alvo marcado."
+      ]
+    },
+    {
+      "id": "candidate-004112",
+      "consumer_character_variant_id": "maito-gai-s",
+      "consumer_ability_id": "maito-gai-s--gai-nunchaku-style-1",
+      "provider_character_variant_id": "tsuchikage-s",
+      "provider_ability_id": "tsuchikage-s--dust-implode-5",
+      "relation": "enemy_ability_removal_trigger_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "15 de dano",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade Physical contra Gai",
+      "consumer_effect_duration": null,
+      "provider_evidence": "habilidades",
+      "provider_effect_type": "effect_removal",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": "alvo afetado por Detachment of Primitive World",
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [],
+      "reason": "Dust Implode remove todas as habilidades do alvo; isso pode impedir o uso de nova habilidade exigido pelo gatilho reativo da consumidora.",
+      "caveats": [
+        "Exige o alvo afetado por Detachment of Primitive World.",
+        "Gai Nunchaku Style precisa que o inimigo use uma nova habilidade Physical; Universal Pull precisa de uma nova habilidade ofensiva.",
+        "Conflito potencial de gatilho, não bloqueio absoluto de todo o dano da habilidade consumidora."
+      ]
+    },
+    {
+      "id": "candidate-004113",
+      "consumer_character_variant_id": "deva-path-pein-s",
+      "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
+      "provider_character_variant_id": "tsuchikage-s",
+      "provider_ability_id": "tsuchikage-s--dust-implode-5",
+      "relation": "enemy_ability_removal_trigger_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "counterado",
+      "consumer_effect_type": "reactive_counter",
+      "consumer_effect_target": "enemy",
+      "consumer_effect_trigger": "alvo usar nova habilidade ofensiva",
+      "consumer_effect_duration": "1 turno",
+      "provider_evidence": "habilidades",
+      "provider_effect_type": "effect_removal",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": "alvo afetado por Detachment of Primitive World",
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [],
+      "reason": "Dust Implode remove todas as habilidades do alvo; isso pode impedir o uso de nova habilidade exigido pelo gatilho reativo da consumidora.",
+      "caveats": [
+        "Exige o alvo afetado por Detachment of Primitive World.",
+        "Gai Nunchaku Style precisa que o inimigo use uma nova habilidade Physical; Universal Pull precisa de uma nova habilidade ofensiva.",
+        "Conflito potencial de gatilho, não bloqueio absoluto de todo o dano da habilidade consumidora."
       ]
     }
   ]
