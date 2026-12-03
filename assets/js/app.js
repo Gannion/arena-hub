@@ -525,16 +525,16 @@ function candidateInteractionMatches(profiles) {
     consumerProfile.skills.forEach((consumerAbility) => {
       const description = consumerAbility.description_raw || "";
       const hasStunnedTargetCondition =
-        /(?:if|when|while)\\s+(?:(?:the|an?)\\s+)?(?:enemy|target)\\s+(?:is|remains|has been)\\s+stunned/i.test(description) ||
-        /against\\s+(?:a|an|the)\\s+stunned\\s+(?:enemy|target)/i.test(description) ||
-        /(?:se|quando|enquanto)\\s+(?:o\\s+)?(?:inimigo|alvo)\\s+(?:estiver\\s+)?atordoado/i.test(description);
-      const hasDamagePayoff = /(?:additional damage|dano adicional|caus(?:e|a|ará)\\s+\\d+\\s+(?:de\\s+)?dano)/i.test(description);
+        /(?:if|when|while)\s+(?:(?:the|an?)\s+)?(?:enemy|target)\s+(?:is|remains|has been)\s+stunned/i.test(description) ||
+        /against\s+(?:a|an|the)\s+stunned\s+(?:enemy|target)/i.test(description) ||
+        /(?:se|quando|enquanto)\s+(?:o\s+)?(?:inimigo|alvo)\s+(?:estiver\s+)?atordoado/i.test(description);
+      const hasDamagePayoff = /(?:additional damage|dano adicional|caus(?:e|a|ará)\s+\d+\s+(?:de\s+)?dano)/i.test(description);
       const interpretation = interpretationFor(consumerAbility.id);
       const reviewedCostIncrease = (interpretation?.effects || []).some((effect) =>
         effect.review_status === "manually_reviewed" &&
         effect.type === "cost_increase" && effect.target === "self_ability"
       );
-      const possibleCostIncrease = /(?:costs?|custará|custara|custa)\\s+(?:\\d+\\s+)?(?:random\\s+)?(?:chakra|chakra aleatório)\\s+(?:more|additional|adicional)/i.test(description);
+      const possibleCostIncrease = /(?:costs?|custará|custara|custa)\s+(?:\d+\s+)?(?:random\s+)?(?:chakra|chakra aleatório)\s+(?:more|additional|adicional)/i.test(description);
       const needsResourceSupport = reviewedCostIncrease || possibleCostIncrease;
 
       if (!hasStunnedTargetCondition && !needsResourceSupport) return;
