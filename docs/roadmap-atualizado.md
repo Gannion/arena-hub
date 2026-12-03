@@ -1,0 +1,79 @@
+# Arena Hub — Roadmap atualizado
+
+**Atualizado em:** 03/12/2026  
+**Objetivo do MVP:** apoiar a composição de equipes de três ninjas no Naruto Arena Classic com dados rastreáveis, coleção local e análise tática explicável. O MVP permanece gratuito e sem backend obrigatório.
+
+## Princípios de desenvolvimento
+
+1. O elenco inteiro importa: nenhuma regra deve ser construída apenas em torno de dois personagens de exemplo.
+2. Normal e (S) são variantes distintas; toda análise usa o ID exato da variante.
+3. Só recomendar personagens marcados como desbloqueados na coleção local.
+4. Toda relação deve mostrar as habilidades, descrições, evidência literal, alvo, destinatário, duração, gatilho, classe, recurso e limitações relevantes.
+5. Distinguir regra revisada, candidato heurístico e eficácia competitiva. Não transformar compatibilidade em promessa de vitória.
+6. Revisão semântica em lotes por família de interação, com validação automatizada dos dados.
+7. O simulador só começa quando as regras necessárias para resolver as mecânicas estiverem suficientemente verificadas.
+
+## Estado do projeto
+
+| Etapa | Estado | Observação |
+|---|---|---|
+| Estruturação e validação dos dados | Avançada | 229 variantes, 1.031 habilidades e 239 missões na base atual |
+| Enciclopédia | Implementada | Busca, fichas, habilidades e missões |
+| Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
+| Coleção/pool | Implementada | Persistência local e backup JSON |
+| Montador de equipes | Implementado | Três personagens, somente desbloqueados |
+| Interpretação semântica | Inicial | 21 habilidades revisadas manualmente; demais registros permanecem candidatos |
+| Banco de sinergias | Inicial | Duas regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
+| Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
+| Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
+| Simulador | Não iniciado | Depende da consolidação das regras de jogo |
+| Balanceamento/manutenção | Processo parcial | Coleta oficial e snapshots já existem; precisa manter rotina de reconciliação |
+
+## Próximos marcos
+
+### M1 — Cobertura semântica do elenco
+- Executar `scripts/relatorio-revisao-semantica.mjs` para produzir o mapa de revisão de todas as variantes.
+- Revisar habilidades em lotes, não por personagem favorito: primeiro efeitos de controle/atordoamento, condições de dano e pré-requisitos; depois economia de chakra/custos; em seguida proteção, cura, counters, efeitos reativos, dano contínuo e área.
+- Para cada efeito, confirmar destinatário, alvo, classe, gatilho, duração, custo, cooldown, condição e limitações.
+- Manter a evidência como substring literal da descrição oficial.
+- Critério de aceite: todos os efeitos que alimentam relações revisadas têm evidência literal, alvo/destinatário e limitações explícitos; a cobertura manual por variante é mensurável.
+
+### M2 — Motor geral de relações entre habilidades
+- Expandir o motor para as famílias: preparação/aproveitamento, suporte de recurso, suporte reativo, proteção, controle/contrajogo e sequência interna de kit.
+- Separar relação revisada de relação candidata em todos os pontos da interface.
+- Evitar compatibilidade se alvo, classe, recurso, destinatário ou janela temporal forem incompatíveis.
+- Critério de aceite: cada relação exibida tem caminho de evidência e ressalvas; candidatos não entram como relações confirmadas.
+
+### M3 — Avaliação explicável de pares e trios
+- Avaliar pares antes de trios; identificar o que cada personagem prepara, aproveita, protege, sustenta ou neutraliza.
+- Apresentar cobertura funcional sem transformar cobertura em pontuação de força.
+- Incluir custo, ordem de uso, condição, duração, cooldown, dependência de alvo, vulnerabilidades e contrajogo.
+- Critério de aceite: análise de um trio explica interações positivas, conflitos, lacunas e dependências sem inferir vitória.
+
+### M4 — Recomendador com coleção
+- Gerar opções somente a partir da coleção desbloqueada.
+- Ordenar por evidência revisada, depois candidatos explícitos, cobertura e diversidade; não usar pesos arbitrários ocultos.
+- Exibir por que cada trio foi sugerido e o que ainda precisa ser testado.
+- Critério de aceite: pelo menos três composições distintas quando houver opções suficientes, com justificativas e limitações.
+
+### M5 — Simulador
+- Modelar custos, geração e remoção de chakra, ordem de resolução, duração, cooldown, classes, alvo, counters, dano, proteção e condições.
+- Começar por cenários controlados com habilidades verificadas.
+- Critério de aceite: resultados reproduzíveis e separados de partidas reais; nenhuma mecânica desconhecida é presumida.
+
+### M6 — Balanceamento e manutenção
+- Comparar snapshots oficiais, identificar mudanças e revalidar interpretações afetadas.
+- Preservar histórico e data da fonte; não confundir data de consulta com data de publicação.
+- Critério de aceite: atualização rastreável e lista de habilidades/relações potencialmente impactadas por patch.
+
+## Auditoria atual da camada semântica
+
+- 229 variantes de personagem.
+- 1.031 habilidades oficiais cadastradas.
+- 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
+- 21 habilidades revisadas manualmente (2,04%).
+- 272 efeitos estruturados identificados; 255 permanecem não revisados.
+- 1.634 sinais heurísticos candidatos em 11 categorias.
+- O relatório por variante é gerado sob demanda pelo script de revisão semântica.
+
+**Conclusão de status:** a base de dados está suficientemente estruturada para avançar o motor de análise, mas a interpretação semântica ainda não está madura para sustentar recomendações competitivas globais. A prioridade é ampliar a revisão por famílias de interação para todo o elenco enquanto se expande, com rótulos explícitos, a análise de pares/trios.
