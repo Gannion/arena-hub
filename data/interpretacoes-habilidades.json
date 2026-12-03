@@ -2719,25 +2719,81 @@
       "ability_id": "sakon--gattling-punch-1",
       "character_variant_id": "sakon",
       "ability_name": "Gattling Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "as specified in official description",
+          "evidence": "Usando um corpo, Sakon e Ukon rapidamente socam um inimigo, <Damage>causando 40 de dano<Damage> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano a um inimigo."
     },
     {
       "ability_id": "sakon--parasite-demon-technique-2",
       "character_variant_id": "sakon",
       "ability_name": "Parasite Demon Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_affliction_link_damage_reduction_and_regeneration",
+          "target": "as specified in official description",
+          "evidence": "Sakon e Ukon irão <Damage>causar 15 de dano affliction<Damage> a um inimigo permanentemente. Durante esse tempo, Sakon ganha 15 pontos de <Defense>redução de dano<Defense> e irá <Defense>curar 5 de vida<Defense> todo turno. Essa habilidade <Improvements>não pode ser usada<Improvements> no <Effects>mesmo alvo<Effects>. Essa habilidade <Improvements>terminará<Improvements> se <Effects>usada<Effects> em um <Invisible>inimigo diferente<Invisible> ou se o inimigo afetado <Effects>morrer<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 15 de dano affliction permanente ao alvo; enquanto ativa, Sakon recebe 15 de redução de dano e cura 5 de vida por turno. Não pode ser usada novamente no mesmo alvo. Termina se for usada em um inimigo diferente ou se o alvo morrer. É um efeito persistente de vínculo com benefício defensivo/regenerativo para Sakon."
     },
     {
       "ability_id": "sakon--rest-3",
       "character_variant_id": "sakon",
       "ability_name": "Rest",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing_and_named_effect_termination",
+          "target": "as specified in official description",
+          "evidence": "Ukon descansa dentro do corpo de Sakon, <Defense>curando-o em 30 de vida<Defense>. Essa habilidade <Effects>terminará<Effects> <SkillName>'Parasite Demon Technique'<SkillName> se estiver ativada no momento.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Sakon em 30 de vida e encerra Parasite Demon Technique se estiver ativa. É uma escolha de recuperação que sacrifica o efeito persistente de Parasite Demon."
     },
     {
       "ability_id": "sakon--summoning-rashoumon-4",
       "character_variant_id": "sakon",
       "ability_name": "Summoning: Rashoumon",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Sakon  <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Sakon por 1 turno."
     },
     {
       "ability_id": "tayuya--summoning-doki-1",
@@ -5675,7 +5731,21 @@
       "ability_id": "sai-s--great-beast-painting-lions-1",
       "character_variant_id": "sai-s",
       "ability_name": "Great Beast Painting: Lions",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_temporary_destructible_defense",
+          "target": "as specified in official description",
+          "evidence": "Sai cria vários leões de tinta para atacar um inimigo, <Damage>causando 30 de dano<Damage>, e por 1 turno, Sai ganhará 15 pontos de <Defense>destructible defense<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e concede a Sai 15 de defesa destrutível por 1 turno."
     },
     {
       "ability_id": "sai-s--great-beast-painting-snake-2",
@@ -5683,19 +5753,19 @@
       "ability_name": "Great Beast Painting: Snake",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Sai cria uma cobra feita de tinta para prender um inimigo, <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno.",
+          "type": "physical_chakra_stun_defense_lock_and_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Sai cria uma cobra feita de tinta para prender um inimigo, <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno. Durante esse tempo, o inimigo não poderá <Defense>reduzir dano<Defense> nem ficar <Defense>invulnerável<Defense>. Esta habilidade <Classes>ignora invulnerabilidade<Classes>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "duration": "por 1 turno",
           "limitations": [
-            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Atordoa habilidades físicas e de chakra do inimigo escolhido por 1 turno; também impede redução de dano e invulnerabilidade durante o efeito."
+      "review_notes": "Atordoa habilidades Physical e Chakra do alvo por 1 turno, impede que ele reduza dano ou fique invulnerável durante esse período e ignora invulnerabilidade. É controle de classe com bloqueio de defesa.",
+      "conditions": []
     },
     {
       "ability_id": "sai-s--adaptive-painting-3",
@@ -5703,29 +5773,39 @@
       "ability_name": "Adaptive Painting",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "ally",
-          "amount": 1,
-          "resource": "random_chakra",
-          "trigger": "quando o chakra do aliado for removido ou roubado, durante 3 turnos",
-          "evidence": "qualquer aliado que tiver seu <Effects>chakra removido/roubado ganhará 1 chakra aleatório<Effects>",
+          "type": "three_turn_ally_reactive_stun_protection_chakra_refund_and_sai_damage_scaling",
+          "target": "as specified in official description",
+          "evidence": "Por 3 turnos, qualquer aliado que for <Effects>atordoado<Effects> ficará <Defense>invulnerável<Defense> por 1 turno; qualquer aliado que tiver seu <Effects>chakra removido/roubado ganhará 1 chakra aleatório<Effects>; Qualquer habilidade não-affliction inimiga que <Damage>causar dano<Damage> em Sai ou seus aliados <Improvements>aumentará o dano<Improvements> de Sai <Improvements>em 10 por 1 turno<Improvements>. Nos próximos 3 turnos, <SkillName>'Great Beast Painting: Snake'<SkillName> será <Improvements>substituído<Improvements>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Gatilho exige que o aliado tenha chakra removido/roubado",
-            "Não é transferência direta do chakra roubado"
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
           ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Interpretação revisada contra a descrição oficial literal."
+      "review_notes": "Por 3 turnos, aliados atordoados ficam invulneráveis por 1 turno; aliados que perderem/ tiverem chakra roubado ganham 1 chakra aleatório; e habilidades inimigas não-affliction que causem dano em Sai ou aliados aumentam o dano de Sai em 10 por 1 turno. Nos próximos 3 turnos, Great Beast Painting: Snake é substituída. Os três gatilhos são distintos e podem ser ativados por eventos diferentes."
     },
     {
       "ability_id": "sai-s--ink-clone-4",
       "character_variant_id": "sai-s",
       "ability_name": "Ink Clone",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Sai (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Sai (S) por 1 turno."
     },
     {
       "ability_id": "sai-s--great-beast-painting-bird-5",
@@ -5733,16 +5813,19 @@
       "ability_name": "Great Beast Painting: Bird",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "a um pássaro gigante de tinta que atinge um inimigo, <Damage>causando 25 de dano<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>physical e chakra<Classes> por 1 turno",
-          "conditional": false
+          "type": "damage_and_physical_chakra_stun",
+          "target": "as specified in official description",
+          "evidence": "Sai cria um pássaro gigante de tinta que atinge um inimigo, <Damage>causando 25 de dano<Damage> e <Effects>atordoando<Effects> suas habilidades <Classes>physical e chakra<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e atordoa habilidades Physical e Chakra do alvo por 1 turno."
     },
     {
       "ability_id": "inuzuka-kiba-s--man-beast-clone-1",
@@ -16080,22 +16163,19 @@
       "ability_name": "Water Prison Shark Dance",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Por 3 turnos, todos os inimigos e todos os aliados terão o <Classes>custo de suas habilidades ofensivas aumentado em 1 chakra aleatório<Classes>, enquanto as <Improvements>habilidades ofensivas de Kisame cust",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
-        },
-        {
-          "type": "cost_reduction",
-          "target": "unspecified",
-          "evidence": "ofensivas aumentado em 1 chakra aleatório<Classes>, enquanto as <Improvements>habilidades ofensivas de Kisame custarão 1 chakra aleatório a menos<Improvements>. Durante esse tempo, qualquer alvo que <Classes>usar uma nova habilidade ofensiv",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "global_offensive_cost_increase_kisame_cost_reduction_and_action_based_bypass",
+          "target": "as specified in official description",
+          "evidence": "Por 3 turnos, todos os inimigos e todos os aliados terão o <Classes>custo de suas habilidades ofensivas aumentado em 1 chakra aleatório<Classes>, enquanto as <Improvements>habilidades ofensivas de Kisame custarão 1 chakra aleatório a menos<Improvements>. Durante esse tempo, qualquer alvo que <Classes>usar uma nova habilidade ofensiva<Classes> irá ignorar <SkillName>'Water Prison Shark Dance'<SkillName> por 1 turno. Esta habilidade termina quando Kisame morrer.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, aumenta em 1 chakra aleatório o custo das habilidades ofensivas de todos os inimigos e aliados, enquanto reduz em 1 chakra aleatório o custo das habilidades ofensivas de Kisame. Cada alvo que usar nova habilidade ofensiva ignora o efeito por 1 turno. Termina se Kisame morrer. É um modificador global de custos com exceção para Kisame e evasão temporária individual por ação."
     },
     {
       "ability_id": "samehada-fusion-kisame-s--non-stop-hunting-2",
@@ -16103,14 +16183,19 @@
       "ability_name": "Non-Stop Hunting",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "turnos, Kisame irá <Damage>causar 20 de dano perfurante<Damage> a esse inimigo e <Effects>remover 1 chakra aleatório<Effects> dele a cada turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "two_turn_piercing_damage_and_random_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Kisame caça implacavelmente um inimigo debaixo d'água. Por 2 turnos, Kisame irá <Damage>causar 20 de dano perfurante<Damage> a esse inimigo e <Effects>remover 1 chakra aleatório<Effects> dele a cada turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, causa 20 de dano perfurante ao alvo e remove 1 chakra aleatório dele a cada turno. Combina dano recorrente e drenagem de recurso."
     },
     {
       "ability_id": "samehada-fusion-kisame-s--great-water-shark-missile-3",
@@ -16118,20 +16203,39 @@
       "ability_name": "Great Water Shark Missile",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "a em forma de tubarão, <Damage>causando 25 de dano<Damage> a todos os inimigos e <Effects>removendo 1 chakra aleatório<Effects> de um inimigo aleatório. Depois disso, Kisame <Def",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "uncounterable_area_damage_random_chakra_removal_and_defense_gain",
+          "target": "as specified in official description",
+          "evidence": "Kisame lança um enorme projétil de água em forma de tubarão, <Damage>causando 25 de dano<Damage> a todos os inimigos e <Effects>removendo 1 chakra aleatório<Effects> de um inimigo aleatório. Depois disso, Kisame <Defense>ganha 15 pontos de defesa destrutível<Defense>. Esta habilidade <Classes>não pode ser counterada<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a todos os inimigos, remove 1 chakra aleatório de um inimigo aleatório e concede 15 de defesa destrutível a Kisame. Não pode ser counterada."
     },
     {
       "ability_id": "samehada-fusion-kisame-s--shark-skin-4",
       "character_variant_id": "samehada-fusion-kisame-s",
       "ability_name": "Shark Skin",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Samehada Fusion Kisame (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e duração estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Samehada Fusion Kisame (S) por 1 turno."
     },
     {
       "ability_id": "uchiha-itachi-s--amaterasu-field-1",
@@ -24818,9 +24922,20 @@
       "preta-path-pein-s--agile-dodge-4",
       "raikage-s--liger-bomb-2",
       "raikage-s--lightning-oppression-horizontal-3",
-      "raikage-s--lightning-speed-4"
+      "raikage-s--lightning-speed-4",
+      "sai-s--great-beast-painting-lions-1",
+      "sai-s--ink-clone-4",
+      "sai-s--great-beast-painting-bird-5",
+      "sakon--gattling-punch-1",
+      "sakon--parasite-demon-technique-2",
+      "sakon--rest-3",
+      "sakon--summoning-rashoumon-4",
+      "samehada-fusion-kisame-s--water-prison-shark-dance-1",
+      "samehada-fusion-kisame-s--non-stop-hunting-2",
+      "samehada-fusion-kisame-s--great-water-shark-missile-3",
+      "samehada-fusion-kisame-s--shark-skin-4"
     ],
-    "reviewed_count": 785,
+    "reviewed_count": 796,
     "reviewed_at": "2026-12-03"
   }
 }
