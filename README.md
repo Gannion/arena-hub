@@ -30,7 +30,9 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 
 A enciclopédia já carrega os quatro conjuntos JSON, oferece busca por nome/variante/vila, filtro por status e ficha expansível. A ficha consulta habilidades e missões pelo ID da variante e exibe as fontes associadas.
 
-O cadastro de habilidades e missões ainda está vazio intencionalmente. Os módulos Missões, Minha coleção e Montador permanecem desativados até que seus fluxos estejam implementados e testados.
+A investigação do Naruto Helper identificou um snapshot histórico de 2022 com 313 personagens e 1.453 habilidades, mas ele não será importado como base atual. A importação em massa aguarda acesso verificável aos dados atuais do Helper. Consulte `docs/importacao-naruto-helper.md`.
+
+O cadastro de habilidades ainda está vazio intencionalmente. As missões têm registros-piloto documentados, com requisitos pendentes quando não foram publicados. Os módulos Missões, Minha coleção e Montador permanecem desativados até que seus fluxos estejam implementados e testados.
 
 ## Fontes iniciais
 
