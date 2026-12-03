@@ -42,7 +42,7 @@
     "character_variants": 229,
     "abilities": 1031,
     "reviewed_interpretations": 1031,
-    "candidate_relations": 4228,
+    "candidate_relations": 4240,
     "consumer_variants_with_candidates": 152,
     "relation_counts": {
       "damage_amplification": 286,
@@ -62,7 +62,8 @@
       "enemy_followup_lockout_conflict": 4,
       "enemy_ability_removal_followup": 2,
       "global_healing_suppression_conflict": 56,
-      "global_destructible_defense_suppression_conflict": 52
+      "global_destructible_defense_suppression_conflict": 52,
+      "enemy_skill_delay_timing_interaction": 12
     }
   },
   "candidates": [
@@ -114016,6 +114017,354 @@
         "Conflito de composição de equipe: o campo global também afeta os aliados de Hanzo enquanto ele estiver vivo.",
         "Somente o componente de cura é suprimido; dano, remoção de efeitos e outros componentes podem continuar resolvendo.",
         "Curas condicionais só são afetadas quando o gatilho de cura ocorre durante a presença do campo."
+      ]
+    },
+    {
+      "id": "candidate-004229",
+      "consumer_character_variant_id": "inuzuka-tsume-s",
+      "consumer_ability_id": "inuzuka-tsume-s--summon-kuromaru-1",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "10 de dano",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade ofensiva não-affliction contra Tsume",
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004230",
+      "consumer_character_variant_id": "maki-s",
+      "consumer_ability_id": "maki-s--weighted-net-scroll-3",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Maki garante para si mesma 50% de redução de dano por 1 turno. Durante esse tempo, se um inimigo usar uma nova habilidade ofensiva nela, o dano das habilidades dele será reduzido em 50% por 1 turno. Esta habilidade é invisível.",
+      "consumer_effect_type": "invisible_self_damage_reduction_and_reactive_enemy_damage_reduction",
+      "consumer_effect_target": "mixed",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004231",
+      "consumer_character_variant_id": "orochimaru-s",
+      "consumer_ability_id": "orochimaru-s--snake-horde-2",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Wave of Swords",
+      "consumer_effect_type": "conditional_effect_application",
+      "consumer_effect_target": "enemy",
+      "consumer_effect_trigger": "alvo usar nova habilidade ofensiva durante o efeito",
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004232",
+      "consumer_character_variant_id": "utakata-s",
+      "consumer_ability_id": "utakata-s--soap-bubble-1",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "1 random chakra",
+      "consumer_effect_type": "conditional_cost_increase",
+      "consumer_effect_target": "self_ability",
+      "consumer_effect_trigger": "primeira nova habilidade ofensiva do alvo",
+      "consumer_effect_duration": "até o próximo uso de Soap Bubble",
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004233",
+      "consumer_character_variant_id": "true-art-deidara-s",
+      "consumer_ability_id": "true-art-deidara-s--c2-dragon-2",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "10 de dano perfurante",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade ofensiva",
+      "consumer_effect_duration": "3 turnos",
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004234",
+      "consumer_character_variant_id": "sasori-of-the-red-sand-s",
+      "consumer_ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "5 de dano affliction",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade ofensiva",
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004235",
+      "consumer_character_variant_id": "sasori-of-the-red-sand-s",
+      "consumer_ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "5 de dano perfurante",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade ofensiva em Sasori",
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004236",
+      "consumer_character_variant_id": "deva-path-pein-s",
+      "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "counterado",
+      "consumer_effect_type": "reactive_counter",
+      "consumer_effect_target": "enemy",
+      "consumer_effect_trigger": "alvo usar nova habilidade ofensiva",
+      "consumer_effect_duration": "1 turno",
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004237",
+      "consumer_character_variant_id": "shinobi-alliance-kakashi-s",
+      "consumer_ability_id": "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Por 3 turnos, Kakashi <Defense>ganha 15 pontos de redução de dano<Defense> e qualquer inimigo que usar uma nova <Classes>habilidade não mental<Classes> nele irá <Damage>receber 10 de dano perfurante<Damage>. Durante esse tempo, todos os inimigos serão <Effects>marcados<Effects> e, se usarem uma nova <Classes>habilidade ofensiva que cause dano<Classes>, as <SkillText>outras habilidades de Kakashi<SkillText> irão permanentemente <Damage>roubar 5 de vida<Damage> deles, causado como uma nova fonte de dano. Esse efeito <Effects>acumula<Effects>.",
+      "consumer_effect_type": "damage_reduction_reactive_piercing_retaliation_and_stacking_permanent_life_steal",
+      "consumer_effect_target": "all_enemies",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004238",
+      "consumer_character_variant_id": "shinobi-alliance-kiba-s",
+      "consumer_ability_id": "shinobi-alliance-kiba-s--three-headed-wolf-2",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "5 de dano perfurante",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade ofensiva",
+      "consumer_effect_duration": "3 turnos",
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004239",
+      "consumer_character_variant_id": "edo-tensei-fuguki-s",
+      "consumer_ability_id": "edo-tensei-fuguki-s--ranged-supression-3",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "um acúmulo de 'Hair Spikes'",
+      "consumer_effect_type": "reactive_stack_application",
+      "consumer_effect_target": "attacking_enemy",
+      "consumer_effect_trigger": "inimigo usar nova habilidade ofensiva durante o efeito",
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
+      ]
+    },
+    {
+      "id": "candidate-004240",
+      "consumer_character_variant_id": "edo-tensei-hanzo-s",
+      "consumer_ability_id": "edo-tensei-hanzo-s--poison-sickle-1",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "relation": "enemy_skill_delay_timing_interaction",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "dano",
+      "consumer_effect_type": "reactive_damage",
+      "consumer_effect_target": "enemy",
+      "consumer_effect_trigger": "alvo usar nova habilidade ofensiva durante 1 turno",
+      "consumer_effect_duration": null,
+      "provider_evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "provider_effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "provider_effect_target": "all_enemies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      "caveats": [
+        "Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+        "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."
       ]
     }
   ]
