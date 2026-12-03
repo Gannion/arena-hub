@@ -34,7 +34,7 @@ A enciclopédia já carrega os quatro conjuntos JSON, oferece busca por nome/var
 
 A coleta oficial já foi executada com sucesso pelo GitHub Actions, sem exigir computador local. O catálogo foi importado para a base canônica: 228 personagens/variantes vindos do endpoint oficial, mais Roshi incluído com evidência reportada pelo usuário porque não apareceu nesse endpoint; 1.031 habilidades oficiais vinculadas às variantes; e 239 missões extraídas do bundle público, das quais 206 possuem recompensa de personagem. Os snapshots brutos permanecem em `data/importacao-oficial/`. A base foi verificada quanto a IDs duplicados, habilidades sem personagem, recompensas sem personagem e fontes ausentes: nenhum problema encontrado. Consulte `docs/coleta-dados-oficiais.md` e `docs/comparativo-helper-vs-oficial-2026-12-03.md`. O snapshot histórico do Naruto Helper de 2022 é usado apenas para comparação de nomenclatura e evidências históricas, não como fonte atual de mecânicas.
 
-O cadastro de habilidades ainda está vazio intencionalmente. As missões têm registros-piloto documentados, com requisitos pendentes quando não foram publicados. Os módulos Missões, Minha coleção e Montador permanecem desativados até que seus fluxos estejam implementados e testados.
+As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O módulo Missões está ativo, com busca textual, filtro por tipo de recompensa e visualização dos objetivos, pré-requisitos e personagens necessários. As 33 recompensas de borda também são preservadas. Minha coleção e Montador continuam desativados enquanto seus fluxos não estiverem implementados e testados. Roshi está cadastrado com evidência reportada pelo usuário, aguardando reconciliação com o endpoint público.
 
 ## Fontes iniciais
 
