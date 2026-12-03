@@ -249,4 +249,9 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "inuzuka-kiba-s--piercing-fang-2"), false,
   "Uma habilidade que já concede imunidade a stun não é uma vulnerabilidade que precise de proteção adicional.");
 
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "immunity_support" &&
+  item.consumer_ability_id === "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2"), false,
+  "Um gatilho benéfico ativado quando o próprio personagem é atordoado não deve ser tratado como vulnerabilidade que precisa de imunidade a stun.");
+
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
