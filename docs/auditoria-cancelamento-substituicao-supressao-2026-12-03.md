@@ -85,6 +85,22 @@ O arquivo `data/utilitarios-remocao-efeitos.json` agora registra **13 utilitári
 - A suíte de regressão valida cada entrada contra a habilidade e a interpretação revisada de origem.
 - Remoção de habilidades de dano (Trained Healing) permanece separada de cleanse universal; modos self-only não são apresentados como suporte a parceiro.
 
+## Auditoria de substituição e término de efeitos
+
+A varredura da versão auditada encontrou:
+- **75** registros de `ability_replacement`; somente **1** substitui diretamente as habilidades do inimigo: Yamanaka Fu — Mind Puppet Switch, após counterar a primeira habilidade ofensiva Física/Chakra contra Fu ou aliado. A substituição dura 2 turnos.
+- **12** registros de `skill_replacement`; são transformações/substituições da própria habilidade do usuário, não do kit inimigo.
+- **3** registros de `ability_unlock`; todos habilitam habilidades do próprio usuário.
+- **20** registros de `effect_termination`; somente **1** encerra habilidades do inimigo: Jiraiya — Toad Oil Projectile encerra Action e Control de alvos marcados por Wild Lion Mane. Os demais encerram armadilhas, marcas, campos ou efeitos do próprio kit.
+
+Exclusões semânticas importantes:
+- Iruka — Sealed Bombs Square Formation encerra a própria armadilha quando o inimigo usa uma habilidade; não cancela a habilidade inimiga.
+- Gaara — Constricting Sand Prison encerra a própria prisão após o primeiro counter; o counter é uma operação separada.
+- Asuma — Ash Pile Burning: Ignite consome Ash Pile Cloud; encerra o efeito marcado, não uma habilidade do inimigo.
+- White Rage, Change of Heart e várias outras substituem a própria habilidade por outra versão; não substituem habilidades inimigas.
+
+A regressão agora fixa os limites de 75 substituições, 20 términos, 1 substituição externa e 1 terminação direta de habilidade inimiga para a versão de dados auditada.
+
 ## Índice estruturado de disrupção inimiga
 
 O arquivo `data/utilitarios-disrupcao-inimiga.json` registra **27 operações/provedores** com evidência literal, tipo interpretado, destinatário, duração, gatilho, operações secundárias e ressalvas. Ele mantém separadas:
