@@ -4,6 +4,7 @@ let characters = [];
 let abilities = [];
 let missions = [];
 let sources = [];
+let activeMissionSection = "character";
 
 const statusLabels = {
   confirmed: "Confirmado",
@@ -76,35 +77,48 @@ function renderMission(mission) {
 }
 
 
+function cosmeticRewardLabel(rewardId) {
+  const raw = String(rewardId || "");
+  if (raw.startsWith("[PremiumSkin]")) return "Skin";
+  if (raw.startsWith("[CustomRank]")) return "Título / rank";
+  if (raw.toLowerCase().includes("border")) return "Borda";
+  return "Recompensa cosmética";
+}
+
 function renderMissions() {
   const term = $("#mission-search").value.trim().toLocaleLowerCase("pt-BR");
-  const type = $("#mission-type-filter").value;
   const filtered = missions.filter((mission) => {
+    const isCharacterMission = Boolean(mission.reward_character_variant_id);
+    const isCosmeticMission = !isCharacterMission && Boolean(mission.reward_border_id);
+    const belongsToSection = activeMissionSection === "character" ? isCharacterMission : isCosmeticMission;
+    if (!belongsToSection) return false;
     const rewardCharacter = characters.find((item) => item.id === mission.reward_character_variant_id);
-    const rewardType = mission.reward_character_variant_id ? "character" : mission.reward_border_id ? "border" : "other";
     const searchable = [mission.name, mission.description, ...(mission.requirements || []),
       ...(mission.required_characters || []), rewardCharacter?.variant_name, mission.reward_border_id]
       .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
-    return searchable.includes(term) && (!type || rewardType === type);
+    return searchable.includes(term);
   });
-  $("#result-count").textContent = filtered.length + " de " + missions.length + " missão(ões)";
+  const sectionTotal = missions.filter((mission) => activeMissionSection === "character"
+    ? Boolean(mission.reward_character_variant_id)
+    : !mission.reward_character_variant_id && Boolean(mission.reward_border_id)).length;
+  $("#result-count").textContent = filtered.length + " de " + sectionTotal + " missão(ões)";
   if (!filtered.length) {
-    $("#mission-results").innerHTML = '<div class="empty"><div class="empty-mark">⌖</div><h3>Nenhuma missão encontrada</h3><p>Tente outro termo ou filtro.</p></div>';
+    $("#mission-results").innerHTML = '<div class="empty"><div class="empty-mark">⌖</div><h3>Nenhuma missão encontrada</h3><p>Tente outro termo nesta categoria.</p></div>';
     return;
   }
   $("#mission-results").innerHTML = '<div class="cards">' + filtered.map((mission) => {
     const rewardCharacter = characters.find((item) => item.id === mission.reward_character_variant_id);
     const reward = rewardCharacter ? "Desbloqueia: " + rewardCharacter.variant_name
-      : mission.reward_border_id ? "Recompensa: borda de perfil " + mission.reward_border_id
-      : "Sem recompensa de personagem/borda identificada";
+      : cosmeticRewardLabel(mission.reward_border_id) + ": " + mission.reward_border_id;
     const required = (mission.required_characters || []).length
       ? '<p class="meta">Personagens necessários: ' + escapeHtml(mission.required_characters.join(", ")) + '</p>' : "";
     const wins = mission.required_wins == null ? "Ver objetivos detalhados" : mission.required_wins + " vitória(s)";
     const requirements = (mission.requirements || []).length
       ? '<details class="mission-requirements"><summary>Ver requisitos e objetivos (' + mission.requirements.length + ')</summary><ul>' +
         mission.requirements.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></details>' : "";
+    const rewardTag = activeMissionSection === "character" ? "Desbloqueio de personagem" : cosmeticRewardLabel(mission.reward_border_id);
     return '<article class="card"><div class="card-topline"><span class="tag status-confirmed">Confirmada</span><span class="meta">' + escapeHtml(wins) + '</span></div>' +
-      '<h3>' + escapeHtml(mission.name) + '</h3><p class="meta">' + escapeHtml(reward) + '</p>' + required + requirements +
+      '<h3>' + escapeHtml(mission.name) + '</h3><p class="meta"><strong>' + escapeHtml(rewardTag) + '</strong> · ' + escapeHtml(reward) + '</p>' + required + requirements +
       '<p class="meta">Fonte oficial vinculada</p></article>';
   }).join("") + '</div>';
 }
@@ -197,7 +211,7 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : button.textContent.trim();
     $("#section-description").textContent = isEncyclopedia
       ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
-      : isMissions ? "Encontre requisitos, personagens necessários e recompensas das missões."
+      : isMissions ? "Escolha entre missões para desbloquear personagens ou recompensas cosméticas."
       : "Este módulo será conectado à base de dados em uma próxima etapa.";
     $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
     $("#missions-panel").classList.toggle("hidden", !isMissions);
@@ -209,5 +223,16 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
 $("#search").addEventListener("input", renderCharacters);
 $("#status-filter").addEventListener("change", renderCharacters);
 $("#mission-search").addEventListener("input", renderMissions);
-$("#mission-type-filter").addEventListener("change", renderMissions);
+document.querySelectorAll("[data-mission-section]").forEach((button) => {
+  button.addEventListener("click", () => {
+    activeMissionSection = button.dataset.missionSection;
+    document.querySelectorAll("[data-mission-section]").forEach((item) => {
+      const active = item === button;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", String(active));
+    });
+    renderMissions();
+  });
+});
+
 loadData();
