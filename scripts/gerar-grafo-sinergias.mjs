@@ -166,9 +166,12 @@ for (const consumer of abilities) {
         /self|ally|aliad/i.test(norm(e.target)) &&
         /stun|atordo|affliction|aflição|debuff|harmful_effect|negative_effect/i.test(norm(e.type) + " " + effectText(e)) &&
         !/damage|dano|cost|custo|life|vida|health/i.test(norm(e.type) + " " + effectText(e)));
-      const consumerSelfDamageRisk = ce.filter((e) =>
-        /self|ally|aliad/i.test(norm(e.target)) &&
-        /damage|dano|affliction|aflição|life_cost|health_cost/i.test(norm(e.type) + " " + effectText(e)));
+      const consumerSelfDamageRisk = ce.filter((e) => {
+        const type = norm(e.type);
+        const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_health_cost|life_cost|health_cost/.test(type);
+        const directSelfDamage = /self_damage/.test(type) && !/reduction|immunity|defense|healing|removal/.test(type);
+        return /self|ally|aliad/i.test(norm(e.target)) && (explicitSelfCost || directSelfDamage);
+      });
 
       const providerCleanse = /(remov|cleanse)/i.test(norm(pe.type)) &&
         !/chakra_removal|stack_removal|cooldown_removal/i.test(norm(pe.type)) &&
@@ -196,7 +199,10 @@ for (const consumer of abilities) {
           /affliction|aflição/i.test(providerText)) ||
         (needsStunImmunity && /stun_immunity|harmful_effect_immunity|effect_immunity/.test(providerImmunityType)) ||
         (needsStatusAfflictionImmunity && /affliction_immunity|harmful_effect_immunity|effect_immunity/.test(providerImmunityType));
-      if ((consumerSelfStatus.length || consumerSelfDamageRisk.length) && compatibleImmunity && isExplicitAlly(pe)) {
+      const immunityRecipientExplicit = /self_and_allies|self and allies|self_or_ally|selected_ally|ally_or_team|all_allies|team/i.test(norm(pe.target)) ||
+        /aliad|ally|equipe|team/i.test(providerText);
+      if ((consumerSelfStatus.length || consumerSelfDamageRisk.length) && compatibleImmunity &&
+          isExplicitAlly(pe) && immunityRecipientExplicit) {
         const risk = consumerSelfStatus[0] || consumerSelfDamageRisk[0];
         add(consumer, provider, "immunity_support", risk, pe,
           "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
