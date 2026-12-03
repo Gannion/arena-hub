@@ -1121,25 +1121,81 @@
       "ability_id": "yamanaka-ino--change-of-heart-2",
       "character_variant_id": "yamanaka-ino",
       "ability_name": "Change of Heart",
-      "effects": []
+      "effects": [
+        {
+          "type": "enemy_stun_defense_lock_and_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Ino assume o controle da mente de um inimigo. Por 3 turnos, esse inimigo será <Effects>atordoado<Effects> e não poderá <Defense>reduzir dano<Defense> ou <Defense>se tornar invulnerável<Defense>. Nos próximos 2 turnos, essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Art of the Valentine'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Controla um inimigo por 3 turnos: atordoa o inimigo e impede redução de dano ou invulnerabilidade. Nos 2 turnos seguintes, esta habilidade é substituída por Art of the Valentine. A janela de controle prepara o ataque de Valentine com bônus de dano."
     },
     {
       "ability_id": "yamanaka-ino--chakra-hair-strand-trap-3",
       "character_variant_id": "yamanaka-ino",
       "ability_name": "Chakra Hair Strand Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_triggered_duration_extension_and_defense_lock",
+          "target": "as specified in official description",
+          "evidence": "Ino cria uma armadilha para um inimigo. Por 1 turno, se esse inimigo <Classes>usar uma nova habilidade ofensiva<Classes>, então por 2 turnos, <SkillName>'Change of Heart'<SkillName> irá <Improvements>durar 1 turno adicional<Improvements> nesse inimigo e <SkillName>'Mind Body Disturbance'<SkillName> fará com que esse inimigo não possa <Defense>reduzir dano<Defense> ou <Defense>se tornar invulnerável<Defense> por 2 turnos. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Armadilha invisível por 1 turno: se o alvo usar nova habilidade ofensiva, Change of Heart dura +1 turno nesse inimigo e Mind Body Disturbance impede redução de dano/invulnerabilidade por 2 turnos. Gatilho conecta as duas habilidades nomeadas; não presumir que a armadilha aplique Mind Body Disturbance se ela não estiver disponível."
     },
     {
       "ability_id": "yamanaka-ino--ino-block-4",
       "character_variant_id": "yamanaka-ino",
       "ability_name": "Ino Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yamanaka Ino <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yamanaka Ino por 1 turno."
     },
     {
       "ability_id": "yamanaka-ino--art-of-the-valentine-5",
       "character_variant_id": "yamanaka-ino",
       "ability_name": "Art of the Valentine",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage_bonus",
+          "target": "as specified in official description",
+          "evidence": "Ino <Damage>causa 25 de dano<Damage> a um inimigo. Se usada em um inimigo afetado por <SkillName>'Change of Heart<SkillName>', essa habilidade irá <Improvements>causar 30 de dano<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a um inimigo, ou 30 se o alvo estiver afetado por Change of Heart. É o payoff de dano da sequência de controle."
     },
     {
       "ability_id": "tenten--twin-rising-dragons-1",
@@ -7345,25 +7401,81 @@
       "ability_id": "yamanaka-ino-s--mind-body-switch-1",
       "character_variant_id": "yamanaka-ino-s",
       "ability_name": "Mind Body Switch",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_delayed_skill_termination_and_stun",
+          "target": "as specified in official description",
+          "evidence": "Ino força sua mente dentro de um inimigo, <Damage>causando 25 de dano perfurante<Damage> e <Effects>encerrando<Effects> qualquer habilidade <Classe>atrasada<Classe> que esse inimigo possui. Em seguida, esse inimigo será <Effects>atordoado<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante, encerra todas as habilidades atrasadas do alvo e o atordoa por 1 turno. É counter natural de estratégias baseadas em efeitos atrasados, seguido de controle."
     },
     {
       "ability_id": "yamanaka-ino-s--proxy-surveillance-2",
       "character_variant_id": "yamanaka-ino-s",
       "ability_name": "Proxy Surveillance",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_skill_delay",
+          "target": "as specified in official description",
+          "evidence": "Ino prevê o movimento de um inimigo. Por 1 turno, se esse personagem <Classes>usar uma nova habilidade ofensiva<Classes>, ela será <Effects>atrasada<Effects> em 2 turnos. <Invisible>Esta habilidade é invisível.<Invisible>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Armadilha invisível de 1 turno: se o inimigo usar nova habilidade ofensiva, essa habilidade é atrasada em 2 turnos. A descrição não diz que cancela a habilidade; trata-se de atraso."
     },
     {
       "ability_id": "yamanaka-ino-s--rudimentary-healing-3",
       "character_variant_id": "yamanaka-ino-s",
       "ability_name": "Rudimentary Healing",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_heal_with_previous_turn_condition",
+          "target": "as specified in official description",
+          "evidence": "Usando suas habilidades de cura, Ino <Defense>cura<Defense> um aliado <Defense>em 20 de vida<Defense>. Se Ino tiver <Classes>usado uma de suas outras habilidades<Classes> no turno anterior, esta habilidade <Improvements>curará 10 de vida adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura um aliado em 20 de vida. Se Ino usou uma de suas outras habilidades no turno anterior, cura +10. Sinergia de sequência: usar uma habilidade da Ino no turno anterior prepara cura de 30."
     },
     {
       "ability_id": "yamanaka-ino-s--hide-4",
       "character_variant_id": "yamanaka-ino-s",
       "ability_name": "Hide",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yamanaka Ino (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yamanaka Ino (S) por 1 turno."
     },
     {
       "ability_id": "tenten-s--weapon-upgrade-1",
@@ -8358,25 +8470,81 @@
       "ability_id": "yamashiro-aoba-s--crow-assault-1",
       "character_variant_id": "yamashiro-aoba-s",
       "ability_name": "Crow Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_and_team_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Aoba <Damage>causa 5 de dano<Damage> a todos os inimigos por 4 turnos. Toda a equipe de Aoba também ganhará 5 <Defense>pontos de redução de dano<Defense> por 4 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 5 de dano a todos os inimigos por 4 turnos e concede 5 de redução de dano a toda a equipe de Aoba pelo mesmo período. Pressão global gradual combinada com defesa coletiva."
     },
     {
       "ability_id": "yamashiro-aoba-s--crow-convergence-2",
       "character_variant_id": "yamashiro-aoba-s",
       "ability_name": "Crow Convergence",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_lock_damage_and_mental_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Aoba primeiro torna um inimigo incapaz de <Defense>reduzir dano<Defense> ou ficar <Defense>invulnerável<Defense> e <Damage>causa 30 de dano<Damage> nele por 1 turno. Por 3 turnos, esse inimigo <Improvements>receberá 5 de dano mental adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Impede o alvo de reduzir dano ou ficar invulnerável e causa 30 de dano por 1 turno; por 3 turnos, o alvo recebe +5 dano mental. Combina remoção de defesas com preparação de dano mental."
     },
     {
       "ability_id": "yamashiro-aoba-s--chakra-imbued-kunai-3",
       "character_variant_id": "yamashiro-aoba-s",
       "ability_name": "Chakra Imbued Kunai",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_beneficial_effect_immunity_and_damage_amplification",
+          "target": "as specified in official description",
+          "evidence": "Aoba mira um inimigo por 2 turnos. Se uma nova habilidade de <Defense>counterar<Defense>, <Defense>refletir<Defense> ou <Defense>invulnerabilidade<Defense> for usada nesse inimigo, ele <Defense>ignorará<Defense> efeitos <Classes>benéficos<Classes> por 1 turno. Enquanto ativa, esse inimigo <Improvements>recebe 10 de dano adicional<Improvements> das habilidades de Aoba. <Invisible>Esta habilidade é invisível<Invisible> e <Effects>termina<Effects> quando acionada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 2 turnos. Se ele receber uma nova habilidade que countere, reflita ou conceda invulnerabilidade, passa a ignorar efeitos benéficos por 1 turno. Enquanto marcada, recebe +10 dano das habilidades de Aoba. A habilidade é invisível e termina quando acionada. É punição condicional contra respostas defensivas; o gatilho depende do alvo receber uma habilidade dessas categorias."
     },
     {
       "ability_id": "yamashiro-aoba-s--crow-smoke-screen-4",
       "character_variant_id": "yamashiro-aoba-s",
       "ability_name": "Crow Smoke Screen",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yamashiro Aoba (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yamashiro Aoba (S) por 1 turno."
     },
     {
       "ability_id": "izumo-and-kotetsu-s--mace-crush-1",
@@ -8692,16 +8860,19 @@
       "ability_name": "Mastered Mind Disturbance",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Inoichi invade a mente de um inimigo, <Damage>causando 10 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno. Se usada um turno após <SkillN",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> por 1 turno",
-          "conditional": true
+          "type": "piercing_damage_non_mental_stun_and_conditional_bonus",
+          "target": "as specified in official description",
+          "evidence": "Inoichi invade a mente de um inimigo, <Damage>causando 10 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno. Se usada um turno após <SkillName>'Mind Shatter'<SkillName>, essa habilidade irá <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante e atordoa habilidades não mentais do alvo por 1 turno. Se usada um turno após Mind Shatter, causa +10 dano. A sequência com Mind Shatter é um bônus condicional explícito."
     },
     {
       "ability_id": "yamanaka-inoichi-s--mind-shatter-2",
@@ -8764,13 +8935,41 @@
       "ability_id": "yamanaka-inoichi-s--mental-invasion-3",
       "character_variant_id": "yamanaka-inoichi-s",
       "ability_name": "Mental Invasion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_offense_reversal_and_effect_suppression",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, se um inimigo usar uma nova <Classes>habilidade ofensiva<Classes>, essa habilidade irá <Defense>curar em vez de causar dano<Defense>, e seus <Effects>efeitos que não causam dano serão anulados<Effects>. Essa habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Armadilha invisível por 1 turno: se um inimigo usar nova habilidade ofensiva, essa habilidade passa a curar em vez de causar dano e seus efeitos sem dano são anulados. A redação não esclarece se o efeito de cura substitui integralmente o dano ou como é calculada a cura; preservar a ambiguidade."
     },
     {
       "ability_id": "yamanaka-inoichi-s--sensing-water-sphere-4",
       "character_variant_id": "yamanaka-inoichi-s",
       "ability_name": "Sensing Water Sphere",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yamanaka Inoichi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yamanaka Inoichi (S) por 1 turno."
     },
     {
       "ability_id": "morino-ibiki-s--payback-1",
@@ -13217,16 +13416,19 @@
       "ability_name": "Charged Mystical Palm",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Se usada em um inimigo: Kabuto cura 5 de vida, causa 20 de dano perfurante a esse inimigo e atordoa as habilidedes com efeitos atordoantes dele. <br> Se usada em um aliado ou nele mesmo: Cura 20 de v",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
+          "type": "dual_target_mode_damage_heal_affliction_removal_and_stun_effects",
+          "target": "as specified in official description",
+          "evidence": "Se usada em um inimigo: Kabuto cura 5 de vida, causa 20 de dano perfurante a esse inimigo e atordoa as habilidedes com efeitos atordoantes dele. <br> Se usada em um aliado ou nele mesmo: Cura 20 de vida, remove todas as habilidades Affliction, e faz ignorar efeitos atordoantes por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Habilidade com dois modos de alvo. Em inimigo: Kabuto cura 5, causa 20 piercing e atordoa as habilidades que aplicam stun do alvo. Em aliado ou em si: cura 20, remove todas as habilidades Affliction e concede imunidade a efeitos atordoantes por 1 turno. A escolha do alvo altera integralmente o pacote de efeitos."
     },
     {
       "ability_id": "yakushi-kabuto-s--dead-soul-jutsu-2",
@@ -13234,16 +13436,19 @@
       "ability_name": "Dead Soul Jutsu",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Kabuto causa 25 de dano a um inimigo. Por 2 turnos, todos os outros inimigos terão suas habilidades de cura atordoadas. Permanentemente, o dano e cura de 'Charged Mystical Palm' serão aumentados em 10. Esta habilidade",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 2 turno",
-          "target_classes": "habilidades de cura atordoadas",
-          "conditional": false
+          "type": "damage_healing_skill_stun_and_permanent_skill_scaling",
+          "target": "as specified in official description",
+          "evidence": "Kabuto causa 25 de dano a um inimigo. Por 2 turnos, todos os outros inimigos terão suas habilidades de cura atordoadas. Permanentemente, o dano e cura de 'Charged Mystical Palm' serão aumentados em 10. Esta habilidade não pode ser counterada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a um inimigo e atordoa habilidades de cura de todos os outros inimigos por 2 turnos. Aumenta permanentemente em 10 o dano e a cura de Charged Mystical Palm. Não pode ser counterada. A sinergia interna fortalece os dois modos de Palm: dano contra inimigo e cura em aliado/próprio."
     },
     {
       "ability_id": "yakushi-kabuto-s--orochimaru-cells-takeover-3",
@@ -13251,20 +13456,39 @@
       "ability_name": "Orochimaru Cells Takeover",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Kabuto se prepara por 2 turnos. Durante esse tempo, se sua vida chegar a 0, ela será definida como 35 e ele ganhará 2 chakras aleatórios, encerrando a habilidade. Esta habilidade é invisível até ser ativa",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "invisible_delayed_death_prevention_and_chakra_gain",
+          "target": "as specified in official description",
+          "evidence": "Kabuto se prepara por 2 turnos. Durante esse tempo, se sua vida chegar a 0, ela será definida como 35 e ele ganhará 2 chakras aleatórios, encerrando a habilidade. Esta habilidade é invisível até ser ativada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Preparação invisível de 2 turnos: se a vida de Kabuto chegar a 0 durante a janela, define a vida como 35, concede 2 chakras aleatórios e encerra a habilidade. É um gatilho de sobrevivência, não uma invulnerabilidade contínua."
     },
     {
       "ability_id": "yakushi-kabuto-s--kabuto-dodge-4",
       "character_variant_id": "yakushi-kabuto-s",
       "ability_name": "Kabuto Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yakushi Kabuto (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yakushi Kabuto (S) por 1 turno."
     },
     {
       "ability_id": "uchiha-sasuke-s--chidori-nagashi-1",
@@ -27064,9 +27288,28 @@
       "yakushi-kabuto--mystical-palm-technique-1",
       "yakushi-kabuto--temple-of-nirvana-2",
       "yakushi-kabuto--secret-healing-wound-destruction-3",
-      "yakushi-kabuto--dead-soul-technique-4"
+      "yakushi-kabuto--dead-soul-technique-4",
+      "yakushi-kabuto-s--charged-mystical-palm-1",
+      "yakushi-kabuto-s--dead-soul-jutsu-2",
+      "yakushi-kabuto-s--orochimaru-cells-takeover-3",
+      "yakushi-kabuto-s--kabuto-dodge-4",
+      "yamanaka-ino--change-of-heart-2",
+      "yamanaka-ino--chakra-hair-strand-trap-3",
+      "yamanaka-ino--ino-block-4",
+      "yamanaka-ino--art-of-the-valentine-5",
+      "yamanaka-ino-s--mind-body-switch-1",
+      "yamanaka-ino-s--proxy-surveillance-2",
+      "yamanaka-ino-s--rudimentary-healing-3",
+      "yamanaka-ino-s--hide-4",
+      "yamanaka-inoichi-s--mastered-mind-disturbance-1",
+      "yamanaka-inoichi-s--mental-invasion-3",
+      "yamanaka-inoichi-s--sensing-water-sphere-4",
+      "yamashiro-aoba-s--crow-assault-1",
+      "yamashiro-aoba-s--crow-convergence-2",
+      "yamashiro-aoba-s--chakra-imbued-kunai-3",
+      "yamashiro-aoba-s--crow-smoke-screen-4"
     ],
-    "reviewed_count": 977,
+    "reviewed_count": 996,
     "reviewed_at": "2026-12-03"
   }
 }
