@@ -39,7 +39,7 @@ const reviewed = (abilityId) => {
 const norm = (value) => String(value || "").toLocaleLowerCase("pt-BR");
 const enemyTargets = new Set(["enemy", "enemy_abilities", "all_enemies", "all_other_enemies", "primary_enemy", "mixed", "all_targets"]);
 const allyTargets = new Set(["ally", "self_or_ally", "self_and_allies", "all_allies", "team", "marked_ally", "selected ally"]);
-const enemyOnlyTargets = new Set(["enemy", "all_enemies", "all_other_enemies", "primary_enemy"]);
+const enemyOnlyTargets = new Set(["enemy", "all_enemies", "all_other_enemies", "primary_enemy", "attacking_enemy", "countered_enemy", "enemy_countered", "random_enemy"]);
 const hasDamage = (ability) => (ability.effect_type || []).some((value) => /physical|chakra|mental|melee|affliction/i.test(value)) && /<Damage>|dano|damage/i.test(ability.description_raw || "");
 const abilityClasses = (ability) => new Set((ability.effect_type || []).map((value) => norm(value)).filter((value) => !["instant", "passive", "delayed"].includes(value)));
 const isEnemy = (effect) => enemyTargets.has(norm(effect.target));
@@ -174,8 +174,9 @@ for (const consumer of abilities) {
         !/(counter|reflect)/i.test(norm(effect.type)) &&
         /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test([effect.target, effect.trigger, effect.evidence].join(" ")) &&
         /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal|cooldown/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
-      const consumerGrantsOwnCounter = ce.some((effect) => /(counter|reflect)/i.test(norm(effect.type)));
-      const consumerNeedsCountered = Boolean(counterPayoffEffect) && !consumerGrantsOwnCounter;
+      // Um kit pode ter counter próprio e, ainda assim, possuir payoff separado que também
+      // é ativado por counters de aliados. A existência do counter próprio não invalida esse payoff.
+      const consumerNeedsCountered = Boolean(counterPayoffEffect);
       const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
         !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
       const namedCounterSkill = String(counterPayoffEffect?.trigger || "").match(/(?:counterado|countered|refletido|reflected) por ['"]?([^.;,]+)/i)?.[1]?.trim();
