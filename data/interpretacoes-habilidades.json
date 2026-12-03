@@ -2712,7 +2712,33 @@
       "ability_id": "aburame-shino-s--insect-swarm-1",
       "character_variant_id": "aburame-shino-s",
       "ability_name": "Insect Swarm",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "amount": 15,
+          "damage_type": "affliction",
+          "duration": "3 turnos",
+          "evidence": "Shino envia uma onda de seu exército de insetos para um inimigo, <Damage>causando 15 de dano affliction<Damage> por 3 turnos. Nos 3 turnos seguintes, esse inimigo ficará <Defense>invulnerável<Defense> a todas as <Classes>habilidades defensivas<Classes> a cada turno e durante esse tempo essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Insect Consumption'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "restriction",
+          "target": "enemy",
+          "scope": [
+            "defensive"
+          ],
+          "duration": "3 turnos seguintes",
+          "evidence": "Shino envia uma onda de seu exército de insetos para um inimigo, <Damage>causando 15 de dano affliction<Damage> por 3 turnos. Nos 3 turnos seguintes, esse inimigo ficará <Defense>invulnerável<Defense> a todas as <Classes>habilidades defensivas<Classes> a cada turno e durante esse tempo essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Insect Consumption'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Aplica 15 de dano affliction por 3 turnos. Nos 3 turnos seguintes, o inimigo fica invulnerável a habilidades defensivas; durante essa janela, Insect Swarm é substituída por Insect Consumption."
     },
     {
       "ability_id": "aburame-shino-s--insect-barricade-2",
@@ -2720,26 +2746,89 @@
       "ability_name": "Insect Barricade",
       "effects": [
         {
+          "type": "counter",
+          "target": "self_or_ally",
+          "scope": [
+            "new_offensive"
+          ],
+          "duration": "turno seguinte",
+          "trigger": "primeira nova habilidade ofensiva usada contra Shino ou aliado",
+          "evidence": "No turno seguinte, a primeira <Classes>nova habilidade ofensiva<Classes> usada contra ele ou um aliado será <Defense>counterada<Defense>, <SkillName>'Parasitic Giant Beetle Infestation'<SkillName> será aplicada no inimigo counterado e ativada. Se essa habilidade <Defense>não counterar<Defense> um inimigo, Shino<Effects> ganhará 1 chakra Bloodline<Effects>. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "skill_application",
+          "target": "enemy_countered",
+          "affected_ability_id": "aburame-shino-s--parasitic-giant-beetle-infestation-3",
+          "trigger": "counter bem-sucedido",
+          "evidence": "No turno seguinte, a primeira <Classes>nova habilidade ofensiva<Classes> usada contra ele ou um aliado será <Defense>counterada<Defense>, <SkillName>'Parasitic Giant Beetle Infestation'<SkillName> será aplicada no inimigo counterado e ativada. Se essa habilidade <Defense>não counterar<Defense> um inimigo, Shino<Effects> ganhará 1 chakra Bloodline<Effects>. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "o inimigo counterado e ativada. Se essa habilidade <Defense>não counterar<Defense> um inimigo, Shino<Effects> ganhará 1 chakra Bloodline<Effects>. <Invisible>Essa habilidade é invisível<Invisible>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "target": "self",
+          "amount": 1,
+          "resource": "bloodline_chakra",
+          "trigger": "se não counterar inimigo",
+          "evidence": "No turno seguinte, a primeira <Classes>nova habilidade ofensiva<Classes> usada contra ele ou um aliado será <Defense>counterada<Defense>, <SkillName>'Parasitic Giant Beetle Infestation'<SkillName> será aplicada no inimigo counterado e ativada. Se essa habilidade <Defense>não counterar<Defense> um inimigo, Shino<Effects> ganhará 1 chakra Bloodline<Effects>. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Counter reativo no turno seguinte contra a primeira nova habilidade ofensiva usada em Shino ou aliado. Ao counterar, aplica e ativa Parasitic Giant Beetle Infestation no atacante; se não counterar inimigo, Shino ganha 1 chakra Bloodline. Invisível."
     },
     {
       "ability_id": "aburame-shino-s--parasitic-giant-beetle-infestation-3",
       "character_variant_id": "aburame-shino-s",
       "ability_name": "Parasitic Giant Beetle Infestation",
-      "effects": []
+      "effects": [
+        {
+          "type": "delayed_damage",
+          "target": "enemy",
+          "amount": 30,
+          "damage_type": "affliction",
+          "trigger": "3 turnos após aplicação",
+          "evidence": "Shino infecta um inimigo com um pequeno inseto. 3 turnos após essa habilidade ser usada, o inseto explode, <Damage>causando 30 de dano affliction<Damage> e <Effects>ativando<Effects> todas as outras <Effects>cópias<Effects> dessa habilidade naquele inimigo. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "copy_activation",
+          "target": "same_enemy_copies",
+          "trigger": "explosão",
+          "evidence": "Shino infecta um inimigo com um pequeno inseto. 3 turnos após essa habilidade ser usada, o inseto explode, <Damage>causando 30 de dano affliction<Damage> e <Effects>ativando<Effects> todas as outras <Effects>cópias<Effects> dessa habilidade naquele inimigo. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Aplica um inseto que explode 3 turnos depois, causando 30 de dano affliction e ativando todas as outras cópias desta habilidade naquele mesmo inimigo. Invisível."
     },
     {
       "ability_id": "aburame-shino-s--insect-cocoon-4",
       "character_variant_id": "aburame-shino-s",
       "ability_name": "Insect Cocoon",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "Essa habilidade faz Aburame Shino (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Torna Shino (S) invulnerável por 1 turno."
     },
     {
       "ability_id": "aburame-shino-s--insect-consumption-5",
@@ -2749,12 +2838,32 @@
         {
           "type": "chakra_disruption",
           "target": "enemy",
-          "evidence": "drenem o chakra de um inimigo afetado por <SkillName>'Insect Swarm'<SkillName>, <Effects>roubando 1 chakra aleatório<Effects> e <Improvements>aumentando o dano que esse inimigo",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "amount": 1,
+          "resource": "random_chakra",
+          "transfer_to_ally": false,
+          "condition": "alvo afetado por Insect Swarm",
+          "evidence": "Shino ordena que seus insetos drenem o chakra de um inimigo afetado por <SkillName>'Insect Swarm'<SkillName>, <Effects>roubando 1 chakra aleatório<Effects> e <Improvements>aumentando o dano que esse inimigo recebe<Improvements> de <SkillName>'Insect Swarm'<SkillName> em 5 naquele turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O chakra é removido do inimigo; a descrição não informa transferência para Shino ou aliados."
+          ]
+        },
+        {
+          "type": "damage_amplification",
+          "target": "enemy",
+          "amount": 5,
+          "damage_type": "affliction",
+          "condition": "alvo afetado por Insect Swarm",
+          "duration": "naquele turno",
+          "evidence": "Shino ordena que seus insetos drenem o chakra de um inimigo afetado por <SkillName>'Insect Swarm'<SkillName>, <Effects>roubando 1 chakra aleatório<Effects> e <Improvements>aumentando o dano que esse inimigo recebe<Improvements> de <SkillName>'Insect Swarm'<SkillName> em 5 naquele turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Só pode ser usada em inimigo afetado por Insect Swarm. Rouba 1 chakra aleatório do inimigo (sem transferência explicitada) e aumenta em 5 o dano de Insect Swarm recebido por ele naquele turno."
     },
     {
       "ability_id": "hyuuga-hinata-s--gentle-step-twin-lions-fist-1",
@@ -9317,9 +9426,14 @@
       "abumi-zaku--air-cutter-1",
       "abumi-zaku--wall-of-air-2",
       "abumi-zaku--extreme-air-cutter-3",
-      "abumi-zaku--airwave-deflection-4"
+      "abumi-zaku--airwave-deflection-4",
+      "aburame-shino-s--insect-swarm-1",
+      "aburame-shino-s--insect-barricade-2",
+      "aburame-shino-s--parasitic-giant-beetle-infestation-3",
+      "aburame-shino-s--insect-cocoon-4",
+      "aburame-shino-s--insect-consumption-5"
     ],
-    "reviewed_count": 37,
+    "reviewed_count": 42,
     "reviewed_at": "2026-12-03"
   }
 }
