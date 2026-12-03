@@ -98,6 +98,19 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "konan-of-the-rain-s--explosive-papers-barrage-3"), false,
   "Consumidora que já atordoa todas as habilidades do alvo não deve ser cruzada como se precisasse de nova supressão defensiva.");
 
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "defense_window_followup" &&
+  item.provider_ability_id === "shinobi-alliance-shino-s--insect-coffin-2"), false,
+  "Insect Coffin cura o alvo quando um aliado faz follow-up; não pode ser promovida como janela positiva de dano.");
+const insectCoffinConflicts = graph.candidates.filter((item) =>
+  item.relation === "defense_window_followup_conflict" &&
+  item.provider_ability_id === "shinobi-alliance-shino-s--insect-coffin-2");
+assert.equal(insectCoffinConflicts.length, 4,
+  "Os quatro follow-ups Action/Delayed não perfurantes identificados devem ser registrados como conflito condicional.");
+assert.ok(insectCoffinConflicts.every((item) =>
+  item.caveats.some((caveat) => /recupera vida|cura/i.test(caveat))),
+  "O conflito de Insect Coffin precisa explicar a cura do alvo causada pelo follow-up.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "defense_window_followup")) {
   const consumer = abilityById.get(candidate.consumer_ability_id);
   const provider = abilityById.get(candidate.provider_ability_id);
