@@ -58,11 +58,11 @@ A enciclopédia agora exibe sinais táticos candidatos em 11 dimensões, com tre
 
 
 ### Interpretação estrutural das habilidades
-O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 946 habilidades já passaram por revisão manual individual. O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas. A detecção de referências explícitas entre habilidades foi corrigida e agora encontra referências em 133 variantes (331 ligações habilidade→habilidade no catálogo atual); elas são pistas de sequência interna, não prova de uso conjunto em partida.
+O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 1.031/1.031 habilidades passaram por revisão manual individual (100%). O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas. A detecção de referências explícitas entre habilidades foi corrigida e agora encontra referências em 133 variantes (331 ligações habilidade→habilidade no catálogo atual); elas são pistas de sequência interna, não prova de uso conjunto em partida.
 
 
 ### Revisão semântica do elenco completo
-A revisão não está restrita aos exemplos iniciais. O catálogo possui 229 variantes e 1.031 habilidades; 317 habilidades passaram por revisão manual individual até 03/12/2026 (30,75%). As demais interpretações e sinais continuam candidatos, não conclusões. Execute `node scripts/relatorio-revisao-semantica.mjs` para gerar uma fila auditável por variante e `node scripts/validar-interpretacoes.mjs` para verificar vínculos, evidências literais e consistência do resumo de revisão.
+A revisão não está restrita aos exemplos iniciais. O catálogo possui 229 variantes e 1.031 habilidades; todas as 1.031 habilidades passaram por revisão manual individual (100%). Foram interpretados 1.733 efeitos e condições, todos revisados manualmente e com evidência literal. Roshi permanece cadastrado sem habilidades associadas. A revisão das habilidades está concluída; a próxima etapa é ampliar e validar as relações entre personagens. Execute `node scripts/relatorio-revisao-semantica.mjs` para gerar uma fila auditável por variante e `node scripts/validar-interpretacoes.mjs` para verificar vínculos, evidências literais e consistência do resumo de revisão.
 
 
 Na rodada complementar de 03/12/2026, foram revisadas todas as habilidades de Abumi Zaku, Aburame Shino (S), Aburame Torune (S) e Akadou Yoroi. Em seguida, foram concluídos os kits de Uzumaki Naruto, Haruno Sakura, Uchiha Sasuke, Rock Lee e Uzumaki Kushina. Rodadas posteriores concluíram Umino Iruka, Mitarashi Anko, Demon Brothers, Jiraiya, Cursed Seal Mizuki, Inuzuka Kiba (S), Cursed Seal Sasuke, Shukaku Gaara, Tenten (S), Nara Shikamaru (S), Maito Gai (S), Sarutobi Asuma (S), Rock Lee (S), Izumo and Kotetsu (S) e Inuzuka Tsume (S). A cobertura atual é de 317/1.031 habilidades (30,75%), distribuídas por 82/229 variantes; 54 variantes estão completamente revisadas.
@@ -218,3 +218,14 @@ Na sequência da revisão de 03/12/2026, foram concluídos Yakushi Kabuto (S), Y
 ### Conclusão da revisão integral das habilidades — 03/12/2026
 
 A revisão manual individual chegou a 1.031/1.031 habilidades (100%), abrangendo as 229 variantes catalogadas. Destas, 228 possuem habilidades e todas estão completas; Roshi consta no catálogo sem habilidades associadas. Foram interpretados 1.733 efeitos e condições, todos com revisão manual e evidência vinculada à descrição original. Não restam habilidades nem efeitos/condições candidatos pendentes. A validação final confirmou correspondência dos 1.031 registros com as habilidades, ausência de IDs duplicados, variantes corretas e evidências literais; zero erros.
+
+
+### Estado da revisão integral — 03/12/2026
+
+- Habilidades revisadas manualmente: **1.031/1.031 (100%)**.
+- Variantes cadastradas: **229**; 228 possuem habilidades e estão revisadas por completo. Roshi permanece no catálogo sem habilidades associadas.
+- Efeitos e condições: **1.733/1.733 revisados manualmente**, com evidências literais.
+- Candidatos pendentes de revisão: **0**.
+- Validação estrutural: **0 erros**.
+
+A revisão individual das habilidades está concluída. A etapa seguinte é ampliar o motor geral de relações entre habilidades, consolidar pares e avaliar trios sem confundir compatibilidade textual com eficácia competitiva.
