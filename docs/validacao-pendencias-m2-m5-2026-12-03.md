@@ -77,3 +77,18 @@ Documentos complementares:
 - `docs/cobertura-utilitarios-disrupcao-limpeza-2026-12-03.md`
 
 A validação em CI confirma consistência de dados e regressões automatizadas. Ainda não substitui os testes em partidas reais exigidos para confirmar ordem de resolução e resultados de combate.
+
+
+## Atualização final desta rodada — 03/12/2026
+
+O snapshot atual avançou para **4.252 candidatos** e 152 variantes consumidoras. Além dos 12 pares de atraso de White Rage, foram incluídos **12 pares de substituição temporal** de Mind Puppet Switch (Fu S), com distinção explícita entre counter, substituição do kit por 2 turnos e cancelamento.
+
+O Montador agora:
+- exibe atraso e substituição de habilidade inimiga como riscos temporais na dupla e na síntese do trio;
+- conta conflitos semânticos do grafo nos riscos da equipe e os considera no ranking após as sinergias revisadas, preferindo menos conflitos quando há empate nas regras confirmadas;
+- garante três trios distintos quando existem pelo menos quatro personagens desbloqueados, mesmo quando a busca gulosa converge para composições repetidas;
+- continua limitado aos personagens desbloqueados na geração, montagem, salvamento e importação.
+
+O novo teste `scripts/testar-montador-equipes.mjs` foi executado no workflow oficial **#302**, concluído com sucesso. Ele cobre coleções com 2, 3, 4 e 8 personagens, inclusive uma coleção parcialmente desbloqueada.
+
+O workflow **#300** também passou com a regressão de 12 interações de substituição de Mind Puppet Switch, incluindo a duração de 2 turnos e a distinção de cancelamento. O snapshot vigente preserva os 12 pares de atraso de White Rage e os 12 de substituição de Fu como interações temporais condicionais, não como sinergias positivas confirmadas.
