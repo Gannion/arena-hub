@@ -210,7 +210,7 @@ for (const [providerId, caveatPattern] of [
   ["uchiha-obito--obito-sharingan-3", /após esse aliado usar nova habilidade/i],
   ["chiyo-s--one-s-own-life-reincarnation-5", /depois de Chiyo transferir sua vida restante e morrer/i],
   ["yahiko-s--final-command-3", /Yahiko precisa ter 25 de vida ou menos/i],
-  ["zetsu-s--spore-technique-1", /somente quando a defesa destrutível aplicada ao aliado é destruída/i],
+  ["zetsu-s--spore-technique-1", /só é concedido quando a defesa destrutível aplicada ao aliado é destruída/i],
   ["shinobi-alliance-kiba-s--man-animal-tatics-3", /nova habilidade ofensiva inimiga é usada em um deles/i]
 ]) {
   const pairs = resourceSupportCandidates.filter((item) => item.provider_ability_id === providerId);
