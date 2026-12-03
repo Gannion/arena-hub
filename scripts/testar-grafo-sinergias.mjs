@@ -18,7 +18,7 @@ const interpretationById = new Map(interpretations.map((item) => [item.ability_i
 const characterIds = new Set(characters.map((item) => item.id));
 
 assert.equal(enemyDisruptionUtilities.schema_version, 1, "Índice de disrupção inimiga precisa declarar schema version.");
-assert.equal(enemyDisruptionUtilities.providers.length, 27, "Índice deve manter os 27 provedores/operações de disrupção revisados.");
+assert.equal(enemyDisruptionUtilities.providers.length, 28, "Índice deve manter os 27 provedores/operações de disrupção revisados.");
 for (const utility of enemyDisruptionUtilities.providers) {
   const ability = abilityById.get(utility.ability_id);
   const interpretation = interpretationById.get(utility.ability_id);
@@ -48,6 +48,12 @@ assert.ok(enemyDisruptionUtilities.providers.some((item) =>
   item.ability_id === "edo-tensei-itachi-s--izanami-7" &&
   item.operation === "countered_ability_cooldown_penalty"),
   "Izanami aumenta o cooldown apenas da habilidade que foi counterada com sucesso.");
+
+assert.ok(enemyDisruptionUtilities.providers.some((item) =>
+  item.ability_id === "yamashiro-aoba-s--chakra-imbued-kunai-3" &&
+  item.operation === "conditional_enemy_beneficial_effect_suppression" &&
+  item.target_scope === "enemy_after_counter_reflection_or_invulnerability"),
+  "Chakra Imbued Kunai deve registrar a supressão condicional de efeitos benéficos, preservando seu gatilho defensivo.");
 
 const allAbilityReplacements = interpretations.flatMap((item) =>
   (item.effects || []).filter((effect) => effect.type === "ability_replacement")
@@ -328,6 +334,28 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "ene
     "Interferência exige evidência literal de alteração de habilidades, não apenas bloqueio defensivo: " +
       candidate.provider_ability_id + " — " + providerText);
 }
+const beneficialTriggerConflicts = graph.candidates.filter((item) =>
+  item.relation === "beneficial_effect_punishment_trigger_conflict");
+assert.equal(beneficialTriggerConflicts.length, 2,
+  "A punição de Konohamaru deve ter exatamente os dois conflitos condicionais revisados.");
+assert.deepEqual(beneficialTriggerConflicts.map((item) => item.provider_ability_id).sort(), [
+  "young-konan-s--winding-paper-shuriken-1",
+  "yamashiro-aoba-s--chakra-imbued-kunai-3"
+].sort());
+assert.ok(beneficialTriggerConflicts.every((item) =>
+  item.consumer_ability_id === "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3" &&
+  item.caveats.some((caveat) => /mesmo inimigo/i.test(caveat)) &&
+  item.caveats.some((caveat) => /janela|sobreposição/i.test(caveat))),
+  "Os conflitos devem preservar o mesmo alvo e a sobreposição temporal.");
+assert.ok(beneficialTriggerConflicts.some((item) =>
+  item.provider_ability_id === "yamashiro-aoba-s--chakra-imbued-kunai-3" &&
+  item.caveats.some((caveat) => /não bloqueia necessariamente esse primeiro evento/i.test(caveat))),
+  "Aoba precisa preservar o gatilho defensivo anterior à supressão de buffs.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "beneficial_effect_punishment_trigger_conflict" &&
+  item.provider_ability_id === "kitsuchi-s--granite-fist-1"), false,
+  "Granite Fist suprime efeitos não-danosos das habilidades usadas pelo inimigo; não impede buffs aplicados nele por aliados.");
+
 const delayedInterferenceProviders = [...new Set(graph.candidates
   .filter((item) => item.relation === "enemy_skill_interference")
   .map((item) => item.provider_ability_id))].sort();
