@@ -14,7 +14,8 @@
       "cooldown",
       "skill termination/cancellation/replacement/suppression",
       "global healing suppression conflict",
-      "global destructible defense suppression conflict"
+      "global destructible defense suppression conflict",
+      "beneficial-effect punishment trigger conflict"
     ],
     "exclusions": [
       "Roubo/remoção de chakra inimigo não é geração de recurso para aliado.",
@@ -24,7 +25,8 @@
       "Um counter próprio não invalida payoff separado explicitamente condicionado a inimigo counterado/refletido; o provedor externo ainda precisa corresponder à mecânica exata exigida.",
       "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades.",
       "Provedores que curam o alvo quando um aliado faz follow-up ofensivo são conflitos condicionais, não sinergias positivas de janela defensiva.",
-      "Supressões globais que também atingem aliados geram conflitos apenas com componentes explícitos de cura/ganho de defesa do time; remoção ou destruição de defesa inimiga não é tratada como ganho aliado."
+      "Supressões globais que também atingem aliados geram conflitos apenas com componentes explícitos de cura/ganho de defesa do time; remoção ou destruição de defesa inimiga não é tratada como ganho aliado.",
+      "Supressão de efeitos benéficos só conflita com gatilhos que dependem literalmente da aplicação de nova habilidade benéfica; supressão de efeitos não-danosos da habilidade usada pelo próprio inimigo não é equivalente."
     ],
     "review_dimensions": [
       "alvo",
@@ -42,7 +44,7 @@
     "character_variants": 229,
     "abilities": 1031,
     "reviewed_interpretations": 1031,
-    "candidate_relations": 2399,
+    "candidate_relations": 2401,
     "consumer_variants_with_candidates": 218,
     "relation_counts": {
       "damage_amplification": 734,
@@ -55,6 +57,7 @@
       "defense_window_followup": 92,
       "counter_reflection_payoff": 27,
       "enemy_skill_interference": 36,
+      "beneficial_effect_punishment_trigger_conflict": 2,
       "enemy_cooldown_setup": 13,
       "setup_payoff_mark": 154,
       "defense_window_followup_conflict": 4,
@@ -63535,6 +63538,66 @@
     },
     {
       "id": "candidate-002262",
+      "consumer_character_variant_id": "sarutobi-konohamaru-s",
+      "consumer_ability_id": "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
+      "provider_character_variant_id": "young-konan-s",
+      "provider_ability_id": "young-konan-s--winding-paper-shuriken-1",
+      "relation": "beneficial_effect_punishment_trigger_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Konohamaru lança um ataque coordenado em seus oponentes, causando <Damage>15 de dano<Damage> a todos os inimigos por 2 turnos. Também por 2 turnos*, qualquer inimigo que <Effects>for afetado por uma nova <Classes>habilidade benéfica<Classes> vinda de um membro do time dele<Effects> receberá <Damage>15 de dano<Damage>.",
+      "consumer_effect_type": "area_damage_over_time_and_enemy_beneficial_effect_punishment",
+      "consumer_effect_target": "mixed",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Konan lança shurikens de papel em velocidade letal, <Damage>causando 20 de dano<Damage> a um inimigo, que irá <Effects>ignorar todos os efeitos benéficos<Effects> por 1 turno. ",
+      "provider_effect_type": "damage_beneficial_effect_suppression",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ],
+      "reason": "A consumidora pune o inimigo quando ele recebe uma nova habilidade benéfica de um membro da própria equipe; a provedora faz o alvo ignorar efeitos benéficos por 1 turno, podendo impedir novas aplicações que acionariam o dano de punição.",
+      "caveats": [
+        "Conflito de composição, não sinergia positiva: exige que Konohamaru e Young Konan estejam no mesmo time e atinjam o mesmo inimigo.",
+        "A supressão de Young Konan dura 1 turno, enquanto a punição de Konohamaru dura 2 turnos; o conflito só existe na sobreposição dessas janelas.",
+        "Ignorar efeitos benéficos não remove efeitos já aplicados; o conflito afeta novas aplicações durante a janela.",
+        "Validar a ordem de resolução e se a habilidade benéfica é considerada aplicada antes da supressão."
+      ]
+    },
+    {
+      "id": "candidate-002263",
+      "consumer_character_variant_id": "sarutobi-konohamaru-s",
+      "consumer_ability_id": "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
+      "provider_character_variant_id": "yamashiro-aoba-s",
+      "provider_ability_id": "yamashiro-aoba-s--chakra-imbued-kunai-3",
+      "relation": "beneficial_effect_punishment_trigger_conflict",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "Konohamaru lança um ataque coordenado em seus oponentes, causando <Damage>15 de dano<Damage> a todos os inimigos por 2 turnos. Também por 2 turnos*, qualquer inimigo que <Effects>for afetado por uma nova <Classes>habilidade benéfica<Classes> vinda de um membro do time dele<Effects> receberá <Damage>15 de dano<Damage>.",
+      "consumer_effect_type": "area_damage_over_time_and_enemy_beneficial_effect_punishment",
+      "consumer_effect_target": "mixed",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "provider_evidence": "Aoba mira um inimigo por 2 turnos. Se uma nova habilidade de <Defense>counterar<Defense>, <Defense>refletir<Defense> ou <Defense>invulnerabilidade<Defense> for usada nesse inimigo, ele <Defense>ignorará<Defense> efeitos <Classes>benéficos<Classes> por 1 turno. Enquanto ativa, esse inimigo <Improvements>recebe 10 de dano adicional<Improvements> das habilidades de Aoba. <Invisible>Esta habilidade é invisível<Invisible> e <Effects>termina<Effects> quando acionada.",
+      "provider_effect_type": "invisible_conditional_beneficial_effect_immunity_and_damage_amplification",
+      "provider_effect_target": "enemy",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_limitations": [
+        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ],
+      "reason": "A consumidora pune novas aplicações de habilidades benéficas ao inimigo; a provedora pode fazer o mesmo alvo ignorar efeitos benéficos por 1 turno após um gatilho defensivo específico, reduzindo os gatilhos subsequentes da punição.",
+      "caveats": [
+        "Conflito condicional, não sinergia positiva: exige que Konohamaru e Aoba estejam no mesmo time e atinjam o mesmo inimigo.",
+        "A supressão de Aoba só começa depois que uma nova habilidade de counter, reflexão ou invulnerabilidade é usada no alvo; ela não bloqueia necessariamente esse primeiro evento.",
+        "A supressão dura 1 turno e só pode impedir aplicações benéficas posteriores dentro da janela de punição de 2 turnos de Konohamaru.",
+        "Ignorar efeitos benéficos não remove efeitos já aplicados; validar ordem de resolução e sobreposição das janelas."
+      ]
+    },
+    {
+      "id": "candidate-002264",
       "consumer_character_variant_id": "rock-lee",
       "consumer_ability_id": "rock-lee--high-speed-taijutsu-1",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -63563,7 +63626,7 @@
       ]
     },
     {
-      "id": "candidate-002263",
+      "id": "candidate-002265",
       "consumer_character_variant_id": "jiraiya",
       "consumer_ability_id": "jiraiya--toad-oil-flame-bullet-5",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -63592,7 +63655,7 @@
       ]
     },
     {
-      "id": "candidate-002264",
+      "id": "candidate-002266",
       "consumer_character_variant_id": "maito-gai-s",
       "consumer_ability_id": "maito-gai-s--gai-nunchaku-style-1",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -63621,7 +63684,7 @@
       ]
     },
     {
-      "id": "candidate-002265",
+      "id": "candidate-002267",
       "consumer_character_variant_id": "deva-path-pein-s",
       "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -63650,7 +63713,7 @@
       ]
     },
     {
-      "id": "candidate-002266",
+      "id": "candidate-002268",
       "consumer_character_variant_id": "rock-lee",
       "consumer_ability_id": "rock-lee--high-speed-taijutsu-1",
       "provider_character_variant_id": "tsuchikage-s",
@@ -63678,7 +63741,7 @@
       ]
     },
     {
-      "id": "candidate-002267",
+      "id": "candidate-002269",
       "consumer_character_variant_id": "jiraiya",
       "consumer_ability_id": "jiraiya--toad-oil-flame-bullet-5",
       "provider_character_variant_id": "tsuchikage-s",
@@ -63706,7 +63769,7 @@
       ]
     },
     {
-      "id": "candidate-002268",
+      "id": "candidate-002270",
       "consumer_character_variant_id": "uzumaki-naruto",
       "consumer_ability_id": "uzumaki-naruto--passive-kyuubi-s-chakra-awakening-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63733,7 +63796,7 @@
       ]
     },
     {
-      "id": "candidate-002269",
+      "id": "candidate-002271",
       "consumer_character_variant_id": "haruno-sakura",
       "consumer_ability_id": "haruno-sakura--cure-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63760,7 +63823,7 @@
       ]
     },
     {
-      "id": "candidate-002270",
+      "id": "candidate-002272",
       "consumer_character_variant_id": "haku",
       "consumer_ability_id": "haku--demonic-ice-mirrors-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63787,7 +63850,7 @@
       ]
     },
     {
-      "id": "candidate-002271",
+      "id": "candidate-002273",
       "consumer_character_variant_id": "nohara-rin",
       "consumer_ability_id": "nohara-rin--healing-touch-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63814,7 +63877,7 @@
       ]
     },
     {
-      "id": "candidate-002272",
+      "id": "candidate-002274",
       "consumer_character_variant_id": "nohara-rin",
       "consumer_ability_id": "nohara-rin--medical-kit-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63841,7 +63904,7 @@
       ]
     },
     {
-      "id": "candidate-002273",
+      "id": "candidate-002275",
       "consumer_character_variant_id": "demon-brothers",
       "consumer_ability_id": "demon-brothers--bladed-gauntlet-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63868,7 +63931,7 @@
       ]
     },
     {
-      "id": "candidate-002274",
+      "id": "candidate-002276",
       "consumer_character_variant_id": "demon-brothers",
       "consumer_ability_id": "demon-brothers--puddle-illusion-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63895,7 +63958,7 @@
       ]
     },
     {
-      "id": "candidate-002275",
+      "id": "candidate-002277",
       "consumer_character_variant_id": "oboro",
       "consumer_ability_id": "oboro--haze-clones-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63922,7 +63985,7 @@
       ]
     },
     {
-      "id": "candidate-002276",
+      "id": "candidate-002278",
       "consumer_character_variant_id": "sakon",
       "consumer_ability_id": "sakon--parasite-demon-technique-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63949,7 +64012,7 @@
       ]
     },
     {
-      "id": "candidate-002277",
+      "id": "candidate-002279",
       "consumer_character_variant_id": "sakon",
       "consumer_ability_id": "sakon--rest-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63976,7 +64039,7 @@
       ]
     },
     {
-      "id": "candidate-002278",
+      "id": "candidate-002280",
       "consumer_character_variant_id": "tsurugi-misumi",
       "consumer_ability_id": "tsurugi-misumi--tighten-joints-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64003,7 +64066,7 @@
       ]
     },
     {
-      "id": "candidate-002279",
+      "id": "candidate-002281",
       "consumer_character_variant_id": "mitarashi-anko",
       "consumer_ability_id": "mitarashi-anko--hidden-shadow-snake-hand-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64030,7 +64093,7 @@
       ]
     },
     {
-      "id": "candidate-002280",
+      "id": "candidate-002282",
       "consumer_character_variant_id": "shizune",
       "consumer_ability_id": "shizune--healing-resuscitation-regeneration-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64057,7 +64120,7 @@
       ]
     },
     {
-      "id": "candidate-002281",
+      "id": "candidate-002283",
       "consumer_character_variant_id": "yakushi-kabuto",
       "consumer_ability_id": "yakushi-kabuto--secret-healing-wound-destruction-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64084,7 +64147,7 @@
       ]
     },
     {
-      "id": "candidate-002282",
+      "id": "candidate-002284",
       "consumer_character_variant_id": "uzumaki-kushina",
       "consumer_ability_id": "uzumaki-kushina--life-transfer-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64111,7 +64174,7 @@
       ]
     },
     {
-      "id": "candidate-002283",
+      "id": "candidate-002285",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--revitalizing-heal-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64138,7 +64201,7 @@
       ]
     },
     {
-      "id": "candidate-002284",
+      "id": "candidate-002286",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--major-summoning-katsuyu-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64165,7 +64228,7 @@
       ]
     },
     {
-      "id": "candidate-002285",
+      "id": "candidate-002287",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--creation-rebirth-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64192,7 +64255,7 @@
       ]
     },
     {
-      "id": "candidate-002286",
+      "id": "candidate-002288",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--tongue-tooth-sticky-acid-6",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64219,7 +64282,7 @@
       ]
     },
     {
-      "id": "candidate-002287",
+      "id": "candidate-002289",
       "consumer_character_variant_id": "shodai-hokage",
       "consumer_ability_id": "shodai-hokage--birth-of-the-trees-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64246,7 +64309,7 @@
       ]
     },
     {
-      "id": "candidate-002288",
+      "id": "candidate-002290",
       "consumer_character_variant_id": "gaara-rehabilitated",
       "consumer_ability_id": "gaara-rehabilitated--sand-mastery-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64273,7 +64336,7 @@
       ]
     },
     {
-      "id": "candidate-002289",
+      "id": "candidate-002291",
       "consumer_character_variant_id": "gaara-rehabilitated",
       "consumer_ability_id": "gaara-rehabilitated--quicksand-waterfall-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64300,7 +64363,7 @@
       ]
     },
     {
-      "id": "candidate-002290",
+      "id": "candidate-002292",
       "consumer_character_variant_id": "gaara-rehabilitated",
       "consumer_ability_id": "gaara-rehabilitated--shield-of-shukaku-4",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64327,7 +64390,7 @@
       ]
     },
     {
-      "id": "candidate-002291",
+      "id": "candidate-002293",
       "consumer_character_variant_id": "drunken-lee",
       "consumer_ability_id": "drunken-lee--unpredictable-assault-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64354,7 +64417,7 @@
       ]
     },
     {
-      "id": "candidate-002292",
+      "id": "candidate-002294",
       "consumer_character_variant_id": "cursed-seal-mizuki",
       "consumer_ability_id": "cursed-seal-mizuki--curse-seal-tiger-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64381,7 +64444,7 @@
       ]
     },
     {
-      "id": "candidate-002293",
+      "id": "candidate-002295",
       "consumer_character_variant_id": "kyuubi-naruto",
       "consumer_ability_id": "kyuubi-naruto--kyuubi-chakra-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64408,7 +64471,7 @@
       ]
     },
     {
-      "id": "candidate-002294",
+      "id": "candidate-002296",
       "consumer_character_variant_id": "shukaku-gaara",
       "consumer_ability_id": "shukaku-gaara--sand-claw-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64435,7 +64498,7 @@
       ]
     },
     {
-      "id": "candidate-002295",
+      "id": "candidate-002297",
       "consumer_character_variant_id": "shukaku-gaara",
       "consumer_ability_id": "shukaku-gaara--sand-transformation-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64462,7 +64525,7 @@
       ]
     },
     {
-      "id": "candidate-002296",
+      "id": "candidate-002298",
       "consumer_character_variant_id": "uzumaki-naruto-s",
       "consumer_ability_id": "uzumaki-naruto-s--kyuubi-boost-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64489,7 +64552,7 @@
       ]
     },
     {
-      "id": "candidate-002297",
+      "id": "candidate-002299",
       "consumer_character_variant_id": "haruno-sakura-s",
       "consumer_ability_id": "haruno-sakura-s--trained-healing-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64516,7 +64579,7 @@
       ]
     },
     {
-      "id": "candidate-002298",
+      "id": "candidate-002300",
       "consumer_character_variant_id": "inuzuka-kiba-s",
       "consumer_ability_id": "inuzuka-kiba-s--man-beast-clone-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64543,7 +64606,7 @@
       ]
     },
     {
-      "id": "candidate-002299",
+      "id": "candidate-002301",
       "consumer_character_variant_id": "yamanaka-ino-s",
       "consumer_ability_id": "yamanaka-ino-s--rudimentary-healing-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64570,7 +64633,7 @@
       ]
     },
     {
-      "id": "candidate-002300",
+      "id": "candidate-002302",
       "consumer_character_variant_id": "tenten-s",
       "consumer_ability_id": "tenten-s--weapon-upgrade-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64597,7 +64660,7 @@
       ]
     },
     {
-      "id": "candidate-002301",
+      "id": "candidate-002303",
       "consumer_character_variant_id": "rock-lee-s",
       "consumer_ability_id": "rock-lee-s--fiery-spirit-6",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64624,7 +64687,7 @@
       ]
     },
     {
-      "id": "candidate-002302",
+      "id": "candidate-002304",
       "consumer_character_variant_id": "sarutobi-asuma-s",
       "consumer_ability_id": "sarutobi-asuma-s--thousand-armed-murder-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64651,7 +64714,7 @@
       ]
     },
     {
-      "id": "candidate-002303",
+      "id": "candidate-002305",
       "consumer_character_variant_id": "nara-shikaku-s",
       "consumer_ability_id": "nara-shikaku-s--problem-analysis-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64678,7 +64741,7 @@
       ]
     },
     {
-      "id": "candidate-002304",
+      "id": "candidate-002306",
       "consumer_character_variant_id": "shizune-s",
       "consumer_ability_id": "shizune-s--full-team-recovery-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64705,7 +64768,7 @@
       ]
     },
     {
-      "id": "candidate-002305",
+      "id": "candidate-002307",
       "consumer_character_variant_id": "aburame-torune-s",
       "consumer_ability_id": "aburame-torune-s--armor-of-venom-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64732,7 +64795,7 @@
       ]
     },
     {
-      "id": "candidate-002306",
+      "id": "candidate-002308",
       "consumer_character_variant_id": "aburame-torune-s",
       "consumer_ability_id": "aburame-torune-s--jar-of-poison-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64759,7 +64822,7 @@
       ]
     },
     {
-      "id": "candidate-002307",
+      "id": "candidate-002309",
       "consumer_character_variant_id": "nii-yugito-s",
       "consumer_ability_id": "nii-yugito-s--nibi-transformation-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64786,7 +64849,7 @@
       ]
     },
     {
-      "id": "candidate-002308",
+      "id": "candidate-002310",
       "consumer_character_variant_id": "hachibi-bee-s",
       "consumer_ability_id": "hachibi-bee-s--hachibi-chakra-bones-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64813,7 +64876,7 @@
       ]
     },
     {
-      "id": "candidate-002309",
+      "id": "candidate-002311",
       "consumer_character_variant_id": "hachibi-bee-s",
       "consumer_ability_id": "hachibi-bee-s--lariat-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64840,7 +64903,7 @@
       ]
     },
     {
-      "id": "candidate-002310",
+      "id": "candidate-002312",
       "consumer_character_variant_id": "hachibi-bee-s",
       "consumer_ability_id": "hachibi-bee-s--hachibi-tailed-beast-bomb-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64867,7 +64930,7 @@
       ]
     },
     {
-      "id": "candidate-002311",
+      "id": "candidate-002313",
       "consumer_character_variant_id": "shee-s",
       "consumer_ability_id": "shee-s--ally-heal-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64894,7 +64957,7 @@
       ]
     },
     {
-      "id": "candidate-002312",
+      "id": "candidate-002314",
       "consumer_character_variant_id": "four-tail-kyuubi-naruto-s",
       "consumer_ability_id": "four-tail-kyuubi-naruto-s--four-tails-transformation-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64921,7 +64984,7 @@
       ]
     },
     {
-      "id": "candidate-002313",
+      "id": "candidate-002315",
       "consumer_character_variant_id": "four-tail-kyuubi-naruto-s",
       "consumer_ability_id": "four-tail-kyuubi-naruto-s--kyuubi-chakra-gather-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64948,7 +65011,7 @@
       ]
     },
     {
-      "id": "candidate-002314",
+      "id": "candidate-002316",
       "consumer_character_variant_id": "sennin-naruto-s",
       "consumer_ability_id": "sennin-naruto-s--sage-revitalization-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64975,7 +65038,7 @@
       ]
     },
     {
-      "id": "candidate-002315",
+      "id": "candidate-002317",
       "consumer_character_variant_id": "orochimaru-s",
       "consumer_ability_id": "orochimaru-s--triple-rashoumon-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65002,7 +65065,7 @@
       ]
     },
     {
-      "id": "candidate-002316",
+      "id": "candidate-002318",
       "consumer_character_variant_id": "yakushi-kabuto-s",
       "consumer_ability_id": "yakushi-kabuto-s--charged-mystical-palm-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65029,7 +65092,7 @@
       ]
     },
     {
-      "id": "candidate-002317",
+      "id": "candidate-002319",
       "consumer_character_variant_id": "uchiha-sasuke-s",
       "consumer_ability_id": "uchiha-sasuke-s--passive-cursed-seal-protection-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65056,7 +65119,7 @@
       ]
     },
     {
-      "id": "candidate-002318",
+      "id": "candidate-002320",
       "consumer_character_variant_id": "karin-s",
       "consumer_ability_id": "karin-s--chakra-transfer-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65083,7 +65146,7 @@
       ]
     },
     {
-      "id": "candidate-002319",
+      "id": "candidate-002321",
       "consumer_character_variant_id": "juugo-s",
       "consumer_ability_id": "juugo-s--fusion-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65110,7 +65173,7 @@
       ]
     },
     {
-      "id": "candidate-002320",
+      "id": "candidate-002322",
       "consumer_character_variant_id": "mangekyou-sasuke-s",
       "consumer_ability_id": "mangekyou-sasuke-s--enton-amaterasu-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65137,7 +65200,7 @@
       ]
     },
     {
-      "id": "candidate-002321",
+      "id": "candidate-002323",
       "consumer_character_variant_id": "susanoo-sasuke-s",
       "consumer_ability_id": "susanoo-sasuke-s--sasuke-susano-o-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65164,7 +65227,7 @@
       ]
     },
     {
-      "id": "candidate-002322",
+      "id": "candidate-002324",
       "consumer_character_variant_id": "tsuchikage-s",
       "consumer_ability_id": "tsuchikage-s--rock-fist-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65191,7 +65254,7 @@
       ]
     },
     {
-      "id": "candidate-002323",
+      "id": "candidate-002325",
       "consumer_character_variant_id": "tsunade-s",
       "consumer_ability_id": "tsunade-s--katsuyu-s-colossal-form-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65218,7 +65281,7 @@
       ]
     },
     {
-      "id": "candidate-002324",
+      "id": "candidate-002326",
       "consumer_character_variant_id": "tsunade-s",
       "consumer_ability_id": "tsunade-s--medical-chakra-synchronization-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65245,7 +65308,7 @@
       ]
     },
     {
-      "id": "candidate-002325",
+      "id": "candidate-002327",
       "consumer_character_variant_id": "tsunade-s",
       "consumer_ability_id": "tsunade-s--network-healing-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65272,7 +65335,7 @@
       ]
     },
     {
-      "id": "candidate-002326",
+      "id": "candidate-002328",
       "consumer_character_variant_id": "senju-hashirama",
       "consumer_ability_id": "senju-hashirama--wood-release-true-thousand-hands-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65299,7 +65362,7 @@
       ]
     },
     {
-      "id": "candidate-002327",
+      "id": "candidate-002329",
       "consumer_character_variant_id": "uchiha-madara",
       "consumer_ability_id": "uchiha-madara--madara-susanoo-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65326,7 +65389,7 @@
       ]
     },
     {
-      "id": "candidate-002328",
+      "id": "candidate-002330",
       "consumer_character_variant_id": "uchiha-shisui-s",
       "consumer_ability_id": "uchiha-shisui-s--shisui-susanoo-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65353,7 +65416,7 @@
       ]
     },
     {
-      "id": "candidate-002329",
+      "id": "candidate-002331",
       "consumer_character_variant_id": "utakata-s",
       "consumer_ability_id": "utakata-s--rokubi-transformation-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65380,7 +65443,7 @@
       ]
     },
     {
-      "id": "candidate-002330",
+      "id": "candidate-002332",
       "consumer_character_variant_id": "karatachi-yagura",
       "consumer_ability_id": "karatachi-yagura--isobu-tailed-beast-bomb-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65407,7 +65470,7 @@
       ]
     },
     {
-      "id": "candidate-002331",
+      "id": "candidate-002333",
       "consumer_character_variant_id": "deidara-s",
       "consumer_ability_id": "deidara-s--clay-molds-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65434,7 +65497,7 @@
       ]
     },
     {
-      "id": "candidate-002332",
+      "id": "candidate-002334",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--clay-dolls-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65461,7 +65524,7 @@
       ]
     },
     {
-      "id": "candidate-002333",
+      "id": "candidate-002335",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--c2-dragon-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65488,7 +65551,7 @@
       ]
     },
     {
-      "id": "candidate-002334",
+      "id": "candidate-002336",
       "consumer_character_variant_id": "hiruko-sasori-s",
       "consumer_ability_id": "hiruko-sasori-s--puppet-reveal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65515,7 +65578,7 @@
       ]
     },
     {
-      "id": "candidate-002335",
+      "id": "candidate-002337",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--thousand-hands-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65542,7 +65605,7 @@
       ]
     },
     {
-      "id": "candidate-002336",
+      "id": "candidate-002338",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65569,7 +65632,7 @@
       ]
     },
     {
-      "id": "candidate-002337",
+      "id": "candidate-002339",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65596,7 +65659,7 @@
       ]
     },
     {
-      "id": "candidate-002338",
+      "id": "candidate-002340",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--satetsu-kaiho-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65623,7 +65686,7 @@
       ]
     },
     {
-      "id": "candidate-002339",
+      "id": "candidate-002341",
       "consumer_character_variant_id": "true-form-sasori",
       "consumer_ability_id": "true-form-sasori--red-secret-technique-100-puppets-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65650,7 +65713,7 @@
       ]
     },
     {
-      "id": "candidate-002340",
+      "id": "candidate-002342",
       "consumer_character_variant_id": "kakuzu-s",
       "consumer_ability_id": "kakuzu-s--heart-steal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65677,7 +65740,7 @@
       ]
     },
     {
-      "id": "candidate-002341",
+      "id": "candidate-002343",
       "consumer_character_variant_id": "uchiha-itachi-s",
       "consumer_ability_id": "uchiha-itachi-s--mangekyou-overexertion-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65704,7 +65767,7 @@
       ]
     },
     {
-      "id": "candidate-002342",
+      "id": "candidate-002344",
       "consumer_character_variant_id": "yahiko-s",
       "consumer_ability_id": "yahiko-s--wild-rip-wave-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65731,7 +65794,7 @@
       ]
     },
     {
-      "id": "candidate-002343",
+      "id": "candidate-002345",
       "consumer_character_variant_id": "yahiko-s",
       "consumer_ability_id": "yahiko-s--water-pillar-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65758,7 +65821,7 @@
       ]
     },
     {
-      "id": "candidate-002344",
+      "id": "candidate-002346",
       "consumer_character_variant_id": "nagato-s",
       "consumer_ability_id": "nagato-s--samsara-of-heavenly-life-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65785,7 +65848,7 @@
       ]
     },
     {
-      "id": "candidate-002345",
+      "id": "candidate-002347",
       "consumer_character_variant_id": "naraka-path-pein-s",
       "consumer_ability_id": "naraka-path-pein-s--rejuvenation-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65812,7 +65875,7 @@
       ]
     },
     {
-      "id": "candidate-002346",
+      "id": "candidate-002348",
       "consumer_character_variant_id": "masked-man",
       "consumer_ability_id": "masked-man--summoning-kyuubi-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65839,7 +65902,7 @@
       ]
     },
     {
-      "id": "candidate-002347",
+      "id": "candidate-002349",
       "consumer_character_variant_id": "tobi-s",
       "consumer_ability_id": "tobi-s--hidden-izanagi-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65866,7 +65929,7 @@
       ]
     },
     {
-      "id": "candidate-002348",
+      "id": "candidate-002350",
       "consumer_character_variant_id": "shinobi-alliance-sakura-s",
       "consumer_ability_id": "shinobi-alliance-sakura-s--superior-healing-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65893,7 +65956,7 @@
       ]
     },
     {
-      "id": "candidate-002349",
+      "id": "candidate-002351",
       "consumer_character_variant_id": "shinobi-alliance-sakura-s",
       "consumer_ability_id": "shinobi-alliance-sakura-s--strength-of-a-hundred-seal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65920,7 +65983,7 @@
       ]
     },
     {
-      "id": "candidate-002350",
+      "id": "candidate-002352",
       "consumer_character_variant_id": "shinobi-alliance-sai-s",
       "consumer_ability_id": "shinobi-alliance-sai-s--great-beast-painting-ink-warriors-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65947,7 +66010,7 @@
       ]
     },
     {
-      "id": "candidate-002351",
+      "id": "candidate-002353",
       "consumer_character_variant_id": "shinobi-alliance-shino-s",
       "consumer_ability_id": "shinobi-alliance-shino-s--insect-assault-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -65974,7 +66037,7 @@
       ]
     },
     {
-      "id": "candidate-002352",
+      "id": "candidate-002354",
       "consumer_character_variant_id": "shinobi-alliance-shino-s",
       "consumer_ability_id": "shinobi-alliance-shino-s--bug-barrier-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66001,7 +66064,7 @@
       ]
     },
     {
-      "id": "candidate-002353",
+      "id": "candidate-002355",
       "consumer_character_variant_id": "shinobi-alliance-shino-s",
       "consumer_ability_id": "shinobi-alliance-shino-s--bug-barrier-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66028,7 +66091,7 @@
       ]
     },
     {
-      "id": "candidate-002354",
+      "id": "candidate-002356",
       "consumer_character_variant_id": "shinobi-alliance-gaara-s",
       "consumer_ability_id": "shinobi-alliance-gaara-s--mother-s-absolute-defense-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66055,7 +66118,7 @@
       ]
     },
     {
-      "id": "candidate-002355",
+      "id": "candidate-002357",
       "consumer_character_variant_id": "shinobi-alliance-kankuro-s",
       "consumer_ability_id": "shinobi-alliance-kankuro-s--puppet-manipulation-father-and-mother-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66082,7 +66145,7 @@
       ]
     },
     {
-      "id": "candidate-002356",
+      "id": "candidate-002358",
       "consumer_character_variant_id": "shinobi-alliance-bee-s",
       "consumer_ability_id": "shinobi-alliance-bee-s--hachibi-chakra-cloak-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66109,7 +66172,7 @@
       ]
     },
     {
-      "id": "candidate-002357",
+      "id": "candidate-002359",
       "consumer_character_variant_id": "shinobi-alliance-bee-s",
       "consumer_ability_id": "shinobi-alliance-bee-s--hachibi-chakra-cloak-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66136,7 +66199,7 @@
       ]
     },
     {
-      "id": "candidate-002358",
+      "id": "candidate-002360",
       "consumer_character_variant_id": "shinobi-alliance-tsunade-s",
       "consumer_ability_id": "shinobi-alliance-tsunade-s--enhanced-healing-palm-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66163,7 +66226,7 @@
       ]
     },
     {
-      "id": "candidate-002359",
+      "id": "candidate-002361",
       "consumer_character_variant_id": "shinobi-alliance-tsunade-s",
       "consumer_ability_id": "shinobi-alliance-tsunade-s--tsunade-strength-of-a-hundred-seal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66190,7 +66253,7 @@
       ]
     },
     {
-      "id": "candidate-002360",
+      "id": "candidate-002362",
       "consumer_character_variant_id": "edo-tensei-haku-s",
       "consumer_ability_id": "edo-tensei-haku-s--low-temperature-enhancement-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66217,7 +66280,7 @@
       ]
     },
     {
-      "id": "candidate-002361",
+      "id": "candidate-002363",
       "consumer_character_variant_id": "edo-tensei-mangetsu-s",
       "consumer_ability_id": "edo-tensei-mangetsu-s--impure-world-regeneration-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66244,7 +66307,7 @@
       ]
     },
     {
-      "id": "candidate-002362",
+      "id": "candidate-002364",
       "consumer_character_variant_id": "edo-tensei-fuguki-s",
       "consumer_ability_id": "edo-tensei-fuguki-s--hardened-spikes-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66271,7 +66334,7 @@
       ]
     },
     {
-      "id": "candidate-002363",
+      "id": "candidate-002365",
       "consumer_character_variant_id": "edo-tensei-sasori-s",
       "consumer_ability_id": "edo-tensei-sasori-s--chakra-threads-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66298,7 +66361,7 @@
       ]
     },
     {
-      "id": "candidate-002364",
+      "id": "candidate-002366",
       "consumer_character_variant_id": "edo-tensei-itachi-s",
       "consumer_ability_id": "edo-tensei-itachi-s--edo-tensei-kotoamatsukami-6",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66325,7 +66388,7 @@
       ]
     },
     {
-      "id": "candidate-002365",
+      "id": "candidate-002367",
       "consumer_character_variant_id": "et-nidaime-mizukage-s",
       "consumer_ability_id": "et-nidaime-mizukage-s--major-summoning-giant-clam-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66352,7 +66415,7 @@
       ]
     },
     {
-      "id": "candidate-002366",
+      "id": "candidate-002368",
       "consumer_character_variant_id": "edo-tensei-yota-s",
       "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66379,7 +66442,7 @@
       ]
     },
     {
-      "id": "candidate-002367",
+      "id": "candidate-002369",
       "consumer_character_variant_id": "edo-tensei-jiroubou-s",
       "consumer_ability_id": "edo-tensei-jiroubou-s--boulder-throw-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66406,7 +66469,7 @@
       ]
     },
     {
-      "id": "candidate-002368",
+      "id": "candidate-002370",
       "consumer_character_variant_id": "edo-tensei-kimimaro-s",
       "consumer_ability_id": "edo-tensei-kimimaro-s--shikotsumyaku-guard-4",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66433,7 +66496,7 @@
       ]
     },
     {
-      "id": "candidate-002369",
+      "id": "candidate-002371",
       "consumer_character_variant_id": "white-snake-kabuto-s",
       "consumer_ability_id": "white-snake-kabuto-s--snake-coil-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66460,7 +66523,7 @@
       ]
     },
     {
-      "id": "candidate-002370",
+      "id": "candidate-002372",
       "consumer_character_variant_id": "white-snake-kabuto-s",
       "consumer_ability_id": "white-snake-kabuto-s--edo-tensei-summoning-akatsuki-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66487,7 +66550,7 @@
       ]
     },
     {
-      "id": "candidate-002371",
+      "id": "candidate-002373",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66514,7 +66577,7 @@
       ]
     },
     {
-      "id": "candidate-002372",
+      "id": "candidate-002374",
       "consumer_character_variant_id": "young-kushina",
       "consumer_ability_id": "young-kushina--red-hot-habanero-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66541,7 +66604,7 @@
       ]
     },
     {
-      "id": "candidate-002373",
+      "id": "candidate-002375",
       "consumer_character_variant_id": "young-nagato-s",
       "consumer_ability_id": "young-nagato-s--rinnegan-dominion-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66568,7 +66631,7 @@
       ]
     },
     {
-      "id": "candidate-002374",
+      "id": "candidate-002376",
       "consumer_character_variant_id": "young-nagato-s",
       "consumer_ability_id": "young-nagato-s--amateur-shinra-tensei-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66595,7 +66658,7 @@
       ]
     },
     {
-      "id": "candidate-002375",
+      "id": "candidate-002377",
       "consumer_character_variant_id": "hanzo-of-the-salamander-s",
       "consumer_ability_id": "hanzo-of-the-salamander-s--antidote-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -66622,7 +66685,7 @@
       ]
     },
     {
-      "id": "candidate-002376",
+      "id": "candidate-002378",
       "consumer_character_variant_id": "inuzuka-tsume-s",
       "consumer_ability_id": "inuzuka-tsume-s--summon-kuromaru-1",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66651,7 +66714,7 @@
       ]
     },
     {
-      "id": "candidate-002377",
+      "id": "candidate-002379",
       "consumer_character_variant_id": "maki-s",
       "consumer_ability_id": "maki-s--weighted-net-scroll-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66680,7 +66743,7 @@
       ]
     },
     {
-      "id": "candidate-002378",
+      "id": "candidate-002380",
       "consumer_character_variant_id": "orochimaru-s",
       "consumer_ability_id": "orochimaru-s--snake-horde-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66709,7 +66772,7 @@
       ]
     },
     {
-      "id": "candidate-002379",
+      "id": "candidate-002381",
       "consumer_character_variant_id": "utakata-s",
       "consumer_ability_id": "utakata-s--soap-bubble-1",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66738,7 +66801,7 @@
       ]
     },
     {
-      "id": "candidate-002380",
+      "id": "candidate-002382",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--c2-dragon-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66767,7 +66830,7 @@
       ]
     },
     {
-      "id": "candidate-002381",
+      "id": "candidate-002383",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66796,7 +66859,7 @@
       ]
     },
     {
-      "id": "candidate-002382",
+      "id": "candidate-002384",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66825,7 +66888,7 @@
       ]
     },
     {
-      "id": "candidate-002383",
+      "id": "candidate-002385",
       "consumer_character_variant_id": "deva-path-pein-s",
       "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66854,7 +66917,7 @@
       ]
     },
     {
-      "id": "candidate-002384",
+      "id": "candidate-002386",
       "consumer_character_variant_id": "shinobi-alliance-kakashi-s",
       "consumer_ability_id": "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66883,7 +66946,7 @@
       ]
     },
     {
-      "id": "candidate-002385",
+      "id": "candidate-002387",
       "consumer_character_variant_id": "shinobi-alliance-kiba-s",
       "consumer_ability_id": "shinobi-alliance-kiba-s--three-headed-wolf-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66912,7 +66975,7 @@
       ]
     },
     {
-      "id": "candidate-002386",
+      "id": "candidate-002388",
       "consumer_character_variant_id": "edo-tensei-fuguki-s",
       "consumer_ability_id": "edo-tensei-fuguki-s--ranged-supression-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66941,7 +67004,7 @@
       ]
     },
     {
-      "id": "candidate-002387",
+      "id": "candidate-002389",
       "consumer_character_variant_id": "edo-tensei-hanzo-s",
       "consumer_ability_id": "edo-tensei-hanzo-s--poison-sickle-1",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -66970,7 +67033,7 @@
       ]
     },
     {
-      "id": "candidate-002388",
+      "id": "candidate-002390",
       "consumer_character_variant_id": "inuzuka-tsume-s",
       "consumer_ability_id": "inuzuka-tsume-s--summon-kuromaru-1",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -66998,7 +67061,7 @@
       ]
     },
     {
-      "id": "candidate-002389",
+      "id": "candidate-002391",
       "consumer_character_variant_id": "maki-s",
       "consumer_ability_id": "maki-s--weighted-net-scroll-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67026,7 +67089,7 @@
       ]
     },
     {
-      "id": "candidate-002390",
+      "id": "candidate-002392",
       "consumer_character_variant_id": "orochimaru-s",
       "consumer_ability_id": "orochimaru-s--snake-horde-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67054,7 +67117,7 @@
       ]
     },
     {
-      "id": "candidate-002391",
+      "id": "candidate-002393",
       "consumer_character_variant_id": "utakata-s",
       "consumer_ability_id": "utakata-s--soap-bubble-1",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67082,7 +67145,7 @@
       ]
     },
     {
-      "id": "candidate-002392",
+      "id": "candidate-002394",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--c2-dragon-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67110,7 +67173,7 @@
       ]
     },
     {
-      "id": "candidate-002393",
+      "id": "candidate-002395",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67138,7 +67201,7 @@
       ]
     },
     {
-      "id": "candidate-002394",
+      "id": "candidate-002396",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67166,7 +67229,7 @@
       ]
     },
     {
-      "id": "candidate-002395",
+      "id": "candidate-002397",
       "consumer_character_variant_id": "deva-path-pein-s",
       "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67194,7 +67257,7 @@
       ]
     },
     {
-      "id": "candidate-002396",
+      "id": "candidate-002398",
       "consumer_character_variant_id": "shinobi-alliance-kakashi-s",
       "consumer_ability_id": "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67222,7 +67285,7 @@
       ]
     },
     {
-      "id": "candidate-002397",
+      "id": "candidate-002399",
       "consumer_character_variant_id": "shinobi-alliance-kiba-s",
       "consumer_ability_id": "shinobi-alliance-kiba-s--three-headed-wolf-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67250,7 +67313,7 @@
       ]
     },
     {
-      "id": "candidate-002398",
+      "id": "candidate-002400",
       "consumer_character_variant_id": "edo-tensei-fuguki-s",
       "consumer_ability_id": "edo-tensei-fuguki-s--ranged-supression-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -67278,7 +67341,7 @@
       ]
     },
     {
-      "id": "candidate-002399",
+      "id": "candidate-002401",
       "consumer_character_variant_id": "edo-tensei-hanzo-s",
       "consumer_ability_id": "edo-tensei-hanzo-s--poison-sickle-1",
       "provider_character_variant_id": "yamanaka-fu-s",
