@@ -41,3 +41,7 @@ As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O m
 - Site oficial do Naruto Arena Classic: https://www.naruto-arena.site/
 - Arquivo oficial de atualizações: https://www.naruto-arena.site/news-archive
 - Naruto Helper: https://na-helper.vercel.app/
+
+
+### Sinergias semânticas
+O Montador cruza condições e custos das habilidades com efeitos de outros personagens. As primeiras regras cobrem a preparação de alvos atordoados para Konan (S) e o suporte de recursos para os custos crescentes de Flying Thunder God de Namikaze Minato. Geração de chakra, redução de custo e remoção/roubo de chakra inimigo são categorias distintas. As sugestões mostram as descrições e fontes que justificam a relação; não representam taxa de vitória.
