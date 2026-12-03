@@ -101,6 +101,8 @@ Exclusões semânticas importantes:
 
 A regressão agora fixa os limites de 75 substituições, 20 términos, 1 substituição externa e 1 terminação direta de habilidade inimiga para a versão de dados auditada.
 
+O grafo também criou **12 candidatos de conflito** na relação `enemy_named_skill_termination_interference`: Toad Oil Projectile × habilidades que reagem ao uso de nova habilidade ofensiva. Todos exigem o mesmo alvo marcado por Wild Lion Mane e que a habilidade inimiga encerrada seja Action ou Control. A ordem entre o gatilho reativo e a terminação ainda precisa de validação em partida.
+
 ## Índice estruturado de disrupção inimiga
 
 O arquivo `data/utilitarios-disrupcao-inimiga.json` registra **27 operações/provedores** com evidência literal, tipo interpretado, destinatário, duração, gatilho, operações secundárias e ressalvas. Ele mantém separadas:
