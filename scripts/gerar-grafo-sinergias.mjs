@@ -110,6 +110,23 @@ const add = (consumer, provider, relation, consumerEffect, providerEffect, reaso
   counts[relation] = (counts[relation] || 0) + 1;
 };
 
+// Consumidoras reativas revisadas manualmente: só estas 12 entram no cruzamento de interferência/temporização.
+const delayedSkillConsumers = [
+  ["inuzuka-tsume-s--summon-kuromaru-1", "reactive_damage"],
+  ["maki-s--weighted-net-scroll-3", "invisible_self_damage_reduction_and_reactive_enemy_damage_reduction"],
+  ["orochimaru-s--snake-horde-2", "conditional_effect_application"],
+  ["utakata-s--soap-bubble-1", "conditional_cost_increase"],
+  ["true-art-deidara-s--c2-dragon-2", "reactive_damage"],
+  ["sasori-of-the-red-sand-s--poison-gas-2", "reactive_damage"],
+  ["sasori-of-the-red-sand-s--iron-sand-3", "reactive_damage"],
+  ["deva-path-pein-s--universal-pull-3", "reactive_counter"],
+  ["shinobi-alliance-kakashi-s--lightning-transmission-cable-3", "damage_reduction_reactive_piercing_retaliation_and_stacking_permanent_life_steal"],
+  ["shinobi-alliance-kiba-s--three-headed-wolf-2", "reactive_damage"],
+  ["edo-tensei-fuguki-s--ranged-supression-3", "reactive_stack_application"],
+  ["edo-tensei-hanzo-s--poison-sickle-1", "reactive_damage"]
+];
+const delayedSkillConsumerIds = new Set(delayedSkillConsumers.map(([abilityId]) => abilityId));
+
 for (const consumer of abilities) {
   if (consumer.status !== "confirmed") continue;
   const ci = interpretationById.get(consumer.id);
@@ -150,7 +167,7 @@ for (const consumer of abilities) {
   const consumerCooldownText = [consumer.description_raw, ...ce.map(effectText)].join("\n"); // Não permitir que regex una cláusulas/evidências diferentes.
   const needsEnemyCooldownIncrease = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)/i.test(consumerCooldownText);
   const needsEnemyCooldownFreeze = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)/i.test(consumerCooldownText);
-  const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
+  const consumerReactive = delayedSkillConsumerIds.has(consumer.id);
   if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length &&
       !counterPayoffNeed && !needsEnemyCooldownIncrease && !needsEnemyCooldownFreeze && !consumerReactive) continue;
 
@@ -495,20 +512,6 @@ const whiteRageId = "sennin-kabuto-s--sage-art-white-rage-3";
 const whiteRage = abilityById.get(whiteRageId);
 const whiteRageEffect = reviewed(whiteRageId).find((effect) =>
   effect.type === "global_cooldown_increase_paralysis_delayed_skill_and_replacement");
-const delayedSkillConsumers = [
-  ["inuzuka-tsume-s--summon-kuromaru-1", "reactive_damage"],
-  ["maki-s--weighted-net-scroll-3", "invisible_self_damage_reduction_and_reactive_enemy_damage_reduction"],
-  ["orochimaru-s--snake-horde-2", "conditional_effect_application"],
-  ["utakata-s--soap-bubble-1", "conditional_cost_increase"],
-  ["true-art-deidara-s--c2-dragon-2", "reactive_damage"],
-  ["sasori-of-the-red-sand-s--poison-gas-2", "reactive_damage"],
-  ["sasori-of-the-red-sand-s--iron-sand-3", "reactive_damage"],
-  ["deva-path-pein-s--universal-pull-3", "reactive_counter"],
-  ["shinobi-alliance-kakashi-s--lightning-transmission-cable-3", "damage_reduction_reactive_piercing_retaliation_and_stacking_permanent_life_steal"],
-  ["shinobi-alliance-kiba-s--three-headed-wolf-2", "reactive_damage"],
-  ["edo-tensei-fuguki-s--ranged-supression-3", "reactive_stack_application"],
-  ["edo-tensei-hanzo-s--poison-sickle-1", "reactive_damage"]
-];
 for (const [consumerId, effectType] of delayedSkillConsumers) {
   const consumer = abilityById.get(consumerId);
   const consumerEffect = reviewed(consumerId).find((effect) => effect.type === effectType);
