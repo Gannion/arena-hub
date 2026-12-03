@@ -69,6 +69,8 @@ assert.ok(appSource.includes('team.character_ids.every((id) => validIds.has(id) 
 assert.ok(appSource.includes('const graphConflicts = graphConflictCandidatesForPair(profiles).length;') &&
   appSource.includes('return b.graphConflicts - a.graphConflicts;'),
   "O ranking deve contabilizar conflitos semânticos do grafo e preferir menos conflitos quando as sinergias revisadas empatam.");
+assert.ok(appSource.includes('"enemy_skill_delay_timing_interaction"'),
+  "Atraso de habilidade inimiga deve aparecer como risco temporal no montador.");
 assert.ok(appSource.includes('pairRisks.graphConflicts') && appSource.includes('graphConflicts.length'),
   "Os cartões e a síntese do trio devem expor conflitos semânticos do grafo.");
 
