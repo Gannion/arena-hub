@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "generated_at": "2026-12-03",
-  "method": "Interpretação estrutural candidata extraída das descrições oficiais. Alvo, destinatário, gatilho e duração são inferências heurísticas; cada efeito exige revisão antes de ser tratado como fato.",
+  "method": "Revisão manual individual concluída para todas as 1.031 habilidades. Cada efeito/condição revisado mantém evidência literal vinculada à descrição original, destinatário/alvo, limitações e status. Os alvos genéricos foram normalizados a partir da descrição literal e review_notes; efeitos compostos permanecem compostos quando a decomposição automática poderia perder condições ou escopos.",
   "records": [
     {
       "ability_id": "uzumaki-naruto--uzumaki-naruto-combo-1",
@@ -28705,6 +28705,12 @@
       "young-konan-s--marvelous-frog-disguise-4"
     ],
     "reviewed_count": 1031,
-    "reviewed_at": "2026-12-03"
+    "reviewed_at": "2026-12-03",
+    "reviewed_effects_count": 1728,
+    "reviewed_conditions_count": 5,
+    "reviewed_effects_and_conditions_count": 1733,
+    "normalized_target_scopes": 590,
+    "generic_targets_remaining": 0,
+    "mixed_recipient_effects": 86
   }
 }
