@@ -291,7 +291,7 @@
           "resource": "random_chakra",
           "trigger": "em cada uso de Akimichi Pills",
           "duration": "até o limite de três pílulas",
-          "evidence": "Cada uso dessa habilidade irá <Damage>causar 5 de dano affliction a mais</Damage> e <Improvements>custará 2 chakra aleatório adicional</Improvements>.",
+          "evidence": "Cada uso dessa habilidade irá <Damage>causar 5 de dano affliction a mais<Damage> e <Improvements>custará 2 chakra aleatório adicional<Improvements>.",
           "review_status": "manually_reviewed",
           "confidence": "medium",
           "limitations": [
@@ -3030,7 +3030,7 @@
           "target": "enemy",
           "amount": 10,
           "trigger": "ao usar Finishing Raikiri contra o mesmo inimigo que satisfaz uma das condições",
-          "evidence": "Esta habilidade <Improvements>causará 10 de dano adicional</Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado</Classes> ou se <SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele</Classes> no turno anterior.",
+          "evidence": "Esta habilidade <Improvements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes> ou se <SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele<Classes> no turno anterior.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
@@ -3044,7 +3044,7 @@
           "kind": "target_status",
           "status": "stunned",
           "target": "same_enemy",
-          "evidence": "<Classes>se o inimigo estiver atordoado</Classes>",
+          "evidence": "<Classes>se o inimigo estiver atordoado<Classes>",
           "review_status": "manually_reviewed",
           "confidence": "high"
         },
@@ -3053,7 +3053,7 @@
           "ability_name": "Lightning Beast Fang",
           "target": "same_enemy",
           "timing": "turn_previous",
-          "evidence": "<SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele</Classes> no turno anterior.",
+          "evidence": "<SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele<Classes> no turno anterior.",
           "review_status": "manually_reviewed",
           "confidence": "high"
         }
@@ -6426,7 +6426,7 @@
           "resource": "random_chakra",
           "trigger": "quando White Zetsu tiver 3, 6 ou 9 clones",
           "duration": "enquanto a condição de contagem de clones estiver satisfeita",
-          "evidence": "Com 3/6/9 clones, essa habilidade <Effects>custa 1 chakra aleatório adicional</Effects>",
+          "evidence": "Com 3/6/9 clones, essa habilidade <Effects>custa 1 chakra aleatório adicional<Effects>",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
