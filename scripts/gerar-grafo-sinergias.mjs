@@ -163,7 +163,12 @@ for (const consumer of abilities) {
     /stun|atordo|mark|marcad/i.test([e.trigger, e.evidence, ...(e.limitations || [])].join(" ")));
   const costNeed = ce.filter((e) => typeIs(e, /cost_increase|cost_escalation|conditional_cost_increase/) &&
     /self|ability/i.test(norm(e.target)));
-  const damageNeed = ce.filter((e) => typeIs(e, /damage|dano/) && isExplicitEnemy(e));
+  const damageNeed = ce.filter((e) => {
+    const type = norm(e.type);
+    const directDamage = /(?:^|_)(?:damage|piercing_damage|affliction_damage|reactive_damage|damage_over_time|damage_stun|stun_and_damage)(?:_|$)/.test(type);
+    const modifierOnly = /damage_(?:bonus|amplification|vulnerability|taken_increase|reduction|immunity|suppression|synergy|prevention)/.test(type);
+    return directDamage && !modifierOnly && isExplicitEnemy(e);
+  });
   const selfCostNeed = ce.filter((e) => {
     const type = norm(e.type);
     const target = norm(e.target);
