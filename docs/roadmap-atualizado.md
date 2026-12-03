@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 882 habilidades revisadas manualmente (85,55%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 894 habilidades revisadas manualmente (86,71%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 882 habilidades revisadas manualmente (85,55%), distribuídas por 108/229 variantes.
-- 1.640 efeitos e condições estruturados identificados; 1.590 revisados manualmente e 50 ainda não revisados.
+- 894 habilidades revisadas manualmente (86,71%), distribuídas por 108/229 variantes.
+- 1.646 efeitos e condições estruturados identificados; 1.602 revisados manualmente e 44 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -295,3 +295,8 @@ Foram concluídos os kits de Shinobi Alliance Mei (S), Shinobi Alliance Sai (S) 
 ### Lote de revisão — 03/12/2026 (continuação 40)
 
 Foram concluídos os kits de Shinobi Alliance Shino (S), Shinobi Alliance Temari (S) e Shinobi Alliance Tenten (S). A revisão registrou a cura condicional do alvo em Insect Coffin e o cuidado tático de não atacá-lo durante a marca; a redução de custos e dano permanente contra inimigos que agem em Temari; e os efeitos alternativos de Bashousen Strike conforme a preparação de Coil of Fire ou Coil of Wind. A cobertura chegou a 882/1.031 habilidades (85,55%), distribuídas por 199/229 variantes, com 193 variantes completas. A camada contém 1.640 efeitos/condições, dos quais 1.590 revisados manualmente e 50 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 41)
+
+Foram concluídos os kits de Shinobi Alliance Tsunade (S), Shinobi War Tobi (S) e Shiore Orochimaru. A análise registrou os estados de fortalecimento de Tsunade e a exceção de Tsunade Protection; a geração/armazenamento de chakra e o vínculo de invulnerabilidade de Tobi; e as marcas persistentes de dano affliction, custo e roubo de vida de Shiore. A cobertura chegou a 894/1.031 habilidades (86,71%), distribuídas por 202/229 variantes, com 196 variantes completas. A camada contém 1.646 efeitos/condições, dos quais 1.602 revisados manualmente e 44 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
