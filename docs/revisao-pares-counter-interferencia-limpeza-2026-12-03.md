@@ -219,3 +219,14 @@ O gerador agora registra ressalvas específicas de alinhamento de alvo, interse�
 - exclusão de reflexão pura, imunidade a counter, redução de duração de counter e payoffs internos do próprio kit.
 
 **Status:** revisão semântica documental dos 27 pares concluída; candidatos permanecem condicionais e aguardam teste de resolução em partida.
+
+
+## Auditoria separada de reflexão — 03/12/2026
+
+A busca específica por consumidores que recebam payoff porque um inimigo foi refletido não encontrou nenhum efeito/condição revisado no catálogo atual. Portanto:
+- Os 27 pares de `counter_reflection_payoff` são exclusivamente candidatos de **counter** para Chojuro (S).
+- Não existe par de payoff por reflexão a gerar no grafo atual.
+- Os 17 registros `counter_reflect_immunity` identificados são imunidades da própria habilidade do personagem a ser counterada/refletida (`target: self_ability)); não são provedores de counter/reflexão para aliados.
+- Reflexão continua documentada como mecânica defensiva/controle em habilidades individuais e conflitos temporais, mas não será inventada como sinergia positiva sem consumidor explícito.
+
+A regressão agora exige os 17 registros de imunidade, confirma o escopo `self_ability` e impede que imunidade a counter/reflexão seja confundida com operação de counter ou reflexão sobre inimigo.
