@@ -163,8 +163,7 @@ for (const consumer of abilities) {
     /stun|atordo|mark|marcad/i.test([e.trigger, e.evidence, ...(e.limitations || [])].join(" ")));
   const costNeed = ce.filter((e) => typeIs(e, /cost_increase|cost_escalation|conditional_cost_increase/) &&
     /self|ability/i.test(norm(e.target)));
-  const damageNeed = ce.filter((e) => typeIs(e, /^(damage|piercing_damage|affliction_damage|reactive_damage|damage_over_time)$/) &&
-    isExplicitEnemy(e));
+  const damageNeed = ce.filter((e) => typeIs(e, /damage|dano/) && isExplicitEnemy(e));
   const selfCostNeed = ce.filter((e) => {
     const type = norm(e.type);
     const target = norm(e.target);
