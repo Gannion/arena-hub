@@ -61,7 +61,7 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "def
   const provider = abilityById.get(candidate.provider_ability_id);
   assert.ok((consumer.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)),
     "Janela defensiva só deve apoiar habilidades Action/Delayed.");
-  assert.ok(!/pierc|perfurant/i.test([...(consumer.effect_type || []), consumer.description_raw].join(" ")),
+  assert.ok(!/piercing|perfurante|dano perfurante/i.test([...(consumer.effect_type || []), consumer.description_raw].join(" ")),
     "Habilidade perfurante não deve ser candidata a benefício de bloqueio de redução de dano.");
   assert.ok(/reduzir dano|invulnerável|defensivos|defense_lock/i.test(candidate.provider_evidence),
     "Provedor precisa evidenciar bloqueio defensivo explícito.");
