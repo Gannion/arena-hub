@@ -18,6 +18,7 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 - `scripts/validar-sinergias.mjs`: valida regras curadas, famílias de interação, referências de personagens/habilidades e suporte do motor.
 - `scripts/relatorio-revisao-semantica.mjs`: relatório de cobertura por variante para organizar a revisão do elenco completo.
 - `docs/roadmap-atualizado.md`: estado e próximos marcos do recomendador e do simulador.
+- `docs/sinergias-curadas.md`: regras semânticas curadas, evidências e limitações.
 - `data/schemas/`: contratos JSON para validar cada conjunto de dados.
 - `docs/modelo-de-dados.md`: modelo de dados e princípios de evidência.
 - `scripts/coletar-dados-oficiais.mjs`: coleta pública de personagens, habilidades e missões do próprio jogo para staging.
