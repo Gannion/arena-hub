@@ -388,3 +388,17 @@ M3 agora apresenta uma síntese do trio após a avaliação individual dos três
 ### Prontidão de M5 — 03/12/2026
 
 A auditoria de prontidão está registrada em docs/simulador-prontidao.md. O catálogo de habilidade e custo/classe está completo, mas há sete cooldowns ausentes e a camada semântica ainda não estrutura todas as durações, gatilhos, valores e classes afetadas. A implementação do simulador permanece bloqueada até que esses dados e a ordem de resolução sejam verificados. O princípio obrigatório é retornar não simulável/indeterminado quando a regra não estiver comprovada, nunca preencher lacunas com suposições.
+
+
+## Execução M2/M3 — grafo semântico de relações (03/12/2026)
+
+- [x] Gerador reproduzível de relações candidatas: `scripts/gerar-grafo-sinergias.mjs`.
+- [x] Grafo completo em `data/relacoes-sinergias-candidatas.json`, com IDs de habilidade, variante, evidências literais, justificativa, ressalvas e estado de revisão.
+- [x] Testes de regressão em `scripts/testar-grafo-sinergias.mjs`: integridade referencial, lastro literal, separação entre variantes, caso positivo Konan (S) + provedor de stun e caso negativo para falsa amplificação de dano do Space-Time Marking de Minato.
+- [x] Geração e testes executados no workflow oficial; execução 47195810646 concluída com sucesso.
+- [x] Regras de amplificação restringidas a habilidades/classes explicitamente citadas pelo efeito provedor. O teste também impede regressão para cruzamento indiscriminado de qualquer ataque.
+- [x] Geração determinística (sem timestamp variável) para evitar commits de snapshot idêntico e reduzir conflitos entre execuções concorrentes.
+
+Snapshot validado nesta execução: 229 variantes, 1.031 habilidades, 1.031 interpretações revisadas, 6.889 relações candidatas em 114 variantes consumidoras. Distribuição: 3.697 candidatos de disrupção defensiva, 1.578 de proteção, 1.201 de preparação por stun, 237 de amplificação de dano, 154 de preparação por marca e 22 de suporte de recurso.
+
+**Importante:** os registros continuam como candidatos pendentes de revisão de par; não são sinergias confirmadas. O volume de candidatos de disrupção defensiva ainda exige refinamento de alvo, classe e janela. Próxima etapa: reduzir falsos positivos nessa família e ampliar regras específicas para cura, remoção de efeitos, counter/reflexão, imunidade, cooldown, cancelamento/substituição/supressão de habilidades, custos e sequências entre kits. O recomendador não deve tratar candidatos como confirmação até que a validação semântica e testes de jogo sustentem a relação.
