@@ -90,7 +90,9 @@ for (const functionName of [
   "explicitInternalCombos",
   "pairResourceConflicts",
   "pairAnalysisMarkup",
-  "trioSynthesisMarkup"
+  "trioSynthesisMarkup",
+  "teamPairRiskSummary",
+  "renderSuggestions"
 ]) {
   if (!appSource.includes(`function ${functionName}`)) errors.push(`Motor sem função necessária: ${functionName}`);
 }
