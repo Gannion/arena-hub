@@ -74,6 +74,7 @@
 - 33 habilidades revisadas manualmente (3,20%).
 - 282 efeitos estruturados identificados; 241 permanecem não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
+- 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
 
 **Conclusão de status:** a base de dados está suficientemente estruturada para avançar o motor de análise, mas a interpretação semântica ainda não está madura para sustentar recomendações competitivas globais. A prioridade é ampliar a revisão por famílias de interação para todo o elenco enquanto se expande, com rótulos explícitos, a análise de pares/trios.
