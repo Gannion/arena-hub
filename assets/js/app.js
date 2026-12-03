@@ -433,6 +433,19 @@ function generateTeamSuggestions() {
   renderSuggestions();
 }
 
+function teamPairRiskSummary(profiles) {
+  let resourcePressure = 0;
+  let explicitInterference = 0;
+  for (let i = 0; i < profiles.length; i += 1) {
+    for (let j = i + 1; j < profiles.length; j += 1) {
+      const pair = [profiles[i], profiles[j]];
+      resourcePressure += pairResourceConflicts(pair).length;
+      explicitInterference += explicitCrossCharacterReferences(pair).filter((item) => item.isTermination).length;
+    }
+  }
+  return { resourcePressure, explicitInterference };
+}
+
 function renderSuggestions() {
   if (!generatedSuggestions.length) {
     $("#recommendations").innerHTML = '<p class="meta">Nenhuma sugestão disponível. Verifique sua coleção.</p>';
@@ -440,7 +453,10 @@ function renderSuggestions() {
   }
   $("#recommendations").innerHTML = '<div class="suggestion-list">' + generatedSuggestions.map((suggestion, index) => {
     const names = suggestion.profiles.map((profile) => profile.character.variant_name || profile.character.base_name);
-    const roles = teamCoverage(suggestion.profiles).filter((role) => role.count).map((role) => role.label);
+    const roleCoverage = teamCoverage(suggestion.profiles);
+    const roles = roleCoverage.filter((role) => role.count).map((role) => role.label);
+    const missingRoles = roleCoverage.filter((role) => role.count === 0).map((role) => role.label);
+    const pairRisks = teamPairRiskSummary(suggestion.profiles);
     const interactionSummary = [
       suggestion.score.reviewedSynergies ? suggestion.score.reviewedSynergies + " interação(ões) com regra revisada" : "",
       suggestion.score.candidateSynergies ? suggestion.score.candidateSynergies + " interação(ões) candidatas a revisar" : "",
@@ -449,7 +465,10 @@ function renderSuggestions() {
     return '<article class="suggestion-item"><div class="card-topline"><strong>Composição ' + (index + 1) +
       '</strong><span class="meta">' + roles.length + '/6 funções cobertas</span></div><ol>' +
       names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") + '</ol><p class="meta">' +
-      escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
+      escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><p class="meta">Lacunas: ' +
+      escapeHtml(missingRoles.length ? missingRoles.join(" · ") : "nenhuma função sem evidência textual") +
+      '</p><p class="meta">Riscos a conferir: ' + pairRisks.resourcePressure + ' pressão(ões) de custo sobre aliado · ' +
+      pairRisks.explicitInterference + ' possível(is) interferência(s) explícita(s)</p><button class="action-button use-suggestion" type="button" data-suggestion-index="'
       index + '">Usar no montador</button></article>';
   }).join("") + '</div><p class="analysis-disclaimer">Sugestões por cobertura textual das habilidades, não por taxa de vitória. Não são simulações nem comprovam sinergia competitiva.</p>';
   $("#recommendations").querySelectorAll("[data-suggestion-index]").forEach((button) => {
