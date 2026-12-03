@@ -45,6 +45,8 @@ A comparação com o catálogo visível na página atual já demonstra a defasag
 - Uma alteração detectada no Helper não substitui a verificação de mudanças oficiais de balanceamento.
 - Manter histórico de importação para permitir comparar versões e corrigir divergências.
 
-## Próxima etapa técnica
+## Decisão atual
 
-A importação em massa só será executada quando houver acesso verificável ao conjunto atual do Helper. Até lá, o Arena Hub mantém os registros-piloto e não promove o snapshot de 2022 a fonte atual.
+A coleta de dados deve priorizar a fonte primária do próprio jogo, não o Naruto Helper. Foi implementado `scripts/coletar-dados-oficiais.mjs`, que consulta o catálogo oficial e tenta extrair as missões dos bundles públicos, salvando tudo em staging sem alterar os JSONs canônicos. Consulte `docs/coleta-dados-oficiais.md`.
+
+O Helper continua útil como fonte comunitária secundária para comparar descrições, filtros e eventuais divergências. O snapshot histórico de 2022 permanece descartado como base atual.
