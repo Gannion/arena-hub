@@ -358,7 +358,7 @@ function explicitInternalCombos(characterId) {
   const names = new Map(ownSkills.map((ability) => [ability.name.toLocaleLowerCase("pt-BR"), ability]));
   const combos = [];
   ownSkills.forEach((ability) => {
-    const references = [...(ability.description_raw || "").matchAll(/<SkillName>([\\s\\S]*?)<SkillName>/g)];
+        const references = [...(ability.description_raw || "").matchAll(/<SkillName>([\s\S]*?)<SkillName>/g)];
     references.forEach((match) => {
       const mentioned = match[1].replace(/['"]/g, "").trim();
       const target = names.get(mentioned.toLocaleLowerCase("pt-BR"));
@@ -378,13 +378,14 @@ function scoreProfiles(profiles) {
   return {
     reviewedSynergies,
     candidateSynergies,
+    kitSequences: profiles.reduce((total, profile) => total + explicitInternalCombos(profile.character.id).length, 0),
     coveredRoles: coverage.filter((role) => role.count > 0).length,
     multiRoleDepth: coverage.reduce((sum, role) => sum + Math.max(0, role.count - 1), 0)
   };
 }
 
 function compareTeamScores(a, b) {
-  for (const key of ["reviewedSynergies", "candidateSynergies", "coveredRoles", "multiRoleDepth"]) {
+  for (const key of ["reviewedSynergies", "candidateSynergies", "kitSequences", "coveredRoles", "multiRoleDepth"]) {
     if (a[key] !== b[key]) return a[key] - b[key];
   }
   return 0;
@@ -440,11 +441,11 @@ function renderSuggestions() {
   $("#recommendations").innerHTML = '<div class="suggestion-list">' + generatedSuggestions.map((suggestion, index) => {
     const names = suggestion.profiles.map((profile) => profile.character.variant_name || profile.character.base_name);
     const roles = teamCoverage(suggestion.profiles).filter((role) => role.count).map((role) => role.label);
-    const interactionSummary = suggestion.score.reviewedSynergies
-      ? suggestion.score.reviewedSynergies + " interação(ões) com regra revisada"
-      : suggestion.score.candidateSynergies
-        ? suggestion.score.candidateSynergies + " interação(ões) candidatas a revisar"
-        : "sem interação cruzada identificada na camada semântica atual";
+    const interactionSummary = [
+      suggestion.score.reviewedSynergies ? suggestion.score.reviewedSynergies + " interação(ões) com regra revisada" : "",
+      suggestion.score.candidateSynergies ? suggestion.score.candidateSynergies + " interação(ões) candidatas a revisar" : "",
+      suggestion.score.kitSequences ? suggestion.score.kitSequences + " sequência(s) explícita(s) dentro dos kits" : ""
+    ].filter(Boolean).join(" · ") || "sem interação cruzada identificada na camada semântica atual";
     return '<article class="suggestion-item"><div class="card-topline"><strong>Composição ' + (index + 1) +
       '</strong><span class="meta">' + roles.length + '/6 funções cobertas</span></div><ol>' +
       names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") + '</ol><p class="meta">' +
