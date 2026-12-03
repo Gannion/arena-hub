@@ -18,7 +18,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "04"
     },
     {
       "id": "mission-002-the-search-for-jiroubou",
@@ -38,7 +39,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-003-the-search-for-kidoumaru",
@@ -58,7 +60,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-004-the-search-for-tayuya",
@@ -79,7 +82,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-005-the-search-for-sakon",
@@ -100,7 +104,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-006-a-new-found-skin",
@@ -123,7 +128,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-007-descent-into-darkness",
@@ -149,7 +155,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-008-the-redemption-of-gaara",
@@ -172,7 +179,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-009-the-sounds-amongst-the-leaves",
@@ -193,7 +201,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-010-twisting-sound",
@@ -212,7 +221,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-011-a-rare-opportunity",
@@ -236,7 +246,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-012-a-downpour-of-illusion",
@@ -256,7 +267,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-013-full-release-of-the-rocks",
@@ -276,7 +288,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Jiroubou Released"
     },
     {
       "id": "mission-014-full-release-of-the-spider",
@@ -296,7 +309,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Kidoumaru Released"
     },
     {
       "id": "mission-015-full-release-of-the-flute",
@@ -316,7 +330,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Tayuya Released"
     },
     {
       "id": "mission-016-full-release-of-the-brothers",
@@ -336,7 +351,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Sakon & Ukon Released"
     },
     {
       "id": "mission-017-devotion",
@@ -355,7 +371,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-018-survival",
@@ -376,7 +393,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-019-the-search-for-kimimaro",
@@ -397,7 +415,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-020-full-release-of-the-bones",
@@ -417,7 +436,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Kimimaro Released"
     },
     {
       "id": "mission-021-the-drunken-master",
@@ -438,7 +458,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-022-medical-training",
@@ -458,7 +479,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-023-the-rise-of-a-jinchuuriki",
@@ -481,7 +503,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-024-the-beast-inside",
@@ -502,7 +525,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-025-the-survivor-of-the-seal",
@@ -533,7 +557,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-026-team-7-fights-as-a-team",
@@ -550,7 +575,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-027-team-8-scouting-at-its-best",
@@ -567,7 +593,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-028-team-9-the-best-taijustu-team",
@@ -584,7 +611,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-029-team-10-fights-vs-the-sound",
@@ -601,7 +629,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-030-sand-siblings-at-war",
@@ -623,7 +652,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-031-s-rank-criminal-kisame",
@@ -644,7 +674,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-032-s-rank-criminal-itachi",
@@ -665,7 +696,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-033-the-moonlight-of-the-leaf",
@@ -686,7 +718,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-034-disciples-of-the-toad",
@@ -708,7 +741,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-035-disciples-of-the-slug",
@@ -730,7 +764,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-036-disciples-of-the-snake",
@@ -752,7 +787,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-037-the-god-of-the-shinobi",
@@ -778,7 +814,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-038-the-resurrection-of-the-first",
@@ -808,7 +845,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-039-the-resurrection-of-the-second",
@@ -838,7 +876,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-040-the-prodigal-son-returns",
@@ -858,7 +897,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-041-a-girl-grown-up",
@@ -878,7 +918,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-042-the-legacy-of-the-sarutobi",
@@ -899,7 +940,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-043-a-genius-of-hard-work",
@@ -919,7 +961,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-044-a-genius-of-ranged-combat",
@@ -939,7 +982,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-045-pride-of-the-hyuuga",
@@ -959,7 +1003,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-046-the-green-beast",
@@ -984,7 +1029,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-047-from-teacher-to-partner",
@@ -1010,7 +1056,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-048-finding-his-purpose",
@@ -1031,7 +1078,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-049-a-blank-slate",
@@ -1054,7 +1102,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-050-a-new-team-leader",
@@ -1075,7 +1124,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-051-return-of-the-snake",
@@ -1101,7 +1151,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-052-a-double-agent",
@@ -1120,7 +1171,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-053-what-lies-beneath",
@@ -1145,7 +1197,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-054-where-the-shadows-lie",
@@ -1165,7 +1218,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-055-a-guardian-of-the-flame",
@@ -1192,7 +1246,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-056-a-portly-but-steadfast-ninja",
@@ -1212,7 +1267,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-057-blondes-have-all-the-fun",
@@ -1232,7 +1288,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-058-the-konoha-man-of-mystery",
@@ -1252,7 +1309,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-059-a-lovestruck-girl",
@@ -1272,7 +1330,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-060-boy-and-his-dog",
@@ -1292,7 +1351,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-061-an-inseparable-duo",
@@ -1312,7 +1372,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-062-a-feast-for-crows",
@@ -1332,7 +1393,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-063-an-experienced-medical-nin",
@@ -1352,7 +1414,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-064-a-true-artist",
@@ -1369,7 +1432,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-065-puppet-within-a-puppet",
@@ -1389,7 +1453,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-066-coming-out-of-retirement",
@@ -1406,7 +1471,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-067-the-aspiring-puppet-master",
@@ -1427,7 +1493,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-068-the-real-itachi",
@@ -1448,7 +1515,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-069-return-of-a-rival",
@@ -1469,7 +1537,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-070-master-of-puppets",
@@ -1494,7 +1563,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-071-perfection-achieved",
@@ -1517,7 +1587,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-072-another-sacrifice",
@@ -1540,7 +1611,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-073-hidden-monsters",
@@ -1567,7 +1639,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-074-the-two-tailed-beast",
@@ -1591,7 +1664,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-075-mastering-wind-nature",
@@ -1616,7 +1690,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-076-beginning-a-path-of-vengeance",
@@ -1640,7 +1715,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-077-a-slippery-individual",
@@ -1660,7 +1736,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-078-tsundere-sensor",
@@ -1683,7 +1760,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-079-gentle-lunatic",
@@ -1707,7 +1785,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-080-the-art-is-an-explosion",
@@ -1729,7 +1808,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-081-the-formation-of-hebi",
@@ -1753,7 +1833,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-082-jiraiya-undercover",
@@ -1774,7 +1855,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-083-angel-of-akatsuki",
@@ -1795,7 +1877,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-084-animal-path",
@@ -1816,7 +1899,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-085-power-of-a-sage",
@@ -1838,7 +1922,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-086-destiny-of-itachi",
@@ -1863,7 +1948,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-087-there-won-t-be-a-next-time",
@@ -1889,7 +1975,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-088-awakening-of-the-mangekyou-sharingan",
@@ -1912,7 +1999,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-089-the-mysterious-swordsman",
@@ -1940,7 +2028,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-090-the-mental-genius",
@@ -1960,7 +2049,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-091-the-den-mother",
@@ -1980,7 +2070,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-092-the-master-hyuuga",
@@ -2008,7 +2099,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-093-intellect-and-shadows",
@@ -2028,7 +2120,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-094-a-proud-father",
@@ -2048,7 +2141,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-095-the-ruthless-interrogater",
@@ -2068,7 +2162,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-096-hashirama-s-granddaughter",
@@ -2090,7 +2185,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-097-female-animal-path",
@@ -2113,7 +2209,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-098-human-path",
@@ -2134,7 +2231,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-099-asura-path",
@@ -2157,7 +2255,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-100-preta-path",
@@ -2180,7 +2279,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-101-naraka-path",
@@ -2203,7 +2303,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-102-student-surpasses-the-master",
@@ -2226,7 +2327,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-103-deva-path",
@@ -2253,7 +2355,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-104-the-yamanaka-shadow",
@@ -2273,7 +2376,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-105-the-aburame-shadow",
@@ -2293,7 +2397,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-106-the-veteran-of-the-mist",
@@ -2314,7 +2419,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-107-the-lone-swordsman",
@@ -2334,7 +2440,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-108-the-third-sand-sibling",
@@ -2355,7 +2462,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-109-a-respected-cloud-ninja",
@@ -2374,7 +2482,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-110-the-rock-of-the-rock-village",
@@ -2395,7 +2504,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-111-a-nameless-man",
@@ -2418,7 +2528,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-112-a-plant-life",
@@ -2438,7 +2549,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-113-the-clones-of-zetsu",
@@ -2459,7 +2571,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-114-shadow-of-the-leaf",
@@ -2489,7 +2602,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-115-the-fifth-mizukage",
@@ -2513,7 +2627,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-116-the-fourth-raikage",
@@ -2541,7 +2656,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-117-the-third-tsuchikage",
@@ -2568,7 +2684,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-118-the-raving-lunatic",
@@ -2589,7 +2706,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-119-curse-of-the-uchiha",
@@ -2617,7 +2735,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-120-the-adored-elder-sister",
@@ -2635,7 +2754,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-121-the-yellow-flash",
@@ -2659,7 +2779,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-122-a-destiny-defied",
@@ -2680,7 +2801,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:The Awakening of the Nine-Tails"
     },
     {
       "id": "mission-123-a-final-promise",
@@ -2706,7 +2828,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-124-the-fourth",
@@ -2734,7 +2857,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-125-masked-man-vs-yondaime-minato",
@@ -2756,7 +2880,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-126-the-rains-angel",
@@ -2781,7 +2906,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-127-the-shrewd-kunoichi",
@@ -2801,7 +2927,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-128-the-experienced-rock-shinobi",
@@ -2822,7 +2949,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-129-the-rocks-second-in-command",
@@ -2842,7 +2970,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-130-maki-of-the-sand",
@@ -2860,7 +2989,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-131-deidara-revived",
@@ -2888,7 +3018,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-132-the-kind-kunoichi-of-the-past",
@@ -2906,7 +3037,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-133-haku-returns",
@@ -2933,7 +3065,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-134-return-of-the-demon",
@@ -2960,7 +3093,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-135-the-second-coming-of-the-demon",
@@ -2979,7 +3113,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-136-the-hammer-of-the-mist",
@@ -3000,7 +3135,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-137-the-mists-deadly-kunoichi",
@@ -3021,7 +3157,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-138-a-psychotic-swordsman",
@@ -3047,7 +3184,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-139-the-anbu-of-the-mists-past",
@@ -3068,7 +3206,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-140-samehadas-first-master",
@@ -3087,7 +3226,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-141-the-puppet-master-is-back",
@@ -3109,7 +3249,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-142-return-of-the-puppet-master",
@@ -3132,7 +3273,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-143-a-new-power",
@@ -3160,7 +3302,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-144-konoha",
@@ -3180,7 +3323,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-145-uchiha-eternity",
@@ -3198,7 +3342,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-146-eternal-devotion",
@@ -3218,7 +3363,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-147-the-elusive-six-tails",
@@ -3236,7 +3382,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-148-the-bloody-mizukage",
@@ -3257,7 +3404,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-149-red-hot-habanero",
@@ -3278,7 +3426,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-150-the-will-of-the-senju",
@@ -3301,7 +3450,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-151-the-leader-of-the-third-division",
@@ -3324,7 +3474,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-152-the-dull-genius-of-the-cloud",
@@ -3351,7 +3502,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-153-a-cautious-blade-in-the-cloud",
@@ -3373,7 +3525,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-154-the-hot-blade-in-the-cloud",
@@ -3394,7 +3547,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-155-the-strategist-at-war",
@@ -3416,7 +3570,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-156-the-kind-heart-warrior-at-war",
@@ -3438,7 +3593,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-157-yamanaka-florist-at-war",
@@ -3460,7 +3616,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-158-the-general-of-land-of-iron",
@@ -3478,7 +3635,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-159-hanzo-of-the-salamander",
@@ -3500,7 +3658,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-160-night-raid",
@@ -3519,7 +3678,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "Torch"
     },
     {
       "id": "mission-161-the-medic-ninja-of-the-third-divison",
@@ -3541,7 +3701,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-162-the-emotional-energy",
@@ -3563,7 +3724,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-163-aburame-at-war",
@@ -3585,7 +3747,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-164-the-hyuuga-princess-at-war",
@@ -3607,7 +3770,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-165-the-boy-and-his-dog-at-war",
@@ -3629,7 +3793,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-166-the-winds-of-war",
@@ -3651,7 +3816,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-167-the-war-commander",
@@ -3673,7 +3839,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-168-the-new-puppet-master",
@@ -3695,7 +3862,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-169-the-silent-sensor-ninja",
@@ -3717,7 +3885,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-170-an-anbu-of-the-leaf",
@@ -3737,7 +3906,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-171-the-null-man",
@@ -3762,7 +3932,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-172-jiroubou-is-revived",
@@ -3785,7 +3956,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-173-kidoumaru-is-revived",
@@ -3808,7 +3980,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-174-tayuya-is-revived",
@@ -3831,7 +4004,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-175-sakon-is-revived",
@@ -3854,7 +4028,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-176-kimimaro-is-revived",
@@ -3877,7 +4052,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-177-the-fallen-uzumaki",
@@ -3906,7 +4082,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-178-the-sandaime-raikage",
@@ -3929,7 +4106,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-179-the-child-of-rain",
@@ -3964,7 +4142,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-180-the-rubber-shield",
@@ -3987,7 +4166,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-181-the-fifth-mizukage-at-war",
@@ -4008,7 +4188,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-182-wispy-whiskers",
@@ -4036,7 +4217,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-183-the-fourth-kazekage",
@@ -4058,7 +4240,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-184-a-chance-at-redemption",
@@ -4088,7 +4271,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-185-the-next-summoning",
@@ -4107,7 +4291,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "10"
     },
     {
       "id": "mission-186-successor-of-the-snake",
@@ -4162,7 +4347,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-187-yugito-the-path-of-pain",
@@ -4183,7 +4369,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-188-yagura-the-path-of-pain",
@@ -4204,7 +4391,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-189-roshi-the-path-of-pain",
@@ -4225,7 +4413,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-190-the-sages-of-mount-myoboku",
@@ -4246,7 +4435,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-191-eye-of-the-rinnegan",
@@ -4276,7 +4466,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-192-fuu-the-path-of-pain",
@@ -4297,7 +4488,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-193-the-silver-brother",
@@ -4318,7 +4510,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-194-the-loyal-soldiers-last-stand",
@@ -4342,7 +4535,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-195-the-golden-brother",
@@ -4363,7 +4557,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-196-eight-tails-released",
@@ -4386,7 +4581,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-197-wielder-of-the-bashousen",
@@ -4412,7 +4608,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-198-the-young-rain-leader",
@@ -4432,7 +4629,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-199-the-young-rinnegan-bearer",
@@ -4453,7 +4651,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-200-the-young-paper-angel",
@@ -4474,7 +4673,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-201-the-original-akatsuki-leader",
@@ -4499,7 +4699,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-202-the-salamander-of-the-rain",
@@ -4520,7 +4721,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-203-the-demon-who-cried",
@@ -4538,7 +4740,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Battle-Damaged Zabuza"
     },
     {
       "id": "mission-204-beyond-the-pain",
@@ -4557,7 +4760,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Battle-Damaged Sakura"
     },
     {
       "id": "mission-205-the-leaf-s-fastest-shinobi",
@@ -4576,7 +4780,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:The Yellow Flash"
     },
     {
       "id": "mission-206-the-power-of-youth-at-war",
@@ -4597,7 +4802,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-207-the-genius-final-stand",
@@ -4622,7 +4828,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-208-the-eight-tails-at-war",
@@ -4643,7 +4850,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-209-the-reanimated-collector",
@@ -4668,7 +4876,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-210-the-no-tailed-beast",
@@ -4692,7 +4901,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-211-the-legendary-totsuka-blade",
@@ -4715,7 +4925,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-212-the-dragon-sage",
@@ -4739,7 +4950,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-213-a-path-to-infinite-dreams",
@@ -4765,7 +4977,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-214-tales-of-akatsuki",
@@ -4783,7 +4996,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "Breaking Blood"
     },
     {
       "id": "mission-215-origins-of-the-snake",
@@ -4803,7 +5017,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Jounin Orochimaru"
     },
     {
       "id": "mission-216-origins-of-the-toad",
@@ -4823,7 +5038,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Jounin Jiraiya"
     },
     {
       "id": "mission-217-origins-of-the-slug",
@@ -4843,7 +5059,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Jounin Tsunade"
     },
     {
       "id": "mission-218-the-meaning-of-art",
@@ -4866,7 +5083,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Recruit Deidara"
     },
     {
       "id": "mission-219-to-new-directions",
@@ -4890,7 +5108,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Recruit Sasori"
     },
     {
       "id": "mission-220-duty-of-a-sensei",
@@ -4925,7 +5144,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-221-mist-ascendant",
@@ -4946,7 +5166,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-222-a-dishonored-shinobi",
@@ -4968,7 +5189,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-223-the-corrupted-by-dark-ambitons",
@@ -4988,7 +5210,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     },
     {
       "id": "mission-224-the-way-of-the-faithful",
@@ -5009,7 +5232,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Recruit Hidan"
     },
     {
       "id": "mission-225-everything-has-a-price",
@@ -5031,7 +5255,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Recruit Kakuzu"
     },
     {
       "id": "mission-226-the-bloody-mist-s-code",
@@ -5055,7 +5280,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Recruit Kisame"
     },
     {
       "id": "mission-227-tears-of-love-and-duty",
@@ -5073,7 +5299,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Battle-Damaged Itachi"
     },
     {
       "id": "mission-228-a-final-rain-orphan-farewell",
@@ -5092,7 +5319,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Battle-Damaged Konan"
     },
     {
       "id": "mission-229-the-face-of-despair",
@@ -5111,7 +5339,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Battle-Damaged Tobi"
     },
     {
       "id": "mission-230-hidden-in-plain-sight",
@@ -5132,7 +5361,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Painter"
     },
     {
       "id": "mission-231-the-sound-of-leaves",
@@ -5155,7 +5385,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Fake ANBU Member"
     },
     {
       "id": "mission-232-just-a-photographer",
@@ -5179,7 +5410,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Sukea"
     },
     {
       "id": "mission-233-faces-of-immortality",
@@ -5201,7 +5433,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[PremiumSkin]:Gen'yuumaru"
     },
     {
       "id": "mission-234-fight-the-serpent",
@@ -5224,7 +5457,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[CustomRank]:Eternal Sin"
     },
     {
       "id": "mission-235-fight-the-crows",
@@ -5253,7 +5487,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[CustomRank]:Uchiha Eyes of Akatsuki"
     },
     {
       "id": "mission-236-fight-the-sharks",
@@ -5278,7 +5513,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[CustomRank]:Shark Devour"
     },
     {
       "id": "mission-237-fight-jashin",
@@ -5297,7 +5533,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[CustomRank]:Cursed Prayer"
     },
     {
       "id": "mission-238-fight-the-martyr",
@@ -5316,7 +5553,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": "[CustomRank]:Glowing Spikes"
     },
     {
       "id": "mission-239-the-crystal-lady",
@@ -5336,7 +5574,8 @@
       "evidence": "proven",
       "sources": [
         "official-missions-bundle-2026-12-03"
-      ]
+      ],
+      "reward_border_id": null
     }
   ]
 }
