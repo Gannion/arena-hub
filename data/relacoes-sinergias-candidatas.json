@@ -57915,7 +57915,8 @@
       "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "A imunidade cobre 3 turnos, mas o risco próprio descrito pode durar 6 turnos; proteção parcial."
       ]
     },
     {
@@ -58047,7 +58048,8 @@
       "reason": "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "A imunidade cobre 3 turnos, mas o risco próprio descrito pode durar 6 turnos; proteção parcial."
       ]
     },
     {
