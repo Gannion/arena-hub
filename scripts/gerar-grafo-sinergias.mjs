@@ -174,10 +174,13 @@ for (const consumer of abilities) {
            "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita."]);
       }
 
-      const consumerSelfStatus = ce.filter((e) =>
-        /self|ally|aliad/i.test(norm(e.target)) &&
-        /stun|atordo|affliction|aflição|debuff|harmful_effect|negative_effect/i.test(norm(e.type) + " " + effectText(e)) &&
-        !/damage|dano|cost|custo|life|vida|health/i.test(norm(e.type) + " " + effectText(e)));
+      const consumerSelfStatus = ce.filter((e) => {
+        const statusText = norm(e.type) + " " + effectText(e);
+        const isNegativeStatus = /stun|atordo|affliction|aflição|debuff|harmful_effect|negative_effect/i.test(statusText);
+        const isAlreadyProtected = /immunity|imune|imune|ignorar|ignore|invulner|damage_reduction|protection|proteção|defense|defesa|removal|remov|cleanse/i.test(norm(e.type));
+        const isDamageOrCost = /damage|dano|cost|custo|life|vida|health/i.test(statusText);
+        return /self|ally|aliad/i.test(norm(e.target)) && isNegativeStatus && !isAlreadyProtected && !isDamageOrCost;
+      });
       const consumerSelfDamageRisk = ce.filter((e) => {
         const type = norm(e.type);
         const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_health_cost|life_cost|health_cost/.test(type);
