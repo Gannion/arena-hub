@@ -142,7 +142,7 @@ for (const consumer of abilities) {
       }
 
       const consumerText = ce.map(effectText).join(" ");
-      const consumerNeedsCountered = /(?:counterad|countered|refletido|reflected).{0,110}(?:receber|ganhar|ter|causar|atordo|dano|damage|habilidades)|(?:se bem-sucedida|se bem-sucedido|if successful).{0,110}(?:counter|reflet)/i.test(consumerText);
+      const consumerNeedsCountered = /(?:inimigo|alvo|enemy|target).{0,35}(?:counterado|countered|refletido|reflected).{0,120}(?:receber|ganhar|ter|causar|atordo|dano|damage|habilidades|skills)|(?:se bem-sucedida|se bem-sucedido|if successful).{0,110}(?:counter|reflet)/i.test(consumerText);
       const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
         !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
       if (consumerNeedsCountered && providerCounterReflect && (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
@@ -185,7 +185,9 @@ for (const consumer of abilities) {
       }
 
       const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
-      const providerSkillSuppression = /mechanic_suppression|effect_suppression|conditional_effect_suppression|offensive_skill_removal|effect_removal|ability_replacement|effect_termination|skill_cancellation|delayed_skill_termination/i.test(norm(pe.type));
+      const providerSkillSuppression = /ability_replacement|effect_termination|skill_cancellation|delayed_skill_termination|offensive_skill_removal|offensive_skill_suppression|skill_suppression/i.test(norm(pe.type)) &&
+        /habilidade|habilidades|skill|skills/i.test(providerText) &&
+        /anulad|remov|cancel|termin|substitu|atordo|incapaz|suppress|stun|replace/i.test(providerText);
       if (consumerReactive && providerSkillSuppression && isExplicitEnemy(pe)) {
         add(consumer, provider, "enemy_skill_interference", { evidence: consumer.description_raw }, pe,
           "A consumidora reage ao uso de nova habilidade ofensiva pelo inimigo; a provedora interfere, suprime, termina, cancela ou substitui habilidades inimigas.",
