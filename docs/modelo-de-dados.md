@@ -177,7 +177,7 @@ As anotações automáticas permanecem `candidate` e exigem revisão. Interpreta
 
 O analisador de equipe só apresenta como parceiro compatível um efeito com `review_status: manually_reviewed`. Sinais automáticos ainda não revisados permanecem disponíveis para inspeção, mas não entram no cruzamento de sinergias. A interface mostra a descrição original, o trecho literal de evidência e as limitações da interação. A análise não afirma taxa de vitória ou eficácia competitiva.
 
-Em 03/12/2026, foram revisadas manualmente 33 habilidades, incluindo fontes de atordoamento de Shikamaru, Tsunade, Dosu, Ino e Sai (S). Essas habilidades podem preparar o bônus condicional de dano de Konan (S), desde que o alvo seja o mesmo e o atordoamento ainda esteja ativo quando Sword of Paper for usada.
+Em 03/12/2026, foram revisadas manualmente 51 habilidades, incluindo fontes de atordoamento de Shikamaru, Tsunade, Dosu, Ino e Sai (S). Essas habilidades podem preparar o bônus condicional de dano de Konan (S), desde que o alvo seja o mesmo e o atordoamento ainda esteja ativo quando Sword of Paper for usada.
 
 
 ## 14. Cobertura e fila de revisão semântica
@@ -206,3 +206,6 @@ A rodada de 03/12/2026 também distinguiu custos impostos ao inimigo de custos a
 
 
 A detecção de referências internas entre habilidades foi corrigida em 03/12/2026. A leitura atual identifica 331 referências explícitas a outra habilidade em 133 variantes. Cada referência é uma pista de pré-requisito, aprimoramento ou sequência; ainda é necessário interpretar direção, condição, ordem e possibilidade de uso conjunto antes de tratá-la como combo funcional.
+
+
+A rodada complementar de 03/12/2026 revisou integralmente as quatro habilidades de Abumi Zaku, as cinco habilidades de Aburame Shino (S), as cinco habilidades de Aburame Torune (S) e as quatro habilidades de Akadou Yoroi. A auditoria posterior confirmou 51 habilidades revisadas em 32 variantes (4,95% de 1.031), com evidências presentes literalmente nas descrições. A periodicidade dos 12 pontos de vida de Draining Assault de Akadou Yoroi não foi presumida, pois o texto não a define inequivocamente.
