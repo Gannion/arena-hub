@@ -576,4 +576,19 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "edo-tensei-ameyuri-s--lightning-rain-2" &&
   item.provider_ability_id === "edo-tensei-zabuza-s--executioner-strike-2"), false,
   "Aumento de cooldown não satisfaz condição que exige cooldown paralisado.");
+const protectionWindowCandidates = graph.candidates.filter((item) => item.relation === "protection_window");
+assert.ok(protectionWindowCandidates.length < 300,
+  "A família de custo próprio deve ser restringida a suporte de cura compatível, não a qualquer defesa/efeito protetor.");
+assert.equal(protectionWindowCandidates.some((item) =>
+  item.consumer_ability_id === "momochi-zabuza--hidden-mist-technique-3" ||
+  item.consumer_ability_id === "tayuya--summoning-doki-1"), false,
+  "Redução de dano próprio não é custo de vida; não deve gerar janela de proteção para aliados.");
+assert.ok(protectionWindowCandidates.some((item) =>
+  item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
+  item.provider_ability_id === "haruno-sakura--cure-2"),
+  "Cura explícita de aliado pode compensar parcialmente o dano Affliction de Akimichi Pills.");
+assert.equal(protectionWindowCandidates.some((item) =>
+  item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
+  item.provider_ability_id === "aburame-shino--bug-wall-3"), false,
+  "Defesa destrutível não deve ser presumida como mitigação de custo próprio Affliction.");
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
