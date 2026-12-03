@@ -354,12 +354,30 @@ for (const consumer of abilities) {
       const fixedTargetMismatch = consumer.id === "chojuro-s--hiramekarei-kenjutsu-3" && chojuroFixedTargetCounterProviders.has(provider.id);
       if (consumerNeedsCountered && mechanicMatches && namedProviderMatches && !fixedTargetMismatch &&
           (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
+        const counterProviderDescription = String(provider.description_raw || "");
+        const counterProviderScopeText = [counterProviderDescription, providerText].join(" ");
+        const counterProviderProtectsAlly = /proteg(?:e|er|endo).{0,90}(?:aliad|si mesmo|si mesma|self)|(?:aliad|ally).{0,90}(?:proteg|counterad|anulad)|usada nele mesmo ou em um aliado|used on self or an ally/i.test(counterProviderScopeText);
+        const counterProviderSelectsEnemy = /(?:escolhe|seleciona|marca|prende|alveja).{0,55}inimigo|(?:choose|select|mark|trap|target).{0,55}enemy/i.test(counterProviderScopeText);
+        const counterPairCaveats = [];
+        if (counterProviderProtectsAlly && counterProviderSelectsEnemy) {
+          counterPairCaveats.push("O provedor tem modos/escopos distintos: para a rota de proteção, Chojuro precisa ser o aliado protegido; para a rota de armadilha, o inimigo selecionado precisa ser o mesmo que usa a habilidade em Chojuro.");
+        } else if (counterProviderProtectsAlly) {
+          counterPairCaveats.push("Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.");
+        } else {
+          counterPairCaveats.push("O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.");
+        }
+        const counterProviderPhysicalOnly = /habilidade física ofensiva|habilidades físicas|physical.{0,35}(?:ou|or).{0,35}chakra|não[-\\s]?mentais|non[-\\s]?mental/i.test(counterProviderScopeText);
+        if (counterProviderPhysicalOnly) {
+          counterPairCaveats.push("Interseção de classe com Hiramekarei Kenjutsu: somente habilidades Physical satisfazem o par; habilidades Chakra são excluídas pelo requisito não-Chakra de Chojuro.");
+        } else if (/ofensiva.{0,45}(?:dano|cause dano)|habilidade de dano ofensiva/i.test(counterProviderScopeText)) {
+          counterPairCaveats.push("O gatilho do provedor exige habilidade ofensiva que cause dano; habilidades não-danosas não ativam esse counter.");
+        } else {
+          counterPairCaveats.push("A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.");
+        }
+        counterPairCaveats.push("Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida.");
         add(consumer, provider, "counter_reflection_payoff", { evidence: consumer.description_raw, type: counterPayoffEffect?.type, target: counterPayoffEffect?.target, trigger: counterPayoffEffect?.trigger }, pe,
-          "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
-          ["Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-           "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-           "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-           "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."]);
+          "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
+          counterPairCaveats);
       }
 
       const consumerSelfStatus = ce.filter((e) => {
