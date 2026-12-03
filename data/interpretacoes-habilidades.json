@@ -17171,22 +17171,39 @@
       "ability_name": "Scorch Release",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Pakura <Damage>causa 20 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades de cura<Classes> por 1 turno. Durante esse tempo, ele <Defense>i",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades de cura<Classes> por 1 turno",
-          "conditional": true
+          "type": "affliction_damage_healing_skill_stun_and_healing_suppression",
+          "target": "as specified in official description",
+          "evidence": "Pakura <Damage>causa 20 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades de cura<Classes> por 1 turno. Durante esse tempo, ele <Defense>ignorará efeitos de cura<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction, atordoa habilidades de cura do alvo por 1 turno e impede que ele receba efeitos de cura durante essa janela. Controle direcionado contra cura."
     },
     {
       "ability_id": "edo-tensei-pakura-s--searing-combat-2",
       "character_variant_id": "edo-tensei-pakura-s",
       "ability_name": "Searing Combat",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_over_time_reactive_damage_and_scorch_release_amplification",
+          "target": "as specified in official description",
+          "evidence": "Pakura <Damage>causa 5 de dano affliction<Damage> a todos os inimigos por 3 turnos. Durante esse tempo, todos os inimigos que <Classes>usarem uma nova habilidade ofensiva<Classes> <Damage>receberão 5 de dano affliction<Damage> e <SkillName>'Scorch Release'<SkillName> <Improvements>causará 10 de dano adicional<Improvements> neles.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 5 de dano affliction a todos os inimigos por 3 turnos. Durante esse período, quem usar nova habilidade ofensiva recebe mais 5 affliction e passa a receber +10 dano de Scorch Release. Prepara sinergia entre pressão global, gatilho ofensivo e amplificação do ataque principal."
     },
     {
       "ability_id": "edo-tensei-pakura-s--steaming-murder-3",
@@ -17194,32 +17211,39 @@
       "ability_name": "Steaming Murder",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Pakura <Damage>causa 35 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades defensivas<Classes> por 1 turno. Se ele estiver afetado por <Ski",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades defensivas<Classes> por 1 turno",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "e ele estiver afetado por <SkillName>'Scorch Release'<SkillName>, esta habilidade irá <Improvements>atordoar por 1 turno adicional<Improvements>. Se estiver afetado por <SkillName>'Searing Combat'<SkillName>,",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade irá <Improvements>atordoar por 1 turno adicional<Improv",
-          "conditional": true
+          "type": "affliction_damage_defensive_skill_stun_conditional_bonus_and_random_cost",
+          "target": "as specified in official description",
+          "evidence": "Pakura <Damage>causa 35 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades defensivas<Classes> por 1 turno. Se ele estiver afetado por <SkillName>'Scorch Release'<SkillName>, esta habilidade irá <Improvements>atordoar por 1 turno adicional<Improvements>. Se estiver afetado por <SkillName>'Searing Combat'<SkillName>, esta habilidade irá <Improvements>causar 5 de dano adicional<Improvements>. No próximo turno, as habilidades de Pakura irão <Improvements>custar chakras aleatórios<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano affliction e atordoa habilidades defensivas por 1 turno. Se alvo estiver sob Scorch Release, o stun dura +1 turno; se estiver sob Searing Combat, causa +5 dano. No turno seguinte, habilidades de Pakura custam chakras aleatórios. A sinergia com as duas preparações é explícita, mas o custo aleatório é um ônus posterior."
     },
     {
       "ability_id": "edo-tensei-pakura-s--experienced-defense-4",
       "character_variant_id": "edo-tensei-pakura-s",
       "ability_name": "Experienced Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Pakura (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Pakura (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-chukichi-s--frozen-veil-1",
@@ -18774,7 +18798,21 @@
       "ability_id": "edo-tensei-nagato-s--human-path-1",
       "character_variant_id": "edo-tensei-nagato-s",
       "ability_name": "Human Path",
-      "effects": []
+      "effects": [
+        {
+          "type": "life_steal_damage_and_offensive_skill_stun",
+          "target": "as specified in official description",
+          "evidence": "Nagato extrai a força vital de um inimigo, <Damage>roubando 15 de vida<Damage> e <Damage>causando 20 de dano<Damage>. As <Classes>habilidades ofensivas<Classes> desse inimigo serão <Effects>atordoadas<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 15 de vida e causa 20 de dano; atordoa habilidades ofensivas do alvo por 1 turno."
     },
     {
       "ability_id": "edo-tensei-nagato-s--preta-path-2",
@@ -18782,22 +18820,19 @@
       "ability_name": "Preta Path",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "drena a energia de um inimigo, <Damage>causando 10 de dano affliction<Damage> e <Effects>removendo 1 chakra taijutsu ou ninjutsu<Effects> da reserva de chakra dele. Quando aprimorada por <SkillName>'Animal Path'<SkillName>, essa",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "ndo aprimorada por <SkillName>'Animal Path'<SkillName>, essa habilidade irá <Improvements>roubar a vida e o chakra<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "affliction_damage_chakra_removal_and_conditional_life_chakra_steal",
+          "target": "as specified in official description",
+          "evidence": "Nagato drena a energia de um inimigo, <Damage>causando 10 de dano affliction<Damage> e <Effects>removendo 1 chakra taijutsu ou ninjutsu<Effects> da reserva de chakra dele. Quando aprimorada por <SkillName>'Animal Path'<SkillName>, essa habilidade irá <Improvements>roubar a vida e o chakra<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction e remove 1 chakra Taijutsu ou Ninjutsu da reserva do alvo. Quando aprimorada por Animal Path, passa a roubar vida e chakra. O texto não informa valores de roubo nessa versão aprimorada."
     },
     {
       "ability_id": "edo-tensei-nagato-s--animal-path-3",
@@ -18805,20 +18840,39 @@
       "ability_name": "Animal Path",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "o perfurante<Improvements>, enquanto <SkillName>'Preta Path'<SkillName> irá <Improvements>roubar vida e chakra<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "area_damage_over_time_reactive_piercing_and_path_skill_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Nagato invoca diversos animais e criaturas, <Damage>causando 15 de dano<Damage> a todos os inimigos por 2 turnos. Durante esse tempo, qualquer inimigo que usar uma <Classes>nova habilidade<Classes> em Edo Tensei Nagato irá *<Damage>receber 10 de dano perfurante<Damage>. Por 1 turno, <SkillName>'Human Path'<SkillName> irá <Improvements>causar dano perfurante<Improvements>, enquanto <SkillName>'Preta Path'<SkillName> irá <Improvements>roubar vida e chakra<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a todos os inimigos por 2 turnos. Durante esse período, inimigo que usar nova habilidade em Nagato recebe 10 de dano perfurante. Por 1 turno, Human Path causa dano perfurante e Preta Path rouba vida e chakra. É a habilidade de preparação que aprimora diretamente os outros dois Paths."
     },
     {
       "ability_id": "edo-tensei-nagato-s--naraka-path-4",
       "character_variant_id": "edo-tensei-nagato-s",
       "ability_name": "Naraka Path",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Nagato (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Nagato (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-itachi-s--phoenix-flower-shuriken-1",
@@ -19470,7 +19524,21 @@
       "ability_id": "edo-tensei-muu-s--fission-1",
       "character_variant_id": "edo-tensei-muu-s",
       "ability_name": "Fission",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_ally_damage_reduction_and_permanent_attacker_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "ET Muu concede a si mesmo ou a um aliado 50% de <Defense>pontos de redução de dano impenetrável<Defense> por 1 turno. Durante este turno, qualquer inimigo que <Classes>usar uma nova habilidade<Classes> nesse aliado <Improvements>receberá 5 de dano adicional<Improvements> de <Classes>habilidades não aflitivas<Classes> permanentemente. <Invisible>Esta habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede a Muu ou a um aliado 50% de redução de dano impenetrável por 1 turno. Inimigos que usarem nova habilidade nesse protegido durante a janela passam permanentemente a receber +5 dano de habilidades não-affliction. É uma proteção reativa invisível que também deixa uma vulnerabilidade ofensiva permanente nos agressores."
     },
     {
       "ability_id": "edo-tensei-muu-s--atomic-detachment-2",
@@ -19478,26 +19546,59 @@
       "ability_name": "Atomic Detachment",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "ge>10 de dano perfurante<Damage> no turno seguinte. Durante esse tempo, as habilidades desse inimigo <Effects>custarão 1 chakra aleatório adicional<Effects>. Esta habilidade <Classes>termina<Classes> se esse inimigo usar uma <Classes>nova hab",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "staged_damage_random_chakra_cost_increase_and_termination_trigger",
+          "target": "as specified in official description",
+          "evidence": "ET Muu <Damage>causa 20 de dano<Damage> a um inimigo e <Damage>15 de dano perfurante<Damage> adicional no primeiro turno e <Damage>10 de dano perfurante<Damage> no turno seguinte. Durante esse tempo, as habilidades desse inimigo <Effects>custarão 1 chakra aleatório adicional<Effects>. Esta habilidade <Classes>termina<Classes> se esse inimigo usar uma <Classes>nova habilidade<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano inicial, mais 15 piercing no primeiro turno e 10 piercing no seguinte; durante esse período, as habilidades do alvo custam +1 chakra aleatório. O efeito termina se o alvo usar nova habilidade. Chameleon Covering pode aumentar o custo desta habilidade para 2 chakras aleatórios se o protegido receber nova habilidade ofensiva."
     },
     {
       "ability_id": "edo-tensei-muu-s--chameleon-covering-3",
       "character_variant_id": "edo-tensei-muu-s",
       "ability_name": "Chameleon Covering",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_offensive_effect_immunity_and_conditional_atomic_detachment_cost",
+          "target": "as specified in official description",
+          "evidence": "ET Muu faz com que ele mesmo ou um aliado <Defense>ignore todos os efeitos ofensivos exceto dano<Defense> por 1 turno. Se o personagem protegido receber uma nova habilidade <Classes>ofensiva<Classes>, <SkillName>'Atomic Detachment'<SkillName> <Improvements>custará 2 chakras aleatórios<Improvements> por 1 turno. <Invisible>Esta habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Muu ou um aliado para ignorar todos os efeitos ofensivos exceto dano por 1 turno. Se o protegido receber nova habilidade ofensiva, Atomic Detachment passa a custar +2 chakras aleatórios por 1 turno. Não é invulnerabilidade: dano continua sendo exceção expressa."
     },
     {
       "ability_id": "edo-tensei-muu-s--sensorial-awareness-4",
       "character_variant_id": "edo-tensei-muu-s",
       "ability_name": "Sensorial Awareness",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Muu (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Muu (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-rasa-s--magnet-release-1",
@@ -21583,9 +21684,21 @@
       "edo-tensei-mangetsu-s--hydrification-technique-1",
       "edo-tensei-mangetsu-s--impure-world-regeneration-2",
       "edo-tensei-mangetsu-s--mist-sword-summoning-3",
-      "edo-tensei-mangetsu-s--mangetsu-block-4"
+      "edo-tensei-mangetsu-s--mangetsu-block-4",
+      "edo-tensei-muu-s--fission-1",
+      "edo-tensei-muu-s--atomic-detachment-2",
+      "edo-tensei-muu-s--chameleon-covering-3",
+      "edo-tensei-muu-s--sensorial-awareness-4",
+      "edo-tensei-nagato-s--human-path-1",
+      "edo-tensei-nagato-s--preta-path-2",
+      "edo-tensei-nagato-s--animal-path-3",
+      "edo-tensei-nagato-s--naraka-path-4",
+      "edo-tensei-pakura-s--scorch-release-1",
+      "edo-tensei-pakura-s--searing-combat-2",
+      "edo-tensei-pakura-s--steaming-murder-3",
+      "edo-tensei-pakura-s--experienced-defense-4"
     ],
-    "reviewed_count": 516,
+    "reviewed_count": 528,
     "reviewed_at": "2026-12-03"
   }
 }
