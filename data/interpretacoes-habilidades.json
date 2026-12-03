@@ -786,13 +786,25 @@
       "effects": [
         {
           "type": "cost_reduction",
-          "target": "ally_or_team",
-          "evidence": "nse> por 4 turnos. Durante esse tempo, se algum <Classes>aliado de Obito usar uma nova habilidade<Classes>, o custo de suas <Invisible>habilidades ofensivas<Invisible> será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno. Essa habilidade não pode ser ativada duas vez",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "target": "ally",
+          "scope": "offensive_abilities",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "1 turno por ativação",
+          "trigger": "quando um aliado usar uma nova habilidade; não pode ativar duas vezes seguidas no mesmo aliado",
+          "evidence": "se algum aliado de Obito usar uma nova habilidade, o custo de suas habilidades ofensivas será reduzido em 1 chakra aleatório por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Só reduz custo de habilidades ofensivas",
+            "Não pode ativar duas vezes seguidas no mesmo aliado",
+            "O efeito termina se Obito morrer"
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "uchiha-obito--sparkling-parry-4",
@@ -1586,13 +1598,19 @@
       "effects": [
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": ". Minato também <Defense>ficará invulnerável<Defense> por 1 turno. Nos próximos 3 turnos, essa habilidade irá custar 1 chakra aleatório adicional e irá causar 15 de dano adicional.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_ability",
+          "resource": "random_chakra",
+          "amount": 1,
+          "duration": "próximos 3 turnos",
+          "trigger": "após o uso",
+          "evidence": "Nos próximos 3 turnos, essa habilidade irá custar 1 chakra aleatório adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "namikaze-minato--space-time-marking-2",
@@ -1743,13 +1761,22 @@
       "effects": [
         {
           "type": "chakra_gain",
-          "target": "ally",
-          "evidence": "aplica um selo amaldiçoado em um aliado ou inimigo, <Damage>causando 15 de dano affliction<Damage> e <Effects>concedendo 1 chakra aleatório<Effects> ao alvo. Essa habilidade <Invisible>ignora invulnerabilidade",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "selected_target",
+          "recipient_options": [
+            "ally",
+            "enemy"
+          ],
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "ao aplicar o selo",
+          "evidence": "em um aliado ou inimigo ... concedendo 1 chakra aleatório ao alvo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "orochimaru--major-summoning-manda-3",
@@ -2482,14 +2509,23 @@
       "ability_name": "Adaptive Painting",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "ficará <Defense>invulnerável<Defense> por 1 turno; qualquer aliado que tiver seu <Effects>chakra removido/roubado ganhará 1 chakra aleatório<Effects>; Qualquer habilidade não-affli",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "chakra_gain",
+          "target": "ally",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "quando o chakra do aliado for removido ou roubado, durante 3 turnos",
+          "evidence": "qualquer aliado que tiver seu chakra removido/roubado ganhará 1 chakra aleatório",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Gatilho exige que o aliado tenha chakra removido/roubado",
+            "Não é transferência direta do chakra roubado"
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "sai-s--ink-clone-4",
@@ -3540,13 +3576,23 @@
       "effects": [
         {
           "type": "chakra_gain",
-          "target": "ally",
-          "evidence": "ndo a ele toda a sua vida restante atual. Depois disso, Chiyo irá morrer instantaneamente. O aliado escolhido ganha 1 chakra aleatório pelo resto do jogo. Essa habilidade também pode ser usada em aliados",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "selected_ally",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "pelo resto do jogo",
+          "trigger": "após Chiyo transferir sua vida restante e morrer",
+          "evidence": "O aliado escolhido ganha 1 chakra aleatório pelo resto do jogo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Chiyo morre instantaneamente após o uso",
+            "A habilidade também pode ser usada em aliados mortos"
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "kankuro-s--kuroari-trap-1",
@@ -5776,13 +5822,23 @@
       "effects": [
         {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "ments>causar 15 de dano adicional<Improvements>, <Defense>ignorar efeitos de atordoamento<Defense> e <Effects>ganhar 1 random chakra<Effects> cada turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "selected_ally",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "2 turnos",
+          "trigger": "a cada turno, após Yahiko sacrificar a própria vida para escolher o aliado",
+          "evidence": "Por 2 turnos, ele irá ... ganhar 1 random chakra cada turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Yahiko precisa ter 25 de vida ou menos",
+            "Yahiko morre instantaneamente"
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "yahiko-s--squad-leader-4",
@@ -5818,7 +5874,19 @@
       "ability_id": "konan-s--sword-of-paper-1",
       "character_variant_id": "konan-s",
       "ability_name": "Sword of Paper",
-      "effects": []
+      "effects": [],
+      "conditions": [
+        {
+          "kind": "target_status",
+          "status": "stunned",
+          "target": "enemy",
+          "evidence": "causará 10 de dano adicional a esse inimigo se o inimigo estiver atordoado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "konan-s--origami-blanket-2",
@@ -6147,12 +6215,20 @@
         {
           "type": "chakra_gain",
           "target": "ally",
-          "evidence": "odos os efeitos nocivos que não causem dano até que essa defesa seja destruída. Quando destruída, esse aliado ganhará 1 chakra aleatório. Esta habilidade é invisível.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "quando a defesa destrutível concedida for destruída",
+          "evidence": "Quando destruída, esse aliado ganhará 1 chakra aleatório.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O chakra só é concedido após a defesa ser destruída"
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "zetsu-s--wood-release-roots-2",
@@ -8854,5 +8930,19 @@
       "ability_name": "Explosive Tag Wrap",
       "effects": []
     }
-  ]
+  ],
+  "manual_review_summary": {
+    "reviewed_ability_ids": [
+      "konan-s--sword-of-paper-1",
+      "namikaze-minato--flying-thunder-god-1",
+      "uchiha-obito--obito-sharingan-3",
+      "orochimaru--cursed-seal-technique-2",
+      "chiyo-s--one-s-own-life-reincarnation-5",
+      "zetsu-s--spore-technique-1",
+      "sai-s--adaptive-painting-3",
+      "yahiko-s--final-command-3"
+    ],
+    "reviewed_count": 8,
+    "reviewed_at": "2026-12-03"
+  }
 }
