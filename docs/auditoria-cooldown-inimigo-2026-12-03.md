@@ -27,7 +27,7 @@ A aplicação recebeu o rótulo **Preparação por cooldown inimigo** para exibi
 
 ### Silent Dual Sword Rampage — aumento OU paralisação
 
-Dez provedores candidatos:
+Onze provedores candidatos:
 - Sarutobi Asuma (S) — Ash Pile Burning
 - Darui (S) — Black Panther Lightning
 - Uchiha Sasuke (S) — Lightning Blade
