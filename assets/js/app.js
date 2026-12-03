@@ -400,8 +400,10 @@ function scoreProfiles(profiles) {
   const reviewedSynergies = semanticSynergyMatches(profiles)
     .reduce((total, match) => total + match.providerHits.length, 0);
   const candidateSynergies = candidateInteractionMatches(profiles).length;
+  const graphConflicts = graphConflictCandidatesForPair(profiles).length;
   return {
     reviewedSynergies,
+    graphConflicts,
     candidateSynergies,
     kitSequences: profiles.reduce((total, profile) => total + explicitInternalCombos(profile.character.id).length, 0),
     coveredRoles: coverage.filter((role) => role.count > 0).length,
@@ -410,7 +412,9 @@ function scoreProfiles(profiles) {
 }
 
 function compareTeamScores(a, b) {
-  for (const key of ["reviewedSynergies", "candidateSynergies", "kitSequences", "coveredRoles", "multiRoleDepth"]) {
+  if (a.reviewedSynergies !== b.reviewedSynergies) return a.reviewedSynergies - b.reviewedSynergies;
+  if (a.graphConflicts !== b.graphConflicts) return b.graphConflicts - a.graphConflicts;
+  for (const key of ["candidateSynergies", "kitSequences", "coveredRoles", "multiRoleDepth"]) {
     if (a[key] !== b[key]) return a[key] - b[key];
   }
   return 0;
@@ -461,14 +465,16 @@ function generateTeamSuggestions() {
 function teamPairRiskSummary(profiles) {
   let resourcePressure = 0;
   let explicitInterference = 0;
+  let graphConflicts = 0;
   for (let i = 0; i < profiles.length; i += 1) {
     for (let j = i + 1; j < profiles.length; j += 1) {
       const pair = [profiles[i], profiles[j]];
       resourcePressure += pairResourceConflicts(pair).length;
       explicitInterference += explicitCrossCharacterReferences(pair).filter((item) => item.isTermination).length;
+      graphConflicts += graphConflictCandidatesForPair(pair).length;
     }
   }
-  return { resourcePressure, explicitInterference };
+  return { resourcePressure, explicitInterference, graphConflicts };
 }
 
 function renderSuggestions() {
@@ -493,7 +499,8 @@ function renderSuggestions() {
       escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><p class="meta">Lacunas: ' +
       escapeHtml(missingRoles.length ? missingRoles.join(" · ") : "nenhuma função sem evidência textual") +
       '</p><p class="meta">Riscos a conferir: ' + pairRisks.resourcePressure + ' pressão(ões) de custo sobre aliado · ' +
-      pairRisks.explicitInterference + ' possível(is) interferência(s) explícita(s)</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
+      pairRisks.explicitInterference + ' possível(is) interferência(s) explícita(s) · ' +
+      pairRisks.graphConflicts + ' conflito(s) semântico(s) condicional(is) no grafo</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
       index + '">Usar no montador</button></article>';
   }).join("") + '</div><p class="analysis-disclaimer">Sugestões por cobertura textual das habilidades, não por taxa de vitória. Não são simulações nem comprovam sinergia competitiva.</p>';
   $("#recommendations").querySelectorAll("[data-suggestion-index]").forEach((button) => {
@@ -939,6 +946,19 @@ function graphCandidatesForPair(profiles) {
     ids.has(item.consumer_character_variant_id) && ids.has(item.provider_character_variant_id));
 }
 
+const GRAPH_CONFLICT_RELATIONS = new Set([
+  "defense_window_followup_conflict",
+  "enemy_skill_interference",
+  "enemy_named_skill_termination_interference",
+  "enemy_followup_lockout_conflict",
+  "global_healing_suppression_conflict",
+  "global_destructible_defense_suppression_conflict"
+]);
+
+function graphConflictCandidatesForPair(profiles) {
+  return graphCandidatesForPair(profiles).filter((item) => GRAPH_CONFLICT_RELATIONS.has(item.relation));
+}
+
 function graphCandidateEvidenceMarkup(items) {
   if (!items.length) return '<p class="meta">Nenhum candidato global do grafo encontrado para esta dupla. Isso não prova incompatibilidade.</p>';
   const visible = items.slice(0, 8);
@@ -1029,6 +1049,7 @@ function trioSynthesisMarkup(profiles) {
   const missingRoles = coverage.filter((role) => role.count === 0);
   const pairConflicts = [];
   const explicitInterferences = [];
+  const graphConflicts = graphConflictCandidatesForPair(profiles);
   for (let i = 0; i < profiles.length; i += 1) {
     for (let j = i + 1; j < profiles.length; j += 1) {
       const pair = [profiles[i], profiles[j]];
@@ -1047,6 +1068,8 @@ function trioSynthesisMarkup(profiles) {
       ' relação(ões) em que uma habilidade pode aumentar custos de aliados. Conferir escopo, classe e duração.</p>' : '') +
     (explicitInterferences.length ? '<p class="meta"><b>Possíveis interferências explícitas:</b> ' + explicitInterferences.length +
       ' menção(ões) de encerramento/remoção de habilidade de outro kit; revisar o contexto antes de concluir conflito.</p>' : '') +
+    (graphConflicts.length ? '<p class="meta"><b>Conflitos semânticos condicionais do grafo:</b> ' + graphConflicts.length +
+      ' par(es) com supressão global, lockout ou interferência; conferir as evidências e ressalvas na análise de cada dupla.</p>' : '') +
     '<p class="analysis-disclaimer">A síntese organiza evidências e lacunas. Não é nota de força, simulação nem previsão de vitória.</p></section>';
 }
 
