@@ -243,3 +243,6 @@ Também foram normalizados 590 escopos de destinatário anteriormente genéricos
 ### Análise de pares no Montador — 03/12/2026
 
 O Montador agora avalia separadamente as três duplas de uma equipe antes da leitura global do trio. Para cada par, mostra regras revisadas aplicáveis, relações candidatas, funções identificadas e menções nominais entre habilidades dos dois kits. Menções nominais são apenas pistas para conferência, não são tratadas automaticamente como sinergias. A análise global do trio continua exibindo evidências, limitações, sequências internas e cobertura funcional.
+
+
+A análise de pares também identifica possíveis interferências explicitamente nomeadas entre kits e pressão de custo sobre aliados quando a própria descrição aplica o aumento de custo a aliados. A checagem é conservadora: não confunde um efeito composto que aumenta custo do inimigo e concede defesa ao aliado com um aumento de custo no aliado. O validador de interpretações agora exige alvo não vazio e rejeita rótulos genéricos; destinatários múltiplos precisam estar preservados em `recipient_options`.
