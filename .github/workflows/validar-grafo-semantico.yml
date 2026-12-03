@@ -1,0 +1,41 @@
+name: Validar grafo semântico
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/gerar-grafo-sinergias.mjs"
+      - "scripts/testar-grafo-sinergias.mjs"
+      - "data/**/*.json"
+      - ".github/workflows/validar-grafo-semantico.yml"
+  pull_request:
+    paths:
+      - "scripts/gerar-grafo-sinergias.mjs"
+      - "scripts/testar-grafo-sinergias.mjs"
+      - "data/**/*.json"
+      - ".github/workflows/validar-grafo-semantico.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Gerar grafo semântico
+        run: node scripts/gerar-grafo-sinergias.mjs
+
+      - name: Validar regressões semânticas
+        run: node scripts/testar-grafo-sinergias.mjs
+
+      - name: Verificar snapshot versionado
+        run: git diff --exit-code -- data/relacoes-sinergias-candidatas.json
