@@ -85,9 +85,13 @@ const add = (consumer, provider, relation, consumerEffect, providerEffect, reaso
     consumer_effect_type: consumerEffect.type || null,
     consumer_effect_target: consumerEffect.target || null,
     consumer_effect_trigger: consumerEffect.trigger || null,
+    consumer_effect_duration: consumerEffect.duration || null,
     provider_evidence: providerEffect.evidence,
     provider_effect_type: providerEffect.type || null,
     provider_effect_target: providerEffect.target || null,
+    provider_effect_trigger: providerEffect.trigger || null,
+    provider_effect_duration: providerEffect.duration || null,
+    provider_effect_limitations: providerEffect.limitations || [],
     reason,
     caveats
   });
