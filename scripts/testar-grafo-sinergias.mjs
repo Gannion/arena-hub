@@ -297,6 +297,14 @@ assert.ok(karinChakraTransferCandidates.every((item) =>
 const karinTransferInterpretation = interpretationById.get("karin-s--chakra-transfer-3");
 assert.equal(karinTransferInterpretation.effects[0].target, "mixed",
   "Chakra Transfer deve preservar o destinatário misto: aliado beneficiado e Karin pagando o custo.");
+const yondaimeMixedImmunityCandidates = immunitySupportCandidates.filter((item) =>
+  item.consumer_ability_id === "yondaime-hokage--partial-dead-demon-consuming-seal-3");
+assert.equal(yondaimeMixedImmunityCandidates.length, 2,
+  "Partial Dead Demon Consuming Seal deve manter os dois pares de imunidade para o custo próprio de Yondaime.");
+assert.ok(yondaimeMixedImmunityCandidates.every((item) =>
+  item.consumer_effect_target === "mixed" &&
+  item.caveats.some((caveat) => /usuário da habilidade consumidora, não o inimigo alvo/i.test(caveat))),
+  "A imunidade deve proteger Yondaime, não o inimigo que recebe o selo.");
 
 assert.ok(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
