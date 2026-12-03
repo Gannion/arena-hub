@@ -10,6 +10,8 @@ on:
       - "data/interpretacoes-habilidades.json"
       - "data/habilidades.json"
       - "data/personagens.json"
+      - "data/updates/**"
+      - "scripts/testar-major-update-2.1.4.mjs"
       - "data/schemas/**"
       - "data/sinergias.json"
       - "scripts/validar-sinergias.mjs"
@@ -53,6 +55,7 @@ jobs:
           node scripts/auditar-cobertura-sinergias.mjs
           node scripts/gerar-grafo-sinergias.mjs
           node scripts/testar-grafo-sinergias.mjs
+          node scripts/testar-major-update-2.1.4.mjs
 
       - name: Coletar catálogo e missões
         run: node scripts/coletar-dados-oficiais.mjs
