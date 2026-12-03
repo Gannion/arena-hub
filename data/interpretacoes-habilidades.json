@@ -13357,31 +13357,212 @@
       "ability_id": "tobi-s--kamui-1",
       "character_variant_id": "tobi-s",
       "ability_name": "Kamui",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "ally",
+          "evidence": "invulnerável por 1 turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "target_specific_invulnerability",
+          "target": "self",
+          "evidence": "invulnerável a esse inimigo por 2 turnos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "alvo já invulnerável"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Se usada em aliado, torna-o invulnerável por 1 turno. Se usada em inimigo, causa 20 de dano perfurante e Tobi fica invulnerável a esse inimigo por 2 turnos; causa 10 adicional se o inimigo já estiver invulnerável. Ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "tobi-s--kamui-snare-2",
       "character_variant_id": "tobi-s",
       "ability_name": "Kamui Snare",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "invulnerável a habilidades defensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades defensivas"
+        },
+        {
+          "type": "effect_suppression",
+          "target": "enemy",
+          "evidence": "anulando os efeitos não-danosos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "próxima habilidade ofensiva do alvo"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "Tobi Sharingan ativo"
+        },
+        {
+          "type": "conditional_effect_suppression",
+          "target": "enemy",
+          "evidence": "anular os efeitos que não causam dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "trigger": "Tobi Sharingan ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante, torna o alvo invulnerável a habilidades defensivas e anula os efeitos não-danosos da próxima habilidade ofensiva dele por 1 turno. Durante Tobi Sharingan, causa 15 de dano perfurante e anula efeitos não-danosos por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "tobi-s--tobi-sharingan-3",
       "character_variant_id": "tobi-s",
       "ability_name": "Tobi Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "10 pontos de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "4 turnos",
+          "scope": "impenetrável"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "15 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "affected_ability": "Kamui",
+          "trigger": "Tobi Sharingan ativo"
+        },
+        {
+          "type": "effect_removal",
+          "target": "ally",
+          "evidence": "remove todos os efeitos ofensivos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Kamui usada em aliado durante Tobi Sharingan"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "será substituída",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "health_snapshot",
+          "target": "self",
+          "evidence": "100% da vida atual",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "ao usar Tobi Sharingan"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, Tobi ganha 10 de redução de dano impenetrável. Durante esse tempo, Kamui causa 15 de dano adicional e, se usada em aliado, remove todos os efeitos ofensivos dele. A habilidade é substituída; ao usar, armazena 100% da vida atual de Tobi.",
+      "conditions": []
     },
     {
       "ability_id": "tobi-s--uchiha-perception-4",
       "character_variant_id": "tobi-s",
       "ability_name": "Uchiha Perception",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Tobi (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "tobi-s--hidden-izanagi-5",
       "character_variant_id": "tobi-s",
       "ability_name": "Hidden Izanagi",
-      "effects": []
+      "effects": [
+        {
+          "type": "health_restore",
+          "target": "self",
+          "evidence": "saúde de Tobi voltará ao valor armazenado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "após 2 turnos",
+          "source": "Tobi Sharingan"
+        },
+        {
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "só pode ser usada uma vez",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 1
+        },
+        {
+          "type": "death_persistence",
+          "target": "self_ability",
+          "evidence": "mesmo que Tobi seja morto",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "o efeito ativa mesmo após a morte de Tobi"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Após 2 turnos, restaura a vida de Tobi ao valor armazenado por Tobi Sharingan. Só pode ser usada uma vez e ativa mesmo que Tobi seja morto.",
+      "conditions": []
     },
     {
       "ability_id": "konan-of-the-rain-s--paper-chakram-1",
@@ -13389,14 +13570,28 @@
       "ability_name": "Paper Chakram",
       "effects": [
         {
-          "type": "cost_reduction",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "a um chakram de papel contra um inimigo, causando 35 de dano perfurante. Por 1 turno, as habilidades de Konan custarão 1 chakra aleatório a menos.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "evidence": "35 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "cost_reduction",
+          "target": "self_abilities",
+          "evidence": "1 chakra aleatório a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "1 turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante e reduz em 1 chakra aleatório o custo das habilidades de Konan por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "konan-of-the-rain-s--paper-ocean-chasm-trap-2",
@@ -13404,14 +13599,37 @@
       "ability_name": "Paper Ocean: Chasm Trap",
       "effects": [
         {
+          "type": "damage_cap",
+          "target": "all_characters",
+          "evidence": "máximo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "scope": "dano não-affliction",
+          "duration": "3 turnos"
+        },
+        {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "lidade será substituída e toda vez que ela reduzir com sucesso o dano não-affliction de um inimigo, Konan irá ganhar 1 chakra aleatório.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self",
+          "evidence": "ganhar 1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "trigger": "cada redução bem-sucedida do dano não-affliction de um inimigo"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "será substituída",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "durante o efeito"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, todo dano não-affliction é limitado a no máximo 25. Cada redução bem-sucedida do dano não-affliction de um inimigo concede 1 chakra aleatório a Konan. A habilidade é substituída durante o efeito.",
+      "conditions": []
     },
     {
       "ability_id": "konan-of-the-rain-s--explosive-papers-barrage-3",
@@ -13421,20 +13639,43 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Konan investe contra um inimigo e o embosca com vários papéis explosivos, atordoando suas habilidades por 3 turnos e causando 15 de dano a cada turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 3 turno",
-          "target_classes": "habilidades por 3 turnos e causando 15 de dano a cada turno",
-          "conditional": false
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "scope": "habilidades do alvo"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "15 de dano a cada turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "3 turnos"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa as habilidades do inimigo por 3 turnos e causa 15 de dano a cada turno.",
+      "conditions": []
     },
     {
       "ability_id": "konan-of-the-rain-s--the-bridge-to-the-peace-4",
       "character_variant_id": "konan-of-the-rain-s",
       "ability_name": "The Bridge to the Peace",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Konan of the Rain (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "konan-of-the-rain-s--paper-ocean-explosive-papers-detonate-5",
@@ -13442,46 +13683,190 @@
       "ability_name": "Paper Ocean: Explosive Papers Detonate",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemies_with_chasm_trap",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "trigger": "alvo preso por Paper Ocean: Chasm Trap"
+        },
+        {
           "type": "stun",
-          "target": "all_enemies",
-          "evidence": "explosivos, esmagando todos os inimigos presos por 'Paper Ocean: Chasm Trap', causando 20 de dano e atordoando suas habilidades por 2 turnos.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": "habilidades por 2 turnos",
-          "conditional": false
+          "target": "enemies_with_chasm_trap",
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "habilidades do alvo",
+          "trigger": "alvo preso por Paper Ocean: Chasm Trap"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e atordoa as habilidades por 2 turnos de todos os inimigos presos por Paper Ocean: Chasm Trap.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-naruto-s--rasengan-riot-1",
       "character_variant_id": "shinobi-alliance-naruto-s",
       "ability_name": "Rasengan Riot",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "damage",
+          "target": "random_enemy_ally",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Planetary Rasengan",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "turno seguinte"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a um inimigo e 20 de dano a um aliado aleatório dele. No turno seguinte, vira Planetary Rasengan.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-naruto-s--rasenkyugan-2",
       "character_variant_id": "shinobi-alliance-naruto-s",
       "ability_name": "Rasenkyugan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing",
+          "duration": "1 turno"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "all_enemies",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "ao usar Rasenkyugan"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Mini-Bijuudama",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "turno seguinte"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a todos os inimigos por 1 turno. A habilidade causa 5 de dano adicional ao ser usada e no turno seguinte vira Mini-Bijuudama.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-naruto-s--summoning-mayhem-3",
       "character_variant_id": "shinobi-alliance-naruto-s",
       "ability_name": "Summoning: Mayhem",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira habilidade ofensiva usada em Naruto"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "15 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "habilidade counterada"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Mini-Rasenshuriken",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "turno seguinte"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, a primeira habilidade ofensiva usada em Naruto é counterada e o atacante recebe 15 de dano adicional de Shinobi Alliance Naruto (S). No turno seguinte, vira Mini-Rasenshuriken.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-naruto-s--supersonic-speed-4",
       "character_variant_id": "shinobi-alliance-naruto-s",
       "ability_name": "Supersonic Speed",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Shinobi Alliance Naruto (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-naruto-s--planetary-rasengan-5",
       "character_variant_id": "shinobi-alliance-naruto-s",
       "ability_name": "Planetary Rasengan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "self",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "2 turnos",
+          "trigger": "Planetary Rasengan eliminar o inimigo"
+        },
+        {
+          "type": "death_immunity",
+          "target": "self",
+          "evidence": "não poderá ser morto",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "trigger": "Planetary Rasengan eliminar o inimigo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano. Se eliminar o inimigo, Naruto causa 10 de dano adicional por 2 turnos e não pode ser morto durante esse período.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-naruto-s--mini-bijuudama-6",
@@ -13489,20 +13874,71 @@
       "ability_name": "Mini-Bijuudama",
       "effects": [
         {
-          "type": "cost_increase",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "iction a um inimigo. Por 1 turno, as habilidades desse inimigo causarão 10 a menos de dano não affliction e o custo de suas habilidades será aumentado em 1 chakra aleatório.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "evidence": "35 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "10 a menos de dano não affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno",
+          "scope": "habilidades do alvo"
+        },
+        {
+          "type": "cost_increase",
+          "target": "enemy_abilities",
+          "evidence": "1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "1 turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano affliction. Por 1 turno, as habilidades do alvo causam 10 a menos de dano não-affliction e custam 1 chakra aleatório adicional.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-naruto-s--mini-rasenshuriken-7",
       "character_variant_id": "shinobi-alliance-naruto-s",
       "ability_name": "Mini-Rasenshuriken",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction",
+          "target": "enemy",
+          "evidence": "destruindo sua defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada nem refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói a defesa destrutível do alvo e causa 15 de dano perfurante. Não pode ser counterada nem refletida.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-sakura-s--empowered-devasting-punch-1",
@@ -16286,9 +16722,26 @@
       "human-path-pein-s--soul-steal-5",
       "zetsu-s--spore-technique-1",
       "white-zetsu-s--clones-assault-2",
+      "tobi-s--kamui-1",
+      "tobi-s--kamui-snare-2",
+      "tobi-s--tobi-sharingan-3",
+      "tobi-s--uchiha-perception-4",
+      "tobi-s--hidden-izanagi-5",
+      "konan-of-the-rain-s--paper-chakram-1",
+      "konan-of-the-rain-s--paper-ocean-chasm-trap-2",
+      "konan-of-the-rain-s--explosive-papers-barrage-3",
+      "konan-of-the-rain-s--the-bridge-to-the-peace-4",
+      "konan-of-the-rain-s--paper-ocean-explosive-papers-detonate-5",
+      "shinobi-alliance-naruto-s--rasengan-riot-1",
+      "shinobi-alliance-naruto-s--rasenkyugan-2",
+      "shinobi-alliance-naruto-s--summoning-mayhem-3",
+      "shinobi-alliance-naruto-s--supersonic-speed-4",
+      "shinobi-alliance-naruto-s--planetary-rasengan-5",
+      "shinobi-alliance-naruto-s--mini-bijuudama-6",
+      "shinobi-alliance-naruto-s--mini-rasenshuriken-7",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 300,
+    "reviewed_count": 317,
     "reviewed_at": "2026-12-03"
   }
 }
