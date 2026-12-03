@@ -706,8 +706,7 @@ function candidateInteractionMatches(profiles) {
             const enemyCooldownTarget = ["enemy", "all_enemies", "enemy skills", "enemy_active_cooldowns", "new_enemy_skills", "countered_ability"].includes(String(effect.target || "").toLowerCase()) || providerMixedEnemyCooldown;
             const providerCooldownIncrease = enemyCooldownTarget &&
               (effectTypeIncludes(effect, ["cooldown_increase"]) || /(?:cooldown|tempo de recarga).{0,35}(?:aumentad|adicional|extra)/i.test(providerCooldownText));
-            const providerCooldownFreeze = enemyCooldownTarget &&
-              (effectTypeIncludes(effect, ["cooldown_suppression", "cooldown_freeze"]) || /(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,35}paralisad/i.test(providerCooldownText));
+            const providerCooldownFreeze = enemyCooldownTarget && effectTypeIncludes(effect, ["cooldown_suppression", "cooldown_freeze"]);
             const reactiveSupport = allyTarget && effectTypeIncludes(effect, ["counter", "reflect", "reactive_damage", "reactive_counter", "reactive_reflect"]);
             const add = (relation, reason, family) => {
               const key = consumerAbility.id + "|" + providerAbility.id + "|" + relation;
