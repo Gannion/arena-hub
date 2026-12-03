@@ -369,4 +369,7 @@ Documento de apoio M2: `docs/sinergias-curadas.md` descreve as quatro regras cur
 
 ### Início de M3 — Análise pair-first — 03/12/2026
 
-O Montador passou a analisar as três duplas de uma equipe separadamente antes de apresentar a leitura global do trio. Cada par exibe regras semânticas revisadas aplicáveis, relações candidatas, funções detectadas e menções nominais cruzadas entre habilidades. A interface identifica explicitamente menções nominais como pistas, não como prova de sinergia. Próximas tarefas: detectar conflitos explícitos e competição por recurso, verificar incompatibilidades de alvo/classe/janela e validar as interações em partidas controladas.
+O Montador passou a analisar as três duplas de uma equipe separadamente antes de apresentar a leitura global do trio. Cada par exibe regras semânticas revisadas aplicáveis, relações candidatas, funções detectadas e menções nominais cruzadas entre habilidades. A interface identifica explicitamente menções nominais como pistas, não como prova de sinergia. A análise de pares também detecta menções que podem encerrar/interferir em habilidades de outro kit e pressão explícita de custo sobre aliados, distinguindo aumento de custo de inimigo de bônus defensivo aplicado ao aliado. Próximas tarefas: ampliar conflitos de alvo/classe/janela e validar as interações em partidas controladas.
+
+
+A validação de interpretações passou a exigir alvo/destinatário não vazio em cada efeito, rejeitar alvos genéricos não normalizados e validar `recipient_options` com pelo menos dois escopos. A verificação atual encontrou 1.728 efeitos com alvo preenchido, zero rótulos genéricos e zero opções de destinatário inválidas.
