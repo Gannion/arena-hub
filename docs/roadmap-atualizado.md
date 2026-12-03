@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 317 habilidades revisadas manualmente (30,75%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 420 habilidades revisadas manualmente (40,74%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 317 habilidades revisadas manualmente (30,75%), distribuídas por 82/229 variantes.
-- 592 efeitos estruturados identificados; 372 revisados manualmente e 220 ainda não revisados.
+- 420 habilidades revisadas manualmente (40,74%), distribuídas por 100/229 variantes.
+- 1.227 efeitos estruturados identificados; 1.062 revisados manualmente e 165 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -95,3 +95,8 @@ Na rodada seguinte, foram revisadas integralmente as cinco habilidades de Rock L
 Na rodada seguinte, foram revisados integralmente os kits de Umino Iruka, Mitarashi Anko e Demon Brothers. A análise documentou a proteção de aliado de Iruka que bloqueia dano sem presumir imunidade a efeitos, a armadilha melee reativa, a sinergia de Dual Pin com as demais habilidades de Anko e a janela de Chain Wrap que prepara Chain Shred. O acumulado chegou a 90/1.031 habilidades (8,73%), em 40/229 variantes; 12 variantes estão completas. A camada contém 474 efeitos, 250 revisados manualmente e 224 ainda candidatos.
 
 As rodadas seguintes concluíram kits de Jiraiya, Cursed Seal Mizuki, Inuzuka Kiba (S), Cursed Seal Sasuke, Shukaku Gaara, Tenten (S), Nara Shikamaru (S), Maito Gai (S), Sarutobi Asuma (S), Rock Lee (S), Izumo and Kotetsu (S) e Inuzuka Tsume (S). A revisão capturou pré-requisitos explícitos de habilidade, gatilhos reativos, efeitos que dependem de sequências de duas ou três habilidades e limitações temporais. A cobertura atual é 153/1.031 (14,84%), em 52/229 variantes; 24 variantes completas. A camada tem 557 efeitos, 337 revisados e 220 candidatos.
+
+
+### Lote de revisão — 03/12/2026 (continuação)
+
+Foram concluídos os kits completos de Aburame Shino, Akatsuchi (S) e Akimichi Chouji. A revisão detalhou roubo de vida e remoção de chakra sem presumir transferência de recurso; a marca de Shino que melhora Chakra Leach e reage a novas habilidades ofensivas; defesa destrutível em área; os custos e bônus próprios de High Speed Assault, Golem e Golem Chakra Devour; a redução adicional de custo condicionada aos stacks ativos; e o escalonamento de Akimichi Pills até o limite de três usos, incluindo a condição de ativação do Butterfly Mode. A cobertura acumulada chegou a 420/1.031 habilidades (40,74%), distribuídas por 100/229 variantes, com 75 variantes completamente revisadas. A camada contém 1.227 efeitos/condições, dos quais 1.062 revisados manualmente e 165 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
