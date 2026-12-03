@@ -176,7 +176,9 @@
       },
       "provider_match": {
         "kind": "enemy_damage_taken_amplification",
-        "description": "Demonic Illusion: Tree Binding Death, de Kurenai, após counterar com sucesso uma habilidade Physical ou Chakra, faz o inimigo counterado receber o dobro de dano de habilidades Mental por 2 turnos."
+        "description": "Demonic Illusion: Tree Binding Death, de Kurenai, após counterar com sucesso uma habilidade Physical ou Chakra, faz o inimigo counterado receber o dobro de dano de habilidades Mental por 2 turnos.",
+        "required_character_variant_id": "yuhi-kurenai",
+        "required_ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3"
       },
       "relation": "setup_payoff",
       "evidence_level": "semantic",
