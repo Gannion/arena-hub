@@ -158,6 +158,10 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "cou
     candidate.consumer_evidence, candidate.consumer_effect_type, candidate.consumer_effect_target,
     candidate.consumer_effect_trigger
   ].join(" ")), "Consumidora precisa explicitar condição de counter/reflexão.");
+  assert.ok(candidate.caveats.some((item) => /qualquer aliado|própria habilidade consumidora/i.test(item)),
+    "Payoff de counter deve manter explícita a dúvida sobre gatilho interno versus counter de aliado.");
+  assert.ok(candidate.caveats.some((item) => /ordem de resolução|janela do payoff/i.test(item)),
+    "Payoff de counter deve preservar a ressalva de ordem e janela temporal.");
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "enemy_skill_interference")) {
