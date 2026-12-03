@@ -4122,14 +4122,19 @@
       "ability_name": "Kusanagi",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "ária espada Kusanagi e perfura um inimigo, <Damage>causando 30 de dano<Damage> e <Effects>removendo 1 chakra do tipo Bloodline ou Genjutsu<Effects> daquele inimigo.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "damage_and_bloodline_genjutsu_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Orochimaru saca a lendária espada Kusanagi e perfura um inimigo, <Damage>causando 30 de dano<Damage> e <Effects>removendo 1 chakra do tipo Bloodline ou Genjutsu<Effects> daquele inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e remove 1 chakra Bloodline ou Genjutsu do alvo."
     },
     {
       "ability_id": "orochimaru--cursed-seal-technique-2",
@@ -4137,23 +4142,19 @@
       "ability_name": "Cursed Seal Technique",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "selected_target",
-          "recipient_options": [
-            "ally",
-            "enemy"
-          ],
-          "amount": 1,
-          "resource": "random_chakra",
-          "trigger": "ao aplicar o selo",
-          "evidence": "em um aliado ou inimigo, <Damage>causando 15 de dano affliction<Damage> e <Effects>concedendo 1 chakra aleatório<Effects> ao alvo.",
+          "type": "affliction_damage_and_random_chakra_gain_to_selected_target",
+          "target": "as specified in official description",
+          "evidence": "Orochimaru aplica um selo amaldiçoado em um aliado ou inimigo, <Damage>causando 15 de dano affliction<Damage> e <Effects>concedendo 1 chakra aleatório<Effects> ao alvo. Essa habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
           "review_status": "manually_reviewed",
-          "confidence": "high"
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Interpretação revisada contra a descrição oficial literal."
+      "review_notes": "Causa 15 de dano affliction a um aliado ou inimigo e concede 1 chakra aleatório ao próprio alvo. A habilidade ignora invulnerabilidade. Como o alvo pode ser inimigo, o efeito de chakra pode beneficiar o adversário; não assumir que transfere chakra ao Orochimaru."
     },
     {
       "ability_id": "orochimaru--major-summoning-manda-3",
@@ -4161,20 +4162,39 @@
       "ability_name": "Major Summoning: Manda",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "atalha, Orochimaru <Damage>causa 45 de dano<Damage> a um inimigo. Pelo resto do jogo, Orochimaru irá <Effects>ganhar 1 chakra aleatório<Effects> e essa habilidade será substituída por <SkillName>'Constrict",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage_permanent_recurring_chakra_generation_and_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Ao invocar Manda no campo de batalha, Orochimaru <Damage>causa 45 de dano<Damage> a um inimigo. Pelo resto do jogo, Orochimaru irá <Effects>ganhar 1 chakra aleatório<Effects> e essa habilidade será substituída por <SkillName>'Constrict and Bite'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca Manda e causa 45 de dano a um inimigo. Pelo resto do jogo, Orochimaru ganha 1 chakra aleatório de forma recorrente (a descrição não explicita a cadência exata) e a habilidade é substituída por Constrict and Bite. É uma transformação permanente do kit, com geração contínua de recurso e acesso ao controle/dano atrasado."
     },
     {
       "ability_id": "orochimaru--earth-clone-technique-4",
       "character_variant_id": "orochimaru",
       "ability_name": "Earth Clone Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Orochimaru <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Orochimaru por 1 turno."
     },
     {
       "ability_id": "orochimaru--constrict-and-bite-5",
@@ -4182,16 +4202,19 @@
       "ability_name": "Constrict and Bite",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Manda se enrola em um inimigo, <Effects>atordoando-o<Effects> por 1 turno. No próximo turno, Manda irá devorá-lo, <Damage>causando 30 de dano<Damage>",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": true
+          "type": "stun_and_delayed_damage",
+          "target": "as specified in official description",
+          "evidence": "Manda se enrola em um inimigo, <Effects>atordoando-o<Effects> por 1 turno. No próximo turno, Manda irá devorá-lo, <Damage>causando 30 de dano<Damage> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Manda atordoa um inimigo por 1 turno e, no turno seguinte, causa 30 de dano a ele. É um controle seguido de dano atrasado."
     },
     {
       "ability_id": "jiraiya--great-fireball-technique-1",
@@ -13234,49 +13257,19 @@
       "ability_name": "Lightning Release",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "self_ability",
-          "amount": 1,
-          "resource": "random_chakra",
-          "trigger": "a cada uso de Lightning Release",
-          "duration": "progressivo enquanto a habilidade continuar sendo usada",
-          "evidence": "Cada vez que essa habilidade é usada, ela custa 1 chakra aleatório adicional",
+          "type": "stacking_damage_and_damage_reduction_with_random_chakra_cost_escalation",
+          "target": "as specified in official description",
+          "evidence": "Usando relâmpago, Raikage irá causar 10 de dano adicional permanentemente até usar uma nova habilidade ofensiva. Enquanto ativa, ele ganha 10 pontos de redução de dano. Cada vez que essa habilidade é usada, ela custa 1 chakra aleatório adicional, seu dano adicional aumenta em 10 e concede 5 pontos adicionais de redução de dano.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "O custo adicional está vinculado à própria Lightning Release.",
-            "O bônus de dano adicional permanece até Raikage usar outra habilidade ofensiva."
-          ]
-        },
-        {
-          "type": "damage_amplification",
-          "target": "self_ability",
-          "amount": 10,
-          "trigger": "a cada uso de Lightning Release",
-          "duration": "permanente até usar uma nova habilidade ofensiva",
-          "evidence": "seu dano adicional aumenta em 10",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": [
-            "O aumento do bônus de dano é progressivo e é encerrado quando Raikage usa uma nova habilidade ofensiva."
-          ]
-        },
-        {
-          "type": "protection",
-          "target": "self",
-          "amount": 5,
-          "trigger": "a cada uso de Lightning Release",
-          "duration": "enquanto Lightning Release permanecer ativa",
-          "evidence": "concede 5 pontos adicionais de redução de dano.",
-          "review_status": "manually_reviewed",
-          "confidence": "medium",
-          "limitations": [
-            "A habilidade também concede 10 pontos de redução de dano enquanto ativa; cada uso adiciona mais 5."
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: Lightning Release não gera chakra. Cada uso aumenta o custo da própria habilidade em 1 chakra aleatório, eleva seu bônus de dano em 10 e acrescenta 5 pontos de redução de dano."
+      "review_notes": "Concede +10 dano permanente até Raikage usar uma nova habilidade ofensiva e 10 de redução de dano. Cada ativação adicional aumenta o custo em 1 chakra aleatório, acrescenta +10 ao dano adicional e +5 à redução de dano. É uma postura escalável com custo crescente; o bônus ofensivo é encerrado quando uma nova habilidade ofensiva é usada.",
+      "conditions": []
     },
     {
       "ability_id": "raikage-s--liger-bomb-2",
@@ -13284,28 +13277,59 @@
       "ability_name": "Liger Bomb",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "eduzindo seu dano não-affliction em 15 por 1 turno. No turno seguinte, as habilidades desse inimigo serão atordoadas.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades desse inimigo serão atordoadas",
-          "conditional": true
+          "type": "damage_target_damage_reduction_and_delayed_stun",
+          "target": "as specified in official description",
+          "evidence": "Raikage ergue um inimigo no ar e brutalmente esmaga sua cabeça contra o chão, causando 30 de dano e reduzindo seu dano não-affliction em 15 por 1 turno. No turno seguinte, as habilidades desse inimigo serão atordoadas.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano, reduz em 15 o dano não-affliction do alvo por 1 turno e prepara stun das habilidades do alvo no turno seguinte."
     },
     {
       "ability_id": "raikage-s--lightning-oppression-horizontal-3",
       "character_variant_id": "raikage-s",
       "ability_name": "Lightning Oppression Horizontal",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction_and_piercing_damage",
+          "target": "as specified in official description",
+          "evidence": "Raikage desfere um golpe horizontal com as costas da mão contra um inimigo, destruindo toda a defesa destrutível e causando 20 de dano perfurante.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível do alvo e causa 20 de dano perfurante."
     },
     {
       "ability_id": "raikage-s--lightning-speed-4",
       "character_variant_id": "raikage-s",
       "ability_name": "Lightning Speed",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Raikage (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Raikage (S) por 1 turno."
     },
     {
       "ability_id": "mizukage-s--lava-wall-1",
@@ -17089,20 +17113,39 @@
       "ability_name": "Energy Shield",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Preta Path (S) usa Energy Shield em um inimigo, <Effects>removendo 1 chakra Bloodline ou Genjutsu<Effects>. Esse inimigo <Damage>receberá 25 de d",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "bloodline_genjutsu_chakra_removal_and_piercing_damage",
+          "target": "as specified in official description",
+          "evidence": "Preta Path (S) usa Energy Shield em um inimigo, <Effects>removendo 1 chakra Bloodline ou Genjutsu<Effects>. Esse inimigo <Damage>receberá 25 de dano<Damage> perfurante.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove 1 chakra Bloodline ou Genjutsu do inimigo e causa 25 de dano perfurante."
     },
     {
       "ability_id": "preta-path-pein-s--rinnegan-absorption-2",
       "character_variant_id": "preta-path-pein-s",
       "ability_name": "Rinnegan Absorption",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_negation_and_reactive_cost_based_chakra_drain",
+          "target": "as specified in official description",
+          "evidence": "Preta Path Pein (S) usa Rinnegan Absorption para se proteger. Todo o <Defense>dano causado<Defense> a Preta Path Pein (S) será <Defense>ignorado<Defense> e qualquer inimigo que usar uma <Classes>nova habilidade ofensiva de dano<Classes> nele <Effects>perderá chakra igual<Effects> ao <Effects>custo da habilidade usada (exceto Chakra Aleatório)<Effects>. <Invisible>Esta habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Preta Path ignora todo dano causado a ele enquanto a habilidade estiver ativa (a descrição não especifica duração). Inimigo que usar nova habilidade ofensiva que cause dano nele perde chakra igual ao custo dessa habilidade, exceto chakra aleatório. O efeito reativo pune habilidades ofensivas de dano e rouba recurso proporcional ao custo."
     },
     {
       "ability_id": "preta-path-pein-s--chakra-pin-3",
@@ -17110,30 +17153,39 @@
       "ability_name": "Chakra Pin",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Usando Chakra Pin, Preta Path Pein (S) irá <Effects>atordoar<Effects> as habilidades <Classes>ofensivas<Classes> de um inimigo. Preta Path Pein (S) <Effects>rou",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades <Classes>ofensivas<Classes> de um inimigo",
-          "conditional": false
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "s> as habilidades <Classes>ofensivas<Classes> de um inimigo. Preta Path Pein (S) <Effects>roubará 1 chakra Bloodline ou Genjutsu<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "offensive_skill_stun_and_bloodline_genjutsu_chakra_steal",
+          "target": "as specified in official description",
+          "evidence": "Usando Chakra Pin, Preta Path Pein (S) irá <Effects>atordoar<Effects> as habilidades <Classes>ofensivas<Classes> de um inimigo. Preta Path Pein (S) <Effects>roubará 1 chakra Bloodline ou Genjutsu<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa as habilidades ofensivas de um inimigo e rouba 1 chakra Bloodline ou Genjutsu. A descrição não especifica duração do stun."
     },
     {
       "ability_id": "preta-path-pein-s--agile-dodge-4",
       "character_variant_id": "preta-path-pein-s",
       "ability_name": "Agile Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Preta Path Pein (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração ou cadência não especificadas foram preservadas como ressalvas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Preta Path Pein (S) por 1 turno."
     },
     {
       "ability_id": "naraka-path-pein-s--outer-path-1",
@@ -24755,9 +24807,20 @@
       "omoi-s--crescent-moon-beheading-1",
       "omoi-s--lightning-chakra-stab-2",
       "omoi-s--crescent-moon-reverse-beheading-3",
-      "omoi-s--guard-position-4"
+      "omoi-s--guard-position-4",
+      "orochimaru--kusanagi-1",
+      "orochimaru--major-summoning-manda-3",
+      "orochimaru--earth-clone-technique-4",
+      "orochimaru--constrict-and-bite-5",
+      "preta-path-pein-s--energy-shield-1",
+      "preta-path-pein-s--rinnegan-absorption-2",
+      "preta-path-pein-s--chakra-pin-3",
+      "preta-path-pein-s--agile-dodge-4",
+      "raikage-s--liger-bomb-2",
+      "raikage-s--lightning-oppression-horizontal-3",
+      "raikage-s--lightning-speed-4"
     ],
-    "reviewed_count": 774,
+    "reviewed_count": 785,
     "reviewed_at": "2026-12-03"
   }
 }
