@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 554 habilidades revisadas manualmente (53,73%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 567 habilidades revisadas manualmente (55,00%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 554 habilidades revisadas manualmente (53,73%), distribuídas por 108/229 variantes.
-- 1.402 efeitos e condições estruturados identificados; 1.269 revisados manualmente e 133 ainda não revisados.
+- 567 habilidades revisadas manualmente (55,00%), distribuídas por 108/229 variantes.
+- 1.410 efeitos e condições estruturados identificados; 1.281 revisados manualmente e 129 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -155,3 +155,8 @@ Foram concluídos os kits de Edo Tensei Rasa (S), Edo Tensei Roshi (S) e Edo Ten
 ### Lote de revisão — 03/12/2026 (continuação 12)
 
 Foram concluídos os kits de Edo Tensei Sasori (S), Edo Tensei Tayuya (S) e Edo Tensei Yagura (S). A revisão cobriu a defesa/reflexão de Sasori, o ciclo de dano affliction, roubo de vida e upgrade de Doki Ghost de Tayuya, e o mecanismo de armazenamento de habilidades, recast e proteção reativa de Yagura. A cobertura chegou a 554/1.031 habilidades (53,73%), distribuídas por 132/229 variantes, com 109 variantes completas. A camada contém 1.402 efeitos/condições, dos quais 1.269 revisados manualmente e 133 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 13)
+
+Foram concluídos os kits de Edo Tensei Yugito (S), Edo Tensei Zabuza (S) e Female Animal Path Pein (S). A revisão cobriu o acúmulo de dano e penalidade por inatividade de Yugito, o aumento permanente de dano contra alvos afetados por Demon Shroud de Zabuza e a seleção/invocação de animais da Female Animal Path, incluindo custos por invocação e efeitos individuais de cada animal. A cobertura chegou a 567/1.031 habilidades (55,00%), distribuídas por 134/229 variantes, com 112 variantes completas. A camada contém 1.410 efeitos/condições, dos quais 1.281 revisados manualmente e 129 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
