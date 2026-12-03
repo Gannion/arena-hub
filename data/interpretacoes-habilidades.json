@@ -1519,16 +1519,9 @@
       "ability_id": "sarutobi-asuma--flying-swallow-1",
       "character_variant_id": "sarutobi-asuma",
       "ability_name": "Flying Swallow",
-      "effects": [
-        {
-          "type": "chakra_gain",
-          "target": "ally",
-          "evidence": "Usando lâminas com chakra de vento, Asuma e seus aliados ganham 10 <Defense>pontos de redução de dano<Defense>, e todos os inimigos irão <Dama",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
-        }
-      ]
+      "effects": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: a descrição concede redução de dano e dano por turno; não concede chakra."
     },
     {
       "ability_id": "sarutobi-asuma--finishing-blow-2",
@@ -5430,13 +5423,20 @@
       "effects": [
         {
           "type": "chakra_gain",
-          "target": "ally",
-          "evidence": "qualquer habilidade em Itachi Body Double (S) ou em seus aliados, essa habilidade será counterada, o inimigo receberá 10 de dano e Itachi ganhará 1 chakra de genjutsu. O alvo dessa habilidade é invisível.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self",
+          "amount": 1,
+          "resource": "genjutsu",
+          "trigger": "quando um inimigo afetado usa habilidade em Itachi Body Double (S) ou em seus aliados e é counterado",
+          "evidence": "o inimigo receberá 10 de dano e Itachi ganhará 1 chakra de genjutsu.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O chakra é recebido por Itachi Body Double (S), não pelo aliado que foi alvo do ataque"
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: o destinatário do chakra é Itachi Body Double (S), não o aliado protegido."
     },
     {
       "ability_id": "itachi-body-double-s--genjutsu-reversal-2",
@@ -8947,9 +8947,11 @@
       "zetsu-s--spore-technique-1",
       "sai-s--adaptive-painting-3",
       "yahiko-s--final-command-3",
-      "namikaze-minato--space-time-kunai-scatter-3"
+      "namikaze-minato--space-time-kunai-scatter-3",
+      "sarutobi-asuma--flying-swallow-1",
+      "itachi-body-double-s--finger-genjutsu-1"
     ],
-    "reviewed_count": 9,
+    "reviewed_count": 11,
     "reviewed_at": "2026-12-03"
   }
 }
