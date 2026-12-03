@@ -3188,25 +3188,108 @@
       "ability_id": "baki--sudden-strike-1",
       "character_variant_id": "baki",
       "ability_name": "Sudden Strike",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage",
+          "target": "enemy",
+          "evidence": "Baki <Damage>causa 20 de dano perfurante<Damage> a um inimigo.",
+          "amount": 20,
+          "resource": "piercing_damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "execute",
+          "target": "enemy",
+          "evidence": "Se a vida desse inimigo <Classes>cair para 5 ou menos<Classes>, ele será <Improvements>morto instantaneamente<Improvements>.",
+          "threshold": 5,
+          "trigger": "vida cai para 5 ou menos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante; se a vida do inimigo cair para 5 ou menos, ele é morto instantaneamente."
     },
     {
       "ability_id": "baki--wind-blade-2",
       "character_variant_id": "baki",
       "ability_name": "Wind Blade",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage",
+          "target": "enemy",
+          "evidence": "<Damage>causa 40 de dano perfurante<Damage> a um inimigo.",
+          "amount": 40,
+          "resource": "piercing_damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "execute",
+          "target": "enemy",
+          "evidence": "Se a vida desse inimigo <Classes>cair para 10 ou menos<Classes>, ele será <Improvements>morto instantaneamente<Improvements>.",
+          "threshold": 10,
+          "trigger": "vida cai para 10 ou menos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante; se a vida do inimigo cair para 10 ou menos, ele é morto instantaneamente."
     },
     {
       "ability_id": "baki--flak-jacket-3",
       "character_variant_id": "baki",
       "ability_name": "Flak Jacket",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_grant",
+          "target": "self_or_ally",
+          "evidence": "concedendo 50 <Defense>de defesa destrutível<Defense> por 4 turnos.",
+          "amount": 50,
+          "resource": "destructible_defense",
+          "duration": "4 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "harmful_effect_immunity",
+          "target": "self_or_ally",
+          "evidence": "Durante esse tempo, o personagem irá <Defense>ignorar todos os efeitos nocivos, exceto dano<Defense>, até que essa <Effects>defesa seja destruída<Effects>.",
+          "duration": "até defesa destruída ou fim dos 4 turnos",
+          "limitations": [
+            "O personagem continua sujeito a dano; não é invulnerabilidade."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede a Baki ou aliado 50 de defesa destrutível por 4 turnos. Enquanto a defesa existir, o personagem ignora todos os efeitos nocivos exceto dano; essa proteção termina quando a defesa é destruída."
     },
     {
       "ability_id": "baki--baki-teleportation-4",
       "character_variant_id": "baki",
       "ability_name": "Baki Teleportation",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Baki <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Baki invulnerável por 1 turno."
     },
     {
       "ability_id": "orochimaru--kusanagi-1",
@@ -8693,49 +8776,267 @@
       "ability_id": "atsui-s--blazing-sword-stance-1",
       "character_variant_id": "atsui-s",
       "ability_name": "Blazing Sword Stance",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "causará <Damage>10 de dano aflitivo*<Damage> a qualquer inimigo que usar uma nova habilidade <Classes>não-mental<Classes> nele por 4 turnos",
+          "amount": 10,
+          "resource": "affliction_damage",
+          "duration": "4 turnos",
+          "trigger": "inimigo usa nova habilidade não mental em Atsui",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "cooldown_reset",
+          "target": "self_ability",
+          "evidence": "Durante esse tempo, se Atsui for alvejado por uma nova <Classes>habilidade ofensiva<Classes>, os tempos de recarga ativos de <SkillName>'Blazing Sword Slash'<SkillName> e <SkillName>'Raging Inferno Sea'<SkillName> <Effects>serão resetados<Effects>.",
+          "trigger": "Atsui é alvejado por nova habilidade ofensiva",
+          "duration": "4 turnos",
+          "recipient": "Blazing Sword Slash and Raging Inferno Sea",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, inimigos que usem uma nova habilidade não mental em Atsui recebem 10 de dano affliction. Durante essa janela, se Atsui for alvejado por nova habilidade ofensiva, os cooldowns ativos de Blazing Sword Slash e Raging Inferno Sea são resetados."
     },
     {
       "ability_id": "atsui-s--blazing-sword-slash-2",
       "character_variant_id": "atsui-s",
       "ability_name": "Blazing Sword Slash",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage",
+          "target": "enemy",
+          "evidence": "causando <Damage>25 de dano perfurante<Damage> a um inimigo",
+          "amount": 25,
+          "resource": "piercing_damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "targeting_restriction",
+          "target": "enemy",
+          "evidence": "e o faz <Effects>incapaz de alvejar qualquer outro personagem além de Atsui<Effects> por 1 turno.",
+          "duration": "1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "threshold_affliction",
+          "target": "enemy",
+          "evidence": "Se a vida desse inimigo cair para 60 ou menos, ele receberá <Damage>5 de dano aflitivo*<Damage> nos 2 turnos seguintes.",
+          "amount": 5,
+          "resource": "affliction_damage",
+          "duration": "2 turnos",
+          "trigger": "vida cai para 60 ou menos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e impede o inimigo de alvejar personagens além de Atsui por 1 turno. Se sua vida cair para 60 ou menos, recebe 5 de dano affliction nos 2 turnos seguintes."
     },
     {
       "ability_id": "atsui-s--raging-inferno-sea-3",
       "character_variant_id": "atsui-s",
       "ability_name": "Raging Inferno Sea",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage",
+          "target": "all_enemies",
+          "evidence": "causando <Damage>20 de dano aflitivo<Damage> a todos os inimigos.",
+          "amount": 20,
+          "resource": "affliction_damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "threshold_affliction",
+          "target": "enemy",
+          "evidence": "Qualquer inimigo cuja vida cair para 60 ou menos receberá <Damage>5 de dano aflitivo<Damage> nos 2 turnos seguintes.",
+          "amount": 5,
+          "resource": "affliction_damage",
+          "duration": "2 turnos",
+          "trigger": "vida cai para 60 ou menos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction a todos os inimigos. Inimigos cuja vida cair para 60 ou menos recebem 5 de dano affliction nos 2 turnos seguintes."
     },
     {
       "ability_id": "atsui-s--protective-swordplay-4",
       "character_variant_id": "atsui-s",
       "ability_name": "Protective Swordplay",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Atsui <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Atsui invulnerável por 1 turno."
     },
     {
       "ability_id": "ao-s--stolen-byakugan-1",
       "character_variant_id": "ao-s",
       "ability_name": "Stolen Byakugan",
-      "effects": []
+      "effects": [
+        {
+          "type": "reveal_invisible_abilities",
+          "target": "enemy",
+          "evidence": "Por 3 turnos, qualquer nova habilidade invisível usada por esse inimigo será visível",
+          "duration": "3 turnos",
+          "trigger": "inimigo usa nova habilidade invisível",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "ranged_damage_amplification",
+          "target": "enemy",
+          "evidence": "e cada vez que usar uma nova habilidade, receberá 50% a mais de dano de habilidades Ranged por 1 turno.",
+          "amount": 50,
+          "resource": "ranged_damage",
+          "duration": "1 turno",
+          "trigger": "inimigo marcado usa nova habilidade",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "uncounterable_unreflectable",
+          "target": "self_ability",
+          "evidence": "Esta habilidade é invisível e não pode ser counterada ou refletida.",
+          "recipient": "Stolen Byakugan",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 3 turnos, revela novas habilidades invisíveis e aumenta em 50% o dano Ranged recebido por 1 turno sempre que ele usa uma nova habilidade. A habilidade é invisível e não pode ser counterada ou refletida."
     },
     {
       "ability_id": "ao-s--sensing-barrier-2",
       "character_variant_id": "ao-s",
       "ability_name": "Sensing Barrier",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_suppression",
+          "target": "enemy",
+          "evidence": "fazendo com que ele fique incapaz de reduzir dano ou se tornar invulnerável",
+          "duration": "1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "e causando 20 de dano a ele por 1 turno.",
+          "amount": 20,
+          "resource": "damage",
+          "duration": "1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_damage_amplification",
+          "target": "enemy",
+          "evidence": "No próximo turno, esse inimigo irá receber 5 de dano adicional de 'Sensing Barrier'.",
+          "amount": 5,
+          "resource": "damage",
+          "trigger": "Sensing Barrier usada no próximo turno",
+          "duration": "próximo turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Impede o inimigo de reduzir dano ou se tornar invulnerável e causa 20 de dano por 1 turno. No próximo turno, o alvo recebe 5 de dano adicional de Sensing Barrier."
     },
     {
       "ability_id": "ao-s--byakugan-seal-3",
       "character_variant_id": "ao-s",
       "ability_name": "Byakugan Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_counter",
+          "target": "self",
+          "evidence": "Por 1 turno, a primeira habilidade não mental usada em Ao (S) será counterada.",
+          "duration": "1 turno",
+          "trigger": "primeira habilidade não mental usada em Ao",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "Esta habilidade é invisível na primeira vez que é usada",
+          "trigger": "primeira utilização",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "delayed_reapplication",
+          "target": "self_ability",
+          "evidence": "Após os 2 turnos seguintes, esta habilidade será reaplicada.",
+          "trigger": "passagem dos 2 turnos seguintes",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "conditional_reapplication",
+          "target": "self_ability",
+          "evidence": "Durante esse tempo, se 'Sensing Barrier' for usada, esta habilidade será reaplicada instantaneamente.",
+          "trigger": "Sensing Barrier usada durante a janela",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Instala por 1 turno um counter para a primeira habilidade não mental usada em Ao. É invisível na primeira utilização e só pode ser usada uma vez; após os 2 turnos seguintes é reaplicada, ou imediatamente se Sensing Barrier for usada durante essa janela."
     },
     {
       "ability_id": "ao-s--reactionary-defense-4",
       "character_variant_id": "ao-s",
       "ability_name": "Reactionary Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Ao (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Ao (S) invulnerável por 1 turno."
     },
     {
       "ability_id": "chojuro-s--hiramekarei-strider-1",
@@ -19904,9 +20205,21 @@
       "animal-path-pein-s--cerberus-hydra-1",
       "animal-path-pein-s--drill-bird-2",
       "animal-path-pein-s--invisible-chameleon-3",
-      "animal-path-pein-s--panda-defense-4"
+      "animal-path-pein-s--panda-defense-4",
+      "baki--sudden-strike-1",
+      "baki--wind-blade-2",
+      "baki--flak-jacket-3",
+      "baki--baki-teleportation-4",
+      "atsui-s--blazing-sword-stance-1",
+      "atsui-s--blazing-sword-slash-2",
+      "atsui-s--raging-inferno-sea-3",
+      "atsui-s--protective-swordplay-4",
+      "ao-s--stolen-byakugan-1",
+      "ao-s--sensing-barrier-2",
+      "ao-s--byakugan-seal-3",
+      "ao-s--reactionary-defense-4"
     ],
-    "reviewed_count": 432,
+    "reviewed_count": 444,
     "reviewed_at": "2026-12-03"
   }
 }
