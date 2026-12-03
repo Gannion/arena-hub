@@ -86,6 +86,7 @@ const counts = {
   defense_window_followup: 0,
   counter_reflection_payoff: 0,
   enemy_skill_interference: 0,
+  beneficial_effect_punishment_trigger_conflict: 0,
   enemy_cooldown_setup: 0,
   setup_payoff_mark: 0
 };
@@ -483,6 +484,35 @@ const addReviewedPair = (consumerId, providerId, consumerEffectType, providerEff
     add(consumer, provider, relation, consumerEffect, providerEffect, reason, caveats);
   }
 };
+// Conflito específico: supressão de buffs pode impedir o gatilho de punição de Konohamaru (S).
+addReviewedPair(
+  "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
+  "young-konan-s--winding-paper-shuriken-1",
+  "area_damage_over_time_and_enemy_beneficial_effect_punishment",
+  "damage_beneficial_effect_suppression",
+  "beneficial_effect_punishment_trigger_conflict",
+  "A consumidora pune o inimigo quando ele recebe uma nova habilidade benéfica de um membro da própria equipe; a provedora faz o alvo ignorar efeitos benéficos por 1 turno, podendo impedir novas aplicações que acionariam o dano de punição.",
+  [
+    "Conflito de composição, não sinergia positiva: exige que Konohamaru e Young Konan estejam no mesmo time e atinjam o mesmo inimigo.",
+    "A supressão de Young Konan dura 1 turno, enquanto a punição de Konohamaru dura 2 turnos; o conflito só existe na sobreposição dessas janelas.",
+    "Ignorar efeitos benéficos não remove efeitos já aplicados; o conflito afeta novas aplicações durante a janela.",
+    "Validar a ordem de resolução e se a habilidade benéfica é considerada aplicada antes da supressão."
+  ]
+);
+addReviewedPair(
+  "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
+  "yamashiro-aoba-s--chakra-imbued-kunai-3",
+  "area_damage_over_time_and_enemy_beneficial_effect_punishment",
+  "invisible_conditional_beneficial_effect_immunity_and_damage_amplification",
+  "beneficial_effect_punishment_trigger_conflict",
+  "A consumidora pune novas aplicações de habilidades benéficas ao inimigo; a provedora pode fazer o mesmo alvo ignorar efeitos benéficos por 1 turno após um gatilho defensivo específico, reduzindo os gatilhos subsequentes da punição.",
+  [
+    "Conflito condicional, não sinergia positiva: exige que Konohamaru e Aoba estejam no mesmo time e atinjam o mesmo inimigo.",
+    "A supressão de Aoba só começa depois que uma nova habilidade de counter, reflexão ou invulnerabilidade é usada no alvo; ela não bloqueia necessariamente esse primeiro evento.",
+    "A supressão dura 1 turno e só pode impedir aplicações benéficas posteriores dentro da janela de punição de 2 turnos de Konohamaru.",
+    "Ignorar efeitos benéficos não remove efeitos já aplicados; validar ordem de resolução e sobreposição das janelas."
+  ]
+);
 const highSpeedTaijutsu = "rock-lee--high-speed-taijutsu-1";
 const toadOilFlameBullet = "jiraiya--toad-oil-flame-bullet-5";
 const gaiNunchakuStyle = "maito-gai-s--gai-nunchaku-style-1";
@@ -619,8 +649,8 @@ const output = {
     status: "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
     balance_version: balanceUpdate.version,
     balance_source: balanceUpdate.source,
-    reviewed_interaction_families: ["defense window", "defense follow-up conflict", "effect removal/cleanse", "counter/reflection", "immunity", "cooldown", "skill termination/cancellation/replacement/suppression", "global healing suppression conflict", "global destructible defense suppression conflict"],
-    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Um counter próprio não invalida payoff separado explicitamente condicionado a inimigo counterado/refletido; o provedor externo ainda precisa corresponder à mecânica exata exigida.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades.", "Provedores que curam o alvo quando um aliado faz follow-up ofensivo são conflitos condicionais, não sinergias positivas de janela defensiva.", "Supressões globais que também atingem aliados geram conflitos apenas com componentes explícitos de cura/ganho de defesa do time; remoção ou destruição de defesa inimiga não é tratada como ganho aliado."],
+    reviewed_interaction_families: ["defense window", "defense follow-up conflict", "effect removal/cleanse", "counter/reflection", "immunity", "cooldown", "skill termination/cancellation/replacement/suppression", "global healing suppression conflict", "global destructible defense suppression conflict", "beneficial-effect punishment trigger conflict"],
+    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Um counter próprio não invalida payoff separado explicitamente condicionado a inimigo counterado/refletido; o provedor externo ainda precisa corresponder à mecânica exata exigida.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades.", "Provedores que curam o alvo quando um aliado faz follow-up ofensivo são conflitos condicionais, não sinergias positivas de janela defensiva.", "Supressões globais que também atingem aliados geram conflitos apenas com componentes explícitos de cura/ganho de defesa do time; remoção ou destruição de defesa inimiga não é tratada como ganho aliado.", "Supressão de efeitos benéficos só conflita com gatilhos que dependem literalmente da aplicação de nova habilidade benéfica; supressão de efeitos não-danosos da habilidade usada pelo próprio inimigo não é equivalente."],
     review_dimensions: ["alvo", "destinatário", "classe", "recurso", "gatilho", "duração", "ordem", "custo", "limitações"]
   },
   summary: {
