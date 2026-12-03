@@ -896,6 +896,9 @@ function pairAnalysisMarkup(profiles) {
           escapeHtml(conflict.sourceAbility.name) + ' pode aumentar custos do aliado ' +
           escapeHtml(conflict.targetCharacter) + '; esse aliado tem ' + conflict.targetCostSkills.length +
           ' habilidade(s) com custo de chakra. <span class="meta">Evidência: ' + escapeHtml(conflict.effect.evidence) +
+          (conflict.effect.duration ? ' · Duração: ' + escapeHtml(conflict.effect.duration) : '') +
+          (conflict.effect.trigger ? ' · Gatilho: ' + escapeHtml(conflict.effect.trigger) : '') +
+          (conflict.effect.limitations?.length ? ' · Limitações: ' + escapeHtml(conflict.effect.limitations.join("; ")) : '') +
           '</span></li>').join("") + '</ul>' : '') +
       '</div>').join("") + '</section>';
 }
