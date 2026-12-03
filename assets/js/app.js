@@ -818,7 +818,7 @@ function pairAnalysisMarkup(profiles) {
       (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
       (pair.references.length ? '<ul>' + pair.references.map((reference) => '<li>' +
         escapeHtml(reference.sourceCharacter) + ' — ' + escapeHtml(reference.sourceAbility.name) +
-        'menciona o nome ' + escapeHtml(reference.targetCharacter) + ' — ' + escapeHtml(reference.targetAbility.name) +
+        ' menciona o nome ' + escapeHtml(reference.targetCharacter) + ' — ' + escapeHtml(reference.targetAbility.name) +
         '</li>').join("") + '</ul>' : '<p class="meta">Nenhuma menção nominal entre habilidades desses dois kits foi encontrada no texto.</p>') +
       '</div>').join("") + '</section>';
 }
