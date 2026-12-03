@@ -18861,7 +18861,21 @@
       "ability_id": "shinobi-alliance-kakashi-s--kubikiribouchou-heavy-attack-1",
       "character_variant_id": "shinobi-alliance-kakashi-s",
       "ability_name": "Kubikiribouchou: Heavy Attack",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction_piercing_damage_life_steal_and_next_skill_cost_setup",
+          "target": "as specified in official description",
+          "evidence": "Usando a espada de Zabuza, Kakashi <Effects>destrói<Effects> a <Defense>defesa destrutível<Defense> de um inimigo e <Damage>causa 15 de dano perfurante<Damage> a ele. Depois disso, Kakashi também irá <Damage>roubar 5 de vida<Damage> desse inimigo. No próximo turno, <SkillName>'Lightning-Infused Kunai'<SkillName> irá <Improvements>custar 1 chakra ninjutsu e 1 chakra aleatório<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível do alvo, causa 15 de dano perfurante e rouba 5 de vida. No próximo turno, Lightning-Infused Kunai recebe custo definido de 1 Ninjutsu + 1 chakra aleatório."
     },
     {
       "ability_id": "shinobi-alliance-kakashi-s--lightning-infused-kunai-2",
@@ -18869,26 +18883,59 @@
       "ability_name": "Lightning-Infused Kunai",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "unspecified",
-          "evidence": "abilidade matar o alvo com sucesso, seu <Improvements>cooldown será resetado<Improvements>, seu <Improvements>custo será alterado para 2 chakras aleatórios<Improvements> e seu <Improvements>dano será aumentado em 10<Improvements> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "piercing_damage_counter_reflection_bypass_and_kill_triggered_cooldown_cost_damage_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Kakashi <Damage>causa 40 de dano perfurante<Damage> a um inimigo, <Defense>ignorando counters e reflexões<Defense>. Se essa habilidade matar o alvo com sucesso, seu <Improvements>cooldown será resetado<Improvements>, seu <Improvements>custo será alterado para 2 chakras aleatórios<Improvements> e seu <Improvements>dano será aumentado em 10<Improvements> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante e ignora counters/reflexões. Se matar o alvo, reseta o cooldown, altera o custo para 2 chakras aleatórios e recebe +10 dano por 1 turno. É um finalizador com recompensa por execução bem-sucedida."
     },
     {
       "ability_id": "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
       "character_variant_id": "shinobi-alliance-kakashi-s",
       "ability_name": "Lightning Transmission Cable",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction_reactive_piercing_retaliation_and_stacking_permanent_life_steal",
+          "target": "as specified in official description",
+          "evidence": "Por 3 turnos, Kakashi <Defense>ganha 15 pontos de redução de dano<Defense> e qualquer inimigo que usar uma nova <Classes>habilidade não mental<Classes> nele irá <Damage>receber 10 de dano perfurante<Damage>. Durante esse tempo, todos os inimigos serão <Effects>marcados<Effects> e, se usarem uma nova <Classes>habilidade ofensiva que cause dano<Classes>, as <SkillText>outras habilidades de Kakashi<SkillText> irão permanentemente <Damage>roubar 5 de vida<Damage> deles, causado como uma nova fonte de dano. Esse efeito <Effects>acumula<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, Kakashi recebe 15 de redução de dano e inimigos que usarem nova habilidade não-Mental nele recebem 10 de dano perfurante. Todos os inimigos ficam marcados; se usarem nova habilidade ofensiva que cause dano, as outras habilidades de Kakashi passam a roubar permanentemente 5 de vida deles como uma nova fonte de dano. Esse roubo adicional acumula. A marcação e o gatilho de dano ofensivo são separados da retaliação por habilidade não-Mental."
     },
     {
       "ability_id": "shinobi-alliance-kakashi-s--earth-release-earth-style-wall-4",
       "character_variant_id": "shinobi-alliance-kakashi-s",
       "ability_name": "Earth Release: Earth-Style Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Shinobi Alliance Kakashi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Kakashi (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-shikamaru-s--continuous-shadow-sewing-1",
@@ -19654,25 +19701,81 @@
       "ability_id": "shinobi-alliance-lee-s--konoha-rising-wind-1",
       "character_variant_id": "shinobi-alliance-lee-s",
       "ability_name": "Konoha Rising Wind",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_enemy_damage_reduction_and_dead_ally_scaling",
+          "target": "as specified in official description",
+          "evidence": "Lee tenta atrapalhar um inimigo, <Damage>causando 15 de dano<Damage> e <Effects>reduzindo todo o dano não-affliction dele em 15<Effects> por 2 turnos. Esta habilidade <Improvements>causará 10 de dano adicional<Improvements>, e o efeito de redução de dano <Improvements>durará 1 turno a mais<Improvements> para cada <Classes>aliado<Classes> <Classes>morto<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e reduz em 15 o dano não-affliction causado pelo alvo por 2 turnos. Para cada aliado morto, a habilidade causa +10 dano e a duração da redução de dano aumenta em 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-lee-s--konoha-great-whirlwind-2",
       "character_variant_id": "shinobi-alliance-lee-s",
       "ability_name": "Konoha Great Whirlwind",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_self_damage_reduction_delayed_upgrade_and_dead_ally_scaling",
+          "target": "as specified in official description",
+          "evidence": "Lee ganha impulso, <Damage>causando 25 de dano<Damage> a um inimigo e ganhando <Defense>10 pontos de redução de dano<Defense> por 1 turno. No turno seguinte, esta habilidade <Improvements>causará 10 de dano adicional<Improvements> e <Improvements>concederá mais 10 de redução de dano<Improvements>. Esta habilidade <Improvements>causará 10 de dano adicional<Improvements> para cada <Classes>aliado<Classes> <Classes>morto<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e concede 10 de redução de dano a Lee por 1 turno. No turno seguinte, a habilidade causa +10 dano e concede +10 redução de dano adicional. Também causa +10 dano por cada aliado morto. É uma habilidade de escalada por turno e por mortes de aliados."
     },
     {
       "ability_id": "shinobi-alliance-lee-s--one-man-front-lotus-3",
       "character_variant_id": "shinobi-alliance-lee-s",
       "ability_name": "One-Man Front Lotus",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_scaling_by_dead_allies_and_life_lost",
+          "target": "as specified in official description",
+          "evidence": "Usando uma versão modificada do Front Lotus, Lee cai diretamente em um inimigo, <Damage>causando 20 de dano<Damage>. Esta habilidade <Improvements>causará 20 de dano adicional<Improvements> para cada <Classes>aliado<Classes> <Classes>morto<Classes> e <Improvements>mais 20 de dano<Improvements> para cada <Defense>30 de vida<Defense> que Lee <Defense>perdeu<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano, mais 20 por aliado morto e mais 20 por cada 30 pontos de vida que Lee perdeu. Escala com baixas da equipe e vida perdida pelo próprio Lee."
     },
     {
       "ability_id": "shinobi-alliance-lee-s--lee-heavy-block-4",
       "character_variant_id": "shinobi-alliance-lee-s",
       "ability_name": "Lee Heavy Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Rock Lee (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Rock Lee (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-neji-s--heavenly-palm-rotation-1",
@@ -19979,7 +20082,21 @@
       "ability_id": "shinobi-alliance-kankuro-s--kankuro-puppet-mastery-1",
       "character_variant_id": "shinobi-alliance-kankuro-s",
       "ability_name": "Kankuro: Puppet Mastery",
-      "effects": []
+      "effects": [
+        {
+          "type": "unpierceable_damage_reduction_reactive_depletion_and_reapplication",
+          "target": "as specified in official description",
+          "evidence": "Kankurou prepara suas marionetes, <Defense>ganhando 25 pontos de redução de dano impenetrável<Defense>. Se Kankurou <Classes>for alvo<Classes> de uma <Classes>nova habilidade ofensiva não-affliction que cause dano<Classes>, ele irá <Effects>perder<Effects> 5 <Defense>pontos de redução de dano<Defense> dessa habilidade. Se usada enquanto estiver ativa, essa habilidade será <Effects>reaplicada<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 25 de redução de dano impenetrável. Cada vez que Kankuro é alvo de nova habilidade ofensiva não-affliction que cause dano, perde 5 pontos dessa redução. Pode ser usada novamente enquanto ativa para reaplicar o efeito. A redução acumulada/atual alimenta as duas habilidades de Puppet Manipulation."
     },
     {
       "ability_id": "shinobi-alliance-kankuro-s--puppet-manipulation-sasori-2",
@@ -19987,14 +20104,19 @@
       "ability_name": "Puppet Manipulation: Sasori",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "ro: Puppet Mastery'<SkillName> tiver 15 pontos de redução de dano ou menos, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "dynamic_area_damage_and_conditional_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Kankurou atinge todos os inimigos, <Damage>causando dano<Damage> a eles igual à <Invisible>quantidade de pontos de redução de dano<Invisible> que <SkillName>'Kankuro: Puppet Mastery'<SkillName> possui no momento. Se <SkillName>'Kankuro: Puppet Mastery'<SkillName> tiver 15 pontos de redução de dano ou menos, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa dano em área igual à quantidade atual de redução de dano de Kankuro: Puppet Mastery. Se essa redução estiver em 15 ou menos, custa 1 chakra aleatório a menos. O dano é dinâmico e depende do valor restante da postura no momento do uso."
     },
     {
       "ability_id": "shinobi-alliance-kankuro-s--puppet-manipulation-father-and-mother-3",
@@ -20002,20 +20124,39 @@
       "ability_name": "Puppet Manipulation: Father and Mother",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "ou: Puppet Mastery'<SkillName> tiver 15 pontos de redução de dano ou menos, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "dynamic_ally_destructible_defense_and_conditional_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Kankurou protege a si mesmo ou um aliado, <Defense>concedendo a eles 10 de defesa destrutível<Defense> para cada <Invisible>5 pontos de redução de dano<Invisible> que <SkillName>'Kankurou: Puppet Mastery'<SkillName> possui no momento. Se <SkillName>'Kankurou: Puppet Mastery'<SkillName> tiver 15 pontos de redução de dano ou menos, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Kankuro ou um aliado, concedendo 10 de defesa destrutível por cada 5 pontos atuais de redução de dano de Puppet Mastery. Se a redução estiver em 15 ou menos, custa 1 chakra aleatório a menos. A quantidade de defesa varia conforme a redução restante."
     },
     {
       "ability_id": "shinobi-alliance-kankuro-s--kankuro-sealing-technique-4",
       "character_variant_id": "shinobi-alliance-kankuro-s",
       "ability_name": "Kankuro Sealing Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Kankuro (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; escalonamento, gatilhos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Kankuro (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-bee-s--sting-pierce-1",
@@ -25579,9 +25720,21 @@
       "shinobi-alliance-ino-s--mind-body-switch-interference-1",
       "shinobi-alliance-ino-s--enhanced-proxy-surveillance-2",
       "shinobi-alliance-ino-s--mind-clone-switch-3",
-      "shinobi-alliance-ino-s--ino-dodge-4"
+      "shinobi-alliance-ino-s--ino-dodge-4",
+      "shinobi-alliance-kakashi-s--kubikiribouchou-heavy-attack-1",
+      "shinobi-alliance-kakashi-s--lightning-infused-kunai-2",
+      "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
+      "shinobi-alliance-kakashi-s--earth-release-earth-style-wall-4",
+      "shinobi-alliance-kankuro-s--kankuro-puppet-mastery-1",
+      "shinobi-alliance-kankuro-s--puppet-manipulation-sasori-2",
+      "shinobi-alliance-kankuro-s--puppet-manipulation-father-and-mother-3",
+      "shinobi-alliance-kankuro-s--kankuro-sealing-technique-4",
+      "shinobi-alliance-lee-s--konoha-rising-wind-1",
+      "shinobi-alliance-lee-s--konoha-great-whirlwind-2",
+      "shinobi-alliance-lee-s--one-man-front-lotus-3",
+      "shinobi-alliance-lee-s--lee-heavy-block-4"
     ],
-    "reviewed_count": 846,
+    "reviewed_count": 858,
     "reviewed_at": "2026-12-03"
   }
 }
