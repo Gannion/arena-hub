@@ -576,6 +576,25 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "edo-tensei-ameyuri-s--lightning-rain-2" &&
   item.provider_ability_id === "edo-tensei-zabuza-s--executioner-strike-2"), false,
   "Aumento de cooldown não satisfaz condição que exige cooldown paralisado.");
+const stunSetupCandidates = graph.candidates.filter((item) => item.relation === "setup_payoff_stun");
+assert.equal(stunSetupCandidates.length, 28,
+  "Somente dois payoffs genéricos de alvo atordoado devem cruzar com os 14 provedores de stun completo revisados.");
+assert.equal(new Set(stunSetupCandidates.map((item) => item.consumer_ability_id)).size, 2,
+  "Finishing Raikiri e Sword of Paper são os únicos consumidores genéricos de stun neste lote.");
+assert.ok(stunSetupCandidates.every((item) =>
+  ["hatake-kakashi-s--finishing-raikiri-5", "konan-s--sword-of-paper-1"].includes(item.consumer_ability_id)),
+  "Condições de stun aplicadas pela própria habilidade ou sequências internas não devem virar consumidores externos.");
+assert.ok(stunSetupCandidates.some((item) => item.provider_ability_id === "yamanaka-ino--change-of-heart-2") &&
+  stunSetupCandidates.some((item) => item.provider_ability_id === "sennin-kabuto-s--sage-art-mystical-palm-5"),
+  "Stuns completos e condicionais precisam ser reconhecidos como provedores.");
+assert.equal(stunSetupCandidates.some((item) =>
+  item.provider_ability_id === "uzumaki-naruto--rasengan-2" ||
+  item.provider_ability_id === "nara-shikamaru-s--shadow-sewing-1"), false,
+  "Atordoar apenas habilidades não satisfaz condição de inimigo atordoado.");
+assert.equal(stunSetupCandidates.some((item) =>
+  item.consumer_ability_id === "tayuya--doki-ghosts-2" ||
+  item.consumer_ability_id === "izumo-and-kotetsu-s--mace-crush-1"), false,
+  "Payoffs com sequência nomeada do próprio kit não devem ser pareados como sinergia externa.");
 const protectionWindowCandidates = graph.candidates.filter((item) => item.relation === "protection_window");
 assert.ok(protectionWindowCandidates.length < 300,
   "A família de custo próprio deve ser restringida a suporte de cura compatível, não a qualquer defesa/efeito protetor.");
