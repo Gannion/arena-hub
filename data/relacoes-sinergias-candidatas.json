@@ -5,6 +5,14 @@
     "status": "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
     "balance_version": "2.1.4",
     "balance_source": "https://www.naruto-arena.site/balance-changes/major-update-214",
+    "reviewed_interaction_families": [
+      "defense window",
+      "effect removal/cleanse",
+      "counter/reflection",
+      "immunity",
+      "cooldown",
+      "skill termination/cancellation/replacement/suppression"
+    ],
     "exclusions": [
       "Roubo/remoção de chakra inimigo não é geração de recurso para aliado.",
       "Efeitos self não são tratados como suporte a outro personagem.",
@@ -37,8 +45,10 @@
       "protection_window": 1825,
       "resource_support": 66,
       "immunity_support": 52,
+      "cleanse_support": 0,
       "setup_payoff_stun": 1201,
       "defense_window_followup": 215,
+      "counter_reflection_payoff": 0,
       "enemy_skill_interference": 48,
       "setup_payoff_mark": 154
     }
