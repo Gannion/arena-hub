@@ -100,7 +100,18 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "cou
 for (const candidate of graph.candidates.filter((item) => item.relation === "enemy_skill_interference")) {
   assert.ok(candidate.caveats.some((item) => /conflito|impedir o gatilho/i.test(item)),
     "Interferência em habilidade inimiga deve ser sinalizada como possível conflito, não sinergia positiva.");
+  assert.ok(/habilidade|habilidades|skill|skills/i.test(candidate.provider_evidence) &&
+    /anulad|remov|cancel|termin|substitu|atordo|incapaz|suppress|stun|replace/i.test(candidate.provider_evidence),
+    "Interferência exige evidência literal de alteração de habilidades, não apenas bloqueio defensivo.");
 }
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "kimimaro--dance-of-the-camellia-1"), false,
+  "Habilidade que apenas não pode ser counterada/refletida não é payoff de counter/reflexão.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "enemy_skill_interference" &&
+  item.provider_ability_id === "uchiha-sasuke--passive-cursed-seal-awakening-5"), false,
+  "Bloqueio de redução de dano/invulnerabilidade não é supressão de habilidades inimigas.");
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "cleanse_support")) {
   const provider = abilityById.get(candidate.provider_ability_id);
