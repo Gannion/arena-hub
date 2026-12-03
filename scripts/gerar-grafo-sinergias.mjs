@@ -254,10 +254,26 @@ for (const consumer of abilities) {
       if ((consumerSelfStatus.length || consumerSelfDamageRisk.length) && compatibleImmunity &&
           isExplicitAlly(pe) && immunityRecipientExplicit) {
         const risk = consumerSelfStatus[0] || consumerSelfDamageRisk[0];
+        const parseTurnCount = (value) => {
+          const match = String(value || "").match(/(?:por|for)?\\s*(\\d+)\\s*turnos?/i);
+          return match ? Number(match[1]) : null;
+        };
+        const consumerRiskDuration = parseTurnCount(consumerSelfDamageRisk[0]?.duration) ??
+          parseTurnCount(consumerSelfStatus[0]?.duration) ??
+          parseTurnCount(consumer.description_raw);
+        const providerImmunityDuration = parseTurnCount(pe.duration) ??
+          parseTurnCount((pe.limitations || []).join(" ")) ??
+          parseTurnCount(pe.evidence);
+        const immunityCaveats = [
+          "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
+          "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        ];
+        if (consumerRiskDuration && providerImmunityDuration && providerImmunityDuration < consumerRiskDuration) {
+          immunityCaveats.push(`A imunidade cobre ${providerImmunityDuration} turnos, mas o risco próprio descrito pode durar ${consumerRiskDuration} turnos; proteção parcial.`);
+        }
         add(consumer, provider, "immunity_support", risk, pe,
           "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
-          ["Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
-           "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."]);
+          immunityCaveats);
       }
 
       const consumerCooldown = Number(consumer.cooldown);
