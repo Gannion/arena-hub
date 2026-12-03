@@ -58,7 +58,7 @@ A enciclopédia agora exibe sinais táticos candidatos em 11 dimensões, com tre
 
 
 ### Interpretação estrutural das habilidades
-O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 317 habilidades já passaram por revisão manual individual. O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas. A detecção de referências explícitas entre habilidades foi corrigida e agora encontra referências em 133 variantes (331 ligações habilidade→habilidade no catálogo atual); elas são pistas de sequência interna, não prova de uso conjunto em partida.
+O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 420 habilidades já passaram por revisão manual individual. O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas. A detecção de referências explícitas entre habilidades foi corrigida e agora encontra referências em 133 variantes (331 ligações habilidade→habilidade no catálogo atual); elas são pistas de sequência interna, não prova de uso conjunto em partida.
 
 
 ### Revisão semântica do elenco completo
@@ -66,3 +66,6 @@ A revisão não está restrita aos exemplos iniciais. O catálogo possui 229 var
 
 
 Na rodada complementar de 03/12/2026, foram revisadas todas as habilidades de Abumi Zaku, Aburame Shino (S), Aburame Torune (S) e Akadou Yoroi. Em seguida, foram concluídos os kits de Uzumaki Naruto, Haruno Sakura, Uchiha Sasuke, Rock Lee e Uzumaki Kushina. Rodadas posteriores concluíram Umino Iruka, Mitarashi Anko, Demon Brothers, Jiraiya, Cursed Seal Mizuki, Inuzuka Kiba (S), Cursed Seal Sasuke, Shukaku Gaara, Tenten (S), Nara Shikamaru (S), Maito Gai (S), Sarutobi Asuma (S), Rock Lee (S), Izumo and Kotetsu (S) e Inuzuka Tsume (S). A cobertura atual é de 317/1.031 habilidades (30,75%), distribuídas por 82/229 variantes; 54 variantes estão completamente revisadas.
+
+
+Na continuação da revisão em 03/12/2026, foram concluídos os kits de Aburame Shino, Akatsuchi (S) e Akimichi Chouji. A cobertura passou a 420/1.031 habilidades (40,74%), em 100/229 variantes; 75 variantes estão completas. Foram identificados 1.227 efeitos e condições estruturados, com 1.062 revisados manualmente e 165 ainda candidatos. A validação de vínculos e evidências literais passou sem erros.
