@@ -2439,25 +2439,81 @@
       "ability_id": "kidoumaru--golden-arrow-1",
       "character_variant_id": "kidoumaru",
       "ability_name": "Golden Arrow",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage",
+          "target": "as specified in official description",
+          "evidence": "Kidoumaru dispara uma seta especial feita de enzimas de sua boca em um inimigo, <Damage>causando 50 de dano perfurante<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 50 de dano perfurante a um inimigo."
     },
     {
       "ability_id": "kidoumaru--summoning-kyodaigumo-2",
       "character_variant_id": "kidoumaru",
       "ability_name": "Summoning: Kyodaigumo",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_per_turn_permanent_defense_gain_and_enemy_cooldown_increase",
+          "target": "as specified in official description",
+          "evidence": "Kidoumaru invoca Kyodaigumo, causando 10 de dano a todos os inimigos por 5 turnos. Nos próximos 5 turnos, Kidoumaru irá ganhar 10 de defesa destrutível permanente a cada turno e qualquer habilidade nova que um inimigo usar terá seu cooldown aumentado em 1.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca Kyodaigumo, causando 10 de dano a todos os inimigos por 5 turnos. Durante os próximos 5 turnos, Kidoumaru ganha 10 de defesa destrutível permanente a cada turno e toda nova habilidade usada por inimigos recebe +1 cooldown. Pressão global e escalada defensiva simultâneas."
     },
     {
       "ability_id": "kidoumaru--spider-web-3",
       "character_variant_id": "kidoumaru",
       "ability_name": "Spider Web",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_counter_target_damage_reduction_and_cooldown_penalty",
+          "target": "as specified in official description",
+          "evidence": "Kidoumaru usa teias de aranha nele mesmo ou em um aliado. Por 1 turno, o primeiro inimigo que usar uma nova habilidade de dano ofensiva nesse aliado será counterado e irá causar 15 a menos de dano não-affliction por 2 turnos. Se for bem-sucedida, o cooldown atual de 'Spider Web' será aumentado em 1.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Kidoumaru ou um aliado por 1 turno. O primeiro inimigo que usar nova habilidade ofensiva que cause dano no protegido é counterado e passa a causar 15 menos dano não-affliction por 2 turnos. Se o counter for bem-sucedido, o cooldown atual de Spider Web aumenta em 1. A proteção tem custo de cooldown condicional."
     },
     {
       "ability_id": "kidoumaru--golden-armor-4",
       "character_variant_id": "kidoumaru",
       "ability_name": "Golden Armor",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kidoumaru <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kidoumaru por 1 turno."
     },
     {
       "ability_id": "sakon--gattling-punch-1",
@@ -2541,7 +2597,21 @@
       "ability_id": "kimimaro--dance-of-the-camellia-1",
       "character_variant_id": "kimimaro",
       "ability_name": "Dance of the Camellia",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_unreflectable_damage_and_self_affliction_cost",
+          "target": "as specified in official description",
+          "evidence": "Kimimaro usa seu taijutsu superior e ossos do braço como uma espada, <Damage>causando 30 de dano<Damage> a um inimigo. Essa habilidade não pode ser <Classes>counterada<Classes> ou <Classes>refletida<Classes>. Em seguida, Kimimaro irá <Damage>receber 5 de dano affliction<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e não pode ser counterada nem refletida. Após o ataque, Kimimaro recebe 5 de dano affliction. O auto-dano é o custo explícito da habilidade."
     },
     {
       "ability_id": "kimimaro--dance-of-the-clematis-2",
@@ -2549,28 +2619,59 @@
       "ability_name": "Dance of the Clematis",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "om uma lança óssea extremamente dura e afiada, <Damage>causando 45 de dano<Damage> a ele e <Effects>atordoando-o<Effects> por 1 turno. Essa habilidade não pode ser <Classes>counterada<Classes> ou <Classes>refle",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade não pode ser <Classes>counterada<Classes> ou <Classes>r",
-          "conditional": false
+          "type": "uncounterable_unreflectable_damage_stun_and_self_affliction_cost",
+          "target": "as specified in official description",
+          "evidence": "Kimimaro ataca um inimigo com uma lança óssea extremamente dura e afiada, <Damage>causando 45 de dano<Damage> a ele e <Effects>atordoando-o<Effects> por 1 turno. Essa habilidade não pode ser <Classes>counterada<Classes> ou <Classes>refletida<Classes>. Em seguida, Kimimaro <Damage>irá receber 10 de dano affliction<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 45 de dano e atordoa o alvo por 1 turno; não pode ser counterada nem refletida. Após o ataque, Kimimaro recebe 10 de dano affliction."
     },
     {
       "ability_id": "kimimaro--dance-of-the-seedling-fern-3",
       "character_variant_id": "kimimaro",
       "ability_name": "Dance of the Seedling Fern",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_enemy_physical_chakra_damage_reduction_and_self_affliction",
+          "target": "as specified in official description",
+          "evidence": "Kimimaro cria uma floresta de ossos afiados, <Damage>causando 35 de dano perfurante<Damage> e fazendo eles <Effects>causarem 15 a menos de dano não-affliction<Effects> com as <Classes>habilidades Physical e Chakra<Classes> deles. Essa habilidade não pode ser <Invisible>counterada<Invisible> ou <Invisible>refletida<Invisible>. Em seguida, Kimimaro <Damage>irá receber 15 de dano affliction<Damage> por 2 turnos.*",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante e faz as habilidades Physical e Chakra dos inimigos causarem 15 menos dano não-affliction. Não pode ser counterada nem refletida. Depois, Kimimaro recebe 15 de dano affliction por 2 turnos. A descrição não delimita duração da redução de dano causada pelos inimigos; não inventar duração."
     },
     {
       "ability_id": "kimimaro--bone-defense-4",
       "character_variant_id": "kimimaro",
       "ability_name": "Bone Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kimimaro <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kimimaro por 1 turno."
     },
     {
       "ability_id": "touji-mizuki--kunai-assault-1",
@@ -8823,7 +8924,21 @@
       "ability_id": "kazekage-gaara-s--desert-missile-1",
       "character_variant_id": "kazekage-gaara-s",
       "ability_name": "Desert Missile",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_target_non_affliction_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Usando finas cordas de areia, Kazekage Gaara caça um inimigo causando 10 de dano perfurante. Novas habilidades usadas pelo alvo desta habilidade causarão 15 a menos de dano não-affliction por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante. Por 1 turno, novas habilidades usadas pelo alvo causam 15 menos dano não-affliction. É uma redução reativa do dano causado pelo alvo, não uma redução de dano recebido por ele."
     },
     {
       "ability_id": "kazekage-gaara-s--desert-prison-2",
@@ -8831,28 +8946,59 @@
       "ability_name": "Desert Prison",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
+          "type": "piercing_damage_and_physical_chakra_stun",
+          "target": "as specified in official description",
           "evidence": "Kazekage Gaara aprisiona e esmaga um inimigo em uma enorme mandíbula de areia, atordoando suas habilidades Physical e Chakra por 1 turno e causando 10 de dano perfurante.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades Physical e Chakra por 1 turno e causando 10 de dano per",
-          "conditional": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante e atordoa habilidades Physical e Chakra do alvo por 1 turno."
     },
     {
       "ability_id": "kazekage-gaara-s--sand-summoning-3",
       "character_variant_id": "kazekage-gaara-s",
       "ability_name": "Sand Summoning",
-      "effects": []
+      "effects": [
+        {
+          "type": "limited_use_team_permanent_defense_stacking_and_permanent_named_skill_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Gaara e seus aliados irão ganhar 5 de defesa destrutível permanente a cada turno 3 turnos, pelo resto do jogo. Permanentemente, 'Desert Missile' causará 15 de dano adicional e 'Desert Prison' causará 20 de dano adicional. Esta habilidade só pode ser usada duas vezes.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pode ser usada no máximo duas vezes. Concede 5 de defesa destrutível permanente a Gaara e aliados a cada turno durante 3 turnos. Permanentemente, Desert Missile causa +15 dano e Desert Prison +20 dano. É uma preparação de equipe com stacks defensivos por turno e upgrades permanentes das duas habilidades ofensivas."
     },
     {
       "ability_id": "kazekage-gaara-s--sand-sphere-4",
       "character_variant_id": "kazekage-gaara-s",
       "ability_name": "Sand Sphere",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kazekage Gaara (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kazekage Gaara (S) por 1 turno."
     },
     {
       "ability_id": "temari-s--fan-increase-moon-1",
@@ -23634,9 +23780,21 @@
       "karin-s--minds-eye-of-kagura-1",
       "karin-s--raging-punch-2",
       "karin-s--chakra-transfer-3",
-      "karin-s--precipitous-retreat-4"
+      "karin-s--precipitous-retreat-4",
+      "kazekage-gaara-s--desert-missile-1",
+      "kazekage-gaara-s--desert-prison-2",
+      "kazekage-gaara-s--sand-summoning-3",
+      "kazekage-gaara-s--sand-sphere-4",
+      "kidoumaru--golden-arrow-1",
+      "kidoumaru--summoning-kyodaigumo-2",
+      "kidoumaru--spider-web-3",
+      "kidoumaru--golden-armor-4",
+      "kimimaro--dance-of-the-camellia-1",
+      "kimimaro--dance-of-the-clematis-2",
+      "kimimaro--dance-of-the-seedling-fern-3",
+      "kimimaro--bone-defense-4"
     ],
-    "reviewed_count": 685,
+    "reviewed_count": 697,
     "reviewed_at": "2026-12-03"
   }
 }
