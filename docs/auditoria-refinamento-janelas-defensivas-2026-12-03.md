@@ -75,3 +75,21 @@ Corrigir `scripts/gerar-grafo-sinergias.mjs` para:
 - acrescentar testes para Change of Heart, Dead Demon Consuming Seal, Needle and Bell Trap e Great Beast Painting: Snake contra Universal Pull.
 
 Em seguida, regenerar o grafo, validar os totais e executar a suíte de regressão antes de atualizar os relatórios gerais.
+
+
+## Atualização de implementação — após a auditoria
+
+O gerador `scripts/gerar-grafo-sinergias.mjs` foi atualizado:
+- adiciona a família `defense_window_followup_trigger_conflict`;
+- separa o gatilho reativo de Universal Pull da simples existência de dano;
+- reclassifica como conflito os casos em que o provedor atordoa completamente o mesmo inimigo;
+- mantém fora dessa reclassificação o atordoamento parcial de Sai (S), restrito a habilidades Physical/Chakra;
+- passa o objeto de efeito revisado da consumidora para o grafo, preservando tipo, alvo e gatilho, em vez de enviar somente `{ evidence }`.
+
+A suíte `scripts/testar-grafo-sinergias.mjs` foi ampliada para exigir:
+- evidência/tipo/alvo consumidor preenchidos nas relações de janela defensiva;
+- três conflitos de gatilho de Universal Pull com Change of Heart, Needle and Bell Trap e Dead Demon Consuming Seal;
+- ausência desses mesmos pares na família positiva;
+- ausência de falso conflito total com Great Beast Painting: Snake.
+
+**Estado de validação:** os commits já dispararam o workflow oficial do GitHub Actions. A geração do grafo e a suíte de regressão ainda aguardam conclusão; os totais pós-regeneração não devem ser tratados como confirmados até o workflow terminar com sucesso.
