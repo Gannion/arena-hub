@@ -259,4 +259,13 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2"), false,
   "Um gatilho benéfico ativado quando o próprio personagem é atordoado não deve ser tratado como vulnerabilidade que precisa de imunidade a stun.");
 
+const gateReleaseImmunityCandidates = graph.candidates.filter((item) =>
+  item.relation === "immunity_support" &&
+  item.consumer_ability_id === "maito-gai-s--gate-release-3");
+assert.ok(gateReleaseImmunityCandidates.length > 0,
+  "Gate Release deve reconhecer imunidade a dano Affliction como proteção parcial do custo próprio.");
+assert.ok(gateReleaseImmunityCandidates.every((item) =>
+  item.caveats.some((caveat) => /proteção parcial/i.test(caveat))),
+  "Quando a imunidade dura menos que o custo Affliction de Gate Release, o grafo deve explicitar a cobertura parcial.");
+
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
