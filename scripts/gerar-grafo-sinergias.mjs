@@ -144,7 +144,7 @@ for (const consumer of abilities) {
 
       const consumerText = ce.map(effectText).join(" ");
       const counterPayoffEffect = ce.find((effect) =>
-        !/counter_grant|counter_damage|reactive_counter|reactive_reflect|counter_reflect_immunity/i.test(norm(effect.type)) &&
+        !/(counter|reflect)/i.test(norm(effect.type)) &&
         /(?:enemy_countered|counterado|countered|refletido|reflected)/i.test([effect.target, effect.trigger, effect.evidence].join(" ")) &&
         /damage|dano|stun|atordo|bonus|amplif|receber|ganhar|curar|heal/i.test([effect.type, effect.trigger, effect.evidence].join(" ")));
       const consumerNeedsCountered = Boolean(counterPayoffEffect);
