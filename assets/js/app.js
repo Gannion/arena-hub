@@ -908,6 +908,7 @@ const graphRelationLabels = {
   immunity_support: "Suporte de imunidade",
   counter_reflection_payoff: "Payoff de counter/reflexão",
   cooldown_support: "Suporte de cooldown",
+  enemy_cooldown_setup: "Preparação por cooldown inimigo",
   enemy_skill_interference: "Interferência em habilidade inimiga",
   setup_payoff_stun: "Preparação por stun",
   setup_payoff_mark: "Preparação por marca",
