@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 930 habilidades revisadas manualmente (90,20%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 935 habilidades revisadas manualmente (90,69%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 930 habilidades revisadas manualmente (90,20%), distribuídas por 108/229 variantes.
-- 1.669 efeitos e condições estruturados identificados; 1.638 revisados manualmente e 31 ainda não revisados.
+- 935 habilidades revisadas manualmente (90,69%), distribuídas por 108/229 variantes.
+- 1.667 efeitos e condições estruturados identificados; 1.637 revisados manualmente e 30 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -315,3 +315,8 @@ Foram concluídos os kits de Tayuya, Temari e Tenten. A análise registrou as co
 ### Lote de revisão — 03/12/2026 (continuação 44)
 
 Foram concluídos os kits de Touji Mizuki, True Form Sasori e Tsuchi Kin. A análise registrou os dois usos de Execution Shuriken e o cancelamento da preparação de Mizuki; a mudança de modo entre as habilidades de água e fogo de Sasori, além da postura de cem marionetes; e as condições temporais de bônus/controle no kit de Tsuchi Kin. A cobertura chegou a 930/1.031 habilidades (90,20%), distribuídas por 211/229 variantes, com 205 variantes completas. A camada contém 1.669 efeitos/condições, dos quais 1.638 revisados manualmente e 31 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 45)
+
+Foram concluídos os kits de Tsunade, Edo Tensei Tayuya (S) e Aburame Torune (S). A análise cobriu a cura/remoção de affliction de Tsunade e sua habilidade de Creation Rebirth acionada automaticamente; a preparação e roubo de vida/chakra de Doki Ghost; e a aplicação/reaplicação de Venom Beetles, com dano affliction persistente e remoção de chakra escalada pelo número de marcas. A cobertura chegou a 935/1.031 habilidades (90,69%), distribuídas por 211/229 variantes, com 206 variantes completas. A camada contém 1.667 efeitos/condições, dos quais 1.637 revisados manualmente e 30 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
