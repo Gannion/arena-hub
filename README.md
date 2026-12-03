@@ -19,6 +19,7 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 - `scripts/relatorio-revisao-semantica.mjs`: relatório de cobertura por variante para organizar a revisão do elenco completo.
 - `docs/roadmap-atualizado.md`: estado e próximos marcos do recomendador e do simulador.
 - `docs/sinergias-curadas.md`: regras semânticas curadas, evidências e limitações.
+- `docs/simulador-prontidao.md`: auditoria de dados e bloqueios para simulação fiel.
 - `data/schemas/`: contratos JSON para validar cada conjunto de dados.
 - `docs/modelo-de-dados.md`: modelo de dados e princípios de evidência.
 - `scripts/coletar-dados-oficiais.mjs`: coleta pública de personagens, habilidades e missões do próprio jogo para staging.
@@ -254,3 +255,8 @@ A leitura do trio também ganhou uma síntese que agrega regras revisadas, prove
 ### Recomendador com coleção — avanço de M4
 
 O recomendador gera composições somente com personagens marcados como desbloqueados na coleção local. A ordenação é lexicográfica, sem pesos ocultos: regras semânticas revisadas, relações candidatas, sequências internas, cobertura e profundidade de funções. Os cartões agora mostram funções cobertas e lacunas, sinais de interação e riscos a conferir (pressão de custo sobre aliado e possíveis interferências explícitas). Ao carregar a composição no Montador, a análise detalhada explica evidências e limitações. Ainda falta validar a diversidade das três sugestões em coleções de tamanhos diferentes e testar composições em partidas controladas.
+
+
+### Preparação do simulador — M5
+
+Foi feita uma auditoria de prontidão antes de implementar combate. Custos de chakra e classes das habilidades estão presentes em 1.031/1.031 registros; cooldown em 1.024/1.031 (sete ausentes). A camada semântica tem 1.728 efeitos e cinco condições revisados, mas só 472 efeitos têm duração estruturada, 347 gatilho, 600 valor e 119 recurso. Nenhum efeito tem classes afetadas estruturadas; essa restrição ainda precisa ser extraída do texto. O simulador não deve tratar campos ausentes como zero ou efeito instantâneo. Ver docs/simulador-prontidao.md.
