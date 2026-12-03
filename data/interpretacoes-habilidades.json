@@ -4614,14 +4614,19 @@
       "ability_name": "Samehada Slash",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
+          "type": "damage_and_physical_chakra_stun",
+          "target": "as specified in official description",
           "evidence": "Usando sua espada, Samehada, Kisame corta um inimigo que <Damage>recebe 20 de dano<Damage> e tem as habilidades <Classes>Physical e Chakra<Classes> dele <Effects>atordoadas<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e atordoa habilidades Physical e Chakra do alvo por 1 turno."
     },
     {
       "ability_id": "hoshigaki-kisame--samehada-shred-2",
@@ -4629,14 +4634,19 @@
       "ability_name": "Samehada Shred",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "era um inimigo. Por 2 turnos, esse inimigo <Damage>recebe 20 de dano<Damage> e <Effects>1 chakra aleatório é roubado<Effects> de sua <Effects>pool<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "repeated_damage_and_random_chakra_drain",
+          "target": "as specified in official description",
+          "evidence": "Kisame desembrulha a Samehada e dilacera um inimigo. Por 2 turnos, esse inimigo <Damage>recebe 20 de dano<Damage> e <Effects>1 chakra aleatório é roubado<Effects> de sua <Effects>pool<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, causa 20 de dano ao alvo e rouba 1 chakra aleatório de sua reserva a cada aplicação/turno, conforme o texto. A habilidade combina dano recorrente e drenagem de recurso."
     },
     {
       "ability_id": "hoshigaki-kisame--water-shark-projectile-3",
@@ -4644,22 +4654,39 @@
       "ability_name": "Water Shark Projectile",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
+          "type": "damage_and_chakra_affliction_stun",
+          "target": "as specified in official description",
           "evidence": "Usando um jato de água comprimida, Kisame <Damage>causa 20 de dano<Damage> a um inimigo e <Effects>atordoa<Effects> suas habilidades <Classes>Chakra e Affliction<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Chakra e Affliction<Classes> por 1 turno",
-          "conditional": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e atordoa habilidades Chakra e Affliction do alvo por 1 turno. Complementa Samehada Slash com controle de classes diferentes."
     },
     {
       "ability_id": "hoshigaki-kisame--samehada-scale-block-4",
       "character_variant_id": "hoshigaki-kisame",
       "ability_name": "Samehada Scale Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hoshigaki Kisame <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hoshigaki Kisame por 1 turno."
     },
     {
       "ability_id": "uchiha-itachi--mangekyo-sharingan-1",
@@ -11247,13 +11274,41 @@
       "ability_id": "hozuki-suigetsu-s--muscle-expansion-1",
       "character_variant_id": "hozuki-suigetsu-s",
       "ability_name": "Muscle Expansion",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_defense_gain_and_stacking_named_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Suigetsu ataca com sua espada, <Damage>causando 20 de dano<Damage> a um inimigo e <Defense>ganhando 10 de defesa destrutível <Defense>permanente e <Defense>5 pontos de defesa destrutível<Defense> por 1 turno. Após isso, o próximo uso de <SkillName>'Hydro Taijutsu'<SkillName> irá <Improvements>causar 5 de dano adicional<Improvements>; Esse efeito acumula.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano, concede 10 de defesa destrutível permanente e 5 de defesa destrutível temporária por 1 turno. Prepara o próximo Hydro Taijutsu para causar +5 dano; o bônus acumula. A habilidade acumula defesa e escala o ataque nomeado."
     },
     {
       "ability_id": "hozuki-suigetsu-s--hydro-taijutsu-2",
       "character_variant_id": "hozuki-suigetsu-s",
       "ability_name": "Hydro Taijutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_permanent_temporary_defense_gain",
+          "target": "as specified in official description",
+          "evidence": "Suigetsu usa água para lançar um ataque extremo de taijutsu, <Damage>causando 40 de dano perfurante<Damage> a um inimigo e <Defense>ganhando 15 de defesa destrutível permanente<Defense> e <Defense>10 pontos de defesa destrutível<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante, concede 15 de defesa destrutível permanente e 10 de defesa destrutível por 1 turno. Recebe bônus acumulado de Muscle Expansion."
     },
     {
       "ability_id": "hozuki-suigetsu-s--rehydration-3",
@@ -11261,20 +11316,39 @@
       "ability_name": "Rehydration",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Suigetsu repõe seu corpo com água. Por 3 turnos, ele irá <Effects>ganhar 1 random chakra<Effects> cada turno e <Defense>conceder 10 pontos de defesa destrutível<Defense",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "random_chakra_generation_and_permanent_defense_gain",
+          "target": "as specified in official description",
+          "evidence": "Suigetsu repõe seu corpo com água. Por 3 turnos, ele irá <Effects>ganhar 1 random chakra<Effects> cada turno e <Defense>conceder 10 pontos de defesa destrutível<Defense> permanente a sí mesmo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, Suigetsu ganha 1 chakra aleatório por turno e recebe 10 de defesa destrutível permanente. É uma preparação de recurso e defesa; o ganho de defesa é descrito como permanente."
     },
     {
       "ability_id": "hozuki-suigetsu-s--zanbato-deflection-4",
       "character_variant_id": "hozuki-suigetsu-s",
       "ability_name": "Zanbato Deflection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hozuki Suigetsu (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hozuki Suigetsu (S) por 1 turno."
     },
     {
       "ability_id": "karin-s--minds-eye-of-kagura-1",
@@ -14337,7 +14411,21 @@
       "ability_id": "hoshigaki-kisame-s--hungry-sharks-1",
       "character_variant_id": "hoshigaki-kisame-s",
       "ability_name": "Hungry Sharks",
-      "effects": []
+      "effects": [
+        {
+          "type": "persistent_area_affliction_and_offensive_action_targeting",
+          "target": "as specified in official description",
+          "evidence": "Kisame invoca um tubarão faminto para cada inimigo vivo, causando 5 de dano affliction a todos eles permanentemente. A cada turno, o primeiro inimigo a usar uma nova habilidade ofensiva será marcado, fazendo com que todos os outros tubarões famintos ataquem apenas o inimigo marcado no próximo turno. Esta habilidade não pode ser removida; termina se Kisame morrer.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca um tubarão por inimigo vivo e aplica 5 de dano affliction permanente a todos. A cada turno, o primeiro inimigo que usar nova habilidade ofensiva é marcado; no turno seguinte, todos os outros tubarões atacam apenas o marcado. A habilidade não pode ser removida e termina se Kisame morrer. Shark Bomb adiciona +5 dano de Hungry Sharks ao alvo durante o turno de uso."
     },
     {
       "ability_id": "hoshigaki-kisame-s--shark-bomb-2",
@@ -14345,14 +14433,19 @@
       "ability_name": "Shark Bomb",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Kisame lança uma bomba de tubarão em um inimigo, causando 30 de dano e removendo 1 chakra Bloodline ou Ninjutsu deles. Durante este turno, esse inimigo receber",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "damage_chakra_removal_and_hungry_sharks_bonus",
+          "target": "as specified in official description",
+          "evidence": "Kisame lança uma bomba de tubarão em um inimigo, causando 30 de dano e removendo 1 chakra Bloodline ou Ninjutsu deles. Durante este turno, esse inimigo receberá 5 de dano adicional de 'Hungry Sharks'.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano, remove 1 chakra Bloodline ou Ninjutsu e faz o alvo receber +5 dano de Hungry Sharks durante o turno. É sinergia direta com a pressão persistente criada por Hungry Sharks."
     },
     {
       "ability_id": "hoshigaki-kisame-s--samehada-guard-3",
@@ -14360,20 +14453,39 @@
       "ability_name": "Samehada Guard",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "isame será contra-atacado. Se for bem-sucedido, Kisame irá causar 15 de dano perfurante e remove 1 random chakra desse inimigo. Esta habilidade é invisível.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "invisible_conditional_counter_piercing_damage_and_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Samehada protege Kisame com seus espinhos. Por 1 turno, o primeiro inimigo a usar uma nova habilidade não-Mental em Kisame será contra-atacado. Se for bem-sucedido, Kisame irá causar 15 de dano perfurante e remove 1 random chakra desse inimigo. Esta habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, countera o primeiro inimigo que usar nova habilidade não-Mental em Kisame. Se bem-sucedido, causa 15 de dano perfurante e remove 1 chakra aleatório do atacante. A habilidade é invisível."
     },
     {
       "ability_id": "hoshigaki-kisame-s--water-isolation-4",
       "character_variant_id": "hoshigaki-kisame-s",
       "ability_name": "Water Isolation",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hoshigaki Kisame (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, duração e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hoshigaki Kisame (S) por 1 turno."
     },
     {
       "ability_id": "samehada-fusion-kisame-s--water-prison-shark-dance-1",
@@ -22774,9 +22886,21 @@
       "hidan-s--reaping-scythe-1",
       "hidan-s--curse-of-jashin-2",
       "hidan-s--impale-3",
-      "hidan-s--immortality-4"
+      "hidan-s--immortality-4",
+      "hoshigaki-kisame--samehada-slash-1",
+      "hoshigaki-kisame--samehada-shred-2",
+      "hoshigaki-kisame--water-shark-projectile-3",
+      "hoshigaki-kisame--samehada-scale-block-4",
+      "hoshigaki-kisame-s--hungry-sharks-1",
+      "hoshigaki-kisame-s--shark-bomb-2",
+      "hoshigaki-kisame-s--samehada-guard-3",
+      "hoshigaki-kisame-s--water-isolation-4",
+      "hozuki-suigetsu-s--muscle-expansion-1",
+      "hozuki-suigetsu-s--hydro-taijutsu-2",
+      "hozuki-suigetsu-s--rehydration-3",
+      "hozuki-suigetsu-s--zanbato-deflection-4"
     ],
-    "reviewed_count": 615,
+    "reviewed_count": 627,
     "reviewed_at": "2026-12-03"
   }
 }
