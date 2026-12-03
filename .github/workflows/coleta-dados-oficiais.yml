@@ -14,6 +14,7 @@ on:
       - "scripts/validar-sinergias.mjs"
       - "scripts/validar-interpretacoes.mjs"
       - "scripts/auditar-cobertura-sinergias.mjs"
+      - "scripts/gerar-grafo-sinergias.mjs"
       - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
   schedule:
@@ -48,6 +49,7 @@ jobs:
           node scripts/validar-interpretacoes.mjs
           node scripts/validar-sinergias.mjs
           node scripts/auditar-cobertura-sinergias.mjs
+          node scripts/gerar-grafo-sinergias.mjs
 
       - name: Coletar catálogo e missões
         run: node scripts/coletar-dados-oficiais.mjs
@@ -56,7 +58,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/importacao-oficial/
+          git add data/importacao-oficial/ data/relacoes-sinergias-candidatas.json
           if git diff --cached --quiet; then
             echo "Snapshot sem alterações; nenhum commit necessário."
           else
