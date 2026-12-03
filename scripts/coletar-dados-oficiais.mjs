@@ -45,13 +45,13 @@ function extractLiteral(source, start) {
   for (let i = start; i < source.length; i++) {
     const char = source[i];
     if (quote) {
-      if (char === "\\\\") { i++; continue; }
-      if (char === quote) quote = null;
+      if (char === "\\") { i++; continue; }
+      if (char === "\\") { i++; continue; }
       continue;
     }
-    if (char === '"' || char === "'") quote = char;
-    else if (char === "{" || char === "[") depth++;
-    else if (char === "}" || char === "]") {
+      if (char === "\\") { i++; continue; }
+      if (char === "\\") { i++; continue; }
+      if (char === "\\") { i++; continue; }
       depth--;
       if (depth === 0) return source.slice(start, i + 1);
     }
@@ -65,13 +65,13 @@ function jsLiteralToJson(literal) {
   let output = "";
   for (let i = 0; i < literal.length;) {
     const char = literal[i];
-    if (char === '"' || char === "'") {
+      if (char === "\\") { i++; continue; }
       const quote = char;
       let j = i + 1;
       let value = "";
       while (j < literal.length) {
         const current = literal[j];
-        if (current === "\\\\") {
+        if (current === "\\") {
           const next = literal[j + 1];
           if (next === "x") {
             value += String.fromCharCode(parseInt(literal.slice(j + 2, j + 4), 16));
@@ -80,13 +80,13 @@ function jsLiteralToJson(literal) {
             value += String.fromCharCode(parseInt(literal.slice(j + 2, j + 6), 16));
             j += 6;
           } else {
-            const escapes = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\f", "\\\\": "\\\\", "/": "/", '"': '"', "'": "'" };
+            const escapes = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\f", "\\": "\\", "/": "/", '"': '"', "'": "'" };
             value += escapes[next] ?? next;
             j += 2;
           }
           continue;
         }
-        if (current === quote) break;
+        if (current === "\\") {
         value += current;
         j++;
       }
@@ -130,7 +130,7 @@ async function main() {
   const ingameSource = await getText(`${SITE}/_next/${ingameChunk}`);
   const versionVariable = ingameSource.match(/selectionCatalogVersion:([A-Za-z_$][A-Za-z0-9_$]*)/)?.[1];
   const catalogVersion = versionVariable
-    ? ingameSource.match(new RegExp("\\\\b" + versionVariable.replace(/\$/g, "\\\\$") + '="([0-9a-f]{20,})"'))?.[1] || null
+    ? ingameSource.match(new RegExp("\\b" + versionVariable.replace(/\$/g, "\\$") + '="([0-9a-f]{20,})"'))?.[1] || null
     : null;
   const catalogUrl = `${SITE}/api/selection-catalog${catalogVersion ? "?v=" + encodeURIComponent(catalogVersion) : ""}`;
   const catalogResponse = await getJson(catalogUrl);
