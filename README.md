@@ -11,6 +11,12 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 - `data/habilidades.json`: habilidades vinculadas ao ID exato da variante.
 - `data/missoes.json`: missões, requisitos e recompensas de desbloqueio.
 - `data/fontes.json`: fontes e evidências dos registros.
+- `data/sinergias.json`: regras curadas e metodologia de relações entre habilidades.
+- `data/analise-habilidades.json`: sinais táticos heurísticos para revisão.
+- `data/interpretacoes-habilidades.json`: interpretações estruturadas e estado de revisão de cada habilidade.
+- `scripts/validar-interpretacoes.mjs`: valida vínculos, evidências literais e consistência das revisões.
+- `scripts/relatorio-revisao-semantica.mjs`: relatório de cobertura por variante para organizar a revisão do elenco completo.
+- `docs/roadmap-atualizado.md`: estado e próximos marcos do recomendador e do simulador.
 - `data/schemas/`: contratos JSON para validar cada conjunto de dados.
 - `docs/modelo-de-dados.md`: modelo de dados e princípios de evidência.
 - `scripts/coletar-dados-oficiais.mjs`: coleta pública de personagens, habilidades e missões do próprio jogo para staging.
