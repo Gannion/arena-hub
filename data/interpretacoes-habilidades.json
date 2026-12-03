@@ -14617,7 +14617,11 @@
           "limitations": [
             "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
           ],
-          "target_resolution": "normalized_from_literal_description_and_review_notes"
+          "target_resolution": "normalized_from_literal_description_and_review_notes",
+          "recipient_options": [
+            "self",
+            "ally"
+          ]
         }
       ],
       "conditions": [],
