@@ -11947,25 +11947,81 @@
       "ability_id": "sennin-jiraiya-s--bath-of-burning-oil-1",
       "character_variant_id": "sennin-jiraiya-s",
       "ability_name": "Bath of Burning Oil",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_counter_duration_reduction_and_next_skill_cost_setup",
+          "target": "as specified in official description",
+          "evidence": "Usando uma mistura de vento, óleo e fogo, Jiraiya causa 20 de dano perfurante e 15 de dano a um inimigo. Por 1 turno, habilidades de counterar usadas por esse inimigo durarão 1 turno a menos. No próximo turno, 'Chou Oodama Rasengan' irá custar 1 ninjutsu e 1 random chakra.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e mais 15 de dano ao alvo. Por 1 turno, habilidades de counter usadas pelo alvo duram 1 turno a menos. No próximo turno, Chou Oodama Rasengan recebe custo específico de 1 Ninjutsu + 1 chakra aleatório."
     },
     {
       "ability_id": "sennin-jiraiya-s--kebari-senbon-2",
       "character_variant_id": "sennin-jiraiya-s",
       "ability_name": "Kebari Senbon",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_damage_self_offensive_skill_immunity_and_next_skill_cost_setup",
+          "target": "as specified in official description",
+          "evidence": "Jiraiya transforma seu cabelo em agulhas, causando 15 de dano perfurante a todos os inimigos. Por 1 turno, Jiraiya se torna invulnerável a habilidades ofensivas non-mental que causam dano. No próximo turno, 'Chou Oodama Rasengan' irá custar 1 taijutsu e 1 random chakra.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a todos os inimigos e torna Jiraiya invulnerável a habilidades ofensivas não-Mental que causem dano por 1 turno. No próximo turno, Chou Oodama Rasengan recebe custo específico de 1 Taijutsu + 1 chakra aleatório. A preparação de custo difere da concedida por Bath of Burning Oil."
     },
     {
       "ability_id": "sennin-jiraiya-s--chou-oodama-rasengan-3",
       "character_variant_id": "sennin-jiraiya-s",
       "ability_name": "Chou Oodama Rasengan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_defense_lock_with_prepared_cost",
+          "target": "as specified in official description",
+          "evidence": "Criando um rasengan massivo, Jiraiya faz um inimigo incapaz de reduzir dano ou se tornar invulnerável, e então causa a ele 45 de dano por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Impede o alvo de reduzir dano ou ficar invulnerável e causa 45 de dano por 1 turno. Seu custo no turno anterior pode ser alterado por Bath of Burning Oil ou Kebari Senbon; a descrição não afirma que os dois custos se acumulam."
     },
     {
       "ability_id": "sennin-jiraiya-s--arm-block-4",
       "character_variant_id": "sennin-jiraiya-s",
       "ability_name": "Arm Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Sennin Jiraiya (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Sennin Jiraiya (S) por 1 turno."
     },
     {
       "ability_id": "fukasaku-and-shima-s--frog-song-1",
@@ -14104,28 +14160,39 @@
       "ability_name": "Wood Release: Wood Dragon",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "2 turnos, Hashirama ficará <Defense>invulnerável<Defense> a todas as <Classes>habilidades Chakra<Classes>* e, por 2 turnos, <Effects>roubará 1 chakra aleatório<Effects> de um inimigo. Nos próximos 2 turnos,",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "go. Nos próximos 2 turnos, esta habilidade poderá ser <Improvements>usada novamente por 1 chakra aleatório<Improvements> para <Effects>roubar<Effects> todas as <Classes>habilidades defensivas<Classes> de um in",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "chakra_skill_immunity_chakra_steal_and_defensive_skill_theft_recast",
+          "target": "as specified in official description",
+          "evidence": "Por 2 turnos, Hashirama ficará <Defense>invulnerável<Defense> a todas as <Classes>habilidades Chakra<Classes>* e, por 2 turnos, <Effects>roubará 1 chakra aleatório<Effects> de um inimigo. Nos próximos 2 turnos, esta habilidade poderá ser <Improvements>usada novamente por 1 chakra aleatório<Improvements> para <Effects>roubar<Effects> todas as <Classes>habilidades defensivas<Classes> de um inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, Hashirama ignora habilidades Chakra e rouba 1 chakra aleatório de um inimigo por turno. Nos 2 turnos seguintes, pode ser reutilizada por 1 chakra aleatório para roubar todas as habilidades defensivas de um inimigo. É uma postura anti-Chakra com drenagem de recurso e um segundo modo de roubo de habilidades defensivas."
     },
     {
       "ability_id": "senju-hashirama--wood-release-wood-human-2",
       "character_variant_id": "senju-hashirama",
       "ability_name": "Wood Release: Wood Human",
-      "effects": []
+      "effects": [
+        {
+          "type": "physical_skill_immunity_damage_over_time_and_recast_damage",
+          "target": "as specified in official description",
+          "evidence": "Por 2 turnos, Hashirama ficará <Defense>invulnerável<Defense> a todas as <Classes>habilidades Physical<Classes>* e, por 2 turnos, <Damage>causará 20 de dano<Damage> a um inimigo. Nos próximos 2 turnos, esta habilidade poderá ser <Improvements>usada novamente por 1 chakra aleatório<Improvements> para <Damage>causar 20 de dano<Damage> a um inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, Hashirama ignora habilidades Physical e causa 20 de dano a um inimigo por turno. Nos 2 turnos seguintes, pode ser reutilizada por 1 chakra aleatório para causar mais 20 de dano a um inimigo. É a contraparte ofensiva/anti-Physical de Wood Dragon."
     },
     {
       "ability_id": "senju-hashirama--wood-release-true-thousand-hands-3",
@@ -14133,20 +14200,39 @@
       "ability_name": "Wood Release: True Thousand Hands",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "unspecified",
-          "evidence": "Wood Human!'<SkillName> irão inicialmente <Improvements>durar 1 turno adicional<Improvements> e <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "team_destructible_defense_and_two_skill_duration_cost_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Hashirama invoca um Buda gigante que <Defense>concede 35 de defesa destrutível<Defense> a ele e seus aliados. Por 3 turnos, se utilizadas, <SkillName>'Wood Release: Wood Dragon!'<SkillName> e <SkillName>'Wood Release: Wood Human!'<SkillName> irão inicialmente <Improvements>durar 1 turno adicional<Improvements> e <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 35 de defesa destrutível a Hashirama e aliados. Por 3 turnos, Wood Dragon e Wood Human duram +1 turno inicialmente e custam 1 chakra aleatório a menos. É a preparação central que melhora duração e eficiência das duas posturas."
     },
     {
       "ability_id": "senju-hashirama--sage-knowledge-4",
       "character_variant_id": "senju-hashirama",
       "ability_name": "Sage Knowledge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Senju Hashirama <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Senju Hashirama por 1 turno."
     },
     {
       "ability_id": "uchiha-madara--eternal-mangekyou-1",
@@ -23924,7 +24010,21 @@
       "ability_id": "sennin-kabuto-s--dna-assimilation-1",
       "character_variant_id": "sennin-kabuto-s",
       "ability_name": "DNA Assimilation",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_random_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Pelo resto do jogo, essa habilidade será <Effects>substituída a cada turno<Effects> por uma habilidade aleatória de qualquer um dos <SkillText>Melhores Shinobi de Orochimaru (Jiroubou, Sakon, Tayuya, Kidoumaru, Kimimaro)<SkillText>. Essa habilidade <Classes>não pode ser removida nem ignorada<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pelo resto do jogo, a habilidade é substituída a cada turno por uma habilidade aleatória de um dos cinco melhores shinobi de Orochimaru listados. Não pode ser removida nem ignorada. O efeito cria um acesso variável ao kit desses personagens, mas o texto não indica seleção nem garante uma habilidade específica."
     },
     {
       "ability_id": "sennin-kabuto-s--inorganic-reanimation-2",
@@ -23932,38 +24032,99 @@
       "ability_name": "Inorganic Reanimation",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "unspecified",
-          "evidence": "15 de dano perfurante<Damage> a eles, <Effects>cancelando suas habilidades atrasadas<Effects> e <Improvements>aumentando o custo<Improvements> de suas <Classes>habilidades <Classes>em <Improvements>1 chakra aleatório <Impro",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "area_piercing_damage_delayed_skill_cancellation_cost_increase_and_conditional_stun",
+          "target": "as specified in official description",
+          "evidence": "Kabuto tem como alvo todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles, <Effects>cancelando suas habilidades atrasadas<Effects> e <Improvements>aumentando o custo<Improvements> de suas <Classes>habilidades <Classes>em <Improvements>1 chakra aleatório <Improvements>por 1 turno. Se isso cancelar uma habilidade atrasada com sucesso, o inimigo que a usou terá suas <Effects>habilidades não-mentais atordoadas<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a todos os inimigos, cancela suas habilidades atrasadas e aumenta em 1 chakra aleatório o custo de suas habilidades por 1 turno. Se cancelar uma habilidade atrasada com sucesso, atordoa habilidades não-Mental do usuário por 1 turno."
     },
     {
       "ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
       "character_variant_id": "sennin-kabuto-s",
       "ability_name": "Sage Art: White Rage",
-      "effects": []
+      "effects": [
+        {
+          "type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, aumenta em 1 os cooldowns de todos os inimigos e os paralisa. Se usarem nova habilidade ofensiva durante essa janela, ela é atrasada por 1 turno. No próximo turno, esta habilidade é substituída por Sage Art: Mystical Palm."
     },
     {
       "ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
       "character_variant_id": "sennin-kabuto-s",
       "ability_name": "Cursed Seal Life-Giving",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_life_equalization_healing_cooldown_reduction_and_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Kabuto <Effects>iguala a vida<Effects> dele e a de um aliado. Depois disso, esse aliado <Defense>cura 15 de vida<Defense> e tem seus <Effects>cooldowns ativos reduzidos em 1 turno<Effects>. Por 3 turnos, essa habilidade será <Effects>substituída<Effects> por <SkillName>'White Snake Bite'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Iguala a vida de Kabuto e de um aliado, depois cura esse aliado em 15 e reduz em 1 os cooldowns ativos dele. Por 3 turnos, a habilidade é substituída por White Snake Bite. O efeito de equalização ocorre antes da cura e da redução de cooldown."
     },
     {
       "ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "character_variant_id": "sennin-kabuto-s",
       "ability_name": "Sage Art: Mystical Palm",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_delayed_skill_cancellation_and_conditional_stun",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade <Damage>causa 30 de dano perfurante<Damage> a um inimigo e <Effects>cancela qualquer habilidade atrasada<Effects> dele. Se isso cancelar uma habilidade atrasada com sucesso, o inimigo que a usou será <Effects>atordoado<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e cancela qualquer habilidade atrasada do alvo. Se cancelar com sucesso, atordoa o inimigo por 1 turno. É um segundo recurso de interrupção de habilidades atrasadas no kit."
     },
     {
       "ability_id": "sennin-kabuto-s--white-snake-bite-6",
       "character_variant_id": "sennin-kabuto-s",
       "ability_name": "White Snake Bite",
-      "effects": []
+      "effects": [
+        {
+          "type": "enemy_life_equalization_and_life_steal",
+          "target": "as specified in official description",
+          "evidence": "Kabuto <Effects>iguala a vida<Effects> dele e a de um inimigo e, em seguida, <Damage>rouba 25 de vida<Damage> dele.\n➤ Vida igualada: Some a vida dos dois personagens, divida o resultado por 2 e defina a vida de ambos como o resultado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Iguala a vida de Kabuto e de um inimigo calculando a média das duas vidas atuais e atribuindo esse resultado a ambos; depois rouba 25 de vida do inimigo. A ordem importa: primeiro equaliza, depois aplica o roubo. A descrição não informa se há limite adicional de vida máxima após o roubo."
     },
     {
       "ability_id": "shinobi-war-tobi-s--demonic-chakra-chains-1",
@@ -25091,9 +25252,23 @@
       "sarutobi-konohamaru-s--unexpected-rasengan-1",
       "sarutobi-konohamaru-s--ash-pile-diversion-2",
       "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
-      "sarutobi-konohamaru-s--backflip-dodge-4"
+      "sarutobi-konohamaru-s--backflip-dodge-4",
+      "senju-hashirama--wood-release-wood-dragon-1",
+      "senju-hashirama--wood-release-wood-human-2",
+      "senju-hashirama--wood-release-true-thousand-hands-3",
+      "senju-hashirama--sage-knowledge-4",
+      "sennin-jiraiya-s--bath-of-burning-oil-1",
+      "sennin-jiraiya-s--kebari-senbon-2",
+      "sennin-jiraiya-s--chou-oodama-rasengan-3",
+      "sennin-jiraiya-s--arm-block-4",
+      "sennin-kabuto-s--dna-assimilation-1",
+      "sennin-kabuto-s--inorganic-reanimation-2",
+      "sennin-kabuto-s--sage-art-white-rage-3",
+      "sennin-kabuto-s--cursed-seal-life-giving-4",
+      "sennin-kabuto-s--sage-art-mystical-palm-5",
+      "sennin-kabuto-s--white-snake-bite-6"
     ],
-    "reviewed_count": 807,
+    "reviewed_count": 821,
     "reviewed_at": "2026-12-03"
   }
 }
