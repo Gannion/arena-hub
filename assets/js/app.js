@@ -472,8 +472,8 @@ function effectMatchesProviderKind(effect, ability, kind, rule) {
   const allyTarget = effectTargetsAlly(effect, ability);
   if (kind === "enemy_stun") return isStunEffect(effect) && enemyTarget;
   if (kind === "ally_chakra_supply_or_cost_reduction") {
-    const supply = effectTypeIncludes(effect, ["chakra_gain", "resource_gain", "chakra_transfer"]) && allyTarget;
-    const cost = effectTypeIncludes(effect, ["cost_reduction", "cost_decrease"]) && allyTarget;
+    const supply = effectTypeIncludes(effect, ["chakra_gain", "resource_gain", "chakra_transfer"]) && effectExplicitlyGrantsAllyResource(effect, ability);
+    const cost = effectTypeIncludes(effect, ["cost_reduction", "cost_decrease"]) && effectExplicitlyReducesAllyCost(effect, ability);
     const resource = rule?.consumer_condition?.resource;
     const matchesResource = !resource || !effect.resource || effect.resource === resource ||
       (resource === "chakra" && ["random_chakra", "random chakra"].includes(effect.resource));
@@ -560,6 +560,39 @@ function effectTargetsAlly(effect, ability) {
     /(?:chakra|resource|custo|cost|cura|heal|defesa|defense|proteg|counter|reflect|reflet|invulner|redução|reduction|imunidade|immunity)/i.test(type);
 }
 
+function hasExplicitAllyTarget(effect) {
+  return ["ally", "selected_ally", "ally_or_team", "ally_or_self", "self_or_ally", "self_and_ally", "self_and_allies", "team", "ally_abilities"].includes(String(effect?.target || "").toLocaleLowerCase("pt-BR"));
+}
+
+function effectAllyClauses(effect, ability) {
+  return [effect?.evidence, ability?.description_raw].filter(Boolean)
+    .join(" ")
+    .toLocaleLowerCase("pt-BR")
+    .split(/[.;\\n]+/)
+    .filter((clause) => /aliad|equipe|\\bally\\b|\\ballies\\b|\\bteam\\b/i.test(clause));
+}
+
+function effectExplicitlyGrantsAllyResource(effect, ability) {
+  if (hasExplicitAllyTarget(effect)) return true;
+  return effectAllyClauses(effect, ability).some((clause) =>
+    /chakra|resource|recurso/i.test(clause) && /ganha|ganhar|concede|conceder|recebe|receber|transfere|transferir|gain|grant|give|transfer/i.test(clause)
+  );
+}
+
+function effectExplicitlyReducesAllyCost(effect, ability) {
+  if (hasExplicitAllyTarget(effect)) return true;
+  return effectAllyClauses(effect, ability).some((clause) =>
+    /custo|cost/i.test(clause) && /reduz|reduzir|a menos|menos|diminu|reduce|lower|decrease|less/i.test(clause)
+  );
+}
+
+function effectExplicitlyRaisesAllyCost(effect, ability) {
+  if (hasExplicitAllyTarget(effect)) return true;
+  return effectAllyClauses(effect, ability).some((clause) =>
+    /custo|cost/i.test(clause) && /aument|adicional|a mais|mais|increase|higher|extra/i.test(clause)
+  );
+}
+
 function effectTypeIncludes(effect, terms, excluded = []) {
   const type = String(effect?.type || "").toLocaleLowerCase("pt-BR");
   return terms.some((term) => type.includes(term)) && !excluded.some((term) => type.includes(term));
@@ -613,8 +646,8 @@ function candidateInteractionMatches(profiles) {
           reviewedEffectsFor(providerAbility).forEach((effect) => {
             const enemyTarget = effectTargetsEnemy(effect, providerAbility);
             const allyTarget = effectTargetsAlly(effect, providerAbility);
-            const allySupply = effectTypeIncludes(effect, ["chakra_gain", "resource_gain", "chakra_transfer"]) && allyTarget;
-            const allyCostReduction = effectTypeIncludes(effect, ["cost_reduction", "cost_decrease"]) && allyTarget;
+            const allySupply = effectTypeIncludes(effect, ["chakra_gain", "resource_gain", "chakra_transfer"]) && effectExplicitlyGrantsAllyResource(effect, providerAbility);
+            const allyCostReduction = effectTypeIncludes(effect, ["cost_reduction", "cost_decrease"]) && effectExplicitlyReducesAllyCost(effect, providerAbility);
             const providerStun = isStunEffect(effect) && enemyTarget;
             const providerDefenseLock = isDefenseDisruptionEffect(effect) && enemyTarget;
             const providerDamageAmp = effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]) && enemyTarget;
@@ -810,7 +843,7 @@ function pairResourceConflicts(profiles) {
       sourceProfile.skills.forEach((ability) => {
         reviewedEffectsFor(ability).forEach((effect) => {
           if (!effectTypeIncludes(effect, ["cost_increase", "offensive_cost_increase", "global_offensive_cost_increase"]) ||
-              !effectTargetsAlly(effect, ability)) return;
+              !effectExplicitlyRaisesAllyCost(effect, ability)) return;
           conflicts.push({
             sourceCharacter: sourceProfile.character.variant_name || sourceProfile.character.base_name,
             sourceAbility: ability,
