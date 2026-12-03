@@ -1044,7 +1044,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -1214,7 +1216,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -1420,7 +1423,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -1477,7 +1481,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -1532,7 +1537,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -12795,7 +12801,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -12994,7 +13002,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -13198,7 +13207,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -13255,7 +13265,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -13337,7 +13348,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -14452,7 +14464,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -14481,7 +14495,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -14510,7 +14525,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -14538,7 +14554,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -14564,7 +14581,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -26362,7 +26380,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -26391,7 +26411,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -26420,7 +26441,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -26448,7 +26470,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -26474,7 +26497,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -26530,7 +26554,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -26559,7 +26585,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -26588,7 +26615,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -26616,7 +26644,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -26642,7 +26671,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -34741,7 +34771,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -34770,7 +34802,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -34799,7 +34832,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -34827,7 +34861,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -34853,7 +34888,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -36511,7 +36547,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -36569,7 +36607,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -36625,7 +36664,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -36653,7 +36693,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -36679,7 +36720,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -36793,7 +36835,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -36822,7 +36866,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -36851,7 +36896,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -36879,7 +36925,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -36905,7 +36952,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -38393,7 +38441,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -38422,7 +38472,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -38451,7 +38502,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -38479,7 +38531,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -38505,7 +38558,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -45924,7 +45978,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -45953,7 +46009,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -45982,7 +46039,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -46010,7 +46068,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -46036,7 +46095,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
@@ -51517,7 +51577,9 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
+        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
       ]
     },
     {
@@ -51546,7 +51608,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
       ]
     },
     {
@@ -51575,7 +51638,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
       ]
     },
     {
@@ -51603,7 +51667,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
       ]
     },
     {
@@ -51629,7 +51694,8 @@
       "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
       "caveats": [
         "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
+        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
+        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
