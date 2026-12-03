@@ -238,3 +238,8 @@ A revisão individual das habilidades está concluída. A etapa seguinte é ampl
 O banco possui quatro regras curadas e três exemplos manuais, com seis famílias de interação e oito tipos de provedor suportados pelo motor. Foi adicionada uma regra semântica de alta confiança entre Demonic Illusion: Tree Binding Death (Yuhi Kurenai) e Tsukuyomi (Uchiha Itachi): após o counter bem-sucedido, o alvo recebe o dobro de dano de habilidades Mental por 2 turnos; Tsukuyomi é Mental e causa dano. A regra exige o mesmo alvo e a janela de 2 turnos, e restringe o provedor à habilidade exata de Kurenai.
 
 Também foram normalizados 590 escopos de destinatário anteriormente genéricos, com 86 efeitos mantendo múltiplos destinatários em `recipient_options`; não restam alvos genéricos. Os tipos de efeito compostos continuam preservados quando descrevem vários resultados da mesma habilidade, para não perder condições e ressalvas. O motor de candidatos agora cobre preparação por stun, abertura de defesa, amplificação de dano recebido, marca, suporte de recurso, proteção de aliado, contrajogo reativo e suporte de recarga. Todas as relações automáticas continuam rotuladas como candidatas.
+
+
+### Análise de pares no Montador — 03/12/2026
+
+O Montador agora avalia separadamente as três duplas de uma equipe antes da leitura global do trio. Para cada par, mostra regras revisadas aplicáveis, relações candidatas, funções identificadas e menções nominais entre habilidades dos dois kits. Menções nominais são apenas pistas para conferência, não são tratadas automaticamente como sinergias. A análise global do trio continua exibindo evidências, limitações, sequências internas e cobertura funcional.
