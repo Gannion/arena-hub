@@ -177,7 +177,7 @@ As anotações automáticas permanecem `candidate` e exigem revisão. Interpreta
 
 O analisador de equipe só apresenta como parceiro compatível um efeito com `review_status: manually_reviewed`. Sinais automáticos ainda não revisados permanecem disponíveis para inspeção, mas não entram no cruzamento de sinergias. A interface mostra a descrição original, o trecho literal de evidência e as limitações da interação. A análise não afirma taxa de vitória ou eficácia competitiva.
 
-Em 03/12/2026, foram revisadas manualmente 21 habilidades, incluindo fontes de atordoamento de Shikamaru, Tsunade, Dosu, Ino e Sai (S). Essas habilidades podem preparar o bônus condicional de dano de Konan (S), desde que o alvo seja o mesmo e o atordoamento ainda esteja ativo quando Sword of Paper for usada.
+Em 03/12/2026, foram revisadas manualmente 27 habilidades, incluindo fontes de atordoamento de Shikamaru, Tsunade, Dosu, Ino e Sai (S). Essas habilidades podem preparar o bônus condicional de dano de Konan (S), desde que o alvo seja o mesmo e o atordoamento ainda esteja ativo quando Sword of Paper for usada.
 
 
 ## 14. Cobertura e fila de revisão semântica
@@ -194,6 +194,9 @@ O relatório ordena primeiro as variantes sem revisão manual e, dentro desse gr
 - exceções, imunidades, counters e limitações;
 - trecho literal que sustenta a interpretação.
 
-Em 03/12/2026, a base contém 229 variantes, 1.031 habilidades e 21 habilidades revisadas manualmente (2,04% das habilidades). Portanto, a camada semântica ainda está em fase inicial. A presença de 1.031 registros de interpretação não significa que as 1.031 habilidades foram compreendidas ou revisadas: a maior parte permanece candidata/heurística.
+Em 03/12/2026, a base contém 229 variantes, 1.031 habilidades e 27 habilidades revisadas manualmente (2,62% das habilidades). Portanto, a camada semântica ainda está em fase inicial. A presença de 1.031 registros de interpretação não significa que as 1.031 habilidades foram compreendidas ou revisadas: a maior parte permanece candidata/heurística.
 
 O motor atual só trata como relação revisada o efeito parceiro com `review_status: manually_reviewed` e evidência literal presente na descrição da habilidade. As relações candidatas são exibidas em área separada e não podem ser descritas como sinergias confirmadas. A expansão das famílias de interação depende de revisão semântica e testes de compatibilidade, não apenas de correspondência de palavras.
+
+
+A revisão ampliada de 03/12/2026 incluiu, além dos primeiros casos, Akimichi Chouji (Akimichi Pills), Hatake Kakashi (S) (Finishing Raikiri), Akatsuchi (S) (High Speed Assault e Golem), Raikage (S) (Lightning Release) e White Zetsu (S) (Clones Assault). Essa rodada corrigiu leituras candidatas que confundiam custo adicional da própria habilidade com custo imposto ao inimigo, além de registrar condições de alvo atordoado e pré-requisito de habilidade no turno anterior.
