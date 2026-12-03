@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "dataset",
+    "game",
+    "records"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "game": {
+      "const": "Naruto Arena Classic"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "base_name",
+          "variant_name",
+          "status",
+          "evidence",
+          "sources"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "base_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variant_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variant_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "village": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "pending",
+              "disputed",
+              "retired"
+            ]
+          },
+          "evidence": {
+            "enum": [
+              "proven",
+              "documented",
+              "reported",
+              "pending",
+              "disputed"
+            ]
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "last_verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dataset": {
+      "const": "personagens"
+    }
+  },
+  "title": "Arena Hub — Personagens"
+}
