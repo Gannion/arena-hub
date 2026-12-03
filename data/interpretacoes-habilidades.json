@@ -3091,31 +3091,140 @@
       "ability_id": "jiraiya--great-fireball-technique-1",
       "character_variant_id": "jiraiya",
       "ability_name": "Great Fireball Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "damage",
+          "target": "all_other_enemies",
+          "evidence": "affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction a um inimigo e 10 a todos os outros. A descrição não define como o alvo primário é escolhido.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya--summoning-toad-mouth-bind-2",
       "character_variant_id": "jiraiya",
       "ability_name": "Summoning: Toad Mouth Bind",
-      "effects": []
+      "effects": [
+        {
+          "type": "mechanic_suppression",
+          "target": "enemies",
+          "evidence": "reduzir dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "inimigos não podem reduzir dano"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemies",
+          "evidence": "tornar invulneráveis",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "inimigos não podem se tornar invulneráveis"
+        },
+        {
+          "type": "reactive_invulnerability",
+          "target": "self_or_ally",
+          "evidence": "receber dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "Jiraiya ou aliado recebe dano de habilidade não-affliction"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, inimigos não podem reduzir dano nem ficar invulneráveis. Durante a janela, se Jiraiya ou um aliado receber dano de uma habilidade não-affliction, esse personagem fica invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya--major-summoning-gamabunta-3",
       "character_variant_id": "jiraiya",
       "ability_name": "Major Summoning: Gamabunta",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "25 affliction de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "damage_amplification",
+          "target": "enemy_team",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "resto da partida"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Toad Oil Flame Bullet",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano affliction a todos os inimigos. Pelo resto da partida, a equipe inimiga recebe 5 de dano adicional de habilidades affliction. A habilidade vira Toad Oil Flame Bullet.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya--spiked-buddha-4",
       "character_variant_id": "jiraiya",
       "ability_name": "Spiked Buddha",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Jiraiya invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya--toad-oil-flame-bullet-5",
       "character_variant_id": "jiraiya",
       "ability_name": "Toad Oil Flame Bullet",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "all_enemies",
+          "evidence": "15 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction",
+          "duration": "2 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction a todos os inimigos por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "tsunade--painful-sky-leg-1",
@@ -3370,13 +3479,80 @@
       "ability_id": "cursed-seal-mizuki--curse-seal-tiger-1",
       "character_variant_id": "cursed-seal-mizuki",
       "ability_name": "Curse Seal: Tiger",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "35",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "ability_improvement",
+          "target": "self_ability",
+          "evidence": "Tiger Punch",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "durante Curse Seal: Tiger"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Puppets Genjutsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "durante Curse Seal: Tiger",
+          "scope": "substituída pela versão alternativa"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 35 de defesa destrutível a Mizuki por 3 turnos. Durante esse período, Tiger Punch é melhorada e Puppets Genjutsu é substituída por sua versão alternativa.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-mizuki--curse-seal-tiger-punch-2",
       "character_variant_id": "cursed-seal-mizuki",
       "ability_name": "Curse Seal: Tiger Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "15 a menos de dano não-affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "2 turnos"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "45 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 45,
+          "trigger": "Curse Seal: Tiger ativo"
+        },
+        {
+          "type": "stacking_limit",
+          "target": "self_ability",
+          "evidence": "não acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e reduz em 15 o dano não-affliction causado pelas habilidades do alvo por 2 turnos. Durante Curse Seal: Tiger, causa 45 de dano. Não acumula.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-mizuki--puppets-genjutsu-3",
@@ -3384,26 +3560,98 @@
       "ability_name": "Puppets Genjutsu",
       "effects": [
         {
-          "type": "cost_increase",
+          "type": "mechanic_suppression",
           "target": "enemy",
-          "evidence": "ar <Defense>invulnerável<Defense>, e suas habilidades <Effects>causarão 5 a menos de dano<Effects> e <Effects>custarão 1 chakra aleatório adicional<Effects>. Durante esse tempo, se o inimigo <Classes>não usar uma nova habilidade<Classes>, sof",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "evidence": "reduzir dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "5 a menos de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "2 turnos",
+          "scope": "habilidades do alvo"
+        },
+        {
+          "type": "cost_increase",
+          "target": "enemy_abilities",
+          "evidence": "1 chakra aleatório adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "conditional_damage",
+          "target": "enemy",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "alvo não usar nova habilidade durante o efeito"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, o alvo não pode reduzir dano nem ficar invulnerável; suas habilidades causam 5 a menos de dano e custam 1 chakra aleatório adicional. Se não usar nova habilidade durante a janela, sofre 10 de dano.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-mizuki--evil-intentions-4",
       "character_variant_id": "cursed-seal-mizuki",
       "ability_name": "Evil Intentions",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Cursed Seal Mizuki invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "cursed-seal-mizuki--curse-seal-tiger-bomb-5",
       "character_variant_id": "cursed-seal-mizuki",
       "ability_name": "Curse Seal: Tiger Bomb",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "45 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 45
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 45 de dano a um inimigo e torna Mizuki invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "kyuubi-naruto--kyuubi-rasengan-1",
@@ -3831,7 +4079,53 @@
       "ability_id": "inuzuka-kiba-s--man-beast-clone-1",
       "character_variant_id": "inuzuka-kiba-s",
       "ability_name": "Man Beast Clone",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self_and_ally",
+          "evidence": "5 de",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "ally",
+          "evidence": "10 de",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno",
+          "trigger": "Kiba usar nova habilidade ofensiva"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "self",
+          "evidence": "5 de dano adicional não affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "1 turno",
+          "trigger": "aliado usar nova habilidade ofensiva"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Enhanced Garouga",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "removal_immunity",
+          "target": "self_ability",
+          "evidence": "removido",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 5 de redução de dano a Kiba e a um aliado. Se Kiba usar nova habilidade ofensiva, o aliado ganha 10 de defesa destrutível por 1 turno. Se o aliado usar nova habilidade ofensiva, Kiba ganha +5 de dano não-affliction por 1 turno. Transforma-se em Enhanced Garouga e não pode ser removida.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-kiba-s--piercing-fang-2",
@@ -3839,26 +4133,82 @@
       "ability_name": "Piercing Fang",
       "effects": [
         {
-          "type": "cost_reduction",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "> a um inimigo. Por 1 turno, Kiba irá <Defense>ignorar efeitos atordoantes<Defense> e suas outras habilidades custarão <Improvements>1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "stun_immunity",
+          "target": "self",
+          "evidence": "ignorar efeitos atordoantes",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "cost_reduction",
+          "target": "other_self_abilities",
+          "evidence": "1 chakra aleatório a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "1 turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante. Por 1 turno, Kiba ignora efeitos de atordoamento e suas outras habilidades custam 1 chakra aleatório a menos.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-kiba-s--fang-over-fang-3",
       "character_variant_id": "inuzuka-kiba-s",
       "ability_name": "Fang Over Fang",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "all_enemies",
+          "evidence": "5 de dano a mais",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "2 turnos",
+          "trigger": "alvos afetados por Fang Over Fang"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano a todos os inimigos neste turno. Por 2 turnos, Kiba causa 5 de dano adicional a eles.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-kiba-s--hide-in-the-shade-4",
       "character_variant_id": "inuzuka-kiba-s",
       "ability_name": "Hide in the Shade",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Inuzuka Kiba (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-kiba-s--enhanced-garouga-5",
@@ -3866,16 +4216,27 @@
       "ability_name": "Enhanced Garouga",
       "effects": [
         {
-          "type": "stun",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "Kiba <Damage>causa 30 de dano perfurante<Damage> a um inimigo e <Effects>atordoa<Effects> as habilidades <Classes>Harmful<Classes> de todos os outros inimigos por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Harmful<Classes> de todos os outros inimigos por 1 turn",
-          "conditional": false
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "stun",
+          "target": "all_other_enemies",
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades Harmful"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante a um inimigo e atordoa as habilidades Harmful de todos os outros inimigos por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "aburame-shino-s--insect-swarm-1",
@@ -10737,9 +11098,24 @@
       "uzumaki-kushina--adamantine-covering-chains-4",
       "uzumaki-kushina--life-transfer-5",
       "orochimaru--cursed-seal-technique-2",
+      "jiraiya--great-fireball-technique-1",
+      "jiraiya--summoning-toad-mouth-bind-2",
+      "jiraiya--major-summoning-gamabunta-3",
+      "jiraiya--spiked-buddha-4",
+      "jiraiya--toad-oil-flame-bullet-5",
       "tsunade--painful-sky-leg-1",
+      "cursed-seal-mizuki--curse-seal-tiger-1",
+      "cursed-seal-mizuki--curse-seal-tiger-punch-2",
+      "cursed-seal-mizuki--puppets-genjutsu-3",
+      "cursed-seal-mizuki--evil-intentions-4",
+      "cursed-seal-mizuki--curse-seal-tiger-bomb-5",
       "sai-s--great-beast-painting-snake-2",
       "sai-s--adaptive-painting-3",
+      "inuzuka-kiba-s--man-beast-clone-1",
+      "inuzuka-kiba-s--piercing-fang-2",
+      "inuzuka-kiba-s--fang-over-fang-3",
+      "inuzuka-kiba-s--hide-in-the-shade-4",
+      "inuzuka-kiba-s--enhanced-garouga-5",
       "aburame-shino-s--insect-swarm-1",
       "aburame-shino-s--insect-barricade-2",
       "aburame-shino-s--parasitic-giant-beetle-infestation-3",
@@ -10766,7 +11142,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 90,
+    "reviewed_count": 105,
     "reviewed_at": "2026-12-03"
   }
 }
