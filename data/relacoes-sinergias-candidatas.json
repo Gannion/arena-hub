@@ -7,6 +7,7 @@
     "balance_source": "https://www.naruto-arena.site/balance-changes/major-update-214",
     "reviewed_interaction_families": [
       "defense window",
+      "defense follow-up conflict",
       "effect removal/cleanse",
       "counter/reflection",
       "immunity",
@@ -19,7 +20,8 @@
       "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.",
       "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.",
       "Um counter próprio não invalida payoff separado explicitamente condicionado a inimigo counterado/refletido; o provedor externo ainda precisa corresponder à mecânica exata exigida.",
-      "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades."
+      "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades.",
+      "Provedores que curam o alvo quando um aliado faz follow-up ofensivo são conflitos condicionais, não sinergias positivas de janela defensiva."
     ],
     "review_dimensions": [
       "alvo",
@@ -47,10 +49,11 @@
       "immunity_support": 18,
       "cleanse_support": 0,
       "setup_payoff_stun": 1201,
-      "defense_window_followup": 96,
+      "defense_window_followup": 92,
       "counter_reflection_payoff": 34,
       "enemy_skill_interference": 36,
-      "setup_payoff_mark": 154
+      "setup_payoff_mark": 154,
+      "defense_window_followup_conflict": 4
     }
   },
   "candidates": [
@@ -6735,7 +6738,7 @@
       "consumer_ability_id": "rock-lee--high-speed-taijutsu-1",
       "provider_character_variant_id": "shinobi-alliance-shino-s",
       "provider_ability_id": "shinobi-alliance-shino-s--insect-coffin-2",
-      "relation": "defense_window_followup",
+      "relation": "defense_window_followup_conflict",
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
       "consumer_evidence": "causa 10 de dano",
@@ -6751,10 +6754,11 @@
       "provider_effect_limitations": [
         "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
       ],
-      "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
+      "reason": "O follow-up ofensivo no mesmo alvo ativa uma cura condicional do inimigo; a janela de bloqueio defensivo não é uma sinergia positiva automática.",
       "caveats": [
-        "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "O alvo inimigo recupera vida quando o aliado usa habilidade danosa ou nova ação nele durante o efeito.",
+        "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
+        "Classificado como conflito condicional, não como proibição absoluta de atacar."
       ]
     },
     {
@@ -29222,7 +29226,7 @@
       "consumer_ability_id": "jiraiya--toad-oil-flame-bullet-5",
       "provider_character_variant_id": "shinobi-alliance-shino-s",
       "provider_ability_id": "shinobi-alliance-shino-s--insect-coffin-2",
-      "relation": "defense_window_followup",
+      "relation": "defense_window_followup_conflict",
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
       "consumer_evidence": "15 de dano affliction",
@@ -29238,10 +29242,11 @@
       "provider_effect_limitations": [
         "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
       ],
-      "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
+      "reason": "O follow-up ofensivo no mesmo alvo ativa uma cura condicional do inimigo; a janela de bloqueio defensivo não é uma sinergia positiva automática.",
       "caveats": [
-        "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "O alvo inimigo recupera vida quando o aliado usa habilidade danosa ou nova ação nele durante o efeito.",
+        "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
+        "Classificado como conflito condicional, não como proibição absoluta de atacar."
       ]
     },
     {
@@ -57029,7 +57034,7 @@
       "consumer_ability_id": "maito-gai-s--gai-nunchaku-style-1",
       "provider_character_variant_id": "shinobi-alliance-shino-s",
       "provider_ability_id": "shinobi-alliance-shino-s--insect-coffin-2",
-      "relation": "defense_window_followup",
+      "relation": "defense_window_followup_conflict",
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
       "consumer_evidence": "10 de dano",
@@ -57045,10 +57050,11 @@
       "provider_effect_limitations": [
         "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
       ],
-      "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
+      "reason": "O follow-up ofensivo no mesmo alvo ativa uma cura condicional do inimigo; a janela de bloqueio defensivo não é uma sinergia positiva automática.",
       "caveats": [
-        "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "O alvo inimigo recupera vida quando o aliado usa habilidade danosa ou nova ação nele durante o efeito.",
+        "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
+        "Classificado como conflito condicional, não como proibição absoluta de atacar."
       ]
     },
     {
@@ -93184,7 +93190,7 @@
       "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
       "provider_character_variant_id": "shinobi-alliance-shino-s",
       "provider_ability_id": "shinobi-alliance-shino-s--insect-coffin-2",
-      "relation": "defense_window_followup",
+      "relation": "defense_window_followup_conflict",
       "evidence_level": "candidate",
       "review_status": "requires_manual_pair_review",
       "consumer_evidence": "20 de dano",
@@ -93200,10 +93206,11 @@
       "provider_effect_limitations": [
         "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
       ],
-      "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
+      "reason": "O follow-up ofensivo no mesmo alvo ativa uma cura condicional do inimigo; a janela de bloqueio defensivo não é uma sinergia positiva automática.",
       "caveats": [
-        "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "O alvo inimigo recupera vida quando o aliado usa habilidade danosa ou nova ação nele durante o efeito.",
+        "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
+        "Classificado como conflito condicional, não como proibição absoluta de atacar."
       ]
     },
     {
