@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 673 habilidades revisadas manualmente (65,28%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 685 habilidades revisadas manualmente (66,44%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 673 habilidades revisadas manualmente (65,28%), distribuídas por 108/229 variantes.
-- 1.488 efeitos e condições estruturados identificados; 1.386 revisados manualmente e 102 ainda não revisados.
+- 685 habilidades revisadas manualmente (66,44%), distribuídas por 108/229 variantes.
+- 1.498 efeitos e condições estruturados identificados; 1.398 revisados manualmente e 100 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -205,3 +205,8 @@ Foram concluídos os kits de Inuzuka Kiba, Itachi Body Double (S) e Ittan (S). F
 ### Lote de revisão — 03/12/2026 (continuação 22)
 
 Foram concluídos os kits de Jiroubou, Juugo (S) e Kakuzu (S). A revisão registrou a alternância de bônus entre as duas habilidades de Jiroubou; a redução de dano, dano recorrente aleatório e penalidade de cooldown de Juugo; e as substituições de habilidades de Kakuzu com dano em área, além da execução por limiar de Heart Steal. A cobertura chegou a 673/1.031 habilidades (65,28%), distribuídas por 156/229 variantes, com 139 variantes completas. A camada contém 1.488 efeitos/condições, dos quais 1.386 revisados manualmente e 102 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 23)
+
+Foram concluídos os kits de Kankuro, Karatachi Yagura e Karin (S). A revisão cobriu os aprimoramentos temporários de Puppet Preparation; a relação entre Bloodshed, Isobu Transformation e o escalonamento de cura/dano de Tailed Beast Bomb; e a previsão reativa de Karin com consequências diferentes para ações ofensivas/defensivas, além da transferência de chakra com quantidade não especificada. A cobertura chegou a 685/1.031 habilidades (66,44%), distribuídas por 159/229 variantes, com 142 variantes completas. A camada contém 1.498 efeitos/condições, dos quais 1.398 revisados manualmente e 100 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
