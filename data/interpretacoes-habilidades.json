@@ -68,7 +68,9 @@
           "type": "required_ability_state",
           "ability_name": "Shadow Clones",
           "state": "ativo",
-          "evidence": "Essa habilidade requer <SkillName>'Shadow Clones'<SkillName>."
+          "evidence": "Essa habilidade requer <SkillName>'Shadow Clones'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
       ]
     },
@@ -211,7 +213,9 @@
           "target": "self",
           "amount": 50,
           "resource": "life",
-          "evidence": "Quando Naruto <Improvements>atingir 50 de vida<Improvements> pela primeira vez"
+          "evidence": "Quando Naruto <Improvements>atingir 50 de vida<Improvements> pela primeira vez",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
       ]
     },
@@ -421,7 +425,9 @@
           "type": "required_ability_state",
           "ability_name": "Sharingan",
           "state": "ativo em Sasuke",
-          "evidence": "Essa habilidade requer que <SkillName>'Sharingan'<SkillName> esteja ativo em Sasuke."
+          "evidence": "Essa habilidade requer que <SkillName>'Sharingan'<SkillName> esteja ativo em Sasuke.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
       ]
     },
@@ -547,7 +553,9 @@
           "target": "self",
           "amount": 50,
           "resource": "life",
-          "evidence": "Quando Sasuke <Improvements>atingir 50 de vida<Improvements> pela primeira vez"
+          "evidence": "Quando Sasuke <Improvements>atingir 50 de vida<Improvements> pela primeira vez",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
       ]
     },
