@@ -46,7 +46,8 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "res
   ];
   const effect = providerEffects.find((item) => item.evidence === candidate.provider_evidence);
   assert.ok(effect, "Efeito provedor de recurso não encontrado.");
-  assert.ok(/ally|aliad|team|equipe/i.test(String(effect.target || "")) && !/^self$/i.test(String(effect.target || "")),
+  assert.ok(/ally|aliad|team|equipe/i.test(String(candidate.provider_effect_target || "")) &&
+    !/^self$/i.test(String(candidate.provider_effect_target || "")),
     "Geração/redução de recurso em self não pode ser tratada como suporte externo.");
 }
 
