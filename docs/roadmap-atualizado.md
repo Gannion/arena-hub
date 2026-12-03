@@ -1,6 +1,6 @@
 # Arena Hub — Roadmap atualizado
 
-**Atualizado em:** 03/12/2026 (auditoria M2 complementar)  
+**Atualizado em:** 03/12/2026 (auditoria M2/M3/M4, conflitos e regressões do Montador)  
 **Objetivo do MVP:** apoiar a composição de equipes de três ninjas no Naruto Arena Classic com dados rastreáveis, coleção local e análise tática explicável. O MVP permanece gratuito e sem backend obrigatório.
 
 ## Princípios de desenvolvimento
@@ -24,8 +24,8 @@
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
 | Interpretação semântica | Concluída | 1.031/1.031 habilidades revisadas (100%); 1.733 efeitos/condições revisados; zero candidatos pendentes |
 | Banco de sinergias | Em expansão | Quatro regras curadas; seis famílias, oito tipos de provedor, motor de candidatos ampliado e validação automática em CI |
-| Avaliação de pares e trios | Em andamento | Análise pair-first implementada no Montador: três duplas avaliadas separadamente por regras, candidatas, funções e menções nominais; falta ampliar conflitos e validar combinações em partida |
-| Recomendador inteligente | Em desenvolvimento | Usa apenas desbloqueados; ordenação lexicográfica sem pesos ocultos; cartões exibem cobertura, lacunas e riscos; falta validar diversidade e resultados em partida |
+| Avaliação de pares e trios | Em validação | Análise pair-first inclui candidatos do grafo, conflitos globais, lockouts, atraso/terminação de habilidades e síntese do trio; faltam partidas controladas para confirmar ordem de resolução |
+| Recomendador inteligente | Em validação | Usa apenas desbloqueados, penaliza conflitos do grafo antes de candidatos heurísticos e garante três trios distintos quando há pelo menos quatro opções; falta validar qualidade em partidas controladas |
 | Simulador | Não iniciado | Depende da consolidação das regras de jogo |
 | Balanceamento/manutenção | Processo parcial | Coleta oficial e snapshots já existem; precisa manter rotina de reconciliação |
 
@@ -453,3 +453,24 @@ Fonte: [notícia Major Update 2.1.4](https://www.naruto-arena.site/news/major-up
 - [ ] Próxima revisão: cruzar os 27 utilitários de disrupção com consumidores compatíveis por classe, alvo e duração; modelar substituição externa (Fu), terminação nomeada (Jiraiya) e supressão de efeitos sem confundir com cancelamento de habilidade; validar ordem de resolução em partidas controladas.
 
 **Critério semântico:** não inferir que counter equivale a reflexão, que remoção de Affliction limpa stun/marca, que imunidade a um efeito protege contra outros, ou que cooldown inimigo é suporte para aliado. Cada relação mantém evidência literal, escopo, ressalvas e status pendente de revisão de par.
+
+
+### Atualização M2/M3/M4 — 03/12/2026 (validação de conflitos e recomendador)
+
+O snapshot vigente foi regenerado e contém **4.240 relações candidatas**, 229 variantes, 1.031 habilidades, 1.031 interpretações revisadas e 152 variantes consumidoras. Distribuição relevante da auditoria complementar:
+- 27 candidatos de payoff de counter/reflexão, após excluir sete provedores com alvo fixo incompatível com Chojuro (S).
+- 36 candidatos de interferência/cancelamento Delayed e 12 interações de temporização por atraso/substituição de Sage Art: White Rage.
+- 13 preparações por cooldown inimigo: 11 para Silent Dual Sword Rampage e 2 para Lightning Rain.
+- 4 conflitos de invulnerabilidade subsequente de Kushina; 2 follow-ups condicionais após Dust Implode.
+- 56 conflitos com supressão global de cura e 52 com supressão global de defesa destrutível de Hanzo.
+- 0 pares específicos de limpeza, sem forçar consumidores incompatíveis.
+
+O falso positivo de Dust Implode foi removido: a habilidade remove habilidades aliadas aplicadas ao inimigo marcado, não as habilidades próprias do inimigo; portanto, não impede o uso de novas habilidades de Gai Nunchaku Style ou Universal Pull.
+
+M3 foi ampliado: os conflitos semânticos do grafo são contados na análise de pares e na síntese do trio, incluindo lockout, interferência, atraso de habilidade e supressão global. O ranking do M4 agora considera o número de conflitos do grafo após as sinergias revisadas e antes de candidatos heurísticos, preferindo composições com menos conflitos quando as regras revisadas empatam.
+
+O recomendador foi corrigido para não convergir para apenas uma ou duas composições quando a busca gulosa gera combinações repetidas: se houver pelo menos quatro personagens desbloqueados, um fallback determinístico completa três trios distintos. O salvamento, a importação e a geração continuam restritos a personagens marcados como desbloqueados.
+
+Foi criado `scripts/testar-montador-equipes.mjs`, executado no workflow oficial, com casos de 2, 3, 4 e 8 personagens, incluindo coleção parcialmente desbloqueada. O teste confirma: zero equipes com menos de três desbloqueados; uma única composição com exatamente três; três composições distintas com quatro; e nenhuma inclusão de personagem bloqueado. Também verifica exposição dos conflitos do grafo no ranking e na análise.
+
+Workflow oficial **#295** passou com o novo teste do Montador; os workflows **#290** e **#292** também passaram para exclusões de counter e temporização de White Rage. Os candidatos seguem pendentes de confirmação em partidas reais. O simulador continua bloqueado pelas lacunas de duração, gatilho, valores, recursos, classes afetadas e sete cooldowns ausentes descritos em `docs/simulador-prontidao.md`.
