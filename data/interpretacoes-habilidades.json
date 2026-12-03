@@ -2120,13 +2120,41 @@
       "ability_id": "young-kakashi--white-fang-slash-1",
       "character_variant_id": "young-kakashi",
       "ability_name": "White Fang Slash",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_enemy_damage_suppression_and_next_turn_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Usando sua espada, Young Kakashi <Damage>causa 20 de dano perfurante<Damage> a um inimigo. Por 1 turno, esse inimigo irá <Effects>causar 5 a menos de dano não-affliction<Effects>. No próximo turno, as <SkillText>habilidades de Young Kakashi<SkillText> irão <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante, reduz em 5 o dano não-affliction causado pelo alvo por 1 turno e prepara +10 dano para as habilidades de Young Kakashi no turno seguinte. Sinergia ofensiva: aplicar a redução e aproveitar a janela posterior de bônus para sequência de dano."
     },
     {
       "ability_id": "young-kakashi--amateur-raikiri-2",
       "character_variant_id": "young-kakashi",
       "ability_name": "Amateur Raikiri",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_enemy_damage_suppression_and_next_turn_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Usando uma forma mais fraca de seu jutsu característico, Young Kakashi <Damage>causa 25 de dano perfurante<Damage> a um inimigo. Por 1 turno, esse inimigo irá <Effects>causar 5 a menos de dano não-affliction<Effects>. No próximo turno, as <SkillText>habilidades de Young Kakashi<SkillText> irão <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e aplica a mesma redução de 5 no dano não-affliction do alvo por 1 turno; no turno seguinte, as habilidades de Young Kakashi causam +10 dano. Compartilha preparação com White Fang Slash; os bônus são por habilidade/turno conforme descrição e não há informação explícita sobre acúmulo."
     },
     {
       "ability_id": "young-kakashi--implanted-sharingan-3",
@@ -2134,40 +2162,39 @@
       "ability_name": "Implanted Sharingan",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ects>, Kakashi irá <Effects>ganhar 1 chakra aleatório<Effects>; se usar uma habilidade que <Effects>atordoa<Effects>, as <SkillText>habilidades de Kakashi<SkillText> irão <Effects>atordoar<Effects> por 1 tur",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade que <Effects>atordoa<Effects>",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "lidade que <Effects>atordoa<Effects>, as <SkillText>habilidades de Kakashi<SkillText> irão <Effects>atordoar<Effects> por 1 turno; se usar uma habilidade que <Damage>causa dano<Damage>, Kakashi irá <Improveme",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades de Kakashi<SkillText> irão <Effects>atordoar<Effects> p",
-          "conditional": true
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Por 1 turno, se um inimigo usar uma habilidade que <Effects>remove ou rouba chakra<Effects>, Kakashi irá <Effects>ganhar 1 chakra aleatório<Effects>; se usar uma habilidade que <Effects>atordoa<Effec",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "invisible_conditional_chakra_gain_stun_and_damage_bonus",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, se um inimigo usar uma habilidade que <Effects>remove ou rouba chakra<Effects>, Kakashi irá <Effects>ganhar 1 chakra aleatório<Effects>; se usar uma habilidade que <Effects>atordoa<Effects>, as <SkillText>habilidades de Kakashi<SkillText> irão <Effects>atordoar<Effects> por 1 turno; se usar uma habilidade que <Damage>causa dano<Damage>, Kakashi irá <Improvements>causar 10 de dano adicional<Improvements> por 1 turno. Essa habilidade é <Invisible>invisível<Invisible> e <Effects>termina quando for ativada<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Armadilha invisível de 1 turno que reage ao tipo de habilidade inimiga: se remover/roubar chakra, Kakashi ganha 1 chakra aleatório; se atordoar, as habilidades de Kakashi atordoam por 1 turno; se causar dano, Kakashi causa +10 dano por 1 turno. Termina quando ativada. São respostas condicionais alternativas, dependentes da ação adversária."
     },
     {
       "ability_id": "young-kakashi--sword-parry-4",
       "character_variant_id": "young-kakashi",
       "ability_name": "Sword Parry",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Young Kakashi <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Young Kakashi por 1 turno."
     },
     {
       "ability_id": "uchiha-obito--piercing-stab-1",
@@ -4109,13 +4136,41 @@
       "ability_id": "yuhi-kurenai--cherry-blossom-suffocation-1",
       "character_variant_id": "yuhi-kurenai",
       "ability_name": "Cherry Blossom Suffocation",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_and_conditional_stun_setup",
+          "target": "as specified in official description",
+          "evidence": "Kurenai sufoca todos os inimigos com ilusórias flores de cerejeira, <Damage>causando 10 de dano<Damage> a eles por 3 turnos. Durante esse tempo, se <SkillName>'Plant-Form Attack'<SkillName> for usada em um inimigo afetado por essa habilidade, ele terá as habilidades <Classes>Physical e Chakra<Classes> dele <Effects>atordoado<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a todos os inimigos por 3 turnos. Durante a duração, se Plant-Form Attack for usada em inimigo afetado, atordoa as habilidades Physical e Chakra dele por 1 turno. Sinergia explícita de dano contínuo e controle condicionado entre as duas habilidades."
     },
     {
       "ability_id": "yuhi-kurenai--plant-form-attack-2",
       "character_variant_id": "yuhi-kurenai",
       "ability_name": "Plant Form Attack",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_lock_damage_and_conditional_stun",
+          "target": "as specified in official description",
+          "evidence": "Kurenai atrapalha um inimigo com seu genjutsu, fazendo com que ele não possa <Defense>reduzir dano<Defense> ou <Defense>se tornar invulnerável<Defense> enquanto <Damage>causa 20 de dano<Damage> a ele por 1 turno. Se esse inimigo estiver afetado por <SkillName>'Cherry Blossom Suffocation'<SkillName>, as habilidades <Classes>Physical e Chakra<Classes> dele serão <Effects>atordoadas<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Impede o alvo de reduzir dano ou ficar invulnerável enquanto causa 20 de dano por 1 turno. Se o alvo estiver sob Cherry Blossom Suffocation, também atordoa habilidades Physical e Chakra por 1 turno. É o payoff do efeito de dano contínuo de Cherry Blossom."
     },
     {
       "ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
@@ -4123,20 +4178,39 @@
       "ability_name": "Demonic Illusion: Tree Binding Death",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "sucedida, então, por 2 turnos, o inimigo <Defense>counterado<Defense> terá as habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Effects> e irá <Improvements>receber o dobro de dano<Improvements> de habilidades <Classes>mental<Classes>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "conditional_counter_stun_and_mental_damage_amplification",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, a primeira habilidade <Classes>physical ou chakra<Classes> usada <Invisible>nela<Invisible> ou em um <Invisible>aliado<Invisible> será <Defense>counterada<Defense>. Se bem-sucedida, então, por 2 turnos, o inimigo <Defense>counterado<Defense> terá as habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Effects> e irá <Improvements>receber o dobro de dano<Improvements> de habilidades <Classes>mental<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, countera a primeira habilidade Physical ou Chakra usada em Kurenai ou em um aliado. Se o counter for bem-sucedido, por 2 turnos o inimigo counterado tem habilidades Physical/Chakra atordoadas e recebe o dobro de dano de habilidades Mental. O efeito cria sinergia com dano mental de aliados, mas somente contra o inimigo efetivamente counterado."
     },
     {
       "ability_id": "yuhi-kurenai--vanishing-illusion-4",
       "character_variant_id": "yuhi-kurenai",
       "ability_name": "Vanishing Illusion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yuhi Kurenai <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yuhi Kurenai por 1 turno."
     },
     {
       "ability_id": "sarutobi-asuma--flying-swallow-1",
@@ -5345,25 +5419,81 @@
       "ability_id": "yondaime-hokage--hiraishin-rasengan-1",
       "character_variant_id": "yondaime-hokage",
       "ability_name": "Hiraishin Rasengan",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_unreflectable_damage_and_delayed_cost_damage_change",
+          "target": "as specified in official description",
+          "evidence": "Yondaime <Damage>causa 40 de dano<Damage> em um inimigo, que <Classes>ignora invulnerabilidade<Classes>, e não pode ser <Classes>counterado<Classes> nem <Classes>refletido<Classes>. No turno seguinte, essa habilidade <Improvements>custará 1 chakra ninjutsu<Improvements> e <Improvements>causará 35 de dano<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano, ignora invulnerabilidade e não pode ser counterado nem refletido. No turno seguinte, a habilidade custa 1 chakra Ninjutsu e causa 35 de dano. A segunda utilização tem custo/dano distintos; não presumir que o segundo uso preserve os atributos do primeiro."
     },
     {
       "ability_id": "yondaime-hokage--space-time-barrier-2",
       "character_variant_id": "yondaime-hokage",
       "ability_name": "Space Time Barrier",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_ally_targeted_non_mental_reflection",
+          "target": "as specified in official description",
+          "evidence": "Usando suas habilidades espaço-temporais, Yondaime Hokage mira em um aliado ou em si mesmo. Por 1 turno, todas as <Classes>novas habilidades não mentais<Classes> usadas nesse aliado serão <Defense>refletidas<Defense> no inimigo. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Yondaime ou um aliado por 1 turno: todas as novas habilidades não mentais usadas nesse personagem são refletidas no inimigo. A habilidade é invisível. É reflexão seletiva por classe; habilidades mentais não são abrangidas."
     },
     {
       "ability_id": "yondaime-hokage--partial-dead-demon-consuming-seal-3",
       "character_variant_id": "yondaime-hokage",
       "ability_name": "Partial Dead Demon Consuming Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_stun_and_threshold_execution_with_self_damage",
+          "target": "as specified in official description",
+          "evidence": "Yondaime sela parte de um inimigo, <Damage>causando 25 de dano affliction<Damage> a ele e <Effects>atordando<Effects> as habilidades <Classes>Physical and Chakra<Classes> dele por 1 turno. Se a vida desse inimigo <Invisible>cair para 10 ou menos<Invisible>, ele será <Effects>morto<Effects>. Yondaime também <Damage>sofrerá 15 de dano affliction<Damage>*.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano affliction e atordoa habilidades Physical/Chakra por 1 turno. Se a vida do alvo cair para 10 ou menos, ele é morto. Yondaime também recebe 15 de dano affliction. A execução depende do limiar de vida e há custo de vida próprio explícito."
     },
     {
       "ability_id": "yondaime-hokage--kunai-defense-4",
       "character_variant_id": "yondaime-hokage",
       "ability_name": "Kunai Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yondaime Hokage <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yondaime Hokage por 1 turno."
     },
     {
       "ability_id": "gaara-rehabilitated--sand-mastery-1",
@@ -8074,25 +8204,81 @@
       "ability_id": "yamato-s--sanctuary-enlightenment-enclosing-palm-1",
       "character_variant_id": "yamato-s",
       "ability_name": "Sanctuary Enlightenment Enclosing Palm",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_defensive_effect_suppression",
+          "target": "as specified in official description",
+          "evidence": "Yamato usa uma técnica antiga que sela o poder de um inimigo, <Damage>causando 30 de dano perfurante<Damage> a ele. Depois disso, esse inimigo irá <Defense>ignorar todos os efeitos defensivos<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e faz o alvo ignorar todos os efeitos defensivos por 1 turno. A descrição não limita o efeito a uma classe de defesa específica; preservar a formulação ampla."
     },
     {
       "ability_id": "yamato-s--four-column-prison-2",
       "character_variant_id": "yamato-s",
       "ability_name": "Four Column Prison",
-      "effects": []
+      "effects": [
+        {
+          "type": "dual_target_mode_stun_defensive_skill_immunity_or_defense_gain",
+          "target": "as specified in official description",
+          "evidence": "Yamato cria uma barreira de madeira ao redor de um inimigo ou aliado. Se usada em um inimigo, ele terá suas skills <Classes>non-mental<Classes> <Effects>atordoadas<Effects> e ficará <Defense>invulnerável<Defense> a habilidades <Classes>defensivas<Classes> por 2 turnos. Se usada em um aliado, ele ganha 40 de <Defense>defesa destrutível<Defense>. Esta habilidade <Classes>ignora invulnerabilidade<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Dois modos: em inimigo, atordoa habilidades não mentais e o torna invulnerável a habilidades defensivas por 2 turnos; em aliado, concede 40 de defesa destrutível. Ignora invulnerabilidade. O modo de alvo altera o efeito e não se deve confundir imunidade a habilidades defensivas com invulnerabilidade geral."
     },
     {
       "ability_id": "yamato-s--wood-clone-3",
       "character_variant_id": "yamato-s",
       "ability_name": "Wood Clone",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_ally_protection_counter_damage_and_defense_gain",
+          "target": "as specified in official description",
+          "evidence": "Yamato protege um aliado ou a si mesmo com um clone de madeira por 1 turno, <Defense>counterando<Defense> a primeira <Classes>habilidade Physical ou Chakra<Classes> usada contra eles. O inimigo <Defense>counterado<Defense> sofrerá <Damage>20 de dano<Damage>* e o aliado protegido ganhará 20 de <Defense>defesa destrutível<Defense>. <Invisible>Esta skill é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege um aliado ou Yamato por 1 turno e countera a primeira habilidade Physical/Chakra usada contra o protegido. O inimigo counterado sofre 20 de dano e o aliado protegido ganha 20 de defesa destrutível. A habilidade é invisível. O texto não especifica se o dano ocorre caso o counter seja impedido por algum efeito externo; vincular ao sucesso do counter."
     },
     {
       "ability_id": "yamato-s--wood-locking-wall-4",
       "character_variant_id": "yamato-s",
       "ability_name": "Wood Locking Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yamato (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yamato (S) por 1 turno."
     },
     {
       "ability_id": "maito-gai-s--gai-nunchaku-style-1",
@@ -27307,9 +27493,25 @@
       "yamashiro-aoba-s--crow-assault-1",
       "yamashiro-aoba-s--crow-convergence-2",
       "yamashiro-aoba-s--chakra-imbued-kunai-3",
-      "yamashiro-aoba-s--crow-smoke-screen-4"
+      "yamashiro-aoba-s--crow-smoke-screen-4",
+      "young-kakashi--white-fang-slash-1",
+      "young-kakashi--amateur-raikiri-2",
+      "young-kakashi--implanted-sharingan-3",
+      "young-kakashi--sword-parry-4",
+      "yuhi-kurenai--cherry-blossom-suffocation-1",
+      "yuhi-kurenai--plant-form-attack-2",
+      "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
+      "yuhi-kurenai--vanishing-illusion-4",
+      "yondaime-hokage--hiraishin-rasengan-1",
+      "yondaime-hokage--space-time-barrier-2",
+      "yondaime-hokage--partial-dead-demon-consuming-seal-3",
+      "yondaime-hokage--kunai-defense-4",
+      "yamato-s--sanctuary-enlightenment-enclosing-palm-1",
+      "yamato-s--four-column-prison-2",
+      "yamato-s--wood-clone-3",
+      "yamato-s--wood-locking-wall-4"
     ],
-    "reviewed_count": 996,
+    "reviewed_count": 1012,
     "reviewed_at": "2026-12-03"
   }
 }
