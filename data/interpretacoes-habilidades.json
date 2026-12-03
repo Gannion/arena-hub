@@ -8315,7 +8315,44 @@
       "ability_id": "dodai-s--rubber-wall-1",
       "character_variant_id": "dodai-s",
       "ability_name": "Rubber Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self and allies",
+          "amount": "10 impenetrable",
+          "evidence": "10 <Defense>pontos de redução de dano impenetrável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Equipe recebe redução por 3 turnos."
+          ]
+        },
+        {
+          "type": "stun_immunity",
+          "target": "self and allies",
+          "amount": "3 turns",
+          "evidence": "ignorarão efeitos atordoantes",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Imunidade a stun por 3 turnos."
+          ]
+        },
+        {
+          "type": "affliction_immunity",
+          "target": "self and allies",
+          "amount": "3 turns",
+          "evidence": "imunes<Effects> a <Damage>dano affliction",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Imunidade a dano affliction por 3 turnos."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Dodai e equipe por 3 turnos com 10 pontos de redução de dano impenetrável, imunidade a stun e imunidade a dano affliction."
     },
     {
       "ability_id": "dodai-s--communication-telepathy-2",
@@ -8323,28 +8360,106 @@
       "ability_name": "Communication Telepathy",
       "effects": [
         {
-          "type": "stun",
+          "type": "piercing_damage",
           "target": "enemy",
-          "evidence": "es atordoantes<Classes> dele <Effects>atordoadas<Effects> por 1 turno. Esta habilidade irá <Effects>atordoar completamente<Effects> um inimigo marcado por <SkillName>'Rubber Ball and Rope'<SkillName>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade irá <Effects>atordoar completamente<Effects> um inimigo",
-          "conditional": false
+          "amount": "20",
+          "evidence": "causando 20 de dano perfurante",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano perfurante."
+          ]
+        },
+        {
+          "type": "stun",
+          "target": "enemy stun skills",
+          "amount": "1 turn",
+          "evidence": "habilidades atordoantes",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Atordoa habilidades atordoantes do alvo por 1 turno."
+          ]
+        },
+        {
+          "type": "conditional_stun",
+          "target": "enemy marked by Rubber Ball and Rope",
+          "amount": "1 turn",
+          "evidence": "atordoar completamente",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Atordoa completamente inimigo marcado por Rubber Ball and Rope."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante, atordoa habilidades atordoantes do alvo por 1 turno e atordoa completamente inimigo marcado por Rubber Ball and Rope."
     },
     {
       "ability_id": "dodai-s--rubber-ball-and-rope-3",
       "character_variant_id": "dodai-s",
       "ability_name": "Rubber Ball and Rope",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "amount": "35",
+          "evidence": "causando 35 de dano",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano direto."
+          ]
+        },
+        {
+          "type": "mark",
+          "target": "enemy",
+          "amount": "4 turns",
+          "evidence": "ficará <Improvements>marcado",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Marca alvo por 4 turnos."
+          ]
+        },
+        {
+          "type": "delayed_invulnerability",
+          "target": "random ally",
+          "amount": "1 turn",
+          "evidence": "um membro aleatório da equipe de Dodai ficará <Defense>invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Após os 4 turnos, um aliado aleatório recebe invulnerabilidade."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano e marca inimigo por 4 turnos. Após isso, um aliado aleatório recebe invulnerabilidade por 1 turno."
     },
     {
       "ability_id": "dodai-s--lava-release-defense-4",
       "character_variant_id": "dodai-s",
       "ability_name": "Lava Release Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Invulnerabilidade própria por 1 turno."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Dodai (S) por 1 turno."
     },
     {
       "ability_id": "akatsuchi-s--high-speed-assault-1",
@@ -8812,33 +8927,146 @@
       "effects": [
         {
           "type": "stun",
-          "target": "enemy",
-          "evidence": "Darui cria diversos feixes e dispara contra seus oponentes, atordoando completamente um inimigo por 1 turno. Em seguida, todos os outros inimigos recebem 15 de dano perfu",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": false
+          "target": "one enemy",
+          "amount": "1 turn",
+          "evidence": "atordoando completamente um inimigo",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Atordoa um inimigo por 1 turno; os demais recebem 15 piercing."
+          ]
+        },
+        {
+          "type": "piercing_damage",
+          "target": "all other enemies",
+          "amount": "15",
+          "evidence": "todos os outros inimigos recebem 15 de dano perfurante",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O dano atinge os demais inimigos, não o alvo atordoado."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa completamente um inimigo por 1 turno e causa 15 de dano perfurante a todos os demais inimigos. Alvo do stun e alvos do dano são distintos."
     },
     {
       "ability_id": "darui-s--electric-water-encampment-wall-2",
       "character_variant_id": "darui-s",
       "ability_name": "Electric Water Encampment Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "mark_trigger",
+          "target": "all enemies",
+          "amount": "1 turn",
+          "evidence": "Darui mira em todos os inimigos por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Inimigo que usar nova habilidade recebe 5 affliction."
+          ]
+        },
+        {
+          "type": "affliction_damage",
+          "target": "enemy using new skill",
+          "amount": "5",
+          "evidence": "receberá 5 de dano affliction",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Gatilho é usar nova habilidade durante a marca."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "marked enemies",
+          "amount": "5",
+          "evidence": "receberão 5 de dano adicional de 'Laser Circus' e 'Black Panther Lightning'",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Bônus no turno seguinte."
+          ]
+        },
+        {
+          "type": "uncounterable",
+          "target": "self",
+          "evidence": "Esta habilidade não pode ser counterada",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A própria habilidade não pode ser counterada."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca todos os inimigos por 1 turno: quem usar nova habilidade recebe 5 affliction. No turno seguinte, alvos afetados recebem +5 dano de Laser Circus e Black Panther Lightning. Não pode ser counterada."
     },
     {
       "ability_id": "darui-s--black-panther-lightning-3",
       "character_variant_id": "darui-s",
       "ability_name": "Black Panther Lightning",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage",
+          "target": "enemy",
+          "amount": "35",
+          "evidence": "causando 35 de dano perfurante",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano perfurante."
+          ]
+        },
+        {
+          "type": "cooldown_increase",
+          "target": "enemy skills",
+          "amount": "2",
+          "evidence": "as habilidades desse inimigo terão 2 de recarga adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Aumenta recarga por 1 turno."
+          ]
+        },
+        {
+          "type": "bypass_invulnerability",
+          "target": "enemy",
+          "evidence": "Esta habilidade ignora invulnerabilidade",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Ignora invulnerabilidade explicitamente."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante, aumenta em 2 a recarga das habilidades do alvo por 1 turno e ignora invulnerabilidade."
     },
     {
       "ability_id": "darui-s--cleaver-sword-defense-4",
       "character_variant_id": "darui-s",
       "ability_name": "Cleaver Sword Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Invulnerabilidade própria por 1 turno."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Darui (S) por 1 turno."
     },
     {
       "ability_id": "omoi-s--crescent-moon-beheading-1",
@@ -12428,14 +12656,52 @@
       "ability_name": "Clay Molds",
       "effects": [
         {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "amount": "5 permanent",
+          "evidence": "Deidara ganha 5 de defesa destrutível permanente",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Defesa destrutível permanente."
+          ]
+        },
+        {
+          "type": "stance_cycle",
+          "target": "self",
+          "amount": "3 turns",
+          "evidence": "ativa 'C2' no primeiro turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "C2, C3 e C4 em turnos sucessivos."
+          ]
+        },
+        {
+          "type": "cooldown_reset",
+          "target": "self",
+          "evidence": "esta habilidade é reiniciada",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Reinicia após a sequência de três turnos."
+          ]
+        },
+        {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "urno, ele ativa 'C3'. No terceiro turno, ele ativa 'C4'. Depois disso, esta habilidade é reiniciada e Deidara ganha 1 chakra aleatório.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self",
+          "amount": "1 random chakra",
+          "evidence": "Deidara ganha 1 chakra aleatório",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Ganho após reinício."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Preparação de três fases: concede 5 de defesa destrutível permanente e ativa C2, C3 e C4 em turnos sucessivos. Depois reinicia e concede 1 chakra aleatório."
     },
     {
       "ability_id": "deidara-s--c3-giant-doll-2",
@@ -12443,38 +12709,158 @@
       "ability_name": "C3 - Giant Doll",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ta habilidade causa 5 de dano adicional. Durante 'C3', esta habilidade causa 10 de dano adicional e atordoa as habilidades ofensivas de um inimigo aleatório. Durante 'C4', esta habilidade atordoa as habilida",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade causa 5 de dano adicional",
-          "conditional": true
+          "type": "piercing_damage",
+          "target": "all enemies",
+          "amount": "15",
+          "evidence": "causa 15 de dano perfurante a todos os inimigos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano base em área."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "all enemies",
+          "amount": "5",
+          "evidence": "Durante 'C2', esta habilidade causa 5 de dano adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Bônus durante C2."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "all enemies",
+          "amount": "10",
+          "evidence": "Durante 'C3', esta habilidade causa 10 de dano adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Bônus durante C3."
+          ]
         },
         {
           "type": "stun",
-          "target": "all_enemies",
-          "evidence": "adicional e atordoa as habilidades ofensivas de um inimigo aleatório. Durante 'C4', esta habilidade atordoa as habilidades ofensivas de todos os inimigos por 1 turno. Requer 'Clay Mold'.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas de um inimigo aleatório",
-          "conditional": true
+          "target": "enemy offensive skills",
+          "amount": "1 turn",
+          "evidence": "atordoa as habilidades ofensivas de todos os inimigos por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Durante C4, controle em área por 1 turno."
+          ]
+        },
+        {
+          "type": "prerequisite",
+          "target": "self",
+          "evidence": "Requer 'Clay Mold'",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Texto usa Clay Mold, enquanto o nome do preparador é Clay Molds."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante em área, com bônus durante C2/C3 e controle ofensivo em C3/C4. Requer Clay Mold; discrepância singular/plural em relação ao nome Clay Molds mantida como ressalva."
     },
     {
       "ability_id": "deidara-s--c2-clay-centipede-3",
       "character_variant_id": "deidara-s",
       "ability_name": "C2 - Clay Centipede",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "amount": "10 / 2 turns",
+          "evidence": "causa 10 de dano a um inimigo por 2 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano por 2 turnos."
+          ]
+        },
+        {
+          "type": "chakra_drain_prevention",
+          "target": "target",
+          "evidence": "Os efeitos de drenagem de chakra do alvo não serão aplicados",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Duração da prevenção não especificada."
+          ]
+        },
+        {
+          "type": "conditional_duration",
+          "target": "self skill",
+          "amount": "3 turns",
+          "evidence": "Se usado durante 'C2', esta habilidade dura 3 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Duração depende da fase."
+          ]
+        },
+        {
+          "type": "conditional_invulnerability",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "Deidara se torna invulnerável a habilidades não mentais por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Durante C3; não equivale a imunidade universal."
+          ]
+        },
+        {
+          "type": "conditional_piercing_damage",
+          "target": "enemy",
+          "amount": "30",
+          "evidence": "causa 30 de dano perfurante",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Durante C4, duração de 1 turno."
+          ]
+        },
+        {
+          "type": "prerequisite",
+          "target": "self",
+          "evidence": "Requer 'Clay Mold'",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Texto usa Clay Mold singular."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Dano ao longo de turnos com duração/dano alterados conforme C2/C3/C4. Previne efeitos de drenagem de chakra ao alvo, mas duração dessa prevenção não está clara. Requer Clay Mold."
     },
     {
       "ability_id": "deidara-s--aerial-retreat-4",
       "character_variant_id": "deidara-s",
       "ability_name": "Aerial Retreat",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Invulnerabilidade própria por 1 turno."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Deidara (S) por 1 turno."
     },
     {
       "ability_id": "true-art-deidara-s--clay-dolls-1",
@@ -20584,9 +20970,21 @@
       "cursed-seal-juugo-s--psychotic-break-1",
       "cursed-seal-juugo-s--chakra-cannons-2",
       "cursed-seal-juugo-s--body-absorption-3",
-      "cursed-seal-juugo-s--juugo-block-4"
+      "cursed-seal-juugo-s--juugo-block-4",
+      "darui-s--laser-circus-1",
+      "darui-s--electric-water-encampment-wall-2",
+      "darui-s--black-panther-lightning-3",
+      "darui-s--cleaver-sword-defense-4",
+      "deidara-s--clay-molds-1",
+      "deidara-s--c3-giant-doll-2",
+      "deidara-s--c2-clay-centipede-3",
+      "deidara-s--aerial-retreat-4",
+      "dodai-s--rubber-wall-1",
+      "dodai-s--communication-telepathy-2",
+      "dodai-s--rubber-ball-and-rope-3",
+      "dodai-s--lava-release-defense-4"
     ],
-    "reviewed_count": 456,
+    "reviewed_count": 468,
     "reviewed_at": "2026-12-03"
   }
 }
