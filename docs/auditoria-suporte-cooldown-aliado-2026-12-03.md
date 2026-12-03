@@ -29,3 +29,6 @@ A suíte de regressão verifica:
 - ressalva temporal e de destinatário específica de cada provedor.
 
 Os pares permanecem candidatos estruturais. A utilidade prática depende de qual cooldown está ativo no momento do efeito, ordem de resolução, limites de uso e possibilidade de acumular ou renovar reduções. Não são recomendações competitivas nem sinergias confirmadas sem teste em partida.
+
+
+**Validação:** workflow GitHub Actions **#371** concluiu com sucesso a regressão dos 820 pares, com distribuição 274 / 273 / 273 e caveats específicos de destinatário e duração.
