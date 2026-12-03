@@ -4619,30 +4619,39 @@
       "ability_name": "Kyuubi Rasengan",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Kyuubi Naruto <Damage>causa 40 de dano<Damage> a um inimigo e <Effects>atordoa<Effects> as habilidades <Classes>Physical and Chakra<Classes> dele por 1 turno. Kyuubi Naruto <Dama",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical and Chakra<Classes> dele por 1 turno",
-          "conditional": false
-        },
-        {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Damage>causa 40 de dano<Damage> a um inimigo e <Effects>atordoa<Effects> as habilidades <Classes>Physical and Chakra<Classes> dele por 1 turno. Kyuubi Naruto <Damage>recebe 10 de dano affliction<Damage>*. Durante <SkillName>'Kyuubi Rage'<SkillName>, es",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage_class_stun_self_affliction_and_mutually_exclusive_mode_damage",
+          "target": "as specified in official description",
+          "evidence": "Kyuubi Naruto <Damage>causa 40 de dano<Damage> a um inimigo e <Effects>atordoa<Effects> as habilidades <Classes>Physical and Chakra<Classes> dele por 1 turno. Kyuubi Naruto <Damage>recebe 10 de dano affliction<Damage>*. Durante <SkillName>'Kyuubi Rage'<SkillName>, esta habilidade <Improvements>causará 50 de dano<Improvements>. Durante <SkillName>'Kyuubi Chakra'<SkillName>, esta habilidade <Improvements>causará 30 de dano<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano e atordoa habilidades Physical e Chakra do alvo por 1 turno; Naruto recebe 10 de dano affliction. Durante Kyuubi Rage, causa 50 dano; durante Kyuubi Chakra, causa 30. Os dois modos são mutuamente exclusivos porque cada um cancela o outro ao ser ativado."
     },
     {
       "ability_id": "kyuubi-naruto--kyuubi-rage-2",
       "character_variant_id": "kyuubi-naruto",
       "ability_name": "Kyuubi Rage",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_offensive_mode_and_rasengan_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Usando o chakra vil do Kyuubi ao seu redor, Kyuubi Naruto <Damage>causa 10 de dano<Damage> a todos os inimigos por 3 turnos. Durante esse tempo, <SkillName>'Kyuubi Rasengan'<SkillName> será <Improvements>melhorado<Improvements>*. Esta habilidade irá <Effects>cancelar<Effects> <SkillName>'Kyuubi Chakra'<SkillName> ao ser usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a todos os inimigos por 3 turnos e aprimora Kyuubi Rasengan para causar 50 dano. Ao ser usada, cancela Kyuubi Chakra. É o modo ofensivo do kit."
     },
     {
       "ability_id": "kyuubi-naruto--kyuubi-chakra-3",
@@ -4650,20 +4659,39 @@
       "ability_name": "Kyuubi Chakra",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Usando inconscientemente o Chakra do Kyuubi, Naruto ganha 10 <Defense>pontos de redução de dano<Defense>* e <Defense>cura 15 de vida<Defe",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage_reduction_healing_over_time_defensive_mode_and_rasengan_downgrade",
+          "target": "as specified in official description",
+          "evidence": "Usando inconscientemente o Chakra do Kyuubi, Naruto ganha 10 <Defense>pontos de redução de dano<Defense>* e <Defense>cura 15 de vida<Defense> a cada turno por 3 turnos. Durante esse tempo, <SkillName>'Kyuubi Rasengan'<SkillName> será <Effects>enfraquecido<Effects>.* Esta habilidade irá <Effects>cancelar<Effects> <SkillName>'Kyuubi Rage'<SkillName> ao ser usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 10 de redução de dano e cura 15 de vida por turno durante 3 turnos; enfraquece Kyuubi Rasengan para 30 dano. Ao ser usada, cancela Kyuubi Rage. É o modo defensivo/de recuperação, mutuamente exclusivo com o modo ofensivo."
     },
     {
       "ability_id": "kyuubi-naruto--chakra-howl-4",
       "character_variant_id": "kyuubi-naruto",
       "ability_name": "Chakra Howl",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Esta habilidade torna Kyuubi Naruto invulnerável por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kyuubi Naruto por 1 turno."
     },
     {
       "ability_id": "cursed-seal-sasuke--corrupt-chidori-1",
@@ -9564,34 +9592,79 @@
       "ability_name": "Lava Quicklime",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "5 de dano. Por 1 turno, Kurotsuchi recebe 50% de redução de dano impenetrável e 'Water Trumpet' irá atordoar habilidades não-mentais por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": "habilidades não-mentais por 1 turno",
-          "conditional": false
+          "type": "damage_unpierceable_damage_reduction_and_named_skill_stun_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Kurotsuchi usa Liberação de Lava para criar cal viva e atacar um inimigo, causando 25 de dano. Por 1 turno, Kurotsuchi recebe 50% de redução de dano impenetrável e 'Water Trumpet' irá atordoar habilidades não-mentais por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano. Por 1 turno, Kurotsuchi recebe 50% de redução de dano impenetrável e Water Trumpet atordoa habilidades não-mentais por 1 turno. É uma preparação defensiva que modifica o controle da habilidade nomeada."
     },
     {
       "ability_id": "kurotsuchi-s--water-trumpet-2",
       "character_variant_id": "kurotsuchi-s",
       "ability_name": "Water Trumpet",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_named_skill_damage_bonus",
+          "target": "as specified in official description",
+          "evidence": "Usando a técnica de Liberação de Água, Kurotsuchi causa 20 de dano perfurante a um inimigo. Por 1 turno, 'Lava Quicklime' causará 5 de dano adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e prepara Lava Quicklime para causar +5 dano por 1 turno. Durante Lava Quicklime, Water Trumpet também atordoa habilidades não-mentais por 1 turno. Sinergia cruzada entre as duas habilidades."
     },
     {
       "ability_id": "kurotsuchi-s--earth-spears-3",
       "character_variant_id": "kurotsuchi-s",
       "ability_name": "Earth Spears",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_defensive_skill_immunity_and_named_skill_damage_taken_increase",
+          "target": "as specified in official description",
+          "evidence": "Kurotsuchi usa Earth Spears, causando 20 de dano a todos os inimigos. Por 1 turno, todos os inimigos afetados por esta habilidade ficarão invulneráveis a habilidades defensivas e receberão 5 de dano adicional da Kurotsuchi.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano a todos os inimigos. Por 1 turno, os alvos ficam invulneráveis a habilidades defensivas e recebem +5 dano das habilidades de Kurotsuchi. Amplifica a pressão do kit e restringe respostas defensivas."
     },
     {
       "ability_id": "kurotsuchi-s--evasiveness-4",
       "character_variant_id": "kurotsuchi-s",
       "ability_name": "Evasiveness",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kurotsuchi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kurotsuchi (S) por 1 turno."
     },
     {
       "ability_id": "ittan-s--battlefield-trenches-1",
@@ -15771,37 +15844,81 @@
       "ability_id": "konan-s--sword-of-paper-1",
       "character_variant_id": "konan-s",
       "ability_name": "Sword of Paper",
-      "effects": [],
-      "conditions": [
+      "effects": [
         {
-          "kind": "target_status",
-          "status": "stunned",
-          "target": "enemy",
-          "evidence": "Esta habilidade <Improvements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes>.",
+          "type": "piercing_damage_threshold_execution_and_stun_bonus",
+          "target": "as specified in official description",
+          "evidence": "Usando uma espada feita de papel, Konan <Damage>causa 25 de dano<Damage> perfurante a um inimigo. Se a vida desse inimigo <Classes>cair para 5 ou menos<Classes>, ele será <Improvements>morto instantaneamente<Improvements>. Esta habilidade <Improvements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes>.",
           "review_status": "manually_reviewed",
-          "confidence": "high"
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
         }
       ],
+      "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Interpretação revisada contra a descrição oficial literal."
+      "review_notes": "Causa 25 de dano perfurante. Se a vida do alvo cair para 5 ou menos, mata instantaneamente. Causa +10 dano se o alvo estiver atordoado. É uma execução por limiar com bônus explícito contra alvos sob stun, sinergizando com aliados que atordoam."
     },
     {
       "ability_id": "konan-s--origami-blanket-2",
       "character_variant_id": "konan-s",
       "ability_name": "Origami Blanket",
-      "effects": []
+      "effects": [
+        {
+          "type": "repeated_damage_offensive_skill_stun_and_defensive_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "Konan cobre um inimigo com papel, <Damage>causando 15 de dano<Damage> a ele por 2 turnos. A cada turno, esse inimigo terá as <Classes>habilidades ofensivas<Classes> dele <Effects>atordoadas<Effects> e ficará <Defense>invulnerável<Defense> a <Classes>habilidades defensivas<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano ao alvo por 2 turnos. A cada turno, atordoa as habilidades ofensivas do alvo e o torna invulnerável a habilidades defensivas. É controle recorrente e impede resposta ofensiva, além de bloquear defesas durante a janela."
     },
     {
       "ability_id": "konan-s--dance-of-the-shikigami-3",
       "character_variant_id": "konan-s",
       "ability_name": "Dance Of The Shikigami",
-      "effects": []
+      "effects": [
+        {
+          "type": "split_target_damage_and_self_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Konan transforma seu corpo em incontáveis folhas de papel e ataca seus inimigos, <Damage>causando 25 de dano<Damage> a um inimigo e <Damage>25 de dano<Damage> a outro inimigo aleatório. Depois disso, Konan ficará invulnerável por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a um inimigo e 25 a outro inimigo aleatório; depois Konan fica invulnerável por 1 turno. Dano dividido entre alvo escolhido e alvo aleatório, seguido de proteção própria."
     },
     {
       "ability_id": "konan-s--onmyoji-dodge-4",
       "character_variant_id": "konan-s",
       "ability_name": "Onmyoji Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Konan (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Konan (S) por 1 turno."
     },
     {
       "ability_id": "animal-path-pein-s--cerberus-hydra-1",
@@ -23928,9 +24045,20 @@
       "kitsuchi-s--granite-fist-1",
       "kitsuchi-s--earth-rising-excavation-jutsu-2",
       "kitsuchi-s--earth-sandwich-jutsu-3",
-      "kitsuchi-s--earth-shelter-4"
+      "kitsuchi-s--earth-shelter-4",
+      "konan-s--origami-blanket-2",
+      "konan-s--dance-of-the-shikigami-3",
+      "konan-s--onmyoji-dodge-4",
+      "kurotsuchi-s--lava-quicklime-1",
+      "kurotsuchi-s--water-trumpet-2",
+      "kurotsuchi-s--earth-spears-3",
+      "kurotsuchi-s--evasiveness-4",
+      "kyuubi-naruto--kyuubi-rasengan-1",
+      "kyuubi-naruto--kyuubi-rage-2",
+      "kyuubi-naruto--kyuubi-chakra-3",
+      "kyuubi-naruto--chakra-howl-4"
     ],
-    "reviewed_count": 708,
+    "reviewed_count": 719,
     "reviewed_at": "2026-12-03"
   }
 }
