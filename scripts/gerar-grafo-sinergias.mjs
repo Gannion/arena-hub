@@ -481,6 +481,37 @@ for (const ability of abilities) {
   }
 }
 
+// White Rage atrasa habilidades ofensivas inimigas; cruzar separadamente com gatilhos reativos, sem chamar atraso de cancelamento.
+const whiteRageId = "sennin-kabuto-s--sage-art-white-rage-3";
+const whiteRage = abilityById.get(whiteRageId);
+const whiteRageEffect = reviewed(whiteRageId).find((effect) =>
+  effect.type === "global_cooldown_increase_paralysis_delayed_skill_and_replacement");
+const delayedSkillConsumers = [
+  ["inuzuka-tsume-s--summon-kuromaru-1", "reactive_damage"],
+  ["maki-s--weighted-net-scroll-3", "invisible_self_damage_reduction_and_reactive_enemy_damage_reduction"],
+  ["orochimaru-s--snake-horde-2", "conditional_effect_application"],
+  ["utakata-s--soap-bubble-1", "conditional_cost_increase"],
+  ["true-art-deidara-s--c2-dragon-2", "reactive_damage"],
+  ["sasori-of-the-red-sand-s--poison-gas-2", "reactive_damage"],
+  ["sasori-of-the-red-sand-s--iron-sand-3", "reactive_damage"],
+  ["deva-path-pein-s--universal-pull-3", "reactive_counter"],
+  ["shinobi-alliance-kakashi-s--lightning-transmission-cable-3", "damage_reduction_reactive_piercing_retaliation_and_stacking_permanent_life_steal"],
+  ["shinobi-alliance-kiba-s--three-headed-wolf-2", "reactive_damage"],
+  ["edo-tensei-fuguki-s--ranged-supression-3", "reactive_stack_application"],
+  ["edo-tensei-hanzo-s--poison-sickle-1", "reactive_damage"]
+];
+for (const [consumerId, effectType] of delayedSkillConsumers) {
+  const consumer = abilityById.get(consumerId);
+  const consumerEffect = reviewed(consumerId).find((effect) => effect.type === effectType);
+  if (consumer && whiteRage && consumerEffect && whiteRageEffect) {
+    add(consumer, whiteRage, "enemy_skill_delay_timing_interaction", consumerEffect, whiteRageEffect,
+      "A consumidora reage ao uso de uma nova habilidade ofensiva; White Rage paralisa os inimigos e atrasa por 1 turno habilidades ofensivas usadas durante sua janela, podendo deslocar o gatilho ou a resolução.",
+      ["Atraso não é cancelamento: a habilidade inimiga ainda pode resolver após 1 turno.",
+       "Validar se o gatilho da consumidora é registrado no uso da habilidade ou apenas na resolução.",
+       "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."]);
+  }
+}
+
 const byConsumer = {};
 for (const item of candidates) {
   byConsumer[item.consumer_character_variant_id] = (byConsumer[item.consumer_character_variant_id] || 0) + 1;
