@@ -531,7 +531,7 @@ function candidateInteractionMatches(profiles) {
       const hasDamagePayoff = /(?:additional damage|dano adicional|caus(?:e|a|ará)\s+\d+\s+(?:de\s+)?dano)/i.test(description);
       const interpretation = interpretationFor(consumerAbility.id);
       const costIncreaseSignal = (interpretation?.effects || []).find((effect) =>
-        effect.type === "cost_increase" && ["self_ability", "self_or_actor"].includes(effect.target)
+        effect.type === "cost_increase" && ["self_ability", "self_abilities", "self_or_actor"].includes(effect.target)
       );
       const possibleCostIncrease = /(?:this ability|essa habilidade).{0,100}(?:costs?|custará|custara|custa).{0,60}(?:additional|more|adicional)/i.test(description);
       const needsResourceSupport = Boolean(costIncreaseSignal) || possibleCostIncrease;
