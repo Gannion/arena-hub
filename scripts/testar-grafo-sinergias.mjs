@@ -151,6 +151,42 @@ const falseDamageAmp = graph.candidates.some((item) =>
   item.relation === "damage_amplification");
 assert.equal(falseDamageAmp, false, "Caso negativo: habilidade de marcação sem dano direto não pode consumir amplificação de dano.");
 assert.ok(graph.summary.relation_counts.damage_amplification < 800, "Escopo de amplificação deve evitar cruzamento indiscriminado com qualquer habilidade que causa dano.");
+const damageAmplificationByProvider = new Map([
+  ["tsuchi-kin--unnerving-bells-3", 206],
+  ["shizune--poison-mist-2", 373],
+  ["hatake-kakashi--summoning-ninja-dogs-2", 127],
+  ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 28]
+]);
+for (const [providerId, expectedCount] of damageAmplificationByProvider) {
+  const pairs = graph.candidates.filter((item) =>
+    item.relation === "damage_amplification" && item.provider_ability_id === providerId);
+  assert.equal(pairs.length, expectedCount, "Contagem revisada de amplificação divergiu: " + providerId);
+  for (const pair of pairs) {
+    const consumer = abilityById.get(pair.consumer_ability_id);
+    const classes = (consumer.effect_type || []).map((value) => String(value).toLowerCase());
+    if (providerId === "tsuchi-kin--unnerving-bells-3") {
+      assert.ok(classes.includes("melee"), "Unnerving Bells só pode cruzar habilidades Melee.");
+    } else if (providerId === "hatake-kakashi--summoning-ninja-dogs-2") {
+      assert.ok(classes.includes("chakra"), "Ninja Dogs só pode cruzar habilidades Chakra.");
+    } else if (providerId === "yuhi-kurenai--demonic-illusion-tree-binding-death-3") {
+      assert.ok(classes.includes("mental"), "Kurenai só pode cruzar habilidades Mental.");
+    } else {
+      assert.ok(classes.some((value) => /physical|chakra|mental/.test(value)),
+        "Poison Mist só pode cruzar componentes não-Affliction.");
+    }
+    const hasAffliction = classes.some((value) => value.includes("affliction"));
+    const hasAmplifiedClass = classes.some((value) =>
+      providerId === "tsuchi-kin--unnerving-bells-3" ? value === "melee" :
+      providerId === "hatake-kakashi--summoning-ninja-dogs-2" ? value === "chakra" :
+      providerId === "yuhi-kurenai--demonic-illusion-tree-binding-death-3" ? value === "mental" :
+      /physical|chakra|mental/.test(value));
+    if (hasAffliction && hasAmplifiedClass &&
+        ["tsuchi-kin--unnerving-bells-3", "shizune--poison-mist-2", "hatake-kakashi--summoning-ninja-dogs-2"].includes(providerId)) {
+      assert.ok(pair.caveats.some((caveat) => /componente Affliction|parcela não-Affliction/i.test(caveat)),
+        "Habilidade híbrida precisa distinguir o componente Affliction do componente amplificado: " + pair.consumer_ability_id);
+    }
+  }
+}
 assert.ok(graph.candidates.every((item) => item.consumer_character_variant_id !== item.provider_character_variant_id), "Nenhuma relação externa pode ser intrakit.");
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "resource_support")) {
