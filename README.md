@@ -58,7 +58,7 @@ A enciclopédia agora exibe sinais táticos candidatos em 11 dimensões, com tre
 
 
 ### Interpretação estrutural das habilidades
-O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 33 habilidades já passaram por revisão manual individual. O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas.
+O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 33 habilidades já passaram por revisão manual individual. O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas. A detecção de referências explícitas entre habilidades foi corrigida e agora encontra referências em 133 variantes (331 ligações habilidade→habilidade no catálogo atual); elas são pistas de sequência interna, não prova de uso conjunto em partida.
 
 
 ### Revisão semântica do elenco completo
