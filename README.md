@@ -49,3 +49,7 @@ O Montador cruza condições e custos das habilidades com efeitos de outros pers
 
 ### Leitura tática das habilidades
 A enciclopédia agora exibe sinais táticos candidatos em 11 dimensões, com trechos das descrições que justificam cada pista. Esses marcadores são heurísticos e exigem revisão; não são sinergias confirmadas. As regras estratégicas curadas continuam separadas em `data/sinergias.json`.
+
+
+### Interpretação estrutural das habilidades
+O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso.
