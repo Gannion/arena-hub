@@ -8,6 +8,7 @@ on:
       - "scripts/coletar-dados-oficiais.mjs"
       - "assets/js/app.js"
       - "data/interpretacoes-habilidades.json"
+      - "data/utilitarios-remocao-efeitos.json"
       - "data/habilidades.json"
       - "data/personagens.json"
       - "data/updates/**"
