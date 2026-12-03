@@ -8,6 +8,7 @@ const appSource = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url
 const errors = [];
 const characterById = new Map(characters.map((item) => [item.id, item]));
 const abilityById = new Map(abilities.map((item) => [item.id, item]));
+const interpretationById = new Map((readJson("../data/interpretacoes-habilidades.json").records || []).map((item) => [item.ability_id, item]));
 const familyIds = new Set([
   "setup_payoff",
   "resource_support",
@@ -53,6 +54,28 @@ for (const rule of synergies.rules || []) {
     else if (rule.provider_match.required_character_variant_id && providerAbility.character_variant_id !== rule.provider_match.required_character_variant_id) {
       errors.push(`Habilidade provedora não pertence à variante definida: ${rule.id}`);
     }
+  }
+  if (rule.provider_match?.required_ability_id) {
+    const providerAbility = abilityById.get(rule.provider_match.required_ability_id);
+    const providerInterpretation = interpretationById.get(rule.provider_match.required_ability_id);
+    const effects = [...(providerInterpretation?.effects || []), ...(providerInterpretation?.conditions || [])];
+    const evidenceBacked = effects.filter((effect) =>
+      effect.review_status === "manually_reviewed" && effect.evidence && providerAbility?.description_raw?.includes(effect.evidence)
+    );
+    const kind = rule.provider_match.kind;
+    const kindSupported = evidenceBacked.some((effect) => {
+      const type = String(effect.type || "").toLowerCase();
+      if (kind === "enemy_stun") return type.includes("stun") && !type.includes("immunity");
+      if (kind === "enemy_damage_taken_amplification") return /damage_taken_increase|damage_amplification|damage_vulnerability/.test(type);
+      if (kind === "enemy_defense_disruption") return /defense_lock|defense_suppression|destroy_defense|bypass_invulnerability/.test(type);
+      if (kind === "enemy_mark") return type.includes("mark");
+      if (kind === "ally_chakra_supply_or_cost_reduction") return /chakra_gain|resource_gain|cost_reduction/.test(type);
+      if (kind === "ally_protection_or_healing") return /damage_reduction|defense|invulnerability|healing|heal|immunity|protection/.test(type);
+      if (kind === "ally_reactive_counter_or_reflect") return /counter|reflect|reactive/.test(type);
+      if (kind === "ally_cooldown_support") return /cooldown_reduction|cooldown_reset|cooldown_suppression/.test(type);
+      return false;
+    });
+    if (!kindSupported) errors.push(`Habilidade provedora sem efeito revisado compatível com o tipo de regra: ${rule.id}`);
   }
   if (!rule.consumer_condition?.description || !rule.provider_match?.description || !rule.notes) {
     errors.push(`Regra sem condição, provedor ou ressalva explicável: ${rule.id}`);
