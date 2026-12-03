@@ -7706,7 +7706,54 @@
       "ability_id": "chiyo-s--white-secret-attack-rampage-1",
       "character_variant_id": "chiyo-s",
       "ability_name": "White Secret Attack Rampage",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "random enemy",
+          "amount": "20",
+          "evidence": "causando 20 de dano a um inimigo aleatório",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Primeiro dano aleatório; o segundo ocorre no turno seguinte em alvo aleatório invisível."
+          ]
+        },
+        {
+          "type": "delayed_damage",
+          "target": "second random enemy",
+          "amount": "20",
+          "evidence": "um segundo inimigo aleatório também irá receber 20 de dano",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Segundo pulso no próximo turno; alvo invisível."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "Sanbou Kyuukai",
+          "amount": "5",
+          "evidence": "O próximo uso de 'Sanbou Kyuukai' irá causar 5 de dano adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Bônus no próximo uso da habilidade nomeada."
+          ]
+        },
+        {
+          "type": "stacking",
+          "target": "self",
+          "evidence": "Essa habilidade acumula",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Acúmulo confirmado, mas limite e comportamento dos stacks não descritos."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Dano em dois momentos contra inimigos aleatórios: 20 no alvo inicial e 20 em um segundo alvo no turno seguinte (invisível). Prepara +5 dano para o próximo Sanbou Kyuukai. A habilidade acumula, sem detalhamento dos stacks."
     },
     {
       "ability_id": "chiyo-s--sanbou-kyuukai-2",
@@ -7714,36 +7761,116 @@
       "ability_name": "Sanbou Kyuukai",
       "effects": [
         {
-          "type": "stun",
+          "type": "piercing_damage",
           "target": "enemy",
-          "evidence": "Essa habilidade causa 20 de dano piercing a um inimigo e atordoa as habilidades physical e chakra dele por 1 turno. Também por 1 turno, esse inimigo irá receber 5 d",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade causa 20 de dano piercing a um inimigo e atordoa as hab",
-          "conditional": true
+          "amount": "20",
+          "evidence": "causa 20 de dano piercing a um inimigo",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano perfurante."
+          ]
         },
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Essa habilidade causa 20 de dano piercing a um inimigo e atordoa as habilidades physical e chakra dele por 1 turno. Também por 1 turno, esse inimigo irá receber 5 de dano adicional de todas as fontes. Essa habilidade ignora invulnerabilida",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "stun",
+          "target": "enemy physical/chakra skills",
+          "amount": "1 turn",
+          "evidence": "atordoa as habilidades physical e chakra dele por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Afeta somente as classes explicitadas."
+          ]
+        },
+        {
+          "type": "damage_taken_increase",
+          "target": "enemy",
+          "amount": "5",
+          "evidence": "esse inimigo irá receber 5 de dano adicional de todas as fontes",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Amplificação de dano recebido por 1 turno."
+          ]
+        },
+        {
+          "type": "bypass_invulnerability",
+          "target": "enemy",
+          "evidence": "Essa habilidade ignora invulnerabilidade",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Ignora invulnerabilidade explicitamente."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante, atordoa habilidades physical/chakra do alvo por 1 turno, aumenta em 5 todo dano recebido por 1 turno e ignora invulnerabilidade. Recebe bônus se preparado por White Secret Attack Rampage."
     },
     {
       "ability_id": "chiyo-s--ally-puppetry-3",
       "character_variant_id": "chiyo-s",
       "ability_name": "Ally Puppetry",
-      "effects": []
+      "effects": [
+        {
+          "type": "counter",
+          "target": "selected ally",
+          "amount": "3 turns",
+          "evidence": "esse aliado irá anular a primeira habilidade physical ou chakra usada contra ele",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Primeira habilidade physical ou chakra anulada a cada turno."
+          ]
+        },
+        {
+          "type": "damage_bonus",
+          "target": "selected ally non-affliction",
+          "amount": "25%",
+          "evidence": "suas habilidades não affliction irão causar 25% a mais de dano",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Bônus pertence ao aliado controlado."
+          ]
+        },
+        {
+          "type": "temporary_replacement",
+          "target": "self",
+          "amount": "2 turns",
+          "evidence": "essa habilidade será substituída",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A habilidade substituta não é identificada."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Suporte a aliado por 3 turnos: anula a primeira habilidade physical/chakra recebida em cada turno e aumenta em 25% o dano das habilidades não affliction do aliado. A habilidade fica substituída nos 2 turnos seguintes; substituta não especificada."
     },
     {
       "ability_id": "chiyo-s--chakra-shield-4",
       "character_variant_id": "chiyo-s",
       "ability_name": "Chakra Shield",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Invulnerabilidade própria por 1 turno."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade à própria Chiyo (S) por 1 turno."
     },
     {
       "ability_id": "chiyo-s--one-s-own-life-reincarnation-5",
@@ -9042,25 +9169,138 @@
       "ability_id": "chojuro-s--hiramekarei-strider-1",
       "character_variant_id": "chojuro-s",
       "ability_name": "Hiramekarei Strider",
-      "effects": []
+      "effects": [
+        {
+          "type": "destroy_defense",
+          "target": "all enemies",
+          "evidence": "destrói toda a defesa destrutível e a redução de dano dos inimigos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Remove defesa destrutível e redução de dano; não cita invulnerabilidade."
+          ]
+        },
+        {
+          "type": "piercing_damage",
+          "target": "all enemies",
+          "amount": "10",
+          "evidence": "causa 10 de dano perfurante",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano perfurante em todos os inimigos."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "this skill",
+          "amount": "10",
+          "evidence": "causará 10 de dano adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Nos próximos 2 turnos, +10 dano."
+          ]
+        },
+        {
+          "type": "target_restriction",
+          "target": "this skill",
+          "amount": "2 turns",
+          "evidence": "usada em um único alvo",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Nos próximos 2 turnos, uso limitado a um alvo."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove defesa destrutível e redução de dano de todos os inimigos e causa 10 de dano perfurante. Nos 2 turnos seguintes, a habilidade causa +10 dano, mas só pode ser usada em um alvo."
     },
     {
       "ability_id": "chojuro-s--hiramekarei-hammer-2",
       "character_variant_id": "chojuro-s",
       "ability_name": "Hiramekarei Hammer",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage",
+          "target": "enemy",
+          "amount": "40",
+          "evidence": "causando 40 de dano piercing",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano perfurante."
+          ]
+        },
+        {
+          "type": "conditional_skill_activation",
+          "target": "enemy",
+          "evidence": "aplicará",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Se o alvo tiver defesa destrutível ou redução de dano, aplica Hiramekarei Strider antes do dano do Hammer."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante. Se o alvo tiver defesa destrutível ou redução de dano, aplica Hiramekarei Strider antes do dano, formando sequência interna condicionada."
     },
     {
       "ability_id": "chojuro-s--hiramekarei-kenjutsu-3",
       "character_variant_id": "chojuro-s",
       "ability_name": "Hiramekarei Kenjutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "counter",
+          "target": "Chojuro",
+          "amount": "1 turn",
+          "evidence": "habilidades não chakra",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Countera habilidades inimigas não chakra usadas em Chojuro."
+          ]
+        },
+        {
+          "type": "permanent_damage_bonus",
+          "target": "countered enemies",
+          "amount": "10",
+          "evidence": "permanentemente",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Inimigos counterados recebem permanentemente +10 dano das habilidades de Chojuro."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno countera habilidades inimigas não chakra usadas em Chojuro. Cada inimigo counterado passa permanentemente a receber +10 dano das habilidades de Chojuro."
     },
     {
       "ability_id": "chojuro-s--hiramekarei-defense-4",
       "character_variant_id": "chojuro-s",
       "ability_name": "Hiramekarei Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Invulnerabilidade própria por 1 turno."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade ao próprio Chojuro (S) por 1 turno."
     },
     {
       "ability_id": "fuuton-naruto-s--fuuton-rasengan-1",
@@ -10442,25 +10682,140 @@
       "ability_id": "cursed-seal-juugo-s--psychotic-break-1",
       "character_variant_id": "cursed-seal-juugo-s",
       "ability_name": "Psychotic Break",
-      "effects": []
+      "effects": [
+        {
+          "type": "life_steal",
+          "target": "enemy to self",
+          "amount": "10 / 3 turns",
+          "evidence": "roubando 10 de vida dele por 3 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Roubo ao longo de 3 turnos; cadência não detalhada."
+          ]
+        },
+        {
+          "type": "conditional_self_improvement",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "as habilidades de Juugo serão melhoradas",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Gatilho: alvo usa nova habilidade ofensiva; custo passa a chakra aleatório por 1 turno."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba vida do alvo por 3 turnos. Se o alvo usar nova habilidade ofensiva nessa janela, as habilidades de Juugo são melhoradas e passam a custar chakra aleatório por 1 turno."
     },
     {
       "ability_id": "cursed-seal-juugo-s--chakra-cannons-2",
       "character_variant_id": "cursed-seal-juugo-s",
       "ability_name": "Chakra Cannons",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "amount": "45",
+          "evidence": "causando 45 de dano a um inimigo",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Dano direto."
+          ]
+        },
+        {
+          "type": "conditional_cost",
+          "target": "self",
+          "amount": "2 random chakra",
+          "evidence": "esta habilidade custará 2 chakras aleatórios",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Custo apenas enquanto melhorada."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 45 de dano. Quando melhorada por Psychotic Break, custa 2 chakras aleatórios."
     },
     {
       "ability_id": "cursed-seal-juugo-s--body-absorption-3",
       "character_variant_id": "cursed-seal-juugo-s",
       "ability_name": "Body Absorption",
-      "effects": []
+      "effects": [
+        {
+          "type": "life_steal",
+          "target": "enemy to self",
+          "amount": "15",
+          "evidence": "roubando 15 de vida",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Roubo de 15 de vida."
+          ]
+        },
+        {
+          "type": "disable_defense_mechanics",
+          "target": "enemy",
+          "amount": "2 turns",
+          "evidence": "não possa reduzir dano ou se tornar invulnerável por 2 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Não afirma remover defesa destrutível existente."
+          ]
+        },
+        {
+          "type": "offensive_effect_immunity",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "ignorará todos os efeitos ofensivos, exceto dano",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Não é invulnerabilidade; dano ainda afeta Juugo."
+          ]
+        },
+        {
+          "type": "conditional_cost",
+          "target": "self",
+          "amount": "1 random chakra",
+          "evidence": "esta habilidade custará 1 chakra aleatório",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Custo apenas enquanto melhorada."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 15 de vida, impede o alvo de reduzir dano ou ficar invulnerável por 2 turnos e protege Juugo de efeitos ofensivos (exceto dano) por 1 turno. Quando melhorada, custa 1 chakra aleatório."
     },
     {
       "ability_id": "cursed-seal-juugo-s--juugo-block-4",
       "character_variant_id": "cursed-seal-juugo-s",
       "ability_name": "Juugo Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "amount": "1 turn",
+          "evidence": "invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Invulnerabilidade própria por 1 turno."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade ao próprio Cursed Seal Juugo (S) por 1 turno."
     },
     {
       "ability_id": "hebi-sasuke-s--chidori-surprise-attack-1",
@@ -20217,9 +20572,21 @@
       "ao-s--stolen-byakugan-1",
       "ao-s--sensing-barrier-2",
       "ao-s--byakugan-seal-3",
-      "ao-s--reactionary-defense-4"
+      "ao-s--reactionary-defense-4",
+      "chiyo-s--white-secret-attack-rampage-1",
+      "chiyo-s--sanbou-kyuukai-2",
+      "chiyo-s--ally-puppetry-3",
+      "chiyo-s--chakra-shield-4",
+      "chojuro-s--hiramekarei-strider-1",
+      "chojuro-s--hiramekarei-hammer-2",
+      "chojuro-s--hiramekarei-kenjutsu-3",
+      "chojuro-s--hiramekarei-defense-4",
+      "cursed-seal-juugo-s--psychotic-break-1",
+      "cursed-seal-juugo-s--chakra-cannons-2",
+      "cursed-seal-juugo-s--body-absorption-3",
+      "cursed-seal-juugo-s--juugo-block-4"
     ],
-    "reviewed_count": 444,
+    "reviewed_count": 456,
     "reviewed_at": "2026-12-03"
   }
 }
