@@ -1555,31 +1555,138 @@
       "ability_id": "demon-brothers--chain-wrap-1",
       "character_variant_id": "demon-brothers",
       "ability_name": "Chain Wrap",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_stun",
+          "target": "enemy",
+          "evidence": "atordoadas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não mentais",
+          "trigger": "Demon Brothers usar nova habilidade ofensiva no alvo durante 3 turnos"
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "scope": "habilidades mentais e affliction"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Chain Shred",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 3 turnos. Se Demon Brothers usar nova habilidade ofensiva nesse alvo, as habilidades não mentais dele são atordoadas por 1 turno. Durante esse tempo, Demon Brothers fica invulnerável a habilidades mentais e affliction; a habilidade vira Chain Shred.",
+      "conditions": []
     },
     {
       "ability_id": "demon-brothers--bladed-gauntlet-2",
       "character_variant_id": "demon-brothers",
       "ability_name": "Bladed Gauntlet",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "permanente"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "alvo afetado por Chain Wrap"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ganha 10 de defesa destrutível permanente e causa 30 de dano; causa 5 de dano adicional se o inimigo estiver afetado por Chain Wrap.",
+      "conditions": []
     },
     {
       "ability_id": "demon-brothers--puddle-illusion-3",
       "character_variant_id": "demon-brothers",
       "ability_name": "Puddle Illusion",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "chakra_gain",
+          "target": "self",
+          "evidence": "Taijutsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Taijutsu chakra"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 20 pontos de defesa destrutível e 1 chakra Taijutsu.",
+      "conditions": []
     },
     {
       "ability_id": "demon-brothers--demon-brothers-vanish-4",
       "character_variant_id": "demon-brothers",
       "ability_name": "Demon Brothers Vanish",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Demon Brothers invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "demon-brothers--chain-shred-5",
       "character_variant_id": "demon-brothers",
       "ability_name": "Chain Shred",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "45 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 45,
+          "damage_type": "piercing",
+          "trigger": "alvo afetado por Chain Wrap"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 45 de dano perfurante a um inimigo afetado por Chain Wrap.",
+      "conditions": []
     },
     {
       "ability_id": "momochi-zabuza--silent-homicide-technique-1",
@@ -1956,31 +2063,137 @@
       "ability_id": "umino-iruka--shuriken-throw-1",
       "character_variant_id": "umino-iruka",
       "ability_name": "Shuriken Throw",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "a cada 30 de vida que Iruka tiver perdido"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e ganha 10 de dano adicional a cada 30 pontos de vida que Iruka perdeu.",
+      "conditions": []
     },
     {
       "ability_id": "umino-iruka--shield-ally-2",
       "character_variant_id": "umino-iruka",
       "ability_name": "Shield Ally",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_immunity",
+          "target": "ally",
+          "evidence": "ignorar todo dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "todo dano"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege um aliado por 1 turno, fazendo-o ignorar todo dano; não há indicação de remoção de efeitos ou bloqueio de habilidades sem dano.",
+      "conditions": []
     },
     {
       "ability_id": "umino-iruka--sealed-bombs-square-formation-3",
       "character_variant_id": "umino-iruka",
       "ability_name": "Sealed Bombs Square Formation",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_amplification",
+          "target": "enemy",
+          "evidence": "75% a mais de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 75,
+          "damage_type": "melee",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "trigger": "alvo usar nova habilidade durante a armadilha"
+        },
+        {
+          "type": "effect_termination",
+          "target": "enemy",
+          "evidence": "encerrada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "alvo usar nova habilidade"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Concealed Attack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, um inimigo recebe 75% a mais de dano de habilidades melee. Se usar nova habilidade, recebe 20 de dano perfurante e a armadilha encerra. Depois de usada, vira Concealed Attack por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "umino-iruka--kunai-parry-4",
       "character_variant_id": "umino-iruka",
       "ability_name": "Kunai Parry",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Iruka invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "umino-iruka--concealed-attack-5",
       "character_variant_id": "umino-iruka",
       "ability_name": "Concealed Attack",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "ally_protection_application",
+          "target": "random_ally",
+          "evidence": "Shield Ally",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Shield Ally"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano a um inimigo e aplica Shield Ally em um aliado aleatório.",
+      "conditions": []
     },
     {
       "ability_id": "akadou-yoroi--chakra-and-life-absorption-1",
@@ -2139,7 +2352,37 @@
       "ability_id": "mitarashi-anko--dual-pin-1",
       "character_variant_id": "mitarashi-anko",
       "ability_name": "Dual Pin",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "5 dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente"
+        },
+        {
+          "type": "conditional_damage_amplification",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "alvo vivo e atingido por outra habilidade de Anko",
+          "scope": "todas as outras habilidades de Anko"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Dragon Fire",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 5 de dano affliction permanente. Enquanto o alvo viver, recebe 5 de dano adicional de todas as outras habilidades de Anko. A habilidade é substituída por Dragon Fire.",
+      "conditions": []
     },
     {
       "ability_id": "mitarashi-anko--twin-snakes-2",
@@ -2147,32 +2390,137 @@
       "ability_name": "Twin Snakes",
       "effects": [
         {
+          "type": "damage",
+          "target": "random_enemy",
+          "evidence": "15 dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades Physical"
+        },
+        {
           "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "efense> a habilidades <Defense>Physical<Defense>. No próximo turno, as habilidades de Anko <Improvements>irão custar 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_abilities",
+          "evidence": "1 chakra aleatório a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "próximo turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction a um inimigo aleatório. Anko fica invulnerável a habilidades Physical por 1 turno; no próximo turno, suas habilidades custam 1 chakra aleatório a menos.",
+      "conditions": []
     },
     {
       "ability_id": "mitarashi-anko--hidden-shadow-snake-hand-3",
       "character_variant_id": "mitarashi-anko",
       "ability_name": "Hidden Shadow Snake Hand",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e 15 de dano affliction; Anko recebe 5 de defesa destrutível permanente.",
+      "conditions": []
     },
     {
       "ability_id": "mitarashi-anko--quick-reflexes-4",
       "character_variant_id": "mitarashi-anko",
       "ability_name": "Quick Reflexes",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Anko invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "mitarashi-anko--dragon-fire-5",
       "character_variant_id": "mitarashi-anko",
       "ability_name": "Dragon Fire",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "2 turnos"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "all_other_enemies",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "2 turnos"
+        },
+        {
+          "type": "conditional_damage_amplification",
+          "target": "enemies",
+          "evidence": "5 de dano affliction adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "durante Dragon Fire",
+          "scope": "outras habilidades Affliction"
+        },
+        {
+          "type": "effect_termination",
+          "target": "all_targets",
+          "evidence": "termina quando Anko morrer",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Anko"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 10 de dano affliction a um inimigo e 5 a todos os demais por 2 turnos. Durante esse período, recebem 5 de dano affliction adicional de outras habilidades Affliction. Termina quando Anko morrer.",
+      "conditions": []
     },
     {
       "ability_id": "shizune--prepared-needle-shot-1",
@@ -10360,11 +10708,26 @@
       "abumi-zaku--airwave-deflection-4",
       "kinuta-dosu--sound-manipulation-2",
       "uchiha-obito--obito-sharingan-3",
+      "demon-brothers--chain-wrap-1",
+      "demon-brothers--bladed-gauntlet-2",
+      "demon-brothers--puddle-illusion-3",
+      "demon-brothers--demon-brothers-vanish-4",
+      "demon-brothers--chain-shred-5",
       "momochi-zabuza--hidden-mist-technique-3",
+      "umino-iruka--shuriken-throw-1",
+      "umino-iruka--shield-ally-2",
+      "umino-iruka--sealed-bombs-square-formation-3",
+      "umino-iruka--kunai-parry-4",
+      "umino-iruka--concealed-attack-5",
       "akadou-yoroi--chakra-and-life-absorption-1",
       "akadou-yoroi--energy-drain-2",
       "akadou-yoroi--draining-assault-3",
       "akadou-yoroi--chakra-block-4",
+      "mitarashi-anko--dual-pin-1",
+      "mitarashi-anko--twin-snakes-2",
+      "mitarashi-anko--hidden-shadow-snake-hand-3",
+      "mitarashi-anko--quick-reflexes-4",
+      "mitarashi-anko--dragon-fire-5",
       "sarutobi-asuma--flying-swallow-1",
       "namikaze-minato--flying-thunder-god-1",
       "namikaze-minato--space-time-kunai-scatter-3",
@@ -10403,7 +10766,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 75,
+    "reviewed_count": 90,
     "reviewed_at": "2026-12-03"
   }
 }
