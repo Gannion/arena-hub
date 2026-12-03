@@ -4,48 +4,9 @@
   "game": "Naruto Arena Classic",
   "records": [
     {
-      "id": "uzumaki-naruto",
-      "base_name": "Uzumaki Naruto",
-      "variant_name": "Uzumaki Naruto",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "haruno-sakura",
-      "base_name": "Haruno Sakura",
-      "variant_name": "Haruno Sakura",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uchiha-sasuke",
-      "base_name": "Uchiha Sasuke",
-      "variant_name": "Uchiha Sasuke",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "inuzuka-kiba",
-      "base_name": "Inuzuka Kiba",
-      "variant_name": "Inuzuka Kiba",
+      "id": "abumi-zaku",
+      "base_name": "Abumi Zaku",
+      "variant_name": "Abumi Zaku",
       "variant_code": null,
       "village": null,
       "status": "confirmed",
@@ -69,1088 +30,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "hyuuga-hinata",
-      "base_name": "Hyuuga Hinata",
-      "variant_name": "Hyuuga Hinata",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "nara-shikamaru",
-      "base_name": "Nara Shikamaru",
-      "variant_name": "Nara Shikamaru",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "akimichi-chouji",
-      "base_name": "Akimichi Chouji",
-      "variant_name": "Akimichi Chouji",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yamanaka-ino",
-      "base_name": "Yamanaka Ino",
-      "variant_name": "Yamanaka Ino",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tenten",
-      "base_name": "Tenten",
-      "variant_name": "Tenten",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hyuuga-neji",
-      "base_name": "Hyuuga Neji",
-      "variant_name": "Hyuuga Neji",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "rock-lee",
-      "base_name": "Rock Lee",
-      "variant_name": "Rock Lee",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "gaara-of-the-desert",
-      "base_name": "Gaara of the Desert",
-      "variant_name": "Gaara of the Desert",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kankuro",
-      "base_name": "Kankuro",
-      "variant_name": "Kankuro",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "temari",
-      "base_name": "Temari",
-      "variant_name": "Temari",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tsuchi-kin",
-      "base_name": "Tsuchi Kin",
-      "variant_name": "Tsuchi Kin",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "abumi-zaku",
-      "base_name": "Abumi Zaku",
-      "variant_name": "Abumi Zaku",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kinuta-dosu",
-      "base_name": "Kinuta Dosu",
-      "variant_name": "Kinuta Dosu",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "haku",
-      "base_name": "Haku",
-      "variant_name": "Haku",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "young-kakashi",
-      "base_name": "Young Kakashi",
-      "variant_name": "Young Kakashi",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uchiha-obito",
-      "base_name": "Uchiha Obito",
-      "variant_name": "Uchiha Obito",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "nohara-rin",
-      "base_name": "Nohara Rin",
-      "variant_name": "Nohara Rin",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hyuuga-hanabi",
-      "base_name": "Hyuuga Hanabi",
-      "variant_name": "Hyuuga Hanabi",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "demon-brothers",
-      "base_name": "Demon Brothers",
-      "variant_name": "Demon Brothers",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "momochi-zabuza",
-      "base_name": "Momochi Zabuza",
-      "variant_name": "Momochi Zabuza",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "oboro",
-      "base_name": "Oboro",
-      "variant_name": "Oboro",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shigure",
-      "base_name": "Shigure",
-      "variant_name": "Shigure",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shiore-orochimaru",
-      "base_name": "Shiore Orochimaru",
-      "variant_name": "Shiore Orochimaru",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "jiroubou",
-      "base_name": "Jiroubou",
-      "variant_name": "Jiroubou",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kidoumaru",
-      "base_name": "Kidoumaru",
-      "variant_name": "Kidoumaru",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sakon",
-      "base_name": "Sakon",
-      "variant_name": "Sakon",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tayuya",
-      "base_name": "Tayuya",
-      "variant_name": "Tayuya",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kimimaro",
-      "base_name": "Kimimaro",
-      "variant_name": "Kimimaro",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "touji-mizuki",
-      "base_name": "Touji Mizuki",
-      "variant_name": "Touji Mizuki",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "umino-iruka",
-      "base_name": "Umino Iruka",
-      "variant_name": "Umino Iruka",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "akadou-yoroi",
-      "base_name": "Akadou Yoroi",
-      "variant_name": "Akadou Yoroi",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tsurugi-misumi",
-      "base_name": "Tsurugi Misumi",
-      "variant_name": "Tsurugi Misumi",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "mitarashi-anko",
-      "base_name": "Mitarashi Anko",
-      "variant_name": "Mitarashi Anko",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shizune",
-      "base_name": "Shizune",
-      "variant_name": "Shizune",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yakushi-kabuto",
-      "base_name": "Yakushi Kabuto",
-      "variant_name": "Yakushi Kabuto",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hatake-kakashi",
-      "base_name": "Hatake Kakashi",
-      "variant_name": "Hatake Kakashi",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yuhi-kurenai",
-      "base_name": "Yuhi Kurenai",
-      "variant_name": "Yuhi Kurenai",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sarutobi-asuma",
-      "base_name": "Sarutobi Asuma",
-      "variant_name": "Sarutobi Asuma",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "maito-gai",
-      "base_name": "Maito Gai",
-      "variant_name": "Maito Gai",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "namikaze-minato",
-      "base_name": "Namikaze Minato",
-      "variant_name": "Namikaze Minato",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uzumaki-kushina",
-      "base_name": "Uzumaki Kushina",
-      "variant_name": "Uzumaki Kushina",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "gekko-hayate",
-      "base_name": "Gekko Hayate",
-      "variant_name": "Gekko Hayate",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "baki",
-      "base_name": "Baki",
-      "variant_name": "Baki",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "orochimaru",
-      "base_name": "Orochimaru",
-      "variant_name": "Orochimaru",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "jiraiya",
-      "base_name": "Jiraiya",
-      "variant_name": "Jiraiya",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tsunade",
-      "base_name": "Tsunade",
-      "variant_name": "Tsunade",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sandaime-hokage",
-      "base_name": "Sandaime Hokage",
-      "variant_name": "Sandaime Hokage",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shodai-hokage",
-      "base_name": "Shodai Hokage",
-      "variant_name": "Shodai Hokage",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "nidaime-hokage",
-      "base_name": "Nidaime Hokage",
-      "variant_name": "Nidaime Hokage",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yondaime-hokage",
-      "base_name": "Yondaime Hokage",
-      "variant_name": "Yondaime Hokage",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "gaara-rehabilitated",
-      "base_name": "Gaara Rehabilitated",
-      "variant_name": "Gaara Rehabilitated",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "drunken-lee",
-      "base_name": "Drunken Lee",
-      "variant_name": "Drunken Lee",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "cursed-seal-mizuki",
-      "base_name": "Cursed Seal Mizuki",
-      "variant_name": "Cursed Seal Mizuki",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kyuubi-naruto",
-      "base_name": "Kyuubi Naruto",
-      "variant_name": "Kyuubi Naruto",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "cursed-seal-sasuke",
-      "base_name": "Cursed Seal Sasuke",
-      "variant_name": "Cursed Seal Sasuke",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shukaku-gaara",
-      "base_name": "Shukaku Gaara",
-      "variant_name": "Shukaku Gaara",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hoshigaki-kisame",
-      "base_name": "Hoshigaki Kisame",
-      "variant_name": "Hoshigaki Kisame",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uchiha-itachi",
-      "base_name": "Uchiha Itachi",
-      "variant_name": "Uchiha Itachi",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uzumaki-naruto-s",
-      "base_name": "Uzumaki Naruto",
-      "variant_name": "Uzumaki Naruto (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "haruno-sakura-s",
-      "base_name": "Haruno Sakura",
-      "variant_name": "Haruno Sakura (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sai-s",
-      "base_name": "Sai",
-      "variant_name": "Sai (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "inuzuka-kiba-s",
-      "base_name": "Inuzuka Kiba",
-      "variant_name": "Inuzuka Kiba (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
       "id": "aburame-shino-s",
       "base_name": "Aburame Shino",
       "variant_name": "Aburame Shino (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hyuuga-hinata-s",
-      "base_name": "Hyuuga Hinata",
-      "variant_name": "Hyuuga Hinata (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "nara-shikamaru-s",
-      "base_name": "Nara Shikamaru",
-      "variant_name": "Nara Shikamaru (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "akimichi-chouji-s",
-      "base_name": "Akimichi Chouji",
-      "variant_name": "Akimichi Chouji (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yamanaka-ino-s",
-      "base_name": "Yamanaka Ino",
-      "variant_name": "Yamanaka Ino (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tenten-s",
-      "base_name": "Tenten",
-      "variant_name": "Tenten (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hyuuga-neji-s",
-      "base_name": "Hyuuga Neji",
-      "variant_name": "Hyuuga Neji (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "rock-lee-s",
-      "base_name": "Rock Lee",
-      "variant_name": "Rock Lee (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sarutobi-konohamaru-s",
-      "base_name": "Sarutobi Konohamaru",
-      "variant_name": "Sarutobi Konohamaru (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hatake-kakashi-s",
-      "base_name": "Hatake Kakashi",
-      "variant_name": "Hatake Kakashi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yamato-s",
-      "base_name": "Yamato",
-      "variant_name": "Yamato (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "maito-gai-s",
-      "base_name": "Maito Gai",
-      "variant_name": "Maito Gai (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sarutobi-asuma-s",
-      "base_name": "Sarutobi Asuma",
-      "variant_name": "Sarutobi Asuma (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yamashiro-aoba-s",
-      "base_name": "Yamashiro Aoba",
-      "variant_name": "Yamashiro Aoba (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "izumo-and-kotetsu-s",
-      "base_name": "Izumo and Kotetsu",
-      "variant_name": "Izumo and Kotetsu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "inuzuka-tsume-s",
-      "base_name": "Inuzuka Tsume",
-      "variant_name": "Inuzuka Tsume (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yamanaka-inoichi-s",
-      "base_name": "Yamanaka Inoichi",
-      "variant_name": "Yamanaka Inoichi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "morino-ibiki-s",
-      "base_name": "Morino Ibiki",
-      "variant_name": "Morino Ibiki (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "akimichi-chouza-s",
-      "base_name": "Akimichi Chouza",
-      "variant_name": "Akimichi Chouza (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hyuuga-hiashi-s",
-      "base_name": "Hyuuga Hiashi",
-      "variant_name": "Hyuuga Hiashi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "nara-shikaku-s",
-      "base_name": "Nara Shikaku",
-      "variant_name": "Nara Shikaku (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shizune-s",
-      "base_name": "Shizune",
-      "variant_name": "Shizune (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -1174,114 +56,10 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "yamanaka-fu-s",
-      "base_name": "Yamanaka Fu",
-      "variant_name": "Yamanaka Fu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shimura-danzo-s",
-      "base_name": "Shimura Danzo",
-      "variant_name": "Shimura Danzo (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "chiyo-s",
-      "base_name": "Chiyo",
-      "variant_name": "Chiyo (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kankuro-s",
-      "base_name": "Kankuro",
-      "variant_name": "Kankuro (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kazekage-gaara-s",
-      "base_name": "Kazekage Gaara",
-      "variant_name": "Kazekage Gaara (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "temari-s",
-      "base_name": "Temari",
-      "variant_name": "Temari (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "maki-s",
-      "base_name": "Maki",
-      "variant_name": "Maki (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uzuki-yugao",
-      "base_name": "Uzuki Yugao",
-      "variant_name": "Uzuki Yugao",
+      "id": "akadou-yoroi",
+      "base_name": "Akadou Yoroi",
+      "variant_name": "Akadou Yoroi",
       "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "dodai-s",
-      "base_name": "Dodai",
-      "variant_name": "Dodai (S)",
-      "variant_code": "S",
       "village": null,
       "status": "confirmed",
       "evidence": "proven",
@@ -1304,438 +82,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "kurotsuchi-s",
-      "base_name": "Kurotsuchi",
-      "variant_name": "Kurotsuchi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "ittan-s",
-      "base_name": "Ittan",
-      "variant_name": "Ittan (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kitsuchi-s",
-      "base_name": "Kitsuchi",
-      "variant_name": "Kitsuchi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "nii-yugito-s",
-      "base_name": "Nii Yugito",
-      "variant_name": "Nii Yugito (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "killer-bee-s",
-      "base_name": "Killer Bee",
-      "variant_name": "Killer Bee (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hachibi-bee-s",
-      "base_name": "Hachibi Bee",
-      "variant_name": "Hachibi Bee (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "darui-s",
-      "base_name": "Darui",
-      "variant_name": "Darui (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "omoi-s",
-      "base_name": "Omoi",
-      "variant_name": "Omoi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shee-s",
-      "base_name": "Shee",
-      "variant_name": "Shee (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "atsui-s",
-      "base_name": "Atsui",
-      "variant_name": "Atsui (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "ao-s",
-      "base_name": "Ao",
-      "variant_name": "Ao (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "chojuro-s",
-      "base_name": "Chojuro",
-      "variant_name": "Chojuro (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "fuuton-naruto-s",
-      "base_name": "Fuuton Naruto",
-      "variant_name": "Fuuton Naruto (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "four-tail-kyuubi-naruto-s",
-      "base_name": "Four Tail Kyuubi Naruto",
-      "variant_name": "Four Tail Kyuubi Naruto (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "jiraiya-s",
-      "base_name": "Jiraiya",
-      "variant_name": "Jiraiya (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sennin-jiraiya-s",
-      "base_name": "Sennin Jiraiya",
-      "variant_name": "Sennin Jiraiya (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "fukasaku-and-shima-s",
-      "base_name": "Fukasaku and Shima",
-      "variant_name": "Fukasaku and Shima (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sennin-naruto-s",
-      "base_name": "Sennin Naruto",
-      "variant_name": "Sennin Naruto (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "orochimaru-s",
-      "base_name": "Orochimaru",
-      "variant_name": "Orochimaru (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yakushi-kabuto-s",
-      "base_name": "Yakushi Kabuto",
-      "variant_name": "Yakushi Kabuto (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uchiha-sasuke-s",
-      "base_name": "Uchiha Sasuke",
-      "variant_name": "Uchiha Sasuke (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hozuki-suigetsu-s",
-      "base_name": "Hozuki Suigetsu",
-      "variant_name": "Hozuki Suigetsu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "karin-s",
-      "base_name": "Karin",
-      "variant_name": "Karin (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "juugo-s",
-      "base_name": "Juugo",
-      "variant_name": "Juugo (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "cursed-seal-juugo-s",
-      "base_name": "Cursed Seal Juugo",
-      "variant_name": "Cursed Seal Juugo (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hebi-sasuke-s",
-      "base_name": "Hebi Sasuke",
-      "variant_name": "Hebi Sasuke (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "mangekyou-sasuke-s",
-      "base_name": "Mangekyou Sasuke",
-      "variant_name": "Mangekyou Sasuke (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "susanoo-sasuke-s",
-      "base_name": "Susanoo Sasuke",
-      "variant_name": "Susanoo Sasuke (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "raikage-s",
-      "base_name": "Raikage",
-      "variant_name": "Raikage (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "mizukage-s",
-      "base_name": "Mizukage",
-      "variant_name": "Mizukage (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tsuchikage-s",
-      "base_name": "Tsuchikage",
-      "variant_name": "Tsuchikage (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tsunade-s",
-      "base_name": "Tsunade",
-      "variant_name": "Tsunade (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "mifune-s",
-      "base_name": "Mifune",
-      "variant_name": "Mifune (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "senju-hashirama",
-      "base_name": "Senju Hashirama",
-      "variant_name": "Senju Hashirama",
+      "id": "akimichi-chouji",
+      "base_name": "Akimichi Chouji",
+      "variant_name": "Akimichi Chouji",
       "variant_code": null,
       "village": null,
       "status": "confirmed",
@@ -1746,22 +95,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "uchiha-madara",
-      "base_name": "Uchiha Madara",
-      "variant_name": "Uchiha Madara",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uchiha-shisui-s",
-      "base_name": "Uchiha Shisui",
-      "variant_name": "Uchiha Shisui (S)",
+      "id": "akimichi-chouji-s",
+      "base_name": "Akimichi Chouji",
+      "variant_name": "Akimichi Chouji (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -1772,243 +108,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "utakata-s",
-      "base_name": "Utakata",
-      "variant_name": "Utakata (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "karatachi-yagura",
-      "base_name": "Karatachi Yagura",
-      "variant_name": "Karatachi Yagura",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "guren-s",
-      "base_name": "Guren",
-      "variant_name": "Guren (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "deidara-s",
-      "base_name": "Deidara",
-      "variant_name": "Deidara (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "true-art-deidara-s",
-      "base_name": "True Art Deidara",
-      "variant_name": "True Art Deidara (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hiruko-sasori-s",
-      "base_name": "Hiruko Sasori",
-      "variant_name": "Hiruko Sasori (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kisame-body-double-s",
-      "base_name": "Kisame Body Double",
-      "variant_name": "Kisame Body Double (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "itachi-body-double-s",
-      "base_name": "Itachi Body Double",
-      "variant_name": "Itachi Body Double (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "sasori-of-the-red-sand-s",
-      "base_name": "Sasori of the Red Sand",
-      "variant_name": "Sasori of the Red Sand (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "true-form-sasori",
-      "base_name": "True Form Sasori",
-      "variant_name": "True Form Sasori",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hidan-s",
-      "base_name": "Hidan",
-      "variant_name": "Hidan (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "kakuzu-s",
-      "base_name": "Kakuzu",
-      "variant_name": "Kakuzu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "hoshigaki-kisame-s",
-      "base_name": "Hoshigaki Kisame",
-      "variant_name": "Hoshigaki Kisame (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "samehada-fusion-kisame-s",
-      "base_name": "Samehada Fusion Kisame",
-      "variant_name": "Samehada Fusion Kisame (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "uchiha-itachi-s",
-      "base_name": "Uchiha Itachi",
-      "variant_name": "Uchiha Itachi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "susanoo-itachi-s",
-      "base_name": "Susanoo Itachi",
-      "variant_name": "Susanoo Itachi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "yahiko-s",
-      "base_name": "Yahiko",
-      "variant_name": "Yahiko (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "nagato-s",
-      "base_name": "Nagato",
-      "variant_name": "Nagato (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "konan-s",
-      "base_name": "Konan",
-      "variant_name": "Konan (S)",
+      "id": "akimichi-chouza-s",
+      "base_name": "Akimichi Chouza",
+      "variant_name": "Akimichi Chouza (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2032,9 +134,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "female-animal-path-pein-s",
-      "base_name": "Female Animal Path Pein",
-      "variant_name": "Female Animal Path Pein (S)",
+      "id": "ao-s",
+      "base_name": "Ao",
+      "variant_name": "Ao (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2058,9 +160,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "human-path-pein-s",
-      "base_name": "Human Path Pein",
-      "variant_name": "Human Path Pein (S)",
+      "id": "atsui-s",
+      "base_name": "Atsui",
+      "variant_name": "Atsui (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2071,9 +173,22 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "preta-path-pein-s",
-      "base_name": "Preta Path Pein",
-      "variant_name": "Preta Path Pein (S)",
+      "id": "baki",
+      "base_name": "Baki",
+      "variant_name": "Baki",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "chiyo-s",
+      "base_name": "Chiyo",
+      "variant_name": "Chiyo (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2084,10 +199,88 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "naraka-path-pein-s",
-      "base_name": "Naraka Path Pein",
-      "variant_name": "Naraka Path Pein (S)",
+      "id": "chojuro-s",
+      "base_name": "Chojuro",
+      "variant_name": "Chojuro (S)",
       "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "cursed-seal-juugo-s",
+      "base_name": "Cursed Seal Juugo",
+      "variant_name": "Cursed Seal Juugo (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "cursed-seal-mizuki",
+      "base_name": "Cursed Seal Mizuki",
+      "variant_name": "Cursed Seal Mizuki",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "cursed-seal-sasuke",
+      "base_name": "Cursed Seal Sasuke",
+      "variant_name": "Cursed Seal Sasuke",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "darui-s",
+      "base_name": "Darui",
+      "variant_name": "Darui (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "deidara-s",
+      "base_name": "Deidara",
+      "variant_name": "Deidara (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "demon-brothers",
+      "base_name": "Demon Brothers",
+      "variant_name": "Demon Brothers",
+      "variant_code": null,
       "village": null,
       "status": "confirmed",
       "evidence": "proven",
@@ -2110,9 +303,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "zetsu-s",
-      "base_name": "Zetsu",
-      "variant_name": "Zetsu (S)",
+      "id": "dodai-s",
+      "base_name": "Dodai",
+      "variant_name": "Dodai (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2123,387 +316,10 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "white-zetsu-s",
-      "base_name": "White Zetsu",
-      "variant_name": "White Zetsu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "masked-man",
-      "base_name": "Masked Man",
-      "variant_name": "Masked Man",
+      "id": "drunken-lee",
+      "base_name": "Drunken Lee",
+      "variant_name": "Drunken Lee",
       "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "tobi-s",
-      "base_name": "Tobi",
-      "variant_name": "Tobi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "konan-of-the-rain-s",
-      "base_name": "Konan of the Rain",
-      "variant_name": "Konan of the Rain (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-naruto-s",
-      "base_name": "Shinobi Alliance Naruto",
-      "variant_name": "Shinobi Alliance Naruto (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-sakura-s",
-      "base_name": "Shinobi Alliance Sakura",
-      "variant_name": "Shinobi Alliance Sakura (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-sai-s",
-      "base_name": "Shinobi Alliance Sai",
-      "variant_name": "Shinobi Alliance Sai (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-kakashi-s",
-      "base_name": "Shinobi Alliance Kakashi",
-      "variant_name": "Shinobi Alliance Kakashi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-shikamaru-s",
-      "base_name": "Shinobi Alliance Shikamaru",
-      "variant_name": "Shinobi Alliance Shikamaru (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-chouji-s",
-      "base_name": "Shinobi Alliance Chouji",
-      "variant_name": "Shinobi Alliance Chouji (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-ino-s",
-      "base_name": "Shinobi Alliance Ino",
-      "variant_name": "Shinobi Alliance Ino (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-shino-s",
-      "base_name": "Shinobi Alliance Shino",
-      "variant_name": "Shinobi Alliance Shino (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-hinata-s",
-      "base_name": "Shinobi Alliance Hinata",
-      "variant_name": "Shinobi Alliance Hinata (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-kiba-s",
-      "base_name": "Shinobi Alliance Kiba",
-      "variant_name": "Shinobi Alliance Kiba (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-tenten-s",
-      "base_name": "Shinobi Alliance Tenten",
-      "variant_name": "Shinobi Alliance Tenten (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-lee-s",
-      "base_name": "Shinobi Alliance Lee",
-      "variant_name": "Shinobi Alliance Lee (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-neji-s",
-      "base_name": "Shinobi Alliance Neji",
-      "variant_name": "Shinobi Alliance Neji (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-gaara-s",
-      "base_name": "Shinobi Alliance Gaara",
-      "variant_name": "Shinobi Alliance Gaara (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-temari-s",
-      "base_name": "Shinobi Alliance Temari",
-      "variant_name": "Shinobi Alliance Temari (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-kankuro-s",
-      "base_name": "Shinobi Alliance Kankuro",
-      "variant_name": "Shinobi Alliance Kankuro (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-bee-s",
-      "base_name": "Shinobi Alliance Bee",
-      "variant_name": "Shinobi Alliance Bee (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-tsunade-s",
-      "base_name": "Shinobi Alliance Tsunade",
-      "variant_name": "Shinobi Alliance Tsunade (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "shinobi-alliance-mei-s",
-      "base_name": "Shinobi Alliance Mei",
-      "variant_name": "Shinobi Alliance Mei (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-pakura-s",
-      "base_name": "Edo Tensei Pakura",
-      "variant_name": "Edo Tensei Pakura (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-chukichi-s",
-      "base_name": "Edo Tensei Chukichi",
-      "variant_name": "Edo Tensei Chukichi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-haku-s",
-      "base_name": "Edo Tensei Haku",
-      "variant_name": "Edo Tensei Haku (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-zabuza-s",
-      "base_name": "Edo Tensei Zabuza",
-      "variant_name": "Edo Tensei Zabuza (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-mangetsu-s",
-      "base_name": "Edo Tensei Mangetsu",
-      "variant_name": "Edo Tensei Mangetsu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-jinpachi-s",
-      "base_name": "Edo Tensei Jinpachi",
-      "variant_name": "Edo Tensei Jinpachi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-jinin-s",
-      "base_name": "Edo Tensei Jinin",
-      "variant_name": "Edo Tensei Jinin (S)",
-      "variant_code": "S",
       "village": null,
       "status": "confirmed",
       "evidence": "proven",
@@ -2516,32 +332,6 @@
       "id": "edo-tensei-ameyuri-s",
       "base_name": "Edo Tensei Ameyuri",
       "variant_name": "Edo Tensei Ameyuri (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-fuguki-s",
-      "base_name": "Edo Tensei Fuguki",
-      "variant_name": "Edo Tensei Fuguki (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-kuriarare-s",
-      "base_name": "Edo Tensei Kuriarare",
-      "variant_name": "Edo Tensei Kuriarare (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2565,35 +355,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "edo-tensei-hanzo-s",
-      "base_name": "Edo Tensei Hanzo",
-      "variant_name": "Edo Tensei Hanzo (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-kinkaku-s",
-      "base_name": "Edo Tensei Kinkaku",
-      "variant_name": "Edo Tensei Kinkaku (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-ginkaku-s",
-      "base_name": "Edo Tensei Ginkaku",
-      "variant_name": "Edo Tensei Ginkaku (S)",
+      "id": "edo-tensei-chukichi-s",
+      "base_name": "Edo Tensei Chukichi",
+      "variant_name": "Edo Tensei Chukichi (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2617,243 +381,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "edo-tensei-sasori-s",
-      "base_name": "Edo Tensei Sasori",
-      "variant_name": "Edo Tensei Sasori (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-kakuzu-s",
-      "base_name": "Edo Tensei Kakuzu",
-      "variant_name": "Edo Tensei Kakuzu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-nagato-s",
-      "base_name": "Edo Tensei Nagato",
-      "variant_name": "Edo Tensei Nagato (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-itachi-s",
-      "base_name": "Edo Tensei Itachi",
-      "variant_name": "Edo Tensei Itachi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "et-susanoo-itachi-s",
-      "base_name": "ET Susanoo Itachi",
-      "variant_name": "ET Susanoo Itachi (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "et-sandaime-raikage-s",
-      "base_name": "ET Sandaime Raikage",
-      "variant_name": "ET Sandaime Raikage (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-muu-s",
-      "base_name": "Edo Tensei Muu",
-      "variant_name": "Edo Tensei Muu (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-rasa-s",
-      "base_name": "Edo Tensei Rasa",
-      "variant_name": "Edo Tensei Rasa (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "et-nidaime-mizukage-s",
-      "base_name": "ET Nidaime Mizukage",
-      "variant_name": "ET Nidaime Mizukage (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-yota-s",
-      "base_name": "Edo Tensei Yota",
-      "variant_name": "Edo Tensei Yota (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-jiroubou-s",
-      "base_name": "Edo Tensei Jiroubou",
-      "variant_name": "Edo Tensei Jiroubou (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-kidoumaru-s",
-      "base_name": "Edo Tensei Kidoumaru",
-      "variant_name": "Edo Tensei Kidoumaru (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-tayuya-s",
-      "base_name": "Edo Tensei Tayuya",
-      "variant_name": "Edo Tensei Tayuya (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-sakon-s",
-      "base_name": "Edo Tensei Sakon",
-      "variant_name": "Edo Tensei Sakon (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-kimimaro-s",
-      "base_name": "Edo Tensei Kimimaro",
-      "variant_name": "Edo Tensei Kimimaro (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "white-snake-kabuto-s",
-      "base_name": "White Snake Kabuto",
-      "variant_name": "White Snake Kabuto (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-yugito-s",
-      "base_name": "Edo Tensei Yugito",
-      "variant_name": "Edo Tensei Yugito (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-yagura-s",
-      "base_name": "Edo Tensei Yagura",
-      "variant_name": "Edo Tensei Yagura (S)",
-      "variant_code": "S",
-      "village": null,
-      "status": "confirmed",
-      "evidence": "proven",
-      "sources": [
-        "official-selection-catalog-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00"
-    },
-    {
-      "id": "edo-tensei-roshi-s",
-      "base_name": "Edo Tensei Roshi",
-      "variant_name": "Edo Tensei Roshi (S)",
+      "id": "edo-tensei-fuguki-s",
+      "base_name": "Edo Tensei Fuguki",
+      "variant_name": "Edo Tensei Fuguki (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2877,9 +407,1868 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
+      "id": "edo-tensei-ginkaku-s",
+      "base_name": "Edo Tensei Ginkaku",
+      "variant_name": "Edo Tensei Ginkaku (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-haku-s",
+      "base_name": "Edo Tensei Haku",
+      "variant_name": "Edo Tensei Haku (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-hanzo-s",
+      "base_name": "Edo Tensei Hanzo",
+      "variant_name": "Edo Tensei Hanzo (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-itachi-s",
+      "base_name": "Edo Tensei Itachi",
+      "variant_name": "Edo Tensei Itachi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-jinin-s",
+      "base_name": "Edo Tensei Jinin",
+      "variant_name": "Edo Tensei Jinin (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-jinpachi-s",
+      "base_name": "Edo Tensei Jinpachi",
+      "variant_name": "Edo Tensei Jinpachi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-jiroubou-s",
+      "base_name": "Edo Tensei Jiroubou",
+      "variant_name": "Edo Tensei Jiroubou (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-kakuzu-s",
+      "base_name": "Edo Tensei Kakuzu",
+      "variant_name": "Edo Tensei Kakuzu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-kidoumaru-s",
+      "base_name": "Edo Tensei Kidoumaru",
+      "variant_name": "Edo Tensei Kidoumaru (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-kimimaro-s",
+      "base_name": "Edo Tensei Kimimaro",
+      "variant_name": "Edo Tensei Kimimaro (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-kinkaku-s",
+      "base_name": "Edo Tensei Kinkaku",
+      "variant_name": "Edo Tensei Kinkaku (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-kuriarare-s",
+      "base_name": "Edo Tensei Kuriarare",
+      "variant_name": "Edo Tensei Kuriarare (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-mangetsu-s",
+      "base_name": "Edo Tensei Mangetsu",
+      "variant_name": "Edo Tensei Mangetsu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-muu-s",
+      "base_name": "Edo Tensei Muu",
+      "variant_name": "Edo Tensei Muu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-nagato-s",
+      "base_name": "Edo Tensei Nagato",
+      "variant_name": "Edo Tensei Nagato (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-pakura-s",
+      "base_name": "Edo Tensei Pakura",
+      "variant_name": "Edo Tensei Pakura (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-rasa-s",
+      "base_name": "Edo Tensei Rasa",
+      "variant_name": "Edo Tensei Rasa (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-roshi-s",
+      "base_name": "Edo Tensei Roshi",
+      "variant_name": "Edo Tensei Roshi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-sakon-s",
+      "base_name": "Edo Tensei Sakon",
+      "variant_name": "Edo Tensei Sakon (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-sasori-s",
+      "base_name": "Edo Tensei Sasori",
+      "variant_name": "Edo Tensei Sasori (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-tayuya-s",
+      "base_name": "Edo Tensei Tayuya",
+      "variant_name": "Edo Tensei Tayuya (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-yagura-s",
+      "base_name": "Edo Tensei Yagura",
+      "variant_name": "Edo Tensei Yagura (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-yota-s",
+      "base_name": "Edo Tensei Yota",
+      "variant_name": "Edo Tensei Yota (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-yugito-s",
+      "base_name": "Edo Tensei Yugito",
+      "variant_name": "Edo Tensei Yugito (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "edo-tensei-zabuza-s",
+      "base_name": "Edo Tensei Zabuza",
+      "variant_name": "Edo Tensei Zabuza (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "et-nidaime-mizukage-s",
+      "base_name": "ET Nidaime Mizukage",
+      "variant_name": "ET Nidaime Mizukage (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "et-sandaime-raikage-s",
+      "base_name": "ET Sandaime Raikage",
+      "variant_name": "ET Sandaime Raikage (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "et-susanoo-itachi-s",
+      "base_name": "ET Susanoo Itachi",
+      "variant_name": "ET Susanoo Itachi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "female-animal-path-pein-s",
+      "base_name": "Female Animal Path Pein",
+      "variant_name": "Female Animal Path Pein (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "four-tail-kyuubi-naruto-s",
+      "base_name": "Four Tail Kyuubi Naruto",
+      "variant_name": "Four Tail Kyuubi Naruto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "fukasaku-and-shima-s",
+      "base_name": "Fukasaku and Shima",
+      "variant_name": "Fukasaku and Shima (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "fuuton-naruto-s",
+      "base_name": "Fuuton Naruto",
+      "variant_name": "Fuuton Naruto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "gaara-of-the-desert",
+      "base_name": "Gaara of the Desert",
+      "variant_name": "Gaara of the Desert",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "gaara-rehabilitated",
+      "base_name": "Gaara Rehabilitated",
+      "variant_name": "Gaara Rehabilitated",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "gekko-hayate",
+      "base_name": "Gekko Hayate",
+      "variant_name": "Gekko Hayate",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "guren-s",
+      "base_name": "Guren",
+      "variant_name": "Guren (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hachibi-bee-s",
+      "base_name": "Hachibi Bee",
+      "variant_name": "Hachibi Bee (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "haku",
+      "base_name": "Haku",
+      "variant_name": "Haku",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hanzo-of-the-salamander-s",
+      "base_name": "Hanzo of the Salamander",
+      "variant_name": "Hanzo of the Salamander (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "haruno-sakura",
+      "base_name": "Haruno Sakura",
+      "variant_name": "Haruno Sakura",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "haruno-sakura-s",
+      "base_name": "Haruno Sakura",
+      "variant_name": "Haruno Sakura (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hatake-kakashi",
+      "base_name": "Hatake Kakashi",
+      "variant_name": "Hatake Kakashi",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hatake-kakashi-s",
+      "base_name": "Hatake Kakashi",
+      "variant_name": "Hatake Kakashi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hebi-sasuke-s",
+      "base_name": "Hebi Sasuke",
+      "variant_name": "Hebi Sasuke (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hidan-s",
+      "base_name": "Hidan",
+      "variant_name": "Hidan (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hiruko-sasori-s",
+      "base_name": "Hiruko Sasori",
+      "variant_name": "Hiruko Sasori (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hoshigaki-kisame",
+      "base_name": "Hoshigaki Kisame",
+      "variant_name": "Hoshigaki Kisame",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hoshigaki-kisame-s",
+      "base_name": "Hoshigaki Kisame",
+      "variant_name": "Hoshigaki Kisame (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hozuki-suigetsu-s",
+      "base_name": "Hozuki Suigetsu",
+      "variant_name": "Hozuki Suigetsu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "human-path-pein-s",
+      "base_name": "Human Path Pein",
+      "variant_name": "Human Path Pein (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hyuuga-hanabi",
+      "base_name": "Hyuuga Hanabi",
+      "variant_name": "Hyuuga Hanabi",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hyuuga-hiashi-s",
+      "base_name": "Hyuuga Hiashi",
+      "variant_name": "Hyuuga Hiashi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hyuuga-hinata",
+      "base_name": "Hyuuga Hinata",
+      "variant_name": "Hyuuga Hinata",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hyuuga-hinata-s",
+      "base_name": "Hyuuga Hinata",
+      "variant_name": "Hyuuga Hinata (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hyuuga-neji",
+      "base_name": "Hyuuga Neji",
+      "variant_name": "Hyuuga Neji",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "hyuuga-neji-s",
+      "base_name": "Hyuuga Neji",
+      "variant_name": "Hyuuga Neji (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "inuzuka-kiba",
+      "base_name": "Inuzuka Kiba",
+      "variant_name": "Inuzuka Kiba",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "inuzuka-kiba-s",
+      "base_name": "Inuzuka Kiba",
+      "variant_name": "Inuzuka Kiba (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "inuzuka-tsume-s",
+      "base_name": "Inuzuka Tsume",
+      "variant_name": "Inuzuka Tsume (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "itachi-body-double-s",
+      "base_name": "Itachi Body Double",
+      "variant_name": "Itachi Body Double (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "ittan-s",
+      "base_name": "Ittan",
+      "variant_name": "Ittan (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "izumo-and-kotetsu-s",
+      "base_name": "Izumo and Kotetsu",
+      "variant_name": "Izumo and Kotetsu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "jiraiya",
+      "base_name": "Jiraiya",
+      "variant_name": "Jiraiya",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "jiraiya-s",
+      "base_name": "Jiraiya",
+      "variant_name": "Jiraiya (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "jiroubou",
+      "base_name": "Jiroubou",
+      "variant_name": "Jiroubou",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "juugo-s",
+      "base_name": "Juugo",
+      "variant_name": "Juugo (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kakuzu-s",
+      "base_name": "Kakuzu",
+      "variant_name": "Kakuzu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kankuro",
+      "base_name": "Kankuro",
+      "variant_name": "Kankuro",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kankuro-s",
+      "base_name": "Kankuro",
+      "variant_name": "Kankuro (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "karatachi-yagura",
+      "base_name": "Karatachi Yagura",
+      "variant_name": "Karatachi Yagura",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "karin-s",
+      "base_name": "Karin",
+      "variant_name": "Karin (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kazekage-gaara-s",
+      "base_name": "Kazekage Gaara",
+      "variant_name": "Kazekage Gaara (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kidoumaru",
+      "base_name": "Kidoumaru",
+      "variant_name": "Kidoumaru",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "killer-bee-s",
+      "base_name": "Killer Bee",
+      "variant_name": "Killer Bee (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kimimaro",
+      "base_name": "Kimimaro",
+      "variant_name": "Kimimaro",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kinuta-dosu",
+      "base_name": "Kinuta Dosu",
+      "variant_name": "Kinuta Dosu",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kisame-body-double-s",
+      "base_name": "Kisame Body Double",
+      "variant_name": "Kisame Body Double (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kitsuchi-s",
+      "base_name": "Kitsuchi",
+      "variant_name": "Kitsuchi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "konan-s",
+      "base_name": "Konan",
+      "variant_name": "Konan (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "konan-of-the-rain-s",
+      "base_name": "Konan of the Rain",
+      "variant_name": "Konan of the Rain (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kurotsuchi-s",
+      "base_name": "Kurotsuchi",
+      "variant_name": "Kurotsuchi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "kyuubi-naruto",
+      "base_name": "Kyuubi Naruto",
+      "variant_name": "Kyuubi Naruto",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "maito-gai",
+      "base_name": "Maito Gai",
+      "variant_name": "Maito Gai",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "maito-gai-s",
+      "base_name": "Maito Gai",
+      "variant_name": "Maito Gai (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "maki-s",
+      "base_name": "Maki",
+      "variant_name": "Maki (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "mangekyou-sasuke-s",
+      "base_name": "Mangekyou Sasuke",
+      "variant_name": "Mangekyou Sasuke (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "masked-man",
+      "base_name": "Masked Man",
+      "variant_name": "Masked Man",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "mifune-s",
+      "base_name": "Mifune",
+      "variant_name": "Mifune (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "mitarashi-anko",
+      "base_name": "Mitarashi Anko",
+      "variant_name": "Mitarashi Anko",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "mizukage-s",
+      "base_name": "Mizukage",
+      "variant_name": "Mizukage (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "momochi-zabuza",
+      "base_name": "Momochi Zabuza",
+      "variant_name": "Momochi Zabuza",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "morino-ibiki-s",
+      "base_name": "Morino Ibiki",
+      "variant_name": "Morino Ibiki (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "nagato-s",
+      "base_name": "Nagato",
+      "variant_name": "Nagato (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "namikaze-minato",
+      "base_name": "Namikaze Minato",
+      "variant_name": "Namikaze Minato",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "nara-shikaku-s",
+      "base_name": "Nara Shikaku",
+      "variant_name": "Nara Shikaku (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "nara-shikamaru",
+      "base_name": "Nara Shikamaru",
+      "variant_name": "Nara Shikamaru",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "nara-shikamaru-s",
+      "base_name": "Nara Shikamaru",
+      "variant_name": "Nara Shikamaru (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "naraka-path-pein-s",
+      "base_name": "Naraka Path Pein",
+      "variant_name": "Naraka Path Pein (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "nidaime-hokage",
+      "base_name": "Nidaime Hokage",
+      "variant_name": "Nidaime Hokage",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "nii-yugito-s",
+      "base_name": "Nii Yugito",
+      "variant_name": "Nii Yugito (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "nohara-rin",
+      "base_name": "Nohara Rin",
+      "variant_name": "Nohara Rin",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "oboro",
+      "base_name": "Oboro",
+      "variant_name": "Oboro",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "omoi-s",
+      "base_name": "Omoi",
+      "variant_name": "Omoi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "orochimaru",
+      "base_name": "Orochimaru",
+      "variant_name": "Orochimaru",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "orochimaru-s",
+      "base_name": "Orochimaru",
+      "variant_name": "Orochimaru (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "preta-path-pein-s",
+      "base_name": "Preta Path Pein",
+      "variant_name": "Preta Path Pein (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "raikage-s",
+      "base_name": "Raikage",
+      "variant_name": "Raikage (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "rock-lee",
+      "base_name": "Rock Lee",
+      "variant_name": "Rock Lee",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "rock-lee-s",
+      "base_name": "Rock Lee",
+      "variant_name": "Rock Lee (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "roshi",
+      "base_name": "Roshi",
+      "variant_name": "Roshi",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "reported",
+      "sources": [
+        "user-confirmed-official-pool-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sai-s",
+      "base_name": "Sai",
+      "variant_name": "Sai (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sakon",
+      "base_name": "Sakon",
+      "variant_name": "Sakon",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "samehada-fusion-kisame-s",
+      "base_name": "Samehada Fusion Kisame",
+      "variant_name": "Samehada Fusion Kisame (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sandaime-hokage",
+      "base_name": "Sandaime Hokage",
+      "variant_name": "Sandaime Hokage",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sarutobi-asuma",
+      "base_name": "Sarutobi Asuma",
+      "variant_name": "Sarutobi Asuma",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sarutobi-asuma-s",
+      "base_name": "Sarutobi Asuma",
+      "variant_name": "Sarutobi Asuma (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sarutobi-konohamaru-s",
+      "base_name": "Sarutobi Konohamaru",
+      "variant_name": "Sarutobi Konohamaru (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sasori-of-the-red-sand-s",
+      "base_name": "Sasori of the Red Sand",
+      "variant_name": "Sasori of the Red Sand (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "senju-hashirama",
+      "base_name": "Senju Hashirama",
+      "variant_name": "Senju Hashirama",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sennin-jiraiya-s",
+      "base_name": "Sennin Jiraiya",
+      "variant_name": "Sennin Jiraiya (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
       "id": "sennin-kabuto-s",
       "base_name": "Sennin Kabuto",
       "variant_name": "Sennin Kabuto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "sennin-naruto-s",
+      "base_name": "Sennin Naruto",
+      "variant_name": "Sennin Naruto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shee-s",
+      "base_name": "Shee",
+      "variant_name": "Shee (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shigure",
+      "base_name": "Shigure",
+      "variant_name": "Shigure",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shimura-danzo-s",
+      "base_name": "Shimura Danzo",
+      "variant_name": "Shimura Danzo (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-bee-s",
+      "base_name": "Shinobi Alliance Bee",
+      "variant_name": "Shinobi Alliance Bee (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-chouji-s",
+      "base_name": "Shinobi Alliance Chouji",
+      "variant_name": "Shinobi Alliance Chouji (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-gaara-s",
+      "base_name": "Shinobi Alliance Gaara",
+      "variant_name": "Shinobi Alliance Gaara (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-hinata-s",
+      "base_name": "Shinobi Alliance Hinata",
+      "variant_name": "Shinobi Alliance Hinata (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-ino-s",
+      "base_name": "Shinobi Alliance Ino",
+      "variant_name": "Shinobi Alliance Ino (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-kakashi-s",
+      "base_name": "Shinobi Alliance Kakashi",
+      "variant_name": "Shinobi Alliance Kakashi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-kankuro-s",
+      "base_name": "Shinobi Alliance Kankuro",
+      "variant_name": "Shinobi Alliance Kankuro (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-kiba-s",
+      "base_name": "Shinobi Alliance Kiba",
+      "variant_name": "Shinobi Alliance Kiba (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-lee-s",
+      "base_name": "Shinobi Alliance Lee",
+      "variant_name": "Shinobi Alliance Lee (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-mei-s",
+      "base_name": "Shinobi Alliance Mei",
+      "variant_name": "Shinobi Alliance Mei (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-naruto-s",
+      "base_name": "Shinobi Alliance Naruto",
+      "variant_name": "Shinobi Alliance Naruto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-neji-s",
+      "base_name": "Shinobi Alliance Neji",
+      "variant_name": "Shinobi Alliance Neji (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-sai-s",
+      "base_name": "Shinobi Alliance Sai",
+      "variant_name": "Shinobi Alliance Sai (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-sakura-s",
+      "base_name": "Shinobi Alliance Sakura",
+      "variant_name": "Shinobi Alliance Sakura (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-shikamaru-s",
+      "base_name": "Shinobi Alliance Shikamaru",
+      "variant_name": "Shinobi Alliance Shikamaru (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-shino-s",
+      "base_name": "Shinobi Alliance Shino",
+      "variant_name": "Shinobi Alliance Shino (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-temari-s",
+      "base_name": "Shinobi Alliance Temari",
+      "variant_name": "Shinobi Alliance Temari (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-tenten-s",
+      "base_name": "Shinobi Alliance Tenten",
+      "variant_name": "Shinobi Alliance Tenten (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shinobi-alliance-tsunade-s",
+      "base_name": "Shinobi Alliance Tsunade",
+      "variant_name": "Shinobi Alliance Tsunade (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2903,9 +2292,9 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "young-kushina",
-      "base_name": "Young Kushina",
-      "variant_name": "Young Kushina",
+      "id": "shiore-orochimaru",
+      "base_name": "Shiore Orochimaru",
+      "variant_name": "Shiore Orochimaru",
       "variant_code": null,
       "village": null,
       "status": "confirmed",
@@ -2916,9 +2305,22 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "young-yahiko-s",
-      "base_name": "Young Yahiko",
-      "variant_name": "Young Yahiko (S)",
+      "id": "shizune",
+      "base_name": "Shizune",
+      "variant_name": "Shizune",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shizune-s",
+      "base_name": "Shizune",
+      "variant_name": "Shizune (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
@@ -2929,10 +2331,569 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "young-nagato-s",
-      "base_name": "Young Nagato",
-      "variant_name": "Young Nagato (S)",
+      "id": "shodai-hokage",
+      "base_name": "Shodai Hokage",
+      "variant_name": "Shodai Hokage",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "shukaku-gaara",
+      "base_name": "Shukaku Gaara",
+      "variant_name": "Shukaku Gaara",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "susanoo-itachi-s",
+      "base_name": "Susanoo Itachi",
+      "variant_name": "Susanoo Itachi (S)",
       "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "susanoo-sasuke-s",
+      "base_name": "Susanoo Sasuke",
+      "variant_name": "Susanoo Sasuke (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tayuya",
+      "base_name": "Tayuya",
+      "variant_name": "Tayuya",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "temari",
+      "base_name": "Temari",
+      "variant_name": "Temari",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "temari-s",
+      "base_name": "Temari",
+      "variant_name": "Temari (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tenten",
+      "base_name": "Tenten",
+      "variant_name": "Tenten",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tenten-s",
+      "base_name": "Tenten",
+      "variant_name": "Tenten (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tobi-s",
+      "base_name": "Tobi",
+      "variant_name": "Tobi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "touji-mizuki",
+      "base_name": "Touji Mizuki",
+      "variant_name": "Touji Mizuki",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "true-art-deidara-s",
+      "base_name": "True Art Deidara",
+      "variant_name": "True Art Deidara (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "true-form-sasori",
+      "base_name": "True Form Sasori",
+      "variant_name": "True Form Sasori",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tsuchi-kin",
+      "base_name": "Tsuchi Kin",
+      "variant_name": "Tsuchi Kin",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tsuchikage-s",
+      "base_name": "Tsuchikage",
+      "variant_name": "Tsuchikage (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tsunade",
+      "base_name": "Tsunade",
+      "variant_name": "Tsunade",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tsunade-s",
+      "base_name": "Tsunade",
+      "variant_name": "Tsunade (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "tsurugi-misumi",
+      "base_name": "Tsurugi Misumi",
+      "variant_name": "Tsurugi Misumi",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uchiha-itachi",
+      "base_name": "Uchiha Itachi",
+      "variant_name": "Uchiha Itachi",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uchiha-itachi-s",
+      "base_name": "Uchiha Itachi",
+      "variant_name": "Uchiha Itachi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uchiha-madara",
+      "base_name": "Uchiha Madara",
+      "variant_name": "Uchiha Madara",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uchiha-obito",
+      "base_name": "Uchiha Obito",
+      "variant_name": "Uchiha Obito",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uchiha-sasuke",
+      "base_name": "Uchiha Sasuke",
+      "variant_name": "Uchiha Sasuke",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uchiha-sasuke-s",
+      "base_name": "Uchiha Sasuke",
+      "variant_name": "Uchiha Sasuke (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uchiha-shisui-s",
+      "base_name": "Uchiha Shisui",
+      "variant_name": "Uchiha Shisui (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "umino-iruka",
+      "base_name": "Umino Iruka",
+      "variant_name": "Umino Iruka",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "utakata-s",
+      "base_name": "Utakata",
+      "variant_name": "Utakata (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uzuki-yugao",
+      "base_name": "Uzuki Yugao",
+      "variant_name": "Uzuki Yugao",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uzumaki-kushina",
+      "base_name": "Uzumaki Kushina",
+      "variant_name": "Uzumaki Kushina",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uzumaki-naruto",
+      "base_name": "Uzumaki Naruto",
+      "variant_name": "Uzumaki Naruto",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "uzumaki-naruto-s",
+      "base_name": "Uzumaki Naruto",
+      "variant_name": "Uzumaki Naruto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "white-snake-kabuto-s",
+      "base_name": "White Snake Kabuto",
+      "variant_name": "White Snake Kabuto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "white-zetsu-s",
+      "base_name": "White Zetsu",
+      "variant_name": "White Zetsu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yahiko-s",
+      "base_name": "Yahiko",
+      "variant_name": "Yahiko (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yakushi-kabuto",
+      "base_name": "Yakushi Kabuto",
+      "variant_name": "Yakushi Kabuto",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yakushi-kabuto-s",
+      "base_name": "Yakushi Kabuto",
+      "variant_name": "Yakushi Kabuto (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yamanaka-fu-s",
+      "base_name": "Yamanaka Fu",
+      "variant_name": "Yamanaka Fu (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yamanaka-ino",
+      "base_name": "Yamanaka Ino",
+      "variant_name": "Yamanaka Ino",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yamanaka-ino-s",
+      "base_name": "Yamanaka Ino",
+      "variant_name": "Yamanaka Ino (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yamanaka-inoichi-s",
+      "base_name": "Yamanaka Inoichi",
+      "variant_name": "Yamanaka Inoichi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yamashiro-aoba-s",
+      "base_name": "Yamashiro Aoba",
+      "variant_name": "Yamashiro Aoba (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yamato-s",
+      "base_name": "Yamato",
+      "variant_name": "Yamato (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yondaime-hokage",
+      "base_name": "Yondaime Hokage",
+      "variant_name": "Yondaime Hokage",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "young-kakashi",
+      "base_name": "Young Kakashi",
+      "variant_name": "Young Kakashi",
+      "variant_code": null,
       "village": null,
       "status": "confirmed",
       "evidence": "proven",
@@ -2955,9 +2916,61 @@
       "last_verified_at": "2026-12-03T09:46:00-03:00"
     },
     {
-      "id": "hanzo-of-the-salamander-s",
-      "base_name": "Hanzo of the Salamander",
-      "variant_name": "Hanzo of the Salamander (S)",
+      "id": "young-kushina",
+      "base_name": "Young Kushina",
+      "variant_name": "Young Kushina",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "young-nagato-s",
+      "base_name": "Young Nagato",
+      "variant_name": "Young Nagato (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "young-yahiko-s",
+      "base_name": "Young Yahiko",
+      "variant_name": "Young Yahiko (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "yuhi-kurenai",
+      "base_name": "Yuhi Kurenai",
+      "variant_name": "Yuhi Kurenai",
+      "variant_code": null,
+      "village": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-selection-catalog-2026-12-03"
+      ],
+      "last_verified_at": "2026-12-03T09:46:00-03:00"
+    },
+    {
+      "id": "zetsu-s",
+      "base_name": "Zetsu",
+      "variant_name": "Zetsu (S)",
       "variant_code": "S",
       "village": null,
       "status": "confirmed",
