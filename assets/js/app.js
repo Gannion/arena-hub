@@ -947,6 +947,7 @@ const graphRelationLabels = {
   cooldown_support: "Suporte de cooldown",
   enemy_cooldown_setup: "Preparação por cooldown inimigo",
   enemy_skill_interference: "Interferência em habilidade inimiga",
+  enemy_skill_delay_timing_interaction: "Atraso de habilidade inimiga e janela reativa",
   enemy_followup_lockout_conflict: "Conflito de invulnerabilidade no follow-up",
   enemy_ability_removal_followup: "Follow-up após remoção de efeitos aliados",
   global_healing_suppression_conflict: "Conflito com supressão global de cura",
@@ -968,6 +969,7 @@ const GRAPH_CONFLICT_RELATIONS = new Set([
   "defense_window_followup_conflict",
   "enemy_skill_interference",
   "enemy_named_skill_termination_interference",
+  "enemy_skill_delay_timing_interaction",
   "enemy_followup_lockout_conflict",
   "global_healing_suppression_conflict",
   "global_destructible_defense_suppression_conflict"
