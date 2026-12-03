@@ -600,6 +600,25 @@ assert.equal(stunSetupCandidates.some((item) =>
   item.consumer_ability_id === "tayuya--doki-ghosts-2" ||
   item.consumer_ability_id === "izumo-and-kotetsu-s--mace-crush-1"), false,
   "Payoffs com sequência nomeada do próprio kit não devem ser pareados como sinergia externa.");
+const amplificationCandidates = graph.candidates.filter((item) => item.relation === "damage_amplification");
+const hasAmplification = (consumerId, providerId) => amplificationCandidates.some((item) =>
+  item.consumer_ability_id === consumerId && item.provider_ability_id === providerId);
+assert.ok(hasAmplification("uchiha-itachi--tsukuyomi-3", "yuhi-kurenai--demonic-illusion-tree-binding-death-3"),
+  "Kurenai deve amplificar dano Mental, classe indicada no último marcador de classe do efeito composto.");
+assert.equal(hasAmplification("uzumaki-naruto--rasengan-2", "yuhi-kurenai--demonic-illusion-tree-binding-death-3"), false,
+  "Kurenai não deve amplificar Rasengan: o efeito amplifica habilidades Mental, não Physical/Chakra counteradas.");
+assert.ok(hasAmplification("uzumaki-naruto--rasengan-2", "hatake-kakashi--summoning-ninja-dogs-2"),
+  "Ninja Dogs deve amplificar dano Chakra.");
+assert.equal(hasAmplification("uchiha-itachi--tsukuyomi-3", "hatake-kakashi--summoning-ninja-dogs-2"), false,
+  "Ninja Dogs não deve amplificar dano Mental: seu escopo é Chakra.");
+assert.equal(hasAmplification("jiraiya--great-fireball-technique-1", "shizune--poison-mist-2"), false,
+  "Poison Mist não deve amplificar habilidade puramente Affliction quando o texto limita o bônus a não-Affliction.");
+assert.ok(hasAmplification("maito-gai-s--asakuujaku-5", "shizune--poison-mist-2"),
+  "Habilidade com classe Physical e componente Affliction pode corresponder ao ramo não-Affliction; confirmar componente efetivamente amplificado.");
+assert.ok(hasAmplification("uzumaki-naruto--uzumaki-naruto-combo-1", "tsuchi-kin--unnerving-bells-3"),
+  "Unnerving Bells deve amplificar habilidades Melee.");
+assert.equal(hasAmplification("abumi-zaku--extreme-air-cutter-3", "tsuchi-kin--unnerving-bells-3"), false,
+  "Unnerving Bells não deve amplificar habilidade Ranged sem classe Melee.");
 const protectionWindowCandidates = graph.candidates.filter((item) => item.relation === "protection_window");
 assert.ok(protectionWindowCandidates.length < 300,
   "A família de custo próprio deve ser restringida a suporte de cura compatível, não a qualquer defesa/efeito protetor.");
