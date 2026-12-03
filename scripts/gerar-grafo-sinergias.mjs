@@ -182,10 +182,22 @@ for (const consumer of abilities) {
            "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
            "Classificado como conflito condicional, não como proibição absoluta de atacar."]);
       } else if (defenseWindowEligible) {
+        const defenseWindowCaveats = [
+          "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
+          "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        ];
+        const conditionalDefenseWindow = /se usado.{0,120}após|se esse inimigo.{0,120}usar uma nova habilidade ofensiva|if used.{0,120}after|if the enemy.{0,120}uses a new offensive skill/i.test(providerText);
+        if (conditionalDefenseWindow) {
+          const namedSequenceSkills = [...providerText.matchAll(/<SkillName>(.*?)<SkillName>/gi)]
+            .map((match) => match[1].replace(/['"]/g, "").trim());
+          defenseWindowCaveats.push(`Janela condicional: confirme o gatilho e a sequência${namedSequenceSkills.length ? " com " + namedSequenceSkills.join(", ") : ""} antes de contar com o bloqueio defensivo.`);
+        }
+        if (/sandaime também.{0,80}(dano affliction|atordoado)|self_damage|self_affliction/i.test(providerText)) {
+          defenseWindowCaveats.push("A provedora também impõe dano Affliction/atordoamento ao próprio usuário; avaliar esse custo antes de recomendar a janela.");
+        }
         add(consumer, provider, "defense_window_followup", { evidence: damageNeed[0].evidence }, pe,
           "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
-          ["Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-           "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."]);
+          defenseWindowCaveats);
       }
 
       const consumerText = ce.map(effectText).join(" ");
