@@ -162,27 +162,27 @@
         {
           "type": "chakra_disruption",
           "target": "enemy",
-          "evidence": "Shino direciona seus insetos drenadores de chakra para um inimigo, <Damage>roubando 20 de vida<Damage> e <Effects>1 chakra de taijutsu ou genjutsu<Ef",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "amount": 1,
+          "resource": "taijutsu_or_genjutsu_chakra",
+          "transfer_to_ally": false,
+          "evidence": "<Effects>1 chakra de taijutsu ou genjutsu<Effects> dele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O chakra é removido do inimigo; a descrição não diz que Shino ou outro aliado recebe esse recurso."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Chakra Leach remove 1 chakra de taijutsu ou genjutsu do inimigo; não há transferência descrita para Shino ou aliados."
     },
     {
       "ability_id": "aburame-shino--female-bug-2",
       "character_variant_id": "aburame-shino",
       "ability_name": "Female Bug",
-      "effects": [
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "direciona um de seus insetos fêmea para se prender ao inimigo. Por 3 turnos, <SkillName>'Chakra Leach'<SkillName> irá <Improvements>roubar 5 de vida adicional<Improvements> desse inimigo. Durante esse tempo",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
-        }
-      ]
+      "effects": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Female Bug não rouba chakra: por 3 turnos, melhora a vida roubada por Chakra Leach e reduz o dano não affliction de uma nova habilidade ofensiva usada pelo inimigo."
     },
     {
       "ability_id": "aburame-shino--bug-wall-3",
@@ -8958,9 +8958,11 @@
       "itachi-body-double-s--finger-genjutsu-1",
       "gaara-of-the-desert--third-eye-3",
       "inuzuka-kiba--double-headed-wolf-2",
-      "inuzuka-kiba--garouga-1"
+      "inuzuka-kiba--garouga-1",
+      "aburame-shino--chakra-leach-1",
+      "aburame-shino--female-bug-2"
     ],
-    "reviewed_count": 14,
+    "reviewed_count": 16,
     "reviewed_at": "2026-12-03"
   }
 }
