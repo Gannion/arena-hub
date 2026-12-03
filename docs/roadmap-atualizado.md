@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 468 habilidades revisadas manualmente (45,39%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 480 habilidades revisadas manualmente (46,56%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 468 habilidades revisadas manualmente (45,39%), distribuídas por 108/229 variantes.
-- 1.341 efeitos e condições estruturados identificados; 1.183 revisados manualmente e 158 ainda não revisados.
+- 480 habilidades revisadas manualmente (46,56%), distribuídas por 108/229 variantes.
+- 1.352 efeitos e condições estruturados identificados; 1.195 revisados manualmente e 157 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -120,3 +120,8 @@ Foram concluídos os kits de Chiyo (S), Chojuro (S) e Cursed Seal Juugo (S). A r
 ### Lote de revisão — 03/12/2026 (continuação 5)
 
 Foram concluídos os kits de Darui (S), Deidara (S) e Dodai (S). A revisão cobriu stun e dano perfurante em alvos distintos, marca reativa e bônus de dano entre habilidades de Darui; a preparação escalonada C2/C3/C4 de Deidara com variações de dano, duração, controle e proteção; e a defesa coletiva, marca, atordoamento condicional e proteção posterior de aliado no kit de Dodai. A cobertura chegou a 468/1.031 habilidades (45,39%), distribuídas por 111/229 variantes, com 88 variantes completas. A camada contém 1.341 efeitos/condições, dos quais 1.183 revisados manualmente e 158 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 6)
+
+Foram concluídos os kits de Drunken Lee, Edo Tensei Ameyuri (S) e Edo Tensei Chiyo (S). A análise registrou ataque que escala permanentemente e cura por gatilho ofensivo, supressão de dano e counter invisível de Drunken Lee; sinergias internas de Ameyuri entre cooldown aumentado/paralisado e dano bônus; e controle condicional, dano aleatório e imunidade a habilidades ofensivas de Edo Tensei Chiyo. A cobertura chegou a 480/1.031 habilidades (46,56%), distribuídas por 114/229 variantes, com 91 variantes completas. A camada contém 1.352 efeitos/condições, dos quais 1.195 revisados manualmente e 157 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
