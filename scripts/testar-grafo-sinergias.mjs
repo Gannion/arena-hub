@@ -200,6 +200,24 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "res
     !/^self$/i.test(String(candidate.provider_effect_target || "")),
     "Geração/redução de recurso em self não pode ser tratada como suporte externo.");
 }
+const resourceSupportCandidates = graph.candidates.filter((item) => item.relation === "resource_support");
+assert.equal(resourceSupportCandidates.length, 55,
+  "A família de suporte de recurso deve excluir custo próprio do provedor e manter 55 pares aliados elegíveis.");
+assert.equal(resourceSupportCandidates.some((item) =>
+  item.provider_ability_id === "shinobi-alliance-kankuro-s--puppet-manipulation-father-and-mother-3"), false,
+  "A redução de custo de Puppet Manipulation: Father and Mother aplica-se à própria habilidade de Kankuro, não ao aliado protegido.");
+for (const [providerId, caveatPattern] of [
+  ["uchiha-obito--obito-sharingan-3", /após esse aliado usar nova habilidade/i],
+  ["chiyo-s--one-s-own-life-reincarnation-5", /depois de Chiyo transferir sua vida restante e morrer/i],
+  ["yahiko-s--final-command-3", /Yahiko precisa ter 25 de vida ou menos/i],
+  ["zetsu-s--spore-technique-1", /somente quando a defesa destrutível aplicada ao aliado é destruída/i],
+  ["shinobi-alliance-kiba-s--man-animal-tatics-3", /nova habilidade ofensiva inimiga é usada em um deles/i]
+]) {
+  const pairs = resourceSupportCandidates.filter((item) => item.provider_ability_id === providerId);
+  assert.equal(pairs.length, 11, "Cada provedor revisado deve manter 11 consumidores elegíveis: " + providerId);
+  assert.ok(pairs.every((item) => item.caveats.some((caveat) => caveatPattern.test(caveat))),
+    "O suporte de recurso precisa preservar o gatilho e destinatário do provedor: " + providerId);
+}
 
 assert.equal(graph.summary.relation_counts.defense_disruption || 0, 0,
   "A família ampla antiga defense_disruption não pode mais ser gerada.");
