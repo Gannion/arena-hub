@@ -3438,25 +3438,81 @@
       "ability_id": "maito-gai--strong-whirlwind-1",
       "character_variant_id": "maito-gai",
       "ability_name": "Strong Whirlwind",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_conditional_piercing_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Gai desfere um chute com um forte turbilhão, <Damage>causando 35 de dano<Damage> a um inimigo. Durante <SkillName>'Sixth Gate Opening'<SkillName>, essa habilidade é <Improvements>aprimorada<Improvements> e <Damage>causa 65 de dano perfurante<Damage> que irá <Invisible>ignorar invulnerabilidade<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano normalmente. Durante Sixth Gate Opening, é aprimorada para causar 65 de dano perfurante e ignorar invulnerabilidade. O ataque recebe forte bônus temporário da abertura do portão."
     },
     {
       "ability_id": "maito-gai--sixth-gate-opening-2",
       "character_variant_id": "maito-gai",
       "ability_name": "Sixth Gate Opening",
-      "effects": []
+      "effects": [
+        {
+          "type": "self_affliction_cost_invulnerability_and_named_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Gai abre seis portões de chakra, <Damage>tomando 40% de sua vida atual como dano affliction<Damage>* e se tornando invulnerável por 2 turnos. Pelos 2 turnos seguintes, <SkillName>'Strong Whirlwind'<SkillName> irá <Damage>causar 65 de dano perfurante<Damage> que irá <Invisible>ignorar invulnerabilidade<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Gai sofre dano affliction equivalente a 40% de sua vida atual e fica invulnerável por 2 turnos. Nos 2 turnos seguintes, Strong Whirlwind causa 65 de dano perfurante e ignora invulnerabilidade. A habilidade tem custo alto de vida em troca de janela defensiva e ataque aprimorado."
     },
     {
       "ability_id": "maito-gai--counter-punch-3",
       "character_variant_id": "maito-gai",
       "ability_name": "Counter Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_and_damage",
+          "target": "as specified in official description",
+          "evidence": "Gai escolhe um inimigo para contra-atacar. Se esse inimigo <Classes>usar uma nova habilidade ofensiva<Classes>, ele será <Defense>counterado<Defense> e <Damage>receberá 30 de dano<Damage>. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo invisivelmente; se ele usar nova habilidade ofensiva, é counterado e recebe 30 de dano. O gatilho é limitado a nova habilidade ofensiva."
     },
     {
       "ability_id": "maito-gai--gai-dodge-4",
       "character_variant_id": "maito-gai",
       "ability_name": "Gai Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Maito Gai <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Maito Gai por 1 turno."
     },
     {
       "ability_id": "namikaze-minato--flying-thunder-god-1",
@@ -9220,16 +9276,19 @@
       "ability_name": "Cloth Binding",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Maki causa 20 de dano perfurante a um inimigo e atordoa as habilidades ofensivas dele. Durante 'Cloth Sealing', esta habilidade causará 20 de dano adiciona",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades ofensivas dele",
-          "conditional": true
+          "type": "piercing_damage_offensive_stun_and_two_conditional_damage_bonuses",
+          "target": "as specified in official description",
+          "evidence": "Maki causa 20 de dano perfurante a um inimigo e atordoa as habilidades ofensivas dele. Durante 'Cloth Sealing', esta habilidade causará 20 de dano adicional. Durante 'Weighted Net Scroll', esta habilidade causará 10 de dano adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e atordoa habilidades ofensivas do alvo. Durante Cloth Sealing, causa +20 dano; durante Weighted Net Scroll, causa +10 dano. Os bônus dependem de preparações diferentes e podem potencialmente coexistir se as janelas estiverem ativas, mas a descrição não define prioridade se ambas forem simultâneas."
     },
     {
       "ability_id": "maki-s--cloth-sealing-2",
@@ -9237,28 +9296,59 @@
       "ability_name": "Cloth Sealing",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
+          "type": "physical_chakra_stun_and_invulnerability_bypass",
+          "target": "as specified in official description",
           "evidence": "Maki usa um enorme rolo de tecido para selar um inimigo, atordoando suas habilidades Physical e Chakra por 1 turno. Esta habilidade ignora invulnerabilidade.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades Physical e Chakra por 1 turno",
-          "conditional": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades Physical e Chakra do alvo por 1 turno e ignora invulnerabilidade. Durante Cloth Sealing, Cloth Binding recebe +20 dano."
     },
     {
       "ability_id": "maki-s--weighted-net-scroll-3",
       "character_variant_id": "maki-s",
       "ability_name": "Weighted Net Scroll",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_self_damage_reduction_and_reactive_enemy_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Maki garante para si mesma 50% de redução de dano por 1 turno. Durante esse tempo, se um inimigo usar uma nova habilidade ofensiva nela, o dano das habilidades dele será reduzido em 50% por 1 turno. Esta habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Maki recebe 50% de redução de dano por 1 turno. Durante esse período, se inimigo usar nova habilidade ofensiva nela, o dano das habilidades desse inimigo é reduzido em 50% por 1 turno. É uma defesa reativa invisível que enfraquece o atacante."
     },
     {
       "ability_id": "maki-s--cloth-shelter-4",
       "character_variant_id": "maki-s",
       "ability_name": "Cloth Shelter",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Maki (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Maki (S) por 1 turno."
     },
     {
       "ability_id": "uzuki-yugao--hazy-moon-night-1",
@@ -12497,25 +12587,81 @@
       "ability_id": "mangekyou-sasuke-s--amaterasu-wave-1",
       "character_variant_id": "mangekyou-sasuke-s",
       "ability_name": "Amaterasu Wave",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncleanseable_area_affliction_damage_over_time_and_inactivity_duration_extension",
+          "target": "as specified in official description",
+          "evidence": "Usando seu Amaterasu no campo de batalha, Sasuke causa 12 de dano affliction a todos os inimigos por 2 turnos. Enquanto estiver ativa, qualquer inimigo que não usar uma nova habilidade fará com que 'Amaterasu Wave' dure 1 turno a mais sobre ele. Esta habilidade não pode ser usada em inimigos já afetados por ela e não pode ser removida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 12 de dano affliction a todos os inimigos por 2 turnos. Para cada inimigo que não usar nova habilidade enquanto afetado, a duração do Amaterasu Wave sobre aquele alvo aumenta em 1 turno. Não pode ser reaplicada a inimigos já afetados e não pode ser removida. O prolongamento é individual por alvo."
     },
     {
       "ability_id": "mangekyou-sasuke-s--enton-amaterasu-2",
       "character_variant_id": "mangekyou-sasuke-s",
       "ability_name": "Enton Amaterasu",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_and_permanent_reactive_affliction_punishment",
+          "target": "as specified in official description",
+          "evidence": "Sasuke usa seu Amaterasu como escudo por 3 turnos, concedendo-lhe 15 pontos de defesa destrutível. Durante esse tempo, qualquer inimigo que usar uma nova habilidade não mental em Sasuke receberá 5 de dano affliction permanentemente. Esta habilidade acumula.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 15 de defesa destrutível a Sasuke por 3 turnos. Durante essa janela, inimigos que usarem nova habilidade não-Mental em Sasuke recebem 5 de dano affliction permanente. O efeito acumula; a punição é aplicada por gatilho e não é restrita a habilidades ofensivas."
     },
     {
       "ability_id": "mangekyou-sasuke-s--dark-genjutsu-3",
       "character_variant_id": "mangekyou-sasuke-s",
       "ability_name": "Dark Genjutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_non_mental_stun",
+          "target": "as specified in official description",
+          "evidence": "Mangekyou Sasuke (S) <Damage>causa 25 de dano perfurante<Damage> a um inimigo. As <Classes>habilidades não mentais<Classes> desse inimigo serão <Effects>atordoadas<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e atordoa habilidades não mentais do alvo por 1 turno."
     },
     {
       "ability_id": "mangekyou-sasuke-s--hawk-summoning-4",
       "character_variant_id": "mangekyou-sasuke-s",
       "ability_name": "Hawk Summoning",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Mangekyou Sasuke (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Mangekyou Sasuke (S) por 1 turno."
     },
     {
       "ability_id": "susanoo-sasuke-s--sasuke-susano-o-1",
@@ -24056,9 +24202,21 @@
       "kyuubi-naruto--kyuubi-rasengan-1",
       "kyuubi-naruto--kyuubi-rage-2",
       "kyuubi-naruto--kyuubi-chakra-3",
-      "kyuubi-naruto--chakra-howl-4"
+      "kyuubi-naruto--chakra-howl-4",
+      "maito-gai--strong-whirlwind-1",
+      "maito-gai--sixth-gate-opening-2",
+      "maito-gai--counter-punch-3",
+      "maito-gai--gai-dodge-4",
+      "maki-s--cloth-binding-1",
+      "maki-s--cloth-sealing-2",
+      "maki-s--weighted-net-scroll-3",
+      "maki-s--cloth-shelter-4",
+      "mangekyou-sasuke-s--amaterasu-wave-1",
+      "mangekyou-sasuke-s--enton-amaterasu-2",
+      "mangekyou-sasuke-s--dark-genjutsu-3",
+      "mangekyou-sasuke-s--hawk-summoning-4"
     ],
-    "reviewed_count": 719,
+    "reviewed_count": 731,
     "reviewed_at": "2026-12-03"
   }
 }
