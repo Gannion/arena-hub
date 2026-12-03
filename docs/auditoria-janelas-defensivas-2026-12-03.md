@@ -5,8 +5,10 @@
 Snapshot da auditoria:
 - 229 variantes de personagem.
 - 1.031 habilidades e 1.031 interpretações revisadas.
-- 92 pares candidatos de follow-up em janela defensiva.
-- 4 conflitos condicionais separados da família positiva.
+- 92 pares candidatos positivos de follow-up em janela defensiva.
+- 4 conflitos condicionais de Insect Coffin (cura o alvo quando um aliado faz follow-up).
+- 4 conflitos de lockout de Adamantine Sealing Chains (Kushina).
+- 2 follow-ups condicionais e 2 conflitos de gatilho de Dust Implode (Tsuchikage).
 - Todos os pares permanecem como candidatos heurísticos, não sinergias confirmadas.
 
 A família positiva exige:
