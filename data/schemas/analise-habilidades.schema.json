@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arena Hub - Sinais táticos das habilidades",
+  "type": "object",
+  "required": [
+    "version",
+    "generated_at",
+    "method",
+    "categories",
+    "records"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "method": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ability_id",
+          "character_variant_id",
+          "signals"
+        ],
+        "properties": {
+          "ability_id": {
+            "type": "string"
+          },
+          "character_variant_id": {
+            "type": "string"
+          },
+          "signals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "category",
+                "label",
+                "evidence",
+                "classification",
+                "review_required"
+              ],
+              "properties": {
+                "category": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "classification": {
+                  "const": "heuristic_candidate"
+                },
+                "review_required": {
+                  "const": true
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
