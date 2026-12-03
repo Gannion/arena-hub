@@ -11318,79 +11318,439 @@
       "ability_id": "true-art-deidara-s--clay-dolls-1",
       "character_variant_id": "true-art-deidara-s",
       "ability_name": "Clay Dolls",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "15 pontos de destructible defense",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        },
+        {
+          "type": "periodic_damage",
+          "target": "random_enemy",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "a cada turno enquanto a defesa estiver ativa"
+        },
+        {
+          "type": "conditional_damage_amplification",
+          "target": "random_enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "scope": "outras habilidades de Deidara",
+          "trigger": "inimigo selecionado por Clay Dolls enquanto a defesa estiver ativa"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ganha 15 de defesa destrutível. Enquanto a defesa existir, a cada turno causa 10 de dano a um inimigo aleatório e esse alvo recebe 5 de dano adicional das outras habilidades de Deidara.",
+      "conditions": []
     },
     {
       "ability_id": "true-art-deidara-s--c2-dragon-2",
       "character_variant_id": "true-art-deidara-s",
       "ability_name": "C2: Dragon",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "20 pontos de destructible defense",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing",
+          "duration": "3 turnos",
+          "trigger": "inimigo usar nova habilidade ofensiva"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Dragon Missile",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "durante C2: Dragon"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, Deidara ganha 20 de defesa destrutível e marca todos os inimigos; qualquer inimigo que usar nova habilidade ofensiva recebe 10 de dano perfurante. Vira Dragon Missile enquanto ativa.",
+      "conditions": []
     },
     {
       "ability_id": "true-art-deidara-s--c4-karura-3",
       "character_variant_id": "true-art-deidara-s",
       "ability_name": "C4: Karura",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "3 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 3,
+          "damage_type": "affliction",
+          "duration": "permanente"
+        },
+        {
+          "type": "damage_scaling",
+          "target": "enemy",
+          "evidence": "dobrará seu dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "multiplier": 2,
+          "trigger": "a cada turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 3 de dano affliction permanente ao inimigo; o dano dobra a cada turno.",
+      "conditions": []
     },
     {
       "ability_id": "true-art-deidara-s--c4-trap-4",
       "character_variant_id": "true-art-deidara-s",
       "ability_name": "C4: Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "C0: Final Explosion",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Deidara usar 5 novas habilidades"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Deidara invulnerável por 1 turno. Depois de usar 5 novas habilidades, vira C0: Final Explosion.",
+      "conditions": []
     },
     {
       "ability_id": "true-art-deidara-s--dragon-missile-5",
       "character_variant_id": "true-art-deidara-s",
       "ability_name": "Dragon Missile",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a um inimigo e ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "true-art-deidara-s--c0-final-explosion-6",
       "character_variant_id": "true-art-deidara-s",
       "ability_name": "C0: Final Explosion",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "40 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 40,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "self_death",
+          "target": "self",
+          "evidence": "Deidara morre instantaneamente",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self_ability",
+          "evidence": "5 novas habilidades",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_count": 5,
+          "trigger": "Deidara usar 5 novas habilidades"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante a todos os inimigos e mata Deidara instantaneamente. Só pode ser usada depois de Deidara usar 5 novas habilidades.",
+      "conditions": []
     },
     {
       "ability_id": "hiruko-sasori-s--poisonous-tail-stab-1",
       "character_variant_id": "hiruko-sasori-s",
       "ability_name": "Poisonous Tail Stab",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "effect_application",
+          "target": "enemy",
+          "evidence": "Venom Stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Venom Stack"
+        },
+        {
+          "type": "cost_increase",
+          "target": "self_ability",
+          "evidence": "1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "1 turno após uso"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 de dano adicional por stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "alvo já possuir Venom Stack"
+        },
+        {
+          "type": "effect_application",
+          "target": "all_other_enemies",
+          "evidence": "a todos os outros inimigos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Venom Stack",
+          "trigger": "alvo já possuir Venom Stack"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction e aplica Venom Stack. Após o uso, custa 1 chakra aleatório por 1 turno. Se o alvo já tiver Venom Stack, causa 5 de dano adicional por stack e aplica um Venom Stack a todos os outros inimigos.",
+      "conditions": []
     },
     {
       "ability_id": "hiruko-sasori-s--sand-clone-trap-2",
       "character_variant_id": "hiruko-sasori-s",
       "ability_name": "Sand Clone Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira habilidade ofensiva contra Hiruko Sasori ou aliado"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "trigger": "habilidade counterada"
+        },
+        {
+          "type": "effect_application",
+          "target": "attacking_enemy",
+          "evidence": "Venom",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Venom Stack",
+          "trigger": "habilidade counterada"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, a primeira habilidade ofensiva usada em Hiruko Sasori ou aliado é counterada. O atacante recebe 10 de dano affliction e 1 Venom Stack.",
+      "conditions": []
     },
     {
       "ability_id": "hiruko-sasori-s--puppet-reveal-3",
       "character_variant_id": "hiruko-sasori-s",
       "ability_name": "Puppet Reveal",
-      "effects": []
+      "effects": [
+        {
+          "type": "trigger",
+          "target": "self",
+          "evidence": "50 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "threshold": 50,
+          "trigger": "vida de Sasori chegar a 50 ou menos"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "20 pontos de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_abilities",
+          "evidence": "substituídas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_abilities": [
+            "Sand Clone Trap",
+            "Puppet Reveal"
+          ],
+          "duration": "durante a defesa"
+        },
+        {
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "só pode ser usada uma vez",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 1
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Na próxima vez que a vida de Sasori chegar a 50 ou menos, ganha 20 de defesa destrutível por 3 turnos. Durante esse tempo, Sand Clone Trap e Puppet Reveal são substituídas. Só pode ser usada uma vez.",
+      "conditions": []
     },
     {
       "ability_id": "hiruko-sasori-s--tail-deflection-4",
       "character_variant_id": "hiruko-sasori-s",
       "ability_name": "Tail Deflection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Hiruko Sasori (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "hiruko-sasori-s--eight-waves-of-needles-5",
       "character_variant_id": "hiruko-sasori-s",
       "ability_name": "Eight Waves of Needles",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_application",
+          "target": "all_enemies",
+          "evidence": "2",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 2,
+          "affected_ability": "Needle Marks",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "marked_enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "trigger": "alvo marcado recebe dano de Hiruko ou aliado",
+          "resource_cost": "remove 1 Needle Mark"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 2 Needle Marks a todos os inimigos por 2 turnos. Quando um inimigo marcado recebe dano de Hiruko ou aliados, remove 1 marca para causar 10 de dano affliction.",
+      "conditions": []
     },
     {
       "ability_id": "hiruko-sasori-s--prosthetic-arm-senbon-6",
       "character_variant_id": "hiruko-sasori-s",
       "ability_name": "Prosthetic Arm Senbon",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_consumption",
+          "target": "all_enemies",
+          "evidence": "Consome todas as",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource": "Needle Marks"
+        },
+        {
+          "type": "damage",
+          "target": "marked_enemy",
+          "evidence": "15 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction",
+          "trigger": "por marca removida"
+        },
+        {
+          "type": "conditional_invulnerability",
+          "target": "self",
+          "evidence": "pelo menos 5 marcas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "5 ou mais Needle Marks consumidas no total"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Consome todas as Needle Marks de todos os inimigos; cada marca removida causa 15 de dano affliction ao respectivo inimigo. Se consumir pelo menos 5 marcas no total, Sasori fica invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "hiruko-sasori-s--poison-stack-7",
       "character_variant_id": "hiruko-sasori-s",
       "ability_name": "Poison Stack",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "2 turnos",
+          "trigger": "próximo turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Venom Stack causa 5 de dano affliction no próximo turno por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "kisame-body-double-s--five-man-eating-sharks-1",
@@ -11489,37 +11849,253 @@
       "ability_id": "sasori-of-the-red-sand-s--thousand-hands-1",
       "character_variant_id": "sasori-of-the-red-sand-s",
       "ability_name": "Thousand Hands",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "2 turnos"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "5 pontos de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "a cada turno"
+        },
+        {
+          "type": "conditional_duration_bonus",
+          "target": "enemy",
+          "evidence": "durar 1 turno adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "affected_ability": "Poison Gas",
+          "trigger": "Poison Gas usada no alvo no próximo turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a um inimigo por 2 turnos e ganha 5 de defesa destrutível a cada turno. Se Poison Gas for usada no alvo no próximo turno, dura 1 turno adicional nele.",
+      "conditions": []
     },
     {
       "ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
       "character_variant_id": "sasori-of-the-red-sand-s",
       "ability_name": "Poison Gas",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "all_enemies",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "5 turnos"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "5 pontos de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "durante Poison Gas"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "trigger": "inimigo usar nova habilidade ofensiva"
+        },
+        {
+          "type": "conditional_duration_bonus",
+          "target": "enemy",
+          "evidence": "durar 1 turno adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "alvo afetado por Thousand Hands"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "effect_termination",
+          "target": "all_targets",
+          "evidence": "termina quando Sasori for morto",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Sasori"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 5 de dano affliction a todos os inimigos por 5 turnos. Enquanto ativa, Sasori ganha 5 de defesa destrutível e inimigos que usam nova habilidade ofensiva recebem 5 de dano affliction. Dura 1 turno a mais em alvos afetados por Thousand Hands; não pode ser counterada e termina quando Sasori morre.",
+      "conditions": []
     },
     {
       "ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
       "character_variant_id": "sasori-of-the-red-sand-s",
       "ability_name": "Iron Sand",
-      "effects": []
+      "effects": [
+        {
+          "type": "summon",
+          "target": "self",
+          "evidence": "por 3 turnos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "entity": "marionete do Terceiro Kazekage"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "10 de defesa destrutível permanente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "a cada turno"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "5 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "piercing",
+          "trigger": "inimigo usar nova habilidade ofensiva em Sasori"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Satetsu Kaiho",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "durante Iron Sand"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Satetsu Kesshu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Thousand Hands",
+          "duration": "durante Iron Sand"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca a marionete do Terceiro Kazekage por 3 turnos. A cada turno, Sasori ganha 10 de defesa destrutível permanente; inimigos que usam nova habilidade ofensiva nele recebem 5 de dano perfurante. Durante o efeito, vira Satetsu Kaiho e Thousand Hands vira Satetsu Kesshu.",
+      "conditions": []
     },
     {
       "ability_id": "sasori-of-the-red-sand-s--puppet-protection-4",
       "character_variant_id": "sasori-of-the-red-sand-s",
       "ability_name": "Puppet Protection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Sasori invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "sasori-of-the-red-sand-s--satetsu-kaiho-5",
       "character_variant_id": "sasori-of-the-red-sand-s",
       "ability_name": "Satetsu Kaiho",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "reduzir dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "se tornar invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "15 pontos de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante. Por 2 turnos, o inimigo não pode reduzir dano nem ficar invulnerável. Depois, Sasori ganha 15 de defesa destrutível por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "sasori-of-the-red-sand-s--satetsu-kesshu-6",
       "character_variant_id": "sasori-of-the-red-sand-s",
       "ability_name": "Satetsu Kesshu",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_instant_kill",
+          "target": "enemy",
+          "evidence": "10 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "vida do inimigo cair para 10 ou menos"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada nem refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante a todos os inimigos. Se a vida de um inimigo cair para 10 ou menos, ele morre. Não pode ser counterada nem refletida.",
+      "conditions": []
     },
     {
       "ability_id": "true-form-sasori--puppet-flamethrower-1",
@@ -15308,7 +15884,26 @@
       "guren-s--crystal-formation-arrow-of-light-4",
       "guren-s--crystal-barrage-5",
       "guren-s--crystal-break-6",
+      "true-art-deidara-s--clay-dolls-1",
+      "true-art-deidara-s--c2-dragon-2",
+      "true-art-deidara-s--c4-karura-3",
+      "true-art-deidara-s--c4-trap-4",
+      "true-art-deidara-s--dragon-missile-5",
+      "true-art-deidara-s--c0-final-explosion-6",
+      "hiruko-sasori-s--poisonous-tail-stab-1",
+      "hiruko-sasori-s--sand-clone-trap-2",
+      "hiruko-sasori-s--puppet-reveal-3",
+      "hiruko-sasori-s--tail-deflection-4",
+      "hiruko-sasori-s--eight-waves-of-needles-5",
+      "hiruko-sasori-s--prosthetic-arm-senbon-6",
+      "hiruko-sasori-s--poison-stack-7",
       "itachi-body-double-s--finger-genjutsu-1",
+      "sasori-of-the-red-sand-s--thousand-hands-1",
+      "sasori-of-the-red-sand-s--poison-gas-2",
+      "sasori-of-the-red-sand-s--iron-sand-3",
+      "sasori-of-the-red-sand-s--puppet-protection-4",
+      "sasori-of-the-red-sand-s--satetsu-kaiho-5",
+      "sasori-of-the-red-sand-s--satetsu-kesshu-6",
       "kakuzu-s--raiton-gian-2",
       "yahiko-s--final-command-3",
       "konan-s--sword-of-paper-1",
@@ -15317,7 +15912,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 266,
+    "reviewed_count": 285,
     "reviewed_at": "2026-12-03"
   }
 }
