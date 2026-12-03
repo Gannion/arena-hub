@@ -44,7 +44,14 @@ jobs:
             echo "Snapshot sem alterações; nenhum commit necessário."
           else
             git commit -m "Update official game data staging snapshot"
-            git push
+            for attempt in 1 2 3; do
+              git pull --rebase origin main
+              if git push; then
+                exit 0
+              fi
+              echo "Push concorrente; tentando sincronizar novamente ($attempt/3)."
+            done
+            exit 1
           fi
 
       - name: Publicar snapshots como artefato
