@@ -516,86 +516,135 @@ function reviewedEffectsFor(ability) {
   );
 }
 
-function effectTargetsEnemy(effect) {
-  return ["enemy", "all_enemies", "conditional_enemy"].includes(effect.target);
+function effectTargetsEnemy(effect, ability) {
+  const target = String(effect?.target || "").toLocaleLowerCase("pt-BR");
+  if (["enemy", "all_enemies", "conditional_enemy", "enemy_abilities", "enemy_skills", "all_other_enemies", "primary_enemy", "marked_enemy", "enemy_countered"].includes(target)) return true;
+  if (/(enemy|inimigo|alvo)/i.test(target) && !/(self|ally|aliad)/i.test(target)) return true;
+  const text = [effect?.evidence, ability?.description_raw].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
+  const type = String(effect?.type || "").toLocaleLowerCase("pt-BR");
+  return /(?:inimigo|inimigos|enemy|enemies|alvo)/i.test(text) &&
+    /(?:stun|atordo|damage|dano|counter|mark|marca|lock|defens|piercing|affliction|aflição|cooldown|recarga|chakra)/i.test(type);
+}
+
+function effectTargetsAlly(effect, ability) {
+  const target = String(effect?.target || "").toLocaleLowerCase("pt-BR");
+  if (["ally", "selected_ally", "ally_or_team", "ally_or_self", "self_or_ally", "self_and_ally", "self_and_allies", "team", "ally_abilities"].includes(target)) return true;
+  if (/(ally|aliad|equipe|team)/i.test(target) && !/(enemy|inimig)/i.test(target)) return true;
+  const text = [effect?.evidence, ability?.description_raw].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
+  const type = String(effect?.type || "").toLocaleLowerCase("pt-BR");
+  return /(?:aliado|aliados|equipe|ally|allies|team)/i.test(text) &&
+    /(?:chakra|resource|cura|heal|defesa|defense|proteg|counter|reflect|reflet|invulner|redução|reduction|imunidade|immunity)/i.test(type);
+}
+
+function effectTypeIncludes(effect, terms, excluded = []) {
+  const type = String(effect?.type || "").toLocaleLowerCase("pt-BR");
+  return terms.some((term) => type.includes(term)) && !excluded.some((term) => type.includes(term));
+}
+
+function isStunEffect(effect) {
+  return effectTypeIncludes(effect, ["stun", "atordo"], ["immunity", "imunidade", "duration", "duração", "reduction", "redução"]);
+}
+
+function isDamageEffect(effect) {
+  return effectTypeIncludes(effect, ["damage", "dano", "piercing", "affliction", "aflição", "execute", "execução"], ["reduction", "redução", "immunity", "imunidade", "taken_increase", "vulnerability", "amplification", "bonus", "increase", "aumento"]);
+}
+
+function isDefenseDisruptionEffect(effect) {
+  return effectTypeIncludes(effect, ["defense_lock", "defense_suppression", "destroy_defense", "defense_destruction", "disable_defense", "bypass_invulnerability", "damage_reduction_removal", "defensive_effect_bypass", "defense_lockout"]) ||
+    /(?:não poderá|não pode|incapaz de).{0,60}(?:reduzir dano|se tornar invulnerável)|(?:ignora|ignorar|remove|destrói).{0,50}(?:invulnerabilidade|defesa destrutível|redução de dano)/i.test(effect?.evidence || "");
 }
 
 function candidateInteractionMatches(profiles) {
   const matches = [];
+  const seen = new Set();
   profiles.forEach((consumerProfile) => {
     consumerProfile.skills.forEach((consumerAbility) => {
       const description = consumerAbility.description_raw || "";
+      const consumerInterpretation = interpretationFor(consumerAbility.id);
+      const consumerEffects = [...(consumerInterpretation?.effects || []), ...(consumerInterpretation?.conditions || [])];
+      const notes = consumerInterpretation?.review_notes || "";
+      const consumerText = (description + " " + notes).toLocaleLowerCase("pt-BR");
+      const hasDamagePayoff = /(?:caus(?:a|ando|ar|ará)|receb(?:e|erá)|causar|causa).{0,45}(?:\d+\s+de\s+)?(?:dano|damage)|dano perfurante|piercing damage/i.test(description);
       const hasStunnedTargetCondition =
-        /(?:if|when|while)\s+(?:(?:the|an?)\s+)?(?:enemy|target)\s+(?:is|remains|has been)\s+stunned/i.test(description) ||
-        /against\s+(?:a|an|the)\s+stunned\s+(?:enemy|target)/i.test(description) ||
-        /(?:se|quando|enquanto)\s+(?:o\s+)?(?:inimigo|alvo)\s+(?:estiver\s+)?atordoado/i.test(description);
-      const hasDamagePayoff = /(?:additional damage|dano adicional|caus(?:e|a|ará)\s+\d+\s+(?:de\s+)?dano)/i.test(description);
-      const interpretation = interpretationFor(consumerAbility.id);
-      const costIncreaseSignal = (interpretation?.effects || []).find((effect) =>
-        effect.type === "cost_increase" && ["self_ability", "self_abilities", "self_or_actor"].includes(effect.target)
+        /(?:if|when|while).{0,55}(?:enemy|target).{0,35}(?:stunned|marked)|(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}(?:atordoado|marcado)|(?:alvo|inimigo).{0,35}(?:atordoado|marcado)/i.test(consumerText);
+      const hasMarkedTargetCondition = /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,55}(?:enemy|target).{0,35}marked/i.test(consumerText);
+      const hasDamageTakenCondition = consumerEffects.some((effect) =>
+        effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]) &&
+        effectTargetsEnemy(effect, consumerAbility)
+      ) || /(?:receberá|recebe|receber|recebem).{0,35}(?:dano adicional|mais dano)|(?:take|receives).{0,35}additional damage/i.test(description);
+      const costIncreaseSignal = consumerEffects.find((effect) =>
+        effectTypeIncludes(effect, ["cost_increase", "cost_escalation", "conditional_cost_increase"]) &&
+        !/(enemy|inimig)/i.test(String(effect.target || ""))
       );
-      const possibleCostIncrease = /(?:this ability|essa habilidade).{0,100}(?:costs?|custará|custara|custa).{0,60}(?:additional|more|adicional)/i.test(description);
-      const needsResourceSupport = Boolean(costIncreaseSignal) || possibleCostIncrease;
+      const needsResourceSupport = Boolean(costIncreaseSignal) ||
+        /(?:essa habilidade|esta habilidade|suas habilidades|as habilidades de (?:\w+)).{0,100}(?:custará|custara|custam|custarão|custa|custam|costs?|cost).{0,70}(?:adicional|a mais|extra|increased|more)/i.test(description);
+      const hasSelfCost = consumerEffects.some((effect) =>
+        effectTypeIncludes(effect, ["self_damage", "self_affliction", "life_cost", "health_cost", "self_health_cost"])
+      ) || /(?:sofre|sofrerá|recebe|causa a si mesmo).{0,40}(?:dano|affliction|aflição)/i.test(description);
+      const hasAllyTarget = /(?:um aliado|aliado escolhido|aliados|an ally|selected ally|allies)/i.test(description);
+      const hasCooldownNeed = /(?:cooldown|tempo de recarga).{0,60}(?:aument|adicional|reduz|reset|reinici)/i.test(consumerText);
+      if (!hasDamagePayoff && !hasStunnedTargetCondition && !hasMarkedTargetCondition && !hasDamageTakenCondition && !needsResourceSupport && !hasSelfCost && !hasAllyTarget && !hasCooldownNeed) return;
 
-      if (!hasStunnedTargetCondition && !needsResourceSupport) return;
       profiles.filter((profile) => profile.character.id !== consumerProfile.character.id).forEach((providerProfile) => {
         providerProfile.skills.forEach((providerAbility) => {
           reviewedEffectsFor(providerAbility).forEach((effect) => {
-            let relation = null;
-            let reason = "";
-            if (hasStunnedTargetCondition && hasDamagePayoff &&
-                effect.type === "stun" && effectTargetsEnemy(effect)) {
-              relation = "preparação de alvo";
-              reason = "O parceiro pode atordoar um inimigo; a habilidade analisada declara um benefício de dano condicionado a alvo atordoado. É necessário atingir o mesmo inimigo e respeitar a duração.";
+            const enemyTarget = effectTargetsEnemy(effect, providerAbility);
+            const allyTarget = effectTargetsAlly(effect, providerAbility);
+            const type = String(effect.type || "").toLocaleLowerCase("pt-BR");
+            const allySupply = effectTypeIncludes(effect, ["chakra_gain", "resource_gain", "chakra_transfer"]) && allyTarget;
+            const allyCostReduction = effectTypeIncludes(effect, ["cost_reduction", "cost_decrease"]) && allyTarget;
+            const providerStun = isStunEffect(effect) && enemyTarget;
+            const providerDefenseLock = isDefenseDisruptionEffect(effect) && enemyTarget;
+            const providerDamageAmp = effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]) && enemyTarget;
+            const providerMark = effectTypeIncludes(effect, ["mark", "marca"]) && enemyTarget;
+            const allyProtection = allyTarget && effectTypeIncludes(effect, ["damage_reduction", "defense", "invulnerability", "counter", "reflect", "healing", "heal", "immunity", "protection", "cura"]);
+            const cooldownSupport = effectTypeIncludes(effect, ["cooldown_reduction", "cooldown_reset", "cooldown_suppression"]) &&
+              (allyTarget || /self_abilities|self_ability|self_all_abilities/.test(String(effect.target || "")));
+            const add = (relation, reason, family) => {
+              const key = consumerAbility.id + "|" + providerAbility.id + "|" + relation;
+              if (seen.has(key)) return;
+              seen.add(key);
+              matches.push({ relation, family, consumer: consumerProfile.character, consumerAbility, provider: providerProfile.character, providerAbility, effect, reason, evidenceLevel: "candidate" });
+            };
+
+            if (providerStun && hasDamagePayoff) {
+              add("preparação de alvo por atordoamento", hasStunnedTargetCondition
+                ? "A habilidade beneficiada declara uma condição ou bônus ligado a alvo atordoado; o parceiro pode aplicar stun. É necessário atingir o mesmo inimigo e manter a duração compatível."
+                : "O parceiro pode atordoar um inimigo antes do ataque. A janela pode facilitar a sequência ofensiva, mas a habilidade beneficiada não declara bônus específico por stun.", "setup_payoff");
             }
-            if (needsResourceSupport) {
-              const allySupply = effect.type === "chakra_gain" &&
-                ["ally", "selected_ally", "ally_or_team"].includes(effect.target);
-              const allyCostReduction = effect.type === "cost_reduction" &&
-                ["ally", "ally_or_team"].includes(effect.target);
+            if (providerDefenseLock && hasDamagePayoff) {
+              add("abertura de defesa", "O parceiro pode impedir defesa/redução de dano ou atravessar uma proteção no alvo; a outra habilidade causa dano. Confirmar mesmo alvo, classe, ordem e duração.", "control_counterplay");
+            }
+            if (providerDamageAmp && hasDamagePayoff) {
+              add("amplificação de dano recebido", "O parceiro aumenta o dano recebido por um inimigo e esta habilidade causa dano. Confirmar se a amplificação cobre essa classe de dano e se ambos atingem o mesmo alvo na janela ativa.", "setup_payoff");
+            }
+            if (providerMark && hasMarkedTargetCondition) {
+              add("preparação por marca", "A habilidade beneficiada depende de alvo marcado e o parceiro pode aplicar uma marca. Conferir se a marca é do tipo esperado, no mesmo alvo e dentro da duração.", "setup_payoff");
+            }
+            if (needsResourceSupport && (allySupply || allyCostReduction)) {
               const consumerResource = costIncreaseSignal?.resource;
               const resourceCompatible = !consumerResource || !effect.resource ||
                 effect.resource === consumerResource ||
-                (consumerResource === "chakra" && effect.resource === "random_chakra");
-              if ((allySupply || allyCostReduction) && resourceCompatible) {
-                relation = "suporte de recurso";
-                reason = "O parceiro possui um efeito revisado que pode conceder chakra a um aliado ou reduzir custo. Compatibilidade de tipo de chakra, classe, alvo, gatilho e duração ainda precisa ser conferida.";
-              }
+                (consumerResource === "chakra" && ["random_chakra", "random chakra"].includes(effect.resource));
+              if (resourceCompatible) add("sustentação de recurso", "O parceiro concede recurso a um aliado ou reduz custo de habilidade aliada. Confirmar destinatário exato, tipo de chakra, custo, gatilho e duração; remoção de chakra inimigo não conta como geração.", "resource_support");
             }
-            if (!relation) return;
-            matches.push({
-              relation,
-              consumer: consumerProfile.character,
-              consumerAbility,
-              provider: providerProfile.character,
-              providerAbility,
-              effect,
-              reason,
-              evidenceLevel: "candidate"
-            });
+            if (hasSelfCost && allyProtection) {
+              add("proteção para habilidade com custo próprio", "O personagem beneficiado possui custo/dano próprio e o parceiro pode oferecer proteção ou sustentação a aliado. Conferir se o efeito protetor pode ser aplicado ao personagem correto e cobre a janela do custo.", "protection_window");
+            }
+            if (hasAllyTarget && allyProtection) {
+              add("proteção complementar de aliado", "Ambas as habilidades interagem com aliados: uma oferece proteção/recuperação e a outra tem alvo aliado. A compatibilidade depende de o mesmo aliado poder receber os dois efeitos.", "protection_window");
+            }
+            if (hasCooldownNeed && cooldownSupport) {
+              add("suporte de recarga", "Uma habilidade do parceiro reduz ou reinicia recarga, enquanto o kit beneficiado apresenta dependência de cooldown. Confirmar se a habilidade afetada é a mesma e se o efeito pode alcançar outro personagem.", "resource_support");
+            }
           });
         });
       });
     });
   });
   const curatedPairs = new Set();
-  synergyRules.forEach((rule) => {
-    const consumer = profiles.find((profile) => profile.character.id === rule.consumer_character_variant_id);
-    if (!consumer) return;
-    const consumerAbility = consumer.skills.find((ability) => ability.id === rule.consumer_ability_id);
-    if (!consumerAbility) return;
-    profiles.filter((profile) => profile.character.id !== consumer.character.id).forEach((profile) => {
-      profile.skills.forEach((ability) => {
-        reviewedEffectsFor(ability).forEach((effect) => {
-          const isStun = rule.provider_match.kind === "enemy_stun" &&
-            effect.type === "stun" && effectTargetsEnemy(effect);
-          const isResource = rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction" &&
-            ((effect.type === "chakra_gain" && ["ally", "selected_ally", "ally_or_team"].includes(effect.target)) ||
-             (effect.type === "cost_reduction" && ["ally", "ally_or_team"].includes(effect.target)));
-          if (isStun || isResource) curatedPairs.add(consumerAbility.id + "|" + ability.id);
-        });
-      });
-    });
+  semanticSynergyMatches(profiles).forEach((match) => {
+    match.providerHits.forEach((hit) => curatedPairs.add(match.consumerAbility.id + "|" + hit.ability.id));
   });
   return matches.filter((match) => !curatedPairs.has(match.consumerAbility.id + "|" + match.providerAbility.id));
 }
