@@ -1,0 +1,612 @@
+{
+  "schema_version": 1,
+  "title": "Índice de utilitários de disrupção contra inimigos",
+  "source": "data/interpretacoes-habilidades.json + data/habilidades.json",
+  "methodology": [
+    "Índice de utilitários separado das relações de sinergia: supressão genérica não exige inventar uma habilidade consumidora.",
+    "Cancelar habilidade, encerrar habilidade Delayed, atrasar habilidade, suprimir efeitos não-danosos, ignorar efeitos benéficos, remover habilidades e aumentar/paralisar cooldown são operações distintas.",
+    "Encerrar o efeito do próprio provedor quando o inimigo age não significa cancelar a habilidade do inimigo.",
+    "Substituição de uma habilidade do próprio usuário é sequência interna, não substituição da habilidade inimiga.",
+    "Efeitos globais que também atingem aliados devem ser marcados como risco misto, não suporte exclusivo contra inimigos."
+  ],
+  "providers": [
+    {
+      "ability_id": "tobi-s--kamui-snare-2",
+      "character_variant_id": "tobi-s",
+      "ability_name": "Kamui Snare",
+      "operation": "enemy_non_damage_effect_suppression",
+      "target_scope": "enemy_next_offensive_skill",
+      "effect_type": "effect_suppression",
+      "effect_target": "enemy",
+      "effect_duration": "1 turno",
+      "trigger": "próxima habilidade ofensiva do alvo",
+      "evidence": "anulando os efeitos não-danosos",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "conditional_extension_to_2_turns_while_tobi_sharingan_active"
+      ],
+      "caveats": [
+        "Does not cancel the skill itself; the skill can still resolve its damage component."
+      ],
+      "interpretation_notes": "Suppresses non-damaging effects of the target's next offensive skill; Tobi Sharingan extends the suppression window to 2 turns.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "edo-tensei-hanzo-s--salamander-swallow-2",
+      "character_variant_id": "edo-tensei-hanzo-s",
+      "ability_name": "Salamander Swallow",
+      "operation": "enemy_non_damage_effect_suppression",
+      "target_scope": "enemy_next_non_mental_offensive_skill",
+      "effect_type": "effect_suppression",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": "próxima habilidade ofensiva não-mental do alvo durante 1 turno",
+      "evidence": "efeitos não-danosos anulados",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "enemy_skill_duration_reduction_by_1",
+        "reactive_affliction_damage_20"
+      ],
+      "caveats": [
+        "The suppression affects non-damaging effects, not necessarily the damage component or the skill activation itself."
+      ],
+      "interpretation_notes": "Suppresses non-damaging effects of the next non-Mental offensive skill used by the target during the window.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "edo-tensei-hanzo-s--salamander-swallow-2",
+      "character_variant_id": "edo-tensei-hanzo-s",
+      "ability_name": "Salamander Swallow",
+      "operation": "enemy_skill_duration_reduction",
+      "target_scope": "enemy_marked_skill",
+      "effect_type": "duration_reduction",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": "habilidade marcada ativada",
+      "evidence": "reduzida",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "reactive_affliction_damage_20"
+      ],
+      "caveats": [
+        "This is duration reduction, not skill cancellation."
+      ],
+      "interpretation_notes": "Reduces the duration of the marked skill when it activates.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "young-konan-s--winding-paper-shuriken-1",
+      "character_variant_id": "young-konan-s",
+      "ability_name": "Winding Paper Shuriken",
+      "operation": "enemy_beneficial_effect_suppression",
+      "target_scope": "enemy",
+      "effect_type": "damage_beneficial_effect_suppression",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Konan lança shurikens de papel em velocidade letal, <Damage>causando 20 de dano<Damage> a um inimigo, que irá <Effects>ignorar todos os efeitos benéficos<Effects> por 1 turno. ",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [],
+      "caveats": [
+        "Ignoring beneficial effects is not the same as removing effects already applied."
+      ],
+      "interpretation_notes": "The target ignores beneficial effects for 1 turn.",
+      "source_limitations": [
+        "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-pakura-s--scorch-release-1",
+      "character_variant_id": "edo-tensei-pakura-s",
+      "ability_name": "Scorch Release",
+      "operation": "enemy_healing_suppression",
+      "target_scope": "enemy",
+      "effect_type": "affliction_damage_healing_skill_stun_and_healing_suppression",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Pakura <Damage>causa 20 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades de cura<Classes> por 1 turno. Durante esse tempo, ele <Defense>ignorará efeitos de cura<Defense>.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "enemy_healing_skill_stun_for_1_turn",
+        "affliction_damage_20"
+      ],
+      "caveats": [
+        "Healing suppression is distinct from general effect removal and from damage immunity."
+      ],
+      "interpretation_notes": "The target ignores healing effects and its healing skills are stunned for 1 turn.",
+      "source_limitations": [
+        "Efeito composto; condições e interações estão discriminadas em review_notes."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-hanzo-s--passive-contaminated-battlefield-5",
+      "character_variant_id": "edo-tensei-hanzo-s",
+      "ability_name": "Passive: Contaminated Battlefield",
+      "operation": "global_healing_suppression",
+      "target_scope": "all_characters_including_allies",
+      "effect_type": "healing_suppression",
+      "effect_target": "all_characters",
+      "effect_duration": "até Hanzo morrer",
+      "trigger": null,
+      "evidence": "ignorados",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "global_destructible_defense_suppression",
+        "affliction_damage_if_character_becomes_invulnerable"
+      ],
+      "caveats": [
+        "This is global and also affects Hanzo's own allies; do not present it as enemy-only support."
+      ],
+      "interpretation_notes": "Healing effects are ignored by all characters while the Toxic battlefield remains active.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "edo-tensei-hanzo-s--passive-contaminated-battlefield-5",
+      "character_variant_id": "edo-tensei-hanzo-s",
+      "ability_name": "Passive: Contaminated Battlefield",
+      "operation": "global_destructible_defense_suppression",
+      "target_scope": "all_characters_including_allies",
+      "effect_type": "destructible_defense_suppression",
+      "effect_target": "all_characters",
+      "effect_duration": "até Hanzo morrer",
+      "trigger": null,
+      "evidence": "destrutível",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "global_healing_suppression",
+        "affliction_damage_if_character_becomes_invulnerable"
+      ],
+      "caveats": [
+        "This is global and also affects Hanzo's own allies; do not present it as enemy-only support."
+      ],
+      "interpretation_notes": "Destructible defense is suppressed for all characters while Hanzo remains alive.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "sennin-kabuto-s--sage-art-white-rage-3",
+      "character_variant_id": "sennin-kabuto-s",
+      "ability_name": "Sage Art: White Rage",
+      "operation": "enemy_cooldown_increase_and_skill_delay",
+      "target_scope": "all_enemies",
+      "effect_type": "global_cooldown_increase_paralysis_delayed_skill_and_replacement",
+      "effect_target": "all_enemies",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Por 1 turno, todos os inimigos terão seus <Effects>cooldowns aumentados em 1 e ficarão paralisados<Effects>. Durante esse tempo, se usarem uma nova habilidade ofensiva, ela será <Effects>atrasada por 1 turno<Effects>. No próximo turno, essa habilidade será <Effects>substituída<Effects> por <SkillName>'Sage Art: Mystical Palm'<SkillName>.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "enemy_paralysis_for_1_turn",
+        "delay_new_offensive_skill_by_1_turn",
+        "self_ability_replacement_with_sage_art_mystical_palm"
+      ],
+      "caveats": [
+        "The replacement next turn affects Kabuto's own White Rage ability, not the enemy's skill. The enemy skill is delayed, not canceled."
+      ],
+      "interpretation_notes": "All enemies receive +1 cooldown and paralysis for 1 turn; a new offensive skill used during the window is delayed by 1 turn.",
+      "source_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-kinkaku-s--bashosen-coil-of-fire-2",
+      "character_variant_id": "edo-tensei-kinkaku-s",
+      "ability_name": "Bashosen: Coil of Fire",
+      "operation": "enemy_cooldown_increase",
+      "target_scope": "all_enemies",
+      "effect_type": "permanent_area_affliction_and_cooldown_increase_with_per_target_termination",
+      "effect_target": "all_enemies",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Kinkaku usa sua ferramenta preciosa para gerar uma onda de chamas, causando 15 de dano de aflição a todos os inimigos permanentemente. Durante esse tempo, eles terão o tempo de recarga de suas habilidades aumentado em 2 turnos. Esta habilidade terminará em um inimigo quando ele usar qualquer nova habilidade.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "permanent_affliction_damage_15",
+        "per_target_effect_ends_when_enemy_uses_new_skill"
+      ],
+      "caveats": [
+        "The effect ending when an enemy uses a new skill is termination of the debuff on that target, not cancellation of the enemy skill."
+      ],
+      "interpretation_notes": "Enemy skill cooldowns are increased by 2 while the effect remains on each target.",
+      "source_limitations": [
+        "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ]
+    },
+    {
+      "ability_id": "uzumaki-kushina--adamantine-sealing-chains-3",
+      "character_variant_id": "uzumaki-kushina",
+      "ability_name": "Adamantine Sealing Chains",
+      "operation": "enemy_defensive_skill_removal",
+      "target_scope": "enemy_defensive_abilities",
+      "effect_type": "effect_removal",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "defensivas",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "enemy_stun",
+        "enemy_invulnerability_for_2_turns",
+        "bypasses_invulnerability"
+      ],
+      "caveats": [
+        "This removes defensive abilities, not every enemy effect or skill."
+      ],
+      "interpretation_notes": "Removes defensive abilities from the enemy and applies control; the ability bypasses invulnerability.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "tsuchikage-s--dust-implode-5",
+      "character_variant_id": "tsuchikage-s",
+      "ability_name": "Dust Implode",
+      "operation": "conditional_enemy_ability_removal",
+      "target_scope": "enemy_abilities",
+      "effect_type": "effect_removal",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": "alvo afetado por Detachment of Primitive World",
+      "evidence": "habilidades",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "damage_40",
+        "uncounterable_and_unignorable"
+      ],
+      "caveats": [
+        "Requires the named Detachment of Primitive World condition on the same target."
+      ],
+      "interpretation_notes": "Removes the target's abilities only when the target is affected by Detachment of Primitive World.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "yamanaka-ino-s--mind-body-switch-1",
+      "character_variant_id": "yamanaka-ino-s",
+      "ability_name": "Mind Body Switch",
+      "operation": "enemy_delayed_skill_termination",
+      "target_scope": "enemy_delayed_skills",
+      "effect_type": "piercing_damage_delayed_skill_termination_and_stun",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Ino força sua mente dentro de um inimigo, <Damage>causando 25 de dano perfurante<Damage> e <Effects>encerrando<Effects> qualquer habilidade <Classe>atrasada<Classe> que esse inimigo possui. Em seguida, esse inimigo será <Effects>atordoado<Effects> por 1 turno.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "piercing_damage_25",
+        "enemy_stun_for_1_turn"
+      ],
+      "caveats": [
+        "Terminates delayed skills only; do not generalize to Action or Instant skills."
+      ],
+      "interpretation_notes": "Ends any delayed skill the target currently has, then stuns the target.",
+      "source_limitations": [
+        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ]
+    },
+    {
+      "ability_id": "sennin-kabuto-s--inorganic-reanimation-2",
+      "character_variant_id": "sennin-kabuto-s",
+      "ability_name": "Inorganic Reanimation",
+      "operation": "enemy_delayed_skill_cancellation",
+      "target_scope": "all_enemies",
+      "effect_type": "area_piercing_damage_delayed_skill_cancellation_cost_increase_and_conditional_stun",
+      "effect_target": "all_enemies",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Kabuto tem como alvo todos os inimigos, <Damage>causando 15 de dano perfurante<Damage> a eles, <Effects>cancelando suas habilidades atrasadas<Effects> e <Improvements>aumentando o custo<Improvements> de suas <Classes>habilidades <Classes>em <Improvements>1 chakra aleatório <Improvements>por 1 turno. Se isso cancelar uma habilidade atrasada com sucesso, o inimigo que a usou terá suas <Effects>habilidades não-mentais atordoadas<Effects> por 1 turno.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "piercing_damage_15",
+        "enemy_skill_cost_increase_by_1_for_1_turn",
+        "conditional_non_mental_stun"
+      ],
+      "caveats": [
+        "Only delayed skills are canceled; the cost increase and stun have their own conditions and windows."
+      ],
+      "interpretation_notes": "Cancels delayed skills on all enemies; successful cancellation also stuns their non-Mental skills.",
+      "source_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
+      "character_variant_id": "sennin-kabuto-s",
+      "ability_name": "Sage Art: Mystical Palm",
+      "operation": "enemy_delayed_skill_cancellation",
+      "target_scope": "enemy",
+      "effect_type": "piercing_damage_delayed_skill_cancellation_and_conditional_stun",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Essa habilidade <Damage>causa 30 de dano perfurante<Damage> a um inimigo e <Effects>cancela qualquer habilidade atrasada<Effects> dele. Se isso cancelar uma habilidade atrasada com sucesso, o inimigo que a usou será <Effects>atordoado<Effects> por 1 turno.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "piercing_damage_30",
+        "conditional_stun_for_1_turn"
+      ],
+      "caveats": [
+        "Only delayed skills are canceled; an enemy with no delayed skill does not produce the cancellation payoff."
+      ],
+      "interpretation_notes": "Cancels any delayed skill on the selected enemy; successful cancellation stuns the user.",
+      "source_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "kidoumaru--summoning-kyodaigumo-2",
+      "character_variant_id": "kidoumaru",
+      "ability_name": "Summoning: Kyodaigumo",
+      "operation": "enemy_cooldown_increase",
+      "target_scope": "new_enemy_skills",
+      "effect_type": "area_damage_over_time_per_turn_permanent_defense_gain_and_enemy_cooldown_increase",
+      "effect_target": "mixed",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Kidoumaru invoca Kyodaigumo, causando 10 de dano a todos os inimigos por 5 turnos. Nos próximos 5 turnos, Kidoumaru irá ganhar 10 de defesa destrutível permanente a cada turno e qualquer habilidade nova que um inimigo usar terá seu cooldown aumentado em 1.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "area_damage_10_for_5_turns",
+        "permanent_self_destructible_defense_gain_10_per_turn"
+      ],
+      "caveats": [
+        "The cooldown penalty applies to new skills used during the window, not retroactively to every active cooldown."
+      ],
+      "interpretation_notes": "Any new enemy skill used during the 5-turn window has its cooldown increased by 1.",
+      "source_limitations": [
+        "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
+      ]
+    },
+    {
+      "ability_id": "darui-s--black-panther-lightning-3",
+      "character_variant_id": "darui-s",
+      "ability_name": "Black Panther Lightning",
+      "operation": "enemy_cooldown_increase",
+      "target_scope": "enemy_skills",
+      "effect_type": "cooldown_increase",
+      "effect_target": "enemy skills",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "as habilidades desse inimigo terão 2 de recarga adicional",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "piercing_damage_35",
+        "bypasses_invulnerability"
+      ],
+      "caveats": [
+        "The source interpretation does not specify the duration of the cooldown increase."
+      ],
+      "interpretation_notes": "Increases the target enemy's skill cooldowns by 2.",
+      "source_limitations": [
+        "Aumenta recarga por 1 turno."
+      ]
+    },
+    {
+      "ability_id": "uchiha-sasuke-s--lightning-blade-3",
+      "character_variant_id": "uchiha-sasuke-s",
+      "ability_name": "Lightning Blade",
+      "operation": "enemy_cooldown_freeze",
+      "target_scope": "enemy_active_cooldowns",
+      "effect_type": "cooldown_suppression",
+      "effect_target": "enemy",
+      "effect_duration": "1 turno",
+      "trigger": null,
+      "evidence": "cooldowns ativos serão paralisados",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "damage_20",
+        "non_affliction_damage_reduction_10_for_1_turn"
+      ],
+      "caveats": [
+        "Freezes active cooldowns; it does not reset or remove them."
+      ],
+      "interpretation_notes": "Paralyzes the target's active cooldowns for 1 turn.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "uchiha-sasuke-s--flying-corrupt-chidori-7",
+      "character_variant_id": "uchiha-sasuke-s",
+      "ability_name": "Flying Corrupt Chidori",
+      "operation": "enemy_cooldown_freeze",
+      "target_scope": "enemy_active_cooldowns",
+      "effect_type": "cooldown_suppression",
+      "effect_target": "enemy",
+      "effect_duration": "1 turno",
+      "trigger": null,
+      "evidence": "cooldowns ativos serão paralisados",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "damage_35",
+        "non_affliction_damage_reduction_20_for_1_turn"
+      ],
+      "caveats": [
+        "Freezes active cooldowns; it does not reset or remove them."
+      ],
+      "interpretation_notes": "Paralyzes the target's active cooldowns for 1 turn.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "karatachi-yagura--bloodshed-2",
+      "character_variant_id": "karatachi-yagura",
+      "ability_name": "Bloodshed",
+      "operation": "conditional_enemy_cooldown_increase",
+      "target_scope": "all_enemies",
+      "effect_type": "uncounterable_area_piercing_damage_and_conditional_cooldown_or_permanent_healing_scaling",
+      "effect_target": "all_enemies",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Yagura <Damage>causa 10 de dano perfurante<Damage> a todos os inimigos. Por 2 turnos, se um inimigo não usar uma <Classes>nova habilidade<Classes>, suas <Effects>habilidades terão 1 de cooldown adicional<Effects> por 1 turno; caso contrário, <SkillName>'Isobu: Tailed Beast Bomb'<SkillName> <Improvements>curará 5 de vida adicionais permanentemente<Improvements>. Esta habilidade acumula e não pode ser <Classes>counterada<Classes>.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "area_piercing_damage_10",
+        "if_enemy_uses_new_skill_isobu_healing_bonus_5_permanently"
+      ],
+      "caveats": [
+        "The cooldown penalty and the permanent healing upgrade are mutually exclusive branches."
+      ],
+      "interpretation_notes": "If an enemy does not use a new skill during the 2-turn condition, its skills receive +1 cooldown for 1 turn; otherwise Isobu's Tailed Beast Bomb gains permanent healing.",
+      "source_limitations": [
+        "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "kisame-body-double-s--explosive-water-shock-wave-3",
+      "character_variant_id": "kisame-body-double-s",
+      "ability_name": "Explosive Water Shock Wave",
+      "operation": "enemy_cooldown_increase",
+      "target_scope": "new_enemy_skills",
+      "effect_type": "team_chakra_removal_protection_and_enemy_cooldown_increase",
+      "effect_target": "mixed",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Kisame enche o campo de batalha com água. Por 4 turnos, Kisame e seus aliados <Effects>perderão 1 chakra a menos<Effects> devido a efeitos de <Classes>remoção ou roubo de chakra<Classes> usados neles e todos os inimigos que <Classes>usarem uma nova habilidade<Classes> terão o <Effects>tempo de recarga dessa habilidade aumentado em 1 turno<Effects>.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "ally_chakra_removal_and_steal_protection_for_4_turns"
+      ],
+      "caveats": [
+        "This is a mixed team-support and enemy-disruption effect; preserve both sides of the ability."
+      ],
+      "interpretation_notes": "For 4 turns, each new enemy skill has its cooldown increased by 1; allies also lose 1 less chakra to removal or theft.",
+      "source_limitations": [
+        "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-zabuza-s--executioner-strike-2",
+      "character_variant_id": "edo-tensei-zabuza-s",
+      "ability_name": "Executioner Strike",
+      "operation": "enemy_cooldown_increase",
+      "target_scope": "enemy",
+      "effect_type": "piercing_damage_and_cooldown_increase",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Zabuza executa um inimigo, causando 20 de dano perfurante. Por 1 turno, as habilidades desse inimigo terão 1 de recarga adicional.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "piercing_damage_20",
+        "cooldown_increase_by_1_for_1_turn"
+      ],
+      "caveats": [],
+      "interpretation_notes": "Increases the target enemy's skill cooldowns by 1 for 1 turn.",
+      "source_limitations": [
+        "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1",
+      "character_variant_id": "edo-tensei-ameyuri-s",
+      "ability_name": "Silent Dual Sword Rampage",
+      "operation": "enemy_cooldown_freeze",
+      "target_scope": "enemy_active_cooldowns",
+      "effect_type": "piercing_damage_and_cooldown_freeze",
+      "effect_target": "enemy",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Imbuindo suas espadas com eletricidade, Ameyuri <Damage>causa 20 de dano perfurante<Damage> a um inimigo. Esta habilidade irá <Improvements>causar 10 de dano adicional<Improvements> se esse inimigo estiver com seus tempos de recarga aumentados ou paralisados. Por 2 turnos, os <Effects>tempos de recarga desse inimigo serão paralisados<Effects>. Este efeito não acumula.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "piercing_damage_20",
+        "conditional_damage_bonus_10_if_cooldowns_already_increased_or_frozen"
+      ],
+      "caveats": [
+        "The effect does not stack."
+      ],
+      "interpretation_notes": "Paralyzes the target's cooldowns for 2 turns.",
+      "source_limitations": [
+        "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-ameyuri-s--lightning-rain-2",
+      "character_variant_id": "edo-tensei-ameyuri-s",
+      "ability_name": "Lightning Rain",
+      "operation": "enemy_cooldown_increase",
+      "target_scope": "all_enemies",
+      "effect_type": "area_piercing_damage_and_cooldown_increase",
+      "effect_target": "all_enemies",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Ameyuri lança raios para eletrocutar seus alvos, <Damage>causando 35 de dano perfurante a um inimigo e 15 a todos os outros<Damage>. Por 1 turno, todos os inimigos terão o <Effects>tempo de recarga de suas habilidades aumentado em 1<Effects>. Esta habilidade <Improvements>causa 10 de dano adicional<Improvements> a inimigos com seus tempos de recarga paralisados.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "area_piercing_damage",
+        "bonus_damage_10_against_enemies_with_frozen_cooldowns"
+      ],
+      "caveats": [],
+      "interpretation_notes": "Increases all enemy skill cooldowns by 1 for 1 turn.",
+      "source_limitations": [
+        "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-ameyuri-s--lightning-flow-trap-3",
+      "character_variant_id": "edo-tensei-ameyuri-s",
+      "ability_name": "Lightning Flow Trap",
+      "operation": "enemy_cooldown_increase",
+      "target_scope": "all_enemies",
+      "effect_type": "cooldown_increase_and_conditional_damage_amplification",
+      "effect_target": "all_enemies",
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Ameyuri envolve todos os seus inimigos com eletricidade. Por 1 turno, todos os inimigos terão seus <Effects>tempos de recarga aumentados em 1<Effects>, e qualquer inimigo que não usar uma nova habilidade irá <Improvements>receber 10 de dano adicional<Improvements> das habilidades de Ameyuri por 1 turno. Esta habilidade irá permanentemente <Improvements>durar 1 turno adicional<Improvements>.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "conditional_damage_bonus_10_if_enemy_does_not_use_new_skill"
+      ],
+      "caveats": [
+        "Cooldown increase and conditional damage bonus have separate triggers."
+      ],
+      "interpretation_notes": "Increases all enemy cooldowns by 1 for 1 turn; enemies that do not use a new skill receive 10 additional damage from Ameyuri's skills.",
+      "source_limitations": [
+        "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+      ]
+    },
+    {
+      "ability_id": "edo-tensei-itachi-s--izanami-7",
+      "character_variant_id": "edo-tensei-itachi-s",
+      "ability_name": "Izanami",
+      "operation": "countered_ability_cooldown_penalty",
+      "target_scope": "countered_enemy_ability",
+      "effect_type": "cooldown_increase",
+      "effect_target": "countered_ability",
+      "effect_duration": null,
+      "trigger": "counter bem-sucedido",
+      "evidence": "cooldown atual aumentado em 3",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "reactive_counter",
+        "permanent_enemy_mark",
+        "self_ability_ends_after_successful_counter"
+      ],
+      "caveats": [
+        "This penalty applies only to the ability successfully countered; it is not a global cooldown increase."
+      ],
+      "interpretation_notes": "After Izanami successfully counters an enemy skill, the current cooldown of that countered ability increases by 3.",
+      "source_limitations": []
+    }
+  ]
+}
