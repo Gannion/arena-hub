@@ -24299,16 +24299,14 @@
           "evidence": "Essa habilidade faz Edo Tensei Sasori (S) <Defense>invulnerável<Defense> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "limitations": [
-            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes.",
-            "Destinatário inferido como próprio personagem a partir do contexto do kit; confirmar em teste se houver efeito externo implícito."
-          ],
-          "target_resolution": "normalized_from_literal_description_and_review_notes"
+          "limitations": [],
+          "target_resolution": "explicit_in_literal_description",
+          "type": "invulnerability"
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Concede invulnerabilidade a Edo Tensei Sasori (S) por 1 turno."
+      "review_notes": "Concede invulnerabilidade ao próprio Edo Tensei Sasori (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-kakuzu-s--jiongu-deadly-embrace-1",
