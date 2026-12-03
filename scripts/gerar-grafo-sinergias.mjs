@@ -154,7 +154,7 @@ for (const consumer of abilities) {
 
       const consumerSelfRisk = ce.filter((e) => /self_damage|self_affliction|life_cost|health_cost|self_stun/i.test(norm(e.type)) ||
         (/self/i.test(norm(e.target)) && /self.{0,30}(damage|affliction|stun)|recebe.{0,20}dano/i.test(effectText(e))));
-      const providerCleanse = /effect_removal|affliction_removal|negative_effect_removal|conditional_effect_removal|cleanse/i.test(norm(pe.type)) &&
+      const providerCleanse = /(remov|cleanse)/i.test(norm(pe.type)) && !/chakra_removal|stack_removal|cooldown_removal/i.test(norm(pe.type)) &&
         /remov|remove|limpa|cleanse/i.test(providerText);
       if (consumerSelfRisk.length && providerCleanse && isExplicitAlly(pe)) {
         add(consumer, provider, "cleanse_support", { evidence: consumerSelfRisk[0].evidence }, pe,
