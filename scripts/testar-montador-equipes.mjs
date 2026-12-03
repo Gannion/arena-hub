@@ -28,14 +28,12 @@ for (const ability of abilities.filter((item) => item.status === "confirmed")) {
   abilitiesByCharacterId.set(ability.character_variant_id, group);
 }
 const comboSandbox = { abilitiesByCharacterId };
-vm.runInNewContext(`${internalComboFunction}\nglobalThis.testCombos = {
-  tayuya: explicitInternalCombos("tayuya").map((item) => [item.from.id, item.to.id]),
-  izumo: explicitInternalCombos("izumo-and-kotetsu-s").map((item) => [item.from.id, item.to.id])
-};`, comboSandbox);
-assert.ok(comboSandbox.testCombos.tayuya.some(([from, to]) =>
+const tayuyaCombos = vm.runInNewContext(`${internalComboFunction}\nexplicitInternalCombos("tayuya").map((item) => [item.from.id, item.to.id]);`, comboSandbox);
+const izumoCombos = vm.runInNewContext(`${internalComboFunction}\nexplicitInternalCombos("izumo-and-kotetsu-s").map((item) => [item.from.id, item.to.id]);`, comboSandbox);
+assert.ok(tayuyaCombos.some(([from, to]) =>
   from === "tayuya--demonic-flute-illusion-3" && to === "tayuya--doki-ghosts-2"),
   "Doki Ghosts deve ser reconhecida como sequência interna após Demonic Flute Illusion.");
-assert.ok(comboSandbox.testCombos.izumo.some(([from, to]) =>
+assert.ok(izumoCombos.some(([from, to]) =>
   from === "izumo-and-kotetsu-s--starch-syrup-capturing-field-2" && to === "izumo-and-kotetsu-s--mace-crush-1"),
   "Mace Crush deve ser reconhecida como sequência interna após Starch Syrup Capturing Field.");
 
