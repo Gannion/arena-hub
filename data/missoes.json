@@ -2,5 +2,34 @@
   "schema_version": "1.0.0",
   "dataset": "missoes",
   "game": "Naruto Arena Classic",
-  "records": []
+  "records": [
+    {
+      "id": "tsunade-s-unlock",
+      "name": "Missão de Tsunade (S) — desbloqueio da nova versão",
+      "description": "A atualização oficial informa que jogadores que já haviam concluído a missão de Tsunade (S) passam a ter a nova Tsunade (S) desbloqueada. Os requisitos detalhados da missão não aparecem no anúncio consultado.",
+      "requirements": [],
+      "required_characters": [],
+      "required_wins": null,
+      "reward_character_variant_id": "tsunade-s",
+      "status": "pending",
+      "evidence": "documented",
+      "sources": [
+        "naruto-arena-balance-update-2-1-3"
+      ]
+    },
+    {
+      "id": "shinobi-alliance-tsunade-s-unlock",
+      "name": "Missão de Shinobi Alliance Tsunade (S)",
+      "description": "A atualização oficial confirma a criação de uma nova missão para Shinobi Alliance Tsunade (S), mas não apresenta os requisitos detalhados no anúncio consultado.",
+      "requirements": [],
+      "required_characters": [],
+      "required_wins": null,
+      "reward_character_variant_id": "shinobi-alliance-tsunade-s",
+      "status": "pending",
+      "evidence": "documented",
+      "sources": [
+        "naruto-arena-balance-update-2-1-3"
+      ]
+    }
+  ]
 }
