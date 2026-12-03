@@ -48,7 +48,8 @@ const isExplicitEnemy = (effect) => enemyOnlyTargets.has(norm(effect.target)) ||
   (norm(effect.target) === "mixed" && /inimig|enemy|opponent/i.test(String(effect.evidence || "")));
 const isExplicitAlly = (effect) => isAlly(effect) && !/enemy|inimig/i.test(norm(effect.target));
 const hasPiercing = (ability) => /piercing|perfurante|dano perfurante/i.test([...(ability.effect_type || []), ability.description_raw].join(" "));
-const isSlowClass = (ability) => (ability.effect_type || []).some((value) => /^(action|delayed)$/i.test(value));
+const isSlowClass = (ability) => (ability.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)) &&
+  !(ability.effect_type || []).some((value) => /instant/i.test(value));
 const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ...(effect.limitations || [])].filter(Boolean).join(" ");
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
 const candidates = [];
@@ -146,8 +147,11 @@ for (const consumer of abilities) {
       const providerText = effectText(pe);
       const explicitDefenseLock = /não poderá.{0,70}(reduzir dano|ficar invulnerável|se tornar invulnerável)|incapaz.{0,50}(reduzir dano|invulnerável)|cannot.{0,70}(reduce damage|become invulnerable)|ignore todos os efeitos defensivos|ignorar todos os efeitos defensivos/i.test(providerText) ||
         /defense_lock|damage_reduction_suppression|invulnerability_suppression/.test(norm(pe.type));
+      const consumerAlreadyHasDefenseLock = ce.some((effect) =>
+        /defense_lock|damage_reduction_suppression|invulnerability_suppression/i.test(norm(effect.type)) ||
+        /não poderá.{0,70}(reduzir dano|ficar invulnerável|se tornar invulnerável)|cannot.{0,70}(reduce damage|become invulnerable)/i.test(effectText(effect)));
       if (needsDamageAmp && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
-          !hasPiercing(consumer) && isSlowClass(consumer)) {
+          !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock) {
         add(consumer, provider, "defense_window_followup", { evidence: damageNeed[0].evidence }, pe,
           "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
           ["Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
