@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "updated_at": "2026-12-03",
   "methodology": {
     "principle": "Interpretar condições, custos, alvos, duração e consequências das habilidades. Uma sinergia existe quando uma habilidade de um ninja prepara, habilita, potencializa, protege ou financia uma habilidade de outro.",
@@ -67,7 +67,35 @@
         "Não presumir que efeito em aliado escolhido também alcança todos os aliados.",
         "Não presumir compatibilidade entre classes diferentes.",
         "Não inferir eficácia competitiva, taxa de vitória ou melhor equipe sem dados de partidas."
-      ]
+      ],
+      "engine_support": {
+        "provider_match_kinds": [
+          "enemy_stun",
+          "ally_chakra_supply_or_cost_reduction",
+          "enemy_defense_disruption",
+          "enemy_damage_taken_amplification",
+          "enemy_mark",
+          "ally_protection_or_healing",
+          "ally_reactive_counter_or_reflect",
+          "ally_cooldown_support"
+        ],
+        "candidate_families": [
+          "setup_payoff",
+          "resource_support",
+          "reactive_support",
+          "protection_window",
+          "control_counterplay",
+          "kit_sequence"
+        ],
+        "notes": "O motor combina regras curadas com relações candidatas. As famílias candidatas são explicações de compatibilidade, não garantias de sequência ou vitória. Alvos genéricos anteriores foram normalizados a partir da descrição literal e das notas de revisão; quando a habilidade afeta mais de um destinatário, recipient_options preserva os escopos envolvidos."
+      },
+      "target_normalization": {
+        "normalized_effects": 590,
+        "generic_target_remaining": 0,
+        "mixed_recipient_effects": 86,
+        "method": "target inferido a partir da evidência literal e review_notes; recipient_options mantém mais de um destinatário quando aplicável",
+        "caveat": "A normalização de escopo não decompõe automaticamente um efeito composto em efeitos atômicos. O tipo composto e as limitações continuam registrados."
+      }
     }
   },
   "rules": [
