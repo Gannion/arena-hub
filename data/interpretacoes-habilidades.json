@@ -286,13 +286,23 @@
       "effects": [
         {
           "type": "cost_increase",
-          "target": "self_or_actor",
-          "evidence": "anentemente. Cada uso dessa habilidade irá <Damage>causar 5 de dano affliction a mais<Damage> e <Improvements>custará 2 chakra aleatório adicional<Improvements>. Chouji pode comer apenas <Classes>três<Classes> pílulas.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_ability",
+          "amount": 2,
+          "resource": "random_chakra",
+          "trigger": "em cada uso de Akimichi Pills",
+          "duration": "até o limite de três pílulas",
+          "evidence": "Cada uso dessa habilidade irá <Damage>causar 5 de dano affliction a mais</Damage> e <Improvements>custará 2 chakra aleatório adicional</Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "medium",
+          "limitations": [
+            "A habilidade pode ser usada no máximo três vezes.",
+            "O texto confirma o acréscimo de 2 chakra aleatório por uso, mas não detalha separadamente como o custo acumulado é exibido entre ativações.",
+            "Cada uso também aumenta em 5 o dano affliction recebido por Chouji."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: o custo adicional pertence à própria habilidade Akimichi Pills, não ao inimigo. O efeito torna o uso repetido progressivamente mais caro e também aumenta o dano affliction recebido por Chouji."
     },
     {
       "ability_id": "akimichi-chouji--effortless-block-4",
@@ -3014,7 +3024,42 @@
       "ability_id": "hatake-kakashi-s--finishing-raikiri-5",
       "character_variant_id": "hatake-kakashi-s",
       "ability_name": "Finishing Raikiri",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_amplification",
+          "target": "enemy",
+          "amount": 10,
+          "trigger": "ao usar Finishing Raikiri contra o mesmo inimigo que satisfaz uma das condições",
+          "evidence": "Esta habilidade <Improvements>causará 10 de dano adicional</Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado</Classes> ou se <SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele</Classes> no turno anterior.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus exige que o mesmo inimigo esteja atordoado no momento do ataque ou tenha sido atingido por Lightning Beast Fang no turno anterior.",
+            "A descrição apresenta as duas condições como alternativas (OU)."
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "target_status",
+          "status": "stunned",
+          "target": "same_enemy",
+          "evidence": "<Classes>se o inimigo estiver atordoado</Classes>",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "kind": "skill_prerequisite",
+          "ability_name": "Lightning Beast Fang",
+          "target": "same_enemy",
+          "timing": "turn_previous",
+          "evidence": "<SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele</Classes> no turno anterior.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: Finishing Raikiri recebe +10 de dano contra o mesmo inimigo se ele estiver atordoado OU se Lightning Beast Fang tiver sido usada nele no turno anterior. A relação exige identidade do alvo e janela temporal."
     },
     {
       "ability_id": "yamato-s--sanctuary-enlightenment-enclosing-palm-1",
@@ -3827,13 +3872,34 @@
       "effects": [
         {
           "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Usando High Speed Assault, Akatsuchi causa 25 de dano a 1 inimigo. Nos 3 turnos seguintes, esta habilidade custará 1 chakra aleatório adicional e causará 15 de dano adicional.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_ability",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "após usar High Speed Assault",
+          "duration": "nos três turnos seguintes",
+          "evidence": "Nos 3 turnos seguintes, esta habilidade custará 1 chakra aleatório adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O custo adicional afeta High Speed Assault, não o inimigo nem todas as habilidades de Akatsuchi."
+          ]
+        },
+        {
+          "type": "damage_amplification",
+          "target": "self_ability",
+          "amount": 15,
+          "trigger": "após usar High Speed Assault",
+          "duration": "nos três turnos seguintes",
+          "evidence": "e causará 15 de dano adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus de dano também se aplica à própria High Speed Assault."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: o custo adicional é da própria High Speed Assault durante os três turnos seguintes; não é aumento de custo imposto ao inimigo."
     },
     {
       "ability_id": "akatsuchi-s--golem-2",
@@ -3842,13 +3908,34 @@
       "effects": [
         {
           "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Akatsuchi usa Golem em todos os inimigos causando 15 de dano neles. Nos 3 turnos seguintes, esta habilidade custará 1 chakra aleatório adicional e causará 10 de dano adicional.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self_ability",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "após usar Golem",
+          "duration": "nos três turnos seguintes",
+          "evidence": "Nos 3 turnos seguintes, esta habilidade custará 1 chakra aleatório adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O custo adicional afeta Golem, não o inimigo nem todas as habilidades de Akatsuchi."
+          ]
+        },
+        {
+          "type": "damage_amplification",
+          "target": "self_ability",
+          "amount": 10,
+          "trigger": "após usar Golem",
+          "duration": "nos três turnos seguintes",
+          "evidence": "e causará 10 de dano adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O bônus de dano também se aplica à própria Golem."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: o custo adicional é da própria Golem durante os três turnos seguintes; não é aumento de custo imposto ao inimigo."
     },
     {
       "ability_id": "akatsuchi-s--golem-chakra-devour-3",
@@ -4810,14 +4897,49 @@
       "ability_name": "Lightning Release",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "va. Enquanto ativa, ele ganha 10 pontos de redução de dano. Cada vez que essa habilidade é usada, ela custa 1 chakra aleatório adicional, seu dano adicional aumenta em 10 e concede 5 pontos adicionais de redução de dano.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "cost_increase",
+          "target": "self_ability",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "a cada uso de Lightning Release",
+          "duration": "progressivo enquanto a habilidade continuar sendo usada",
+          "evidence": "Cada vez que essa habilidade é usada, ela custa 1 chakra aleatório adicional",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O custo adicional está vinculado à própria Lightning Release.",
+            "O bônus de dano adicional permanece até Raikage usar outra habilidade ofensiva."
+          ]
+        },
+        {
+          "type": "damage_amplification",
+          "target": "self_ability",
+          "amount": 10,
+          "trigger": "a cada uso de Lightning Release",
+          "duration": "permanente até usar uma nova habilidade ofensiva",
+          "evidence": "seu dano adicional aumenta em 10",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O aumento do bônus de dano é progressivo e é encerrado quando Raikage usa uma nova habilidade ofensiva."
+          ]
+        },
+        {
+          "type": "protection",
+          "target": "self",
+          "amount": 5,
+          "trigger": "a cada uso de Lightning Release",
+          "duration": "enquanto Lightning Release permanecer ativa",
+          "evidence": "concede 5 pontos adicionais de redução de dano.",
+          "review_status": "manually_reviewed",
+          "confidence": "medium",
+          "limitations": [
+            "A habilidade também concede 10 pontos de redução de dano enquanto ativa; cada uso adiciona mais 5."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: Lightning Release não gera chakra. Cada uso aumenta o custo da própria habilidade em 1 chakra aleatório, eleva seu bônus de dano em 10 e acrescenta 5 pontos de redução de dano."
     },
     {
       "ability_id": "raikage-s--liger-bomb-2",
@@ -6296,7 +6418,40 @@
       "ability_id": "white-zetsu-s--clones-assault-2",
       "character_variant_id": "white-zetsu-s",
       "ability_name": "Clones Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "self_ability",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "quando White Zetsu tiver 3, 6 ou 9 clones",
+          "duration": "enquanto a condição de contagem de clones estiver satisfeita",
+          "evidence": "Com 3/6/9 clones, essa habilidade <Effects>custa 1 chakra aleatório adicional</Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O custo adicional depende da quantidade de clones; não é um aumento progressivo a cada uso.",
+            "O dano varia com a quantidade de clones: 25/45/65.",
+            "A habilidade não pode ser counterada."
+          ]
+        }
+      ],
+      "conditions": [
+        {
+          "kind": "resource_cost_condition",
+          "condition": "clone_count",
+          "values": [
+            3,
+            6,
+            9
+          ],
+          "evidence": "Com 3/6/9 clones",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado: o custo adicional de 1 chakra aleatório é condicional à quantidade de clones (3, 6 ou 9), não um custo imposto ao inimigo nem uma escalada por uso."
     },
     {
       "ability_id": "white-zetsu-s--mass-reproduction-3",
@@ -8980,9 +9135,15 @@
       "tsunade--painful-sky-leg-1",
       "kinuta-dosu--sound-manipulation-2",
       "yamanaka-ino--mind-body-disturbance-1",
-      "sai-s--great-beast-painting-snake-2"
+      "sai-s--great-beast-painting-snake-2",
+      "akimichi-chouji--akimichi-pills-3",
+      "hatake-kakashi-s--finishing-raikiri-5",
+      "akatsuchi-s--high-speed-assault-1",
+      "akatsuchi-s--golem-2",
+      "raikage-s--lightning-release-1",
+      "white-zetsu-s--clones-assault-2"
     ],
-    "reviewed_count": 21,
+    "reviewed_count": 27,
     "reviewed_at": "2026-12-03"
   }
 }
