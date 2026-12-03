@@ -361,6 +361,8 @@ assert.equal(graph.candidates.some((item) =>
   item.relation === "protection_window" &&
   item.provider_ability_id === "shinobi-alliance-bee-s--hachibi-chakra-cloak-3"), false,
   "Cura própria de Hachibi Chakra Cloak não pode ser usada como cura de um aliado consumidor.");
+assert.equal(graph.summary.relation_counts.protection_window, 237,
+  "A família de cura pós-custo deve excluir os 15 pares baseados em cura própria de Hachibi Chakra Cloak.");
 const karinChakraTransferCandidates = immunitySupportCandidates.filter((item) =>
   item.consumer_ability_id === "karin-s--chakra-transfer-3");
 assert.equal(karinChakraTransferCandidates.length, 2,
