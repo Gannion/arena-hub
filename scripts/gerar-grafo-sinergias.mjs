@@ -137,6 +137,17 @@ for (const consumer of abilities) {
            "Não considerar remoção aplicada a inimigo como limpeza de aliado."]);
       }
 
+      const riskKinds = consumerSelfRisk.map((e) => norm(e.type) + " " + effectText(e)).join(" ");
+      const immunityKind = /affliction|aflição/.test(riskKinds) ? /affliction_immunity|harmful_effect_immunity|effect_immunity/ :
+        /stun|atordo/.test(riskKinds) ? /stun_immunity|harmful_effect_immunity|effect_immunity/ :
+        /damage|dano/.test(riskKinds) ? /damage_immunity|harmful_effect_immunity|effect_immunity/ : null;
+      if (consumerSelfRisk.length && immunityKind && immunityKind.test(norm(pe.type)) && isExplicitAlly(pe)) {
+        add(consumer, provider, "immunity_support", { evidence: consumerSelfRisk[0].evidence }, pe,
+          "A consumidora documenta exposição/risco próprio a um efeito e a provedora concede imunidade compatível ao aliado.",
+          ["A imunidade precisa corresponder ao tipo de risco; imunidade a Affliction não protege contra stun ou dano direto.",
+           "Conferir duração, destinatário e se a imunidade está ativa no momento do risco."]);
+      }
+
       const consumerCooldown = Number(consumer.cooldown);
       const providerCooldownSupport = /cooldown_reduction|cooldown_reset|team_cooldown_reduction|cooldown_removal/i.test(norm(pe.type)) &&
         isExplicitAlly(pe);
@@ -148,7 +159,7 @@ for (const consumer of abilities) {
       }
 
       const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
-      const providerSkillSuppression = /mechanic_suppression|effect_suppression|conditional_effect_suppression|offensive_skill_removal|ability_replacement|effect_termination|skill_cancellation|delayed_skill_termination/i.test(norm(pe.type));
+      const providerSkillSuppression = /mechanic_suppression|effect_suppression|conditional_effect_suppression|offensive_skill_removal|effect_removal|ability_replacement|effect_termination|skill_cancellation|delayed_skill_termination/i.test(norm(pe.type));
       if (consumerReactive && providerSkillSuppression && isExplicitEnemy(pe)) {
         add(consumer, provider, "enemy_skill_interference", { evidence: consumer.description_raw }, pe,
           "A consumidora reage ao uso de nova habilidade ofensiva pelo inimigo; a provedora interfere, suprime, termina, cancela ou substitui habilidades inimigas.",
