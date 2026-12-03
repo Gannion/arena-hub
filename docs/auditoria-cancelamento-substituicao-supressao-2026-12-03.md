@@ -129,6 +129,7 @@ A suíte oficial compara os 27 registros com os efeitos revisados em `data/inter
 
 - **Edo Tensei Hanzo — Contaminated Battlefield:** o campo ignora cura e suprime defesa destrutível de todos os personagens, inclusive aliados de Hanzo. O grafo registra **56 conflitos** com habilidades que curam aliados/próprio usuário e **52 conflitos** com habilidades que concedem defesa destrutível. A filtragem exclui cura aplicada ao inimigo, supressão de cura e habilidades que destroem defesa inimiga.
 - **Edo Tensei Ameyuri — Lightning Rain:** o bônus de 10 de dano exige cooldown inimigo paralisado, não simplesmente aumentado nem personagem paralisado. Foram identificados exatamente dois provedores compatíveis: Uchiha Sasuke (S) — Lightning Blade e Flying Corrupt Chidori. O conjunto de relações `enemy_cooldown_setup` contém 13 candidatos após separar aumento de cooldown de congelamento/paralisação.
+- **Sennin Kabuto — Sage Art: White Rage:** foram criados 12 candidatos de interação temporal com habilidades que reagem ao uso de uma nova habilidade ofensiva inimiga. White Rage atrasa a habilidade por 1 turno e paralisa o inimigo; não a cancela. A ordem entre registro do uso, gatilho reativo e resolução continua pendente de validação.
 
 ## Próxima ação no motor
 
