@@ -130,7 +130,7 @@
           "resource": "random_chakra",
           "duration": "próximos 3 turnos",
           "trigger": "após usar Double Headed Wolf",
-          "evidence": "Nos próximos 3 turnos, 'Garouga' é melhorado e custará 1 chakra aleatório a menos.",
+          "evidence": "Nos próximos 3 turnos, <SkillName>'Garouga'<SkillName> é melhorado e <Improvements>custará 1 chakra aleatório a menos<Improvements>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
