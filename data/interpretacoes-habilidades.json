@@ -1587,7 +1587,21 @@
       "ability_id": "haku--flying-water-needles-of-death-1",
       "character_variant_id": "haku",
       "ability_name": "Flying Water Needles of Death",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_conditional_damage_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Haku arremessa várias agulhas de água, <Damage>causando 35 de dano<Damage> a um inimigo. Quando aprimorada por <SkillName>'Demonic Ice Mirrors'<SkillName>, essa habilidade irá <Damage>causar 45 de dano<Damage> ao alvo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano a um inimigo; quando aprimorada por Demonic Ice Mirrors, causa 45. É um ataque que recebe +10 dano durante a janela de aprimoramento."
     },
     {
       "ability_id": "haku--acupuncture-2",
@@ -1595,38 +1609,59 @@
       "ability_name": "Acupuncture",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Haku atinge os pontos de acupuntura de um inimigo, <Effects>atordoando<Effects> suas habilidades por 1 turno. Quando aprimorada por <SkillName>'Demonic Ice Mirrors'<Skill",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "s por 1 turno. Quando aprimorada por <SkillName>'Demonic Ice Mirrors'<SkillName>, irá <Improvements>atordoar por 2 turnos<Improvements>. Essa habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade <Invisible>ignora invulnerabilidade<Invisible>",
-          "conditional": true
+          "type": "stun_and_conditional_duration_upgrade_bypassing_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Haku atinge os pontos de acupuntura de um inimigo, <Effects>atordoando<Effects> suas habilidades por 1 turno. Quando aprimorada por <SkillName>'Demonic Ice Mirrors'<SkillName>, irá <Improvements>atordoar por 2 turnos<Improvements>. Essa habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa as habilidades do alvo por 1 turno, ou 2 turnos quando aprimorada por Demonic Ice Mirrors. Ignora invulnerabilidade. Controle de alvo que escala durante a preparação."
     },
     {
       "ability_id": "haku--demonic-ice-mirrors-3",
       "character_variant_id": "haku",
       "ability_name": "Demonic Ice Mirrors",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_named_skill_upgrades_destructible_defense_and_stun_immunity",
+          "target": "as specified in official description",
+          "evidence": "Haku cria numerosos espelhos, <Damage>causando 10 de dano<Damage> a todos os inimigos por 3 turnos. Nos próximos 3 turnos, <Improvements><SkillName>'Flying Water Needles of Death'<SkillName><Improvements> e <SkillName>'Acupuncture'<SkillName> serão aprimorados. Durante esse tempo, Haku ganha 30 <Defense>pontos de defesa destrutível<Defense> e irá <Defense>ignorar efeitos atordoantes<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a todos os inimigos por 3 turnos. Aprimora Flying Water Needles of Death e Acupuncture nos próximos 3 turnos; durante a mesma janela, Haku recebe 30 de defesa destrutível e ignora efeitos atordoantes. É preparação ofensiva e defensiva conjunta."
     },
     {
       "ability_id": "haku--mirror-transfer-4",
       "character_variant_id": "haku",
       "ability_name": "Mirror Transfer",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Haku <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Haku por 1 turno."
     },
     {
       "ability_id": "young-kakashi--white-fang-slash-1",
@@ -3189,25 +3224,81 @@
       "ability_id": "gekko-hayate--crescent-moon-slash-1",
       "character_variant_id": "gekko-hayate",
       "ability_name": "Crescent Moon Slash",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_permanent_named_skill_scaling",
+          "target": "as specified in official description",
+          "evidence": "Hayate salta sobre um inimigo por cima, <Damage>causando 20 de dano perfurante<Damage>. Permanentemente, <SkillName>'Dance of the Crescent Moon'<SkillName> <Improvements>causará 10 de dano adicional<Improvements> sempre que esta habilidade for usada. Esse efeito é acumulativo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e aumenta permanentemente em 10 o dano de Dance of the Crescent Moon a cada uso. O bônus acumula, criando uma linha de jogo de preparação do ataque principal."
     },
     {
       "ability_id": "gekko-hayate--dance-of-the-crescent-moon-2",
       "character_variant_id": "gekko-hayate",
       "ability_name": "Dance of the Crescent Moon",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability_and_damage",
+          "target": "as specified in official description",
+          "evidence": "Usando sua espada junto com genjutsu, Hayate torna-se <Defense>invulnerável<Defense> por 1 turno e <Damage>causa 35 de dano<Damage> a um inimigo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hayate por 1 turno e causa 35 de dano a um inimigo. Recebe bônus permanente acumulado de Crescent Moon Slash e Eavesdrop quando seus gatilhos são cumpridos."
     },
     {
       "ability_id": "gekko-hayate--eavesdrop-3",
       "character_variant_id": "gekko-hayate",
       "ability_name": "Eavesdrop",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_and_permanent_named_skill_scaling",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, a primeira <Classes>habilidade ofensiva<Classes> usada em Hayate será <Defense>counterada<Defense>. <Invisible>Esta habilidade é invisível<Invisible> no primeiro turno. Se for bem-sucedido, <SkillName>'Dance of the Crescent Moon'<SkillName> irá permanentemente <Improvements>causar 10 de dano adicional<Improvements> sempre que esta habilidade for usada. Esse efeito é acumulativo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, countera a primeira habilidade ofensiva usada em Hayate. É invisível no primeiro turno. Se o counter for bem-sucedido, Dance of the Crescent Moon recebe permanentemente +10 dano por uso, acumulando. Sinergia direta com o ataque principal."
     },
     {
       "ability_id": "gekko-hayate--determined-retreat-4",
       "character_variant_id": "gekko-hayate",
       "ability_name": "Determined Retreat",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Gekko Hayate <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Gekko Hayate por 1 turno."
     },
     {
       "ability_id": "baki--sudden-strike-1",
@@ -9008,7 +9099,21 @@
       "ability_id": "hachibi-bee-s--hachibi-chakra-bones-1",
       "character_variant_id": "hachibi-bee-s",
       "ability_name": "Hachibi Chakra Bones",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_gain_and_threshold_unbreakable_damage_reduction_and_heal",
+          "target": "as specified in official description",
+          "evidence": "Hachibi Bee ativa suas habilidades e ganha 1 Hachibe Stack. Com 1 Hachibi Stack, ele ganha 5 pontos de redução de dano inquebrável. Com 2 Hachibi Stacks, ele ganha 30% de redução de dano inquebrável. Com 3 Hachibi Stacks, ele ganha 50% de redução de dano inquebrável e cura 5 de vida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ativa habilidades de Bee e concede 1 Hachibi Stack. Os marcos de stack concedem redução de dano inquebrável: 5 pontos com 1 stack, 30% com 2, e 50% mais cura de 5 de vida com 3. A descrição não informa duração nem limite além dos patamares explicitados."
     },
     {
       "ability_id": "hachibi-bee-s--lariat-2",
@@ -9016,28 +9121,59 @@
       "ability_name": "Lariat",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "30 de dano a esse inimigo; Com 2 Hachibi Stacks, esta habilidade causará 40 de dano a um inimigo e atordoa as habilidades ofensivas de todos os outros inimigos por 1 turno; Com 3 Hachibi Stacks, causa 65 de",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade causará 40 de dano a um inimigo e atordoa as habilidade",
-          "conditional": true
+          "type": "healing_damage_and_stack_threshold_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Bee decapita um inimigo, curando 10 de vida e causando 30 de dano a esse inimigo; Com 2 Hachibi Stacks, esta habilidade causará 40 de dano a um inimigo e atordoa as habilidades ofensivas de todos os outros inimigos por 1 turno; Com 3 Hachibi Stacks, causa 65 de dano perfurante a um inimigo ignorando invulnerabilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura 10 e causa 30 de dano no modo base. Com 2 stacks, causa 40 de dano e atordoa habilidades ofensivas dos demais inimigos por 1 turno. Com 3 stacks, causa 65 de dano perfurante e ignora invulnerabilidade. A habilidade tem escalonamento por stacks, mudando alvo/controle e penetração."
     },
     {
       "ability_id": "hachibi-bee-s--hachibi-tailed-beast-bomb-3",
       "character_variant_id": "hachibi-bee-s",
       "ability_name": "Hachibi Tailed Beast Bomb",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing_area_damage_and_stack_threshold_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Bee dispara uma bomba de energia concentrada, curando 10 de vida e depois causando 20 de dano a todos os inimigos; Com 2 Hachibi Stacks, esta habilidade causará 20 de dano affliction a todos os inimigos por 2 turnos (classificada como Ação); Com 3 Hachibi Stacks, esta habilidade causará 40 de dano a todos os inimigos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura 10 e causa 20 de dano a todos no modo base. Com 2 stacks, aplica 20 de dano affliction em área por 2 turnos, classificado como Ação. Com 3 stacks, causa 40 de dano a todos. O resultado varia por patamar de Hachibi Stack."
     },
     {
       "ability_id": "hachibi-bee-s--hachibi-tails-block-4",
       "character_variant_id": "hachibi-bee-s",
       "ability_name": "Hachibi Tails Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hachibi Bee (S) invulnerável por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; patamares, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hachibi Bee (S) por 1 turno."
     },
     {
       "ability_id": "darui-s--laser-circus-1",
@@ -22299,9 +22435,21 @@
       "gaara-rehabilitated--sand-mastery-1",
       "gaara-rehabilitated--desert-imperial-funeral-2",
       "gaara-rehabilitated--quicksand-waterfall-3",
-      "gaara-rehabilitated--shield-of-shukaku-4"
+      "gaara-rehabilitated--shield-of-shukaku-4",
+      "gekko-hayate--crescent-moon-slash-1",
+      "gekko-hayate--dance-of-the-crescent-moon-2",
+      "gekko-hayate--eavesdrop-3",
+      "gekko-hayate--determined-retreat-4",
+      "hachibi-bee-s--hachibi-chakra-bones-1",
+      "hachibi-bee-s--lariat-2",
+      "hachibi-bee-s--hachibi-tailed-beast-bomb-3",
+      "hachibi-bee-s--hachibi-tails-block-4",
+      "haku--flying-water-needles-of-death-1",
+      "haku--acupuncture-2",
+      "haku--demonic-ice-mirrors-3",
+      "haku--mirror-transfer-4"
     ],
-    "reviewed_count": 578,
+    "reviewed_count": 590,
     "reviewed_at": "2026-12-03"
   }
 }
