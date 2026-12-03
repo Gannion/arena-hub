@@ -1734,7 +1734,21 @@
       "ability_id": "tsuchi-kin--illusion-bell-needles-1",
       "character_variant_id": "tsuchi-kin",
       "ability_name": "Illusion Bell Needles",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_two_conditional_sequence_bonuses",
+          "target": "as specified in official description",
+          "evidence": "Um inimigo <Damage>recebe 15 de dano<Damage>. Se usado um turno após <SkillName>'Needle and Bell Trap'<SkillName>, esse inimigo irá <Improvements>receber 15 de dano adicional<Improvements>. Se usado um turno após <SkillName>'Unnerving Bells'<SkillName>, esse inimigo <Improvements>irá receber 25 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano. Se usada um turno após Needle and Bell Trap, causa +15 dano; se usada um turno após Unnerving Bells, causa +25 dano. O bônus depende da habilidade imediatamente anterior conforme janela temporal descrita."
     },
     {
       "ability_id": "tsuchi-kin--needle-and-bell-trap-2",
@@ -1742,28 +1756,59 @@
       "ability_name": "Needle and Bell Trap",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Um inimigo <Effects>será atordoado<Effects> por 1 turno. Se usado um turno após <SkillName>'Illusion Bell Needles'<SkillName>, esse in",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": true
+          "type": "stun_and_conditional_defense_lock",
+          "target": "as specified in official description",
+          "evidence": "Um inimigo <Effects>será atordoado<Effects> por 1 turno. Se usado um turno após <SkillName>'Illusion Bell Needles'<SkillName>, esse inimigo ficará <Improvements>incapaz<Improvements> de <Defense>reduzir dano<Defense> ou se <Defense>tornar invulnerável<Defense> por 2 turns.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa um inimigo por 1 turno. Se usada um turno após Illusion Bell Needles, impede o alvo de reduzir dano ou ficar invulnerável por 2 turnos. É uma sequência de preparação/controle que cria janela para dano."
     },
     {
       "ability_id": "tsuchi-kin--unnerving-bells-3",
       "character_variant_id": "tsuchi-kin",
       "ability_name": "Unnerving Bells",
-      "effects": []
+      "effects": [
+        {
+          "type": "random_chakra_removal_and_conditional_permanent_melee_damage_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Um inimigo <Effects>perde 1 chakra aleatório<Effects>. Se usado um turno após <SkillName>'Illusion Bell Needles'<SkillName>, esse inimigo irá <Improvements>receber 5 de dano não-affliction adicional<Improvements> de <Classes>habilidades Melee<Classes> permanentemente.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove 1 chakra aleatório do alvo. Se usada um turno após Illusion Bell Needles, o alvo passa permanentemente a receber +5 dano não-affliction de habilidades Melee. É uma preparação de amplificação de dano por classe."
     },
     {
       "ability_id": "tsuchi-kin--sharp-analysis-4",
       "character_variant_id": "tsuchi-kin",
       "ability_name": "Sharp Analysis",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Tsuchi Kin invulnerável por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Tsuchi Kin por 1 turno."
     },
     {
       "ability_id": "abumi-zaku--air-cutter-1",
@@ -3134,25 +3179,81 @@
       "ability_id": "touji-mizuki--kunai-assault-1",
       "character_variant_id": "touji-mizuki",
       "ability_name": "Kunai Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "two_turn_piercing_damage_over_time",
+          "target": "as specified in official description",
+          "evidence": "Mizuki arremessa um número de kunais a um inimigo, <Damage>causando 15 de dano perfurante<Damage> a ele por 2 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante ao inimigo por 2 turnos."
     },
     {
       "ability_id": "touji-mizuki--execution-shuriken-2",
       "character_variant_id": "touji-mizuki",
       "ability_name": "Execution Shuriken",
-      "effects": []
+      "effects": [
+        {
+          "type": "limited_use_piercing_damage_scaling_by_life_lost",
+          "target": "as specified in official description",
+          "evidence": "Mizuki arremessa uma de suas shurikens gigantes a um inimigo, <Damage>causando 20 de dano perfurante a ele<Damage>, e <Damage>10 de dano adicional<Damage> para <Classes>cada 20 de vida<Classes> que ele <Classes>perdeu<Classes>. Mizuki carrega apenas 2 dessas shurikens gigantes ao mesmo tempo e <Invisible>só pode usar essa habilidade duas vezes<Invisible> em uma partida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e +10 dano por cada 20 pontos de vida que o alvo perdeu. Mizuki possui apenas 2 usos por partida. O bônus escala com a vida perdida pelo alvo, não com vida atual fixa."
     },
     {
       "ability_id": "touji-mizuki--genjutsu-ambush-tactics-3",
       "character_variant_id": "touji-mizuki",
       "ability_name": "Genjutsu Ambush Tactics",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_next_turn_invulnerability_and_two_named_skill_upgrades_with_termination_trigger",
+          "target": "as specified in official description",
+          "evidence": "No próximo turno, Mizuki se <Defense>tornará invulnerável<Defense>, <SkillName>'Execution Shuriken'<SkillName> irá <Improvements>causar 30 de dano adicional<Improvements> e <SkillName>'Kunai Assault'<SkillName> irá <Damage>causar 30 de dano perfurante<Damage> instantaneamente. Essa habilidade <Effects>terminará<Effects> se <Classes>Mizuki receber novo dano ofensivo<Classes>. Essa habilidade é <Invisible>invisível<Invisible> no primeiro turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Prepara o turno seguinte: Mizuki fica invulnerável, Execution Shuriken causa +30 dano e Kunai Assault causa instantaneamente 30 de dano perfurante. Termina se Mizuki receber novo dano ofensivo. É invisível no primeiro turno. A condição de término pode interromper a preparação antes de resolver."
     },
     {
       "ability_id": "touji-mizuki--mizuki-dodge-4",
       "character_variant_id": "touji-mizuki",
       "ability_name": "Mizuki Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Touji Mizuki <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Touji Mizuki por 1 turno."
     },
     {
       "ability_id": "umino-iruka--shuriken-throw-1",
@@ -16411,16 +16512,19 @@
       "ability_name": "Puppet Flamethrower",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ade terá um efeito diferente, <Improvements>causando 20 de dano affliction<Improvements> e <Effects>atordoando<Effects> <Classes>habilidades ofensivas<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas<Classes> por 1 turno",
-          "conditional": false
+          "type": "affliction_damage_delayed_permanent_affliction_and_conditional_offensive_stun",
+          "target": "as specified in official description",
+          "evidence": "Sasori <Damage>causa 10 de dano affliction<Damage> a um inimigo. No próximo turno, esse inimigo irá <Damage>receber 5 de dano affliction permanentemente<Damage>. Se usada em um inimigo afetado por <SkillName>'Water Stream Shooters'<SkillName>, essa habilidade terá um efeito diferente, <Improvements>causando 20 de dano affliction<Improvements> e <Effects>atordoando<Effects> <Classes>habilidades ofensivas<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction e prepara mais 5 de dano affliction permanente a partir do turno seguinte. Se o alvo estiver afetado por Water Stream Shooters, em vez do efeito normal causa 20 de dano affliction e atordoa habilidades ofensivas por 1 turno."
     },
     {
       "ability_id": "true-form-sasori--water-stream-shooters-2",
@@ -16428,28 +16532,59 @@
       "ability_name": "Water Stream Shooters",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ade terá um efeito diferente, <Improvements>causando 30 de dano affliction<Improvements> e <Effects>atordoando<Effects> <Classes>habilidades defensivas<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades defensivas<Classes> por 1 turno",
-          "conditional": false
+          "type": "affliction_damage_delayed_permanent_affliction_and_conditional_defensive_stun",
+          "target": "as specified in official description",
+          "evidence": "Sasori <Damage>causa 10 de dano affliction<Damage> a um inimigo. No próximo turno, esse inimigo irá <Damage>receber 5 de dano affliction permanentemente<Damage>. Se usada em um inimigo afetado por <SkillName>'Puppet Flamethrower'<SkillName>, essa habilidade terá um efeito diferente, <Improvements>causando 30 de dano affliction<Improvements> e <Effects>atordoando<Effects> <Classes>habilidades defensivas<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction e prepara mais 5 de dano affliction permanente a partir do turno seguinte. Se o alvo estiver afetado por Puppet Flamethrower, em vez do efeito normal causa 30 de dano affliction e atordoa habilidades defensivas por 1 turno. A ordem das duas habilidades altera o efeito da segunda."
     },
     {
       "ability_id": "true-form-sasori--red-secret-technique-100-puppets-3",
       "character_variant_id": "true-form-sasori",
       "ability_name": "Red Secret Technique: 100 Puppets",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_and_permanent_area_piercing_damage_with_termination_conditions",
+          "target": "as specified in official description",
+          "evidence": "Sasori usa a Técnica Secreta Vermelha, invocando cem marionetes e <Defense>ganhando 50 pontos de defesa destrutível<Defense>. Permanentemente, todos os inimigos irão <Damage>receber 15 de dano perfurante<Damage> a cada turno. Essa habilidade irá <Effects>terminar<Effects> se Sasori receber dano com sucesso ou perder toda sua defesa destrutível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 50 de defesa destrutível a Sasori e aplica 15 de dano perfurante a todos os inimigos a cada turno, permanentemente enquanto o efeito durar. Termina se Sasori receber dano com sucesso ou perder toda a defesa destrutível. É uma postura de pressão global sustentada pela defesa."
     },
     {
       "ability_id": "true-form-sasori--magnificent-pose-4",
       "character_variant_id": "true-form-sasori",
       "ability_name": "Magnificent Pose",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz True Form Sasori <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; sequência, limite de usos e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a True Form Sasori por 1 turno."
     },
     {
       "ability_id": "hidan-s--reaping-scythe-1",
@@ -26413,9 +26548,21 @@
       "tenten--twin-rising-dragons-1",
       "tenten--twin-rising-dragons-trap-2",
       "tenten--twin-rising-dragons-full-release-3",
-      "tenten--spiked-boulder-shield-4"
+      "tenten--spiked-boulder-shield-4",
+      "touji-mizuki--kunai-assault-1",
+      "touji-mizuki--execution-shuriken-2",
+      "touji-mizuki--genjutsu-ambush-tactics-3",
+      "touji-mizuki--mizuki-dodge-4",
+      "true-form-sasori--puppet-flamethrower-1",
+      "true-form-sasori--water-stream-shooters-2",
+      "true-form-sasori--red-secret-technique-100-puppets-3",
+      "true-form-sasori--magnificent-pose-4",
+      "tsuchi-kin--illusion-bell-needles-1",
+      "tsuchi-kin--needle-and-bell-trap-2",
+      "tsuchi-kin--unnerving-bells-3",
+      "tsuchi-kin--sharp-analysis-4"
     ],
-    "reviewed_count": 918,
+    "reviewed_count": 930,
     "reviewed_at": "2026-12-03"
   }
 }
