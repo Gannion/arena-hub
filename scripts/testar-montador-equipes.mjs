@@ -19,6 +19,26 @@ function extractFunction(name) {
   throw new Error(`Função não fechada: ${name}`);
 }
 
+const internalComboFunction = extractFunction("explicitInternalCombos");
+const abilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records || [];
+const abilitiesByCharacterId = new Map();
+for (const ability of abilities.filter((item) => item.status === "confirmed")) {
+  const group = abilitiesByCharacterId.get(ability.character_variant_id) || [];
+  group.push(ability);
+  abilitiesByCharacterId.set(ability.character_variant_id, group);
+}
+const comboSandbox = { abilitiesByCharacterId };
+vm.runInNewContext(`${internalComboFunction}\nglobalThis.testCombos = {
+  tayuya: explicitInternalCombos("tayuya").map((item) => [item.from.id, item.to.id]),
+  izumo: explicitInternalCombos("izumo-and-kotetsu-s").map((item) => [item.from.id, item.to.id])
+};`, comboSandbox);
+assert.ok(comboSandbox.testCombos.tayuya.some(([from, to]) =>
+  from === "tayuya--demonic-flute-illusion-1" && to === "tayuya--doki-ghosts-2"),
+  "Doki Ghosts deve ser reconhecida como sequência interna após Demonic Flute Illusion.");
+assert.ok(comboSandbox.testCombos.izumo.some(([from, to]) =>
+  from === "izumo-and-kotetsu-s--starch-syrup-capturing-field-2" && to === "izumo-and-kotetsu-s--mace-crush-1"),
+  "Mace Crush deve ser reconhecida como sequência interna após Starch Syrup Capturing Field.");
+
 const generatedFunction = extractFunction("generateTeamSuggestions");
 function runSuggestions(total, unlockedIndexes) {
   const characters = Array.from({ length: total }, (_, index) => ({ id: `ninja-${index + 1}` }));
