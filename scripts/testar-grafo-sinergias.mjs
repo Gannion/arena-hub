@@ -131,9 +131,14 @@ for (const candidate of graph.candidates) {
 const konanSetup = graph.candidates.some((item) =>
   item.consumer_character_variant_id === "konan-s" &&
   item.consumer_ability_id === "konan-s--sword-of-paper-1" &&
-  item.provider_ability_id === "uzumaki-naruto--rasengan-2" &&
+  item.provider_ability_id === "tsuchi-kin--needle-and-bell-trap-2" &&
   item.relation === "setup_payoff_stun");
-assert.ok(konanSetup, "Caso positivo: Konan (S) + Rasengan de Naruto deve aparecer como candidato de stun.");
+assert.ok(konanSetup, "Caso positivo: Konan (S) + Needle and Bell Trap deve aparecer como candidato de stun completo.");
+assert.equal(graph.candidates.some((item) =>
+  item.consumer_ability_id === "konan-s--sword-of-paper-1" &&
+  item.provider_ability_id === "uzumaki-naruto--rasengan-2" &&
+  item.relation === "setup_payoff_stun"), false,
+  "Caso negativo: Rasengan atordoa habilidades, não o personagem inteiro.");
 
 const falseDamageAmp = graph.candidates.some((item) =>
   item.consumer_ability_id === "namikaze-minato--space-time-marking-2" &&
