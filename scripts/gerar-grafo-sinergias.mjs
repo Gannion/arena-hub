@@ -54,6 +54,17 @@ const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ..
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
 const candidates = [];
 const seen = new Set();
+// Esses counters protegem exclusivamente outro personagem (Naruto, Sasuke, Guren, Kisame, Chouji ou Bee).
+// Não podem ser selecionados para proteger Chojuro, consumidor do payoff de counter abaixo.
+const chojuroFixedTargetCounterProviders = new Set([
+  "sennin-naruto-s--rasengan-barrage-6",
+  "hebi-sasuke-s--cursed-seal-automatic-protection-2",
+  "guren-s--crystal-clone-3",
+  "hoshigaki-kisame-s--samehada-guard-3",
+  "shinobi-alliance-naruto-s--summoning-mayhem-3",
+  "shinobi-alliance-chouji-s--human-bullet-tank-2",
+  "shinobi-alliance-bee-s--sting-pierce-1"
+]);
 const counts = {
   damage_amplification: 0,
   cooldown_support: 0,
@@ -223,7 +234,8 @@ for (const consumer of abilities) {
       const namedCounterSkill = String(counterPayoffEffect?.trigger || "").match(/(?:counterado|countered|refletido|reflected) por ['"]?([^.;,]+)/i)?.[1]?.trim();
       const namedProviderMatches = !namedCounterSkill ||
         norm(provider.name).replace(/['"]/g, "").trim() === norm(namedCounterSkill).replace(/['"]/g, "").trim();
-      if (consumerNeedsCountered && mechanicMatches && namedProviderMatches &&
+      const fixedTargetMismatch = consumer.id === "chojuro-s--hiramekarei-kenjutsu-3" && chojuroFixedTargetCounterProviders.has(provider.id);
+      if (consumerNeedsCountered && mechanicMatches && namedProviderMatches && !fixedTargetMismatch &&
           (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
         add(consumer, provider, "counter_reflection_payoff", { evidence: consumer.description_raw, type: counterPayoffEffect?.type, target: counterPayoffEffect?.target, trigger: counterPayoffEffect?.trigger }, pe,
           "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
