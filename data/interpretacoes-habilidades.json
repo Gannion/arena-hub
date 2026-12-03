@@ -2303,13 +2303,41 @@
       "ability_id": "jiroubou--nirvana-fist-style-1",
       "character_variant_id": "jiroubou",
       "ability_name": "Nirvana Fist Style",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_next_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Jiroubou <Damage>causa 35 de dano<Damage> a um inimigo. No próximo turno, <SkillName>'Earth Seal Mud Cannonball'<SkillName> irá <Improvements>causar 5 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano a um inimigo e prepara Earth Seal Mud Cannonball para causar +5 dano no próximo turno."
     },
     {
       "ability_id": "jiroubou--earth-seal-mud-cannonball-2",
       "character_variant_id": "jiroubou",
       "ability_name": "Earth Seal Mud Cannonball",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_and_next_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Jiroubou <Damage>causa 15 de dano<Damage> a todos os inimigos. No próximo turno, <SkillName>'Nirvana Fist Style'<SkillName> irá <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a todos os inimigos e prepara Nirvana Fist Style para causar +10 dano no próximo turno. As duas habilidades se fortalecem alternadamente, com bônus diferentes em cada direção."
     },
     {
       "ability_id": "jiroubou--dungeon-chamber-of-nothingness-3",
@@ -2317,20 +2345,39 @@
       "ability_name": "Dungeon Chamber of Nothingness",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Jiroubou captura o time inimigo em uma prisão de terra, <Effects>roubando 2 chakras aleatórios<Effects> deles. Jiroubou e todos os aliados se <Defense>t",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "team_invulnerability_and_enemy_random_chakra_steal",
+          "target": "as specified in official description",
+          "evidence": "Jiroubou captura o time inimigo em uma prisão de terra, <Effects>roubando 2 chakras aleatórios<Effects> deles. Jiroubou e todos os aliados se <Defense>tornam invulneráveis<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 2 chakras aleatórios do time inimigo e concede invulnerabilidade a Jiroubou e todos os aliados por 1 turno. Efeito simultâneo de drenagem global e proteção coletiva."
     },
     {
       "ability_id": "jiroubou--earth-wall-land-flip-4",
       "character_variant_id": "jiroubou",
       "ability_name": "Earth Wall Land Flip",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Jiroubou <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Jiroubou por 1 turno."
     },
     {
       "ability_id": "kidoumaru--golden-arrow-1",
@@ -11735,34 +11782,79 @@
       "ability_name": "Compression Blast",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "rajada altamente comprimida e violenta, <Damage>causando 35 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Chakra<Classes>. Durante <SkillName>'Killer Impulse'<",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades <Classes>Physical e Chakra<Classes>",
-          "conditional": true
+          "type": "damage_class_stun_and_conditional_cost",
+          "target": "as specified in official description",
+          "evidence": "Juugo absorve energia natural e a expele em uma rajada altamente comprimida e violenta, <Damage>causando 35 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> suas habilidades <Classes>Physical e Chakra<Classes>. Durante <SkillName>'Killer Impulse'<SkillName>, esta habilidade irá <Improvements>custar 2 chakras aleatórios<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano e atordoa habilidades Physical e Chakra do alvo. Durante Killer Impulse, custa 2 chakras aleatórios. A janela de Killer Impulse modifica o custo da habilidade."
     },
     {
       "ability_id": "juugo-s--killer-impulse-2",
       "character_variant_id": "juugo-s",
       "ability_name": "Killer Impulse",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction_and_random_target_piercing_damage_over_time",
+          "target": "as specified in official description",
+          "evidence": "Por 3 turnos, Juugo <Defense>ganha 75% de redução de dano<Defense>. Durante esse tempo, 3 inimigos aleatórios irão <Damage>receber 25 de dano perfurante<Damage> a cada turno. Enquanto estiver ativa, <SkillName>'Compression Blast'<SkillName> irá <Improvements>custar 2 chakras aleatórios<Improvements>. Os inimigos escolhidos são <Invisible>invisíveis<Invisible>. Esta habilidade <Effects>ignora invulnerabilidade<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, Juugo recebe 75% de redução de dano e 3 inimigos aleatórios recebem 25 de dano perfurante a cada turno. Os alvos são invisíveis. Enquanto ativa, Compression Blast custa 2 chakras aleatórios. Ignora invulnerabilidade. A habilidade combina mitigação própria, dano perfurante recorrente aleatório e alteração de custo."
     },
     {
       "ability_id": "juugo-s--fusion-3",
       "character_variant_id": "juugo-s",
       "ability_name": "Fusion",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_heal_permanent_defense_and_self_cooldown_penalty",
+          "target": "as specified in official description",
+          "evidence": "Juugo escolhe um aliado, <Defense>recuperando 25 de vida<Defense> e concedendo a ele <Defense>10 pontos de defesa destrutível permanente<Defense>. Cada vez que Juugo usar esta habilidade, o <Classes>cooldown<Classes> das <SkillText>habilidades de Juugo<SkillText> será <Effects>aumentado em 1<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Escolhe um aliado, cura 25 de vida e concede 10 de defesa destrutível permanente. Cada uso aumenta em 1 o cooldown das habilidades de Juugo. O benefício no aliado tem como contrapartida um aumento progressivo do cooldown do próprio Juugo."
     },
     {
       "ability_id": "juugo-s--isolation-4",
       "character_variant_id": "juugo-s",
       "ability_name": "Isolation",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Juugo (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Juugo (S) por 1 turno."
     },
     {
       "ability_id": "cursed-seal-juugo-s--psychotic-break-1",
@@ -14731,16 +14823,19 @@
       "ability_name": "Fuuton Atsugai",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Fuuton Atsugai causa <Damage>30 de dano <Damage>a um inimigo e <Effects>atordoa <Effects>suas<Effects> <Classes>habilidades não-Affliction<Classes><Effects> por 1 turno. No próxim",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não-Affliction<Classes><Effects> por 1 turno",
-          "conditional": false
+          "type": "damage_non_affliction_skill_stun_and_next_turn_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Fuuton Atsugai causa <Damage>30 de dano <Damage>a um inimigo e <Effects>atordoa <Effects>suas<Effects> <Classes>habilidades não-Affliction<Classes><Effects> por 1 turno. No próximo turno, essa habilidade irá se tornar <SkillName>'Katon Zukokku'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e atordoa habilidades não-Affliction do alvo por 1 turno. No turno seguinte, a habilidade é substituída por Katon Zukokku. É uma sequência de controle seguido por dano affliction em área."
     },
     {
       "ability_id": "kakuzu-s--raiton-gian-2",
@@ -14748,48 +14843,99 @@
       "ability_name": "Raiton Gian",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "scope": "all_abilities",
-          "amount": 1,
-          "resource": "random_chakra",
-          "duration": "1 turno",
-          "trigger": "ao atingir o inimigo",
-          "evidence": "por 1 turno as habilidades desse inimigo irão <Effects>custar 1 adicional random chakra<Effects>.",
+          "type": "damage_random_chakra_cost_increase_and_next_turn_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Raiton Gian <Damage>causa 35 de dano<Damage> a um inimigo e por 1 turno as habilidades desse inimigo irão <Effects>custar 1 adicional random chakra<Effects>. No próximo turno, essa habilidade irá se tornar <SkillName>'Inferno Gust'<SkillName>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "O aumento de custo afeta as habilidades do inimigo atingido.",
-            "No próximo turno, Raiton Gian se transforma em Inferno Gust."
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: Raiton Gian aumenta em 1 chakra aleatório o custo das habilidades do inimigo por 1 turno; não é custo adicional de Kakuzu."
+      "review_notes": "Causa 35 de dano e aumenta em 1 chakra aleatório o custo das habilidades do alvo por 1 turno. No turno seguinte, é substituída por Inferno Gust, que oferece dano em área.",
+      "conditions": []
     },
     {
       "ability_id": "kakuzu-s--heart-steal-3",
       "character_variant_id": "kakuzu-s",
       "ability_name": "Heart Steal",
-      "effects": []
+      "effects": [
+        {
+          "type": "threshold_execution_life_heal_and_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Usando seus tentáculos, Kakuzu arranca o coração de um inimigo e o torna seu. Kakuzu <Effects>mata instantaneamente<Effects> esse inimigo e <Defense>cura 35 de vida<Defense>. Esta habilidade só pode ser usada em um<Effects> <SkillText>inimigo com 35 de vida ou menos<SkillText><Effects>. Essa habilidade <Defense><Invisible>ignora invulnerabilidade<Invisible><Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Executa instantaneamente um inimigo com 35 de vida ou menos e cura Kakuzu em 35. Ignora invulnerabilidade. É finalizador condicionado ao limiar de vida do alvo."
     },
     {
       "ability_id": "kakuzu-s--iron-skin-technique-4",
       "character_variant_id": "kakuzu-s",
       "ability_name": "Iron Skin Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kakuzu (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kakuzu (S) por 1 turno."
     },
     {
       "ability_id": "kakuzu-s--katon-zukokku-5",
       "character_variant_id": "kakuzu-s",
       "ability_name": "Katon Zukokku",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage",
+          "target": "as specified in official description",
+          "evidence": "Katon Zukokku causa <Damage>15 de dano affliction<Damage> a todos os inimigos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction a todos os inimigos. É a habilidade que substitui Fuuton Atsugai no turno seguinte."
     },
     {
       "ability_id": "kakuzu-s--inferno-gust-6",
       "character_variant_id": "kakuzu-s",
       "ability_name": "Inferno Gust",
-      "effects": []
+      "effects": [
+        {
+          "type": "primary_and_secondary_area_damage",
+          "target": "as specified in official description",
+          "evidence": "Inferno Gust causa <Damage>40 de dano<Damage> <Damage>a um inimigo<Damage> e <Damage>15 a todos os outros inimigos<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano a um inimigo e 15 de dano a todos os outros. É a habilidade que substitui Raiton Gian no turno seguinte."
     },
     {
       "ability_id": "hoshigaki-kisame-s--hungry-sharks-1",
@@ -23315,9 +23461,22 @@
       "ittan-s--battlefield-trenches-1",
       "ittan-s--moving-earth-core-2",
       "ittan-s--earth-dome-3",
-      "ittan-s--trench-defense-4"
+      "ittan-s--trench-defense-4",
+      "jiroubou--nirvana-fist-style-1",
+      "jiroubou--earth-seal-mud-cannonball-2",
+      "jiroubou--dungeon-chamber-of-nothingness-3",
+      "jiroubou--earth-wall-land-flip-4",
+      "juugo-s--compression-blast-1",
+      "juugo-s--killer-impulse-2",
+      "juugo-s--fusion-3",
+      "juugo-s--isolation-4",
+      "kakuzu-s--fuuton-atsugai-1",
+      "kakuzu-s--heart-steal-3",
+      "kakuzu-s--iron-skin-technique-4",
+      "kakuzu-s--katon-zukokku-5",
+      "kakuzu-s--inferno-gust-6"
     ],
-    "reviewed_count": 660,
+    "reviewed_count": 673,
     "reviewed_at": "2026-12-03"
   }
 }
