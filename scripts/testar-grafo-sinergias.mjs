@@ -119,6 +119,12 @@ assert.ok(graph.candidates.some((item) =>
   item.provider_ability_id === "shizune-s--katsuyu-interception-2"),
   "O alvo attacking_enemy representa o inimigo efetivamente counterado e deve ser elegível como provedor.");
 
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
+  item.provider_ability_id === "tsurugi-misumi--soft-physique-modification-2"), false,
+  "Uma habilidade que apenas reflete ataques não satisfaz payoff que exige inimigo counterado.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
   assert.ok(/counter|reflect/i.test(String(candidate.provider_effect_type || "")),
     "Provedor precisa aplicar counter/reflexão, não imunidade ou supressão dessas mecânicas.");
