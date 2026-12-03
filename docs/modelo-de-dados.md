@@ -1,6 +1,6 @@
 # Arena Hub — Modelo de dados inicial
 
-**Status:** proposta técnica v0.1
+**Status:** modelo aplicado no MVP v0.2 — M1 concluído; M2/M3 em expansão
 
 ## Princípios
 - Cada personagem e cada variante são registros distintos.
@@ -71,10 +71,10 @@ Não converter automaticamente uma categoria em outra. Uma habilidade documentad
 - O simulador só executa fielmente uma mecânica quando suas regras relevantes estiverem verificadas.
 
 ## Próxima etapa
-1. Revisar este modelo à luz das regras reais do jogo.
-2. Criar os arquivos de dados versionados no repositório.
-3. Cadastrar um pequeno lote-piloto de variantes e habilidades com fontes.
-4. Validar a estrutura antes de ampliar para o elenco completo.
+1. Validar a qualidade das relações entre pares/trios com partidas controladas, sem tratar compatibilidade semântica como eficácia.
+2. Expandir o recomendador com testes de diversidade em coleções de tamanhos diferentes.
+3. Definir regras verificadas de resolução para o simulador antes de implementar mecânicas ainda desconhecidas.
+4. Manter monitoramento de fontes e revalidar habilidades afetadas por balanceamento.
 
 Este documento é uma proposta de estrutura, não uma base de dados preenchida nem uma afirmação de que habilidades e missões já foram verificadas.
 
@@ -194,9 +194,9 @@ O relatório ordena primeiro as variantes sem revisão manual e, dentro desse gr
 - exceções, imunidades, counters e limitações;
 - trecho literal que sustenta a interpretação.
 
-Em 03/12/2026, a base contém 229 variantes, 1.031 habilidades e 51 habilidades revisadas manualmente (4,95% das habilidades). Portanto, a camada semântica ainda está em fase inicial. A presença de 1.031 registros de interpretação não significa que as 1.031 habilidades foram compreendidas ou revisadas: a maior parte permanece candidata/heurística.
+Em 03/12/2026, a base contém 229 variantes, 1.031 habilidades e 1.031 habilidades revisadas manualmente (100%). Os 1.733 efeitos e condições da camada de interpretação também foram revisados manualmente; não restam candidatos pendentes nessa camada. A base heurística separada continua contendo sinais que exigem interpretação e não são promovidos automaticamente a fatos.
 
-O motor atual só trata como relação revisada o efeito parceiro com `review_status: manually_reviewed` e evidência literal presente na descrição da habilidade. As relações candidatas são exibidas em área separada e não podem ser descritas como sinergias confirmadas. A expansão das famílias de interação depende de revisão semântica e testes de compatibilidade, não apenas de correspondência de palavras.
+O motor só trata como relação revisada o efeito parceiro com `review_status: manually_reviewed` e evidência literal presente na descrição da habilidade. As relações candidatas são exibidas em área separada e não podem ser descritas como sinergias confirmadas. O banco possui quatro regras curadas, seis famílias de interação e oito tipos de provedor. O motor de candidatos verifica preparação por stun, abertura de defesa, amplificação de dano recebido, marca, suporte de recurso, proteção de aliado, contrajogo reativo e suporte de recarga. A análise de equipes avalia pares antes do trio, mostra lacunas e sinaliza pressão explícita de custo sobre aliados e possíveis interferências nominais.
 
 
 A revisão ampliada de 03/12/2026 incluiu, além dos primeiros casos, Akimichi Chouji (Akimichi Pills), Hatake Kakashi (S) (Finishing Raikiri), Akatsuchi (S) (High Speed Assault e Golem), Raikage (S) (Lightning Release) e White Zetsu (S) (Clones Assault). Essa rodada corrigiu leituras candidatas que confundiam custo adicional da própria habilidade com custo imposto ao inimigo, além de registrar condições de alvo atordoado e pré-requisito de habilidade no turno anterior.
@@ -209,3 +209,16 @@ A detecção de referências internas entre habilidades foi corrigida em 03/12/2
 
 
 A rodada complementar de 03/12/2026 revisou integralmente as quatro habilidades de Abumi Zaku, as cinco habilidades de Aburame Shino (S), as cinco habilidades de Aburame Torune (S) e as quatro habilidades de Akadou Yoroi. A auditoria posterior confirmou 51 habilidades revisadas em 32 variantes (4,95% de 1.031), com evidências presentes literalmente nas descrições. A periodicidade dos 12 pontos de vida de Draining Assault de Akadou Yoroi não foi presumida, pois o texto não a define inequivocamente.
+
+
+## 15. Estado consolidado — 03/12/2026
+
+- Revisão manual de habilidades: 1.031/1.031 (100%).
+- Efeitos: 1.728; condições: 5; total revisado: 1.733/1.733.
+- Destinatários/alvos normalizados: 590; efeitos com múltiplos destinatários preservados em `recipient_options`: 86; alvos genéricos restantes: 0.
+- Variantes catalogadas: 229; 228 possuem habilidades associadas e estão completas; Roshi permanece sem habilidades associadas no catálogo.
+- Banco de sinergias: quatro regras curadas, seis famílias e oito tipos de provedor.
+- Recomendador: usa apenas a coleção desbloqueada, ordenação lexicográfica e exibição de lacunas/riscos; eficácia competitiva ainda não validada.
+- Simulador: ainda não implementado; só deve modelar mecânicas com regras verificadas.
+
+A revisão individual das habilidades está concluída. Os tipos de efeito compostos foram preservados quando descrevem vários resultados da mesma habilidade; sua decomposição em componentes atômicos será feita apenas quando aumentar a precisão do motor, sem perder condições ou ressalvas.
