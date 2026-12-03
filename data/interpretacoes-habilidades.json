@@ -501,7 +501,7 @@
           "resource": "random_chakra",
           "duration": "1 turno após ativação",
           "trigger": "por 2 turnos, quando uma nova habilidade ofensiva for usada em Gaara ou em seus aliados",
-          "evidence": "física/chakra - o custo das habilidades será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno",
+          "evidence": "<Classes>física/chakra<Classes> - o custo das habilidades será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
