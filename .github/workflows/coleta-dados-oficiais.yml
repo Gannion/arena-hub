@@ -6,6 +6,10 @@ on:
     paths:
       - "scripts/coletar-dados-oficiais.mjs"
       - "assets/js/app.js"
+      - "data/interpretacoes-habilidades.json"
+      - "data/habilidades.json"
+      - "data/personagens.json"
+      - "scripts/validar-interpretacoes.mjs"
       - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
   schedule:
@@ -31,6 +35,8 @@ jobs:
         run: |
           node --check scripts/coletar-dados-oficiais.mjs
           node --check assets/js/app.js
+          node --check scripts/validar-interpretacoes.mjs
+          node scripts/validar-interpretacoes.mjs
 
       - name: Coletar catálogo e missões
         run: node scripts/coletar-dados-oficiais.mjs
