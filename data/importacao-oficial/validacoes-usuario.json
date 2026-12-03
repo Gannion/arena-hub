@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "validated_at": "2026-12-03",
+  "source": "User validation against in-game character pool",
+  "confirmed_official_character": {
+    "name": "Roshi",
+    "status": "user_confirmed_missing_from_extracted_catalog",
+    "note": "The user confirms Roshi is in the official game pool. The public selection-catalog snapshot collected on 2026-12-03 (catalog version 9f0bdafd370987e702632bd47ec5d724c20e3684) does not contain a character named Roshi. Do not silently discard the user confirmation; investigate whether the public endpoint omits this entry or whether the game UI uses another source."
+  },
+  "tobi_mapping": {
+    "helper_name": "Tobi",
+    "official_name": "Tobi (S)",
+    "status": "high_confidence_skill_signature_match",
+    "evidence": [
+      "Both have Kamui and Hidden Izanagi."
+    ],
+    "distinct_official_variant_without_helper_match": "Shinobi War Tobi (S)"
+  }
+}
