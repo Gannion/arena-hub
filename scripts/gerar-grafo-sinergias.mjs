@@ -447,6 +447,9 @@ for (const consumer of abilities) {
         if (consumer.id === "karin-s--chakra-transfer-3") {
           immunityCaveats.push("Em Chakra Transfer, Karin recebe os 5 de dano Affliction; o aliado que a morde recebe a cura. Para cobrir o custo, Kankuro (S) ou Dodai precisa conceder imunidade à própria Karin.");
         }
+        if (norm(risk.target) === "mixed") {
+          immunityCaveats.push("O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo.");
+        }
         if (consumerRiskDuration && providerImmunityDuration && providerImmunityDuration < consumerRiskDuration) {
           immunityCaveats.push(`A imunidade cobre ${providerImmunityDuration} turnos, mas o risco próprio descrito pode durar ${consumerRiskDuration} turnos; proteção parcial.`);
         }
