@@ -874,6 +874,7 @@ function pairAnalysisMarkup(profiles) {
         names,
         reviewed,
         reviewedCount,
+        reviewedRuleCount: reviewed.length,
         candidates,
         roles,
         references,
