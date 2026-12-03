@@ -890,7 +890,7 @@ function pairAnalysisMarkup(profiles) {
         (reference.isTermination ? '<b>Possível encerramento/interferência:</b> ' : '<b>Menção nominal:</b> ') +
         escapeHtml(reference.sourceCharacter) + ' — ' + escapeHtml(reference.sourceAbility.name) +
         ' menciona ' + escapeHtml(reference.targetCharacter) + ' — ' + escapeHtml(reference.targetAbility.name) +
-        '</li>').join("") + '</ul>' : '<p class="meta">Nenhuma menção nominal entre habilidades desses dois kits foi encontrada no texto.</p>') +
+        '<p class="meta">Contexto: ' + escapeHtml(reference.context) + '</p></li>').join("") + '</ul>' : '<p class="meta">Nenhuma menção nominal entre habilidades desses dois kits foi encontrada no texto.</p>') +
       (pair.resourceConflicts.length ? '<p class="meta"><b>Pressão de custo sobre aliado:</b></p><ul>' +
         pair.resourceConflicts.map((conflict) => '<li>' + escapeHtml(conflict.sourceCharacter) + ' — ' +
           escapeHtml(conflict.sourceAbility.name) + ' pode aumentar custos do aliado ' +
