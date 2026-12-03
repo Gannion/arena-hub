@@ -272,6 +272,17 @@ for (const consumer of abilities) {
             'A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.',
             'Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.'
           ];
+          const consumerHasAfflictionClass = (consumer.effect_type || []).some((value) => /affliction/i.test(norm(value)));
+          const consumerHasNonAfflictionClass = (consumer.effect_type || []).some((value) => /physical|chakra|mental|melee/i.test(norm(value)));
+          if (consumerHasAfflictionClass && consumerHasNonAfflictionClass) {
+            if (provider.id === "shizune--poison-mist-2") {
+              amplificationCaveats.push("A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.");
+            } else if (provider.id === "tsuchi-kin--unnerving-bells-3") {
+              amplificationCaveats.push("A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.");
+            } else if (provider.id === "hatake-kakashi--summoning-ninja-dogs-2") {
+              amplificationCaveats.push("A consumidora também possui classe Affliction; Summoning: Ninja Dogs amplifica apenas o componente Chakra, não o componente Affliction.");
+            }
+          }
           if (provider.id === "yuhi-kurenai--demonic-illusion-tree-binding-death-3") {
             amplificationCaveats.push("O bônus só começa após Kurenai counterar com sucesso a primeira habilidade Physical/Chakra usada nela ou em aliado; confirmar que o inimigo consumidor é o counterado.");
           }
