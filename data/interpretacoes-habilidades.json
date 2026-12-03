@@ -14399,57 +14399,99 @@
       "ability_name": "Animal Path Summoning",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "self_ability",
-          "amount": 1,
-          "resource": "random_chakra",
-          "trigger": "por animal pré-selecionado",
-          "evidence": "Essa habilidade irá <Effects>custar 1 chakra aleatório adicional<Effects> para cada animal pré-selecionado.",
+          "type": "multi_summon_scaling_defense_random_cost_and_uncounterable",
+          "target": "as specified in official description",
+          "evidence": "Female Animal Path invoca todos os animais pré-selecionados para o campo de batalha. Para cada animal invocado, Female Animal Path <Defense>ganha 5 de defesa destrutível<Defense>. Os animais, quando invocados, <Effects>não podem ser pré-selecionados<Effects> nos próximos 3 turnos. Essa habilidade irá <Effects>custar 1 chakra aleatório adicional<Effects> para cada animal pré-selecionado. Esta habilidade <Classes>ignora invulnerabilidade<Classes> e não pode ser <Classes>counterada<Classes> ou <Classes>refletida<Classes>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "O custo adicional escala com a quantidade de animais pré-selecionados, não com usos repetidos."
-          ]
-        },
-        {
-          "type": "protection",
-          "target": "self",
-          "amount": 5,
-          "trigger": "para cada animal invocado",
-          "evidence": "Para cada animal invocado, Female Animal Path <Defense>ganha 5 de defesa destrutível<Defense>.",
-          "review_status": "manually_reviewed",
-          "confidence": "high",
-          "limitations": [
-            "A defesa destrutível depende da quantidade de animais efetivamente invocados."
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: o custo adicional é da própria Animal Path Summoning e aumenta por animal pré-selecionado; cada animal invocado também concede 5 de defesa destrutível à Female Animal Path."
+      "review_notes": "Invoca todos os animais pré-selecionados e concede a Female Animal Path 5 de defesa destrutível por animal invocado. Cada animal invocado fica indisponível para nova pré-seleção por 3 turnos. O custo aumenta em 1 chakra aleatório por animal pré-selecionado. Summoning ignora invulnerabilidade e não pode ser counterada nem refletida.",
+      "conditions": []
     },
     {
       "ability_id": "female-animal-path-pein-s--rampaging-buffalo-2",
       "character_variant_id": "female-animal-path-pein-s",
       "ability_name": "Rampaging Buffalo",
-      "effects": []
+      "effects": [
+        {
+          "type": "preselected_summon_area_damage_over_time_and_inactivity_bonus",
+          "target": "as specified in official description",
+          "evidence": "Pré-seleciona esse animal para o próximo uso de <SkillName>'Animal Path Summoning'<SkillName>. Quando ativa, <Damage>causa 10 de dano<Damage> a todos os inimigos por 3 turnos. Durante esse tempo, qualquer inimigo que não usar uma nova habilidade irá <Damage>receber mais 10 de dano<Damage>. Essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Stampeding Rhino'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pré-seleciona o Buffalo para o próximo Animal Path Summoning. Quando invocado, causa 10 de dano a todos os inimigos por 3 turnos; inimigos que não usarem nova habilidade durante esse período recebem mais 10 de dano. Depois de ativada, a habilidade é substituída por Stampeding Rhino."
     },
     {
       "ability_id": "female-animal-path-pein-s--venomous-centipede-3",
       "character_variant_id": "female-animal-path-pein-s",
       "ability_name": "Venomous Centipede",
-      "effects": []
+      "effects": [
+        {
+          "type": "preselected_summon_team_defense_and_attacker_affliction_punishment",
+          "target": "as specified in official description",
+          "evidence": "Pré-seleciona esse animal para o próximo uso de <SkillName>'Animal Path Summoning'<SkillName>. Quando ativa, Female Animal Path <Defense>concede 15 pontos de defesa destrutível à sua equipe<Defense>, e qualquer inimigo que destruir essa defesa irá <Damage>receber 5 de dano affliction*<Damage> por 3 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pré-seleciona o Centipede para a próxima invocação. Quando ativado, concede 15 de defesa destrutível à equipe; inimigo que destruir essa defesa recebe 5 de dano affliction por 3 turnos. O texto marca a defesa como gatilho da punição."
     },
     {
       "ability_id": "female-animal-path-pein-s--giant-crab-4",
       "character_variant_id": "female-animal-path-pein-s",
       "ability_name": "Giant Crab",
-      "effects": []
+      "effects": [
+        {
+          "type": "preselected_summon_team_non_affliction_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "Pré-seleciona esse animal para o próximo uso de <SkillName>'Animal Path Summoning'<SkillName>. Quando ativa, Female Animal Path e seus aliados se tornam <Defense>invulneráveis<Defense> a <Classes>habilidades não affliction<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pré-seleciona o Crab para a próxima invocação. Quando ativado, Female Animal Path e aliados ficam invulneráveis a habilidades não-affliction por 1 turno. É imunidade de classe específica, não invulnerabilidade geral a dano affliction."
     },
     {
       "ability_id": "female-animal-path-pein-s--stampeding-rhino-5",
       "character_variant_id": "female-animal-path-pein-s",
       "ability_name": "Stampeding Rhino",
-      "effects": []
+      "effects": [
+        {
+          "type": "preselected_summon_random_damage_and_non_mental_stun",
+          "target": "as specified in official description",
+          "evidence": "Pré-seleciona esse animal para o próximo uso de <SkillName>'Animal Path Summoning'<SkillName>. Por 3 turnos, a cada turno um inimigo aleatório irá <Damage>receber 20 de dano<Damage> e terá suas <Classes>habilidades não mentais<Classes> <Effects>atordoadas<Effects> por 1 turno. Essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Rampaging Buffalo'<SkillName> após ser usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pré-seleciona o Rhino para a próxima invocação. Quando ativado, por 3 turnos, um inimigo aleatório a cada turno recebe 20 de dano e tem habilidades não mentais atordoadas por 1 turno. Após o uso, a habilidade é substituída por Rampaging Buffalo."
     },
     {
       "ability_id": "asura-path-pein-s--chakra-burst-1",
@@ -17411,20 +17453,39 @@
       "ability_name": "Demon Shroud",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Zabuza emana uma névoa demoníaca, pressionando o campo de batalha. Por 1 turno, todos os inimigos terão o custo de suas habilidades ofensivas aumentado em 1 chakra aleatório. Depois disso, qualquer inimigo afetado por essa habilidade receberá 5 d",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "enemy_offensive_random_chakra_cost_increase_and_permanent_damage_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Zabuza emana uma névoa demoníaca, pressionando o campo de batalha. Por 1 turno, todos os inimigos terão o custo de suas habilidades ofensivas aumentado em 1 chakra aleatório. Depois disso, qualquer inimigo afetado por essa habilidade receberá 5 de dano adicional permanentemente das habilidades de Zabuza. Este efeito acumula.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, aumenta em 1 chakra aleatório o custo das habilidades ofensivas de todos os inimigos. Depois, cada inimigo afetado passa permanentemente a receber +5 dano das habilidades de Zabuza; o efeito acumula. A sequência cria um efeito de pressão de custo e vulnerabilidade persistente."
     },
     {
       "ability_id": "edo-tensei-zabuza-s--executioner-strike-2",
       "character_variant_id": "edo-tensei-zabuza-s",
       "ability_name": "Executioner Strike",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_cooldown_increase",
+          "target": "as specified in official description",
+          "evidence": "Zabuza executa um inimigo, causando 20 de dano perfurante. Por 1 turno, as habilidades desse inimigo terão 1 de recarga adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e aumenta em 1 a recarga das habilidades do alvo por 1 turno."
     },
     {
       "ability_id": "edo-tensei-zabuza-s--executioner-blade-absorption-3",
@@ -17432,20 +17493,39 @@
       "ability_name": "Executioner Blade Absorption",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
+          "type": "life_steal_and_bloodline_cost_increase",
+          "target": "as specified in official description",
           "evidence": "Zabuza rouba 10 de vida de um inimigo e, por 1 turno, as habilidades ofensivas desse inimigo custarão 1 chakra do tipo Bloodline adicional.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 10 de vida do alvo e aumenta em 1 chakra Bloodline o custo de suas habilidades ofensivas por 1 turno."
     },
     {
       "ability_id": "edo-tensei-zabuza-s--demon-insight-4",
       "character_variant_id": "edo-tensei-zabuza-s",
       "ability_name": "Demon Insight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Zabuza (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Zabuza (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-mangetsu-s--hydrification-technique-1",
@@ -20854,16 +20934,19 @@
       "ability_name": "Cat Claws",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
+          "type": "damage_and_non_mental_skill_stun",
+          "target": "as specified in official description",
           "evidence": "Yugito <Damage>causa 15 de dano<Damage> a um inimigo e <Effects>atordoa<Effects> suas habilidades non-Mental por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades non-Mental por 1 turno",
-          "conditional": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e atordoa habilidades non-Mental do alvo por 1 turno."
     },
     {
       "ability_id": "edo-tensei-yugito-s--fiery-mouse-hairball-2",
@@ -20871,32 +20954,79 @@
       "ability_name": "Fiery Mouse Hairball",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
+          "type": "damage_and_taijutsu_chakra_removal",
+          "target": "as specified in official description",
           "evidence": "Yugito <Damage>causa 15 de dano<Damage> a um inimigo e<Effects> remove 1 taijutsu chakra<Effects> dele.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e remove 1 chakra Taijutsu do alvo."
     },
     {
       "ability_id": "edo-tensei-yugito-s--nibi-rage-punch-3",
       "character_variant_id": "edo-tensei-yugito-s",
       "ability_name": "Nibi: Rage Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction_piercing_damage_and_threshold_execution",
+          "target": "as specified in official description",
+          "evidence": "Yugito <Effects>destrói<Effects> toda a <Effects>defesa destrutível<Effects> de um inimigo, <Damage>causa 15 de dano perfurante<Damage> e o <Effects>mata<Effects> se sua <Defense>vida<Defense> cair para 10 ou menos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível do alvo, causa 15 de dano perfurante e executa o inimigo se sua vida ficar em 10 ou menos. O efeito de execução é condicionado ao limiar de vida após a aplicação do dano."
     },
     {
       "ability_id": "edo-tensei-yugito-s--yugito-rinnegan-awareness-4",
       "character_variant_id": "edo-tensei-yugito-s",
       "ability_name": "Yugito: Rinnegan Awareness",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Yugito (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Yugito (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-yugito-s--passive-nibi-awakening-5",
       "character_variant_id": "edo-tensei-yugito-s",
       "ability_name": "Passive: Nibi Awakening",
-      "effects": []
+      "effects": [
+        {
+          "type": "offensive_skill_use_stacking_damage_bonus_and_inactivity_random_cost_penalty",
+          "target": "as specified in official description",
+          "evidence": "Cada vez que Yugito usa uma nova <Classes>habilidade ofensiva<Classes>, ela <Improvements>ganha 10 de dano adicional<Improvements>, acumulando até que ela pare de usar novas habilidades ofensivas. Se Yugito passar 2 turnos sem usar uma nova habilidade ofensiva, suas habilidades irão custar 1 random por 1 turno. O dano extra só poderá ser acumulado a um máximo de 30.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e limitações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cada nova habilidade ofensiva usada por Yugito concede +10 dano acumulável, até +30. Se Yugito passar 2 turnos sem usar nova habilidade ofensiva, suas habilidades custam +1 chakra aleatório por 1 turno. O texto descreve o limite de acúmulo e a penalidade por inatividade, mas não afirma explicitamente que o bônus acumulado é removido."
     },
     {
       "ability_id": "edo-tensei-yagura-s--water-mirror-1",
@@ -22026,9 +22156,22 @@
       "edo-tensei-yagura-s--hook-staff-tilt-2",
       "edo-tensei-yagura-s--mirror-image-3",
       "edo-tensei-yagura-s--yagura-partial-tailed-beast-mode-4",
-      "edo-tensei-yagura-s--reflective-mirror-5"
+      "edo-tensei-yagura-s--reflective-mirror-5",
+      "edo-tensei-yugito-s--cat-claws-1",
+      "edo-tensei-yugito-s--fiery-mouse-hairball-2",
+      "edo-tensei-yugito-s--nibi-rage-punch-3",
+      "edo-tensei-yugito-s--yugito-rinnegan-awareness-4",
+      "edo-tensei-yugito-s--passive-nibi-awakening-5",
+      "edo-tensei-zabuza-s--demon-shroud-1",
+      "edo-tensei-zabuza-s--executioner-strike-2",
+      "edo-tensei-zabuza-s--executioner-blade-absorption-3",
+      "edo-tensei-zabuza-s--demon-insight-4",
+      "female-animal-path-pein-s--rampaging-buffalo-2",
+      "female-animal-path-pein-s--venomous-centipede-3",
+      "female-animal-path-pein-s--giant-crab-4",
+      "female-animal-path-pein-s--stampeding-rhino-5"
     ],
-    "reviewed_count": 554,
+    "reviewed_count": 567,
     "reviewed_at": "2026-12-03"
   }
 }
