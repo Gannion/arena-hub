@@ -28,6 +28,9 @@ for (const record of interpretations.records) {
   if (ability.character_variant_id !== record.character_variant_id) errors.push(`Vínculo de variante divergente: ${record.ability_id}`);
 
   for (const effect of [...(record.effects || []), ...(record.conditions || [])]) {
+    if (effect.review_status === "manually_reviewed" && !effect.evidence) {
+      errors.push(`Efeito revisado sem evidência literal em ${record.ability_id}: ${effect.type || effect.kind || "condição"}`);
+    }
     if (effect.evidence && !ability.description_raw.includes(effect.evidence)) {
       errors.push(`Evidência não literal em ${record.ability_id}: ${effect.type || effect.kind || "condição"}`);
     }
@@ -43,6 +46,12 @@ for (const id of manualIds) {
   const record = interpretations.records.find((item) => item.ability_id === id);
   if (!record || record.review_status !== "manually_reviewed") errors.push(`Revisão manual sem registro correspondente: ${id}`);
 }
+const manuallyReviewedRecords = interpretations.records.filter((record) => record.review_status === "manually_reviewed");
+const summarizedManualIds = new Set(manualIds);
+for (const record of manuallyReviewedRecords) {
+  if (!summarizedManualIds.has(record.ability_id)) errors.push(`Registro revisado ausente do resumo: ${record.ability_id}`);
+}
+if (manuallyReviewedRecords.length !== manualIds.length) errors.push("Quantidade de registros revisados diverge do resumo manual.");
 
 if (errors.length) {
   console.error("Validação das interpretações falhou:");
