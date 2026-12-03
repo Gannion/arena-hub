@@ -195,7 +195,7 @@ for (const consumer of abilities) {
     const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_affliction_increase|self_health_cost|life_cost|health_cost/.test(type);
     const directSelfDamage = /self_damage/.test(type) && !/reduction|immunity|defense|healing|removal/.test(type);
     const mixedSelfCost = target === "mixed" && /(?:também|also).{0,45}(?:recebe|sofre|receberá|sofrerá|takes|receives)/i.test(e.evidence || "");
-    return (/self|ally|aliad/i.test(target) || mixedSelfCost) && (explicitSelfCost || directSelfDamage);
+    return (/self|ally|aliad/i.test(target) || mixedSelfCost || (target === "mixed" && explicitSelfCost)) && (explicitSelfCost || directSelfDamage);
   });
   const needsStun = stunPayoffConsumerIds.has(consumer.id);
   const needsMark = targetStatusNeed.some((e) => /mark|marcad/i.test([e.trigger,e.evidence].join(" "))) ||
@@ -393,7 +393,7 @@ for (const consumer of abilities) {
         const directSelfDamage = /self_damage/.test(type) && !/reduction|immunity|defense|healing|removal/.test(type);
         const target = norm(e.target);
         const mixedSelfCost = target === "mixed" && /(?:também|also).{0,45}(?:recebe|sofre|receberá|sofrerá|takes|receives)/i.test(e.evidence || "");
-        return /self|ally|aliad/i.test(target) || mixedSelfCost ? (explicitSelfCost || directSelfDamage) : false;
+        return /self|ally|aliad/i.test(target) || mixedSelfCost || (target === "mixed" && explicitSelfCost) ? (explicitSelfCost || directSelfDamage) : false;
       });
 
       const providerCleanse = /(remov|cleanse)/i.test(norm(pe.type)) &&
@@ -441,8 +441,12 @@ for (const consumer of abilities) {
           parseTurnCount(pe.evidence);
         const immunityCaveats = [
           "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
+          "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
           "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
         ];
+        if (consumer.id === "karin-s--chakra-transfer-3") {
+          immunityCaveats.push("Em Chakra Transfer, Karin recebe os 5 de dano Affliction; o aliado que a morde recebe a cura. Para cobrir o custo, Kankuro (S) ou Dodai precisa conceder imunidade à própria Karin.");
+        }
         if (consumerRiskDuration && providerImmunityDuration && providerImmunityDuration < consumerRiskDuration) {
           immunityCaveats.push(`A imunidade cobre ${providerImmunityDuration} turnos, mas o risco próprio descrito pode durar ${consumerRiskDuration} turnos; proteção parcial.`);
         }
