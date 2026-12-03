@@ -184,8 +184,14 @@ function saveCollection() {
 
 function toggleCollectionCharacter(id) {
   if (!characters.some((character) => character.id === id)) return;
-  if (unlockedCharacterIds.has(id)) unlockedCharacterIds.delete(id);
-  else unlockedCharacterIds.add(id);
+  if (unlockedCharacterIds.has(id)) {
+    const affectedTeams = savedTeams.filter((team) => team.character_ids.includes(id));
+    if (affectedTeams.length && !window.confirm("Este personagem está em " + affectedTeams.length + " equipe(s) salva(s). Removê-lo da coleção também excluirá essas equipes. Continuar?")) return;
+    unlockedCharacterIds.delete(id);
+    savedTeams = savedTeams.filter((team) => !team.character_ids.includes(id));
+  } else {
+    unlockedCharacterIds.add(id);
+  }
   const saved = saveCollection();
   renderCollection();
   if (!$("#encyclopedia-panel").classList.contains("hidden")) renderCharacters();
@@ -446,13 +452,16 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
       ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
       : isMissions ? "Escolha entre missões para desbloquear personagens ou recompensas cosméticas."
       : isCollection ? "Gerencie seus personagens desbloqueados e mantenha um backup da coleção."
+      : isBuilder ? "Monte e salve equipes usando apenas seus personagens desbloqueados."
       : "Este módulo será conectado à base de dados em uma próxima etapa.";
     $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
     $("#missions-panel").classList.toggle("hidden", !isMissions);
     $("#collection-panel").classList.toggle("hidden", !isCollection);
-    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection);
+    $("#builder-panel").classList.toggle("hidden", !isBuilder);
+    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection || isBuilder);
     if (isMissions) renderMissions();
-    if (isCollection) renderCollection();\n    if (isBuilder) renderBuilder();
+    if (isCollection) renderCollection();
+    if (isBuilder) renderBuilder();
   });
 });
 
