@@ -123,7 +123,7 @@ O analisador atual trabalha somente com habilidades confirmadas vinculadas às v
 
 Essas dimensões são **indicadores textuais**, não uma simulação das regras completas. Cada equipe exibe a cobertura por função, as habilidades que justificam a classificação e as fontes associadas. Referências explícitas entre habilidades do mesmo personagem podem ser exibidas como interações internas do kit.
 
-As sugestões automáticas consideram exclusivamente IDs marcados como desbloqueados na coleção local e priorizam a cobertura de funções. Não devem ser apresentadas como melhores equipes, previsão de vitória ou sinergia entre personagens. A base atual não contém relações cruzadas comprovadas entre kits de personagens diferentes. Para afirmar sinergias entre ninjas, será necessário cadastrar evidência específica, como interações observadas em jogo, regras de alvo/efeito e resultados documentados.
+As sugestões automáticas consideram exclusivamente IDs marcados como desbloqueados na coleção local. A ordenação passou a priorizar, nesta ordem, relações com regras semânticas revisadas, relações candidatas explicitamente rotuladas como não revisadas, cobertura de funções e diversidade entre composições. O ranking é lexicográfico e explicável; não representa taxa de vitória, melhor equipe universal ou simulação. A base de relações cruzadas ainda é pequena e não cobre o elenco inteiro.
 
 Evidência de habilidade e evidência de eficácia competitiva permanecem separadas. Nenhuma pontuação de cobertura substitui teste em partidas reais.
 
@@ -143,7 +143,7 @@ A semântica de chakra é separada em três conceitos:
 2. **Redução de custo:** diminui diretamente o recurso necessário.
 3. **Remoção/roubo do inimigo:** é disrupção da economia adversária; não é tratada como chakra recebido pelo aliado, salvo quando o texto explicita transferência.
 
-As regras iniciais são uma camada curada e auditável, não uma IA que inventa relações. Novas regras devem ser adicionadas após leitura das descrições, com evidência textual, alvo, duração, tipo de chakra e limitações. Compatibilidade sugerida não equivale a sinergia competitiva comprovada.
+As regras curadas são uma camada auditável, não uma IA que inventa relações. O motor também pode localizar interações candidatas em outras variantes (por exemplo, uma habilidade condicionada a alvo atordoado ou um custo próprio crescente), mas essas relações aparecem separadas das regras revisadas e sempre exigem conferência de alvo, destinatário, classe, recurso, gatilho, duração e limitações. Compatibilidade sugerida não equivale a sinergia competitiva comprovada. O escopo do modelo inclui preparação/aproveitamento, suporte de recurso, suporte reativo, janelas de proteção, controle/contrajogo e sequências internas de kit.
 
 
 ## 12. Sinais táticos extraídos das habilidades
@@ -178,3 +178,22 @@ As anotações automáticas permanecem `candidate` e exigem revisão. Interpreta
 O analisador de equipe só apresenta como parceiro compatível um efeito com `review_status: manually_reviewed`. Sinais automáticos ainda não revisados permanecem disponíveis para inspeção, mas não entram no cruzamento de sinergias. A interface mostra a descrição original, o trecho literal de evidência e as limitações da interação. A análise não afirma taxa de vitória ou eficácia competitiva.
 
 Em 03/12/2026, foram revisadas manualmente 21 habilidades, incluindo fontes de atordoamento de Shikamaru, Tsunade, Dosu, Ino e Sai (S). Essas habilidades podem preparar o bônus condicional de dano de Konan (S), desde que o alvo seja o mesmo e o atordoamento ainda esteja ativo quando Sword of Paper for usada.
+
+
+## 14. Cobertura e fila de revisão semântica
+
+A revisão semântica deve abranger todas as variantes, não apenas personagens usados como exemplos iniciais. O arquivo `scripts/relatorio-revisao-semantica.mjs` gera um relatório por variante com quantidade de habilidades, habilidades revisadas manualmente, sinais heurísticos e efeitos candidatos ainda não revisados.
+
+O relatório ordena primeiro as variantes sem revisão manual e, dentro desse grupo, aquelas com mais habilidades que apresentam sinais táticos. Essa ordenação é uma fila de trabalho, não uma nota de força. As categorias heurísticas servem para localizar possíveis interações; a revisão individual deve confirmar:
+- quem recebe ou sofre o efeito;
+- alvo único, múltiplos alvos ou equipe;
+- classes de habilidade afetadas;
+- condição e gatilho exatos;
+- duração, cooldown e ordem necessária;
+- custo e tipo de chakra;
+- exceções, imunidades, counters e limitações;
+- trecho literal que sustenta a interpretação.
+
+Em 03/12/2026, a base contém 229 variantes, 1.031 habilidades e 21 habilidades revisadas manualmente (2,04% das habilidades). Portanto, a camada semântica ainda está em fase inicial. A presença de 1.031 registros de interpretação não significa que as 1.031 habilidades foram compreendidas ou revisadas: a maior parte permanece candidata/heurística.
+
+O motor atual só trata como relação revisada o efeito parceiro com `review_status: manually_reviewed` e evidência literal presente na descrição da habilidade. As relações candidatas são exibidas em área separada e não podem ser descritas como sinergias confirmadas. A expansão das famílias de interação depende de revisão semântica e testes de compatibilidade, não apenas de correspondência de palavras.
