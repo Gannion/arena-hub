@@ -1,0 +1,42 @@
+name: Coletar dados oficiais do jogo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/coletar-dados-oficiais.mjs"
+      - ".github/workflows/coleta-dados-oficiais.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 8 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verificar sintaxe do coletor
+        run: node --check scripts/coletar-dados-oficiais.mjs
+
+      - name: Coletar catálogo e missões
+        run: node scripts/coletar-dados-oficiais.mjs
+
+      - name: Publicar snapshots como artefato
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-hub-coleta-oficial
+          path: data/importacao-oficial/
+          if-no-files-found: warn
+          retention-days: 30
