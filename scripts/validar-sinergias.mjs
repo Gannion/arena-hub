@@ -84,6 +84,16 @@ for (const id of familyIds) {
 for (const kind of providerKinds) {
   if (!appSource.includes(`kind === "${kind}"`)) errors.push(`Motor sem suporte declarado para o provedor: ${kind}`);
 }
+for (const functionName of [
+  "semanticSynergyMatches",
+  "candidateInteractionMatches",
+  "explicitInternalCombos",
+  "pairResourceConflicts",
+  "pairAnalysisMarkup",
+  "trioSynthesisMarkup"
+]) {
+  if (!appSource.includes(`function ${functionName}`)) errors.push(`Motor sem função necessária: ${functionName}`);
+}
 for (const example of synergies.manual_examples || []) {
   if (!ruleIds.has(example.related_rule_id)) errors.push(`Exemplo manual aponta para regra inexistente: ${example.id}`);
 }
