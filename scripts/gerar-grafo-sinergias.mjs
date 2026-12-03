@@ -309,12 +309,15 @@ for (const consumer of abilities) {
       }
 
       const consumerCooldownText = [consumer.description_raw, ...ce.map(effectText)].join(" ");
-      const needsEnemyCooldownIncrease = /(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)|(?:aumentad|increased).{0,55}(?:cooldowns?|tempo de recarga)/i.test(consumerCooldownText);
-      const needsEnemyCooldownFreeze = /(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)|(?:paralisad|frozen|freeze).{0,55}(?:cooldowns?|tempo de recarga)/i.test(consumerCooldownText);
+      const needsEnemyCooldownIncrease = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)/i.test(consumerCooldownText);
+      const needsEnemyCooldownFreeze = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)/i.test(consumerCooldownText);
       const providerCooldownText = [pe.type, pe.evidence, pe.trigger, ...(pe.limitations || [])].join(" ");
       const providerCooldownTarget = ["enemy", "all_enemies", "enemy skills", "enemy_active_cooldowns", "new_enemy_skills", "countered_ability"].includes(norm(pe.target)) ||
         (norm(pe.target) === "mixed" && /inimig|enemy|opponent/i.test(providerCooldownText));
-      const providerIncreasesEnemyCooldown = /cooldown_increase|cooldown.{0,35}(increase|aument)|recarga.{0,35}aument/i.test(providerCooldownText);
+      const providerMixedEnemyCooldown = norm(pe.target) === "mixed" &&
+        /(?:inimig|enemy).{0,110}(?:habilidade|skill).{0,110}(?:cooldown|tempo de recarga).{0,45}(?:aumentad|increased)/i.test(providerCooldownText);
+      const providerIncreasesEnemyCooldown = (/cooldown_increase|cooldown.{0,35}(increase|aument)|recarga.{0,35}aument/i.test(providerCooldownText) &&
+        norm(pe.target) !== "mixed") || providerMixedEnemyCooldown;
       const providerFreezesEnemyCooldown = /cooldown_suppression|cooldown_freeze|cooldown.{0,35}(paralis|freeze)|recarga.{0,35}(paralis|freeze)/i.test(providerCooldownText);
       const cooldownMechanicMatches =
         (needsEnemyCooldownIncrease && providerIncreasesEnemyCooldown) ||
