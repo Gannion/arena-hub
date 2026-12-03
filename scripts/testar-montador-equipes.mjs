@@ -1,0 +1,75 @@
+import fs from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+
+const appSource = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
+
+function extractFunction(name) {
+  const start = appSource.indexOf(`function ${name}(`);
+  assert.notEqual(start, -1, `Função ausente: ${name}`);
+  const open = appSource.indexOf("{", start);
+  let depth = 0;
+  for (let index = open; index < appSource.length; index += 1) {
+    if (appSource[index] === "{") depth += 1;
+    if (appSource[index] === "}") {
+      depth -= 1;
+      if (depth === 0) return appSource.slice(start, index + 1);
+    }
+  }
+  throw new Error(`Função não fechada: ${name}`);
+}
+
+const generatedFunction = extractFunction("generateTeamSuggestions");
+function runSuggestions(total, unlockedIndexes) {
+  const characters = Array.from({ length: total }, (_, index) => ({ id: `ninja-${index + 1}` }));
+  const unlockedCharacterIds = new Set(unlockedIndexes.map((index) => characters[index].id));
+  const sandbox = {
+    characters,
+    unlockedCharacterIds,
+    generatedSuggestions: [],
+    profileCharacter: (character) => ({ character, skills: [], roles: {} }),
+    scoreProfiles: (profiles) => ({
+      reviewedSynergies: 0,
+      graphConflicts: 0,
+      candidateSynergies: 0,
+      kitSequences: 0,
+      coveredRoles: 0,
+      multiRoleDepth: 0
+    }),
+    compareTeamScores: () => 0,
+    renderSuggestions: () => {},
+    $: () => ({ innerHTML: "" })
+  };
+  vm.runInNewContext(`${generatedFunction}\ngenerateTeamSuggestions();`, sandbox);
+  return sandbox.generatedSuggestions;
+}
+
+const three = runSuggestions(3, [0, 1, 2]);
+assert.equal(three.length, 1, "Com três desbloqueados existe exatamente uma composição possível.");
+
+const four = runSuggestions(4, [0, 1, 2, 3]);
+assert.equal(four.length, 3, "Com quatro desbloqueados o recomendador deve apresentar três trios distintos.");
+assert.equal(new Set(four.map((team) => [...team.ids].sort().join("|"))).size, 3,
+  "As três sugestões devem ser composições diferentes.");
+
+const partial = runSuggestions(8, [1, 3, 5, 7]);
+assert.equal(partial.length, 3, "Quatro personagens desbloqueados dentro de uma coleção maior devem gerar três opções.");
+assert.ok(partial.every((team) => team.ids.every((id) => ["ninja-2", "ninja-4", "ninja-6", "ninja-8"].includes(id))),
+  "Nenhuma sugestão pode incluir personagem não desbloqueado.");
+
+const two = runSuggestions(5, [0, 2]);
+assert.equal(two.length, 0, "Com menos de três desbloqueados, nenhuma equipe pode ser sugerida.");
+
+assert.ok(appSource.includes('const available = characters.filter((character) => unlockedCharacterIds.has(character.id));'),
+  "A geração de sugestões deve partir somente da coleção desbloqueada.");
+assert.ok(appSource.includes('if (ids.some((id) => !unlockedCharacterIds.has(id)))'),
+  "O salvamento manual deve rejeitar personagens não desbloqueados.");
+assert.ok(appSource.includes('team.character_ids.every((id) => validIds.has(id) && unlockedCharacterIds.has(id))'),
+  "A importação deve descartar equipes com personagens não desbloqueados.");
+assert.ok(appSource.includes('const graphConflicts = graphConflictCandidatesForPair(profiles).length;') &&
+  appSource.includes('return b.graphConflicts - a.graphConflicts;'),
+  "O ranking deve contabilizar conflitos semânticos do grafo e preferir menos conflitos quando as sinergias revisadas empatam.");
+assert.ok(appSource.includes('pairRisks.graphConflicts') && appSource.includes('graphConflicts.length'),
+  "Os cartões e a síntese do trio devem expor conflitos semânticos do grafo.");
+
+console.log("Montador validado: somente desbloqueados, três sugestões distintas quando há quatro opções, importação/salvamento protegidos e conflitos do grafo visíveis no ranking.");
