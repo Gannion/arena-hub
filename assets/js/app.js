@@ -75,6 +75,40 @@ function renderMission(mission) {
     '<p class="meta">Fontes:</p>' + sourceList(mission.sources) + '</article>';
 }
 
+
+function renderMissions() {
+  const term = $("#mission-search").value.trim().toLocaleLowerCase("pt-BR");
+  const type = $("#mission-type-filter").value;
+  const filtered = missions.filter((mission) => {
+    const rewardCharacter = characters.find((item) => item.id === mission.reward_character_variant_id);
+    const rewardType = mission.reward_character_variant_id ? "character" : mission.reward_border_id ? "border" : "other";
+    const searchable = [mission.name, mission.description, ...(mission.requirements || []),
+      ...(mission.required_characters || []), rewardCharacter?.variant_name, mission.reward_border_id]
+      .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
+    return searchable.includes(term) && (!type || rewardType === type);
+  });
+  $("#result-count").textContent = filtered.length + " de " + missions.length + " missão(ões)";
+  if (!filtered.length) {
+    $("#mission-results").innerHTML = '<div class="empty"><div class="empty-mark">⌖</div><h3>Nenhuma missão encontrada</h3><p>Tente outro termo ou filtro.</p></div>';
+    return;
+  }
+  $("#mission-results").innerHTML = '<div class="cards">' + filtered.map((mission) => {
+    const rewardCharacter = characters.find((item) => item.id === mission.reward_character_variant_id);
+    const reward = rewardCharacter ? "Desbloqueia: " + rewardCharacter.variant_name
+      : mission.reward_border_id ? "Recompensa: borda de perfil " + mission.reward_border_id
+      : "Sem recompensa de personagem/borda identificada";
+    const required = (mission.required_characters || []).length
+      ? '<p class="meta">Personagens necessários: ' + escapeHtml(mission.required_characters.join(", ")) + '</p>' : "";
+    const wins = mission.required_wins == null ? "Ver objetivos detalhados" : mission.required_wins + " vitória(s)";
+    const requirements = (mission.requirements || []).length
+      ? '<details class="mission-requirements"><summary>Ver requisitos e objetivos (' + mission.requirements.length + ')</summary><ul>' +
+        mission.requirements.map((item) => '<li>' + escapeHtml(item) + '</li>').join("") + '</ul></details>' : "";
+    return '<article class="card"><div class="card-topline"><span class="tag status-confirmed">Confirmada</span><span class="meta">' + escapeHtml(wins) + '</span></div>' +
+      '<h3>' + escapeHtml(mission.name) + '</h3><p class="meta">' + escapeHtml(reward) + '</p>' + required + requirements +
+      '<p class="meta">Fonte oficial vinculada</p></article>';
+  }).join("") + '</div>';
+}
+
 function renderAbility(ability) {
   return '<article class="record-detail"><strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
     '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' +
@@ -159,13 +193,21 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     if (button.disabled) return;
     document.querySelectorAll("[data-tab]").forEach((item) => item.classList.toggle("active", item === button));
     const isEncyclopedia = button.dataset.tab === "encyclopedia";
-    $("#section-title").textContent = button.textContent.trim();
-    $("#section-description").textContent = "Este módulo será conectado à base de dados em uma próxima etapa.";
+    const isMissions = button.dataset.tab === "missions";
+    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : button.textContent.trim();
+    $("#section-description").textContent = isEncyclopedia
+      ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
+      : isMissions ? "Encontre requisitos, personagens necessários e recompensas das missões."
+      : "Este módulo será conectado à base de dados em uma próxima etapa.";
     $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
-    $("#coming-soon").classList.toggle("hidden", isEncyclopedia);
+    $("#missions-panel").classList.toggle("hidden", !isMissions);
+    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions);
+    if (isMissions) renderMissions();
   });
 });
 
 $("#search").addEventListener("input", renderCharacters);
 $("#status-filter").addEventListener("change", renderCharacters);
+$("#mission-search").addEventListener("input", renderMissions);
+$("#mission-type-filter").addEventListener("change", renderMissions);
 loadData();
