@@ -5881,13 +5881,14 @@
       "effects": [
         {
           "type": "damage_and_conditional_heal_and_permanent_stack",
-          "target": "as described in official ability text",
+          "target": "enemy",
           "evidence": "Usando suas habilidades de mestre bêbado, Lee <Damage>causa 20 de dano a um inimigo<Damage> que <Classes>não pode ser counterado<Classes>. Por 1 turno, se esse inimigo <Classes>usar uma nova habilidade ofensiva<Classes>, Lee <Defense>curará<Defense> instantaneamente 10 <Defense>de vida<Defense>. Permanentemente, Lee <Improvements>causará 5 de dano adicional<Improvements>. Este efeito acumula.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -5901,13 +5902,14 @@
       "effects": [
         {
           "type": "damage_and_damage_suppression",
-          "target": "as described in official ability text",
+          "target": "enemy",
           "evidence": "Lee avança contra um inimigo e o acerta com um golpe nocauteante, <Damage>causando 30 de dano<Damage>. Por 1 turno, as habilidades desse inimigo <Effects>causarão 100% a menos de dano<Effects>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -5921,13 +5923,19 @@
       "effects": [
         {
           "type": "conditional_counter_and_skill_application",
-          "target": "as described in official ability text",
+          "target": "mixed",
           "evidence": "Lee mira em si mesmo ou em um aliado. Por 1 turno, a primeira <Classes>habilidade física ofensiva<Classes> usada nesse aliado será <Defense>counterada<Defense>. Se for bem-sucedido, o inimigo que foi <Defense>counterado<Defense> receberá <SkillName>'Unpredictable Assault'<SkillName>. Essa habilidade é invisível.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "recipient_options": [
+            "enemy",
+            "ally",
+            "self"
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -5941,13 +5949,14 @@
       "effects": [
         {
           "type": "invulnerability",
-          "target": "as described in official ability text",
+          "target": "self",
           "evidence": "Essa habilidade faz Drunken Lee <Defense>invulnerável<Defense> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23281,13 +23290,14 @@
       "effects": [
         {
           "type": "piercing_damage_and_cooldown_freeze",
-          "target": "as described in official ability text",
+          "target": "enemy",
           "evidence": "Imbuindo suas espadas com eletricidade, Ameyuri <Damage>causa 20 de dano perfurante<Damage> a um inimigo. Esta habilidade irá <Improvements>causar 10 de dano adicional<Improvements> se esse inimigo estiver com seus tempos de recarga aumentados ou paralisados. Por 2 turnos, os <Effects>tempos de recarga desse inimigo serão paralisados<Effects>. Este efeito não acumula.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23301,13 +23311,14 @@
       "effects": [
         {
           "type": "area_piercing_damage_and_cooldown_increase",
-          "target": "as described in official ability text",
+          "target": "all_enemies",
           "evidence": "Ameyuri lança raios para eletrocutar seus alvos, <Damage>causando 35 de dano perfurante a um inimigo e 15 a todos os outros<Damage>. Por 1 turno, todos os inimigos terão o <Effects>tempo de recarga de suas habilidades aumentado em 1<Effects>. Esta habilidade <Improvements>causa 10 de dano adicional<Improvements> a inimigos com seus tempos de recarga paralisados.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23321,13 +23332,14 @@
       "effects": [
         {
           "type": "cooldown_increase_and_conditional_damage_amplification",
-          "target": "as described in official ability text",
+          "target": "all_enemies",
           "evidence": "Ameyuri envolve todos os seus inimigos com eletricidade. Por 1 turno, todos os inimigos terão seus <Effects>tempos de recarga aumentados em 1<Effects>, e qualquer inimigo que não usar uma nova habilidade irá <Improvements>receber 10 de dano adicional<Improvements> das habilidades de Ameyuri por 1 turno. Esta habilidade irá permanentemente <Improvements>durar 1 turno adicional<Improvements>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23341,13 +23353,14 @@
       "effects": [
         {
           "type": "invulnerability",
-          "target": "as described in official ability text",
+          "target": "self",
           "evidence": "Essa habilidade faz Edo Tensei Ameyuri (S) <Defense>invulnerável<Defense> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23687,13 +23700,14 @@
       "effects": [
         {
           "type": "stun_and_random_damage_over_time",
-          "target": "as described in official ability text",
+          "target": "enemy",
           "evidence": "Chiyo ataca seus inimigos com os Dez Fantoches, <Effects>atordoando<Effects> as habilidades <Classes>physical e chakra<Classes> de um inimigo por 1 turno. Em seguida, um inimigo aleatório <Damage>receberá 20 de dano<Damage> por 2 turnos.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23707,13 +23721,14 @@
       "effects": [
         {
           "type": "mark_and_conditional_counter_damage_stun",
-          "target": "as described in official ability text",
+          "target": "enemy",
           "evidence": "Chiyo finge estar vulnerável contra um inimigo e o marca. Por 1 turno, se esse inimigo usar uma <Classes>nova habilidade ofensiva<Classes>, ele será <Defense>counterado<Defense>. Se for bem-sucedido, esse inimigo <Damage>receberá 20 de dano<Damage> e terá as habilidades <Classes>physical<Classes> dele <Effects>atordoadas<Effects> por 1 turno. <Invisible>Esta habilidade é invisível<Invisible>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23727,13 +23742,14 @@
       "effects": [
         {
           "type": "damage_and_offensive_effect_immunity",
-          "target": "as described in official ability text",
+          "target": "enemy",
           "evidence": "Edo Tensei Chiyo (S) <Damage>causa 25 de dano<Damage> a um inimigo. Por 1 turno, ela irá <Defense>ignorar todas as habilidades ofensivas<Defense>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
@@ -23747,13 +23763,14 @@
       "effects": [
         {
           "type": "invulnerability",
-          "target": "as described in official ability text",
+          "target": "self",
           "evidence": "Essa habilidade faz Edo Tensei Chiyo (S) <Defense>invulnerável<Defense> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
             "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
-          ]
+          ],
+          "target_resolution": "normalized_from_literal_description_and_review_notes"
         }
       ],
       "conditions": [],
