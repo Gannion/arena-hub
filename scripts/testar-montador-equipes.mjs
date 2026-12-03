@@ -71,6 +71,10 @@ assert.ok(appSource.includes('const graphConflicts = graphConflictCandidatesForP
   "O ranking deve contabilizar conflitos semânticos do grafo e preferir menos conflitos quando as sinergias revisadas empatam.");
 assert.ok(appSource.includes('const allyHealing = allyTarget && effectTypeIncludes(effect, ["healing", "ally_heal", "conditional_heal"]);'),
   "O matcher de custo próprio deve aceitar cura de aliado, não qualquer defesa genérica.");
+assert.ok(appSource.includes("const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_affliction_increase|self_health_cost|life_cost|health_cost/"),
+  "Custo próprio deve ser reconhecido por tipo semântico revisado e destinatário, não por palavra solta.");
+assert.ok(!appSource.includes("(?:sofre|sofrerá|recebe|causa a si mesmo)"),
+  "Descrição genérica de dano recebido não pode ser confundida com custo próprio.");
 assert.ok(!appSource.includes("if (hasAllyTarget && allyProtection)"),
   "O matcher não deve criar proteção complementar só porque ambas as habilidades mencionam aliados.");
 assert.ok(appSource.includes('"enemy_ability_replacement_timing_interaction"'),
