@@ -1,59 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#100b18">
-<title>Arena Hub | Em construção</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;padding:25px;
- display:flex;align-items:center;justify-content:center;
- font-family:Arial,sans-serif;color:#fff;text-align:center;
- background:radial-gradient(ellipse at top,#392052,#100b18 75%);
-}
-main{width:100%;max-width:700px}
-.logo{font-size:25px;font-weight:900;letter-spacing:5px;margin-bottom:55px}
-.logo span{color:#f4c76b}
-.mark{
- display:inline-block;padding:12px 17px;margin-right:10px;
- border-radius:13px;background:#7546b8;letter-spacing:0
-}
-.status{
- display:inline-block;border:1px solid #a879f5;
- color:#f4c76b;border-radius:30px;padding:10px 17px;
- font-size:12px;font-weight:bold;letter-spacing:2px
-}
-h1{font-size:clamp(38px,8vw,65px);line-height:1.08;margin:25px 0}
-h1 span{color:#a879f5}
-p{color:#c5b9d4;font-size:17px;line-height:1.7}
-.panel{
- margin-top:40px;padding:25px;text-align:left;
- border:1px solid #49365e;border-radius:20px;
- background:#21182f
-}
-.panel h2{font-size:13px;letter-spacing:2px;color:#d9c8f4}
-.item{padding:12px;margin-top:10px;background:#ffffff09;border-radius:10px}
-.item b{color:#f4c76b;margin-right:10px}
-footer{margin-top:35px;color:#92849f;font-size:12px;letter-spacing:2px}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0d0a14">
+<meta name="description" content="Arena Hub — enciclopédia e ferramentas para Naruto Arena Classic.">
+<title>Arena Hub — Naruto Arena Classic</title><link rel="stylesheet" href="./assets/css/style.css">
 </head>
-<body>
-<main>
- <div class="logo"><span class="mark">AH</span> ARENA <span>HUB</span></div>
- <div class="status">● SITE EM CONSTRUÇÃO</div>
- <h1>Sua arena está<br><span>sendo preparada.</span></h1>
- <p>Estamos criando um ponto de encontro para quem joga Naruto Arena Classic: informação organizada, estratégias e ferramentas para montar suas equipes.</p>
- <section class="panel">
-  <h2>O QUE ESTAMOS PREPARANDO</h2>
-  <div class="item"><b>✦</b> Enciclopédia de ninjas e habilidades</div>
-  <div class="item"><b>⌖</b> Missões e desbloqueios</div>
-  <div class="item"><b>▦</b> Sua coleção de ninjas</div>
-  <div class="item"><b>⚔</b> Montador e sugestões de equipes</div>
- </section>
- <footer>ARENA HUB · PROJETO INDEPENDENTE</footer>
-</main>
-</body>
-</html>
-
+<body><div class="shell">
+<header class="topbar"><div class="brand"><div class="brand-mark">AH</div><div>ARENA <span>HUB</span></div></div><div class="version">NARUTO ARENA CLASSIC · MVP</div></header>
+<section class="hero"><div class="eyebrow">Sua central de estratégias</div><h1>Conhecimento para<br>montar sua arena.</h1><p>Personagens, habilidades, missões e combinações. Uma base organizada, rastreável e construída com informações verificadas.</p></section>
+<div class="layout"><nav class="nav" aria-label="Navegação principal">
+<button class="active" data-tab="encyclopedia">✦ Enciclopédia</button>
+<button disabled data-tab="missions">⌖ Missões<small>Em desenvolvimento</small></button>
+<button disabled data-tab="collection">▦ Minha coleção<small>Em desenvolvimento</small></button>
+<button disabled data-tab="builder">⚔ Montador<small>Em desenvolvimento</small></button>
+</nav><main class="content">
+<div class="section-head"><div><h2 id="section-title">Enciclopédia</h2><p id="section-description">Consulte personagens e variantes cadastrados no jogo.</p></div><span class="count" id="result-count">Carregando…</span></div>
+<section id="encyclopedia-panel"><div class="notice"><strong id="data-status">Carregando base de dados…</strong> · Os registros só serão exibidos após cadastro e verificação de fonte.</div>
+<div class="filters"><input class="field" id="search" type="search" placeholder="Buscar por nome, variante ou vila…" aria-label="Buscar personagens"><select class="field" id="status-filter" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="confirmed">Confirmado</option><option value="pending">Pendente</option><option value="disputed">Em disputa</option><option value="retired">Retirado</option></select></div><div id="results" aria-live="polite"></div></section>
+<section id="coming-soon" class="empty hidden"><div class="empty-mark">✧</div><h3>Módulo em desenvolvimento</h3><p>Esta área será liberada quando sua estrutura e seus dados estiverem prontos.</p></section>
+</main></div><footer class="footer"><span>ARENA HUB · PROJETO INDEPENDENTE</span><span>Dados com fonte e histórico de verificação</span></footer></div><script src="./assets/js/app.js" defer></script></body></html>
