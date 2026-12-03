@@ -357,6 +357,19 @@ assert.ok(whiteRageTiming.every((item) =>
   item.caveats.some((caveat) => /Atraso não é cancelamento/i.test(caveat)) &&
   item.caveats.some((caveat) => /uso da habilidade ou apenas na resolução/i.test(caveat))),
   "White Rage deve permanecer como atraso com ordem de gatilho pendente, nunca como cancelamento.");
+const fuReplacementTiming = graph.candidates.filter((item) =>
+  item.relation === "enemy_ability_replacement_timing_interaction");
+assert.equal(fuReplacementTiming.length, 12,
+  "Mind Puppet Switch deve ser cruzada com os 12 gatilhos reativos a novas habilidades ofensivas.");
+assert.deepEqual(fuReplacementTiming.map((item) => item.consumer_ability_id).sort(), expectedDelayedConsumers.sort());
+assert.ok(fuReplacementTiming.every((item) =>
+  item.provider_ability_id === "yamanaka-fu-s--mind-puppet-switch-3" &&
+  item.provider_effect_type === "ability_replacement" &&
+  item.caveats.some((caveat) => /Física ou de Chakra/i.test(caveat)) &&
+  item.caveats.some((caveat) => /2 turnos/i.test(caveat)) &&
+  item.caveats.some((caveat) => /não tratar como cancelamento genérico/i.test(caveat))),
+  "A substituição externa de Fu deve preservar gatilho, classe, duração e distinção de cancelamento.");
+
 
 const kushinaFollowupLockouts = graph.candidates.filter((item) =>
   item.relation === "enemy_followup_lockout_conflict" &&
