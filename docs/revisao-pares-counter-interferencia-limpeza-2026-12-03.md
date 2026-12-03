@@ -151,3 +151,71 @@ A revisão de interferência foi refinada com duas famílias adicionais, sem fun
 - `enemy_ability_replacement_timing_interaction`: 12 pares com Mind Puppet Switch (Fu S), que countera a primeira habilidade Physical/Chakra usada contra Fu/aliado e substitui o kit do atacante por 2 turnos.
 
 Ambas são relações temporais condicionais, não sinergias positivas automáticas. O Montador agora as inclui nos riscos de dupla/trio. A confirmação depende de verificar se os gatilhos reativos ocorrem no uso, no counter, no atraso ou na resolução da habilidade substituta.
+
+
+## Revisão complementar dos 27 pares de Chojuro (S) — após refinamento do grafo
+
+O snapshot mais recente reduz a família `counter_reflection_payoff` de 34 para **27 pares**, mantendo Chojuro (S) — Hiramekarei Kenjutsu como única consumidora. Os sete provedores com destinatário fixo incompatível foram excluídos. Os 27 restantes continuam candidatos condicionais; não são sinergias confirmadas.
+
+### Compatibilidade de alvo
+
+**Rota de proteção — Chojuro precisa ser o aliado protegido/selecionado:**
+- Abumi Zaku — Wall of Air
+- Kidoumaru — Spider Web
+- Yuhi Kurenai — Demonic Illusion: Tree Binding Death
+- Drunken Lee — Drunken Counter
+- Aburame Shino (S) — Insect Barricade
+- Akimichi Chouji (S) — Spiked Meat Tank
+- Hyuuga Neji (S) — Reactive Rotation
+- Akimichi Chouza (S) — Expansion Smash, no modo aliado
+- Shizune (S) — Katsuyu Interception
+- Yamanaka Fu (S) — Mind Puppet Switch
+- Chiyo (S) — Ally Puppetry
+- Killer Bee (S) — Chakra Stream
+- Hiruko Sasori (S) — Sand Clone Trap
+- Edo Tensei Tayuya (S) — Summoning: Doki Demons
+
+**Rota de armadilha/seleção de inimigo — o mesmo inimigo precisa usar a habilidade contra Chojuro:**
+- Maito Gai — Counter Punch
+- Shukaku Gaara — Constricting Sand Prison
+- Shimura Danzo (S) — Stolen Kotoamatsukami
+- Kankuro (S) — Kuroari Trap
+- Omoi (S) — Crescent Moon Reverse Beheading
+- Karin (S) — Minds Eye of Kagura
+- Uchiha Itachi (S) — Crow Genjutsu
+- Deva Path Pein (S) — Universal Pull
+- Shinobi Alliance Ino (S) — Mind Body Switch Interference
+- Edo Tensei Ginkaku (S) — Benihisago
+- Edo Tensei Deidara (S) — Chakra Clay Trap
+- Edo Tensei Itachi (S) — Izanami
+- White Snake Kabuto (S) — Edo Tensei: Clay Clone
+
+**Modo duplo:** Akimichi Chouza (S) — Expansion Smash pode ser usado no modo aliado (proteger Chojuro) ou no modo inimigo (marcar o mesmo inimigo que depois ataca Chojuro). Não contar as duas rotas simultaneamente.
+
+### Interseção de classe
+
+Hiramekarei Kenjutsu exige habilidade inimiga **não-Chakra** usada em Chojuro. Portanto:
+- **Somente Physical na interseção:** Demonic Illusion: Tree Binding Death (Kurenai), Drunken Counter (Drunken Lee), Spiked Meat Tank (Chouji S), Reactive Rotation (Neji S), Expansion Smash (Chouza S), Mind Puppet Switch (Fu S) e Ally Puppetry (Chiyo S). Esses provedores aceitam Physical/Chakra ou não-Mental; a classe Chakra não satisfaz o requisito de Chojuro.
+- **Demais provedores:** a classe precisa continuar não-Chakra e obedecer ao gatilho específico do provedor. Alguns ainda exigem habilidade ofensiva, ofensiva que cause dano ou a primeira habilidade do alvo; não ampliar esses gatilhos.
+
+### Limites de execução e riscos
+
+1. O inimigo counterado precisa ser o mesmo que usou a habilidade em Chojuro. Um counter aplicado a outro atacante não ativa o bônus.
+2. Nas rotas de proteção, Chojuro precisa ser o destinatário do counter; proteger outro aliado não basta.
+3. Insect Barricade começa no turno seguinte; não presumir que sua janela coincide com uma janela já encerrada de Chojuro.
+4. Constricting Sand Prison countera a primeira habilidade do inimigo preso, sem restringir a classe; o ataque precisa ocorrer em Chojuro para alimentar o payoff.
+5. Spider Web e Omoi exigem ofensiva que cause dano; Tayuya também exige ofensiva danosa. Não tratar habilidades defensivas/não-danosas como gatilho.
+6. Chouza, Neji, Chouji, Kurenai, Drunken Lee, Fu e Chiyo têm restrições de classe descritas acima.
+7. Dois counters podem disputar a mesma ação. A suíte valida a compatibilidade estrutural, mas somente partida real pode confirmar se ambos os efeitos são registrados, qual resolve primeiro e se o bônus permanente de Chojuro é aplicado.
+8. Nenhum desses pares é reflexão: os 27 candidatos são operações de counter. Reflexão continua sendo uma família distinta.
+
+### Alterações de implementação e regressão
+
+O gerador agora registra ressalvas específicas de alinhamento de alvo, interseção de classe e concorrência entre counters, em vez de usar uma advertência genérica sobre counter/reflexão. A regressão exige:
+- exatamente 27 candidatos após a exclusão dos sete destinatários fixos incompatíveis;
+- preservação da descrição integral de Hiramekarei Kenjutsu;
+- explicação explícita de como alinhar o alvo do provedor com Chojuro;
+- restrição não-Chakra/Physical e risco de concorrência/ordem;
+- exclusão de reflexão pura, imunidade a counter, redução de duração de counter e payoffs internos do próprio kit.
+
+**Status:** revisão semântica documental dos 27 pares concluída; candidatos permanecem condicionais e aguardam teste de resolução em partida.
