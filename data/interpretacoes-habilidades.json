@@ -24300,7 +24300,7 @@
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [],
-          "target_resolution": "explicit_in_literal_description",
+          "target_resolution": "normalized_from_literal_description_and_review_notes",
           "type": "invulnerability"
         }
       ],
