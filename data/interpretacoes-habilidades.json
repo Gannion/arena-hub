@@ -6097,7 +6097,21 @@
       "ability_id": "hatake-kakashi-s--lightning-beast-fang-1",
       "character_variant_id": "hatake-kakashi-s",
       "ability_name": "Lightning Beast Fang",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_stun_and_next_turn_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Kakashi molda seu raikiri em um cão de relâmpago, <Damage>causando 25 de dano perfurante<Damage> a um inimigo e <Effects>atordando<Effects> as habilidades dele por 1 turno. No turno seguinte, esta habilidade será <Effects>substituída<Effects> por <SkillName>'Finishing Raikiri'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e atordoa as habilidades do alvo por 1 turno. No turno seguinte, é substituída por Finishing Raikiri. A primeira habilidade prepara diretamente o finalizador, que recebe bônus se o alvo estiver atordoado ou tiver sido atingido por Lightning Beast Fang no turno anterior."
     },
     {
       "ability_id": "hatake-kakashi-s--kakashi-kamui-2",
@@ -6105,26 +6119,59 @@
       "ability_name": "Kakashi Kamui",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Se usada em um inimigo, ele <Damage>receberá 45 de dano perfurante<Damage> e por 1 turno o <Classes>custo de suas habilidades<Classes> será <Improvements>aumentado em 2 chakras aleatórios<Improvements>. Se usada em um aliado, todos os <Damage>efeitos ofensiv",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "dual_target_mode_enemy_piercing_cost_increase_or_ally_cleanse_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Se usada em um inimigo, ele <Damage>receberá 45 de dano perfurante<Damage> e por 1 turno o <Classes>custo de suas habilidades<Classes> será <Improvements>aumentado em 2 chakras aleatórios<Improvements>. Se usada em um aliado, todos os <Damage>efeitos ofensivos<Damage> nele serão <Defense>removidos<Defense> e ele se <Defense>tornará invulnerável<Defense> por 1 turno. Esta habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Tem dois modos conforme o alvo: em inimigo, causa 45 de dano perfurante e aumenta em 2 chakras aleatórios o custo de suas habilidades por 1 turno; em aliado, remove todos os efeitos ofensivos e concede invulnerabilidade por 1 turno. A habilidade ignora invulnerabilidade no uso ofensivo. Team Tactics aprimora Kamui por 3 turnos, mas muda seu custo para 1 Bloodline + 1 chakra aleatório."
     },
     {
       "ability_id": "hatake-kakashi-s--team-tactics-3",
       "character_variant_id": "hatake-kakashi-s",
       "ability_name": "Team Tactics",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_cooldown_reduction_and_kamui_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Por 3 turnos, <Defense>os aliados de Kakashi<Defense> terão o <Classes>cooldown<Classes> de <Classes>suas habilidades<Classes> <Improvements>reduzido em 1<Improvements> por 3 turnos. Nos próximos 3 turnos, <SkillName>'Kakashi Kamui'<SkillName> será <Improvements>aprimorada<Improvements> e irá <Invisible>custar 1 bloodline e 1 random chakra<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, reduz em 1 o cooldown das habilidades dos aliados de Kakashi. Durante os próximos 3 turnos, Kakashi Kamui fica aprimorada e passa a custar 1 Bloodline e 1 chakra aleatório. É uma preparação de equipe que melhora ritmo de uso e altera custo do Kamui."
     },
     {
       "ability_id": "hatake-kakashi-s--bunshin-stand-in-4",
       "character_variant_id": "hatake-kakashi-s",
       "ability_name": "Bunshin Stand-in",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hatake Kakashi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hatake Kakashi (S) por 1 turno."
     },
     {
       "ability_id": "hatake-kakashi-s--finishing-raikiri-5",
@@ -6132,40 +6179,19 @@
       "ability_name": "Finishing Raikiri",
       "effects": [
         {
-          "type": "damage_amplification",
-          "target": "enemy",
-          "amount": 10,
-          "trigger": "ao usar Finishing Raikiri contra o mesmo inimigo que satisfaz uma das condições",
-          "evidence": "Esta habilidade <Improvements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes> ou se <SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele<Classes> no turno anterior.",
+          "type": "piercing_damage_conditional_stun_bonus",
+          "target": "as specified in official description",
+          "evidence": "Kakashi parte para finalizar um inimigo, <Damage>causando 40 de dano perfurante<Damage> a ele. Esta habilidade <Improvements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes> ou se <SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele<Classes> no turno anterior.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "O bônus exige que o mesmo inimigo esteja atordoado no momento do ataque ou tenha sido atingido por Lightning Beast Fang no turno anterior.",
-            "A descrição apresenta as duas condições como alternativas (OU)."
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
           ]
         }
       ],
-      "conditions": [
-        {
-          "kind": "target_status",
-          "status": "stunned",
-          "target": "same_enemy",
-          "evidence": "<Classes>se o inimigo estiver atordoado<Classes>",
-          "review_status": "manually_reviewed",
-          "confidence": "high"
-        },
-        {
-          "kind": "skill_prerequisite",
-          "ability_name": "Lightning Beast Fang",
-          "target": "same_enemy",
-          "timing": "turn_previous",
-          "evidence": "<SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele<Classes> no turno anterior.",
-          "review_status": "manually_reviewed",
-          "confidence": "high"
-        }
-      ],
+      "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: Finishing Raikiri recebe +10 de dano contra o mesmo inimigo se ele estiver atordoado OU se Lightning Beast Fang tiver sido usada nele no turno anterior. A relação exige identidade do alvo e janela temporal."
+      "review_notes": "Causa 40 de dano perfurante e recebe +10 dano contra o alvo se ele estiver atordoado ou se Lightning Beast Fang tiver sido usada nele no turno anterior. É payoff direto do Fang e também combina com outros aliados que apliquem stun."
     },
     {
       "ability_id": "yamato-s--sanctuary-enlightenment-enclosing-palm-1",
@@ -11463,25 +11489,81 @@
       "ability_id": "hebi-sasuke-s--chidori-surprise-attack-1",
       "character_variant_id": "hebi-sasuke-s",
       "ability_name": "Chidori Surprise Attack",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_global_skill_damage_bonus",
+          "target": "as specified in official description",
+          "evidence": "Sasuke pega um inimigo de surpresa com o Chidori, <Damage>causando 20 de dano perfurante<Damage> a ele. Nos próximos 3 turnos, as <SkillText>habilidades de Sasuke<SkillText> irão <Improvements>causar 10 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante. Durante os próximos 3 turnos, todas as habilidades de Sasuke causam +10 dano. É uma janela de amplificação global do kit, não limitada a esta habilidade."
     },
     {
       "ability_id": "hebi-sasuke-s--cursed-seal-automatic-protection-2",
       "character_variant_id": "hebi-sasuke-s",
       "ability_name": "Cursed Seal: Automatic Protection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_counter_piercing_retaliation_and_defense_gain",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, a primeira <Classes>habilidade ofensiva<Classes> usada em Sasuke será <Defense>counterada<Defense>. Se for bem-sucedida, o inimigo counterado irá <Damage>receber 10 de dano perfurante<Damage>, e Sasuke irá <Defense>ganhar 10 pontos de defesa destrutível<Defense>. Esta habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, countera a primeira habilidade ofensiva usada em Sasuke. Se o counter ocorrer, o atacante recebe 10 de dano perfurante e Sasuke ganha 10 de defesa destrutível. A habilidade é invisível."
     },
     {
       "ability_id": "hebi-sasuke-s--kirin-3",
       "character_variant_id": "hebi-sasuke-s",
       "ability_name": "Kirin",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_piercing_damage_and_threshold_execution",
+          "target": "as specified in official description",
+          "evidence": "Utilizando os relâmpagos naturais das nuvens de tempestade, Sasuke direciona um enorme raio contra um inimigo, <Damage>causando 35 de dano perfurante<Damage> a ele. Se a vida desse inimigo <Invisible>cair para 15 ou menos<Invisible>, ele será instantaneamente <Effects>morto<Effects>. Esta habilidade <Classes>não pode ser counterada<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante; se a vida do alvo cair para 15 ou menos, mata instantaneamente. Não pode ser counterada. A condição de execução é verificada após o dano conforme redação."
     },
     {
       "ability_id": "hebi-sasuke-s--sasuke-kunai-parry-4",
       "character_variant_id": "hebi-sasuke-s",
       "ability_name": "Sasuke Kunai Parry",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Esta habilidade deixa Hebi Sasuke (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hebi Sasuke (S) por 1 turno."
     },
     {
       "ability_id": "mangekyou-sasuke-s--amaterasu-wave-1",
@@ -14109,13 +14191,41 @@
       "ability_id": "hidan-s--reaping-scythe-1",
       "character_variant_id": "hidan-s",
       "ability_name": "Reaping Scythe",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_stun_immunity_permanent_defense_and_next_skill_setup",
+          "target": "as specified in official description",
+          "evidence": "Hidan (S) ataca um inimigo com sua foice causando 20 de dano, ignorando stun por 1 turno e ganha 10 de defesa destrutível permanente. 'Curse of Jashin' poderá ser usada no inimigo atingido no turno seguinte. Esta habilidade não pode ser usada em um inimigo afetado por 'Curse of Jashin'.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano, ignora stun por 1 turno e concede a Hidan 10 de defesa destrutível permanente. Prepara Curse of Jashin para ser usada no alvo atingido no turno seguinte. Não pode ser usada em alvo que já esteja sob Curse of Jashin."
     },
     {
       "ability_id": "hidan-s--curse-of-jashin-2",
       "character_variant_id": "hidan-s",
       "ability_name": "Curse of Jashin",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_unreflectable_invulnerability_bypass_and_offensive_reflection",
+          "target": "as specified in official description",
+          "evidence": "Hidan amaldiçoa um inimigo. Por 2 turnos, todas as habilidades ofensivas usadas em Hidan serão refletidas no inimigo amaldiçoado. Durante esse tempo, 'Impale' poderá ser usada. Esta habilidade ignora invulnerabilidade e não pode ser counterada ou refletida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Amaldiçoa um inimigo por 2 turnos: todas as habilidades ofensivas usadas em Hidan são refletidas contra o alvo amaldiçoado. Durante essa janela, Impale pode ser usada nesse alvo. Curse of Jashin ignora invulnerabilidade e não pode ser counterada nem refletida."
     },
     {
       "ability_id": "hidan-s--impale-3",
@@ -14123,20 +14233,39 @@
       "ability_name": "Impale",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "l, causando 40 de dano perfurante a um inimigo atualmente afetado por 'Curse of Jashin' e remove 1 chakra bloodline ou ninjutsu desse inimigo. Esta habilidade ignora invulnera",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "piercing_damage_chakra_removal_and_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Hidan (S) empala a si mesmo com uma grande lança de metal, causando 40 de dano perfurante a um inimigo atualmente afetado por 'Curse of Jashin' e remove 1 chakra bloodline ou ninjutsu desse inimigo. Esta habilidade ignora invulnerabilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante a um inimigo atualmente afetado por Curse of Jashin e remove 1 chakra Bloodline ou Ninjutsu. Ignora invulnerabilidade. É o finalizador da sequência Reaping Scythe → Curse of Jashin → Impale."
     },
     {
       "ability_id": "hidan-s--immortality-4",
       "character_variant_id": "hidan-s",
       "ability_name": "Immortality",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hidan (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hidan (S) por 1 turno."
     },
     {
       "ability_id": "kakuzu-s--fuuton-atsugai-1",
@@ -22633,9 +22762,21 @@
       "hatake-kakashi--raikiri-1",
       "hatake-kakashi--summoning-ninja-dogs-2",
       "hatake-kakashi--kakashi-sharingan-3",
-      "hatake-kakashi--clever-hiding-4"
+      "hatake-kakashi--clever-hiding-4",
+      "hatake-kakashi-s--lightning-beast-fang-1",
+      "hatake-kakashi-s--kakashi-kamui-2",
+      "hatake-kakashi-s--team-tactics-3",
+      "hatake-kakashi-s--bunshin-stand-in-4",
+      "hebi-sasuke-s--chidori-surprise-attack-1",
+      "hebi-sasuke-s--cursed-seal-automatic-protection-2",
+      "hebi-sasuke-s--kirin-3",
+      "hebi-sasuke-s--sasuke-kunai-parry-4",
+      "hidan-s--reaping-scythe-1",
+      "hidan-s--curse-of-jashin-2",
+      "hidan-s--impale-3",
+      "hidan-s--immortality-4"
     ],
-    "reviewed_count": 603,
+    "reviewed_count": 615,
     "reviewed_at": "2026-12-03"
   }
 }
