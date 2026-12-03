@@ -58,7 +58,7 @@ assert.ok(enemyDisruptionUtilities.providers.some((item) =>
 const allAbilityReplacements = interpretations.flatMap((item) =>
   (item.effects || []).filter((effect) => effect.type === "ability_replacement")
     .map((effect) => ({ ability_id: item.ability_id, ...effect })));
-assert.equal(allAbilityReplacements.length, 75, "A varredura deve manter 75 registros de substituição de habilidade na versão auditada.");
+assert.equal(allAbilityReplacements.length, 76, "A varredura deve manter 76 registros de substituição de habilidade após decompor Hachibi Chakra Cloak.");
 const externalAbilityReplacements = allAbilityReplacements.filter((item) => item.target === "attacking_enemy");
 assert.equal(externalAbilityReplacements.length, 1,
   "Somente uma substituição revisada deve atingir diretamente todas as habilidades do inimigo counterado.");
