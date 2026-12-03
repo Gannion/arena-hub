@@ -601,6 +601,13 @@ assert.equal(stunSetupCandidates.some((item) =>
   item.consumer_ability_id === "izumo-and-kotetsu-s--mace-crush-1"), false,
   "Payoffs com sequência nomeada do próprio kit não devem ser pareados como sinergia externa.");
 const amplificationCandidates = graph.candidates.filter((item) => item.relation === "damage_amplification");
+assert.ok(amplificationCandidates.every((item) => [
+  "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
+  "tsuchi-kin--unnerving-bells-3",
+  "shizune--poison-mist-2",
+  "hatake-kakashi--summoning-ninja-dogs-2"
+].includes(item.provider_ability_id)),
+  "Somente provedores de amplificação revisados manualmente podem gerar pares.");
 const hasAmplification = (consumerId, providerId) => amplificationCandidates.some((item) =>
   item.consumer_ability_id === consumerId && item.provider_ability_id === providerId);
 assert.ok(hasAmplification("uchiha-itachi--tsukuyomi-3", "yuhi-kurenai--demonic-illusion-tree-binding-death-3"),
