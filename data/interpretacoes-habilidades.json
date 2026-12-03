@@ -17145,31 +17145,156 @@
       "ability_id": "et-sandaime-raikage-s--four-finger-nukite-1",
       "character_variant_id": "et-sandaime-raikage-s",
       "ability_name": "Four Finger Nukite",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "permanent_damage_reduction",
+          "target": "self",
+          "evidence": "redução",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Three Finger Nukite",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e concede ao Raikage 5 de redução de dano permanente. Após o uso, vira Three Finger Nukite permanentemente.",
+      "conditions": []
     },
     {
       "ability_id": "et-sandaime-raikage-s--lightning-release-shockwave-2",
       "character_variant_id": "et-sandaime-raikage-s",
       "ability_name": "Lightning Release Shockwave",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "damage",
+          "target": "random_enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "trigger": "alvo aleatório adicional"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "random_enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a um inimigo e 30 a um inimigo aleatório; o segundo dano ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "et-sandaime-raikage-s--one-finger-nukite-spear-3",
       "character_variant_id": "et-sandaime-raikage-s",
       "ability_name": "One Finger Nukite Spear",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "50 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 50 de dano perfurante e não pode ser counterada ou refletida.",
+      "conditions": []
     },
     {
       "ability_id": "et-sandaime-raikage-s--immense-speed-4",
       "character_variant_id": "et-sandaime-raikage-s",
       "ability_name": "Immense Speed",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna ET Sandaime Raikage (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "et-sandaime-raikage-s--three-finger-nukite-5",
       "character_variant_id": "et-sandaime-raikage-s",
       "ability_name": "Three Finger Nukite",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_damage_reduction",
+          "target": "self",
+          "evidence": "redução",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "permanente"
+        },
+        {
+          "type": "ability_unlock",
+          "target": "self_ability",
+          "evidence": "pode ser usada permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "One Finger Nukite Spear"
+        },
+        {
+          "type": "target_restriction",
+          "target": "self_ability",
+          "evidence": "apenas no inimigo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Four Finger Nukite"
+        },
+        {
+          "type": "removal_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser removida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 15 de redução de dano permanente, libera One Finger Nukite Spear permanentemente e limita Four Finger Nukite a ser usada apenas no inimigo. Não pode ser removida.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-muu-s--fission-1",
@@ -17232,61 +17357,339 @@
       "ability_id": "et-nidaime-mizukage-s--major-summoning-giant-clam-1",
       "character_variant_id": "et-nidaime-mizukage-s",
       "ability_name": "Major Summoning: Giant Clam",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self_and_allies",
+          "evidence": "destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "reactive_damage_prevention",
+          "target": "random_ally",
+          "evidence": "habilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "a cada turno, um aliado aleatório torna-se miragem"
+        },
+        {
+          "type": "invisibility",
+          "target": "random_ally",
+          "evidence": "invisível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self_and_allies",
+          "evidence": "Gengetsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Gengetsu"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 30 de defesa destrutível à equipe por 3 turnos. A cada turno, um aliado aleatório vira miragem e anula a primeira habilidade ofensiva usada nele por 1 turno; o alvo fica invisível. Termina se Gengetsu morrer.",
+      "conditions": []
     },
     {
       "ability_id": "et-nidaime-mizukage-s--hozuki-water-gun-2",
       "character_variant_id": "et-nidaime-mizukage-s",
       "ability_name": "Hozuki Water Gun",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_instant_kill",
+          "target": "enemy",
+          "evidence": "10 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "vida do inimigo cair para 10 ou menos"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "Major Summoning: Giant Clam ativo"
+        },
+        {
+          "type": "conditional_instant_kill",
+          "target": "enemy",
+          "evidence": "15 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Giant Clam ativo e vida cair para 15 ou menos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante. Mata o inimigo se a vida cair para 10 ou menos; durante Giant Clam, causa 5 de dano adicional e o limite de morte sobe para 15.",
+      "conditions": []
     },
     {
       "ability_id": "et-nidaime-mizukage-s--steam-imp-3",
       "character_variant_id": "et-nidaime-mizukage-s",
       "ability_name": "Steam Imp",
-      "effects": []
+      "effects": [
+        {
+          "type": "stun_immunity",
+          "target": "self_and_allies",
+          "evidence": "atordoamento",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "10 de dano por aflição",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "trigger": "se puder alvejar"
+        },
+        {
+          "type": "conditional_duration_bonus",
+          "target": "self_ability",
+          "evidence": "durará 1 turno adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "Major Summoning: Giant Clam ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, a equipe de Gengetsu ignora todos os efeitos de atordoamento. Se houver alvos, todos os inimigos recebem 10 de dano affliction. Durante Giant Clam, dura 1 turno adicional.",
+      "conditions": []
     },
     {
       "ability_id": "et-nidaime-mizukage-s--genjutsu-defense-4",
       "character_variant_id": "et-nidaime-mizukage-s",
       "ability_name": "Genjutsu Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna ET Nidaime Mizukage (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "et-nidaime-mizukage-s--mirage-5",
       "character_variant_id": "et-nidaime-mizukage-s",
       "ability_name": "Mirage",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_damage_prevention",
+          "target": "random_ally",
+          "evidence": "habilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "Major Summoning: Giant Clam ativa"
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "invisível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Enquanto Giant Clam estiver ativa, aplica-se a um aliado aleatório. Por 1 turno, esse aliado ignora a primeira habilidade ofensiva usada nele; a habilidade é invisível.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-wave-1",
       "character_variant_id": "edo-tensei-yota-s",
       "ability_name": "Weather Manipulation Rain: Water Wave",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "random_enemy",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        },
+        {
+          "type": "conditional_target_count",
+          "target": "random_enemies",
+          "evidence": "0 inimigos aleatórios",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "mais 1 inimigo aleatório por Rain Stack",
+          "limitations": [
+            "A descrição oficial apresenta literalmente '0 inimigos aleatórios'; quantidade base precisa de confirmação."
+          ]
+        },
+        {
+          "type": "conditional_damage",
+          "target": "random_enemies",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "por alvo adicional atingido"
+        },
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "evidence": "ganha",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Rain Stack"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a um inimigo aleatório e, segundo a descrição, atinge 0 inimigos aleatórios adicionais causando 15 a cada um; atinge 1 inimigo adicional por Rain Stack e depois ganha 1 stack. O valor '0' está literal na fonte e permanece ambíguo.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "character_variant_id": "edo-tensei-yota-s",
       "ability_name": "Weather Manipulation Rain: Water Spheres",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "15 pontos de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        },
+        {
+          "type": "damage_over_time",
+          "target": "all_enemies",
+          "evidence": "inimigos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "2 turnos"
+        },
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "evidence": "Stack'",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Rain Stack",
+          "trigger": "a cada turno"
+        },
+        {
+          "type": "conditional_stack_gain",
+          "target": "self",
+          "evidence": "adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Rain Stack",
+          "trigger": "Yota ser atordoado"
+        },
+        {
+          "type": "conditional_healing",
+          "target": "self",
+          "evidence": "curando 10 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "Yota ser atordoado"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ganha 15 de redução de dano e causa 10 de dano a todos os inimigos por 2 turnos. A cada turno, ganha 1 Rain Stack; se for atordoado, ganha 1 stack adicional e cura 10 de vida.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-yota-s--wather-manipulation-lightning-3",
       "character_variant_id": "edo-tensei-yota-s",
       "ability_name": "Wather Manipulation Lightning",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage",
+          "target": "all_enemies",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "trigger": "por cada Rain Stack atual de Yota"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos por cada Rain Stack que Yota possui.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-yota-s--yota-is-happy-don-t-bother-him-4",
       "character_variant_id": "edo-tensei-yota-s",
       "ability_name": "Yota is happy don't bother him",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Edo Tensei Yota (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-yota-s--rain-stack-5",
       "character_variant_id": "edo-tensei-yota-s",
       "ability_name": "Rain Stack",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "evidence": "ganhando 1 Rain Stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Rain Stack",
+          "trigger": "cada vez que Yota chora"
+        },
+        {
+          "type": "ability_improvement",
+          "target": "self_abilities",
+          "evidence": "fortalecendo suas habilidades",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Rain Stack ganho"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cada vez que Yota chora, ganha 1 Rain Stack e fortalece suas habilidades.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-jiroubou-s--flying-strike-1",
@@ -18445,9 +18848,24 @@
       "et-susanoo-itachi-s--interrupting-slice-2",
       "et-susanoo-itachi-s--totsuka-blade-sealing-3",
       "et-susanoo-itachi-s--edo-tensei-susanoo-4",
-      "et-susanoo-itachi-s--yasaka-magatama-5"
+      "et-susanoo-itachi-s--yasaka-magatama-5",
+      "et-sandaime-raikage-s--four-finger-nukite-1",
+      "et-sandaime-raikage-s--lightning-release-shockwave-2",
+      "et-sandaime-raikage-s--one-finger-nukite-spear-3",
+      "et-sandaime-raikage-s--immense-speed-4",
+      "et-sandaime-raikage-s--three-finger-nukite-5",
+      "et-nidaime-mizukage-s--major-summoning-giant-clam-1",
+      "et-nidaime-mizukage-s--hozuki-water-gun-2",
+      "et-nidaime-mizukage-s--steam-imp-3",
+      "et-nidaime-mizukage-s--genjutsu-defense-4",
+      "et-nidaime-mizukage-s--mirage-5",
+      "edo-tensei-yota-s--weather-manipulation-rain-water-wave-1",
+      "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
+      "edo-tensei-yota-s--wather-manipulation-lightning-3",
+      "edo-tensei-yota-s--yota-is-happy-don-t-bother-him-4",
+      "edo-tensei-yota-s--rain-stack-5"
     ],
-    "reviewed_count": 381,
+    "reviewed_count": 396,
     "reviewed_at": "2026-12-03"
   }
 }
