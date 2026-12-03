@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 590 habilidades revisadas manualmente (57,23%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 603 habilidades revisadas manualmente (58,49%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 590 habilidades revisadas manualmente (57,23%), distribuídas por 108/229 variantes.
-- 1.427 efeitos e condições estruturados identificados; 1.304 revisados manualmente e 123 ainda não revisados.
+- 603 habilidades revisadas manualmente (58,49%), distribuídas por 108/229 variantes.
+- 1.439 efeitos e condições estruturados identificados; 1.317 revisados manualmente e 122 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -170,3 +170,8 @@ Foram concluídos os kits de Fukasaku and Shima (S), Gaara of the Desert e Gaara
 ### Lote de revisão — 03/12/2026 (continuação 15)
 
 Foram concluídos os kits de Gekko Hayate, Hachibi Bee (S) e Haku. A análise registrou o aumento permanente de dano de Dance of the Crescent Moon por duas fontes distintas, os patamares de Hachibi Stacks que modificam defesa/cura/dano/controle e os efeitos de preparação de Demonic Ice Mirrors para as duas habilidades nomeadas de Haku. A cobertura chegou a 590/1.031 habilidades (57,23%), distribuídas por 139/229 variantes, com 118 variantes completas. A camada contém 1.427 efeitos/condições, dos quais 1.304 revisados manualmente e 123 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 16)
+
+Foram concluídos os kits de Hanzo of the Salamander (S), Haruno Sakura (S) e Hatake Kakashi. A análise registrou a transferência de parte do dano recebido por Hanzo, a divisão de dano com Ibuse e o dano affliction periódico/finalizador; a geração e consumo de stacks de Blossom's Fury por Sakura; e o sistema de cópia de jutsus de Kakashi, com custo convertido para chakra aleatório. A cobertura chegou a 603/1.031 habilidades (58,49%), distribuídas por 142/229 variantes, com 121 variantes completas. A camada contém 1.439 efeitos/condições, dos quais 1.317 revisados manualmente e 122 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
