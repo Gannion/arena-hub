@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 541 habilidades revisadas manualmente (52,47%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 554 habilidades revisadas manualmente (53,73%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 541 habilidades revisadas manualmente (52,47%), distribuídas por 108/229 variantes.
-- 1.391 efeitos e condições estruturados identificados; 1.256 revisados manualmente e 135 ainda não revisados.
+- 554 habilidades revisadas manualmente (53,73%), distribuídas por 108/229 variantes.
+- 1.402 efeitos e condições estruturados identificados; 1.269 revisados manualmente e 133 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -150,3 +150,8 @@ Foram concluídos os kits de Edo Tensei Muu (S), Edo Tensei Nagato (S) e Edo Ten
 ### Lote de revisão — 03/12/2026 (continuação 11)
 
 Foram concluídos os kits de Edo Tensei Rasa (S), Edo Tensei Roshi (S) e Edo Tensei Sakon (S). Foram documentados a sinergia Magnet Release → Gold Dust Waterfall e a proteção coletiva de Gold Dust Shield; a escalada de dano da passiva Fiery Body por stacks e gatilhos de uso de habilidades, com ativação automática via Magma Field; e a preparação cruzada de Enhanced Gatling Punch/Parasite Demon e a defesa escalável de Triple Rashoman com custo de cooldown. A cobertura chegou a 541/1.031 habilidades (52,47%), distribuídas por 129/229 variantes, com 106 variantes completas. A camada contém 1.391 efeitos/condições, dos quais 1.256 revisados manualmente e 135 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 12)
+
+Foram concluídos os kits de Edo Tensei Sasori (S), Edo Tensei Tayuya (S) e Edo Tensei Yagura (S). A revisão cobriu a defesa/reflexão de Sasori, o ciclo de dano affliction, roubo de vida e upgrade de Doki Ghost de Tayuya, e o mecanismo de armazenamento de habilidades, recast e proteção reativa de Yagura. A cobertura chegou a 554/1.031 habilidades (53,73%), distribuídas por 132/229 variantes, com 109 variantes completas. A camada contém 1.402 efeitos/condições, dos quais 1.269 revisados manualmente e 133 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
