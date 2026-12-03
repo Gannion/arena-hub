@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 685 habilidades revisadas manualmente (66,44%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 697 habilidades revisadas manualmente (67,60%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 685 habilidades revisadas manualmente (66,44%), distribuídas por 108/229 variantes.
-- 1.498 efeitos e condições estruturados identificados; 1.398 revisados manualmente e 100 ainda não revisados.
+- 697 habilidades revisadas manualmente (67,60%), distribuídas por 108/229 variantes.
+- 1.508 efeitos e condições estruturados identificados; 1.410 revisados manualmente e 98 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -210,3 +210,8 @@ Foram concluídos os kits de Jiroubou, Juugo (S) e Kakuzu (S). A revisão regist
 ### Lote de revisão — 03/12/2026 (continuação 23)
 
 Foram concluídos os kits de Kankuro, Karatachi Yagura e Karin (S). A revisão cobriu os aprimoramentos temporários de Puppet Preparation; a relação entre Bloodshed, Isobu Transformation e o escalonamento de cura/dano de Tailed Beast Bomb; e a previsão reativa de Karin com consequências diferentes para ações ofensivas/defensivas, além da transferência de chakra com quantidade não especificada. A cobertura chegou a 685/1.031 habilidades (66,44%), distribuídas por 159/229 variantes, com 142 variantes completas. A camada contém 1.498 efeitos/condições, dos quais 1.398 revisados manualmente e 100 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 24)
+
+Foram concluídos os kits de Kazekage Gaara (S), Kidoumaru e Kimimaro. A análise registrou as melhorias permanentes de Desert Missile/Desert Prison por Sand Summoning; a invocação Kyodaigumo com dano global, cooldown e defesa crescente; e os ataques de Kimimaro que não podem ser counterados/refletidos, mas causam dano affliction ao próprio usuário. A cobertura chegou a 697/1.031 habilidades (67,60%), distribuídas por 162/229 variantes, com 145 variantes completas. A camada contém 1.508 efeitos/condições, dos quais 1.410 revisados manualmente e 98 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
