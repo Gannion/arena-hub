@@ -65,6 +65,7 @@ const counts = {
   defense_window_followup: 0,
   counter_reflection_payoff: 0,
   enemy_skill_interference: 0,
+  enemy_cooldown_setup: 0,
   setup_payoff_mark: 0
 };
 const add = (consumer, provider, relation, consumerEffect, providerEffect, reason, caveats) => {
@@ -305,6 +306,23 @@ for (const consumer of abilities) {
           "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
           ["Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
            "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."]);
+      }
+
+      const consumerCooldownText = [consumer.description_raw, ...ce.map(effectText)].join(" ");
+      const needsEnemyCooldownIncrease = /(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)|(?:aumentad|increased).{0,55}(?:cooldowns?|tempo de recarga)/i.test(consumerCooldownText);
+      const needsEnemyCooldownFreeze = /(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)|(?:paralisad|frozen|freeze).{0,55}(?:cooldowns?|tempo de recarga)/i.test(consumerCooldownText);
+      const providerCooldownText = [pe.type, pe.evidence, pe.trigger, ...(pe.limitations || [])].join(" ");
+      const providerCooldownTarget = ["enemy", "all_enemies", "enemy skills", "enemy_active_cooldowns", "new_enemy_skills", "countered_ability"].includes(norm(pe.target)) ||
+        (norm(pe.target) === "mixed" && /inimig|enemy|opponent/i.test(providerCooldownText));
+      const providerIncreasesEnemyCooldown = /cooldown_increase|cooldown.{0,35}(increase|aument)|recarga.{0,35}aument/i.test(providerCooldownText);
+      const providerFreezesEnemyCooldown = /cooldown_suppression|cooldown_freeze|cooldown.{0,35}(paralis|freeze)|recarga.{0,35}(paralis|freeze)/i.test(providerCooldownText);
+      const cooldownMechanicMatches =
+        (needsEnemyCooldownIncrease && providerIncreasesEnemyCooldown) ||
+        (needsEnemyCooldownFreeze && providerFreezesEnemyCooldown);
+      if ((needsEnemyCooldownIncrease || needsEnemyCooldownFreeze) && cooldownMechanicMatches && providerCooldownTarget) {
+        add(consumer, provider, "enemy_cooldown_setup", { evidence: consumer.description_raw }, pe,
+          "A consumidora explicita bônus condicionado ao cooldown aumentado/paralisado do inimigo, e a provedora aplica a mesma operação a inimigo.",
+          ["Confirmar que provedor e consumidora atingem o mesmo inimigo.", "Cooldown aumentado e cooldown paralisado são operações diferentes; só a condição explicitamente exigida pela consumidora foi pareada.", "Validar duração, janela, condição de ativação e se o aumento afeta a habilidade usada ou o cooldown ativo do alvo.", "Efeitos condicionais ou aplicados a novas habilidades podem expirar/ser consumidos antes da resolução da consumidora."]);
       }
 
       const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
