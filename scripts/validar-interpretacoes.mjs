@@ -1,15 +1,22 @@
 import { readFile } from "node:fs/promises";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
-const [charactersData, abilitiesData, interpretations] = await Promise.all([
+const [charactersData, abilitiesData, interpretations, interpretationSchema] = await Promise.all([
   readJson("../data/personagens.json"),
   readJson("../data/habilidades.json"),
-  readJson("../data/interpretacoes-habilidades.json")
+  readJson("../data/interpretacoes-habilidades.json"),
+  readJson("../data/schemas/interpretacoes-habilidades.schema.json")
 ]);
 
 const characters = new Set(charactersData.records.map((item) => item.id));
 const abilities = new Map(abilitiesData.records.map((item) => [item.id, item]));
 const errors = [];
+
+const effectSchema = interpretationSchema.properties.records.items.properties.effects.items;
+if (!effectSchema.required?.includes("target")) errors.push("Schema de interpretações não exige target em effects.");
+if (!effectSchema.properties?.recipient_options || effectSchema.properties.recipient_options.minItems < 2) {
+  errors.push("Schema de interpretações não valida recipient_options com pelo menos dois destinatários.");
+}
 
 if (interpretations.records.length !== abilities.size) {
   errors.push(`Esperadas ${abilities.size} interpretações, encontradas ${interpretations.records.length}.`);
