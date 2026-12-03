@@ -158,26 +158,46 @@ for (const consumer of abilities) {
            "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita."]);
       }
 
-      const consumerSelfRisk = ce.filter((e) => /self_damage|self_affliction|life_cost|health_cost|self_stun/i.test(norm(e.type)) ||
-        (/self/i.test(norm(e.target)) && /self.{0,30}(damage|affliction|stun)|recebe.{0,20}dano/i.test(effectText(e))));
-      const providerCleanse = /(remov|cleanse)/i.test(norm(pe.type)) && !/chakra_removal|stack_removal|cooldown_removal/i.test(norm(pe.type)) &&
-        /remov|remove|limpa|cleanse/i.test(providerText);
-      if (consumerSelfRisk.length && providerCleanse && isExplicitAlly(pe)) {
-        add(consumer, provider, "cleanse_support", { evidence: consumerSelfRisk[0].evidence }, pe,
-          "A consumidora documenta risco/efeito negativo próprio e a provedora remove efeitos nocivos de aliado/equipe.",
-          ["Confirmar se a remoção alcança o efeito específico; remoção de Affliction não remove stun, marca ou outros efeitos por inferência.",
-           "Não considerar remoção aplicada a inimigo como limpeza de aliado."]);
+      const consumerSelfStatus = ce.filter((e) =>
+        /self|ally|aliad/i.test(norm(e.target)) &&
+        /stun|atordo|affliction|aflição|debuff|harmful_effect|negative_effect/i.test(norm(e.type) + " " + effectText(e)) &&
+        !/damage|dano|cost|custo|life|vida|health/i.test(norm(e.type)));
+      const consumerSelfDamageRisk = ce.filter((e) =>
+        /self|ally|aliad/i.test(norm(e.target)) &&
+        /damage|dano|affliction|aflição|life_cost|health_cost/i.test(norm(e.type) + " " + effectText(e)));
+
+      const providerCleanse = /(remov|cleanse)/i.test(norm(pe.type)) &&
+        !/chakra_removal|stack_removal|cooldown_removal/i.test(norm(pe.type)) &&
+        /remov|remove|limpa|cleanse/i.test(providerText) && isExplicitAlly(pe);
+      const riskStatusText = consumerSelfStatus.map(effectText).join(" ");
+      const cleansesAffliction = /affliction|aflição/i.test(riskStatusText) && /affliction|aflição/i.test(providerText);
+      const cleansesStun = /stun|atordo/i.test(riskStatusText) && /stun|atordo/i.test(providerText);
+      const cleansesAllHarmful = /todos os efeitos nocivos|all harmful effects|all negative effects/i.test(providerText);
+      if (consumerSelfStatus.length && providerCleanse &&
+          (cleansesAffliction || cleansesStun || cleansesAllHarmful)) {
+        add(consumer, provider, "cleanse_support", { evidence: consumerSelfStatus[0].evidence }, pe,
+          "A consumidora possui um efeito negativo não-danoso explicitamente aplicado a si/aliado e a provedora remove o mesmo tipo de efeito.",
+          ["A compatibilidade é específica: remoção de Affliction não limpa stun, marcas ou dano já recebido.",
+           "Confirmar que o efeito está no destinatário selecionável e permanece ativo quando a limpeza resolve."]);
       }
 
-      const riskKinds = consumerSelfRisk.map((e) => norm(e.type) + " " + effectText(e)).join(" ");
-      const immunityKind = /affliction|aflição/.test(riskKinds) ? /affliction_immunity|harmful_effect_immunity|effect_immunity/ :
-        /stun|atordo/.test(riskKinds) ? /stun_immunity|harmful_effect_immunity|effect_immunity/ :
-        /damage|dano/.test(riskKinds) ? /damage_immunity|harmful_effect_immunity|effect_immunity/ : null;
-      if (consumerSelfRisk.length && immunityKind && immunityKind.test(norm(pe.type)) && isExplicitAlly(pe)) {
-        add(consumer, provider, "immunity_support", { evidence: consumerSelfRisk[0].evidence }, pe,
-          "A consumidora documenta exposição/risco próprio a um efeito e a provedora concede imunidade compatível ao aliado.",
-          ["A imunidade precisa corresponder ao tipo de risco; imunidade a Affliction não protege contra stun ou dano direto.",
-           "Conferir duração, destinatário e se a imunidade está ativa no momento do risco."]);
+      const riskKinds = consumerSelfStatus.map(effectText).join(" ");
+      const damageRiskKinds = consumerSelfDamageRisk.map(effectText).join(" ");
+      const needsAfflictionDamageImmunity = /affliction|aflição/i.test(damageRiskKinds);
+      const needsStunImmunity = /stun|atordo/i.test(riskKinds);
+      const needsStatusAfflictionImmunity = /affliction|aflição/i.test(riskKinds);
+      const providerImmunityType = norm(pe.type);
+      const compatibleImmunity = (needsAfflictionDamageImmunity &&
+          /affliction_immunity|damage_immunity/.test(providerImmunityType) &&
+          /affliction|aflição/i.test(providerText)) ||
+        (needsStunImmunity && /stun_immunity|harmful_effect_immunity|effect_immunity/.test(providerImmunityType)) ||
+        (needsStatusAfflictionImmunity && /affliction_immunity|harmful_effect_immunity|effect_immunity/.test(providerImmunityType));
+      if ((consumerSelfStatus.length || consumerSelfDamageRisk.length) && compatibleImmunity && isExplicitAlly(pe)) {
+        const risk = consumerSelfStatus[0] || consumerSelfDamageRisk[0];
+        add(consumer, provider, "immunity_support", { evidence: risk.evidence }, pe,
+          "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
+          ["Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
+           "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."]);
       }
 
       const consumerCooldown = Number(consumer.cooldown);
