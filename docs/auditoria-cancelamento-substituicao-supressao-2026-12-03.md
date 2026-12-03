@@ -48,6 +48,33 @@ Tipos estruturados com maior volume:
 - Omoi (S): Crescent Moon Beheading remove habilidades ofensivas dos próprios aliados; não classificar como cleanse de debuff sem evidência de que remove efeitos negativos aplicados.
 - Kushina: Adamantine Sealing Chains remove habilidades defensivas inimigas e torna o alvo invulnerável a outras habilidades por 2 turnos; é uma combinação de ruptura e proteção imposta ao inimigo, não limpeza de aliado.
 
+## Limpeza de efeitos — provedores utilitários identificados
+
+A varredura encontrou provedores de limpeza para aliados, embora o grafo de pares ainda tenha **0 relações cross-kit elegíveis**. Isso não significa ausência de habilidades de limpeza: o matcher atual procura uma habilidade consumidora que registre um efeito negativo não-danoso aplicado a si/aliado. Os cleanses genéricos removem efeitos aplicados por habilidades inimigas e, portanto, precisam também de um índice de utilidade por personagem, separado das sinergias entre habilidades.
+
+**Provedores de limpeza aliados ou selecionáveis:**
+- Nohara Rin — Healing Touch: cura Rin ou um aliado e remove habilidades Affliction ofensivas do alvo.
+- Shizune — Healing Resuscitation Regeneration: cura um aliado e remove habilidades Affliction inimigas dele.
+- Hatake Kakashi (S) — Kakashi Kamui: no modo aliado, remove todos os efeitos ofensivos e concede invulnerabilidade por 1 turno; no modo inimigo, causa dano e aumenta custo.
+- Yakushi Kabuto (S) — Charged Mystical Palm: no modo aliado/self, cura, remove habilidades Affliction e concede imunidade a stun por 1 turno; o modo inimigo tem efeitos diferentes.
+- Naraka Path Pein (S) — Rejuvenation: cura a si mesmo ou aliado, remove habilidades Affliction e pode ser usada em aliado morto.
+- Tobi (S) — Tobi Sharingan habilita Kamui a remover todos os efeitos ofensivos quando usada em aliado.
+- Shinobi Alliance Sakura (S) — Superior Healing: cura um aliado e remove efeitos de dano Affliction inimigos dele.
+- Haruno Sakura (S) — Trained Healing: cura a si mesma ou aliado e remove habilidades de dano ofensivas; manter como remoção de habilidades de dano, não como cleanse universal.
+
+**Limpezas que não são suporte externo:**
+- Tsunade — Revitalizing Heal/Creation Rebirth e Yakushi Kabuto — Secret Healing Wound Destruction: limpeza própria.
+- Shinobi Alliance Chouji — Super-Punch: remove efeitos negativos de Chouji, apenas self.
+- Omoi (S) — Crescent Moon Beheading e Shinobi Alliance Kiba (S) — Three Headed Wolf: removem habilidades ofensivas dos próprios aliados; isso pode retirar ferramentas do kit e não deve ser apresentado como cleanse positivo.
+- Young Nagato (S) — Amateur Shinra Tensei: após a proteção, remove habilidades ofensivas do aliado; tratar como remoção de habilidades do kit, não como limpeza genérica de debuffs.
+- Kushina — Adamantine Sealing Chains: remove habilidades defensivas do inimigo; é disrupção ofensiva, não cleanse aliado.
+
+**Distinções obrigatórias:**
+- Remover habilidades Affliction não desfaz dano Affliction já recebido.
+- Remover efeitos de dano Affliction não equivale a remover stun, marca ou qualquer efeito negativo.
+- Remover todos os efeitos ofensivos é mais amplo, mas ainda depende do destinatário e da janela.
+- Remoção de habilidades do próprio aliado pode ser um custo/contrapartida, não benefício.
+
 ## Próxima ação no motor
 
 Criar provedores distintos:
