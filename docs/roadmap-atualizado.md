@@ -325,3 +325,8 @@ Foram concluídos os kits de Tsunade, Edo Tensei Tayuya (S) e Aburame Torune (S)
 ### Lote de revisão — 03/12/2026 (continuação 46)
 
 Foram concluídos os kits de Tsurugi Misumi, Uchiha Itachi e Uchiha Obito. A análise registrou a reflexão condicional e o payoff de Tighten Joints; a postura Mangekyo com autopenalidade affliction, negação de cura e aprimoramento de Amaterasu/Tsukuyomi; e o Sharingan de Obito com redução de dano, desconto de custo ofensivo para aliados e ataques aprimorados. A cobertura chegou a 946/1.031 habilidades (91,76%), distribuídas por 213/229 variantes, com 209 variantes completas. A camada contém 1.677 efeitos/condições, dos quais 1.648 revisados manualmente e 29 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 9)
+
+Foram concluídos os kits de Edo Tensei Jinpachi (S), Edo Tensei Kinkaku (S) e Edo Tensei Mangetsu (S). A revisão cobriu as preparações alternativas de Silent Explosion com dano perfurante ou affliction permanente e retaliação por destruição de defesa; os efeitos reativos e counters invisíveis de Kinkaku; e o kit de Mangetsu com regeneração acumulativa até o limite de cinco usos, roubo de vida e efeito aleatório das Sete Espadas. O estado consolidado do catálogo é de 966/1.031 habilidades revisadas (93,70%), distribuídas por 216/229 variantes, com 212 variantes completas. A camada contém 1.688 efeitos/condições, dos quais 1.668 revisados manualmente e 20 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
