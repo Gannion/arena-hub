@@ -148,7 +148,11 @@
       "Senju Hashirama",
       "Shinobi Alliance Tenten (S)",
       "Shinobi Alliance Lee (S)",
-      "Shinobi Alliance Tsunade (S)"
+      "Shinobi Alliance Tsunade (S)",
+      "Edo Tensei Madara (S)",
+      "ET Susanoo Madara (S)",
+      "Edo Tensei Hizashi (S)",
+      "Mitarashi Anko (S)"
     ],
     "Sand Village": [
       "Kankuro",
@@ -189,7 +193,8 @@
       "Edo Tensei Yagura (S)",
       "Edo Tensei Chukichi (S)",
       "ET Nidaime Mizukage (S)",
-      "Karatachi Yagura"
+      "Karatachi Yagura",
+      "Edo Tensei Utakata (S)"
     ],
     "Sound Village": [
       "Kinuta Dosu",
@@ -236,7 +241,10 @@
       "Akatsuchi (S)",
       "Kurotsuchi (S)",
       "Edo Tensei Muu (S)",
-      "Tsuchikage (S)"
+      "Tsuchikage (S)",
+      "Shinobi Alliance Ohnoki (S)",
+      "Edo Tensei Roshi (S)",
+      "Edo Tensei Han (S)"
     ],
     "Konoha Jounin": [
       "Young Kakashi",
@@ -258,7 +266,8 @@
       "Morino Ibiki (S)",
       "Yamashiro Aoba (S)",
       "Nara Shikaku (S)",
-      "Shinobi Alliance Neji (S)"
+      "Shinobi Alliance Neji (S)",
+      "Mitarashi Anko (S)"
     ],
     "Cloud Village Jounin": [
       "Shee (S)",
@@ -341,7 +350,9 @@
       "Edo Tensei Roshi (S)",
       "Fuuton Naruto (S)",
       "Shinobi Alliance Bee (S)",
-      "Hachibi Bee (S)"
+      "Hachibi Bee (S)",
+      "Edo Tensei Han (S)",
+      "Edo Tensei Utakata (S)"
     ],
     "Edo Tensei Ninjas": [
       "Edo Tensei Pakura (S)",
@@ -377,7 +388,12 @@
       "Edo Tensei Roshi (S)",
       "Edo Tensei Fuu (S)",
       "ET Nidaime Mizukage (S)",
-      "ET Susanoo Itachi (S)"
+      "ET Susanoo Itachi (S)",
+      "Edo Tensei Madara (S)",
+      "ET Susanoo Madara (S)",
+      "Edo Tensei Hizashi (S)",
+      "Edo Tensei Han (S)",
+      "Edo Tensei Utakata (S)"
     ],
     "Uchiha Clan": [
       "Uchiha Madara",
@@ -395,7 +411,9 @@
       "Edo Tensei Itachi (S)",
       "Hebi Sasuke (S)",
       "ET Susanoo Itachi (S)",
-      "Shinobi War Tobi (S)"
+      "Shinobi War Tobi (S)",
+      "Edo Tensei Madara (S)",
+      "ET Susanoo Madara (S)"
     ],
     "Shinobi Alliance": [
       "Shinobi Alliance Naruto (S)",
@@ -424,7 +442,10 @@
       "Shinobi Alliance Mei (S)",
       "Atsui (S)",
       "Kitsuchi (S)",
-      "Shinobi Alliance Tsunade (S)"
+      "Shinobi Alliance Tsunade (S)",
+      "Mitarashi Anko (S)",
+      "Shinobi Alliance Ay (S)",
+      "Shinobi Alliance Ohnoki (S)"
     ],
     "Naruto": [
       "Uzumaki Naruto",
@@ -486,7 +507,9 @@
       "Edo Tensei Yugito (S)",
       "Edo Tensei Yagura (S)",
       "Edo Tensei Roshi (S)",
-      "Edo Tensei Fuu (S)"
+      "Edo Tensei Fuu (S)",
+      "Edo Tensei Han (S)",
+      "Edo Tensei Utakata (S)"
     ],
     "ANBU": [
       "Sai (S)",
@@ -500,6 +523,13 @@
       "Tsunade",
       "Tsunade (S)",
       "Shinobi Alliance Tsunade (S)"
+    ],
+    "Kage of the Shinobi Alliance": [
+      "Shinobi Alliance Tsunade (S)",
+      "Shinobi Alliance Mei (S)",
+      "Shinobi Alliance Ohnoki (S)",
+      "Shinobi Alliance Ay (S)",
+      "Shinobi Alliance Gaara (S)"
     ]
   },
   "missions": [
@@ -3304,34 +3334,32 @@
       ]
     },
     {
-      "name": "Hashirama's Granddaughter",
-      "url": "https://i.imgur.com/qOhRajO.png",
+      "name": "Reconnaissance Party",
+      "url": "https://i.imgur.com/qN1xny2.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Shinobi Alliance Tsunade (S)",
+      "levelRequirement": 26,
+      "unlockedCharacter": "Mitarashi Anko (S)",
       "missionGoals": [
         {
           "type": "win",
-          "with": "ANBU",
+          "with": [
+            "Mitarashi Anko"
+          ],
           "value": 4,
           "isrow": true
         },
         {
-          "type": "win",
-          "with": "ANBU",
-          "value": 20,
-          "isrow": false
-        },
-        {
-          "type": "win",
-          "with": "Tsunade",
-          "value": 20,
-          "isrow": false,
-          "text": "Win 20 battles with Tsunade."
+          "type": "useSkill",
+          "with": [
+            "Hidden Shadow Snake Hand"
+          ],
+          "value": 25,
+          "text": "Use Mitarashi Anko's \"Hidden Shadow Snake Hand\" 25 times.",
+          "textBR": "Use \"Hidden Shadow Snake Hand\" de Mitarashi Anko 25 vezes."
         }
       ],
       "completedRequeriments": [
-        "The Will of the Senju"
+        "The Survivor of the Seal"
       ]
     },
     {
@@ -4404,6 +4432,37 @@
       ]
     },
     {
+      "name": "Hashirama's Granddaughter",
+      "url": "https://i.imgur.com/qOhRajO.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Tsunade (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": "ANBU",
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": "ANBU",
+          "value": 20,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": "Tsunade",
+          "value": 20,
+          "isrow": false,
+          "text": "Win 20 battles with Tsunade."
+        }
+      ],
+      "completedRequeriments": [
+        "The Will of the Senju"
+      ]
+    },
+    {
       "name": "The Rains Angel",
       "url": "https://i.imgur.com/nwy91Zu.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
@@ -4553,6 +4612,41 @@
           "value": 25,
           "isrow": false
         }
+      ]
+    },
+    {
+      "name": "The Twin Curse",
+      "url": "https://i.imgur.com/tUkjBqt.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Edo Tensei Hizashi (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Hyuuga Hiashi (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Darui (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": "Team 10",
+          "value": 4,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "The Master Hyuuga",
+        "The Dull Genius of the Cloud"
       ]
     },
     {
@@ -4947,114 +5041,6 @@
       ]
     },
     {
-      "name": "Return of the Puppet Master",
-      "url": "https://i.imgur.com/4NIZDeo.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Edo Tensei Chiyo (S)",
-      "completedRequeriments": [
-        "Deidara Revived"
-      ],
-      "missionGoals": [
-        {
-          "type": "useSkill",
-          "with": [
-            "White Secret Attack Rampage"
-          ],
-          "value": 10,
-          "text": "Use Chiyo (S)'s \"White Secret Attack Rampage\" 10 times.",
-          "textBR": "Use \"White Secret Attack Rampage\" de Chiyo (S) 10 vezes."
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Sanbou Kyuukai"
-          ],
-          "value": 15,
-          "text": "Use Chiyo (S)'s \"Sanbou Kyuukai\" 15 times.",
-          "textBR": "Use \"Sanbou Kyuukai\" de Chiyo (S) 15 vezes."
-        },
-        {
-          "type": "win",
-          "with": [
-            "Chiyo (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Chiyo (S)"
-          ],
-          "value": 30,
-          "isrow": false
-        }
-      ]
-    },
-    {
-      "name": "A New Power",
-      "url": "https://i.imgur.com/SiloTN6.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Shinobi Alliance Naruto (S)",
-      "completedRequeriments": [
-        "Deidara Revived"
-      ],
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Four Tail Kyuubi Naruto (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Kyuubi Naruto"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Uzumaki Kushina"
-          ],
-          "value": 3,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Killer Bee (S)"
-          ],
-          "value": 2,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Kyuubi Naruto",
-            "Four Tail Kyuubi Naruto (S)"
-          ],
-          "value": 30,
-          "isrow": false
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Adamantine Sealing Chains"
-          ],
-          "value": 15,
-          "text": "Use Uzumaki Kushina's \"Adamantine Sealing Chains\" 15 times.",
-          "textBR": "Use \"Adamantine Sealing Chains\" de Uzumaki Kushina 15 vezes."
-        }
-      ]
-    },
-    {
       "name": "Konoha",
       "url": "https://i.imgur.com/sJnF2s5.png",
       "anime": "Tales Missions",
@@ -5241,6 +5227,114 @@
         "Animal Path",
         "Power of a Sage",
         "Beginning a Path of Vengeance"
+      ]
+    },
+    {
+      "name": "Return of the Puppet Master",
+      "url": "https://i.imgur.com/4NIZDeo.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Edo Tensei Chiyo (S)",
+      "completedRequeriments": [
+        "Deidara Revived"
+      ],
+      "missionGoals": [
+        {
+          "type": "useSkill",
+          "with": [
+            "White Secret Attack Rampage"
+          ],
+          "value": 10,
+          "text": "Use Chiyo (S)'s \"White Secret Attack Rampage\" 10 times.",
+          "textBR": "Use \"White Secret Attack Rampage\" de Chiyo (S) 10 vezes."
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Sanbou Kyuukai"
+          ],
+          "value": 15,
+          "text": "Use Chiyo (S)'s \"Sanbou Kyuukai\" 15 times.",
+          "textBR": "Use \"Sanbou Kyuukai\" de Chiyo (S) 15 vezes."
+        },
+        {
+          "type": "win",
+          "with": [
+            "Chiyo (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Chiyo (S)"
+          ],
+          "value": 30,
+          "isrow": false
+        }
+      ]
+    },
+    {
+      "name": "A New Power",
+      "url": "https://i.imgur.com/SiloTN6.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Naruto (S)",
+      "completedRequeriments": [
+        "Deidara Revived"
+      ],
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Four Tail Kyuubi Naruto (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Kyuubi Naruto"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Uzumaki Kushina"
+          ],
+          "value": 3,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Killer Bee (S)"
+          ],
+          "value": 2,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Kyuubi Naruto",
+            "Four Tail Kyuubi Naruto (S)"
+          ],
+          "value": 30,
+          "isrow": false
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Adamantine Sealing Chains"
+          ],
+          "value": 15,
+          "text": "Use Uzumaki Kushina's \"Adamantine Sealing Chains\" 15 times.",
+          "textBR": "Use \"Adamantine Sealing Chains\" de Uzumaki Kushina 15 vezes."
+        }
       ]
     },
     {
@@ -6478,6 +6572,62 @@
       ]
     },
     {
+      "name": "The Third Tsuchikage at War",
+      "url": "https://i.imgur.com/u3MbAuK.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Ohnoki (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Tsuchikage (S)"
+          ],
+          "value": 30,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Tsuchikage (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "The Third Tsuchikage"
+      ]
+    },
+    {
+      "name": "The Fourth Raikage at War",
+      "url": "https://i.imgur.com/dnAnikF.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Ay (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Raikage (S)"
+          ],
+          "value": 30,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Raikage (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "The Fourth Raikage"
+      ]
+    },
+    {
       "name": "Wispy Whiskers",
       "url": "https://i.imgur.com/TvF6QsI.jpeg",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
@@ -6530,13 +6680,10 @@
     },
     {
       "name": "The Fourth Kazekage",
-      "url": "https://i.imgur.com/Yimx1jX.png",
+      "url": "https://i.imgur.com/wu3Nysa.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
       "levelRequirement": 31,
       "unlockedCharacter": "Edo Tensei Rasa (S)",
-      "completedRequeriments": [
-        "The War Commander"
-      ],
       "missionGoals": [
         {
           "type": "win",
@@ -6563,6 +6710,9 @@
           "text": "Use Shinobi Alliance Gaara (S)'s \"Sand Binding Prison\" 15 times.",
           "textBR": "Use \"Sand Binding Prison\" de Shinobi Alliance Gaara (S) 15 vezes."
         }
+      ],
+      "completedRequeriments": [
+        "The War Commander"
       ]
     },
     {
@@ -6651,6 +6801,95 @@
           "text": "Win 40 battles with any Edo Tensei.",
           "textBR": "Vença 40 partidas com qualquer Edo Tensei.",
           "isrow": false
+        }
+      ]
+    },
+    {
+      "name": "The Sages of Mount Myoboku",
+      "url": "https://i.imgur.com/tUqbP6h.jpeg",
+      "anime": "Shippuuden Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Fukasaku and Shima (S)",
+      "completedRequeriments": [
+        "Student Surpasses the Master"
+      ],
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Sennin Jiraiya (S)"
+          ],
+          "value": 20,
+          "isrow": false
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "RasenganBarrage_SuccessfulCounter"
+          ],
+          "value": 20,
+          "text": "Successfully counter 20 skills using Sennin Naruto (S)'s \"Rasengan Barrage\" .",
+          "textBR": "Countere 20 habilidades com sucesso usando \"Rasengan Barrage\" de Sennin Naruto (S)."
+        }
+      ]
+    },
+    {
+      "name": "Eye of the Rinnegan",
+      "url": "https://i.imgur.com/5s5TbHx.jpeg",
+      "anime": "Shippuuden Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Nagato (S)",
+      "completedRequeriments": [
+        "Deva Path"
+      ],
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Animal Path Pein (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Human Path Pein (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Asura Path Pein (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Preta Path Pein (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Naraka Path Pein (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Deva Path Pein (S)"
+          ],
+          "value": 4,
+          "isrow": true
         }
       ]
     },
@@ -6752,207 +6991,6 @@
       ]
     },
     {
-      "name": "Yagura, the Path of Pain",
-      "url": "https://i.imgur.com/HAVEzg6.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 36,
-      "unlockedCharacter": "Edo Tensei Yagura (S)",
-      "completedRequeriments": [
-        "Successor of the Snake"
-      ],
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Karatachi Yagura"
-          ],
-          "value": 35,
-          "isrow": false
-        },
-        {
-          "type": "win",
-          "with": [
-            "Karatachi Yagura"
-          ],
-          "value": 5,
-          "isrow": true
-        }
-      ]
-    },
-    {
-      "name": "Roshi, the Path of Pain",
-      "url": "https://i.imgur.com/YH9pQh4.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 36,
-      "unlockedCharacter": "Edo Tensei Roshi (S)",
-      "completedRequeriments": [
-        "Successor of the Snake"
-      ],
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Edo Tensei Yagura (S)"
-          ],
-          "value": 35,
-          "isrow": false
-        },
-        {
-          "type": "win",
-          "with": [
-            "Edo Tensei Yagura (S)"
-          ],
-          "value": 5,
-          "isrow": true
-        }
-      ]
-    },
-    {
-      "name": "The Sages of Mount Myoboku",
-      "url": "https://i.imgur.com/tUqbP6h.jpeg",
-      "anime": "Shippuuden Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Fukasaku and Shima (S)",
-      "completedRequeriments": [
-        "Student Surpasses the Master"
-      ],
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Sennin Jiraiya (S)"
-          ],
-          "value": 20,
-          "isrow": false
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "RasenganBarrage_SuccessfulCounter"
-          ],
-          "value": 20,
-          "text": "Successfully counter 20 skills using Sennin Naruto (S)'s \"Rasengan Barrage\" .",
-          "textBR": "Countere 20 habilidades com sucesso usando \"Rasengan Barrage\" de Sennin Naruto (S)."
-        }
-      ]
-    },
-    {
-      "name": "Eye of the Rinnegan",
-      "url": "https://i.imgur.com/5s5TbHx.jpeg",
-      "anime": "Shippuuden Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Nagato (S)",
-      "completedRequeriments": [
-        "Deva Path"
-      ],
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Animal Path Pein (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Human Path Pein (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Asura Path Pein (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Preta Path Pein (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Naraka Path Pein (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Deva Path Pein (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        }
-      ]
-    },
-    {
-      "name": "Fuu, the Path of Pain",
-      "url": "https://i.imgur.com/kDPuDsA.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 36,
-      "unlockedCharacter": "Edo Tensei Fuu (S)",
-      "completedRequeriments": [
-        "Successor of the Snake"
-      ],
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Edo Tensei Yugito (S)"
-          ],
-          "value": 35,
-          "isrow": false
-        },
-        {
-          "type": "win",
-          "with": [
-            "Edo Tensei Yugito (S)"
-          ],
-          "value": 5,
-          "isrow": true
-        }
-      ]
-    },
-    {
-      "name": "The Silver Brother",
-      "url": "https://i.imgur.com/UUv2JYB.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Edo Tensei Ginkaku (S)",
-      "completedRequeriments": [
-        "The Dull Genius of the Cloud"
-      ],
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Darui (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Darui (S)"
-          ],
-          "value": 25,
-          "isrow": false
-        }
-      ]
-    },
-    {
       "name": "The Loyal Soldiers Last Stand",
       "url": "https://i.imgur.com/b6BW1U8.png",
       "anime": "Shippuuden Missions",
@@ -6998,30 +7036,30 @@
       ]
     },
     {
-      "name": "The Golden Brother",
-      "url": "https://i.imgur.com/bq4fNGB.png",
+      "name": "Yagura, the Path of Pain",
+      "url": "https://i.imgur.com/HAVEzg6.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Edo Tensei Kinkaku (S)",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Edo Tensei Yagura (S)",
       "completedRequeriments": [
-        "The Silver Brother"
+        "Successor of the Snake"
       ],
       "missionGoals": [
         {
           "type": "win",
           "with": [
-            "Edo Tensei Ginkaku (S)"
+            "Karatachi Yagura"
           ],
-          "value": 4,
-          "isrow": true
+          "value": 35,
+          "isrow": false
         },
         {
           "type": "win",
           "with": [
-            "Edo Tensei Ginkaku (S)"
+            "Karatachi Yagura"
           ],
-          "value": 30,
-          "isrow": false
+          "value": 5,
+          "isrow": true
         }
       ]
     },
@@ -7062,43 +7100,30 @@
       ]
     },
     {
-      "name": "Wielder of the Bashousen",
-      "url": "https://i.imgur.com/isYVD7u.png",
+      "name": "Roshi, the Path of Pain",
+      "url": "https://i.imgur.com/YH9pQh4.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Shinobi Alliance Tenten (S)",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Edo Tensei Roshi (S)",
       "completedRequeriments": [
-        "Deidara Revived",
-        "The Golden Brother"
+        "Successor of the Snake"
       ],
       "missionGoals": [
         {
           "type": "win",
           "with": [
-            "Tenten (S)"
+            "Edo Tensei Yagura (S)"
           ],
-          "value": 30,
+          "value": 35,
           "isrow": false
         },
         {
           "type": "win",
           "with": [
-            "Tenten (S)",
-            "Darui (S)"
+            "Edo Tensei Yagura (S)"
           ],
-          "value": 3,
-          "sameTeam": true,
+          "value": 5,
           "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Edo Tensei Ginkaku (S)",
-            "Edo Tensei Kinkaku (S)"
-          ],
-          "value": 3,
-          "isrow": true,
-          "sameTeam": true
         }
       ]
     },
@@ -7311,159 +7336,115 @@
       "completedRequeriments": []
     },
     {
-      "name": "The Power of Youth At War",
-      "url": "https://i.imgur.com/nj0IZdw.png",
+      "name": "Han, the Path of Pain",
+      "url": "https://i.imgur.com/HQuTNd2.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Shinobi Alliance Lee (S)",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Edo Tensei Han (S)",
       "missionGoals": [
         {
           "type": "win",
           "with": [
-            "Rock Lee (S)"
+            "Edo Tensei Roshi (S)"
           ],
-          "value": 30,
+          "value": 35,
           "isrow": false
         },
         {
           "type": "win",
           "with": [
-            "Rock Lee (S)"
+            "Edo Tensei Roshi (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Successor of the Snake"
+      ]
+    },
+    {
+      "name": "Utakata, the Path of Pain",
+      "url": "https://i.imgur.com/6NvwAA5.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Edo Tensei Utakata (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Utakata (S)"
+          ],
+          "value": 35,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Utakata (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Successor of the Snake"
+      ]
+    },
+    {
+      "name": "Fuu, the Path of Pain",
+      "url": "https://i.imgur.com/kDPuDsA.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Edo Tensei Fuu (S)",
+      "completedRequeriments": [
+        "Successor of the Snake"
+      ],
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Edo Tensei Yugito (S)"
+          ],
+          "value": 35,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Edo Tensei Yugito (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ]
+    },
+    {
+      "name": "The Silver Brother",
+      "url": "https://i.imgur.com/UUv2JYB.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Edo Tensei Ginkaku (S)",
+      "completedRequeriments": [
+        "The Dull Genius of the Cloud"
+      ],
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Darui (S)"
           ],
           "value": 4,
           "isrow": true
         },
         {
-          "type": "useSkill",
+          "type": "win",
           "with": [
-            "Maximum Force Blast"
+            "Darui (S)"
           ],
           "value": 25,
-          "text": "Use Rock Lee (S)'s \"Maximum Force Blast\" 25 times.",
-          "textBR": "Use \"Maximum Force Blast\" de Rock Lee (S) 25 vezes."
-        }
-      ]
-    },
-    {
-      "name": "The Genius' Final Stand",
-      "url": "https://i.imgur.com/hy29OTP.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Shinobi Alliance Neji (S)",
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Hyuuga Neji (S)"
-          ],
-          "value": 25,
           "isrow": false
-        },
-        {
-          "type": "win",
-          "with": [
-            "Shinobi Alliance Hinata (S)",
-            "Hyuuga Hiashi (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Reactive Rotation"
-          ],
-          "value": 20,
-          "text": "Use Hyuuga Neji (S)'s \"Reactive Rotation\" 20 times.",
-          "textBR": "Use Hyuuga Neji's \"Reactive Rotation\" 20 times."
         }
-      ],
-      "completedRequeriments": [
-        "A New Power",
-        "The Hyuuga Princess At War"
-      ]
-    },
-    {
-      "name": "The Eight-Tails at War",
-      "url": "https://i.imgur.com/XtxkzlY.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Shinobi Alliance Bee (S)",
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Hachibi Bee (S)"
-          ],
-          "value": 30,
-          "isrow": false
-        },
-        {
-          "type": "win",
-          "with": [
-            "Hachibi Bee (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        }
-      ],
-      "completedRequeriments": [
-        "A Chance at Redemption"
-      ]
-    },
-    {
-      "name": "The Reanimated Collector",
-      "url": "https://i.imgur.com/UIIkBCd.png",
-      "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": "Edo Tensei Kakuzu (S)",
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Kakuzu (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "Shinobi Alliance Tenten (S)"
-          ],
-          "value": 4,
-          "isrow": true
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Bashousen: Coil of Fire"
-          ],
-          "value": 15,
-          "text": "Use Shinobi Alliance Tenten (S)'s \"Bashousen: Coil of Fire\" 15 times.",
-          "textBR": "Use \"Bashousen: Coil of Fire\" de Shinobi Alliance Tenten (S) 15 vezes."
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Bashousen: Coil of Wind"
-          ],
-          "value": 15,
-          "text": "Use Shinobi Alliance Tenten (S)'s \"Bashousen: Coil of Wind\" 15 times.",
-          "textBR": "Use \"Bashousen: Coil of Wind\" de Shinobi Alliance Tenten (S) 15 vezes."
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Bashousen: Strike"
-          ],
-          "value": 15,
-          "text": "Use Shinobi Alliance Tenten (S)'s \"Bashousen: Strike\" 15 times.",
-          "textBR": "Use \"Bashousen: Strike\" de Shinobi Alliance Tenten (S) 15 vezes."
-        }
-      ],
-      "completedRequeriments": [
-        "Wielder of the Bashousen"
       ]
     },
     {
@@ -7505,53 +7486,48 @@
       ]
     },
     {
-      "name": "The Legendary Totsuka Blade",
-      "url": "https://i.imgur.com/WAWiu6F.png",
+      "name": "The Golden Brother",
+      "url": "https://i.imgur.com/bq4fNGB.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 36,
-      "unlockedCharacter": "ET Susanoo Itachi (S)",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Edo Tensei Kinkaku (S)",
       "completedRequeriments": [
-        "A Chance at Redemption"
+        "The Silver Brother"
       ],
       "missionGoals": [
         {
           "type": "win",
           "with": [
-            "Edo Tensei Itachi (S)"
+            "Edo Tensei Ginkaku (S)"
           ],
-          "value": 30,
-          "isrow": false
+          "value": 4,
+          "isrow": true
         },
         {
           "type": "win",
           "with": [
-            "Susanoo Itachi (S)"
+            "Edo Tensei Ginkaku (S)"
           ],
-          "value": 6,
-          "isrow": true
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Totsuka Sword"
-          ],
-          "value": 20,
-          "text": "Use Susanoo Itachi (S)'s \"Totsuka Sword\" 20 times.",
-          "textBR": "Use \"Totsuka Sword\" de Susanoo Itachi (S) 20 vezes."
+          "value": 30,
+          "isrow": false
         }
       ]
     },
     {
-      "name": "The Dragon Sage",
-      "url": "https://i.imgur.com/PSpvR1o.png",
+      "name": "Wielder of the Bashousen",
+      "url": "https://i.imgur.com/isYVD7u.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 36,
-      "unlockedCharacter": "Sennin Kabuto (S)",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Tenten (S)",
+      "completedRequeriments": [
+        "Deidara Revived",
+        "The Golden Brother"
+      ],
       "missionGoals": [
         {
           "type": "win",
           "with": [
-            "White Snake Kabuto (S)"
+            "Tenten (S)"
           ],
           "value": 30,
           "isrow": false
@@ -7559,87 +7535,57 @@
         {
           "type": "win",
           "with": [
-            "Edo Tensei Itachi (S)",
-            "Susanoo Sasuke (S)"
+            "Tenten (S)",
+            "Darui (S)"
           ],
-          "value": 20,
-          "isrow": false,
+          "value": 3,
+          "sameTeam": true,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Edo Tensei Ginkaku (S)",
+            "Edo Tensei Kinkaku (S)"
+          ],
+          "value": 3,
+          "isrow": true,
           "sameTeam": true
-        },
-        {
-          "type": "win",
-          "with": [
-            "White Snake Kabuto (S)"
-          ],
-          "value": 6,
-          "isrow": true
         }
-      ],
-      "completedRequeriments": [
-        "Successor of the Snake"
       ]
     },
     {
-      "name": "A Path to Infinite Dreams",
-      "url": "https://i.imgur.com/IEy7eu1.png",
+      "name": "The Power of Youth At War",
+      "url": "https://i.imgur.com/nj0IZdw.png",
       "anime": "Fourth Shinobi World War Pt. 1 Missions",
-      "levelRequirement": 36,
-      "unlockedCharacter": "Shinobi War Tobi (S)",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Lee (S)",
       "missionGoals": [
         {
           "type": "win",
           "with": [
-            "Tobi (S)"
+            "Rock Lee (S)"
           ],
-          "value": 6,
+          "value": 30,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Rock Lee (S)"
+          ],
+          "value": 4,
           "isrow": true
         },
         {
           "type": "useSkill",
           "with": [
-            "Mini-Bijuudama"
+            "Maximum Force Blast"
           ],
-          "value": 10,
-          "text": "Use Shinobi Alliance Naruto (S)'s \"Mini-Bijuudama\" 10 times.",
-          "textBR": "Use \"Mini-Bijuudama\" de Shinobi Alliance Naruto (S) 10 vezes."
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Lightning-Infused Kunai"
-          ],
-          "value": 10,
-          "text": "Use Shinobi Alliance Kakashi (S)'s \"Lightning-Infused Kunai\" 10 times.",
-          "textBR": "Use \"Lightning-Infused Kunai\" de Shinobi Alliance Kakashi (S) 10 vezes."
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Asakuujaku"
-          ],
-          "value": 10,
-          "text": "Use Maito Gai (S)'s \"Asakuujaku\" 10 times.",
-          "textBR": "Use \"Asakuujaku\" de Maito Gai (S) 10 vezes."
-        },
-        {
-          "type": "useSkill",
-          "with": [
-            "Samehada Monstruous Drain"
-          ],
-          "value": 10,
-          "text": "Use Shinobi Alliance Bee (S)'s \"Samehada Monstruous Drain\" 10 times.",
-          "textBR": "Use \"Samehada Monstruous Drain\" de Shinobi Alliance Bee (S) 10 vezes."
-        },
-        {
-          "type": "win",
-          "with": "Edo Tensei Jinchuuriki",
-          "value": 30,
-          "isrow": false
+          "value": 25,
+          "text": "Use Rock Lee (S)'s \"Maximum Force Blast\" 25 times.",
+          "textBR": "Use \"Maximum Force Blast\" de Rock Lee (S) 25 vezes."
         }
-      ],
-      "completedRequeriments": [
-        "A Nameless Man",
-        "The Dragon Sage"
       ]
     },
     {
@@ -8387,6 +8333,469 @@
           "value": 4,
           "isrow": true
         }
+      ]
+    },
+    {
+      "name": "The Genius' Final Stand",
+      "url": "https://i.imgur.com/hy29OTP.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Neji (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Hyuuga Neji (S)"
+          ],
+          "value": 25,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Shinobi Alliance Hinata (S)",
+            "Hyuuga Hiashi (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Reactive Rotation"
+          ],
+          "value": 20,
+          "text": "Use Hyuuga Neji (S)'s \"Reactive Rotation\" 20 times.",
+          "textBR": "Use Hyuuga Neji's \"Reactive Rotation\" 20 times."
+        }
+      ],
+      "completedRequeriments": [
+        "A New Power",
+        "The Hyuuga Princess At War"
+      ]
+    },
+    {
+      "name": "The Eight-Tails at War",
+      "url": "https://i.imgur.com/XtxkzlY.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Shinobi Alliance Bee (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Hachibi Bee (S)"
+          ],
+          "value": 30,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Hachibi Bee (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "A Chance at Redemption"
+      ]
+    },
+    {
+      "name": "The Reanimated Collector",
+      "url": "https://i.imgur.com/UIIkBCd.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": "Edo Tensei Kakuzu (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Kakuzu (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Shinobi Alliance Tenten (S)"
+          ],
+          "value": 4,
+          "isrow": true
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Bashousen: Coil of Fire"
+          ],
+          "value": 15,
+          "text": "Use Shinobi Alliance Tenten (S)'s \"Bashousen: Coil of Fire\" 15 times.",
+          "textBR": "Use \"Bashousen: Coil of Fire\" de Shinobi Alliance Tenten (S) 15 vezes."
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Bashousen: Coil of Wind"
+          ],
+          "value": 15,
+          "text": "Use Shinobi Alliance Tenten (S)'s \"Bashousen: Coil of Wind\" 15 times.",
+          "textBR": "Use \"Bashousen: Coil of Wind\" de Shinobi Alliance Tenten (S) 15 vezes."
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Bashousen: Strike"
+          ],
+          "value": 15,
+          "text": "Use Shinobi Alliance Tenten (S)'s \"Bashousen: Strike\" 15 times.",
+          "textBR": "Use \"Bashousen: Strike\" de Shinobi Alliance Tenten (S) 15 vezes."
+        }
+      ],
+      "completedRequeriments": [
+        "Wielder of the Bashousen"
+      ]
+    },
+    {
+      "name": "The Legendary Totsuka Blade",
+      "url": "https://i.imgur.com/WAWiu6F.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": "ET Susanoo Itachi (S)",
+      "completedRequeriments": [
+        "A Chance at Redemption"
+      ],
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Edo Tensei Itachi (S)"
+          ],
+          "value": 30,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Susanoo Itachi (S)"
+          ],
+          "value": 6,
+          "isrow": true
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Totsuka Sword"
+          ],
+          "value": 20,
+          "text": "Use Susanoo Itachi (S)'s \"Totsuka Sword\" 20 times.",
+          "textBR": "Use \"Totsuka Sword\" de Susanoo Itachi (S) 20 vezes."
+        }
+      ]
+    },
+    {
+      "name": "The Dragon Sage",
+      "url": "https://i.imgur.com/PSpvR1o.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Sennin Kabuto (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "White Snake Kabuto (S)"
+          ],
+          "value": 30,
+          "isrow": false
+        },
+        {
+          "type": "win",
+          "with": [
+            "Edo Tensei Itachi (S)",
+            "Susanoo Sasuke (S)"
+          ],
+          "value": 20,
+          "isrow": false,
+          "sameTeam": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "White Snake Kabuto (S)"
+          ],
+          "value": 6,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Successor of the Snake"
+      ]
+    },
+    {
+      "name": "A Path to Infinite Dreams",
+      "url": "https://i.imgur.com/IEy7eu1.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Shinobi War Tobi (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Tobi (S)"
+          ],
+          "value": 6,
+          "isrow": true
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Mini-Bijuudama"
+          ],
+          "value": 10,
+          "text": "Use Shinobi Alliance Naruto (S)'s \"Mini-Bijuudama\" 10 times.",
+          "textBR": "Use \"Mini-Bijuudama\" de Shinobi Alliance Naruto (S) 10 vezes."
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Lightning-Infused Kunai"
+          ],
+          "value": 10,
+          "text": "Use Shinobi Alliance Kakashi (S)'s \"Lightning-Infused Kunai\" 10 times.",
+          "textBR": "Use \"Lightning-Infused Kunai\" de Shinobi Alliance Kakashi (S) 10 vezes."
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Asakuujaku"
+          ],
+          "value": 10,
+          "text": "Use Maito Gai (S)'s \"Asakuujaku\" 10 times.",
+          "textBR": "Use \"Asakuujaku\" de Maito Gai (S) 10 vezes."
+        },
+        {
+          "type": "useSkill",
+          "with": [
+            "Samehada Monstruous Drain"
+          ],
+          "value": 10,
+          "text": "Use Shinobi Alliance Bee (S)'s \"Samehada Monstruous Drain\" 10 times.",
+          "textBR": "Use \"Samehada Monstruous Drain\" de Shinobi Alliance Bee (S) 10 vezes."
+        },
+        {
+          "type": "win",
+          "with": "Edo Tensei Jinchuuriki",
+          "value": 30,
+          "isrow": false
+        }
+      ],
+      "completedRequeriments": [
+        "A Nameless Man",
+        "The Dragon Sage"
+      ]
+    },
+    {
+      "name": "Calamity",
+      "url": "https://i.imgur.com/MfmKmaM.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": "Edo Tensei Madara (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Uchiha Madara"
+          ],
+          "value": 6,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "Edo Tensei Muu (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": [
+            "White Snake Kabuto (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": "Uchiha Clan",
+          "value": 50,
+          "isrow": false
+        }
+      ],
+      "completedRequeriments": [
+        "The Next Summoning",
+        "Uchiha Eternity",
+        "The Null Man",
+        "Successor of the Snake"
+      ]
+    },
+    {
+      "name": "Transcendence",
+      "url": "https://i.imgur.com/QESLHSw.png",
+      "anime": "Fourth Shinobi World War Pt. 1 Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": "ET Susanoo Madara (S)",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Edo Tensei Madara (S)"
+          ],
+          "value": 6,
+          "isrow": true
+        },
+        {
+          "type": "win",
+          "with": "Kage of the Shinobi Alliance",
+          "value": 6,
+          "isrow": true,
+          "text": "Win 6 battles in a row with any Kage of the Shinobi Alliance."
+        },
+        {
+          "type": "win",
+          "with": "Kage of the Shinobi Alliance",
+          "value": 50,
+          "isrow": false,
+          "text": "Win 50 battles with any Kage of the Shinobi Alliance."
+        }
+      ],
+      "completedRequeriments": [
+        "Calamity"
+      ]
+    },
+    {
+      "name": "The Cat Lover",
+      "url": "https://i.imgur.com/NNY3u4r.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Road to Ninja Kiba",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Inuzuka Kiba (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Boy and His Dog"
+      ]
+    },
+    {
+      "name": "The Loudmouth",
+      "url": "https://i.imgur.com/gygEptJ.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Road to Ninja Hinata",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Hyuuga Hinata (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "A Lovestruck Girl"
+      ]
+    },
+    {
+      "name": "The Shy One",
+      "url": "https://i.imgur.com/MKYXKyh.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Road to Ninja Ino",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Yamanaka Ino (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Blondes Have All the Fun"
+      ]
+    },
+    {
+      "name": "The Ladies' Man",
+      "url": "https://i.imgur.com/UJlA7yv.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Road to Ninja Sasuke",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Uchiha Sasuke (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Beginning a Path of Vengeance"
+      ]
+    },
+    {
+      "name": "The Bookworm",
+      "url": "https://i.imgur.com/mPR5tkH.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Road to Ninja Tsunade",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Tsunade (S)"
+          ],
+          "value": 5,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "The Will of the Senju"
+      ]
+    },
+    {
+      "name": "Inevitable",
+      "url": "https://i.imgur.com/8j5la2V.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 36,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:The Legend",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": "Shinobi Alliance",
+          "value": 7,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Calamity"
       ]
     }
   ]
