@@ -343,6 +343,52 @@ assert.equal(dustTriggerConflicts.length, 2,
   "A remoção de habilidades de Dust Implode deve ser marcada como conflito para Gai Nunchaku Style e Universal Pull, que dependem de nova habilidade inimiga.");
 assert.ok(dustTriggerConflicts.every((item) =>
   ["maito-gai-s--gai-nunchaku-style-1", "deva-path-pein-s--universal-pull-3"].includes(item.consumer_ability_id)));
+const globalHealingConflicts = graph.candidates.filter((item) =>
+  item.relation === "global_healing_suppression_conflict" &&
+  item.provider_ability_id === "edo-tensei-hanzo-s--passive-contaminated-battlefield-5");
+assert.equal(globalHealingConflicts.length, 56,
+  "A supressão global de cura deve ser cruzada com os 56 provedores de cura aliados identificados.");
+for (const id of [
+  "haruno-sakura--cure-2",
+  "shizune--healing-resuscitation-regeneration-3",
+  "shinobi-alliance-shino-s--bug-barrier-3",
+  "kakuzu-s--heart-steal-3",
+  "nii-yugito-s--nibi-transformation-1",
+  "hachibi-bee-s--lariat-2"
+]) {
+  assert.ok(globalHealingConflicts.some((item) => item.consumer_ability_id === id),
+    "Cura aliada deve ser marcada como conflito com Contaminated Battlefield: " + id);
+}
+for (const id of [
+  "shinobi-alliance-shino-s--insect-coffin-2",
+  "edo-tensei-pakura-s--scorch-release-1",
+  "yakushi-kabuto-s--dead-soul-jutsu-2",
+  "karatachi-yagura--bloodshed-2"
+]) {
+  assert.equal(globalHealingConflicts.some((item) => item.consumer_ability_id === id), false,
+    "Não classificar cura do inimigo, supressão de cura ou bônus indireto como cura aliada: " + id);
+}
+const globalDefenseConflicts = graph.candidates.filter((item) =>
+  item.relation === "global_destructible_defense_suppression_conflict" &&
+  item.provider_ability_id === "edo-tensei-hanzo-s--passive-contaminated-battlefield-5");
+assert.equal(globalDefenseConflicts.length, 52,
+  "A supressão global de defesa destrutível deve ser cruzada com os 52 provedores de ganho de defesa identificados.");
+for (const id of [
+  "shinobi-alliance-shino-s--bug-barrier-3",
+  "haku--demonic-ice-mirrors-3",
+  "tsurugi-misumi--tighten-joints-3",
+  "aburame-torune-s--armor-of-venom-1"
+]) {
+  assert.ok(globalDefenseConflicts.some((item) => item.consumer_ability_id === id),
+    "Ganho aliado de defesa destrutível deve ser marcado como conflito: " + id);
+}
+for (const id of [
+  "uzumaki-kushina--four-symbols-seal-1",
+  "haruno-sakura-s--chakra-enhanced-punch-1"
+]) {
+  assert.equal(globalDefenseConflicts.some((item) => item.consumer_ability_id === id), false,
+    "Destruição de defesa inimiga não é ganho aliado suprimido: " + id);
+}
 
 assert.equal(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
