@@ -126,3 +126,21 @@ Essas dimensões são **indicadores textuais**, não uma simulação das regras 
 As sugestões automáticas consideram exclusivamente IDs marcados como desbloqueados na coleção local e priorizam a cobertura de funções. Não devem ser apresentadas como melhores equipes, previsão de vitória ou sinergia entre personagens. A base atual não contém relações cruzadas comprovadas entre kits de personagens diferentes. Para afirmar sinergias entre ninjas, será necessário cadastrar evidência específica, como interações observadas em jogo, regras de alvo/efeito e resultados documentados.
 
 Evidência de habilidade e evidência de eficácia competitiva permanecem separadas. Nenhuma pontuação de cobertura substitui teste em partidas reais.
+
+
+## 11. Interpretação semântica de sinergias
+
+O arquivo `data/sinergias.json` registra regras estratégicas interpretadas, separadas dos dados brutos das habilidades. Cada regra identifica:
+- personagem e habilidade que se beneficiam;
+- condição necessária (por exemplo, alvo atordoado ou custo crescente de chakra);
+- tipo de habilidade parceira capaz de preparar, habilitar ou sustentar a estratégia;
+- relação estratégica, nível de evidência, confiança e ressalvas.
+
+O MVP cruza essas regras com as habilidades confirmadas dos outros personagens presentes na equipe. Exemplo: a condição de dano adicional de Sword of Paper da Konan (S) é cruzada com habilidades dos aliados que atordoam inimigos. Para Minato, o custo adicional temporário de Flying Thunder God é cruzado com habilidades que concedem chakra a aliados ou reduzem seus custos.
+
+A semântica de chakra é separada em três conceitos:
+1. **Geração/transferência para aliado:** pode financiar usos futuros.
+2. **Redução de custo:** diminui diretamente o recurso necessário.
+3. **Remoção/roubo do inimigo:** é disrupção da economia adversária; não é tratada como chakra recebido pelo aliado, salvo quando o texto explicita transferência.
+
+As regras iniciais são uma camada curada e auditável, não uma IA que inventa relações. Novas regras devem ser adicionadas após leitura das descrições, com evidência textual, alvo, duração, tipo de chakra e limitações. Compatibilidade sugerida não equivale a sinergia competitiva comprovada.
