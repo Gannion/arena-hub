@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 846 habilidades revisadas manualmente (82,06%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 858 habilidades revisadas manualmente (83,22%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 846 habilidades revisadas manualmente (82,06%), distribuídas por 108/229 variantes.
-- 1.614 efeitos e condições estruturados identificados; 1.554 revisados manualmente e 60 ainda não revisados.
+- 858 habilidades revisadas manualmente (83,22%), distribuídas por 108/229 variantes.
+- 1.623 efeitos e condições estruturados identificados; 1.566 revisados manualmente e 57 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -280,3 +280,8 @@ Foram concluídos os kits de Shee (S), Shigure e Shinobi Alliance Bee (S). A an�
 ### Lote de revisão — 03/12/2026 (continuação 37)
 
 Foram concluídos os kits de Shinobi Alliance Chouji (S), Shinobi Alliance Gaara (S) e Shinobi Alliance Ino (S). A análise registrou as penalidades e descontos de custo do kit de Chouji; as duas posturas incompatíveis de Gaara com efeitos e encerramento mútuos; e a cópia condicional de habilidade por Ino, a redução de defesa inimiga e as exceções expressas de Mind Clone Switch. A cobertura chegou a 846/1.031 habilidades (82,06%), distribuídas por 190/229 variantes, com 184 variantes completas. A camada contém 1.614 efeitos/condições, dos quais 1.554 revisados manualmente e 60 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 38)
+
+Foram concluídos os kits de Shinobi Alliance Kakashi (S), Shinobi Alliance Kankuro (S) e Shinobi Alliance Lee (S). A análise documentou a sequência de dano/roubo e execução de Kakashi, a relação dinâmica entre redução de dano e efeitos de Puppet Manipulation de Kankuro e as condições de escalonamento de Lee por baixas aliadas e vida perdida. A cobertura chegou a 858/1.031 habilidades (83,22%), distribuídas por 193/229 variantes, com 187 variantes completas. A camada contém 1.623 efeitos/condições, dos quais 1.566 revisados manualmente e 57 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
