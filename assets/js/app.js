@@ -467,6 +467,35 @@ function interpretationFor(abilityId) {
   return interpretationsByAbilityId.get(abilityId) || null;
 }
 
+function effectMatchesProviderKind(effect, ability, kind, rule) {
+  const enemyTarget = effectTargetsEnemy(effect, ability);
+  const allyTarget = effectTargetsAlly(effect, ability);
+  if (kind === "enemy_stun") return isStunEffect(effect) && enemyTarget;
+  if (kind === "ally_chakra_supply_or_cost_reduction") {
+    const supply = effectTypeIncludes(effect, ["chakra_gain", "resource_gain", "chakra_transfer"]) && allyTarget;
+    const cost = effectTypeIncludes(effect, ["cost_reduction", "cost_decrease"]) && allyTarget;
+    const resource = rule?.consumer_condition?.resource;
+    const matchesResource = !resource || !effect.resource || effect.resource === resource ||
+      (resource === "chakra" && ["random_chakra", "random chakra"].includes(effect.resource));
+    return (supply || cost) && matchesResource;
+  }
+  if (kind === "enemy_defense_disruption") return enemyTarget && isDefenseDisruptionEffect(effect);
+  if (kind === "enemy_damage_taken_amplification") {
+    return enemyTarget && effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]);
+  }
+  if (kind === "enemy_mark") return enemyTarget && effectTypeIncludes(effect, ["mark", "marca"]);
+  if (kind === "ally_protection_or_healing") {
+    return allyTarget && effectTypeIncludes(effect, ["damage_reduction", "defense", "invulnerability", "counter", "reflect", "healing", "heal", "immunity", "protection", "cura"]);
+  }
+  if (kind === "ally_reactive_counter_or_reflect") {
+    return allyTarget && effectTypeIncludes(effect, ["counter", "reflect", "reactive_damage", "reactive_counter", "reactive_reflect"]);
+  }
+  if (kind === "ally_cooldown_support") {
+    return allyTarget && effectTypeIncludes(effect, ["cooldown_reduction", "cooldown_reset", "cooldown_suppression"]);
+  }
+  return false;
+}
+
 function semanticSynergyMatches(profiles) {
   const matches = [];
   synergyRules.forEach((rule) => {
@@ -480,19 +509,8 @@ function semanticSynergyMatches(profiles) {
       profile.skills.forEach((ability) => {
         const interpretation = interpretationFor(ability.id);
         reviewedEffectsFor(ability).forEach((effect) => {
-          let compatible = false;
           if (effect.review_status !== "manually_reviewed" || !effect.evidence || !ability.description_raw?.includes(effect.evidence)) return;
-          if (rule.provider_match.kind === "enemy_stun") {
-            compatible = effect.type === "stun" &&
-              ["enemy", "all_enemies", "conditional_enemy"].includes(effect.target);
-          } else if (rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction") {
-            const suppliesAlly = effect.type === "chakra_gain" &&
-              ["ally", "selected_ally", "ally_or_team"].includes(effect.target);
-            const reducesAllyCost = effect.type === "cost_reduction" &&
-              ["ally", "ally_or_team"].includes(effect.target);
-            const resourceMatches = !effect.resource || effect.resource === "random_chakra" || effect.resource === rule.consumer_condition.resource;
-            compatible = (suppliesAlly || reducesAllyCost) && resourceMatches;
-          }
+          const compatible = effectMatchesProviderKind(effect, ability, rule.provider_match.kind, rule);
           if (compatible) providerHits.push({
             character: profile.character.variant_name || profile.character.base_name,
             characterId: profile.character.id,
