@@ -19380,25 +19380,81 @@
       "ability_id": "shinobi-alliance-shino-s--insect-assault-1",
       "character_variant_id": "shinobi-alliance-shino-s",
       "ability_name": "Insect Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_over_time_and_conditional_ally_healing",
+          "target": "as specified in official description",
+          "evidence": "Shino causa <Damage>10 de dano affliction<Damage> a um inimigo por 3 turnos. Durante <SkillName>'Bug Barrier'<SkillName>, essa habilidade pode ser usada em Shino, ou um aliado, <Effects>para curar 10 de vida por 3 turnos<Effects>. Essa habilidade não pode ser usada em um inimigo já afetado por ela.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 10 de dano affliction ao inimigo por 3 turnos. Durante Bug Barrier, pode ser usada em Shino ou aliado para curar 10 de vida por 3 turnos. Não pode ser reaplicada a um inimigo já afetado. O modo de cura depende da janela de Bug Barrier."
     },
     {
       "ability_id": "shinobi-alliance-shino-s--insect-coffin-2",
       "character_variant_id": "shinobi-alliance-shino-s",
       "ability_name": "Insect Coffin",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_over_time_defense_lock_and_conditional_target_healing",
+          "target": "as specified in official description",
+          "evidence": "Shino cerca um inimigo com insetos, causando <Damage>15 de dano affliction<Damage> por 3 turnos. Durante esse tempo, esse inimigo <Effects>não poderá reduzir dano<Effects> ou <Effects>ficar invulnerável<Effects> e, se Shino ou um aliado usar uma habilidade danosa, ou nova ação, nesse inimigo, ele se <Defense>curará em 15 de vida<Defense>. Essa habilidade não pode ser usada em um inimigo já afetado por ela.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 15 de dano affliction por 3 turnos e impede o alvo de reduzir dano ou ficar invulnerável. Porém, se Shino ou aliado usar habilidade danosa ou nova ação nesse alvo durante a janela, o próprio alvo recupera 15 de vida. É uma condição importante de contra-sinergia: evitar ações danosas/novas ações contra o alvo enquanto o efeito estiver ativo, salvo se a cura for desejada."
     },
     {
       "ability_id": "shinobi-alliance-shino-s--bug-barrier-3",
       "character_variant_id": "shinobi-alliance-shino-s",
       "ability_name": "Bug Barrier",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_healing_destructible_defense_and_recurring_healing",
+          "target": "as specified in official description",
+          "evidence": "Shino cria uma barreira massiva de insetos para defender sua equipe. Por 1 turno, Shino e seus aliados se curarão em 15 de vida e ganharão 15 pontos de defesa destrutível. Após isso, eles irão curar 5 de vida permanentemente nos próximos turnos. Essa habilidade termina se Shino morrer, e será re-aplicada se usada enquanto ativa.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, cura Shino e aliados em 15 e concede 15 de defesa destrutível. Depois, a equipe cura 5 de vida permanentemente nos turnos seguintes. Termina se Shino morrer e pode ser reaplicada enquanto ativa. A descrição não esclarece limite de acúmulo da cura recorrente."
     },
     {
       "ability_id": "shinobi-alliance-shino-s--hidden-insects-4",
       "character_variant_id": "shinobi-alliance-shino-s",
       "ability_name": "Hidden Insects",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Shino (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Shino (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-hinata-s--sixty-four-palms-1",
@@ -19770,25 +19826,81 @@
       "ability_id": "shinobi-alliance-tenten-s--bashousen-coil-of-fire-1",
       "character_variant_id": "shinobi-alliance-tenten-s",
       "ability_name": "Bashousen: Coil of Fire",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_and_affliction_damage_over_time",
+          "target": "as specified in official description",
+          "evidence": "Usando o lendário leque do Sábio dos Seis Caminhos, Tenten atinge seus inimigos com um mar de chamas furiosas, <Damage>causando 15 de dano e 15 de dano affliction*<Damage> a eles. Nos próximos 3 turnos, eles irão <Damage>receber 5 de dano affliction<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e 15 de dano affliction a todos os inimigos; nos 3 turnos seguintes, eles recebem mais 5 de dano affliction. É pressão em área com dano imediato e affliction posterior."
     },
     {
       "ability_id": "shinobi-alliance-tenten-s--bashousen-coil-of-wind-2",
       "character_variant_id": "shinobi-alliance-tenten-s",
       "ability_name": "Bashousen: Coil of Wind",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_delayed_team_non_mental_skill_reflection",
+          "target": "as specified in official description",
+          "evidence": "Usando o Bashousen para lançar uma rajada de vento, no turno seguinte todas as <Classes>habilidades não mentais<Classes> usadas em Tenten ou em sua equipe serão <Defense>refletidas<Defense> de volta ao inimigo. Esta habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Prepara reflexão para o turno seguinte: habilidades não-Mental usadas em Tenten ou equipe são refletidas ao inimigo. A habilidade é invisível."
     },
     {
       "ability_id": "shinobi-alliance-tenten-s--bashousen-strike-3",
       "character_variant_id": "shinobi-alliance-tenten-s",
       "ability_name": "Bashousen: Strike",
-      "effects": []
+      "effects": [
+        {
+          "type": "dual_target_affliction_or_defense_and_two_preparation_bonuses",
+          "target": "as specified in official description",
+          "evidence": "Se usada em um inimigo, ele irá <Damage>receber 15 de dano affliction<Damage> por 1 turno. Se usada <Invisible>nela mesma ou em um aliado<Invisible>, o alvo irá <Defense>ganhar 15 pontos de defesa destrutível permanente<Defense>. Se usada um turno após <SkillName>'Bashousen: Coil of Fire'<SkillName>, esta habilidade também irá <Damage>causar 5 de dano affliction permanentemente<Damage>. Se usada um turno após <SkillName>'Bashousen: Coil of Wind'<SkillName>, esta habilidade irá <Defense>refletir habilidades não mentais<Defense> por 1 turno; Invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Contra inimigo, aplica 15 de dano affliction por 1 turno; em Tenten ou aliado, concede 15 de defesa destrutível permanente. Se usada um turno após Coil of Fire, aplica também 5 de dano affliction permanente. Se usada um turno após Coil of Wind, reflete habilidades não-Mental por 1 turno. A habilidade tem três modos conforme alvo e preparação anterior."
     },
     {
       "ability_id": "shinobi-alliance-tenten-s--reflective-paper-bombs-4",
       "character_variant_id": "shinobi-alliance-tenten-s",
       "ability_name": "Reflective Paper Bombs",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Esta habilidade deixa Shinobi Alliance Tenten (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Tenten (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-lee-s--konoha-rising-wind-1",
@@ -20124,14 +20236,19 @@
       "ability_name": "Third Moon Unleash",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "enemy",
-          "evidence": "ari libera seu leque com as três luas reveladas. Por 4 turnos, as habilidades de Temari terão o <Improvements>custo reduzido em 1 chakra aleatório<Improvements>. Durante esse tempo, qualquer inimigo que <Classes>usar um",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "four_turn_cost_reduction_and_permanent_reactive_damage_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Temari libera seu leque com as três luas reveladas. Por 4 turnos, as habilidades de Temari terão o <Improvements>custo reduzido em 1 chakra aleatório<Improvements>. Durante esse tempo, qualquer inimigo que <Classes>usar uma nova habilidade em Temari<Classes> irá <Improvements>receber 5 de dano adicional<Improvements> permanentemente das habilidades dela.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, reduz em 1 chakra aleatório o custo das habilidades de Temari. Durante esse período, inimigos que usarem nova habilidade em Temari passam permanentemente a receber +5 dano das habilidades dela. Combina economia de recurso e escalada de dano contra agressores."
     },
     {
       "ability_id": "shinobi-alliance-temari-s--temari-air-slash-2",
@@ -20139,16 +20256,19 @@
       "ability_name": "Temari Air Slash",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "abilidades não-mental<Classes>, <Damage>causa 15 de dano perfurante<Damage> a um inimigo e <Effects>atordoa<Effects> as <Classes>habilidades não-mental dele<Classes>. No próximo turno, esse inimigo irá <Dama",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades não-mental dele<Classes>",
-          "conditional": true
+          "type": "self_non_mental_skill_immunity_piercing_damage_stun_and_delayed_damage",
+          "target": "as specified in official description",
+          "evidence": "Temari varre seu leque para criar uma corrente de vento cortante. Por 1 turno, Temari se torna <Defense>invulnerável<Defense> a <Classes>habilidades não-mental<Classes>, <Damage>causa 15 de dano perfurante<Damage> a um inimigo e <Effects>atordoa<Effects> as <Classes>habilidades não-mental dele<Classes>. No próximo turno, esse inimigo irá <Damage>receber 15 de dano<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, Temari fica invulnerável a habilidades não-Mental, causa 15 de dano perfurante a um inimigo e atordoa habilidades não-Mental dele. No turno seguinte, o alvo recebe mais 15 de dano. Proteção própria seletiva e controle/dano em dois tempos."
     },
     {
       "ability_id": "shinobi-alliance-temari-s--summoning-kamatari-3",
@@ -20156,20 +20276,39 @@
       "ability_name": "Summoning: Kamatari",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "nte<Damage> a um inimigo. Após o uso, se o <Classes>alvo dessa habilidade for morto<Classes>, Temari <Effects>ganha 1 chakras aleatórios<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "piercing_damage_and_kill_triggered_random_chakra_gain",
+          "target": "as specified in official description",
+          "evidence": "Invocando Kamatari, Temari <Damage>causa 40 de dano perfurante<Damage> a um inimigo. Após o uso, se o <Classes>alvo dessa habilidade for morto<Classes>, Temari <Effects>ganha 1 chakras aleatórios<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante. Se o alvo morrer como resultado do uso, Temari ganha 1 chakra aleatório. O ganho de recurso depende da execução bem-sucedida."
     },
     {
       "ability_id": "shinobi-alliance-temari-s--fan-heavy-block-4",
       "character_variant_id": "shinobi-alliance-temari-s",
       "ability_name": "Fan Heavy Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Temari (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Temari (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-kankuro-s--kankuro-puppet-mastery-1",
@@ -25874,9 +26013,21 @@
       "shinobi-alliance-sakura-s--empowered-devasting-punch-1",
       "shinobi-alliance-sakura-s--superior-healing-2",
       "shinobi-alliance-sakura-s--strength-of-a-hundred-seal-3",
-      "shinobi-alliance-sakura-s--summoning-katsuyu-4"
+      "shinobi-alliance-sakura-s--summoning-katsuyu-4",
+      "shinobi-alliance-shino-s--insect-assault-1",
+      "shinobi-alliance-shino-s--insect-coffin-2",
+      "shinobi-alliance-shino-s--bug-barrier-3",
+      "shinobi-alliance-shino-s--hidden-insects-4",
+      "shinobi-alliance-temari-s--third-moon-unleash-1",
+      "shinobi-alliance-temari-s--temari-air-slash-2",
+      "shinobi-alliance-temari-s--summoning-kamatari-3",
+      "shinobi-alliance-temari-s--fan-heavy-block-4",
+      "shinobi-alliance-tenten-s--bashousen-coil-of-fire-1",
+      "shinobi-alliance-tenten-s--bashousen-coil-of-wind-2",
+      "shinobi-alliance-tenten-s--bashousen-strike-3",
+      "shinobi-alliance-tenten-s--reflective-paper-bombs-4"
     ],
-    "reviewed_count": 870,
+    "reviewed_count": 882,
     "reviewed_at": "2026-12-03"
   }
 }
