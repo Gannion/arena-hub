@@ -40,7 +40,7 @@ const norm = (value) => String(value || "").toLocaleLowerCase("pt-BR");
 const enemyTargets = new Set(["enemy", "enemy_abilities", "all_enemies", "all_other_enemies", "primary_enemy", "mixed", "all_targets"]);
 const allyTargets = new Set(["ally", "self_or_ally", "self_and_allies", "all_allies", "team", "marked_ally", "selected ally"]);
 const enemyOnlyTargets = new Set(["enemy", "all_enemies", "all_other_enemies", "primary_enemy", "attacking_enemy", "countered_enemy", "enemy_countered", "random_enemy"]);
-const hasDamage = (ability) => (ability.effect_type || []).some((value) => /physical|chakra|mental|melee|affliction/i.test(value)) && /<Damage>|dano|damage/i.test(ability.description_raw || "");
+const hasDamage = (ability) => (ability.effect_type || []).some((value) => /physical|chakra|mental|melee|affliction/i.test(value)) && /<Damage>[\\s\\S]*?<Damage>/i.test(ability.description_raw || "");
 const abilityClasses = (ability) => new Set((ability.effect_type || []).map((value) => norm(value)).filter((value) => !["instant", "passive", "delayed"].includes(value)));
 const isEnemy = (effect) => enemyTargets.has(norm(effect.target));
 const isAlly = (effect) => allyTargets.has(norm(effect.target)) || /ally|allies|aliad|team|equipe|self_and_allies/i.test(norm(effect.target));
