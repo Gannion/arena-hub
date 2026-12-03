@@ -11,7 +11,7 @@ on:
     - cron: "17 8 * * 1"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   coleta:
@@ -31,6 +31,18 @@ jobs:
 
       - name: Coletar catálogo e missões
         run: node scripts/coletar-dados-oficiais.mjs
+
+      - name: Registrar snapshot no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/importacao-oficial/
+          if git diff --cached --quiet; then
+            echo "Snapshot sem alterações; nenhum commit necessário."
+          else
+            git commit -m "Update official game data staging snapshot"
+            git push
+          fi
 
       - name: Publicar snapshots como artefato
         if: always()
