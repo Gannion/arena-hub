@@ -939,6 +939,14 @@ function graphCandidateEvidenceMarkup(items) {
         '<p class="meta">Consumidora: ' + escapeHtml(item.consumer_evidence || "Evidência não disponível") +
         '</p><p class="meta">Provedora: ' + escapeHtml(item.provider_evidence || "Evidência não disponível") +
         '</p><p class="meta">' + escapeHtml(item.reason || "") + '</p>' +
+        ((item.provider_effect_duration || item.provider_effect_trigger || item.consumer_effect_duration || item.consumer_effect_trigger) ?
+          '<p class="meta">Janela/gatilhos: ' +
+          (item.provider_effect_duration ? 'Provedora: ' + escapeHtml(item.provider_effect_duration) : '') +
+          (item.provider_effect_trigger ? ' · Gatilho provedor: ' + escapeHtml(item.provider_effect_trigger) : '') +
+          (item.consumer_effect_duration ? ' · Consumidora: ' + escapeHtml(item.consumer_effect_duration) : '') +
+          (item.consumer_effect_trigger ? ' · Gatilho consumidor: ' + escapeHtml(item.consumer_effect_trigger) : '') +
+          '</p>' : '') +
+        (item.provider_effect_limitations?.length ? '<p class="meta">Limitações do provedor: ' + escapeHtml(item.provider_effect_limitations.join("; ")) + '</p>' : '') +
         (item.caveats?.length ? '<p class="meta">Ressalvas: ' + escapeHtml(item.caveats.join("; ")) + '</p>' : '') +
         '</li>';
     }).join("") + '</ul>' +
