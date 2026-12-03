@@ -373,3 +373,6 @@ O Montador passou a analisar as três duplas de uma equipe separadamente antes d
 
 
 A validação de interpretações passou a exigir alvo/destinatário não vazio em cada efeito, rejeitar alvos genéricos não normalizados e validar `recipient_options` com pelo menos dois escopos. A verificação atual encontrou 1.728 efeitos com alvo preenchido, zero rótulos genéricos e zero opções de destinatário inválidas.
+
+
+A etapa pair-first foi complementada por uma síntese do trio: agrega regras revisadas e provedores, candidatos, funções cobertas/lacunas, pressão de custo e possíveis interferências entre kits. O ranking não trata esses sinais como força comprovada; a síntese serve para explicar dependências e riscos antes de qualquer validação competitiva.
