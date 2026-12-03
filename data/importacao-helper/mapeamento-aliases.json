@@ -156,13 +156,26 @@
     },
     {
       "helper_name": "Tobi",
-      "official_name": null,
-      "status": "needs_user_validation",
-      "confidence": "medium",
+      "official_name": "Tobi (S)",
+      "status": "confirmed_alias",
+      "confidence": "high",
       "evidence": [
-        "User-confirmed in-game pool/name clarification."
+        "Helper historical Tobi has the skills Kamui and Hidden Izanagi.",
+        "Official Tobi (S) has the skills Kamui and Hidden Izanagi.",
+        "Official Shinobi War Tobi (S) has a different skill set: Demonic Chakra Chains, Demonic Statue of the Outer Path, Six Paths Connection and Kamui: Intangibility.",
+        "User confirmed both Tobi (S) and Shinobi War Tobi (S) exist as distinct pool entries."
       ],
-      "notes": "O usuário confirmou que a pool oficial contém Tobi (S) e Shinobi War Tobi (S). Não é possível determinar apenas pelo nome histórico Tobi qual dos dois registros do Helper corresponde a qual; manter ambos separados."
+      "notes": "Strong skill-signature match to Tobi (S); do not map this historical Helper record to Shinobi War Tobi (S)."
+    },
+    {
+      "helper_name": null,
+      "official_name": "Shinobi War Tobi (S)",
+      "status": "official_only_no_helper_match",
+      "confidence": "high",
+      "evidence": [
+        "User confirmed this official pool entry exists.",
+        "The historical Helper snapshot's Tobi record has a different skill signature."
+      ]
     }
   ],
   "confirmed_distinct_forms": [
@@ -195,11 +208,5 @@
     "validated_by": "user",
     "date": "2026-12-03"
   },
-  "pending_questions": [
-    {
-      "topic": "Tobi",
-      "question": "O registro histórico Tobi do Helper corresponde a Tobi (S), a Shinobi War Tobi (S), ou é uma forma antiga/terceira?",
-      "reason": "A pool oficial possui duas variantes distintas e não é seguro escolher uma por semelhança de nome."
-    }
-  ]
+  "pending_questions": []
 }
