@@ -505,10 +505,12 @@ function semanticSynergyMatches(profiles) {
     if (!consumerAbility) return;
     const requiredDamageClass = rule.consumer_condition?.damage_class;
     if (requiredDamageClass && !(consumerAbility.effect_type || []).includes(requiredDamageClass)) return;
-    const providers = profiles.filter((profile) => profile.character.id !== consumer.character.id);
+    const providers = profiles.filter((profile) => profile.character.id !== consumer.character.id &&
+      (!rule.provider_match.required_character_variant_id || profile.character.id === rule.provider_match.required_character_variant_id));
     const providerHits = [];
     providers.forEach((profile) => {
       profile.skills.forEach((ability) => {
+        if (rule.provider_match.required_ability_id && ability.id !== rule.provider_match.required_ability_id) return;
         const interpretation = interpretationFor(ability.id);
         reviewedEffectsFor(ability).forEach((effect) => {
           if (effect.review_status !== "manually_reviewed" || !effect.evidence || !ability.description_raw?.includes(effect.evidence)) return;
