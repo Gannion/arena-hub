@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arena Hub - Regras de Sinergia",
+  "type": "object",
+  "required": [
+    "version",
+    "methodology",
+    "rules"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "methodology": {
+      "type": "object"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "consumer_character_variant_id",
+          "consumer_ability_id",
+          "consumer_condition",
+          "provider_match",
+          "relation",
+          "evidence_level",
+          "confidence",
+          "notes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "consumer_character_variant_id": {
+            "type": "string"
+          },
+          "consumer_ability_id": {
+            "type": "string"
+          },
+          "consumer_condition": {
+            "type": "object"
+          },
+          "provider_match": {
+            "type": "object"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "evidence_level": {
+            "enum": [
+              "direct",
+              "semantic",
+              "candidate"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": true
+}
