@@ -12347,7 +12347,30 @@
       "ability_id": "uchiha-itachi-s--amaterasu-field-1",
       "character_variant_id": "uchiha-itachi-s",
       "ability_name": "Amaterasu Field",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_damage_over_time",
+          "target": "attacking_enemy",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "permanente",
+          "trigger": "inimigo usar nova habilidade em Itachi ou aliado durante 1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Mangekyou Overexertion",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, inimigos que usem nova habilidade em Itachi ou aliados recebem 5 de dano affliction permanente. Vira Mangekyou Overexertion por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-itachi-s--crow-genjutsu-2",
@@ -12355,32 +12378,133 @@
       "ability_name": "Crow Genjutsu",
       "effects": [
         {
-          "type": "cost_increase",
+          "type": "reactive_counter",
           "target": "enemy",
-          "evidence": "s>, ela será <Effects>counterada<Effects>. Se for bem-sucedido, as habilidades do inimigo counterado <Effects>custarão 1 chakra aleatório adicional até que ele use uma nova habilidade<Effects>. Esta habilidade é <Invisible>invisível<Invisible",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "alvo usar nova habilidade ofensiva"
+        },
+        {
+          "type": "cost_increase",
+          "target": "enemy_abilities",
+          "evidence": "1 chakra aleatório adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "trigger": "counter bem-sucedido",
+          "duration": "até o alvo usar nova habilidade"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Mangekyou Overexertion",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, a nova habilidade ofensiva do alvo é counterada. Se bem-sucedido, as habilidades do alvo custam 1 chakra aleatório adicional até ele usar nova habilidade. Vira Mangekyou Overexertion por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-itachi-s--mastered-mangekyou-sharingan-3",
       "character_variant_id": "uchiha-itachi-s",
       "ability_name": "Mastered Mangekyou Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_reflect",
+          "target": "inimigo aleatório diferente",
+          "evidence": "será refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira nova habilidade usada pelo alvo"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Mangekyou Overexertion",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, a primeira nova habilidade do alvo é refletida para um inimigo aleatório diferente. Ignora invulnerabilidade e vira Mangekyou Overexertion por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-itachi-s--clone-genjutsu-4",
       "character_variant_id": "uchiha-itachi-s",
       "ability_name": "Clone Genjutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Uchiha Itachi (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-itachi-s--mangekyou-overexertion-5",
       "character_variant_id": "uchiha-itachi-s",
       "ability_name": "Mangekyou Overexertion",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 damage",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "conditional_effect",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Mangekyou Overexertion disponível por Amaterasu Field",
+          "scope": "dano affliction permanente de Amaterasu Field"
+        },
+        {
+          "type": "conditional_healing",
+          "target": "self",
+          "evidence": "curado em 15 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "disponível por Crow Genjutsu"
+        },
+        {
+          "type": "conditional_effect_removal",
+          "target": "self",
+          "evidence": "habilidades",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "disponível por Mastered Mangekyou Sharingan"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano. O efeito adicional depende da habilidade que deixou Mangekyou Overexertion disponível: Amaterasu Field aplica 5 de dano affliction adicional permanente; Crow Genjutsu cura Itachi em 15; Mastered Mangekyou Sharingan remove todas as habilidades ofensivas de Itachi.",
+      "conditions": []
     },
     {
       "ability_id": "susanoo-itachi-s--susanoo-activation-1",
@@ -12613,7 +12737,53 @@
       "ability_id": "asura-path-pein-s--chakra-burst-1",
       "character_variant_id": "asura-path-pein-s",
       "ability_name": "Chakra Burst",
-      "effects": []
+      "effects": [
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "se tornar invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "reduzir dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "1 turno"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "qualquer inimigo usar nova habilidade contra Asura durante o efeito"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "substituída permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Impede um inimigo de ficar invulnerável ou reduzir dano e causa 20 de dano por 1 turno. Durante esse período, qualquer inimigo que use nova habilidade contra Asura recebe 10 de dano. A habilidade é substituída permanentemente.",
+      "conditions": []
     },
     {
       "ability_id": "asura-path-pein-s--cluster-bombs-2",
@@ -12621,32 +12791,109 @@
       "ability_name": "Cluster Bombs",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "nte<Damage> a eles. Por 1 turno, qualquer inimigo que usar uma nova <Classes>habilidade ofensiva física ou de chakra<Classes> irá <Damage>receber 10 de dano perfurante<Damage>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing",
+          "duration": "1 turno",
+          "trigger": "inimigo usar nova habilidade ofensiva física ou de chakra"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante a todos os inimigos. Por 1 turno, inimigos que usem nova habilidade ofensiva física ou de chakra recebem 10 de dano perfurante.",
+      "conditions": []
     },
     {
       "ability_id": "asura-path-pein-s--heat-seeker-3",
       "character_variant_id": "asura-path-pein-s",
       "ability_name": "Heat Seeker",
-      "effects": []
+      "effects": [
+        {
+          "type": "delayed_damage",
+          "target": "enemy",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "stacking",
+          "target": "enemy",
+          "evidence": "acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Após 3 turnos, o inimigo recebe 25 de dano perfurante. O efeito acumula.",
+      "conditions": []
     },
     {
       "ability_id": "asura-path-pein-s--rinnegan-evasion-4",
       "character_variant_id": "asura-path-pein-s",
       "ability_name": "Rinnegan Evasion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Asura Path Pein (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "asura-path-pein-s--crown-shockwave-5",
       "character_variant_id": "asura-path-pein-s",
       "ability_name": "Crown Shockwave",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "delayed_damage",
+          "target": "all_enemies",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "trigger": "próximo turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Chakra Burst",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano a todos os inimigos; no próximo turno, eles recebem 5 de dano affliction. Vira Chakra Burst.",
+      "conditions": []
     },
     {
       "ability_id": "human-path-pein-s--mind-invasion-1",
@@ -12654,16 +12901,35 @@
       "ability_name": "Mind Invasion",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Human Path causa 20 de dano perfurante a um inimigo e atordoa as habilidades ofensiva dele por 1 turno. No próximo turno, essa habilidade se torna 'Soul Steal'.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensiva dele por 1 turno",
-          "conditional": true
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades ofensivas"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Soul Steal",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "próximo turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante, atordoa as habilidades ofensivas do alvo por 1 turno e vira Soul Steal no próximo turno.",
+      "conditions": []
     },
     {
       "ability_id": "human-path-pein-s--brain-plunder-2",
@@ -12671,34 +12937,129 @@
       "ability_name": "Brain Plunder",
       "effects": [
         {
-          "type": "stun",
+          "type": "life_steal",
           "target": "enemy",
-          "evidence": "íveis dele por 3 turnos. No próximo turno, se Human usar uma nova habilidade ofensiva, esse inimigo terá suas habilidades defensivas atordoadas por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 3 turno",
-          "target_classes": "habilidade ofensiva",
-          "conditional": true
+          "evidence": "rouba 10 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "incapaz de reduzir dano ou se tornar invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "reveal",
+          "target": "enemy",
+          "evidence": "revela as habilidades invisíveis",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "conditional_stun",
+          "target": "enemy",
+          "evidence": "habilidades defensivas atordoadas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "no próximo turno Human usar nova habilidade ofensiva"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 10 de vida do inimigo, impede-o de reduzir dano ou ficar invulnerável por 1 turno e revela suas habilidades invisíveis por 3 turnos. No próximo turno, se Human usar nova habilidade ofensiva, as habilidades defensivas do alvo são atordoadas por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "human-path-pein-s--sneak-attack-3",
       "character_variant_id": "human-path-pein-s",
       "ability_name": "Sneak Attack",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "human-path-pein-s--rinnegan-awareness-4",
       "character_variant_id": "human-path-pein-s",
       "ability_name": "Rinnegan Awareness",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Human Path Pein (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "human-path-pein-s--soul-steal-5",
       "character_variant_id": "human-path-pein-s",
       "ability_name": "Soul Steal",
-      "effects": []
+      "effects": [
+        {
+          "type": "life_steal",
+          "target": "enemy",
+          "evidence": "roubando 20 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "trigger": "alvo afetado por Mind Invasion"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano aflição",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "conditional_instant_kill",
+          "target": "enemy",
+          "evidence": "5 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "vida do alvo cair para 5 ou menos"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Contra inimigo afetado por Mind Invasion, rouba 20 de vida e causa 15 de dano affliction. Se a vida do alvo cair para 5 ou menos, mata-o instantaneamente. Ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "preta-path-pein-s--energy-shield-1",
@@ -15905,14 +16266,29 @@
       "sasori-of-the-red-sand-s--satetsu-kaiho-5",
       "sasori-of-the-red-sand-s--satetsu-kesshu-6",
       "kakuzu-s--raiton-gian-2",
+      "uchiha-itachi-s--amaterasu-field-1",
+      "uchiha-itachi-s--crow-genjutsu-2",
+      "uchiha-itachi-s--mastered-mangekyou-sharingan-3",
+      "uchiha-itachi-s--clone-genjutsu-4",
+      "uchiha-itachi-s--mangekyou-overexertion-5",
       "yahiko-s--final-command-3",
       "konan-s--sword-of-paper-1",
       "female-animal-path-pein-s--animal-path-summoning-1",
+      "asura-path-pein-s--chakra-burst-1",
+      "asura-path-pein-s--cluster-bombs-2",
+      "asura-path-pein-s--heat-seeker-3",
+      "asura-path-pein-s--rinnegan-evasion-4",
+      "asura-path-pein-s--crown-shockwave-5",
+      "human-path-pein-s--mind-invasion-1",
+      "human-path-pein-s--brain-plunder-2",
+      "human-path-pein-s--sneak-attack-3",
+      "human-path-pein-s--rinnegan-awareness-4",
+      "human-path-pein-s--soul-steal-5",
       "zetsu-s--spore-technique-1",
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 285,
+    "reviewed_count": 300,
     "reviewed_at": "2026-12-03"
   }
 }
