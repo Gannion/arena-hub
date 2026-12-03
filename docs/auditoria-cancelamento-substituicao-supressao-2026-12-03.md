@@ -125,14 +125,14 @@ A suíte oficial compara os 27 registros com os efeitos revisados em `data/inter
 
 ## Próxima ação no motor
 
-Criar provedores distintos:
-- `enemy_delayed_skill_cancellation`
-- `named_effect_termination`
-- `enemy_mechanic_suppression`
-- `enemy_effect_suppression_or_reversal`
-- `enemy_healing_suppression`
-- `enemy_cooldown_suppression`
-- `enemy_defense_lock`
-- `destructible_defense_removal`
+O índice de provedores está estruturado; falta cruzar cada operação com consumidores compatíveis sem transformar utilidade genérica em sinergia inventada:
 
-Manter `ability_replacement` e `ability_unlock` em análise de sequência interna de kit, não como provedores de sinergia externa por padrão. Toda relação candidata deve conter alvo, classe, gatilho, duração e ressalva, e continuar não confirmada até revisão de par.
+- `enemy_delayed_skill_cancellation`: manter a relação de conflito apenas com gatilhos reativos cujo comportamento dependa da resolução da habilidade Delayed; preservar a restrição de classe.
+- `named_effect_termination`: cruzar Toad Oil Projectile apenas com alvos marcados por Wild Lion Mane e habilidades Action/Control.
+- `enemy_ability_replacement`: cruzar Mind Puppet Switch apenas após counterar a primeira habilidade Física/Chakra contra Fu ou aliado; avaliar o que a substituição de todas as habilidades do atacante impede/habilita.
+- `enemy_effect_suppression_or_reversal`: distinguir supressão de efeitos não-danosos, bloqueio de efeitos benéficos e inversão de dano/cura; não tratar como cancelamento da habilidade.
+- `enemy_healing_suppression`: separar bloqueio de cura, stun de habilidades de cura e campos globais que também atingem aliados.
+- `enemy_cooldown_suppression`: distinguir aumento, congelamento/paralisação, atraso de habilidade e penalidade apenas sobre a habilidade counterada.
+- `enemy_defense_lock` e `destructible_defense_suppression`: manter separados de remoção de defesa destrutível e de cancelamento de habilidade.
+
+Manter `ability_replacement` e `ability_unlock` internos ao kit, salvo o caso explícito de Mind Puppet Switch. Toda relação candidata deve conter alvo, classe, gatilho, duração e ressalva, e continuar não confirmada até revisão de par.
