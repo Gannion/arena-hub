@@ -16453,16 +16453,26 @@
       "ability_name": "Jiongu: Deadly Embrace",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "e suas linhas negras para enforcar um inimigo, causando <Damage>25 de dano<Damage> a ele e <Effects>atordoando<Effects> as <Classes>habilidades physical e mental<Classes> dele por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades physical e mental<Classes> dele por 1 turno",
-          "conditional": false
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades Physical e Mental"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e atordoa habilidades Physical e Mental por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kakuzu-s--heart-manifestation-assault-2",
@@ -16470,34 +16480,125 @@
       "ability_name": "Heart Manifestation Assault",
       "effects": [
         {
+          "type": "resource_consumption",
+          "target": "self",
+          "evidence": "sacrifica",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "coração Jiongu"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "60 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 60
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "ca<Effects> um de seus corações Jiongu, causando <Damage>60 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> as habilidades <Classes>physical e chakra dele<Classes> por 1 turno. Essa habilidade só po",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>physical e chakra dele<Classes> por 1 turno",
-          "conditional": false
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades Physical e Chakra"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self",
+          "evidence": "tiver algum Coração Jiongu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_resource": "coração Jiongu"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Sacrifica um coração Jiongu para causar 60 de dano e atordoar habilidades Physical e Chakra por 1 turno. Requer ao menos um coração.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kakuzu-s--heart-extraction-3",
       "character_variant_id": "edo-tensei-kakuzu-s",
       "ability_name": "Heart Extraction",
-      "effects": []
+      "effects": [
+        {
+          "type": "life_steal",
+          "target": "enemy",
+          "evidence": "15 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        },
+        {
+          "type": "damage_reduction_removal",
+          "target": "enemy",
+          "evidence": "efeito de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "qualquer efeito de redução de dano do alvo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 15 de vida do inimigo e remove qualquer efeito de redução de dano que ele tenha.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kakuzu-s--jiongu-thread-evasion-4",
       "character_variant_id": "edo-tensei-kakuzu-s",
       "ability_name": "Jiongu: Thread Evasion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Kakuzu invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kakuzu-s--passive-jiongu-heart-collection-5",
       "character_variant_id": "edo-tensei-kakuzu-s",
       "ability_name": "Passive: Jiongu Heart Collection",
-      "effects": []
+      "effects": [
+        {
+          "type": "resource_gain",
+          "target": "self",
+          "evidence": "4 corações adicionais",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 4,
+          "resource": "corações Jiongu",
+          "trigger": "início da partida"
+        },
+        {
+          "type": "death_prevention",
+          "target": "self",
+          "evidence": "sua vida é setada em 15",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "vida de Kakuzu chegar a 0",
+          "max_uses": 4
+        },
+        {
+          "type": "stack_tracking",
+          "target": "self",
+          "evidence": "stacks dessa habilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "quantidade de corações perdidos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Começa a partida com 4 corações adicionais. Sempre que a vida de Kakuzu chega a 0, é definida para 15; pode acontecer até 4 vezes, uma por coração. Os stacks representam corações perdidos.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-nagato-s--human-path-1",
@@ -16553,25 +16654,129 @@
       "ability_id": "edo-tensei-itachi-s--phoenix-flower-shuriken-1",
       "character_variant_id": "edo-tensei-itachi-s",
       "ability_name": "Phoenix Flower Shuriken",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "reactive_effect_application",
+          "target": "attacking_enemy",
+          "evidence": "será reaplicada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Phoenix Flower Shuriken",
+          "duration": "1 turno",
+          "trigger": "inimigo usar nova habilidade ofensiva"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos. Por 1 turno, se usarem nova habilidade ofensiva, Phoenix Flower Shuriken é reaplicada neles.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-itachi-s--demonic-illusion-mirage-crow-2",
       "character_variant_id": "edo-tensei-itachi-s",
       "ability_name": "Demonic Illusion: Mirage Crow",
-      "effects": []
+      "effects": [
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "não poderá reduzir dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "nem se tornar invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "15 de dano a cada turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "2 turnos"
+        },
+        {
+          "type": "target_specific_invulnerability",
+          "target": "self",
+          "evidence": "invulnerável às habilidades desse inimigo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, o alvo não pode reduzir dano nem ficar invulnerável e recebe 15 de dano por turno. Durante esse tempo, Itachi fica invulnerável às habilidades desse inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-itachi-s--passive-edo-tensei-sharingan-3",
       "character_variant_id": "edo-tensei-itachi-s",
       "ability_name": "Passive: Edo Tensei Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "ability_rotation",
+          "target": "self_abilities",
+          "evidence": "alternar aleatoriamente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_abilities": [
+            "Izanami",
+            "Itachi Mangekyou Sharingan",
+            "Itachi Kotoamatsukami"
+          ],
+          "trigger": "a cada turno"
+        },
+        {
+          "type": "use_limit",
+          "target": "self_abilities",
+          "evidence": "só pode ser usada uma vez por jogo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 1
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "invisível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "A cada turno, alterna aleatoriamente entre Izanami, Itachi Mangekyou Sharingan e Itachi Kotoamatsukami. Cada uma só pode ser usada uma vez por partida; passiva invisível.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-itachi-s--itachi-block-4",
       "character_variant_id": "edo-tensei-itachi-s",
       "ability_name": "Itachi Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Edo Tensei Itachi (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-itachi-s--edo-tensei-mangekyou-sharingan-5",
@@ -16579,40 +16784,235 @@
       "ability_name": "Edo Tensei Mangekyou Sharingan",
       "effects": [
         {
-          "type": "stun",
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "só pode ser usada uma vez",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 1
+        },
+        {
+          "type": "effect_application",
           "target": "enemy",
-          "evidence": "ausa 20 de dano affliction instantaneamente, e 5 de dano affliction permanentemente.<br> Tsukuyomi: Atordoa completamente as habilidades do inimigo por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades do inimigo por 1 turno",
-          "conditional": false
+          "evidence": "Amaterasu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Amaterasu"
+        },
+        {
+          "type": "effect_application",
+          "target": "enemy",
+          "evidence": "Tsukuyomi",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Tsukuyomi"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano affliction instantaneamente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "5 de dano affliction permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "permanente"
+        },
+        {
+          "type": "full_stun",
+          "target": "enemy",
+          "evidence": "completamente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "affected_ability": "Tsukuyomi"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self_ability",
+          "evidence": "termina quando Itachi morrer",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Itachi"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Uma única vez, aplica Amaterasu e Tsukuyomi ao mesmo inimigo. A habilidade termina quando Itachi morre. Amaterasu causa 20 de dano affliction imediato e 5 permanente; Tsukuyomi atordoa completamente as habilidades por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-itachi-s--edo-tensei-kotoamatsukami-6",
       "character_variant_id": "edo-tensei-itachi-s",
       "ability_name": "Edo Tensei Kotoamatsukami",
-      "effects": []
+      "effects": [
+        {
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "só pode ser usada uma vez",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 1
+        },
+        {
+          "type": "ally_mark",
+          "target": "self_or_ally",
+          "evidence": "alvejar Itachi ou um aliado permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "permanente"
+        },
+        {
+          "type": "conditional_healing",
+          "target": "marked_ally",
+          "evidence": "curar instantaneamente para 40 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 40,
+          "trigger": "vida do alvo marcado cair para 5 ou menos"
+        },
+        {
+          "type": "healing_over_time",
+          "target": "marked_ally",
+          "evidence": "curará 5 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "3 turnos seguintes"
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "invisível até ser ativada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Uma vez, marca Itachi ou um aliado permanentemente. Quando a vida do alvo marcado cair para 5 ou menos, cura instantaneamente para 40 e depois cura 5 por turno nos 3 turnos seguintes. Invisível até ativar.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-itachi-s--izanami-7",
       "character_variant_id": "edo-tensei-itachi-s",
       "ability_name": "Izanami",
-      "effects": []
+      "effects": [
+        {
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "só pode ser usada uma vez",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 1
+        },
+        {
+          "type": "enemy_mark",
+          "target": "enemy",
+          "evidence": "alvejar um inimigo permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "permanente"
+        },
+        {
+          "type": "reactive_counter",
+          "target": "enemy",
+          "evidence": "será counterado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "alvo usar nova habilidade"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self_ability",
+          "evidence": "essa habilidade irá terminar",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "nova habilidade do alvo counterada"
+        },
+        {
+          "type": "cooldown_increase",
+          "target": "countered_ability",
+          "evidence": "cooldown atual aumentado em 3",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 3,
+          "trigger": "counter bem-sucedido"
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "invisível até ser ativada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Uma vez, marca um inimigo permanentemente. Na próxima vez que usar nova habilidade, ela é counterada e Izanami termina. Se bem-sucedido, o cooldown atual da habilidade counterada aumenta em 3.",
+      "conditions": []
     },
     {
       "ability_id": "et-susanoo-itachi-s--skeletal-blade-1",
       "character_variant_id": "et-susanoo-itachi-s",
       "ability_name": "Skeletal Blade",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "permanent_damage_amplification",
+          "target": "enemy",
+          "evidence": "receber 5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente",
+          "scope": "habilidades ofensivas"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e faz o alvo receber permanentemente 5 de dano adicional de habilidades ofensivas.",
+      "conditions": []
     },
     {
       "ability_id": "et-susanoo-itachi-s--interrupting-slice-2",
       "character_variant_id": "et-susanoo-itachi-s",
       "ability_name": "Interrupting Slice",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "permanent_damage_reduction",
+          "target": "enemy",
+          "evidence": "causar 5 a menos de dano não-affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante e faz o alvo causar permanentemente 5 a menos de dano não-affliction.",
+      "conditions": []
     },
     {
       "ability_id": "et-susanoo-itachi-s--totsuka-blade-sealing-3",
@@ -16620,36 +17020,126 @@
       "ability_name": "Totsuka Blade Sealing",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ano affliction<Damage> a ele, <Effects>removendo 1 chakra Bloodline ou Genjutsu<Effects> e <Effects>atordoando<Effects> suas <Classes>habilidades ofensivas<Classes> por 1 turno. Esta habilidade <Classes>não pod",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas<Classes> por 1 turno",
-          "conditional": false
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "damage_type": "affliction"
         },
         {
-          "type": "chakra_disruption",
+          "type": "chakra_removal",
           "target": "enemy",
-          "evidence": "ria lâmina de seu Susanoo, <Damage>causando 35 de dano affliction<Damage> a ele, <Effects>removendo 1 chakra Bloodline ou Genjutsu<Effects> e <Effects>atordoando<Effects> suas <C",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "removendo 1 chakra Bloodline ou Genjutsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Bloodline ou Genjutsu"
+        },
+        {
+          "type": "stun",
+          "target": "enemy",
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades ofensivas"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano affliction, remove 1 chakra Bloodline ou Genjutsu e atordoa habilidades ofensivas por 1 turno. Não pode ser counterada nem refletida.",
+      "conditions": []
     },
     {
       "ability_id": "et-susanoo-itachi-s--edo-tensei-susanoo-4",
       "character_variant_id": "et-susanoo-itachi-s",
       "ability_name": "Edo Tensei Susanoo",
-      "effects": []
+      "effects": [
+        {
+          "type": "trigger",
+          "target": "self",
+          "evidence": "35 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "threshold": 35,
+          "trigger": "vida de Itachi cair para 35 ou menos durante a janela"
+        },
+        {
+          "type": "transformation",
+          "target": "self",
+          "evidence": "evoluir para o próximo estágio",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "condição de vida atingida"
+        },
+        {
+          "type": "ability_improvement",
+          "target": "self_abilities",
+          "evidence": "aprimorando suas habilidades",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos seguintes"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Yasaka Magatama",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "life_steal_conversion",
+          "target": "self_abilities",
+          "evidence": "roubar vida em vez disso",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "durante o estágio evoluído"
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "invisível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, se a vida de Itachi cair para 35 ou menos, o Susanoo evolui e aprimora habilidades pelos 3 turnos seguintes. A habilidade vira Yasaka Magatama e as habilidades de Itachi passam a roubar vida. Invisível.",
+      "conditions": []
     },
     {
       "ability_id": "et-susanoo-itachi-s--yasaka-magatama-5",
       "character_variant_id": "et-susanoo-itachi-s",
       "ability_name": "Yasaka Magatama",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "40 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 40,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante a todos os inimigos e não pode ser counterada.",
+      "conditions": []
     },
     {
       "ability_id": "et-sandaime-raikage-s--four-finger-nukite-1",
@@ -17938,9 +18428,26 @@
       "edo-tensei-hanzo-s--salamander-swallow-2",
       "edo-tensei-hanzo-s--venom-sac-3",
       "edo-tensei-hanzo-s--ibuse-guard-4",
-      "edo-tensei-hanzo-s--passive-contaminated-battlefield-5"
+      "edo-tensei-hanzo-s--passive-contaminated-battlefield-5",
+      "edo-tensei-kakuzu-s--jiongu-deadly-embrace-1",
+      "edo-tensei-kakuzu-s--heart-manifestation-assault-2",
+      "edo-tensei-kakuzu-s--heart-extraction-3",
+      "edo-tensei-kakuzu-s--jiongu-thread-evasion-4",
+      "edo-tensei-kakuzu-s--passive-jiongu-heart-collection-5",
+      "edo-tensei-itachi-s--phoenix-flower-shuriken-1",
+      "edo-tensei-itachi-s--demonic-illusion-mirage-crow-2",
+      "edo-tensei-itachi-s--passive-edo-tensei-sharingan-3",
+      "edo-tensei-itachi-s--itachi-block-4",
+      "edo-tensei-itachi-s--edo-tensei-mangekyou-sharingan-5",
+      "edo-tensei-itachi-s--edo-tensei-kotoamatsukami-6",
+      "edo-tensei-itachi-s--izanami-7",
+      "et-susanoo-itachi-s--skeletal-blade-1",
+      "et-susanoo-itachi-s--interrupting-slice-2",
+      "et-susanoo-itachi-s--totsuka-blade-sealing-3",
+      "et-susanoo-itachi-s--edo-tensei-susanoo-4",
+      "et-susanoo-itachi-s--yasaka-magatama-5"
     ],
-    "reviewed_count": 364,
+    "reviewed_count": 381,
     "reviewed_at": "2026-12-03"
   }
 }
