@@ -131,6 +131,26 @@ const delayedSkillCancellationProviderIds = new Set([
   "sennin-kabuto-s--inorganic-reanimation-2",
   "sennin-kabuto-s--sage-art-mystical-palm-5"
 ]);
+const stunPayoffConsumerIds = new Set([
+  "hatake-kakashi-s--finishing-raikiri-5",
+  "konan-s--sword-of-paper-1"
+]);
+const fullStunProviderIds = new Set([
+  "yamanaka-ino--change-of-heart-2",
+  "tsuchi-kin--needle-and-bell-trap-2",
+  "shiore-orochimaru--giant-snake-bind-2",
+  "kimimaro--dance-of-the-clematis-2",
+  "tsurugi-misumi--tighten-joints-3",
+  "orochimaru--constrict-and-bite-5",
+  "sandaime-hokage--dead-demon-consuming-seal-2",
+  "cursed-seal-sasuke--dark-void-5",
+  "uchiha-itachi--tsukuyomi-3",
+  "yamanaka-ino-s--mind-body-switch-1",
+  "edo-tensei-kuriarare-s--wire-crucifixion-3",
+  "edo-tensei-itachi-s--edo-tensei-mangekyou-sharingan-5",
+  "edo-tensei-fuu-s--scale-powder-blinding-attack-3",
+  "sennin-kabuto-s--sage-art-mystical-palm-5"
+]);
 
 for (const consumer of abilities) {
   if (consumer.status !== "confirmed") continue;
@@ -153,8 +173,7 @@ for (const consumer of abilities) {
     const mixedSelfCost = target === "mixed" && /(?:também|also).{0,45}(?:recebe|sofre|receberá|sofrerá|takes|receives)/i.test(e.evidence || "");
     return (/self|ally|aliad/i.test(target) || mixedSelfCost) && (explicitSelfCost || directSelfDamage);
   });
-  const needsStun = targetStatusNeed.some((e) => /stun|atordo/i.test([e.trigger,e.evidence].join(" "))) ||
-    /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}atordoado|(?:if|when|while).{0,70}(?:enemy|target).{0,45}stunned/i.test(description);
+  const needsStun = stunPayoffConsumerIds.has(consumer.id);
   const needsMark = targetStatusNeed.some((e) => /mark|marcad/i.test([e.trigger,e.evidence].join(" "))) ||
     /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,70}(?:enemy|target).{0,45}marked/i.test(description);
   const needsDamageAmp = damageNeed.length > 0;
@@ -179,11 +198,11 @@ for (const consumer of abilities) {
   for (const provider of abilities) {
     if (provider.status !== "confirmed" || provider.character_variant_id === consumer.character_variant_id) continue;
     for (const pe of reviewed(provider.id)) {
-      if (needsStun && typeIs(pe, /stun|full_stun|conditional_full_stun/) && isEnemy(pe)) {
-        const cevidence = targetStatusNeed.find((e) => /stun|atordo/i.test([e.trigger,e.evidence].join(" ")))?.evidence || consumer.description_raw;
+      if (needsStun && fullStunProviderIds.has(provider.id) && isEnemy(pe)) {
+        const cevidence = consumer.description_raw;
         add(consumer, provider, "setup_payoff_stun", { evidence: cevidence }, pe,
           "A habilidade consumidora apresenta condição/benefício ligado a alvo atordoado e a provedora aplica atordoamento a inimigo.",
-          ["Confirmar se o stun afeta a classe de habilidade que a consumidora exige.", "Confirmar mesmo alvo e duração; enemy_abilities não equivale a incapacitação total do personagem."]);
+          ["Somente provedores de atordoamento do personagem inteiro entram; stun de habilidades Physical/Chakra/Mental não satisfaz a condição de inimigo atordoado.", "Confirmar mesmo inimigo, duração ativa e ordem de resolução.", "Finishing Raikiri também possui sequência interna com Lightning Beast Fang; este par cobre apenas o ramo de alvo já atordoado."]);
       }
       if (needsMark && typeIs(pe, /mark|enemy_mark|conditional_target_mark/) && isEnemy(pe)) {
         add(consumer, provider, "setup_payoff_mark", { evidence: consumer.description_raw }, pe,
