@@ -10,3 +10,15 @@
 .mission-requirements ul{padding-left:18px}
 .mission-requirements li+li{margin-top:4px}
 @media(max-width:600px){.mission-tabs{flex-direction:column}.mission-tab{justify-content:space-between}}
+
+/* Minha coleção: seleção pessoal e backup local */
+.collection-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 16px;padding:14px;background:var(--surface);border:1px solid var(--line);border-radius:13px}
+.collection-stats{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.collection-stats strong{color:var(--gold);font-size:15px}
+.collection-actions{display:flex;gap:8px;flex-wrap:wrap}
+.action-button,.collection-toggle,.collection-inline{border:1px solid var(--line);border-radius:9px;background:var(--surface2);color:var(--text);padding:9px 11px;font-size:12px;font-weight:700;cursor:pointer}
+.action-button:hover,.collection-toggle:hover,.collection-inline:hover{border-color:var(--purple)}
+.collection-toggle.is-unlocked,.collection-inline.is-unlocked{border-color:#356b54;color:var(--green)}
+.collection-toggle{margin-top:12px;width:100%}
+.collection-inline{margin:8px 0 0 10px;padding:5px 8px;font-size:11px}
+@media(max-width:600px){.collection-toolbar{align-items:flex-start;flex-direction:column}.collection-actions{width:100%}.action-button{flex:1}}
