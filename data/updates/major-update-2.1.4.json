@@ -1,0 +1,112 @@
+{
+  "version": "2.1.4",
+  "published_at": "2026-12-02T18:00:00",
+  "source": "https://www.naruto-arena.site/balance-changes/major-update-214",
+  "source_news": "https://www.naruto-arena.site/news/major-update-214",
+  "status": "official_changes_transcribed",
+  "note": "Overrides oficiais de balanceamento. Não substituir a descrição histórica de origem; consumidores devem aplicar estes overrides para obter o estado efetivo da versão 2.1.4.",
+  "boosts": [
+    {
+      "character_variant_id": "sarutobi-konohamaru-s",
+      "ability_id": "sarutobi-konohamaru-s--ash-pile-diversion-2",
+      "ability_name": "Ash Pile Diversion",
+      "duration_turns": 3,
+      "previous_duration_turns": 2
+    },
+    {
+      "character_variant_id": "yamashiro-aoba-s",
+      "ability_id": "yamashiro-aoba-s--crow-assault-1",
+      "ability_name": "Crow Assault",
+      "damage": 10,
+      "previous_damage": 5,
+      "duration_turns": 3,
+      "previous_duration_turns": 4,
+      "cooldown": 1,
+      "previous_cooldown": 0
+    },
+    {
+      "character_variant_id": "chojuro-s",
+      "ability_id": "chojuro-s--hiramekarei-kenjutsu-3",
+      "ability_name": "Hiramekarei Kenjutsu",
+      "target_scope": "any_ally_on_chojuro_team",
+      "previous_target_scope": "self_only"
+    },
+    {
+      "character_variant_id": "hozuki-suigetsu-s",
+      "ability_id": "hozuki-suigetsu-s--rehydration-3",
+      "ability_name": "Rehydration",
+      "conditional_class": "Instant",
+      "condition": "used_after:Hydro Taijutsu"
+    }
+  ],
+  "tweaks": [
+    {
+      "character_variant_id": "dodai-s",
+      "ability_id": "dodai-s--rubber-wall-1",
+      "ability_name": "Rubber Wall",
+      "damage_reduction_type": "normal",
+      "previous_damage_reduction_type": "unpierceable"
+    },
+    {
+      "character_variant_id": "dodai-s",
+      "ability_id": "dodai-s--communication-telepathy-2",
+      "ability_name": "Communication Telepathy",
+      "cooldown": 0,
+      "previous_cooldown": 1
+    }
+  ],
+  "nerfs": [
+    {
+      "character_variant_id": "uchiha-madara",
+      "ability_id": "uchiha-madara--great-fire-annihilation-2",
+      "ability_name": "Great Fire Annihilation",
+      "class": "Instant",
+      "previous_class": "Action"
+    },
+    {
+      "character_variant_id": "edo-tensei-kakuzu-s",
+      "ability_id": null,
+      "ability_name": "Passive: Jiongu Heart Collection",
+      "heart_health": 10,
+      "previous_heart_health": 15,
+      "record_status": "ability_record_id_to_resolve"
+    }
+  ],
+  "new_characters": [
+    "Edo Tensei Madara (S)",
+    "ET Susanoo Madara (S)",
+    "Edo Tensei Utakata (S)",
+    "Edo Tensei Han (S)",
+    "Edo Tensei Hizashi (S)",
+    "Shinobi Alliance Ay (S)",
+    "Shinobi Alliance Ohnoki (S)",
+    "Mitarashi Anko (S)"
+  ],
+  "skins": [
+    {
+      "name": "Road to Ninja Kiba",
+      "variant": "Inuzuka Kiba (S)"
+    },
+    {
+      "name": "Road to Ninja Hinata",
+      "variant": "Hyuuga Hinata (S)"
+    },
+    {
+      "name": "Road to Ninja Ino",
+      "variant": "Yamanaka Ino (S)"
+    },
+    {
+      "name": "Road to Ninja Sasuke",
+      "variant": "Uchiha Sasuke (S)"
+    },
+    {
+      "name": "Road to Ninja Tsunade",
+      "variant": "Tsunade (S)"
+    }
+  ],
+  "special_mission": {
+    "character": "Edo Tensei Madara (S)",
+    "skin": "exclusive skin",
+    "note": "Missão separada e descrita como mais difícil que o usual; requisitos ainda não transcritos."
+  }
+}
