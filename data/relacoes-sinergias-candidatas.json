@@ -5978,6 +5978,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -6007,6 +6008,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -6036,6 +6038,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -6065,6 +6068,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -6683,6 +6687,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -6794,6 +6799,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -6905,6 +6911,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -6934,6 +6941,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -9322,6 +9330,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -10574,6 +10583,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -12105,6 +12115,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -12134,6 +12145,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -12163,6 +12175,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Summoning: Ninja Dogs amplifica apenas o componente Chakra, não o componente Affliction.",
         "O stun afeta habilidades não-Mental, mas a amplificação de dano é exclusivamente para habilidades Chakra."
       ]
     },
@@ -14665,6 +14678,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -14694,6 +14708,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -14723,6 +14738,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Summoning: Ninja Dogs amplifica apenas o componente Chakra, não o componente Affliction.",
         "O stun afeta habilidades não-Mental, mas a amplificação de dano é exclusivamente para habilidades Chakra."
       ]
     },
@@ -15657,6 +15673,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -15686,6 +15703,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -16333,6 +16351,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -17376,6 +17395,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -17823,6 +17843,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -17881,6 +17902,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -18483,6 +18505,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -18541,6 +18564,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -21493,6 +21517,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -21522,6 +21547,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -23828,6 +23854,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -24362,6 +24389,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -25048,6 +25076,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -27550,6 +27579,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -27579,6 +27609,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Summoning: Ninja Dogs amplifica apenas o componente Chakra, não o componente Affliction.",
         "O stun afeta habilidades não-Mental, mas a amplificação de dano é exclusivamente para habilidades Chakra."
       ]
     },
@@ -28641,6 +28672,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -28670,6 +28702,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -31940,6 +31973,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -32339,6 +32373,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -38053,6 +38088,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -38164,6 +38200,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -43630,6 +43667,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -46836,6 +46874,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -49013,6 +49052,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -50225,6 +50265,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -50336,6 +50377,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -52494,6 +52536,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -52719,6 +52762,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
         "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
@@ -53955,6 +53999,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -54824,6 +54869,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -56422,6 +56468,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -56818,6 +56865,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
@@ -59228,6 +59276,7 @@
       "caveats": [
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
+        "A consumidora também possui classe Affliction; Unnerving Bells amplifica apenas o componente Melee, não o componente Affliction.",
         "Unnerving Bells só ativa o bônus se for usada um turno após Illusion Bell Needles; a vulnerabilidade Melee resultante é permanente."
       ]
     },
