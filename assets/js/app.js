@@ -8,6 +8,8 @@ let synergyRules = [];
 let abilitySignalRecords = [];
 let abilityInterpretations = [];
 let balanceUpdate = null;
+let synergyGraphCandidates = [];
+let synergyGraphSummary = null;
 let balanceOverridesByAbilityId = new Map();
 let abilitiesByCharacterId = new Map();
 let abilitiesById = new Map();
@@ -32,7 +34,7 @@ async function loadData() {
   status.textContent = "Carregando base de dados…";
 
   try {
-    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4"];
+    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4", "relacoes-sinergias-candidatas"];
     const responses = await Promise.all(files.map((name) => fetch("./data/" + name + ".json")));
     const failed = responses.find((response) => !response.ok);
     if (failed) throw new Error("Falha ao carregar um dos arquivos de dados.");
@@ -46,6 +48,8 @@ async function loadData() {
     abilitySignalRecords = Array.isArray(datasets[5].records) ? datasets[5].records : [];
     abilityInterpretations = Array.isArray(datasets[6].records) ? datasets[6].records : [];
     balanceUpdate = datasets[7] || null;
+    synergyGraphCandidates = Array.isArray(datasets[8]?.candidates) ? datasets[8].candidates : [];
+    synergyGraphSummary = datasets[8]?.summary || null;
     balanceOverridesByAbilityId = new Map();
     if (balanceUpdate) {
       ["boosts", "tweaks", "nerfs"].forEach((group) => (balanceUpdate[group] || []).forEach((item) => {
@@ -898,6 +902,50 @@ function pairResourceConflicts(profiles) {
   return conflicts;
 }
 
+const graphRelationLabels = {
+  defense_window_followup: "Janela de disrupção defensiva",
+  cleanse_support: "Limpeza de efeitos",
+  immunity_support: "Suporte de imunidade",
+  counter_reflection_payoff: "Payoff de counter/reflexão",
+  cooldown_support: "Suporte de cooldown",
+  enemy_skill_interference: "Interferência em habilidade inimiga",
+  setup_payoff_stun: "Preparação por stun",
+  setup_payoff_mark: "Preparação por marca",
+  damage_amplification: "Amplificação de dano",
+  protection_window: "Janela de proteção",
+  resource_support: "Suporte de recurso"
+};
+
+function graphCandidatesForPair(profiles) {
+  const ids = new Set(profiles.map((profile) => profile.character.id));
+  return synergyGraphCandidates.filter((item) =>
+    ids.has(item.consumer_character_variant_id) && ids.has(item.provider_character_variant_id));
+}
+
+function graphCandidateEvidenceMarkup(items) {
+  if (!items.length) return '<p class="meta">Nenhum candidato global do grafo encontrado para esta dupla. Isso não prova incompatibilidade.</p>';
+  const visible = items.slice(0, 8);
+  return '<details class="graph-candidate-details"><summary>Ver evidências do grafo (' + items.length + ')</summary><ul>' +
+    visible.map((item) => {
+      const consumer = abilitiesById.get(item.consumer_ability_id);
+      const provider = abilitiesById.get(item.provider_ability_id);
+      const consumerCharacter = characters.find((character) => character.id === item.consumer_character_variant_id);
+      const providerCharacter = characters.find((character) => character.id === item.provider_character_variant_id);
+      return '<li><b>' + escapeHtml(graphRelationLabels[item.relation] || item.relation) + ':</b> ' +
+        escapeHtml(consumerCharacter?.variant_name || consumerCharacter?.base_name || item.consumer_character_variant_id) +
+        ' — ' + escapeHtml(consumer?.name || item.consumer_ability_id) + ' ← ' +
+        escapeHtml(providerCharacter?.variant_name || providerCharacter?.base_name || item.provider_character_variant_id) +
+        ' — ' + escapeHtml(provider?.name || item.provider_ability_id) +
+        '<p class="meta">Consumidora: ' + escapeHtml(item.consumer_evidence || "Evidência não disponível") +
+        '</p><p class="meta">Provedora: ' + escapeHtml(item.provider_evidence || "Evidência não disponível") +
+        '</p><p class="meta">' + escapeHtml(item.reason || "") + '</p>' +
+        (item.caveats?.length ? '<p class="meta">Ressalvas: ' + escapeHtml(item.caveats.join("; ")) + '</p>' : '') +
+        '</li>';
+    }).join("") + '</ul>' +
+    (items.length > visible.length ? '<p class="meta">Exibindo ' + visible.length + ' de ' + items.length + ' candidatos desta dupla.</p>' : '') +
+    '</details>';
+}
+
 function pairAnalysisMarkup(profiles) {
   const pairs = [];
   for (let i = 0; i < profiles.length; i += 1) {
@@ -906,6 +954,7 @@ function pairAnalysisMarkup(profiles) {
       const reviewed = semanticSynergyMatches(pair).filter((match) => match.providerHits.length);
       const reviewedCount = reviewed.reduce((total, match) => total + match.providerHits.length, 0);
       const candidates = candidateInteractionMatches(pair);
+      const graphCandidates = graphCandidatesForPair(pair);
       const roles = teamCoverage(pair).filter((role) => role.count > 0);
       const references = explicitCrossCharacterReferences(pair);
       const resourceConflicts = pairResourceConflicts(pair);
@@ -916,6 +965,7 @@ function pairAnalysisMarkup(profiles) {
         reviewedCount,
         reviewedRuleCount: reviewed.length,
         candidates,
+        graphCandidates,
         roles,
         references,
         resourceConflicts
@@ -927,6 +977,8 @@ function pairAnalysisMarkup(profiles) {
       pair.reviewedCount + ' · Relações candidatas: ' + pair.candidates.length + ' · Funções cobertas: ' +
       (pair.roles.length ? pair.roles.map((role) => escapeHtml(role.label) + ' (' + role.count + '/2)').join(", ") : "nenhuma identificada") + '</p>' +
       (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
+      '<p class="meta">Grafo semântico ' + escapeHtml(synergyGraphSummary?.balance_version || balanceUpdate?.version || "sem versão") + ': ' + pair.graphCandidates.length + ' candidato(s) pendentes de revisão.</p>' +
+      graphCandidateEvidenceMarkup(pair.graphCandidates) +
       (pair.references.length ? '<ul>' + pair.references.map((reference) => '<li>' +
         (reference.isTermination ? '<b>Possível encerramento/interferência:</b> ' : '<b>Menção nominal:</b> ') +
         escapeHtml(reference.sourceCharacter) + ' — ' + escapeHtml(reference.sourceAbility.name) +
