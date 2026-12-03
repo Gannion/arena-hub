@@ -42,7 +42,7 @@ const allyTargets = new Set(["ally", "self_or_ally", "self_and_allies", "all_all
 const enemyOnlyTargets = new Set(["enemy", "all_enemies", "all_other_enemies", "primary_enemy", "attacking_enemy", "countered_enemy", "enemy_countered", "random_enemy"]);
 const hasDamage = (ability) => {
   const hasDamageClass = (ability.effect_type || []).some((value) => /physical|chakra|mental|melee|affliction/i.test(value));
-  const hasDirectDamageTag = /<Damage>[\\s\\S]*?<Damage>/i.test(ability.description_raw || "");
+  const hasDirectDamageTag = /<Damage>[\s\S]*?<Damage>/i.test(ability.description_raw || "");
   const hasReviewedDirectDamage = reviewed(ability.id).some((effect) => {
     const type = norm(effect.type);
     const directDamage = /(?:^|_)(?:damage|piercing_damage|affliction_damage|reactive_damage|damage_over_time|damage_stun|stun_and_damage)(?:_|$)/.test(type);
