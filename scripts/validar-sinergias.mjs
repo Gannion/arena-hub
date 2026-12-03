@@ -44,6 +44,16 @@ for (const rule of synergies.rules || []) {
   }
   if (!["low", "medium", "high"].includes(rule.confidence)) errors.push(`Confiança inválida: ${rule.id}`);
   if (!providerKinds.has(rule.provider_match?.kind)) errors.push(`Tipo de provedor não suportado: ${rule.id}`);
+  if (rule.provider_match?.required_character_variant_id && !characterById.has(rule.provider_match.required_character_variant_id)) {
+    errors.push(`Variante provedora inexistente: ${rule.id}`);
+  }
+  if (rule.provider_match?.required_ability_id) {
+    const providerAbility = abilityById.get(rule.provider_match.required_ability_id);
+    if (!providerAbility) errors.push(`Habilidade provedora inexistente: ${rule.id}`);
+    else if (rule.provider_match.required_character_variant_id && providerAbility.character_variant_id !== rule.provider_match.required_character_variant_id) {
+      errors.push(`Habilidade provedora não pertence à variante definida: ${rule.id}`);
+    }
+  }
   if (!rule.consumer_condition?.description || !rule.provider_match?.description || !rule.notes) {
     errors.push(`Regra sem condição, provedor ou ressalva explicável: ${rule.id}`);
   }
