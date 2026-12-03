@@ -199,8 +199,10 @@ for (const consumer of abilities) {
           /affliction|aflição/i.test(providerText)) ||
         (needsStunImmunity && /stun_immunity|harmful_effect_immunity|effect_immunity/.test(providerImmunityType)) ||
         (needsStatusAfflictionImmunity && /affliction_immunity|harmful_effect_immunity|effect_immunity/.test(providerImmunityType));
+      const immunityClause = String(pe.evidence || "").split(/[.;]/)
+        .find((clause) => /imun|immune|ignorar dano|ignore damage/i.test(clause)) || String(pe.evidence || "");
       const immunityRecipientExplicit = /self_and_allies|self and allies|self_or_ally|selected_ally|ally_or_team|all_allies|team/i.test(norm(pe.target)) ||
-        /aliad|ally|equipe|team/i.test(providerText);
+        /aliad|ally|equipe|team/i.test(immunityClause);
       if ((consumerSelfStatus.length || consumerSelfDamageRisk.length) && compatibleImmunity &&
           isExplicitAlly(pe) && immunityRecipientExplicit) {
         const risk = consumerSelfStatus[0] || consumerSelfDamageRisk[0];
