@@ -3895,22 +3895,19 @@
       "ability_name": "Mystical Palm Technique",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "e<Damage> a ele. Por 1 turno, as <Classes>habilidades ofensivas<Classes> desse inimigo irão <Defense>custar 1 chakra aleatório adicional<Defense>, e ele irá <Improvements>receber 10 de dano adicional<Improvements> de <Classes>habilidades melee<Classes>. Ess",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
-        },
-        {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "perfurante<Damage> a ele. Por 1 turno, as <Classes>habilidades ofensivas<Classes> desse inimigo irão <Defense>custar 1 chakra aleatório adicional<Defense>, e ele irá <Improvements>receber 10 de dano adicional<Improvements> de <Classes>habil",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "piercing_damage_enemy_cost_increase_and_melee_vulnerability",
+          "target": "as specified in official description",
+          "evidence": "Kabuto corta um inimigo através de sua carne como um bisturi, <Damage>causando 20 de dano perfurante<Damage> a ele. Por 1 turno, as <Classes>habilidades ofensivas<Classes> desse inimigo irão <Defense>custar 1 chakra aleatório adicional<Defense>, e ele irá <Improvements>receber 10 de dano adicional<Improvements> de <Classes>habilidades melee<Classes>. Esse <Effects>efeito de dano adicional<Effects> só pode ser ativado <Invisible>uma vez por turno<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante. Por 1 turno, habilidades ofensivas do alvo custam +1 chakra aleatório e ele recebe +10 dano de habilidades melee, limitado a uma ativação por turno. O aumento de custo dificulta a resposta ofensiva; a vulnerabilidade melee beneficia Kabuto e aliados com ataques melee."
     },
     {
       "ability_id": "yakushi-kabuto--temple-of-nirvana-2",
@@ -3918,26 +3915,59 @@
       "ability_name": "Temple of Nirvana",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "no, qualquer inimigo que <Classes>usar uma nova habilidade<Classes> terá suas habilidades <Classes>Physical e Chakra<Classes> <Effects>atordoadas<Effects> e <Improvements>receberá 10 de dano adicional<Improvements> de <Classes>habilidades Melee<Classes> por",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "invisible_triggered_stun_and_melee_damage_amplification",
+          "target": "as specified in official description",
+          "evidence": "Kabuto cria um genjutsu em grande escala. Por 1 turno, qualquer inimigo que <Classes>usar uma nova habilidade<Classes> terá suas habilidades <Classes>Physical e Chakra<Classes> <Effects>atordoadas<Effects> e <Improvements>receberá 10 de dano adicional<Improvements> de <Classes>habilidades Melee<Classes> por 1 turno. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Habilidade invisível que dura 1 turno: quando qualquer inimigo usa nova habilidade, atordoa as habilidades Physical e Chakra dele e ele passa a receber +10 dano de habilidades Melee por 1 turno. Sinergia com Mystical Palm Technique pela vulnerabilidade melee; os gatilhos podem ocorrer em inimigos diferentes."
     },
     {
       "ability_id": "yakushi-kabuto--secret-healing-wound-destruction-3",
       "character_variant_id": "yakushi-kabuto",
       "ability_name": "Secret Healing Wound Destruction",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_removal_damage_reduction_heal_decay",
+          "target": "as specified in official description",
+          "evidence": "Kabuto <Effects>remove<Effects> todas as <Classes>habilidades Affliction inimigas<Classes> de si mesmo, ganha 20 <Defense>pontos de redução de dano<Defense> por 1 turno e <Defense>cura 35 de vida<Defense>. Essa habilidade <Effects>irá curar 5 de vida a menos<Effects> a cada vez que for usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove de Kabuto todas as habilidades Affliction inimigas, concede 20 de redução de dano por 1 turno e cura 35 de vida. Cada uso subsequente cura 5 a menos; a redução de cura é progressiva, mas a descrição não informa limite mínimo nem se o valor pode ficar negativo."
     },
     {
       "ability_id": "yakushi-kabuto--dead-soul-technique-4",
       "character_variant_id": "yakushi-kabuto",
       "ability_name": "Dead Soul Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Yakushi Kabuto <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yakushi Kabuto por 1 turno."
     },
     {
       "ability_id": "hatake-kakashi--raikiri-1",
@@ -17452,13 +17482,41 @@
       "ability_id": "yahiko-s--wild-rip-wave-1",
       "character_variant_id": "yahiko-s",
       "ability_name": "Wild Rip Wave",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_team_heal_and_affliction_immunity",
+          "target": "as specified in official description",
+          "evidence": "Yahiko lança uma onda, <Damage>causando 25 de dano<Damage> a todos os inimigos. Por 1 turno, a equipe de Yahiko irá <Defense>recuperar 5 de vida<Defense> e <Defense>ignorar dano affliction<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a todos os inimigos. Por 1 turno, toda a equipe de Yahiko recupera 5 de vida e ignora dano affliction. Combina pressão em área com sustain e proteção contra affliction para a equipe."
     },
     {
       "ability_id": "yahiko-s--water-pillar-2",
       "character_variant_id": "yahiko-s",
       "ability_name": "Water Pillar",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_ally_mark_conditional_reflection_heal_and_defense",
+          "target": "as specified in official description",
+          "evidence": "Yahiko <Invisible>marca permanentemente um aliado<Invisible>. A primeira habilidade ofensiva usada nesse aliado será <Effects>refletida para Yahiko<Effects>. Se isso acontecer, esse aliado irá <Defense>recuperar 20 de vida<Defense> e <Defense>ganhar 15 pontos de defesa destrutível<Defense>. Essa habilidade é <Invisible>invisível<Invisible> e <SkillText>não pode ser usada em um aliado já afetado<SkillText>. Essa habilidade termina quando Yahiko for morto.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca permanentemente um aliado (habilidade invisível) para refletir a primeira habilidade ofensiva usada nele para Yahiko. Se ocorrer, o aliado cura 20 e ganha 15 de defesa destrutível. Não pode ser aplicada novamente ao mesmo aliado e termina se Yahiko morrer. O alvo protegido recebe benefício ao ser atacado, criando incentivo defensivo e punição de ofensiva adversária."
     },
     {
       "ability_id": "yahiko-s--final-command-3",
@@ -17489,7 +17547,21 @@
       "ability_id": "yahiko-s--squad-leader-4",
       "character_variant_id": "yahiko-s",
       "ability_name": "Squad Leader",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_offensive_reflection_self_damage_reduction_and_affliction_immunity",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, todas as novas habilidades ofensivas usadas nos aliados de Yahiko serão <Effects>refletidas para ele<Effects>. Durante esse tempo, Yahiko <Defense>ganha 15 pontos de redução de dano impenetrável<Defense> e <Effects>se torna imune<Effects> a <Improvements>dano affliction<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, reflete para Yahiko todas as novas habilidades ofensivas usadas nos aliados. Durante a janela, ganha 15 de redução de dano impenetrável e imunidade a dano affliction. Sinergia com Water Pillar: ambos redirecionam ofensivas a Yahiko, mas o Water Pillar também cura e protege o aliado após a primeira reflexão."
     },
     {
       "ability_id": "nagato-s--demonic-statue-summoning-1",
@@ -18653,7 +18725,21 @@
       "ability_id": "white-zetsu-s--white-zetsu-host-1",
       "character_variant_id": "white-zetsu-s",
       "ability_name": "White Zetsu Host",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_generation_threshold_defenses_and_affliction_immunity",
+          "target": "as specified in official description",
+          "evidence": "White Zetsu <Defense>não pode se tornar invulnerável<Defense> permanentemente. A cada turno, ele <Effects>ganha 3 stacks de clone<Effects> e, se for atordoado, irá <Defense>ganhar 15 pontos de redução de dano impenetrável<Defense> no próximo turno. Com 3 stacks de clone, ele <Defense>ganha 15 pontos de redução de dano<Defense>. Com 6, ele <Defense>ganha 15 de defesa destrutível<Defense>. Com 9, ele <Defense>ignora dano affliction<Defense>. Cada habilidade que ele usa <Effects>consome 6 stacks de clone<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "White Zetsu não pode receber invulnerabilidade permanentemente. Ganha 3 stacks de clone a cada turno; se for atordoado, ganha 15 de redução de dano impenetrável no turno seguinte. Em 3 stacks ganha 15 de redução de dano; em 6 ganha 15 de defesa destrutível; em 9 ignora dano affliction. Cada habilidade usada consome 6 stacks. Há uma economia de stacks: habilidades consomem recursos que também habilitam marcos defensivos; gastar stacks pode atrasar a chegada aos limiares de 9."
     },
     {
       "ability_id": "white-zetsu-s--clones-assault-2",
@@ -18698,19 +18784,61 @@
       "ability_id": "white-zetsu-s--mass-reproduction-3",
       "character_variant_id": "white-zetsu-s",
       "ability_name": "Mass Reproduction",
-      "effects": []
+      "effects": [
+        {
+          "type": "random_damage_and_ally_damage_reduction_with_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Os clones de White Zetsu irão se reproduzir em massa por todo o campo de batalha por 4 turnos, <Damage>causando 10 de dano<Damage> a um inimigo aleatório enquanto um aliado aleatório irá <Defense>ganhar 10 pontos de redução de dano<Defense>. Durante esse tempo, essa habilidade se torna <SkillName>'Parasitic Grab'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, causa 10 de dano a um inimigo aleatório e concede 10 de redução de dano a um aliado aleatório. Enquanto ativa, a habilidade é substituída por Parasitic Grab. O dano e a proteção são alvos aleatórios e não há garantia de que recaiam sobre os mesmos personagens entre turnos."
     },
     {
       "ability_id": "white-zetsu-s--white-assimilation-poison-mist-4",
       "character_variant_id": "white-zetsu-s",
       "ability_name": "White Assimilation: Poison Mist",
-      "effects": []
+      "effects": [
+        {
+          "type": "enemy_defensive_skill_immunity_and_white_zetsu_damage_amplification",
+          "target": "as specified in official description",
+          "evidence": "White Zetsu irá atingir todos os inimigos no campo de batalha por 2 turnos. Todos os inimigos se tornarão <Defense>invulneráveis<Defense> a <Classes>habilidades defensivas<Classes> e irão <Improvements>receber 5 de dano adicional<Improvements> das <SkillText>habilidades de White Zetsu<SkillText>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atinge todos os inimigos por 2 turnos; eles ficam invulneráveis a habilidades defensivas e recebem +5 dano das habilidades de White Zetsu. É vulnerabilidade seletiva a dano de White Zetsu, combinada com bloqueio de respostas defensivas, não uma incapacidade de usar qualquer habilidade."
     },
     {
       "ability_id": "white-zetsu-s--parasitic-grab-5",
       "character_variant_id": "white-zetsu-s",
       "ability_name": "Parasitic Grab",
-      "effects": []
+      "effects": [
+        {
+          "type": "targeting_restriction_and_damage_taken_amplification",
+          "target": "as specified in official description",
+          "evidence": "White Zetsu fará com que um inimigo fique <Effects>incapaz de alvejar qualquer outro personagem<Effects> além de White Zetsu por 1 turno. Ele irá <Improvements>receber 50% a mais de dano<Improvements> das <SkillText>habilidades de White Zetsu<SkillText> por 2 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, restringe o alvo a não poder alvejar personagens além de White Zetsu. Por 2 turnos, o alvo recebe 50% mais dano das habilidades de White Zetsu. Sinergia direta com Poison Mist, que já amplifica dano de White Zetsu, mas confirmar no jogo se os bônus são aditivos ou multiplicativos."
     },
     {
       "ability_id": "masked-man--strange-jutsu-1",
@@ -26925,9 +27053,20 @@
       "white-snake-kabuto-s--edo-tensei-clay-clone-5",
       "white-snake-kabuto-s--edo-tensei-totsuka-blade-6",
       "white-snake-kabuto-s--edo-tensei-flame-mask-7",
-      "white-snake-kabuto-s--edo-tensei-human-path-8"
+      "white-snake-kabuto-s--edo-tensei-human-path-8",
+      "white-zetsu-s--white-zetsu-host-1",
+      "white-zetsu-s--mass-reproduction-3",
+      "white-zetsu-s--white-assimilation-poison-mist-4",
+      "white-zetsu-s--parasitic-grab-5",
+      "yahiko-s--wild-rip-wave-1",
+      "yahiko-s--water-pillar-2",
+      "yahiko-s--squad-leader-4",
+      "yakushi-kabuto--mystical-palm-technique-1",
+      "yakushi-kabuto--temple-of-nirvana-2",
+      "yakushi-kabuto--secret-healing-wound-destruction-3",
+      "yakushi-kabuto--dead-soul-technique-4"
     ],
-    "reviewed_count": 966,
+    "reviewed_count": 977,
     "reviewed_at": "2026-12-03"
   }
 }
