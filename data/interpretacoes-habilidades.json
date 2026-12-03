@@ -6228,22 +6228,39 @@
       "ability_name": "Oodama Rasengan",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "nerabilidade<Invisible>. Durante <SkillName>'Kyuubi Boost'<SkillName>, esta habilidade irá <Effects>atordoar<Effects> as <Classes>habilidades não mentais<Classes> desse inimigo por 1 turno. Depois, Naruto <Da",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade irá <Effects>atordoar<Effects> as <Classes>habilidades ",
-          "conditional": true
+          "type": "piercing_damage_invulnerability_bypass_conditional_stun_self_affliction_and_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Naruto usa uma versão maior do Rasengan, <Damage>causando 40 de dano perfurante<Damage> a um inimigo, <Invisible>ignorando invulnerabilidade<Invisible>. Durante <SkillName>'Kyuubi Boost'<SkillName>, esta habilidade irá <Effects>atordoar<Effects> as <Classes>habilidades não mentais<Classes> desse inimigo por 1 turno. Depois, Naruto <Damage>recebe 5 de dano affliction<Damage>*. Durante <SkillName>'Passive: Three Tails Release'<SkillName>, esta habilidade será <Improvements>substituída<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante e ignora invulnerabilidade. Durante Kyuubi Boost, atordoa habilidades não-Mental por 1 turno. Depois Naruto recebe 5 de dano affliction. Durante Passive: Three Tails Release, é substituída por uma versão alternativa."
     },
     {
       "ability_id": "uzumaki-naruto-s--shadow-clones-rasengan-2",
       "character_variant_id": "uzumaki-naruto-s",
       "ability_name": "Shadow Clones: Rasengan",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_delayed_piercing_damage_and_self_offensive_effect_immunity",
+          "target": "as specified in official description",
+          "evidence": "No turno seguinte, Naruto irá <Damage>causar 20 de dano perfurante<Damage> a um inimigo. Durante esse tempo, Naruto irá <Defense>ignorar todos os efeitos ofensivos<Defense>. Durante <SkillName>'Passive: Three Tails Release'<SkillName>, esta habilidade será <Improvements>substituída<Improvements>. O alvo desta habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "No turno seguinte, causa 20 de dano perfurante a um alvo invisível. Durante a preparação, Naruto ignora todos os efeitos ofensivos. Durante Passive: Three Tails Release, é substituída por uma versão alternativa."
     },
     {
       "ability_id": "uzumaki-naruto-s--kyuubi-boost-3",
@@ -6251,20 +6268,39 @@
       "ability_name": "Kyuubi Boost",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Naruto <Damage>perde 10 de vida*<Damage> e <Effects>ganha 1 chakra ninjutsu<Effects>. Por 3 turnos, ele terá 10 <Defense>pontos de redução de dano",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "self_health_cost_ninjutsu_gain_damage_reduction_stun_immunity_and_skill_replacement",
+          "target": "as specified in official description",
+          "evidence": "Naruto <Damage>perde 10 de vida*<Damage> e <Effects>ganha 1 chakra ninjutsu<Effects>. Por 3 turnos, ele terá 10 <Defense>pontos de redução de dano<Defense>. Nos próximos 3 turnos, ele irá <Defense>ignorar efeitos de atordoamento<Defense> e essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Kyuubi Empowered Rasengan'<SkillName>. Não pode ser usada durante <SkillName>'Passive: Three Tails Transformation'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Naruto perde 10 de vida e ganha 1 chakra Ninjutsu. Por 3 turnos recebe 10 de redução de dano e ignora efeitos de stun. Nos próximos 3 turnos, a habilidade é substituída por Kyuubi Empowered Rasengan. Não pode ser usada durante Passive: Three Tails Transformation."
     },
     {
       "ability_id": "uzumaki-naruto-s--shadow-clone-save-4",
       "character_variant_id": "uzumaki-naruto-s",
       "ability_name": "Shadow Clone Save",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Uzumaki Naruto (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Uzumaki Naruto (S) por 1 turno."
     },
     {
       "ability_id": "uzumaki-naruto-s--kyuubi-empowered-rasengan-5",
@@ -6272,16 +6308,19 @@
       "ability_name": "Kyuubi Empowered Rasengan",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ngan fortalecido pelo chakra do Kyuubi, <Damage>causando 25 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> por 1 turno",
-          "conditional": false
+          "type": "damage_non_mental_stun_and_stack_generation",
+          "target": "as specified in official description",
+          "evidence": "Naruto usa um Rasengan fortalecido pelo chakra do Kyuubi, <Damage>causando 25 de dano<Damage> a um inimigo e <Effects>atordoando<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e atordoa habilidades não-Mental do alvo por 1 turno. Cada uso gera 1 stack de Kyuubi Rage para Passive: Three Tails Release."
     },
     {
       "ability_id": "uzumaki-naruto-s--passive-three-tails-release-6",
@@ -6289,14 +6328,19 @@
       "ability_name": "Passive: Three Tails Release",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "rá <Effects>ganhar 1 stack de Kyuubi Rage<Effects>. Ao atingir 4 stacks de Kyuubi Rage, o chakra do Kyuubi será liberado por 3 turnos, <Effects>removendo todas as habilidades ofensivas<Effects>, <Defense>concedendo 50%",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "four_stack_transformation_skill_removal_damage_reduction_stun_immunity_and_skill_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Cada vez que Naruto usar <SkillName>'Oodama Rasengan'<SkillName> ou <SkillName>'Kyuubi Empowered Rasengan'<SkillName>, ele irá <Effects>ganhar 1 stack de Kyuubi Rage<Effects>. Ao atingir 4 stacks de Kyuubi Rage, o chakra do Kyuubi será liberado por 3 turnos, <Effects>removendo todas as habilidades ofensivas<Effects>, <Defense>concedendo 50% de redução de dano impenetrável<Defense>, <Defense>ignorando efeitos de atordoamento<Defense> e <Improvements>melhorando suas habilidades<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cada uso de Oodama Rasengan ou Kyuubi Empowered Rasengan gera 1 stack de Kyuubi Rage. Ao atingir 4 stacks, libera o chakra do Kyuubi por 3 turnos, remove todas as habilidades ofensivas de Naruto, concede 50% de redução de dano impenetrável, imunidade a stun e aprimora suas habilidades. É uma transformação por progressão de stacks, não ativação imediata."
     },
     {
       "ability_id": "uzumaki-naruto-s--three-tail-claw-smash-7",
@@ -6304,22 +6348,39 @@
       "ability_name": "Three-Tail: Claw Smash",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "atinge um inimigo com um golpe poderoso, <Damage>causando 40 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno. Depois, Naruto <Damage>recebe",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> por 1 turno",
-          "conditional": false
+          "type": "piercing_damage_non_mental_stun_invulnerability_bypass_and_self_affliction",
+          "target": "as specified in official description",
+          "evidence": "Naruto avança e atinge um inimigo com um golpe poderoso, <Damage>causando 40 de dano perfurante<Damage> e <Effects>atordoando<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno. Depois, Naruto <Damage>recebe 5 de dano affliction<Damage>. Esta habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano perfurante, atordoa habilidades não-Mental por 1 turno e ignora invulnerabilidade. Depois Naruto recebe 5 de dano affliction."
     },
     {
       "ability_id": "uzumaki-naruto-s--three-tail-chakra-shockwave-8",
       "character_variant_id": "uzumaki-naruto-s",
       "ability_name": "Three-Tail: Chakra Shockwave",
-      "effects": []
+      "effects": [
+        {
+          "type": "delayed_area_affliction_damage_and_self_offensive_effect_immunity",
+          "target": "as specified in official description",
+          "evidence": "No próximo turno, Naruto irá <Damage>causar 20 de dano affliction<Damage> a todos os inimigos. Durante esse tempo, Naruto irá <Defense>ignorar todos os efeitos ofensivos<Defense>. Esta habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "No turno seguinte, causa 20 de dano affliction a todos os inimigos. Durante a preparação, Naruto ignora todos os efeitos ofensivos. É uma aplicação atrasada em área."
     },
     {
       "ability_id": "haruno-sakura-s--chakra-enhanced-punch-1",
@@ -10422,25 +10483,81 @@
       "ability_id": "uzuki-yugao--hazy-moon-night-1",
       "character_variant_id": "uzuki-yugao",
       "ability_name": "Hazy Moon Night",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_ally_action_triggered_enemy_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Yugao se cobre com uma névoa e atinge um inimigo, <Damage>causando 20 de dano perfurante<Damage> a ele. Por 1 turno, se <Invisible>Yugao<Invisible> ou um <Invisible>aliado<Invisible> <Classes>usar uma nova habilidade<Classes> no alvo de <SkillName>'Hazy Moon Night'<SkillName>, ele se tornará <Defense>invulnerável<Defense> por 1 turno. Essa habilidade é ativada uma vez por aliado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante. Por 1 turno, se Yugao ou um aliado usar nova habilidade no alvo, ele fica invulnerável por 1 turno. O gatilho ocorre uma vez por aliado. A proteção é aplicada ao inimigo marcado, então deve-se considerar o risco de tornar o alvo invulnerável ao prosseguir com a sequência."
     },
     {
       "ability_id": "uzuki-yugao--crescent-moon-strike-2",
       "character_variant_id": "uzuki-yugao",
       "ability_name": "Crescent Moon Strike",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_previous_turn_named_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Yugao realiza um elegante corte com sua espada, <Damage>causando 15 de dano perfurante<Damage> a um inimigo. Essa habilidade irá <Improvements>causar 15 de dano adicional<Improvements> se <SkillName>'Hazy Moon Night'<SkillName> foi usada no turno anterior.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante, com +15 se Hazy Moon Night foi usada no turno anterior. É um ataque que recebe bônus por sequência direta."
     },
     {
       "ability_id": "uzuki-yugao--sealing-technique-3",
       "character_variant_id": "uzuki-yugao",
       "ability_name": "Sealing Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_defensive_skill_immunity_offensive_stun_and_damage_taken_increase",
+          "target": "as specified in official description",
+          "evidence": "Yugao nega as habilidades de um inimigo, <Damage>causando 10 de dano affliction<Damage> a ele. Por 2 turnos, esse inimigo se tornará <Improvements>invulnerável<Improvements> a <Classes>habilidades defensivas<Classes> e suas <Classes>habilidades ofensivas<Classes> serão <Effects>atordoadas<Effects>. Durante esse tempo, ele irá <Improvements>receber 5 de dano adicional<Improvements> de <Classes>habilidades não-aflitivas<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction. Por 2 turnos, o alvo fica invulnerável a habilidades defensivas, tem habilidades ofensivas atordoadas e recebe +5 dano de habilidades não-affliction. Combina controle ofensivo, bloqueio defensivo e vulnerabilidade a dano."
     },
     {
       "ability_id": "uzuki-yugao--yugao-hide-4",
       "character_variant_id": "uzuki-yugao",
       "ability_name": "Yugao Hide",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Uzuki Yugao <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Uzuki Yugao por 1 turno."
     },
     {
       "ability_id": "dodai-s--rubber-wall-1",
@@ -24829,7 +24946,21 @@
       "ability_id": "white-snake-kabuto-s--snake-coil-1",
       "character_variant_id": "white-snake-kabuto-s",
       "ability_name": "Snake Coil",
-      "effects": []
+      "effects": [
+        {
+          "type": "stacking_permanent_affliction_and_reactive_healing",
+          "target": "as specified in official description",
+          "evidence": "Kabuto usa sua cobra para se enrolar ao redor de um inimigo, <Damage>causando 10 de dano affliction<Damage> a ele permanentemente. Durante esse tempo, se esse inimigo <Classes>usar uma nova habilidade ofensiva<Classes>, Kabuto irá <Defense>curar 10 de vida<Defense>. Essa habilidade acumula, mas <Effects>termina<Effects> se for <Effects>usada em um inimigo diferente<Effects> ou <Effects>Kabuto morrer<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 10 de dano affliction permanente ao alvo. Se ele usar nova habilidade ofensiva, Kabuto cura 10 de vida. O efeito acumula, mas termina se for usado em outro inimigo ou se Kabuto morrer."
     },
     {
       "ability_id": "white-snake-kabuto-s--edo-tensei-technique-2",
@@ -24837,34 +24968,79 @@
       "ability_name": "Edo Tensei Technique",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Kabuto <Damage>causa 25 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> as <Classes>habilidades ofensivas<Classes> dele por 1 turno. Se <Classes>esse inimigo for",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas<Classes> dele por 1 turno",
-          "conditional": true
+          "type": "affliction_damage_offensive_stun_and_once_per_match_ally_replacement",
+          "target": "as specified in official description",
+          "evidence": "Kabuto <Damage>causa 25 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> as <Classes>habilidades ofensivas<Classes> dele por 1 turno. Se <Classes>esse inimigo for morto<Classes> nesse turno, ele se tornará um <Invisible>Edo Tensei<Invisible> e irá <Effects>substituir<Effects> um dos aliados de Kabuto <Classes>se eles morrerem<Classes> ou <Classes>se já estiverem mortos<Classes>, retornando com <Defense>35 de vida<Defense>. Esse efeito é ativado uma vez por partida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano affliction e atordoa habilidades ofensivas do alvo por 1 turno. Se ele morrer nesse turno, torna-se um Edo Tensei que substitui um aliado morto ou que venha a morrer, retornando com 35 de vida. O efeito de substituição pode ocorrer uma vez por partida."
     },
     {
       "ability_id": "white-snake-kabuto-s--edo-tensei-summoning-akatsuki-3",
       "character_variant_id": "white-snake-kabuto-s",
       "ability_name": "Edo Tensei Summoning: Akatsuki",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_alternate_skill_set_and_named_effect_termination",
+          "target": "as specified in official description",
+          "evidence": "Kabuto <Defense>ganha 50 pontos de defesa destrutível<Defense> e <Effects>substitui<Effects> suas habilidades pelas versões alternativas <Defense>até que a defesa seja destruída<Defense>. Usar esta habilidade irá <Effects>encerrar<Effects> <SkillName>'Snake Coil'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 50 de defesa destrutível a Kabuto e substitui suas habilidades por versões alternativas até a defesa ser destruída. Usar a habilidade encerra Snake Coil. É uma transformação do kit com condição de término pela quebra da defesa."
     },
     {
       "ability_id": "white-snake-kabuto-s--white-snake-awakening-4",
       "character_variant_id": "white-snake-kabuto-s",
       "ability_name": "White Snake Awakening",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz White Snake Kabuto (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a White Snake Kabuto (S) por 1 turno."
     },
     {
       "ability_id": "white-snake-kabuto-s--edo-tensei-clay-clone-5",
       "character_variant_id": "white-snake-kabuto-s",
       "ability_name": "Edo Tensei: Clay Clone",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_and_piercing_damage",
+          "target": "as specified in official description",
+          "evidence": "Kabuto marca um inimigo por 1 turno. Se esse inimigo <Classes>usar uma nova habilidade ofensiva<Classes>, ela será <Defense>counterada<Defense> e ele irá <Damage>receber 20 de dano perfurante<Damage>. <Invisible>Essa habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 1 turno. Se ele usar nova habilidade ofensiva, é counterado e recebe 20 de dano perfurante. É invisível."
     },
     {
       "ability_id": "white-snake-kabuto-s--edo-tensei-totsuka-blade-6",
@@ -24872,14 +25048,19 @@
       "ability_name": "Edo Tensei: Totsuka Blade",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
+          "type": "piercing_damage_and_bloodline_genjutsu_chakra_removal",
+          "target": "as specified in official description",
           "evidence": "Kabuto <Damage>causa 20 de dano perfurante<Damage> a um inimigo e <Effects>remove 1 bloodline ou genjutsu chakra<Effects> dele.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e remove 1 chakra Bloodline ou Genjutsu do alvo."
     },
     {
       "ability_id": "white-snake-kabuto-s--edo-tensei-flame-mask-7",
@@ -24887,16 +25068,19 @@
       "ability_name": "Edo Tensei: Flame Mask",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
+          "type": "affliction_damage_and_defensive_skill_stun",
+          "target": "as specified in official description",
           "evidence": "Kabuto <Damage>causa 20 de dano affliction<Damage> a um inimigo e <Effects>atordoa as habilidades defensivas<Effects> dele por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades defensivas<Effects> dele por 1 turno",
-          "conditional": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction e atordoa habilidades defensivas do alvo por 1 turno."
     },
     {
       "ability_id": "white-snake-kabuto-s--edo-tensei-human-path-8",
@@ -24904,16 +25088,19 @@
       "ability_name": "Edo Tensei: Human Path",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
+          "type": "life_steal_and_offensive_skill_stun",
+          "target": "as specified in official description",
           "evidence": "Kabuto <Damage>rouba 20 de vida<Damage> de um inimigo e <Effects>atordoa as habilidades ofensivas<Effects> dele por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas<Effects> dele por 1 turno",
-          "conditional": false
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 20 de vida do inimigo e atordoa suas habilidades ofensivas por 1 turno."
     },
     {
       "ability_id": "edo-tensei-yugito-s--cat-claws-1",
@@ -26718,9 +26905,29 @@
       "uchiha-itachi--sharingan-insight-4",
       "uchiha-obito--piercing-stab-1",
       "uchiha-obito--obito-goukakyuu-no-jutsu-2",
-      "uchiha-obito--sparkling-parry-4"
+      "uchiha-obito--sparkling-parry-4",
+      "uzuki-yugao--hazy-moon-night-1",
+      "uzuki-yugao--crescent-moon-strike-2",
+      "uzuki-yugao--sealing-technique-3",
+      "uzuki-yugao--yugao-hide-4",
+      "uzumaki-naruto-s--oodama-rasengan-1",
+      "uzumaki-naruto-s--shadow-clones-rasengan-2",
+      "uzumaki-naruto-s--kyuubi-boost-3",
+      "uzumaki-naruto-s--shadow-clone-save-4",
+      "uzumaki-naruto-s--kyuubi-empowered-rasengan-5",
+      "uzumaki-naruto-s--passive-three-tails-release-6",
+      "uzumaki-naruto-s--three-tail-claw-smash-7",
+      "uzumaki-naruto-s--three-tail-chakra-shockwave-8",
+      "white-snake-kabuto-s--snake-coil-1",
+      "white-snake-kabuto-s--edo-tensei-technique-2",
+      "white-snake-kabuto-s--edo-tensei-summoning-akatsuki-3",
+      "white-snake-kabuto-s--white-snake-awakening-4",
+      "white-snake-kabuto-s--edo-tensei-clay-clone-5",
+      "white-snake-kabuto-s--edo-tensei-totsuka-blade-6",
+      "white-snake-kabuto-s--edo-tensei-flame-mask-7",
+      "white-snake-kabuto-s--edo-tensei-human-path-8"
     ],
-    "reviewed_count": 946,
+    "reviewed_count": 966,
     "reviewed_at": "2026-12-03"
   }
 }
