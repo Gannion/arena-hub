@@ -1,0 +1,11 @@
+{
+  "collected_at": "2026-12-03T12:03:39.704Z",
+  "game_site": "https://www.naruto-arena.site",
+  "build_id": "aTMGsfcl-sS_HOxFtYPht",
+  "manifest_url": "https://www.naruto-arena.site/_next/static/aTMGsfcl-sS_HOxFtYPht/_buildManifest.js",
+  "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=9f0bdafd370987e702632bd47ec5d724c20e3684",
+  "catalog_version": "9f0bdafd370987e702632bd47ec5d724c20e3684",
+  "character_chunk": "static/chunks/pages/ingame-862df5e9bf30cf64.js",
+  "mission_chunk": "static/chunks/6876-d5078ed822418b60.js",
+  "policy": "Dados públicos sem login; arquivos de staging; nenhum JSON canônico sobrescrito."
+}

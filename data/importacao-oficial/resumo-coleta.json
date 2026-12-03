@@ -1,0 +1,14 @@
+{
+  "collected_at": "2026-12-03T12:03:39.704Z",
+  "source": "https://www.naruto-arena.site/api/selection-catalog?v=9f0bdafd370987e702632bd47ec5d724c20e3684",
+  "build_id": "aTMGsfcl-sS_HOxFtYPht",
+  "catalog_version": "9f0bdafd370987e702632bd47ec5d724c20e3684",
+  "character_count": 228,
+  "characters_without_skills_array": 0,
+  "duplicate_names": [],
+  "note": "Snapshot bruto de staging; não é validação editorial nem substitui os dados canônicos.",
+  "missions_status": "collected",
+  "missions_count": 239,
+  "mission_groups_count": 34,
+  "missions_chunk": "static/chunks/6876-d5078ed822418b60.js"
+}
