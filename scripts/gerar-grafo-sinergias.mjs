@@ -46,7 +46,11 @@ const add = (consumer, provider, relation, consumerEffect, providerEffect, reaso
     evidence_level: "candidate",
     review_status: "requires_manual_pair_review",
     consumer_evidence: consumerEffect.evidence,
+    consumer_effect_type: consumerEffect.type || null,
+    consumer_effect_target: consumerEffect.target || null,
     provider_evidence: providerEffect.evidence,
+    provider_effect_type: providerEffect.type || null,
+    provider_effect_target: providerEffect.target || null,
     reason,
     caveats
   });
