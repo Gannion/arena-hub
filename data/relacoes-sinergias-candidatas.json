@@ -29527,12 +29527,11 @@
       "provider_effect_limitations": [
         "Se o counter for bem-sucedido, Air Cutter é aplicado ao inimigo counterado."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29557,12 +29556,11 @@
       "provider_effect_limitations": [
         "Efeito composto; duração e condições não explicitadas foram mantidas como ressalva em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "O gatilho do provedor exige habilidade ofensiva que cause dano e não-Chakra para coincidir com Chojuro; habilidades não-danosas ou Chakra não ativam este par.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29587,12 +29585,11 @@
       "provider_effect_limitations": [
         "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "Interseção de classe com Hiramekarei Kenjutsu: somente habilidades Physical satisfazem o par; habilidades Chakra são excluídas pelo requisito não-Chakra de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29617,12 +29614,11 @@
       "provider_effect_limitations": [
         "Efeito composto; condições, duração e sinergias estão discriminadas em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29647,12 +29643,11 @@
       "provider_effect_limitations": [
         "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "Interseção de classe com Hiramekarei Kenjutsu: somente habilidades Physical satisfazem o par; habilidades Chakra são excluídas pelo requisito não-Chakra de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29675,12 +29670,11 @@
       "provider_effect_trigger": "primeira habilidade usada pelo alvo durante o efeito",
       "provider_effect_duration": null,
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29703,12 +29697,11 @@
       "provider_effect_trigger": "primeira nova habilidade ofensiva usada contra Shino ou aliado",
       "provider_effect_duration": "turno seguinte",
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29734,12 +29727,11 @@
         "O counter cobre habilidades não mentais usadas no aliado protegido.",
         "A descrição informa que o counter é invisível e tem 2 de cooldown."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29764,12 +29756,11 @@
       "provider_effect_limitations": [
         "Efeito composto; gatilhos, custos e sinergias estão discriminados em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29822,12 +29813,11 @@
       "provider_effect_limitations": [
         "Countera apenas a próxima habilidade ofensiva não mental usada pelo inimigo."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29850,12 +29840,11 @@
       "provider_effect_trigger": "primeira habilidade ofensiva usada no aliado protegido",
       "provider_effect_duration": "1 turno",
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29878,12 +29867,11 @@
       "provider_effect_trigger": "primeira habilidade ofensiva física ou de chakra contra Fu ou aliado",
       "provider_effect_duration": "1 turno",
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29906,12 +29894,11 @@
       "provider_effect_trigger": "próxima nova habilidade ofensiva de um inimigo",
       "provider_effect_duration": null,
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29936,12 +29923,11 @@
       "provider_effect_limitations": [
         "Primeira habilidade physical ou chakra anulada a cada turno."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "Interseção de classe com Hiramekarei Kenjutsu: somente habilidades Physical satisfazem o par; habilidades Chakra são excluídas pelo requisito não-Chakra de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29964,12 +29950,11 @@
       "provider_effect_trigger": "alvo usar nova habilidade ofensiva durante 1 turno",
       "provider_effect_duration": null,
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -29992,12 +29977,11 @@
       "provider_effect_trigger": "primeira nova habilidade usada no protegido",
       "provider_effect_duration": "1 turno",
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30022,12 +30006,11 @@
       "provider_effect_limitations": [
         "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "O gatilho do provedor exige habilidade ofensiva que cause dano e não-Chakra para coincidir com Chojuro; habilidades não-danosas ou Chakra não ativam este par.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30052,12 +30035,11 @@
       "provider_effect_limitations": [
         "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30080,12 +30062,11 @@
       "provider_effect_trigger": "primeira habilidade ofensiva contra Hiruko Sasori ou aliado",
       "provider_effect_duration": "1 turno",
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30108,12 +30089,11 @@
       "provider_effect_trigger": "alvo usar nova habilidade ofensiva",
       "provider_effect_duration": "1 turno",
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30136,12 +30116,11 @@
       "provider_effect_trigger": "alvo usar nova habilidade ofensiva",
       "provider_effect_duration": "1 turno",
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "O gatilho do provedor exige habilidade ofensiva que cause dano e não-Chakra para coincidir com Chojuro; habilidades não-danosas ou Chakra não ativam este par.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30192,12 +30171,11 @@
       "provider_effect_limitations": [
         "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30222,12 +30200,11 @@
       "provider_effect_limitations": [
         "Efeito composto; detalhes, condições e sinergias estão discriminados em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30252,12 +30229,11 @@
       "provider_effect_limitations": [
         "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "O gatilho do provedor exige habilidade ofensiva que cause dano e não-Chakra para coincidir com Chojuro; habilidades não-danosas ou Chakra não ativam este par.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30280,12 +30256,11 @@
       "provider_effect_trigger": "alvo usar nova habilidade",
       "provider_effect_duration": null,
       "provider_effect_limitations": [],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30310,12 +30285,11 @@
       "provider_effect_limitations": [
         "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "Chojuro precisa ser o próprio aliado protegido/selecionado pelo provedor; counterar ataque usado em outro aliado não ativa o payoff de Chojuro.",
+        "O gatilho do provedor exige habilidade ofensiva que cause dano e não-Chakra para coincidir com Chojuro; habilidades não-danosas ou Chakra não ativam este par.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
@@ -30340,12 +30314,11 @@
       "provider_effect_limitations": [
         "Efeito composto; gatilhos, estados e condições estão discriminados em review_notes."
       ],
-      "reason": "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
+      "reason": "O inimigo counterado pelo provedor pode ser o mesmo que teve uma habilidade não-Chakra usada em Chojuro; o payoff de Chojuro aumenta permanentemente o dano recebido desse inimigo pelas habilidades de Chojuro.",
       "caveats": [
-        "Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
-        "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita.",
-        "Confirmar se o payoff é ativado por counters de qualquer aliado ou apenas pelo counter originado na própria habilidade consumidora.",
-        "Confirmar a ordem de resolução e se o provedor atua enquanto a janela do payoff consumidor está ativa; duração ausente não pode ser presumida."
+        "O inimigo marcado/selecionado pelo provedor precisa ser o mesmo inimigo que usa a habilidade contra Chojuro; se atacar outro personagem, o payoff de Chojuro não é ativado.",
+        "A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.",
+        "Os dois counters podem disputar a mesma ação. Não presumir que ambos serão registrados nem que o payoff acumulará; confirmar a ordem de resolução em partida."
       ]
     },
     {
