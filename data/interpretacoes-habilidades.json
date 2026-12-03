@@ -5156,31 +5156,155 @@
       "ability_id": "rock-lee-s--leaf-great-whirlwind-1",
       "character_variant_id": "rock-lee-s",
       "ability_name": "Leaf Great Whirlwind",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "limitations": [
+            "O dano não pode matar Lee."
+          ]
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self_ability",
+          "evidence": "Power of Youth",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_ability": "Power of Youth"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante e Lee recebe 5 de dano affliction depois; esse dano não pode matá-lo. Requer Power of Youth.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee-s--maximum-force-blast-2",
       "character_variant_id": "rock-lee-s",
       "ability_name": "Maximum Force Blast",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Fifth Gate: Final Punch",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "próximo turno"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self_ability",
+          "evidence": "Power of Youth",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_ability": "Power of Youth"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante e no próximo turno é substituída por Fifth Gate: Final Punch. Requer Power of Youth.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee-s--power-of-youth-3",
       "character_variant_id": "rock-lee-s",
       "ability_name": "Power of Youth",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage_bonus",
+          "target": "self_abilities",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "habilidade que cause dano usada em Lee"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Fiery Spirit",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "Power of Youth ativa"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Quando uma habilidade que cause dano é usada em Lee, as habilidades de Lee causam 5 de dano adicional. Enquanto ativa, é substituída por Fiery Spirit.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee-s--jumping-dodge-4",
       "character_variant_id": "rock-lee-s",
       "ability_name": "Jumping Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Rock Lee (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee-s--fifth-gate-final-punch-5",
       "character_variant_id": "rock-lee-s",
       "ability_name": "Fifth Gate: Final Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "50 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterado",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 50 de dano perfurante e depois Lee recebe 5 de dano affliction. Não pode ser counterada.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee-s--fiery-spirit-6",
@@ -5189,13 +5313,34 @@
       "effects": [
         {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Lee se anima, <Effects>ganhando 1 taijutsu chakra<Effects> e <Defense>recuperando 10 de vida<Defense> e <Improvements>mais 10 de",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "target": "self",
+          "evidence": "1 taijutsu chakra",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Taijutsu chakra"
+        },
+        {
+          "type": "healing",
+          "target": "self",
+          "evidence": "recuperando 10 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10
+        },
+        {
+          "type": "conditional_healing_bonus",
+          "target": "self",
+          "evidence": "mais 10 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "a cada 25 de vida que Lee tenha perdido"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 1 chakra Taijutsu e cura 10 de vida, mais 10 para cada 25 de vida que Lee perdeu.",
+      "conditions": []
     },
     {
       "ability_id": "sarutobi-konohamaru-s--unexpected-rasengan-1",
@@ -5719,61 +5864,309 @@
       "ability_id": "izumo-and-kotetsu-s--mace-crush-1",
       "character_variant_id": "izumo-and-kotetsu-s",
       "ability_name": "Mace Crush",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "alvo atordoado por Starch Syrup Capturing Field"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e causa 10 adicional se o inimigo estiver atordoado por Starch Syrup Capturing Field.",
+      "conditions": []
     },
     {
       "ability_id": "izumo-and-kotetsu-s--starch-syrup-capturing-field-2",
       "character_variant_id": "izumo-and-kotetsu-s",
       "ability_name": "Starch Syrup Capturing Field",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_stun",
+          "target": "enemy",
+          "evidence": "atordoada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "classe específica da habilidade usada",
+          "trigger": "inimigo usar nova habilidade não-mental durante 2 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, qualquer inimigo que use uma nova habilidade não-mental tem a classe específica dessa habilidade atordoada por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "izumo-and-kotetsu-s--devastate-3",
       "character_variant_id": "izumo-and-kotetsu-s",
       "ability_name": "Devastate",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage",
+          "target": "enemy",
+          "evidence": "65 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 65,
+          "trigger": "Annihilate usado no alvo dentro de 3 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 3 turnos: se Annihilate for usado nesse alvo durante a janela, ele recebe 65 de dano.",
+      "conditions": []
     },
     {
       "ability_id": "izumo-and-kotetsu-s--tag-team-4",
       "character_variant_id": "izumo-and-kotetsu-s",
       "ability_name": "Tag Team",
-      "effects": []
+      "effects": [
+        {
+          "type": "health_swap",
+          "target": "self_and_ally",
+          "evidence": "trocar",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "pontos de vida de Izumo e Kotetsu"
+        },
+        {
+          "type": "control_transfer",
+          "target": "self_and_ally",
+          "evidence": "assumirá o controle permanente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Izumo ou Kotetsu durante o efeito"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Annihilate",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Devastate"
+        },
+        {
+          "type": "repeatable_effect",
+          "target": "self_ability",
+          "evidence": "usada novamente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "permite nova troca de pontos de vida"
+        },
+        {
+          "type": "removal_immunity",
+          "target": "self_ability",
+          "evidence": "removida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Troca os pontos de vida de Izumo e Kotetsu. Se um morrer durante o efeito, o outro assume o controle permanentemente. Devastate é substituída por Annihilate; pode ser usada novamente para trocar os pontos de vida. Não pode ser ignorada ou removida.",
+      "conditions": []
     },
     {
       "ability_id": "izumo-and-kotetsu-s--annihilate-5",
       "character_variant_id": "izumo-and-kotetsu-s",
       "ability_name": "Annihilate",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage",
+          "target": "enemy",
+          "evidence": "65 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 65,
+          "trigger": "Devastate usado no alvo dentro de 3 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 3 turnos: se Devastate for usado nesse alvo durante a janela, ele recebe 65 de dano.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-tsume-s--summon-kuromaru-1",
       "character_variant_id": "inuzuka-tsume-s",
       "ability_name": "Summon: Kuromaru",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "50% de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "unit": "percent",
+          "duration": "4 turnos"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Fierce Bite",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "durante o efeito"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "inimigo usar nova habilidade ofensiva não-affliction contra Tsume"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, Tsume recebe 50% de redução de dano. Durante esse tempo, a habilidade vira Fierce Bite e inimigos que usem nova habilidade ofensiva não-affliction contra Tsume recebem 10 de dano.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-tsume-s--passing-fang-2",
       "character_variant_id": "inuzuka-tsume-s",
       "ability_name": "Passing Fang",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "stun_duration_reduction",
+          "target": "enemy",
+          "evidence": "duração reduzida em 2 turnos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 2,
+          "trigger": "habilidades de atordoamento usadas pelo alvo"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "Summon: Kuromaru ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a um inimigo por 2 turnos. As habilidades de atordoamento usadas por esse inimigo têm duração reduzida em 2 turnos. Se Summon: Kuromaru estiver ativo, causa 5 de dano adicional.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-tsume-s--flashbang-3",
       "character_variant_id": "inuzuka-tsume-s",
       "ability_name": "Flashbang",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self_and_allies",
+          "evidence": "invulneráveis",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não-affliction"
+        },
+        {
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "3 dessas granadas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 3,
+          "scope": "usos por partida"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Tsume e seus aliados invulneráveis a todas as habilidades não-affliction por 1 turno. Só pode ser usada 3 vezes por partida.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-tsume-s--man-beast-defense-4",
       "character_variant_id": "inuzuka-tsume-s",
       "ability_name": "Man-Beast Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Inuzuka Tsume (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-tsume-s--fierce-bite-5",
       "character_variant_id": "inuzuka-tsume-s",
       "ability_name": "Fierce Bite",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "self",
+          "evidence": "dano aumentado em 10",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "2 turnos",
+          "trigger": "alvo morrer neste turno"
+        },
+        {
+          "type": "stun_immunity",
+          "target": "self",
+          "evidence": "ignorará todos os efeitos de atordoamento",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "trigger": "alvo morrer neste turno"
+        },
+        {
+          "type": "death_immunity",
+          "target": "self",
+          "evidence": "não poderá ser morta",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "trigger": "alvo morrer neste turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano que ignora invulnerabilidade. Se o inimigo morrer neste turno, por 2 turnos Tsume causa 10 de dano adicional, ignora atordoamentos e não pode ser morta.",
+      "conditions": []
     },
     {
       "ability_id": "yamanaka-inoichi-s--mastered-mind-disturbance-1",
@@ -11961,6 +12354,12 @@
       "tenten-s--heavenly-chain-disaster-3",
       "tenten-s--leaping-dodge-4",
       "tenten-s--explosive-kunais-wave-5",
+      "rock-lee-s--leaf-great-whirlwind-1",
+      "rock-lee-s--maximum-force-blast-2",
+      "rock-lee-s--power-of-youth-3",
+      "rock-lee-s--jumping-dodge-4",
+      "rock-lee-s--fifth-gate-final-punch-5",
+      "rock-lee-s--fiery-spirit-6",
       "hatake-kakashi-s--finishing-raikiri-5",
       "maito-gai-s--gai-nunchaku-style-1",
       "maito-gai-s--reactive-taijutsu-rampage-2",
@@ -11972,6 +12371,16 @@
       "sarutobi-asuma-s--decapitate-3",
       "sarutobi-asuma-s--asuma-evasion-4",
       "sarutobi-asuma-s--ash-pile-burning-ignite-5",
+      "izumo-and-kotetsu-s--mace-crush-1",
+      "izumo-and-kotetsu-s--starch-syrup-capturing-field-2",
+      "izumo-and-kotetsu-s--devastate-3",
+      "izumo-and-kotetsu-s--tag-team-4",
+      "izumo-and-kotetsu-s--annihilate-5",
+      "inuzuka-tsume-s--summon-kuromaru-1",
+      "inuzuka-tsume-s--passing-fang-2",
+      "inuzuka-tsume-s--flashbang-3",
+      "inuzuka-tsume-s--man-beast-defense-4",
+      "inuzuka-tsume-s--fierce-bite-5",
       "yamanaka-inoichi-s--mind-shatter-2",
       "aburame-torune-s--armor-of-venom-1",
       "aburame-torune-s--jar-of-poison-2",
@@ -11992,7 +12401,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 137,
+    "reviewed_count": 153,
     "reviewed_at": "2026-12-03"
   }
 }
