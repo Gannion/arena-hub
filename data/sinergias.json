@@ -132,6 +132,28 @@
       "evidence_level": "semantic",
       "confidence": "high",
       "notes": "A condição de bônus de dano está explícita na descrição oficial e foi revisada manualmente. A interação com outro personagem só existe se o atordoamento afetar as habilidades relevantes do mesmo inimigo e continuar ativo no momento do ataque. Lightning Beast Fang é uma rota alternativa interna ao kit de Kakashi (S), não um parceiro externo."
+    },
+    {
+      "id": "kurenai-tree-binding-itachi-tsukuyomi",
+      "title": "Punir alvo counterado com Tsukuyomi de Itachi",
+      "consumer_character_variant_id": "uchiha-itachi",
+      "consumer_ability_id": "uchiha-itachi--tsukuyomi-3",
+      "consumer_condition": {
+        "kind": "class_damage_payoff",
+        "damage_class": "Mental",
+        "target": "enemy",
+        "timing": "dentro dos 2 turnos após o counter bem-sucedido de Kurenai",
+        "description": "Tsukuyomi é uma habilidade Mental que causa 20 de dano a um inimigo; contra o inimigo counterado por Demonic Illusion: Tree Binding Death, habilidades Mental causam o dobro de dano.",
+        "evidence": "causando 20 de dano"
+      },
+      "provider_match": {
+        "kind": "enemy_damage_taken_amplification",
+        "description": "Demonic Illusion: Tree Binding Death, de Kurenai, após counterar com sucesso uma habilidade Physical ou Chakra, faz o inimigo counterado receber o dobro de dano de habilidades Mental por 2 turnos."
+      },
+      "relation": "setup_payoff",
+      "evidence_level": "semantic",
+      "confidence": "high",
+      "notes": "Compatibilidade direta de classe: Tsukuyomi é Mental e causa dano; a habilidade de Kurenai duplica o dano recebido de habilidades Mental pelo inimigo counterado. A janela só existe após Kurenai counterar com sucesso uma habilidade Physical/Chakra usada nela ou em um aliado. Itachi precisa atingir exatamente esse inimigo dentro dos 2 turnos."
     }
   ],
   "manual_examples": [
