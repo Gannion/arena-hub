@@ -225,7 +225,7 @@ const output = {
     status: "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
     balance_version: balanceUpdate.version,
     balance_source: balanceUpdate.source,
-    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram como candidatos e exigem conferência do destinatário real."],
+    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Kits que já concedem o próprio counter/reflexão não são tratados como consumidores de counter externo.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades."],
     review_dimensions: ["alvo", "destinatário", "classe", "recurso", "gatilho", "duração", "ordem", "custo", "limitações"]
   },
   summary: {
