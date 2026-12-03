@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 639 habilidades revisadas manualmente (61,98%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 651 habilidades revisadas manualmente (63,14%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 639 habilidades revisadas manualmente (61,98%), distribuídas por 108/229 variantes.
-- 1.463 efeitos e condições estruturados identificados; 1.351 revisados manualmente e 112 ainda não revisados.
+- 651 habilidades revisadas manualmente (63,14%), distribuídas por 108/229 variantes.
+- 1.468 efeitos e condições estruturados identificados; 1.363 revisados manualmente e 105 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -190,3 +190,8 @@ Foram concluídos os kits de Hoshigaki Kisame, Hoshigaki Kisame (S) e Hozuki Sui
 ### Lote de revisão — 03/12/2026 (continuação 19)
 
 Foram concluídos os kits de Hyuuga Hanabi, Hyuuga Hiashi (S) e Hyuuga Hinata. A revisão registrou os danos em duas etapas e gatilhos por classe de Hanabi, a reflexão e dano em múltiplos alvos de Hiashi e as sinergias de Byakugan com Gentle Fist e 64 Palms Protection de Hinata. A cobertura chegou a 639/1.031 habilidades (61,98%), distribuídas por 150/229 variantes, com 130 variantes completas. A camada contém 1.463 efeitos/condições, dos quais 1.351 revisados manualmente e 112 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 20)
+
+Foram concluídos os kits de Hyuuga Hinata (S), Hyuuga Neji e Hyuuga Neji (S). Foram registradas as preparações cruzadas de Pressure Point Closure, as alterações de custo de Eight Trigram Sixty-Four Palms e os efeitos de Mountain Crusher Palm sobre defesa, chakra e dano de Sky Palm. A cobertura chegou a 651/1.031 habilidades (63,14%), distribuídas por 153/229 variantes, com 133 variantes completas. A camada contém 1.468 efeitos/condições, dos quais 1.363 revisados manualmente e 105 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
