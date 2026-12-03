@@ -151,7 +151,11 @@ for (const consumer of abilities) {
       const consumerNeedsCountered = Boolean(counterPayoffEffect) && !consumerGrantsOwnCounter;
       const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
         !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
-      if (consumerNeedsCountered && providerCounterReflect && (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
+      const namedCounterSkill = String(counterPayoffEffect?.trigger || "").match(/(?:counterado|countered|refletido|reflected) por ['"]?([^.;,]+)/i)?.[1]?.trim();
+      const namedProviderMatches = !namedCounterSkill ||
+        norm(provider.name).replace(/['"]/g, "").trim() === norm(namedCounterSkill).replace(/['"]/g, "").trim();
+      if (consumerNeedsCountered && providerCounterReflect && namedProviderMatches &&
+          (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
         add(consumer, provider, "counter_reflection_payoff", { evidence: counterPayoffEffect?.evidence || consumer.description_raw, type: counterPayoffEffect?.type, target: counterPayoffEffect?.target, trigger: counterPayoffEffect?.trigger }, pe,
           "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
           ["Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
@@ -175,7 +179,7 @@ for (const consumer of abilities) {
       const cleansesAllHarmful = /todos os efeitos nocivos|all harmful effects|all negative effects/i.test(providerText);
       if (consumerSelfStatus.length && providerCleanse &&
           (cleansesAffliction || cleansesStun || cleansesAllHarmful)) {
-        add(consumer, provider, "cleanse_support", { evidence: consumerSelfStatus[0].evidence }, pe,
+        add(consumer, provider, "cleanse_support", consumerSelfStatus[0], pe,
           "A consumidora possui um efeito negativo não-danoso explicitamente aplicado a si/aliado e a provedora remove o mesmo tipo de efeito.",
           ["A compatibilidade é específica: remoção de Affliction não limpa stun, marcas ou dano já recebido.",
            "Confirmar que o efeito está no destinatário selecionável e permanece ativo quando a limpeza resolve."]);
@@ -194,7 +198,7 @@ for (const consumer of abilities) {
         (needsStatusAfflictionImmunity && /affliction_immunity|harmful_effect_immunity|effect_immunity/.test(providerImmunityType));
       if ((consumerSelfStatus.length || consumerSelfDamageRisk.length) && compatibleImmunity && isExplicitAlly(pe)) {
         const risk = consumerSelfStatus[0] || consumerSelfDamageRisk[0];
-        add(consumer, provider, "immunity_support", { evidence: risk.evidence }, pe,
+        add(consumer, provider, "immunity_support", risk, pe,
           "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
           ["Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
            "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."]);
