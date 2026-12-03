@@ -304,6 +304,16 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "ene
     "Interferência exige evidência literal de alteração de habilidades, não apenas bloqueio defensivo: " +
       candidate.provider_ability_id + " — " + providerText);
 }
+const namedTerminationInterference = graph.candidates.filter((item) =>
+  item.relation === "enemy_named_skill_termination_interference");
+assert.equal(namedTerminationInterference.length, 12,
+  "Toad Oil Projectile deve ser cruzada separadamente com os 12 gatilhos reativos a novas habilidades ofensivas.");
+assert.ok(namedTerminationInterference.every((item) =>
+  item.provider_ability_id === "jiraiya-s--toad-oil-projectile-1" &&
+  item.provider_effect_type === "effect_termination" &&
+  item.caveats.some((caveat) => /Wild Lion Mane/i.test(caveat)) &&
+  item.caveats.some((caveat) => /Action e Control/i.test(caveat))),
+  "A terminação nomeada deve preservar marca, classes Action/Control e ressalva de ordem de resolução.");
 assert.equal(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
   item.consumer_ability_id === "kimimaro--dance-of-the-camellia-1"), false,
