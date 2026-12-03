@@ -198,10 +198,11 @@ for (const consumer of abilities) {
     return (/self|ally|aliad/i.test(target) || mixedSelfCost || (target === "mixed" && explicitSelfCost)) && (explicitSelfCost || directSelfDamage);
   });
   const needsStun = stunPayoffConsumerIds.has(consumer.id);
-  const namedMarkRequirements = [...String(consumer.description_raw || "").matchAll(/(?:marcad[oa]s?|marked)\\s+por\\s*(?:<SkillName>)?\\s*['"]([^'"]+)['"]/gi)]
+  const consumerDescriptionPlain = String(consumer.description_raw || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+  const namedMarkRequirements = [...consumerDescriptionPlain.matchAll(/(?:marcad[oa]s?|marked)\\s+por\\s*['"]([^'"]+)['"]/gi)]
     .map((match) => norm(match[1]).replace(/['’"]/g, "").trim())
     .filter(Boolean);
-  const genericMarkCondition = /\\b(?:se|quando|enquanto|if|when|while)\\s+(?:(?:esse|este|the|this)\\s+)?(?:inimigo|alvo|enemy|target)\\b.{0,65}\\b(?:estiver|for|is|be|becomes)?\\s*(?:marcado|marked)\\b/i.test(consumer.description_raw || "") ||
+  const genericMarkCondition = /\\b(?:se|quando|enquanto|if|when|while)\\s+(?:(?:esse|este|the|this)\\s+)?(?:inimigo|alvo|enemy|target)\\b.{0,65}\\b(?:estiver|for|is|be|becomes)?\\s*(?:marcado|marked)\\b/i.test(consumerDescriptionPlain) ||
     targetStatusNeed.some((effect) => /mark|marcad/i.test([effect.trigger, effect.evidence].join(" ")) && namedMarkRequirements.length === 0);
   const needsMark = namedMarkRequirements.length > 0 || genericMarkCondition;
   const needsDamageAmp = damageNeed.length > 0;
