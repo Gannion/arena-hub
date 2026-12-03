@@ -1287,7 +1287,21 @@
       "ability_id": "gaara-of-the-desert--desert-graveyard-1",
       "character_variant_id": "gaara-of-the-desert",
       "ability_name": "Desert Graveyard",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_affliction_finisher_and_stack_removal",
+          "target": "as specified in official description",
+          "evidence": "Gaara esmaga um inimigo com areia, <Damage>causando 50 de dano affliction<Damage> a ele e <Classes>removendo<Classes> todos os stacks de <SkillName>'Desert Coffin'<SkillName> dele. Esta habilidade <Classes>não pode ser counterada<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 50 de dano affliction e remove todos os stacks de Desert Coffin do alvo. Não pode ser counterada. A remoção dos stacks converte o setup acumulado de Desert Coffin em dano finalizador."
     },
     {
       "ability_id": "gaara-of-the-desert--desert-coffin-2",
@@ -1295,16 +1309,19 @@
       "ability_name": "Desert Coffin",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Gaara envolve um inimigo com uma pilha de areia, <Effects>atordoando<Effects> suas habilidades <Classes>não mental<Classes> por 1 turno. Permanentemente, esse inimigo i",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>não mental<Classes> por 1 turno",
-          "conditional": true
+          "type": "non_mental_skill_stun_and_permanent_finisher_damage_stacks",
+          "target": "as specified in official description",
+          "evidence": "Gaara envolve um inimigo com uma pilha de areia, <Effects>atordoando<Effects> suas habilidades <Classes>não mental<Classes> por 1 turno. Permanentemente, esse inimigo irá <Improvements>receber 25 de dano adicional<Improvements> de <SkillName>'Desert Graveyard'<SkillName>. Essa habilidade acumula.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades não mentais do alvo por 1 turno e faz com que ele receba permanentemente +25 dano de Desert Graveyard. A habilidade acumula; cada aplicação amplia o dano do finalizador, e Graveyard remove todos os stacks após resolver seu dano."
     },
     {
       "ability_id": "gaara-of-the-desert--third-eye-3",
@@ -1312,31 +1329,39 @@
       "ability_name": "Third Eye",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "ally_or_team",
-          "scope": "physical_and_chakra_abilities",
-          "amount": 1,
-          "resource": "random_chakra",
-          "duration": "1 turno após ativação",
-          "trigger": "por 2 turnos, quando uma nova habilidade ofensiva for usada em Gaara ou em seus aliados",
-          "evidence": "<Classes>física/chakra<Classes> - o custo das habilidades será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno",
+          "type": "invisible_conditional_reactive_class_based_protection",
+          "target": "as specified in official description",
+          "evidence": "Por 2 turnos, se uma nova <Classes>habilidade ofensiva<Classes> for <Invisible>usada<Invisible> em <SkillText>Gaara ou em seus aliados<SkillText>, o seguinte acontecerá: <Classes>física/chakra<Classes> - o custo das habilidades será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno; <Classes>affliction<Classes> - <Defense>recupera 10 de vida<Defense> e <Defense>ignorar dano affliction<Defense> por 1 turno; <Classes>mental<Classes> - Ficará <Defense>invulnerável<Defense> por 1 turno. Essa habilidade <Effects>termina após ser ativada<Effects> e é <Invisible>invisível<Invisible>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Só se aplica a habilidades físicas/chakra",
-            "A ativação depende de uma habilidade ofensiva ser usada em Gaara ou em um aliado",
-            "O efeito termina após ser ativado"
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado contra o texto oficial; redução de custo é condicional ao ataque recebido."
+      "review_notes": "Por 2 turnos, observa habilidades ofensivas usadas em Gaara ou aliados. Quando ativada por uma classe: física/chakra reduz custos em 1 chakra aleatório por 1 turno; affliction cura 10 e concede imunidade a dano affliction por 1 turno; mental concede invulnerabilidade por 1 turno. A habilidade termina após ativar e é invisível. O resultado depende da classe da habilidade recebida.",
+      "conditions": []
     },
     {
       "ability_id": "gaara-of-the-desert--sand-shield-4",
       "character_variant_id": "gaara-of-the-desert",
       "ability_name": "Sand Shield",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Gaara of the Desert <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Gaara of the Desert por 1 turno."
     },
     {
       "ability_id": "kankuro--black-secret-machine-one-shot-1",
@@ -3696,14 +3721,19 @@
       "ability_name": "Sand Mastery",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "5 de <Defense>defesa destrutível<Defense> permanente. Permanentemente, as habilidades de Gaara <Improvements>custarão 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "permanent_destructible_defense_and_random_chakra_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Usando a areia tanto para se defender quanto para atacar, Gaara ganha 5 de <Defense>defesa destrutível<Defense> permanente. Permanentemente, as habilidades de Gaara <Improvements>custarão 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 5 de defesa destrutível permanente e reduz permanentemente em 1 chakra aleatório o custo das habilidades de Gaara. É uma melhoria permanente de defesa e eficiência de recurso."
     },
     {
       "ability_id": "gaara-rehabilitated--desert-imperial-funeral-2",
@@ -3711,26 +3741,59 @@
       "ability_name": "Desert Imperial Funeral",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "ão poderá <Damage>reduzir dano<Damage> ou se tornar <Damage>invulnerável<Damage>, e suas habilidades <Effects>custarão 1 chakra aleatório adicional<Effects>. Se esse inimigo estiver afetado por <SkillName>'Quicksand Waterfall'<SkillName>, o <",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "piercing_damage_defense_lock_and_conditional_cost_increase",
+          "target": "as specified in official description",
+          "evidence": "Gaara <Damage>causa 25 de dano perfurante<Damage> a um inimigo. Por 1 turno, esse inimigo não poderá <Damage>reduzir dano<Damage> ou se tornar <Damage>invulnerável<Damage>, e suas habilidades <Effects>custarão 1 chakra aleatório adicional<Effects>. Se esse inimigo estiver afetado por <SkillName>'Quicksand Waterfall'<SkillName>, o <Effects>custo aumentará em 2 chakras aleatórios<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante. Por 1 turno, impede o alvo de reduzir dano ou ficar invulnerável e aumenta em 1 chakra aleatório o custo de suas habilidades; se estiver sob Quicksand Waterfall, o aumento de custo é de 2 chakras aleatórios. Sinergia direta com a marca global de Quicksand Waterfall."
     },
     {
       "ability_id": "gaara-rehabilitated--quicksand-waterfall-3",
       "character_variant_id": "gaara-rehabilitated",
       "ability_name": "Quicksand Waterfall",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_destructible_defense_area_damage_and_reactive_defense_gain",
+          "target": "as specified in official description",
+          "evidence": "Gaara cria enormes ondas de areia. Por 4 turnos, Gaara e seus aliados ganham 10 de <Defense>defesa destrutível<Defense> e todos os inimigos <Damage>recebem 10 de dano<Damage>*. Durante esse tempo, se Gaara ou um aliado <Classes>receber dano novo não affliction<Classes>, ganhará 5 de <Defense>defesa destrutível<Defense> no turno seguinte.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, concede 10 de defesa destrutível a Gaara e aliados e causa 10 de dano a todos os inimigos. Durante esse período, se Gaara ou aliado receber novo dano não-affliction, ganha +5 defesa destrutível no turno seguinte. Prepara o custo aumentado de Desert Imperial Funeral contra inimigos afetados."
     },
     {
       "ability_id": "gaara-rehabilitated--shield-of-shukaku-4",
       "character_variant_id": "gaara-rehabilitated",
       "ability_name": "Shield of Shukaku",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_destructible_defense",
+          "target": "as specified in official description",
+          "evidence": "Gaara usa a defesa absoluta mais resistente, criando um escudo protetor à frente de sua equipe, concedendo 20 <Defense>pontos de defesa destrutível<Defense> por 3 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 20 de defesa destrutível à equipe por 3 turnos."
     },
     {
       "ability_id": "drunken-lee--unpredictable-assault-1",
@@ -10130,25 +10193,81 @@
       "ability_id": "fukasaku-and-shima-s--frog-song-1",
       "character_variant_id": "fukasaku-and-shima-s",
       "ability_name": "Frog Song",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_over_time_and_conditional_cost",
+          "target": "as specified in official description",
+          "evidence": "Fukasaku e Shima (S) usam seu genjutsu característico para executar o Frog Song. Eles miram em 1 inimigo e causam 15 de dano affliction por 2 turnos. Durante Toad Confrontation Singing, esta habilidade custará 1 chakra aleatório em vez disso.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 15 de dano affliction ao inimigo por 2 turnos. Durante Toad Confrontation Singing, o custo muda para 1 chakra aleatório em vez do custo normal. A redução/alteração de custo é condicional ao estado da habilidade de equipe."
     },
     {
       "ability_id": "fukasaku-and-shima-s--sand-dust-2",
       "character_variant_id": "fukasaku-and-shima-s",
       "ability_name": "Sand Dust",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_non_mental_skill_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz o time de Fukasaku and Shima invulnerável a habilidades non-mental por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede à equipe invulnerabilidade contra habilidades non-mental por 1 turno. É imunidade seletiva por classe, não proteção contra habilidades mentais."
     },
     {
       "ability_id": "fukasaku-and-shima-s--toad-confrontation-singing-3",
       "character_variant_id": "fukasaku-and-shima-s",
       "ability_name": "Toad Confrontation Singing",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_and_conditional_non_mental_offensive_stun",
+          "target": "as specified in official description",
+          "evidence": "Fukasaku and Shima mira em todos os inimigos, causando 15 de dano a eles por 2 turnos. Por 1 turn, se eles usarem uma nova habilidade ofensiva não-Mental, eles terão suas habilidades ofensivas não-Mental atordoadas por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 15 de dano a todos os inimigos por 2 turnos. Por 1 turno, se usarem nova habilidade ofensiva não-Mental, suas habilidades ofensivas não-Mental ficam atordoadas por 1 turno. Prepara a condição de custo reduzido de Frog Song."
     },
     {
       "ability_id": "fukasaku-and-shima-s--frogs-tag-team-4",
       "character_variant_id": "fukasaku-and-shima-s",
       "ability_name": "Frogs Tag Team",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Fukasaku and Shima (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Fukasaku and Shima (S) por 1 turno."
     },
     {
       "ability_id": "sennin-naruto-s--frog-kata-kick-1",
@@ -22169,9 +22288,20 @@
       "female-animal-path-pein-s--rampaging-buffalo-2",
       "female-animal-path-pein-s--venomous-centipede-3",
       "female-animal-path-pein-s--giant-crab-4",
-      "female-animal-path-pein-s--stampeding-rhino-5"
+      "female-animal-path-pein-s--stampeding-rhino-5",
+      "fukasaku-and-shima-s--frog-song-1",
+      "fukasaku-and-shima-s--sand-dust-2",
+      "fukasaku-and-shima-s--toad-confrontation-singing-3",
+      "fukasaku-and-shima-s--frogs-tag-team-4",
+      "gaara-of-the-desert--desert-graveyard-1",
+      "gaara-of-the-desert--desert-coffin-2",
+      "gaara-of-the-desert--sand-shield-4",
+      "gaara-rehabilitated--sand-mastery-1",
+      "gaara-rehabilitated--desert-imperial-funeral-2",
+      "gaara-rehabilitated--quicksand-waterfall-3",
+      "gaara-rehabilitated--shield-of-shukaku-4"
     ],
-    "reviewed_count": 567,
+    "reviewed_count": 578,
     "reviewed_at": "2026-12-03"
   }
 }
