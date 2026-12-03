@@ -4,6 +4,7 @@ const readJson = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.
 const characters = readJson("../data/personagens.json").records || [];
 const abilities = readJson("../data/habilidades.json").records || [];
 const synergies = readJson("../data/sinergias.json");
+const appSource = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
 const errors = [];
 const characterById = new Map(characters.map((item) => [item.id, item]));
 const abilityById = new Map(abilities.map((item) => [item.id, item]));
@@ -61,6 +62,9 @@ for (const id of familyIds) {
   if (!(synergies.methodology?.coverage_policy?.interaction_families || []).some((item) => item.id === id)) {
     errors.push(`Família ausente da metodologia: ${id}`);
   }
+}
+for (const kind of providerKinds) {
+  if (!appSource.includes(`kind === "${kind}"`)) errors.push(`Motor sem suporte declarado para o provedor: ${kind}`);
 }
 for (const example of synergies.manual_examples || []) {
   if (!ruleIds.has(example.related_rule_id)) errors.push(`Exemplo manual aponta para regra inexistente: ${example.id}`);
