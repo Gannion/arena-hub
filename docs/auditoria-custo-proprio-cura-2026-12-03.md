@@ -48,3 +48,18 @@ Workflow oficial **#315**: sucesso. A geração, testes do grafo, validações g
 ## Limite da conclusão
 
 Os 252 pares continuam candidatos. Não afirmam que a cura necessariamente compensa o custo: o jogo precisa confirmar se a cura pode ser aplicada após cada custo, se o efeito é curável e qual é a ordem de resolução. A ausência de um par de redução/invulnerabilidade não significa que o efeito nunca funcione; significa que ainda não há evidência suficiente para recomendá-lo como mitigação do custo próprio.
+
+
+## Atualização de destinatário misto — 03/12/2026
+
+Chakra Transfer, de Karin (S), possui dois destinatários distintos no mesmo efeito composto: Karin recebe 5 de dano Affliction; o aliado que a morde recebe a cura de 35. A interpretação foi corrigida para `target: "mixed"` com `recipient_options: ["self", "ally"]`, e o resumo de qualidade foi atualizado de 86 para 87 efeitos com destinatários múltiplos.
+
+A detecção não foi ampliada genericamente para todo efeito `mixed`: isso produziu falsos positivos em suporte de recurso e cooldown. O helper genérico voltou a exigir destinatário aliado direto; somente o efeito de Chakra Transfer, com evidência literal de cura no aliado, é reconhecido como ramo aliado para `protection_window`.
+
+Resultado validado no workflow **#363**:
+- `protection_window`: 252 pares, incluindo 14 em que Chakra Transfer pode curar após o custo próprio de outro personagem;
+- `immunity_support`: 20 pares, incluindo os dois provedores que podem proteger a própria Karin do custo de Chakra Transfer;
+- `resource_support`: 66 pares, sem a expansão indevida de destinatários mistos;
+- total do grafo: 2.401 relações candidatas.
+
+Os 14 pares de cura exigem que Karin escolha o personagem que sofreu o custo como destinatário da cura. Chakra Transfer não impede o custo e a própria Karin continua pagando 5 de dano Affliction.
