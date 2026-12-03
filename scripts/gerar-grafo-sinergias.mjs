@@ -198,8 +198,12 @@ for (const consumer of abilities) {
     return (/self|ally|aliad/i.test(target) || mixedSelfCost || (target === "mixed" && explicitSelfCost)) && (explicitSelfCost || directSelfDamage);
   });
   const needsStun = stunPayoffConsumerIds.has(consumer.id);
-  const needsMark = targetStatusNeed.some((e) => /mark|marcad/i.test([e.trigger,e.evidence].join(" "))) ||
-    /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,70}(?:enemy|target).{0,45}marked/i.test(description);
+  const namedMarkRequirements = [...String(consumer.description_raw || "").matchAll(/(?:marcad[oa]s?|marked)\\s+por\\s*(?:<SkillName>)?\\s*['"]?([^<.'"]+?)['"]?\\s*(?:<SkillName>)?/gi)]
+    .map((match) => norm(match[1]).replace(/['’"]/g, "").trim())
+    .filter(Boolean);
+  const genericMarkCondition = /\\b(?:se|quando|enquanto|if|when|while)\\s+(?:(?:esse|este|the|this)\\s+)?(?:inimigo|alvo|enemy|target)\\b.{0,65}\\b(?:estiver|for|is|be|becomes)?\\s*(?:marcado|marked)\\b/i.test(consumer.description_raw || "") ||
+    targetStatusNeed.some((effect) => /mark|marcad/i.test([effect.trigger, effect.evidence].join(" ")) && namedMarkRequirements.length === 0);
+  const needsMark = namedMarkRequirements.length > 0 || genericMarkCondition;
   const needsDamageAmp = damageNeed.length > 0;
   const needsResource = costNeed.length > 0 || /(?:custo|custará|custam|cost).{0,50}(?:adicional|a mais|extra|increase)/i.test(description);
   const counterPayoffNeed = ce.find((effect) => {
@@ -228,10 +232,26 @@ for (const consumer of abilities) {
           "A habilidade consumidora apresenta condição/benefício ligado a alvo atordoado e a provedora aplica atordoamento a inimigo.",
           ["Somente provedores de atordoamento do personagem inteiro entram; stun de habilidades Physical/Chakra/Mental não satisfaz a condição de inimigo atordoado.", "Confirmar mesmo inimigo, duração ativa e ordem de resolução.", "Finishing Raikiri também possui sequência interna com Lightning Beast Fang; este par cobre apenas o ramo de alvo já atordoado."]);
       }
-      if (needsMark && typeIs(pe, /mark|enemy_mark|conditional_target_mark/) && isEnemy(pe)) {
+      const providerMarkType = norm(pe.type);
+      const providerMarkEvidence = String(pe.evidence || "");
+      const providerAppliesExplicitEnemyMark =
+        /\\bmarc(?:a|ando|ado|ada|ados|adas)\\b|\\bmark(?:s|ed|ing)?\\b/i.test(providerMarkEvidence) &&
+        !/venom|beetle|mark_duration|mark_bonus|mark_consumption|katsu_mark/i.test(providerMarkType) &&
+        !/\\b(?:alveja|alvejar|targets?|targeting)\\b/i.test(providerMarkEvidence) &&
+        isExplicitEnemy(pe);
+      const namedMarkProviderMatches = namedMarkRequirements.length === 0 ||
+        namedMarkRequirements.some((requiredName) => requiredName === norm(provider.name).replace(/['’"]/g, "").trim());
+      if (needsMark && providerAppliesExplicitEnemyMark && namedMarkProviderMatches) {
         add(consumer, provider, "setup_payoff_mark", { evidence: consumer.description_raw }, pe,
-          "A consumidora depende de alvo marcado e a provedora pode aplicar marca em inimigo.",
-          ["Confirmar tipo de marca, mesmo alvo, duração e se a marca pode ser consumida/substituída."]);
+          namedMarkRequirements.length
+            ? "A consumidora exige marca aplicada por habilidade nominal específica; a provedora corresponde ao nome exigido."
+            : "A consumidora depende de um inimigo com marca explícita e a provedora aplica uma marca de inimigo compatível.",
+          [
+            namedMarkRequirements.length
+              ? "A marca nominal não é intercambiável com outras marcas; validar mesma habilidade de origem, mesmo alvo e duração."
+              : "Confirmar que a marca é um estado explícito no inimigo, não apenas alvo selecionado, Venom Beetle, bônus de marca ou consumo de marca.",
+            "Confirmar mesmo inimigo, duração e ordem de resolução; marcas aplicadas a aliados ou a outros alvos não satisfazem o requisito."
+          ]);
       }
       if (needsDamageAmp && damageAmplificationProviderIds.has(provider.id) && isEnemy(pe) && /damage_taken_increase|damage_vulnerability|damage_amplification|target_damage_amplification/.test(norm(pe.type))) {
         const scopeText = [pe.evidence, pe.trigger, ...(pe.limitations || [])].join(' ');
