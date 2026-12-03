@@ -77,3 +77,30 @@ Não converter automaticamente uma categoria em outra. Uma habilidade documentad
 4. Validar a estrutura antes de ampliar para o elenco completo.
 
 Este documento é uma proposta de estrutura, não uma base de dados preenchida nem uma afirmação de que habilidades e missões já foram verificadas.
+
+
+## 8. Controle de atualização das fontes
+
+A data de atualização do jogo e a data de atualização de uma ferramenta comunitária são informações diferentes e devem ser registradas separadamente.
+
+### Naruto Arena Classic — fonte oficial
+- Arquivo de notícias: https://www.naruto-arena.site/news-archive
+- Última atualização identificada nesta consulta: **Balance Update 2.1.3 — 24/11/2026 às 19:00**.
+- A versão oficial deve ser usada como referência para identificar mudanças de balanceamento e conteúdo.
+
+### Naruto Helper — ferramenta auxiliar
+- Endereço oficial divulgado pelo site do jogo: https://na-helper.vercel.app/
+- A página pública consultada não exibe número de versão, changelog nem data de última atualização.
+- Portanto, **não atribuir uma data de atualização ao Helper sem evidência verificável**.
+- A consulta desta ferramenta deve ser registrada com a data em que o Arena Hub a verificou, sem confundir essa data com a data em que o próprio Helper foi atualizado.
+- O Helper pode auxiliar na consulta e geração de equipes, mas não deve ser tratado como fonte primária de regras ou como prova de sinergia.
+
+### Campos recomendados para monitoramento de fontes
+Cada fonte externa pode manter:
+- `last_checked_at`: quando o Arena Hub consultou a fonte pela última vez.
+- `last_published_update_at`: data da última atualização publicada pela própria fonte, se disponível.
+- `version_label`: versão informada pela fonte, se disponível.
+- `update_detection_method`: changelog, arquivo oficial, commit público, metadado de implantação ou não identificável.
+- `freshness_status`: `current`, `stale` ou `unknown`.
+
+Nunca preencher `last_published_update_at` com `last_checked_at`. Quando a fonte não publica uma data ou versão, o status deve permanecer `unknown`.
