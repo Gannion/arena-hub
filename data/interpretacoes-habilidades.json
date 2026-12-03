@@ -18794,25 +18794,81 @@
       "ability_id": "shinobi-alliance-sakura-s--empowered-devasting-punch-1",
       "character_variant_id": "shinobi-alliance-sakura-s",
       "ability_name": "Empowered Devasting Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "primary_and_area_damage_with_seal_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Amplificando sua força, Sakura causa <Damage>20 de dano a um inimigo<Damage> e <Damage>10 de dano a todos os outros<Damage>. Enquanto <SkillName>'Strength of a Hundred Seal'<SkillName> estiver ativo, essa habilidade irá causar <Damage>35 de dano a um inimigo<Damage> e <Damage>15 de dano a todos os outros<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano ao alvo principal e 10 aos demais inimigos. Durante Strength of a Hundred Seal, aumenta para 35 no alvo principal e 15 nos demais. O bônus é condicionado ao estado do selo."
     },
     {
       "ability_id": "shinobi-alliance-sakura-s--superior-healing-2",
       "character_variant_id": "shinobi-alliance-sakura-s",
       "ability_name": "Superior Healing",
-      "effects": []
+      "effects": [
+        {
+          "type": "proportional_healing_affliction_removal_and_seal_cost_cooldown_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Com suas habilidades superiores de cura, Sakura <Defense>restaura metade da vida perdida de um aliado<Defense>, arredondando para baixo, e <Defense>remove todos os efeitos de dano affliction inimigos<Defense> dele. Enquanto <SkillName>'Strength of a Hundred Seal'<SkillName> estiver ativa, essa habilidade <Improvements>irá custar 1 chakra aleatório e não terá cooldown<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Restaura metade da vida perdida de um aliado, arredondando para baixo, e remove todos os efeitos de dano affliction inimigos dele. Durante Strength of a Hundred Seal, custa 1 chakra aleatório e não tem cooldown. A redução de cooldown e o custo são condicionais ao selo."
     },
     {
       "ability_id": "shinobi-alliance-sakura-s--strength-of-a-hundred-seal-3",
       "character_variant_id": "shinobi-alliance-sakura-s",
       "ability_name": "Strength of a Hundred Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "three_stack_resource_and_self_cleanse_heal_reactivation",
+          "target": "as specified in official description",
+          "evidence": "Sakura ganha <Effects><SkillText>3 Selos<SkillText><Effects>. Durante esse tempo, sempre que <SkillText>usar uma habilidade que não seja sua invulnerabilidade<SkillText>, ela <Effects>consumirá 1 Selo<Effects>. Enquanto <SkillName>'Strength of a Hundred Seal'<SkillName> estiver ativa, Sakura pode usar essa habilidade novamente sem custo para <Defense>restaurar 25 de vida e remover todos os efeitos ofensivos<Defense> sobre si.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 3 selos. Cada habilidade usada por Sakura, exceto sua habilidade de invulnerabilidade, consome 1 selo. Enquanto o selo estiver ativo, ela pode reutilizar esta habilidade sem custo para curar 25 de vida e remover todos os efeitos ofensivos sobre si. A descrição não esclarece se a reutilização de Strength of a Hundred Seal também consome selo; manter essa interação como ponto a validar."
     },
     {
       "ability_id": "shinobi-alliance-sakura-s--summoning-katsuyu-4",
       "character_variant_id": "shinobi-alliance-sakura-s",
       "ability_name": "Summoning: Katsuyu",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Sakura (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Sakura (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-sai-s--tiger-vision-staring-bullet-1",
@@ -18820,42 +18876,79 @@
       "ability_name": "Tiger Vision Staring Bullet",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Usando essa técnica de selamento, Sai atordoa permanentemente as habilidades ofensivas de um inimigo e causa 25 de dano a ele a cada turno. Se es",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades ofensivas de um inimigo e causa 25 de dano a ele a cada",
-          "conditional": true
-        },
-        {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "ausa 25 de dano a ele a cada turno. Se esse inimigo usar uma nova habilidade, esta habilidade terminará e Sai ganhará 1 chakra de Genjutsu. Esta habilidade termina se Sai for morto.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "persistent_offensive_skill_stun_and_damage_with_termination_trigger",
+          "target": "as specified in official description",
+          "evidence": "Usando essa técnica de selamento, Sai atordoa permanentemente as habilidades ofensivas de um inimigo e causa 25 de dano a ele a cada turno. Se esse inimigo usar uma nova habilidade, esta habilidade terminará e Sai ganhará 1 chakra de Genjutsu. Esta habilidade termina se Sai for morto.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica stun permanente às habilidades ofensivas do alvo e causa 25 de dano por turno. Se o alvo usar nova habilidade, o efeito termina e Sai ganha 1 chakra Genjutsu. Também termina se Sai morrer. O termo 'permanente' é limitado pelas condições explícitas de término."
     },
     {
       "ability_id": "shinobi-alliance-sai-s--great-beast-painting-kamikaze-birds-2",
       "character_variant_id": "shinobi-alliance-sai-s",
       "ability_name": "Great Beast Painting: Kamikaze Birds",
-      "effects": []
+      "effects": [
+        {
+          "type": "persistent_piercing_damage_and_non_affliction_damage_vulnerability_with_action_trigger",
+          "target": "as specified in official description",
+          "evidence": "Sai faz com que um inimigo receba 5 de dano adicional de habilidades não-Affliction* e causa 10 de dano perfurante a ele a cada turno permanentemente. Se esse inimigo usar uma nova habilidade, ele receberá 20 de dano perfurante e essa habilidade terminará. Esta habilidade termina se Sai for morto.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "O alvo recebe +5 dano de habilidades não-Affliction e sofre 10 de dano perfurante por turno permanentemente. Se usar nova habilidade, recebe mais 20 dano perfurante e o efeito termina. Também termina se Sai morrer."
     },
     {
       "ability_id": "shinobi-alliance-sai-s--great-beast-painting-ink-warriors-3",
       "character_variant_id": "shinobi-alliance-sai-s",
       "ability_name": "Great Beast Painting: Ink Warriors",
-      "effects": []
+      "effects": [
+        {
+          "type": "two_target_destructible_defense_and_target_specific_skill_cost_triggers",
+          "target": "as specified in official description",
+          "evidence": "Sai concede a si mesmo e a um aliado 20 pontos de defesa destrutível. Se a defesa destrutível desse aliado for destruída, 'Great Beast Painting: Kamikaze Birds' não terá custo por 1 turno. Se a defesa destrutível de Sai for destruída, 'Tiger Vision Staring Bullet' custará 1 chakra aleatório por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 20 de defesa destrutível a Sai e um aliado. Se a defesa do aliado for destruída, Kamikaze Birds custa zero por 1 turno; se a defesa de Sai for destruída, Tiger Vision Staring Bullet passa a custar 1 chakra aleatório por 1 turno. Os dois gatilhos têm alvos e consequências distintos."
     },
     {
       "ability_id": "shinobi-alliance-sai-s--sai-kunai-parry-4",
       "character_variant_id": "shinobi-alliance-sai-s",
       "ability_name": "Sai Kunai Parry",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Sai (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Sai (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-kakashi-s--kubikiribouchou-heavy-attack-1",
@@ -20297,42 +20390,79 @@
       "ability_name": "Water Dragon Bomb",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Mei <Damage>causa 25 de dano<Damage> a um inimigo e <Effects>atordoa suas habilidades<Effects> por 1 turno. Depois disso, todos os outros inimigos terão o custo de suas",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": false
-        },
-        {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "migo e <Effects>atordoa suas habilidades<Effects> por 1 turno. Depois disso, todos os outros inimigos terão o custo de suas habilidades ofensivas <Improvements>aumentado em 1 chakra aleatório<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage_stun_and_other_enemy_offensive_cost_increase",
+          "target": "as specified in official description",
+          "evidence": "Mei <Damage>causa 25 de dano<Damage> a um inimigo e <Effects>atordoa suas habilidades<Effects> por 1 turno. Depois disso, todos os outros inimigos terão o custo de suas habilidades ofensivas <Improvements>aumentado em 1 chakra aleatório<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e atordoa as habilidades do alvo por 1 turno. Depois, todos os outros inimigos têm o custo das habilidades ofensivas aumentado em 1 chakra aleatório. O alvo principal e os demais inimigos recebem efeitos diferentes."
     },
     {
       "ability_id": "shinobi-alliance-mei-s--acid-mud-2",
       "character_variant_id": "shinobi-alliance-mei-s",
       "ability_name": "Acid Mud",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_non_affliction_damage_suppression_and_conditional_stack_reapplication",
+          "target": "as specified in official description",
+          "evidence": "Mei <Damage>causa 10 de dano affliction<Damage> a todos os inimigos por 1 turno, <Effects>reduzindo<Effects> permanentemente o<Improvements> dano não-affliction<Improvements> deles em 5 <Defense>até que usem<Defense> uma nova <Classes>habilidade que cause dano não-affliction<Classes>. Os <Effects>efeitos que não causam dano<Effects> dessa habilidade serão <Improvements>reaplicados<Improvements> se uma nova <Classes>habilidade de atordoamento<Classes> for usada em um <SkillText>inimigo afetado<SkillText>. Cada <Invisible>stack<Invisible> é removido <Invisible>uma vez por turno<Invisible>. Termina quando Mei <Damage>morrer<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos por 1 turno e reduz permanentemente em 5 o dano não-affliction que cada alvo causa, até ele usar nova habilidade que cause dano não-affliction. Efeitos não-danosos desta habilidade são reaplicados se uma nova habilidade de stun for usada em um inimigo afetado. Cada stack é removido uma vez por turno. Termina quando Mei morre. É uma pressão acumulável com condição de recuperação do dano causado pelo alvo."
     },
     {
       "ability_id": "shinobi-alliance-mei-s--silent-mist-3",
       "character_variant_id": "shinobi-alliance-mei-s",
       "ability_name": "Silent Mist",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_reactive_primary_class_stun",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, se um inimigo <Effects>usar uma nova habilidade <Classes>ofensiva<Classes><Effects>, ele será <Effects>atordoado<Effects> por 1 turno na <Classes>classe primária<Classes> dessa habilidade. Essa habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, quando um inimigo usa nova habilidade ofensiva, atordoa por 1 turno a classe primária daquela habilidade. É invisível. O stun é adaptado à classe da habilidade ofensiva usada, não é um stun universal de todas as classes."
     },
     {
       "ability_id": "shinobi-alliance-mei-s--mei-flee-4",
       "character_variant_id": "shinobi-alliance-mei-s",
       "ability_name": "Mei Flee",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Shinobi Alliance Mei (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Mei (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-pakura-s--scorch-release-1",
@@ -25732,9 +25862,21 @@
       "shinobi-alliance-lee-s--konoha-rising-wind-1",
       "shinobi-alliance-lee-s--konoha-great-whirlwind-2",
       "shinobi-alliance-lee-s--one-man-front-lotus-3",
-      "shinobi-alliance-lee-s--lee-heavy-block-4"
+      "shinobi-alliance-lee-s--lee-heavy-block-4",
+      "shinobi-alliance-mei-s--water-dragon-bomb-1",
+      "shinobi-alliance-mei-s--acid-mud-2",
+      "shinobi-alliance-mei-s--silent-mist-3",
+      "shinobi-alliance-mei-s--mei-flee-4",
+      "shinobi-alliance-sai-s--tiger-vision-staring-bullet-1",
+      "shinobi-alliance-sai-s--great-beast-painting-kamikaze-birds-2",
+      "shinobi-alliance-sai-s--great-beast-painting-ink-warriors-3",
+      "shinobi-alliance-sai-s--sai-kunai-parry-4",
+      "shinobi-alliance-sakura-s--empowered-devasting-punch-1",
+      "shinobi-alliance-sakura-s--superior-healing-2",
+      "shinobi-alliance-sakura-s--strength-of-a-hundred-seal-3",
+      "shinobi-alliance-sakura-s--summoning-katsuyu-4"
     ],
-    "reviewed_count": 858,
+    "reviewed_count": 870,
     "reviewed_at": "2026-12-03"
   }
 }
