@@ -178,12 +178,20 @@ for (const consumer of abilities) {
       // Um kit pode ter counter próprio e, ainda assim, possuir payoff separado que também
       // é ativado por counters de aliados. A existência do counter próprio não invalida esse payoff.
       const consumerNeedsCountered = Boolean(counterPayoffEffect);
-      const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
-        !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
+      const payoffConditionText = [counterPayoffEffect?.target, counterPayoffEffect?.trigger, counterPayoffEffect?.evidence].join(" ");
+      const payoffNeedsCounter = /counterado|countered/i.test(payoffConditionText);
+      const payoffNeedsReflection = /refletido|reflected/i.test(payoffConditionText);
+      const providerType = norm(pe.type);
+      const providerCanCounter = /counter/i.test(providerType) &&
+        !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(providerType);
+      const providerCanReflect = /reflect/i.test(providerType) &&
+        !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(providerType);
+      const mechanicMatches = (payoffNeedsCounter && providerCanCounter) ||
+        (payoffNeedsReflection && providerCanReflect);
       const namedCounterSkill = String(counterPayoffEffect?.trigger || "").match(/(?:counterado|countered|refletido|reflected) por ['"]?([^.;,]+)/i)?.[1]?.trim();
       const namedProviderMatches = !namedCounterSkill ||
         norm(provider.name).replace(/['"]/g, "").trim() === norm(namedCounterSkill).replace(/['"]/g, "").trim();
-      if (consumerNeedsCountered && providerCounterReflect && namedProviderMatches &&
+      if (consumerNeedsCountered && mechanicMatches && namedProviderMatches &&
           (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
         add(consumer, provider, "counter_reflection_payoff", { evidence: counterPayoffEffect?.evidence || consumer.description_raw, type: counterPayoffEffect?.type, target: counterPayoffEffect?.target, trigger: counterPayoffEffect?.trigger }, pe,
           "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
@@ -290,7 +298,7 @@ const output = {
     balance_version: balanceUpdate.version,
     balance_source: balanceUpdate.source,
     reviewed_interaction_families: ["defense window", "effect removal/cleanse", "counter/reflection", "immunity", "cooldown", "skill termination/cancellation/replacement/suppression"],
-    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Kits que já concedem o próprio counter/reflexão não são tratados como consumidores de counter externo.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades."],
+    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Um counter próprio não invalida payoff separado explicitamente condicionado a inimigo counterado/refletido; o provedor externo ainda precisa corresponder à mecânica exata exigida.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades."],
     review_dimensions: ["alvo", "destinatário", "classe", "recurso", "gatilho", "duração", "ordem", "custo", "limitações"]
   },
   summary: {
