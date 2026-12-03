@@ -1,0 +1,54 @@
+import { readFile } from "node:fs/promises";
+
+const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
+const [charactersData, abilitiesData, interpretations] = await Promise.all([
+  readJson("../data/personagens.json"),
+  readJson("../data/habilidades.json"),
+  readJson("../data/interpretacoes-habilidades.json")
+]);
+
+const characters = new Set(charactersData.records.map((item) => item.id));
+const abilities = new Map(abilitiesData.records.map((item) => [item.id, item]));
+const errors = [];
+
+if (interpretations.records.length !== abilities.size) {
+  errors.push(`Esperadas ${abilities.size} interpretações, encontradas ${interpretations.records.length}.`);
+}
+
+const seen = new Set();
+for (const record of interpretations.records) {
+  if (seen.has(record.ability_id)) errors.push(`Interpretação duplicada: ${record.ability_id}`);
+  seen.add(record.ability_id);
+  const ability = abilities.get(record.ability_id);
+  if (!ability) {
+    errors.push(`Habilidade inexistente: ${record.ability_id}`);
+    continue;
+  }
+  if (!characters.has(record.character_variant_id)) errors.push(`Variante inexistente: ${record.character_variant_id}`);
+  if (ability.character_variant_id !== record.character_variant_id) errors.push(`Vínculo de variante divergente: ${record.ability_id}`);
+
+  for (const effect of [...(record.effects || []), ...(record.conditions || [])]) {
+    if (effect.evidence && !ability.description_raw.includes(effect.evidence)) {
+      errors.push(`Evidência não literal em ${record.ability_id}: ${effect.type || effect.kind || "condição"}`);
+    }
+    if (effect.review_status !== "manually_reviewed" && effect.review_required !== true) {
+      errors.push(`Sinal não revisado sem flag review_required em ${record.ability_id}`);
+    }
+  }
+}
+
+const manualIds = interpretations.manual_review_summary?.reviewed_ability_ids || [];
+if (new Set(manualIds).size !== manualIds.length) errors.push("IDs duplicados no resumo de revisão manual.");
+for (const id of manualIds) {
+  const record = interpretations.records.find((item) => item.ability_id === id);
+  if (!record || record.review_status !== "manually_reviewed") errors.push(`Revisão manual sem registro correspondente: ${id}`);
+}
+
+if (errors.length) {
+  console.error("Validação das interpretações falhou:");
+  errors.forEach((error) => console.error("- " + error));
+  process.exitCode = 1;
+} else {
+  const effects = interpretations.records.reduce((total, record) => total + (record.effects || []).length, 0);
+  console.log(`Interpretações válidas: ${seen.size} habilidades, ${effects} efeitos, ${manualIds.length} habilidades revisadas manualmente.`);
+}
