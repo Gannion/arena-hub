@@ -73,3 +73,11 @@ Separar provedores em:
 - `ally_death_prevention`
 
 Manter bypass/ignorar invulnerabilidade em uma família ofensiva própria. Imunidade a counter/reflexão da própria habilidade deve ser filtro de execução, nunca relação de suporte.
+
+## Refinamento do grafo após a auditoria
+
+- A família immunity_support foi reduzida de 25 para **18 pares**.
+- Yota (S) — Weather Manipulation: Rain: Water Spheres foi removido como consumidor de imunidade a stun. Ser atordoado é gatilho positivo para ganhar Rain Stack e recuperar vida; imunidade pode bloquear esse benefício, portanto a relação seria anti-sinergia.
+- Permanecem apenas consumidores com risco negativo explícito: custos próprios de dano Affliction ou status nocivo aplicado a si/aliado. Efeitos positivos condicionados a stun/affliction não são vulnerabilidades.
+- Gate Release de Maito Gai dura 6 turnos e aplica dano Affliction durante a janela; as imunidades identificadas de 3 turnos são apenas **proteção parcial**. O gerador agora registra essa diferença como ressalva, em vez de sugerir cobertura integral.
+- A suíte oficial de regressão valida a exclusão de Yota e a ressalva de cobertura parcial de Gate Release.
