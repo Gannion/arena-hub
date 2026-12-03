@@ -195,6 +195,8 @@ function toggleCollectionCharacter(id) {
     unlockedCharacterIds.add(id);
   }
   const saved = saveCollection();
+  generatedSuggestions = [];
+  $("#recommendations").innerHTML = "";
   renderCollection();
   if (!$("#encyclopedia-panel").classList.contains("hidden")) renderCharacters();
   renderBuilder();
@@ -280,6 +282,8 @@ async function importCollection(file) {
     if (!saveCollection()) throw new Error("O navegador não permitiu salvar o backup importado.");
     renderCollection();
     renderCharacters();
+    generatedSuggestions = [];
+    $("#recommendations").innerHTML = "";
     renderBuilder();
     window.alert("Backup importado. " + accepted.length + " personagem(ns) e " + savedTeams.length +
       " equipe(s) reconhecidos." + (rejected ? " " + rejected + " registro(s) ignorado(s) por não corresponderem à base atual." : ""));
@@ -433,6 +437,7 @@ function renderTeamAnalysis(team) {
     from: combo.from.name,
     to: combo.to.name
   })));
+  const abilitySources = [...new Set(profiles.flatMap((profile) => profile.skills.flatMap((ability) => ability.sources || [])))];
   return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="coverage-grid">' +
     coverage.map((role) => '<div class="coverage-item"><span>' + escapeHtml(role.label) + '</span><strong>' +
       role.count + '/3</strong><div class="coverage-track"><i style="width:' + (role.count / 3 * 100) + '%"></i></div></div>').join("") +
@@ -450,7 +455,7 @@ function renderTeamAnalysis(team) {
     (internalCombos.length ? '<ul>' + internalCombos.slice(0, 8).map((combo) => '<li>' +
       escapeHtml(combo.character) + ': ' + escapeHtml(combo.from) + ' → ' + escapeHtml(combo.to) + '</li>').join("") + '</ul>'
       : '<p>Nenhuma referência explícita entre habilidades da mesma variante foi identificada nesta equipe.</p>') +
-    '</div><p class="analysis-disclaimer">A cobertura é uma classificação automática do texto das habilidades. Não mede velocidade, custo real em partida, counterplay ou taxa de vitória. Nenhum combo entre personagens diferentes foi confirmado pela base atual.</p></div>';
+    '</div><div class="analysis-evidence"><strong>Fonte das descrições</strong>' + sourceList(abilitySources) + '</div><p class="analysis-disclaimer">A cobertura é uma classificação automática do texto das habilidades. Não mede velocidade, custo real em partida, counterplay ou taxa de vitória. Nenhum combo entre personagens diferentes foi confirmado pela base atual.</p></div>';
 }
 
 function renderBuilder() {
