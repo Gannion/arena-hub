@@ -81,3 +81,35 @@ Manter bypass/ignorar invulnerabilidade em uma família ofensiva própria. Imuni
 - Permanecem apenas consumidores com risco negativo explícito: custos próprios de dano Affliction ou status nocivo aplicado a si/aliado. Efeitos positivos condicionados a stun/affliction não são vulnerabilidades.
 - Gate Release de Maito Gai dura 6 turnos e aplica dano Affliction durante a janela; as imunidades identificadas de 3 turnos são apenas **proteção parcial**. O gerador agora registra essa diferença como ressalva, em vez de sugerir cobertura integral.
 - A suíte oficial de regressão valida a exclusão de Yota e a ressalva de cobertura parcial de Gate Release.
+
+
+## Reconciliação do snapshot atual — 03/12/2026
+
+O grafo vigente em `main` registra **20 relações `immunity_support`**, não 18. A diferença decorre da geração atualizada e da cobertura dos custos próprios de dano Affliction. São 10 consumidoras cruzadas com dois provedores que explicitamente concedem imunidade a dano Affliction para si e aliados:
+
+**Provedores:**
+- Kankuro (S) — Sanshouo Shield: 3 turnos; termina se Kankuro morrer.
+- Dodai (S) — Rubber Wall: 3 turnos.
+
+**Consumidoras:**
+- Akimichi Chouji — Akimichi Pills.
+- Maito Gai — Sixth Gate Opening.
+- Yondaime Hokage — Partial Dead Demon Consuming Seal.
+- Cursed Seal Sasuke — Cursed Seal.
+- Rock Lee (S) — Leaf Great Whirlwind.
+- Rock Lee (S) — Fifth Gate: Final Punch.
+- Maito Gai (S) — Gate Release.
+- Shimura Danzo (S) — Reverse Four Symbols Seal.
+- Karin (S) — Chakra Transfer.
+- Susanoo Itachi (S) — Susanoo Activation.
+
+### Restrições adicionadas à interpretação dos pares
+
+- O custo Affliction deve ser atribuído ao usuário que paga o custo. Em Partial Dead Demon Consuming Seal, o provedor precisa proteger Yondaime, não o inimigo que recebe o selo.
+- Em Chakra Transfer, Karin recebe 5 de dano Affliction; o aliado mordendo Karin é quem recebe a cura. A interpretação agora marca o efeito como `mixed`, e a imunidade precisa ser concedida à própria Karin.
+- Akimichi Pills aumenta o dano Affliction em 5 a cada uso adicional, com limite de três pílulas. A imunidade só cobre ativações que ocorram enquanto estiver ativa.
+- Gate Release mantém o alerta de proteção parcial: o custo dura 6 turnos, enquanto os provedores oferecem 3.
+- Sanshouo Shield termina se Kankuro morrer, mesmo antes do fim da janela de 3 turnos.
+- Imunidade previne dano Affliction futuro enquanto ativa; não recupera vida já perdida.
+
+**Status:** os 20 pares permanecem candidatos de suporte defensivo, não regras confirmadas. A compatibilidade estrutural é validada por regressão; a ordem de resolução e a aplicação exata do dano precisam de partidas reais.
