@@ -111,6 +111,22 @@ assert.ok(insectCoffinConflicts.every((item) =>
   item.caveats.some((caveat) => /recupera vida|cura/i.test(caveat))),
   "O conflito de Insect Coffin precisa explicar a cura do alvo causada pelo follow-up.");
 
+for (const providerId of ["tsuchi-kin--needle-and-bell-trap-2", "yamanaka-ino--chakra-hair-strand-trap-3"]) {
+  const conditionalCandidates = graph.candidates.filter((item) =>
+    item.relation === "defense_window_followup" && item.provider_ability_id === providerId);
+  assert.ok(conditionalCandidates.length > 0, "Sequência condicional precisa permanecer rastreável: " + providerId);
+  assert.ok(conditionalCandidates.every((item) =>
+    item.caveats.some((caveat) => /janela condicional|sequência/i.test(caveat))),
+    "A janela defensiva precisa expor seu gatilho/pré-requisito: " + providerId);
+}
+const sandaimeDefenseCandidates = graph.candidates.filter((item) =>
+  item.relation === "defense_window_followup" &&
+  item.provider_ability_id === "sandaime-hokage--dead-demon-consuming-seal-2");
+assert.ok(sandaimeDefenseCandidates.length > 0);
+assert.ok(sandaimeDefenseCandidates.every((item) =>
+  item.caveats.some((caveat) => /próprio usuário|dano Affliction/i.test(caveat))),
+  "O custo próprio de Dead Demon Consuming Seal deve acompanhar os candidatos de janela defensiva.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "defense_window_followup")) {
   const consumer = abilityById.get(candidate.consumer_ability_id);
   const provider = abilityById.get(candidate.provider_ability_id);
