@@ -496,12 +496,23 @@
         {
           "type": "cost_reduction",
           "target": "ally_or_team",
-          "evidence": "em <SkillText>Gaara ou em seus aliados<SkillText>, o seguinte acontecerá: <Classes>física/chakra<Classes> - o custo das habilidades será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno; <Classes>affliction<Classes> - <Defense>recup",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "scope": "physical_and_chakra_abilities",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "1 turno após ativação",
+          "trigger": "por 2 turnos, quando uma nova habilidade ofensiva for usada em Gaara ou em seus aliados",
+          "evidence": "física/chakra - o custo das habilidades será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Só se aplica a habilidades físicas/chakra",
+            "A ativação depende de uma habilidade ofensiva ser usada em Gaara ou em um aliado",
+            "O efeito termina após ser ativado"
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra o texto oficial; redução de custo é condicional ao ataque recebido."
     },
     {
       "ability_id": "gaara-of-the-desert--sand-shield-4",
@@ -8949,9 +8960,10 @@
       "yahiko-s--final-command-3",
       "namikaze-minato--space-time-kunai-scatter-3",
       "sarutobi-asuma--flying-swallow-1",
-      "itachi-body-double-s--finger-genjutsu-1"
+      "itachi-body-double-s--finger-genjutsu-1",
+      "gaara-of-the-desert--third-eye-3"
     ],
-    "reviewed_count": 11,
+    "reviewed_count": 12,
     "reviewed_at": "2026-12-03"
   }
 }
