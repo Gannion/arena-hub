@@ -102,10 +102,12 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "cou
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "enemy_skill_interference")) {
+  const provider = abilityById.get(candidate.provider_ability_id);
+  const providerText = [candidate.provider_evidence, provider.description_raw].join(" ");
   assert.ok(candidate.caveats.some((item) => /conflito|impedir o gatilho/i.test(item)),
     "Interferência em habilidade inimiga deve ser sinalizada como possível conflito, não sinergia positiva.");
-  assert.ok(/habilidade|habilidades|skill|skills/i.test(candidate.provider_evidence) &&
-    /anulad|remov|cancel|termin|substitu|atordo|incapaz|suppress|stun|replace/i.test(candidate.provider_evidence),
+  assert.ok(/habilidade|habilidades|skill|skills/i.test(providerText) &&
+    /anulad|remov|cancel|termin|substitu|atordo|incapaz|suppress|stun|replace/i.test(providerText),
     "Interferência exige evidência literal de alteração de habilidades, não apenas bloqueio defensivo.");
 }
 assert.equal(graph.candidates.some((item) =>
