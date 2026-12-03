@@ -581,8 +581,8 @@ for (const consumer of abilities) {
            "Só afeta habilidades Action e Control em alvos marcados por Wild Lion Mane; não extrapolar para Instant ou Delayed.",
            "Validar a ordem de resolução: o gatilho reativo pode ocorrer antes ou depois da terminação da habilidade."]);
       }
-      const providerResourceText = String(pe.evidence || "");
-      const providerSelfAbilityCostOnly = /(?:essa|esta) habilidade (?:irá|vai) custar|this ability will cost/i.test(providerResourceText) &&
+      const providerResourceText = String(pe.evidence || "").replace(/<[^>]+>/g, " ").replace(/\\s+/g, " ").trim();
+      const providerSelfAbilityCostOnly = /(?:essa|esta) habilidade (?:irá|vai)\\s+custar|this ability will cost/i.test(providerResourceText) &&
         !/(?:habilidades|skills) (?:dele|deles|do aliado|dos aliados|of the ally|of allies)/i.test(providerResourceText);
       if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe) && !providerSelfAbilityCostOnly) {
         const resourceSupportCaveats = [
