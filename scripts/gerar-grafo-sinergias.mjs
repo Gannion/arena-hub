@@ -150,8 +150,9 @@ for (const consumer of abilities) {
   const consumerCooldownText = [consumer.description_raw, ...ce.map(effectText)].join("\n"); // Não permitir que regex una cláusulas/evidências diferentes.
   const needsEnemyCooldownIncrease = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)/i.test(consumerCooldownText);
   const needsEnemyCooldownFreeze = /(?:dano adicional|damage bonus|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)/i.test(consumerCooldownText);
+  const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
   if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length &&
-      !counterPayoffNeed && !needsEnemyCooldownIncrease && !needsEnemyCooldownFreeze) continue;
+      !counterPayoffNeed && !needsEnemyCooldownIncrease && !needsEnemyCooldownFreeze && !consumerReactive) continue;
 
   for (const provider of abilities) {
     if (provider.status !== "confirmed" || provider.character_variant_id === consumer.character_variant_id) continue;
@@ -350,7 +351,6 @@ for (const consumer of abilities) {
           ["Confirmar que provedor e consumidora atingem o mesmo inimigo.", "Cooldown aumentado e cooldown paralisado são operações diferentes; só a condição explicitamente exigida pela consumidora foi pareada.", "Validar duração, janela, condição de ativação e se o aumento afeta a habilidade usada ou o cooldown ativo do alvo.", "Efeitos condicionais ou aplicados a novas habilidades podem expirar/ser consumidos antes da resolução da consumidora."]);
       }
 
-      const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
       const providerTypeForInterference = norm(pe.type);
       const providerSkillSuppression = /ability_replacement|skill_cancellation|delayed_skill_termination|delayed_skill_cancellation|offensive_skill_removal|offensive_skill_suppression|skill_suppression/i.test(providerTypeForInterference) &&
         !/ally_offensive_skill_removal|self_offensive_skill_removal/i.test(providerTypeForInterference) &&
