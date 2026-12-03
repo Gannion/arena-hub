@@ -93,6 +93,8 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "imm
 for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
   assert.ok(/counter|reflect/i.test(String(candidate.provider_effect_type || "")),
     "Provedor precisa aplicar counter/reflexão, não imunidade ou supressão dessas mecânicas.");
+  assert.ok(!/counter|reflect/i.test(String(candidate.consumer_effect_type || "")),
+    "O payoff consumidor deve ser um efeito separado, não o próprio efeito de counter/reflexão.");
   assert.ok(/counterad|countered|refletido|reflected/i.test([
     candidate.consumer_evidence, candidate.consumer_effect_type, candidate.consumer_effect_target,
     candidate.consumer_effect_trigger
