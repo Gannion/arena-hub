@@ -468,7 +468,7 @@ function renderSuggestions() {
       escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><p class="meta">Lacunas: ' +
       escapeHtml(missingRoles.length ? missingRoles.join(" · ") : "nenhuma função sem evidência textual") +
       '</p><p class="meta">Riscos a conferir: ' + pairRisks.resourcePressure + ' pressão(ões) de custo sobre aliado · ' +
-      pairRisks.explicitInterference + ' possível(is) interferência(s) explícita(s)</p><button class="action-button use-suggestion" type="button" data-suggestion-index="'
+      pairRisks.explicitInterference + ' possível(is) interferência(s) explícita(s)</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
       index + '">Usar no montador</button></article>';
   }).join("") + '</div><p class="analysis-disclaimer">Sugestões por cobertura textual das habilidades, não por taxa de vitória. Não são simulações nem comprovam sinergia competitiva.</p>';
   $("#recommendations").querySelectorAll("[data-suggestion-index]").forEach((button) => {
