@@ -492,6 +492,8 @@ assert.equal(ameyuriFreezePayoffs.some((item) => item.provider_ability_id === "s
 const ameyuriConditionalPayoffs = graph.candidates.filter((item) =>
   item.relation === "enemy_cooldown_setup" &&
   item.consumer_ability_id === "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1");
+assert.ok(ameyuriConditionalPayoffs.some((item) => item.provider_ability_id === "karatachi-yagura--bloodshed-2"),
+  "Cooldown adicional condicional sobre inimigos também é um aumento de cooldown elegível.");
 assert.ok(ameyuriConditionalPayoffs.length >= 8,
   "Silent Dual Sword Rampage aceita aumento ou paralisação de cooldown do mesmo inimigo.");
 assert.ok(ameyuriConditionalPayoffs.every((item) =>
