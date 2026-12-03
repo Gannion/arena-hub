@@ -336,13 +336,10 @@ const dustFollowups = graph.candidates.filter((item) =>
 assert.equal(dustFollowups.length, 2,
   "Dust Implode deve ser cruzada como follow-up de dano persistente com High Speed Taijutsu e Toad Oil Flame Bullet.");
 assert.ok(dustFollowups.every((item) => item.caveats.some((caveat) => /Detachment of Primitive World/i.test(caveat))));
-const dustTriggerConflicts = graph.candidates.filter((item) =>
+assert.equal(graph.candidates.some((item) =>
   item.relation === "enemy_ability_removal_trigger_conflict" &&
-  item.provider_ability_id === "tsuchikage-s--dust-implode-5");
-assert.equal(dustTriggerConflicts.length, 2,
-  "A remoção de habilidades de Dust Implode deve ser marcada como conflito para Gai Nunchaku Style e Universal Pull, que dependem de nova habilidade inimiga.");
-assert.ok(dustTriggerConflicts.every((item) =>
-  ["maito-gai-s--gai-nunchaku-style-1", "deva-path-pein-s--universal-pull-3"].includes(item.consumer_ability_id)));
+  item.provider_ability_id === "tsuchikage-s--dust-implode-5"), false,
+  "Dust Implode remove habilidades aliadas aplicadas ao alvo, não as habilidades próprias do inimigo; não bloqueia seu gatilho de nova habilidade.");
 const globalHealingConflicts = graph.candidates.filter((item) =>
   item.relation === "global_healing_suppression_conflict" &&
   item.provider_ability_id === "edo-tensei-hanzo-s--passive-contaminated-battlefield-5");
