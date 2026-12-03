@@ -8619,31 +8619,157 @@
       "ability_id": "jiraiya-s--toad-oil-projectile-1",
       "character_variant_id": "jiraiya-s",
       "ability_name": "Toad Oil Projectile",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "permanent_damage_amplification",
+          "target": "all_enemies",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "affected_ability": "Katon Endan",
+          "duration": "permanente"
+        },
+        {
+          "type": "effect_termination",
+          "target": "marked_enemies",
+          "evidence": "encerradas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades Action e Control",
+          "trigger": "alvo marcado por Wild Lion Mane"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Katon Endan",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos. Permanentemente, todos recebem 10 de dano adicional de Katon Endan. Encerra habilidades Action e Control de inimigos marcados por Wild Lion Mane. Vira Katon Endan.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya-s--jiraya-s-rasengan-2",
       "character_variant_id": "jiraiya-s",
       "ability_name": "Jiraya's Rasengan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "10 de dano não affliction a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "alvo marcado por Wild Lion Mane"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano e reduz em 10 o dano não-affliction causado pelo alvo por 1 turno. Se o alvo estiver marcado por Wild Lion Mane, recebe 10 de dano adicional.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya-s--wild-lion-mane-3",
       "character_variant_id": "jiraiya-s",
       "ability_name": "Wild Lion Mane",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing",
+          "duration": "2 turnos",
+          "trigger": "inimigo usar nova habilidade no aliado protegido"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "attacking_enemy",
+          "evidence": "15 de dano não affliction a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "1 turno",
+          "trigger": "inimigo usar nova habilidade no aliado protegido"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Jiraiya ou um aliado por 2 turnos. Se um inimigo usar nova habilidade nesse aliado, recebe 10 de dano perfurante e causa 15 a menos de dano não-affliction por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya-s--summoning-gamaken-4",
       "character_variant_id": "jiraiya-s",
       "ability_name": "Summoning Gamaken",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Jiraiya invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "jiraiya-s--katon-endan-5",
       "character_variant_id": "jiraiya-s",
       "ability_name": "Katon Endan",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Toad Oil Projectile",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction a um inimigo e é substituída por Toad Oil Projectile após o uso.",
+      "conditions": []
     },
     {
       "ability_id": "sennin-jiraiya-s--bath-of-burning-oil-1",
@@ -8699,14 +8825,34 @@
       "ability_name": "Frog Kata Kick",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Sennin Naruto (S) usa Frog Kata Kick em 1 inimigo. Esse inimigo receberá 25 de dano e terá suas habilidades Physical e Chakra atordoadas por 1 turno. No turno seguinte, esta habilidade se tornará 'Rasenshu",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "stun",
+          "target": "enemy",
+          "evidence": "atordoadas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades Physical e Chakra"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Rasenshuriken",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "turno seguinte"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e atordoa habilidades Physical e Chakra do inimigo por 1 turno. No turno seguinte, vira Rasenshuriken.",
+      "conditions": []
     },
     {
       "ability_id": "sennin-naruto-s--sage-revitalization-2",
@@ -8714,38 +8860,147 @@
       "ability_name": "Sage Revitalization",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Usando Sage Revitalization, Sennin Naruto (S) recarrega seu chakra sábio. Ele remove todas as habilidades ofensivas de si mesmo e cura 25 de vida.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "effect_removal",
+          "target": "self",
+          "evidence": "remove todas as habilidades ofensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades ofensivas próprias"
+        },
+        {
+          "type": "healing",
+          "target": "self",
+          "evidence": "cura 25 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove todas as habilidades ofensivas de Sennin Naruto (S) e cura 25 de vida.",
+      "conditions": []
     },
     {
       "ability_id": "sennin-naruto-s--natural-energy-assault-3",
       "character_variant_id": "sennin-naruto-s",
       "ability_name": "Natural Energy Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "stun",
+          "target": "all_enemies",
+          "evidence": "não poderão usar habilidades",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades de atordoamento e remoção/roubo de chakra",
+          "limitations": [
+            "A descrição identifica explicitamente o efeito como atordoamento."
+          ]
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Rasengan Barrage",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, todos os inimigos não podem usar habilidades de atordoamento nem de remoção/roubo de chakra. O texto identifica isso como um efeito de atordoamento. Vira Rasengan Barrage por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "sennin-naruto-s--kunai-deflection-4",
       "character_variant_id": "sennin-naruto-s",
       "ability_name": "Kunai Deflection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Sennin Naruto (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "sennin-naruto-s--rasenshuriken-5",
       "character_variant_id": "sennin-naruto-s",
       "ability_name": "Rasenshuriken",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction",
+          "target": "enemy",
+          "evidence": "destrói a defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "50 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada ou refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói a defesa destrutível do alvo e causa 50 de dano perfurante. Ignora invulnerabilidade e não pode ser counterada ou refletida.",
+      "conditions": []
     },
     {
       "ability_id": "sennin-naruto-s--rasengan-barrage-6",
       "character_variant_id": "sennin-naruto-s",
       "ability_name": "Rasengan Barrage",
-      "effects": []
+      "effects": [
+        {
+          "type": "delayed_damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "trigger": "turno seguinte"
+        },
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "primeiro inimigo que usar nova habilidade em Naruto durante a janela"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Natural Energy Assault",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "No turno seguinte, um inimigo recebe 30 de dano. Durante esse período, o primeiro inimigo que usar nova habilidade em Naruto é counterado. Vira Natural Energy Assault quando usada.",
+      "conditions": []
     },
     {
       "ability_id": "orochimaru-s--extensive-kusanagi-1",
@@ -8755,44 +9010,191 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Orochimaru primeiro <Effects>atordoa<Effects> as <Classes>habilidades não mentais<Classes> de um inimigo por 1 turno e, então, <Damage>r",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> de um inimigo por 1 turno e",
-          "conditional": false
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não mentais"
+        },
+        {
+          "type": "life_steal",
+          "target": "enemy",
+          "evidence": "rouba 10 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "a cada turno por 3 turnos"
+        },
+        {
+          "type": "stacking_limit",
+          "target": "self_ability",
+          "evidence": "não acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades não mentais do inimigo por 1 turno e depois rouba 10 de vida dele a cada turno por 3 turnos. Não acumula.",
+      "conditions": []
     },
     {
       "ability_id": "orochimaru-s--snake-horde-2",
       "character_variant_id": "orochimaru-s",
       "ability_name": "Snake Horde",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "stun_duration_reduction",
+          "target": "enemy",
+          "evidence": "turno",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "duration": "1 turno"
+        },
+        {
+          "type": "conditional_effect_application",
+          "target": "enemy",
+          "evidence": "Wave of Swords",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Wave of Swords",
+          "trigger": "alvo usar nova habilidade ofensiva durante o efeito"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction e reduz em 1 turno a duração dos efeitos de atordoamento do alvo por 1 turno. Se o alvo usar nova habilidade ofensiva durante esse período, recebe Wave of Swords.",
+      "conditions": []
     },
     {
       "ability_id": "orochimaru-s--shadow-snake-ultimate-3",
       "character_variant_id": "orochimaru-s",
       "ability_name": "Shadow Snake Ultimate",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_application",
+          "target": "enemy",
+          "evidence": "Extensive Kusanagi",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Extensive Kusanagi"
+        },
+        {
+          "type": "effect_application",
+          "target": "enemy",
+          "evidence": "Snake Horde",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Snake Horde"
+        },
+        {
+          "type": "effect_application",
+          "target": "self",
+          "evidence": "Triple Rashoumon",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Triple Rashoumon"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica Extensive Kusanagi e Snake Horde ao inimigo e depois aplica Triple Rashoumon em Orochimaru. Não pode ser counterada.",
+      "conditions": []
     },
     {
       "ability_id": "orochimaru-s--fast-skin-replacement-4",
       "character_variant_id": "orochimaru-s",
       "ability_name": "Fast Skin Replacement",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Orochimaru (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "orochimaru-s--triple-rashoumon-5",
       "character_variant_id": "orochimaru-s",
       "ability_name": "Triple Rashoumon",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "20 pontos de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "3 turnos",
+          "trigger": "Shadow Snake Ultimate usado"
+        },
+        {
+          "type": "stun_immunity",
+          "target": "self",
+          "evidence": "ignora efeitos de atordoamento",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "até a defesa destrutível terminar"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Quando Orochimaru usa Shadow Snake Ultimate, ganha 20 de defesa destrutível por 3 turnos e ignora atordoamentos até essa defesa terminar. A habilidade ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "orochimaru-s--wave-of-swords-6",
       "character_variant_id": "orochimaru-s",
       "ability_name": "Wave of Swords",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "3 turnos"
+        },
+        {
+          "type": "healing_suppression",
+          "target": "enemy",
+          "evidence": "incapaz de ser curado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "O inimigo recebe 5 de dano affliction por 3 turnos e não pode ser curado durante esse período.",
+      "conditions": []
     },
     {
       "ability_id": "yakushi-kabuto-s--charged-mystical-palm-1",
@@ -13592,6 +13994,23 @@
       "four-tail-kyuubi-naruto-s--four-tailed-beast-bomb-3",
       "four-tail-kyuubi-naruto-s--kyuubi-chakra-skin-4",
       "four-tail-kyuubi-naruto-s--kyuubi-chakra-gather-5",
+      "jiraiya-s--toad-oil-projectile-1",
+      "jiraiya-s--jiraya-s-rasengan-2",
+      "jiraiya-s--wild-lion-mane-3",
+      "jiraiya-s--summoning-gamaken-4",
+      "jiraiya-s--katon-endan-5",
+      "sennin-naruto-s--frog-kata-kick-1",
+      "sennin-naruto-s--sage-revitalization-2",
+      "sennin-naruto-s--natural-energy-assault-3",
+      "sennin-naruto-s--kunai-deflection-4",
+      "sennin-naruto-s--rasenshuriken-5",
+      "sennin-naruto-s--rasengan-barrage-6",
+      "orochimaru-s--extensive-kusanagi-1",
+      "orochimaru-s--snake-horde-2",
+      "orochimaru-s--shadow-snake-ultimate-3",
+      "orochimaru-s--fast-skin-replacement-4",
+      "orochimaru-s--triple-rashoumon-5",
+      "orochimaru-s--wave-of-swords-6",
       "raikage-s--lightning-release-1",
       "mizukage-s--lava-wall-1",
       "itachi-body-double-s--finger-genjutsu-1",
@@ -13603,7 +14022,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 201,
+    "reviewed_count": 218,
     "reviewed_at": "2026-12-03"
   }
 }
