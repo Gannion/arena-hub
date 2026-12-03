@@ -151,7 +151,7 @@ for (const consumer of abilities) {
       const providerCounterReflect = /counter|reflect/i.test(norm(pe.type)) &&
         !/immunity|imunidade|ignore_counter|uncounterable|unreflectable|suppression/i.test(norm(pe.type));
       if (consumerNeedsCountered && providerCounterReflect && (isExplicitEnemy(pe) || isExplicitAlly(pe))) {
-        add(consumer, provider, "counter_reflection_payoff", { evidence: counterPayoffEffect?.evidence || consumer.description_raw, type: counterPayoffEffect?.type, target: counterPayoffEffect?.target }, pe,
+        add(consumer, provider, "counter_reflection_payoff", { evidence: counterPayoffEffect?.evidence || consumer.description_raw, type: counterPayoffEffect?.type, target: counterPayoffEffect?.target, trigger: counterPayoffEffect?.trigger }, pe,
           "A consumidora descreve um benefício condicionado a alvo/habilidade counterada ou refletida, e a provedora possui um efeito explícito de counter/reflexão.",
           ["Confirmar que o counter/reflexão ocorre sobre o mesmo alvo e classe de habilidade exigida pela consumidora.",
            "Counter e reflexão são mecânicas distintas; não assumir equivalência sem compatibilidade explícita."]);
