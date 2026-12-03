@@ -208,7 +208,7 @@ for (const consumer of abilities) {
       }
 
       const consumerSelfStatus = ce.filter((e) => {
-        const statusText = norm(e.type) + " " + effectText(e);
+        const statusText = [e.type, e.evidence, e.scope].join(" ");
         const isNegativeStatus = /stun|atordo|affliction|aflição|debuff|harmful_effect|negative_effect/i.test(statusText);
         const isAlreadyProtected = /immunity|imune|imune|ignorar|ignore|invulner|damage_reduction|protection|proteção|defense|defesa|removal|remov|cleanse/i.test(norm(e.type));
         const isDamageOrCost = /damage|dano|cost|custo|life|vida|health/i.test(statusText);
