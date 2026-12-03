@@ -165,7 +165,7 @@ for (const consumer of abilities) {
       const consumerSelfStatus = ce.filter((e) =>
         /self|ally|aliad/i.test(norm(e.target)) &&
         /stun|atordo|affliction|aflição|debuff|harmful_effect|negative_effect/i.test(norm(e.type) + " " + effectText(e)) &&
-        !/damage|dano|cost|custo|life|vida|health/i.test(norm(e.type)));
+        !/damage|dano|cost|custo|life|vida|health/i.test(norm(e.type) + " " + effectText(e)));
       const consumerSelfDamageRisk = ce.filter((e) =>
         /self|ally|aliad/i.test(norm(e.target)) &&
         /damage|dano|affliction|aflição|life_cost|health_cost/i.test(norm(e.type) + " " + effectText(e)));
