@@ -1,0 +1,240 @@
+# Comparativo preliminar: Naruto Helper x catálogo oficial
+
+**Data da comparação:** 03/12/2026  
+**Helper:** [Patryqss/NA-Helper](https://github.com/Patryqss/NA-Helper), arquivo `frontend/src/allChars.json` (snapshot histórico; último commit do repositório identificado em agosto de 2022).  
+**Arena Hub:** `data/importacao-oficial/catalogo-personagens.json`, coletado em 03/12/2026 do catálogo oficial.
+
+## Resumo
+
+| Indicador | Helper histórico | Catálogo oficial atual |
+|---|---:|---:|
+| Personagens/variantes | 313 | 228 |
+| Habilidades associadas | 1252 | 1031 |
+
+O Helper tem **85 registros a mais em quantidade bruta**, mas isso não significa que todos sejam personagens exclusivos: os nomes e variantes diferem entre as fontes.
+
+## Método e resultado preliminar
+
+A comparação normalizou maiúsculas/minúsculas, acentos, espaços e o sufixo `(S)`. Não foram aplicadas equivalências semânticas ou apelidos automaticamente.
+
+- Correspondências exatas, sem distinção de caixa: 83
+- Correspondências após retirar o sufixo `(S)`: 175
+- Candidatos presentes apenas no Helper após essa normalização: **138**
+- Candidatos presentes apenas no catálogo oficial após essa normalização: **57**
+
+## Candidatos presentes apenas no Helper
+
+> Lista ainda precisa de revisão de aliases, nomes alternativos, renomeações e diferenças entre versões. Não interpretar automaticamente como personagens removidos do jogo.
+
+- Gaara
+- Rehabilitated Gaara
+- Mizuki
+- Sakon and Ukon
+- Kaguya Kimimaro
+- ET Senju Hashirama
+- ET Senju Tobirama
+- Sarutobi Hiruzen
+- Hokage Minato
+- Butterfly Chouji
+- Anbu Captain Squad
+- Senju Tobirama
+- Uchiha Naori
+- Ohnoki
+- Roshi
+- Chiriku
+- Uzumaki Nagato
+- Animal Path Pain
+- Asura Path Pain
+- Human Path Pain
+- Naraka Path Pain
+- Preta Path Pain
+- Deva Path Pain
+- Edo Tensei Asuma
+- Edo Tensei Gari
+- Edo Tensei Fukai
+- Edo Tensei Toroi
+- Edo Tensei Sakon and Ukon
+- Edo Tensei A
+- Edo Tensei Gengetsu
+- Edo Tensei Hashirama (S)
+- Commander Gaara
+- Captain Kankuro
+- Captain Temari
+- Samehada Bee
+- Rinnegan Tobi
+- Guruguru
+- Regenerated Madara
+- Juubi
+- Rikudou Obito
+- Rikudou Madara
+- Eighth Gate Gai
+- Dual Mangekyou Kakashi
+- Rehabilitated Obito
+- Ootsutsuki Kaguya
+- Ootsutsuki Hamura
+- Ootsutsuki Hagoromo
+- Ootsutsuki Ashura
+- Ootsutsuki Indra
+- Ootsutsuki Toneri
+- Uzumaki Boruto
+- Uchiha Sarada
+- Mitsuki
+- Nara Shikadai
+- Akimichi Chouchou
+- Yamanaka Inojin
+- Shinki of the Iron Sand
+- Araya
+- Yodo
+- Kawaki
+- Sarutobi Konohamaru (B)
+- Hokage Naruto
+- Uchiha Sasuke (B)
+- Shin Clone
+- Uchiha Shin
+- Ootsutsuki Kinshiki
+- Ootsutsuki Momoshiki
+- Chakra Fruit Momoshiki
+- Karma Kawaki
+- Teuchi
+- Young Minato
+- Mahiru
+- Taiseki
+- Kakkou
+- Anbu Kakashi
+- Tenzou
+- Anbu Itachi
+- Corrupted Obito
+- Yashamaru
+- Zori and Waraji
+- Cursed Seal Lv1 Sasuke
+- Kazahana Doto
+- Temujin
+- Ebisu
+- Shiranui Genma
+- Namiashi Raidou
+- Aburame Shibi
+- Zaji
+- Nara Ensui
+- Aburame Muta
+- Uchiha Izuna
+- Uchiha Fugaku
+- Maito Dai
+- Ruka
+- Terumi Mei
+- Monga
+- Karui
+- Samui
+- Motoi
+- Mabui
+- Ay
+- Samurai Troops
+- Han
+- Fuu
+- White Snake Orochimaru
+- Three Tails Kyuubi Naruto
+- Four Tails Kyuubi Naruto
+- Six Tails Kyuubi Naruto
+- Sora
+- Mecha Naruto
+- Satori
+- Puppet Sasori
+- True Form Kakuzu
+- Biwa Juuzou
+- Female Animal Path Pain
+- Black Zetsu
+- Akatsuki Sasuke
+- Edo Tensei Dan
+- Edo Tensei Hizashi
+- Edo Tensei Shin
+- Edo Tensei Hayate
+- Edo Tensei Torune
+- Edo Tensei Kyuubi Kinkaku
+- Edo Tensei Chen
+- Edo Tensei Han
+- Edo Tensei Utakata
+- Edo Tensei Tobirama (S)
+- Edo Tensei Hiruzen
+- Edo Tensei Minato
+- Edo Tensei Kyuubi Minato
+- Edo Tensei Madara
+- Sennin Kyuubi Naruto
+- Eternal Mangekyou Sasuke
+- Byakugou Sakura
+- Commander Kakashi
+- Butterfly Chouji (S)
+- Rikudou Naruto
+- Rinnegan Sasuke
+
+## Candidatos presentes apenas no catálogo oficial
+
+> Também podem incluir variantes recentes ou renomeações que não existiam no snapshot histórico.
+
+- Gaara of the Desert
+- Sakon
+- Kimimaro
+- Touji Mizuki
+- Sandaime Hokage
+- Shodai Hokage
+- Nidaime Hokage
+- Yondaime Hokage
+- Gaara Rehabilitated
+- Cursed Seal Mizuki
+- Fuuton Naruto (S)
+- Four Tail Kyuubi Naruto (S)
+- Hebi Sasuke (S)
+- Susanoo Sasuke (S)
+- Raikage (S)
+- Mizukage (S)
+- Tsuchikage (S)
+- True Art Deidara (S)
+- True Form Sasori
+- Samehada Fusion Kisame (S)
+- Susanoo Itachi (S)
+- Nagato (S)
+- Animal Path Pein (S)
+- Female Animal Path Pein (S)
+- Asura Path Pein (S)
+- Human Path Pein (S)
+- Preta Path Pein (S)
+- Naraka Path Pein (S)
+- Deva Path Pein (S)
+- Zetsu (S)
+- Shinobi Alliance Naruto (S)
+- Shinobi Alliance Sakura (S)
+- Shinobi Alliance Sai (S)
+- Shinobi Alliance Kakashi (S)
+- Shinobi Alliance Shikamaru (S)
+- Shinobi Alliance Chouji (S)
+- Shinobi Alliance Ino (S)
+- Shinobi Alliance Shino (S)
+- Shinobi Alliance Hinata (S)
+- Shinobi Alliance Kiba (S)
+- Shinobi Alliance Tenten (S)
+- Shinobi Alliance Lee (S)
+- Shinobi Alliance Neji (S)
+- Shinobi Alliance Gaara (S)
+- Shinobi Alliance Temari (S)
+- Shinobi Alliance Kankuro (S)
+- Shinobi Alliance Bee (S)
+- Shinobi Alliance Tsunade (S)
+- Shinobi Alliance Mei (S)
+- ET Susanoo Itachi (S)
+- ET Sandaime Raikage (S)
+- ET Nidaime Mizukage (S)
+- Edo Tensei Sakon (S)
+- Shinobi War Tobi (S)
+- Young Yahiko (S)
+- Young Nagato (S)
+- Young Konan (S)
+
+## Limitações importantes
+
+1. O arquivo do Helper é histórico e não representa necessariamente a versão atualmente hospedada em `na-helper.vercel.app`.
+2. A normalização de `(S)` evita contar algumas variantes como divergência, mas não resolve aliases como nomes de Hokages, Pain/Pein, Edo Tensei e nomes alternativos.
+3. Os números de habilidades são somas de habilidades vinculadas aos registros de cada personagem, não contagem de habilidades únicas.
+4. O arquivo histórico consultado contém 1252 habilidades associadas, não 1.453. A contagem de 1.453 mencionada anteriormente não foi reproduzida neste snapshot e precisa ser tratada como não confirmada.
+5. O cadastro canônico atual do Arena Hub (`data/personagens.json`) ainda contém apenas os três registros-piloto. Para este comparativo, foi usado o catálogo oficial bruto de 228 entradas, não esse cadastro-piloto.
+
+## Próxima etapa recomendada
+
+Criar uma tabela de equivalências manual para aliases e variantes, classificando cada divergência como: mesmo personagem com nome diferente, variante diferente, registro exclusivo do Helper, registro exclusivo oficial, ou caso inconclusivo. Só depois disso consolidar a lista final de personagens e decidir quais registros históricos merecem preservação.
