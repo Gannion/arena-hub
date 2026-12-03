@@ -4,29 +4,14 @@ const readJson = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.
 const characters = readJson("../data/personagens.json").records || [];
 const abilities = readJson("../data/habilidades.json").records || [];
 const synergies = readJson("../data/sinergias.json");
+const synergySchema = readJson("../data/schemas/sinergias.schema.json");
 const appSource = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
 const errors = [];
 const characterById = new Map(characters.map((item) => [item.id, item]));
 const abilityById = new Map(abilities.map((item) => [item.id, item]));
 const interpretationById = new Map((readJson("../data/interpretacoes-habilidades.json").records || []).map((item) => [item.ability_id, item]));
-const familyIds = new Set([
-  "setup_payoff",
-  "resource_support",
-  "reactive_support",
-  "protection_window",
-  "control_counterplay",
-  "kit_sequence"
-]);
-const providerKinds = new Set([
-  "enemy_stun",
-  "ally_chakra_supply_or_cost_reduction",
-  "enemy_defense_disruption",
-  "enemy_damage_taken_amplification",
-  "enemy_mark",
-  "ally_protection_or_healing",
-  "ally_reactive_counter_or_reflect",
-  "ally_cooldown_support"
-]);
+const familyIds = new Set(synergySchema.properties.rules.items.properties.relation.enum);
+const providerKinds = new Set(synergySchema.properties.rules.items.properties.provider_match.properties.kind.enum);
 const ruleIds = new Set();
 
 for (const rule of synergies.rules || []) {
