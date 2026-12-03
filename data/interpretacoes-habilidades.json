@@ -19060,7 +19060,21 @@
       "ability_id": "shinobi-alliance-chouji-s--butterfly-bullet-bombing-1",
       "character_variant_id": "shinobi-alliance-chouji-s",
       "ability_name": "Butterfly Bullet Bombing",
-      "effects": []
+      "effects": [
+        {
+          "type": "offensive_effect_immunity_damage_uncounterable_and_cost_penalty",
+          "target": "as specified in official description",
+          "evidence": "Chouji acerta o rosto de um inimigo com um soco, primeiro ignorando todos os efeitos ofensivas (exceto mudanças no custo de chakra) por 1 turno e depois causando 30 de dano. Esta habilidade não pode ser counterada ou refletida, e as habilidades de Chouji custarão 2 chakra aleatórios a mais em seguida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Primeiro, Chouji ignora efeitos ofensivos (exceto alterações de custo de chakra) por 1 turno; depois causa 30 de dano. Não pode ser counterada nem refletida. Após o uso, as habilidades de Chouji custam +2 chakras aleatórios. É proteção seletiva seguida de dano, com penalidade de custo posterior."
     },
     {
       "ability_id": "shinobi-alliance-chouji-s--human-bullet-tank-2",
@@ -19068,34 +19082,19 @@
       "ability_name": "Human Bullet Tank",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "self_abilities",
-          "scope": "all_abilities",
-          "amount": 1,
-          "resource": "random_chakra",
-          "trigger": "a cada turno enquanto Human Bullet Tank estiver ativo",
-          "duration": "2 turnos",
-          "evidence": "Esta habilidade aumentará o custo das habilidades de Chouji em 1 chakra aleatório por turno.",
+          "type": "two_turn_damage_over_time_physical_chakra_counter_and_cost_increase",
+          "target": "as specified in official description",
+          "evidence": "Chouji rola sobre um inimigo por 2 turnos, causando 15 de dano por turno. Durante esse tempo, ele irá counterar todas as novas habilidades physical e chakra usadas contra ele.* Esta habilidade aumentará o custo das habilidades de Chouji em 1 chakra aleatório por turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "O aumento afeta as habilidades de Chouji, não as habilidades do inimigo.",
-            "O efeito está ligado à janela de 2 turnos de Human Bullet Tank."
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
           ]
-        },
-        {
-          "type": "counter",
-          "target": "incoming_physical_and_chakra_abilities",
-          "scope": "new_physical_and_chakra_abilities_used_against_chouji",
-          "duration": "2 turnos",
-          "trigger": "enquanto Chouji estiver rolando",
-          "evidence": "Durante esse tempo, ele irá counterar todas as novas habilidades physical e chakra usadas contra ele.",
-          "review_status": "manually_reviewed",
-          "confidence": "high"
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: Human Bullet Tank countera novas habilidades físicas e de chakra usadas contra Chouji por 2 turnos e aumenta o custo das habilidades do próprio Chouji em 1 chakra aleatório por turno."
+      "review_notes": "Por 2 turnos, causa 15 de dano ao alvo por turno e countera todas as novas habilidades Physical e Chakra usadas contra Chouji. O custo das habilidades de Chouji aumenta em 1 chakra aleatório por turno. Combina dano recorrente e defesa reativa, com custo progressivo.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-chouji-s--butterfly-control-3",
@@ -19103,20 +19102,39 @@
       "ability_name": "Butterfly Control",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "self_or_actor",
-          "evidence": "controle, Chouji libera ainda mais poder. Esta habilidade será substituída por 'Super-Punch'. A cada turno, o custo atual das habilidades de Chouji será reduzido em 1 chakra aleatório.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "skill_replacement_and_recurring_random_chakra_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Usando seu novo controle, Chouji libera ainda mais poder. Esta habilidade será substituída por 'Super-Punch'. A cada turno, o custo atual das habilidades de Chouji será reduzido em 1 chakra aleatório.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "É substituída por Super-Punch. A cada turno, reduz em 1 chakra aleatório o custo atual das habilidades de Chouji. A descrição não especifica a duração final desse desconto recorrente; não assumir que seja permanente ou limitado a um número de turnos."
     },
     {
       "ability_id": "shinobi-alliance-chouji-s--butterfly-block-4",
       "character_variant_id": "shinobi-alliance-chouji-s",
       "ability_name": "Butterfly Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Chouji (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Chouji (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-chouji-s--super-punch-5",
@@ -19124,38 +19142,99 @@
       "ability_name": "Super-Punch",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Chouji soca um inimigo com chakra concentrado, removendo todos os efeitos negativos dele mesmo e causando 30 de dano. Esta",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "negative_effect_removal_damage_uncounterable_and_cost_penalty",
+          "target": "as specified in official description",
+          "evidence": "Chouji soca um inimigo com chakra concentrado, removendo todos os efeitos negativos dele mesmo e causando 30 de dano. Esta habilidade não pode ser counterada ou refletida, e as habilidades de Chouji custarão 2 chakras aleatórios a mais em seguida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove todos os efeitos negativos de Chouji e causa 30 de dano. Não pode ser counterada nem refletida. Após o uso, as habilidades de Chouji custam +2 chakras aleatórios. É ataque e limpeza de debuffs com penalidade de custo."
     },
     {
       "ability_id": "shinobi-alliance-ino-s--mind-body-switch-interference-1",
       "character_variant_id": "shinobi-alliance-ino-s",
       "ability_name": "Mind Body Switch Interference",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_delayed_damage_conditional_counter_and_temporary_skill_copy",
+          "target": "as specified in official description",
+          "evidence": "Ino se prepara para interferir em um inimigo por 1 turno. No turno seguinte, esse inimigo receberá 15 de dano e, se usar uma nova habilidade ofensiva, será counterado e esta habilidade será substituída pela habilidade counterada por 1 turno e irá custar random chakra. Esta habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo invisivelmente por 1 turno. No turno seguinte, causa 15 de dano; se o alvo usar nova habilidade ofensiva, ela é counterada e Mind Body Switch Interference é substituída pela habilidade counterada por 1 turno, com custo de chakra aleatório. A cópia temporária depende de um counter bem-sucedido."
     },
     {
       "ability_id": "shinobi-alliance-ino-s--enhanced-proxy-surveillance-2",
       "character_variant_id": "shinobi-alliance-ino-s",
       "ability_name": "Enhanced Proxy Surveillance",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_uncounterable_team_enemy_defense_reduction_and_battlefield_intelligence",
+          "target": "as specified in official description",
+          "evidence": "Por 4 turnos, todos os efeitos de redução de dano e defesa destrutível usados pelos inimigos serão reduzidos em 15, e as reduções de dano em porcentagem serão reduzidas em 50%. Ino também saberá quando e onde qualquer habilidade for usada. Esta habilidade não pode ser counterada, refletida e é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, reduz em 15 os efeitos inimigos de redução de dano e defesa destrutível, e reduz em 50% os efeitos de redução de dano percentual. Ino também sabe quando e onde qualquer habilidade é usada. Não pode ser counterada nem refletida e é invisível. O texto descreve informação tática, mas não diz que habilidades invisíveis são reveladas."
     },
     {
       "ability_id": "shinobi-alliance-ino-s--mind-clone-switch-3",
       "character_variant_id": "shinobi-alliance-ino-s",
       "ability_name": "Mind Clone Switch",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_two_ally_offensive_effect_immunity_with_exceptions",
+          "target": "as specified in official description",
+          "evidence": "Ino entra na mente de seus dois aliados, fazendo com que seus corpos continuem lutando independentemente de sua condição. Por 3 turnos, ambos os aliados de Ino ignorarão todos os efeitos ofensivas, exceto dano e alterações no custo de chakra. Esta habilidade é invisível e terminará se Ino morrer.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, dois aliados de Ino ignoram todos os efeitos ofensivos, exceto dano e alterações no custo de chakra. É invisível e termina se Ino morrer. Não equivale a invulnerabilidade, pois dano e mudanças de custo continuam afetando os aliados."
     },
     {
       "ability_id": "shinobi-alliance-ino-s--ino-dodge-4",
       "character_variant_id": "shinobi-alliance-ino-s",
       "ability_name": "Ino Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Ino (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Ino (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-shino-s--insect-assault-1",
@@ -19769,34 +19848,79 @@
       "ability_name": "Sand Binding Prison",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Gaara <Damage>causa 30 de dano perfurante<Damage> a um inimigo e <Effects>atordoa<Effects> as <Classes>habilidades não-mental<Classes> dele por 1 turno. Durante <SkillName>'Desert L",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não-mental<Classes> dele por 1 turno",
-          "conditional": true
+          "type": "piercing_damage_non_mental_stun_and_two_stance_bonuses",
+          "target": "as specified in official description",
+          "evidence": "Gaara <Damage>causa 30 de dano perfurante<Damage> a um inimigo e <Effects>atordoa<Effects> as <Classes>habilidades não-mental<Classes> dele por 1 turno. Durante <SkillName>'Desert Layered Imperial Funeral Seal'<SkillName>, essa habilidade irá <Improvements>causar 10 de dano adicional<Improvements>. Durante <SkillName>'Mother's Absolute Defense'<SkillName>, o <Effects>efeito de atordoamento<Effects> dessa habilidade irá <Improvements>durar 1 turno adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e atordoa habilidades não-mentais do alvo por 1 turno. Durante Desert Layered Imperial Funeral Seal, causa +10 dano; durante Mother's Absolute Defense, o stun dura +1 turno. Os dois bônus dependem de posturas distintas do kit."
     },
     {
       "ability_id": "shinobi-alliance-gaara-s--desert-layered-imperial-funeral-seal-2",
       "character_variant_id": "shinobi-alliance-gaara-s",
       "ability_name": "Desert Layered Imperial Funeral Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_damage_reactive_damage_and_stance_termination",
+          "target": "as specified in official description",
+          "evidence": "Gaara <Damage>causa 15 de dano perfurante<Damage> a todos os inimigos. Por 2 turnos, qualquer inimigo que <Classes>usar uma nova habilidade ofensiva<Classes> irá <Damage>receber 5 de dano perfurante<Damage>. Essa habilidade <Invisible>termina<Invisible> se <SkillName>'Mother's Absolute Defense'<SkillName> for usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a todos os inimigos. Por 2 turnos, inimigos que usarem nova habilidade ofensiva recebem 5 de dano perfurante. Termina se Mother's Absolute Defense for usada. É a postura ofensiva e reativa do kit."
     },
     {
       "ability_id": "shinobi-alliance-gaara-s--mother-s-absolute-defense-3",
       "character_variant_id": "shinobi-alliance-gaara-s",
       "ability_name": "Mother's Absolute Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_permanent_destructible_defense_reactive_permanent_defense_and_stance_termination",
+          "target": "as specified in official description",
+          "evidence": "Gaara concede à sua equipe <Defense>15 de defesa destrutível permanente<Defense>. Por 2 turnos, se Gaara ou um aliado <Classes>for alvo de uma nova habilidade ofensiva<Classes>, eles <Defense>irão ganhar 5 de defesa destrutível<Defense> permanente. Essa habilidade <Invisible>termina<Invisible> se <SkillName>'Desert Layered Imperial Funeral Seal'<SkillName> for usada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 15 de defesa destrutível permanente à equipe. Por 2 turnos, cada vez que Gaara ou aliado for alvo de nova habilidade ofensiva, ganha +5 defesa destrutível permanente. Termina se Desert Layered Imperial Funeral Seal for usada. É a postura defensiva mutuamente excludente da postura ofensiva."
     },
     {
       "ability_id": "shinobi-alliance-gaara-s--sand-wall-4",
       "character_variant_id": "shinobi-alliance-gaara-s",
       "ability_name": "Sand Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shinobi Alliance Gaara (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shinobi Alliance Gaara (S) por 1 turno."
     },
     {
       "ability_id": "shinobi-alliance-temari-s--third-moon-unleash-1",
@@ -25443,9 +25567,21 @@
       "shinobi-alliance-bee-s--samehada-monstruous-drain-2",
       "shinobi-alliance-bee-s--hachibi-chakra-cloak-3",
       "shinobi-alliance-bee-s--bee-block-4",
-      "shinobi-alliance-bee-s--fatal-sting-5"
+      "shinobi-alliance-bee-s--fatal-sting-5",
+      "shinobi-alliance-chouji-s--butterfly-bullet-bombing-1",
+      "shinobi-alliance-chouji-s--butterfly-control-3",
+      "shinobi-alliance-chouji-s--butterfly-block-4",
+      "shinobi-alliance-chouji-s--super-punch-5",
+      "shinobi-alliance-gaara-s--sand-binding-prison-1",
+      "shinobi-alliance-gaara-s--desert-layered-imperial-funeral-seal-2",
+      "shinobi-alliance-gaara-s--mother-s-absolute-defense-3",
+      "shinobi-alliance-gaara-s--sand-wall-4",
+      "shinobi-alliance-ino-s--mind-body-switch-interference-1",
+      "shinobi-alliance-ino-s--enhanced-proxy-surveillance-2",
+      "shinobi-alliance-ino-s--mind-clone-switch-3",
+      "shinobi-alliance-ino-s--ino-dodge-4"
     ],
-    "reviewed_count": 834,
+    "reviewed_count": 846,
     "reviewed_at": "2026-12-03"
   }
 }
