@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 444 habilidades revisadas manualmente (43,06%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 456 habilidades revisadas manualmente (44,23%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 444 habilidades revisadas manualmente (43,06%), distribuídas por 106/229 variantes.
-- 1.282 efeitos e condições estruturados identificados; 1.117 revisados manualmente e 165 ainda não revisados.
+- 456 habilidades revisadas manualmente (44,23%), distribuídas por 108/229 variantes.
+- 1.310 efeitos e condições estruturados identificados; 1.147 revisados manualmente e 163 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -110,3 +110,8 @@ Foram concluídos os kits completos de Akimichi Chouji (S), Akimichi Chouza (S) 
 ### Lote de revisão — 03/12/2026 (continuação 3)
 
 Foram concluídos os kits de Ao (S), Atsui (S) e Baki. A revisão registrou a revelação de habilidades invisíveis e amplificação de dano Ranged de Stolen Byakugan; as restrições defensivas e reaplicações de Byakugan Seal/Sensing Barrier; o reset reativo de cooldowns de Atsui, as condições de dano affliction por limiar de vida e a restrição de alvo de Blazing Sword Slash; além dos golpes de execução de Baki e da proteção de Flak Jacket, que ignora efeitos nocivos exceto dano enquanto a defesa destrutível existir. A cobertura chegou a 444/1.031 habilidades (43,06%), em 106/229 variantes, com 81 variantes completas. A camada contém 1.282 efeitos/condições, dos quais 1.117 revisados manualmente e 165 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 4)
+
+Foram concluídos os kits de Chiyo (S), Chojuro (S) e Cursed Seal Juugo (S). A rodada documentou os dois pulsos de dano aleatório e o bônus preparado de Sanbou Kyuukai; a anulação de habilidades por classe e o bônus de dano concedidos ao aliado por Ally Puppetry; a remoção de defesas, a sequência condicional Hiramekarei Hammer → Hiramekarei Strider e o aumento permanente de dano contra inimigos counterados; além de roubo de vida, melhoria condicional e custos específicos do estado melhorado no kit de Juugo. A cobertura chegou a 456/1.031 habilidades (44,23%), distribuídas por 108/229 variantes, com 85 variantes completas. A camada contém 1.310 efeitos/condições, dos quais 1.147 revisados manualmente e 163 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
