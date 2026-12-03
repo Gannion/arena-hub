@@ -28,6 +28,17 @@ for (const record of interpretations.records) {
   if (ability.character_variant_id !== record.character_variant_id) errors.push(`Vínculo de variante divergente: ${record.ability_id}`);
 
   for (const effect of [...(record.effects || []), ...(record.conditions || [])]) {
+    if ((record.effects || []).includes(effect)) {
+      if (typeof effect.target !== "string" || !effect.target.trim()) {
+        errors.push(`Efeito sem destinatário/alvo em ${record.ability_id}: ${effect.type || "efeito"}`);
+      }
+      if (/^(as specified|as described)/i.test(effect.target || "")) {
+        errors.push(`Alvo genérico não normalizado em ${record.ability_id}: ${effect.type || "efeito"}`);
+      }
+      if (effect.recipient_options && (!Array.isArray(effect.recipient_options) || effect.recipient_options.length < 2)) {
+        errors.push(`recipient_options inválido em ${record.ability_id}: ${effect.type || "efeito"}`);
+      }
+    }
     if (effect.review_status === "manually_reviewed" && !effect.evidence) {
       errors.push(`Efeito revisado sem evidência literal em ${record.ability_id}: ${effect.type || effect.kind || "condição"}`);
     }
