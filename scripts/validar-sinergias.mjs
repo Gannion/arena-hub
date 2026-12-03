@@ -46,6 +46,12 @@ for (const rule of synergies.rules || []) {
   if (!rule.consumer_condition?.description || !rule.provider_match?.description || !rule.notes) {
     errors.push(`Regra sem condição, provedor ou ressalva explicável: ${rule.id}`);
   }
+  if (rule.consumer_condition?.evidence && ability && !ability.description_raw?.includes(rule.consumer_condition.evidence)) {
+    errors.push(`Evidência do consumidor não encontrada na descrição: ${rule.id}`);
+  }
+  if (rule.consumer_condition?.damage_class && ability && !(ability.effect_type || []).includes(rule.consumer_condition.damage_class)) {
+    errors.push(`Classe de dano do consumidor incompatível: ${rule.id}`);
+  }
 }
 
 for (const family of synergies.methodology?.coverage_policy?.interaction_families || []) {
