@@ -14610,7 +14610,7 @@
       "effects": [
         {
           "type": "ally_healing_and_chakra_transfer_with_self_affliction_cost",
-          "target": "ally",
+          "target": "mixed",
           "evidence": "Karin permite que um aliado a morda, transferindo seu chakra para ele. Esse aliado será <Defense>curado em 35<Defense> de vida e Karin <Damage>receberá 5 de dano affliction<Damage>*.",
           "review_status": "manually_reviewed",
           "confidence": "high",
@@ -14622,7 +14622,7 @@
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Um aliado morde Karin e transfere chakra para ele; o aliado é curado em 35 de vida e Karin recebe 5 de dano affliction. O texto não especifica a quantidade ou os tipos de chakra transferidos, portanto não assumir valores."
+      "review_notes": "Um aliado morde Karin e transfere chakra para ele; o aliado é curado em 35 de vida e Karin recebe 5 de dano affliction. O efeito é misto: cura/transferência no aliado e custo Affliction na própria Karin. O texto não especifica a quantidade ou os tipos de chakra transferidos, portanto não assumir valores."
     },
     {
       "ability_id": "karin-s--precipitous-retreat-4",
