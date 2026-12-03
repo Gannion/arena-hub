@@ -3736,25 +3736,81 @@
       "ability_id": "drunken-lee--unpredictable-assault-1",
       "character_variant_id": "drunken-lee",
       "ability_name": "Unpredictable Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_conditional_heal_and_permanent_stack",
+          "target": "as described in official ability text",
+          "evidence": "Usando suas habilidades de mestre bêbado, Lee <Damage>causa 20 de dano a um inimigo<Damage> que <Classes>não pode ser counterado<Classes>. Por 1 turno, se esse inimigo <Classes>usar uma nova habilidade ofensiva<Classes>, Lee <Defense>curará<Defense> instantaneamente 10 <Defense>de vida<Defense>. Permanentemente, Lee <Improvements>causará 5 de dano adicional<Improvements>. Este efeito acumula.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano não counterável. Se o alvo usar nova habilidade ofensiva por 1 turno, Lee cura 10 de vida. O dano de Lee aumenta permanentemente em 5 por uso e acumula."
     },
     {
       "ability_id": "drunken-lee--drunken-fist-2",
       "character_variant_id": "drunken-lee",
       "ability_name": "Drunken Fist",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_damage_suppression",
+          "target": "as described in official ability text",
+          "evidence": "Lee avança contra um inimigo e o acerta com um golpe nocauteante, <Damage>causando 30 de dano<Damage>. Por 1 turno, as habilidades desse inimigo <Effects>causarão 100% a menos de dano<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e reduz a zero o dano causado pelas habilidades do alvo por 1 turno."
     },
     {
       "ability_id": "drunken-lee--drunken-counter-3",
       "character_variant_id": "drunken-lee",
       "ability_name": "Drunken Counter",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_counter_and_skill_application",
+          "target": "as described in official ability text",
+          "evidence": "Lee mira em si mesmo ou em um aliado. Por 1 turno, a primeira <Classes>habilidade física ofensiva<Classes> usada nesse aliado será <Defense>counterada<Defense>. Se for bem-sucedido, o inimigo que foi <Defense>counterado<Defense> receberá <SkillName>'Unpredictable Assault'<SkillName>. Essa habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Lee ou um aliado contra a primeira habilidade física ofensiva recebida em 1 turno. Se counterar, aplica Unpredictable Assault no atacante. A habilidade é invisível."
     },
     {
       "ability_id": "drunken-lee--drunken-leap-4",
       "character_variant_id": "drunken-lee",
       "ability_name": "Drunken Leap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as described in official ability text",
+          "evidence": "Essa habilidade faz Drunken Lee <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Drunken Lee por 1 turno."
     },
     {
       "ability_id": "cursed-seal-mizuki--curse-seal-tiger-1",
@@ -17417,25 +17473,81 @@
       "ability_id": "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1",
       "character_variant_id": "edo-tensei-ameyuri-s",
       "ability_name": "Silent Dual Sword Rampage",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_cooldown_freeze",
+          "target": "as described in official ability text",
+          "evidence": "Imbuindo suas espadas com eletricidade, Ameyuri <Damage>causa 20 de dano perfurante<Damage> a um inimigo. Esta habilidade irá <Improvements>causar 10 de dano adicional<Improvements> se esse inimigo estiver com seus tempos de recarga aumentados ou paralisados. Por 2 turnos, os <Effects>tempos de recarga desse inimigo serão paralisados<Effects>. Este efeito não acumula.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante, com +10 se o alvo tiver recargas aumentadas ou paralisadas; em seguida paralisa as recargas do alvo por 2 turnos. Não acumula."
     },
     {
       "ability_id": "edo-tensei-ameyuri-s--lightning-rain-2",
       "character_variant_id": "edo-tensei-ameyuri-s",
       "ability_name": "Lightning Rain",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_damage_and_cooldown_increase",
+          "target": "as described in official ability text",
+          "evidence": "Ameyuri lança raios para eletrocutar seus alvos, <Damage>causando 35 de dano perfurante a um inimigo e 15 a todos os outros<Damage>. Por 1 turno, todos os inimigos terão o <Effects>tempo de recarga de suas habilidades aumentado em 1<Effects>. Esta habilidade <Improvements>causa 10 de dano adicional<Improvements> a inimigos com seus tempos de recarga paralisados.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 piercing em um alvo e 15 nos demais, aumenta em 1 as recargas de todos por 1 turno e recebe +10 dano contra alvos com recargas paralisadas."
     },
     {
       "ability_id": "edo-tensei-ameyuri-s--lightning-flow-trap-3",
       "character_variant_id": "edo-tensei-ameyuri-s",
       "ability_name": "Lightning Flow Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "cooldown_increase_and_conditional_damage_amplification",
+          "target": "as described in official ability text",
+          "evidence": "Ameyuri envolve todos os seus inimigos com eletricidade. Por 1 turno, todos os inimigos terão seus <Effects>tempos de recarga aumentados em 1<Effects>, e qualquer inimigo que não usar uma nova habilidade irá <Improvements>receber 10 de dano adicional<Improvements> das habilidades de Ameyuri por 1 turno. Esta habilidade irá permanentemente <Improvements>durar 1 turno adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aumenta em 1 as recargas de todos por 1 turno. Inimigos que não usarem nova habilidade recebem +10 dano das habilidades de Ameyuri por 1 turno. A duração da habilidade aumenta permanentemente em 1 turno."
     },
     {
       "ability_id": "edo-tensei-ameyuri-s--ameyuri-block-4",
       "character_variant_id": "edo-tensei-ameyuri-s",
       "ability_name": "Ameyuri Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as described in official ability text",
+          "evidence": "Essa habilidade faz Edo Tensei Ameyuri (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Ameyuri (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-fuguki-s--hair-needle-senbon-1",
@@ -17769,34 +17881,79 @@
       "ability_name": "White Secret Technique Ten Puppets",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Chiyo ataca seus inimigos com os Dez Fantoches, <Effects>atordoando<Effects> as habilidades <Classes>physical e chakra<Classes> de um inimigo por 1 turno. Em seguida,",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>physical e chakra<Classes> de um inimigo por 1 turno",
-          "conditional": false
+          "type": "stun_and_random_damage_over_time",
+          "target": "as described in official ability text",
+          "evidence": "Chiyo ataca seus inimigos com os Dez Fantoches, <Effects>atordoando<Effects> as habilidades <Classes>physical e chakra<Classes> de um inimigo por 1 turno. Em seguida, um inimigo aleatório <Damage>receberá 20 de dano<Damage> por 2 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades physical/chakra de um inimigo por 1 turno e aplica 20 de dano a um inimigo aleatório por 2 turnos."
     },
     {
       "ability_id": "edo-tensei-chiyo-s--possum-2",
       "character_variant_id": "edo-tensei-chiyo-s",
       "ability_name": "Possum",
-      "effects": []
+      "effects": [
+        {
+          "type": "mark_and_conditional_counter_damage_stun",
+          "target": "as described in official ability text",
+          "evidence": "Chiyo finge estar vulnerável contra um inimigo e o marca. Por 1 turno, se esse inimigo usar uma <Classes>nova habilidade ofensiva<Classes>, ele será <Defense>counterado<Defense>. Se for bem-sucedido, esse inimigo <Damage>receberá 20 de dano<Damage> e terá as habilidades <Classes>physical<Classes> dele <Effects>atordoadas<Effects> por 1 turno. <Invisible>Esta habilidade é invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo. Se ele usar nova habilidade ofensiva no turno seguinte, é counterado, recebe 20 de dano e tem habilidades physical atordoadas por 1 turno. A habilidade é invisível."
     },
     {
       "ability_id": "edo-tensei-chiyo-s--white-secret-art-illusion-3",
       "character_variant_id": "edo-tensei-chiyo-s",
       "ability_name": "White Secret Art Illusion",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_offensive_effect_immunity",
+          "target": "as described in official ability text",
+          "evidence": "Edo Tensei Chiyo (S) <Damage>causa 25 de dano<Damage> a um inimigo. Por 1 turno, ela irá <Defense>ignorar todas as habilidades ofensivas<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e, por 1 turno, ignora todas as habilidades ofensivas. Isso não deve ser confundido com invulnerabilidade a dano."
     },
     {
       "ability_id": "edo-tensei-chiyo-s--chiyo-evade-4",
       "character_variant_id": "edo-tensei-chiyo-s",
       "ability_name": "Chiyo Evade",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as described in official ability text",
+          "evidence": "Essa habilidade faz Edo Tensei Chiyo (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Interpretação detalhada registrada em review_notes; não extrapolar além da descrição oficial."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Chiyo (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-hanzo-s--poison-sickle-1",
@@ -20982,9 +21139,21 @@
       "dodai-s--rubber-wall-1",
       "dodai-s--communication-telepathy-2",
       "dodai-s--rubber-ball-and-rope-3",
-      "dodai-s--lava-release-defense-4"
+      "dodai-s--lava-release-defense-4",
+      "drunken-lee--unpredictable-assault-1",
+      "drunken-lee--drunken-fist-2",
+      "drunken-lee--drunken-counter-3",
+      "drunken-lee--drunken-leap-4",
+      "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1",
+      "edo-tensei-ameyuri-s--lightning-rain-2",
+      "edo-tensei-ameyuri-s--lightning-flow-trap-3",
+      "edo-tensei-ameyuri-s--ameyuri-block-4",
+      "edo-tensei-chiyo-s--white-secret-technique-ten-puppets-1",
+      "edo-tensei-chiyo-s--possum-2",
+      "edo-tensei-chiyo-s--white-secret-art-illusion-3",
+      "edo-tensei-chiyo-s--chiyo-evade-4"
     ],
-    "reviewed_count": 468,
+    "reviewed_count": 480,
     "reviewed_at": "2026-12-03"
   }
 }
