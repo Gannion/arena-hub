@@ -13,6 +13,7 @@ on:
       - "data/sinergias.json"
       - "scripts/validar-sinergias.mjs"
       - "scripts/validar-interpretacoes.mjs"
+      - "scripts/auditar-cobertura-sinergias.mjs"
       - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
   schedule:
@@ -46,6 +47,7 @@ jobs:
           node --check scripts/validar-sinergias.mjs
           node scripts/validar-interpretacoes.mjs
           node scripts/validar-sinergias.mjs
+          node scripts/auditar-cobertura-sinergias.mjs
 
       - name: Coletar catálogo e missões
         run: node scripts/coletar-dados-oficiais.mjs
