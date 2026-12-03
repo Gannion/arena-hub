@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 906 habilidades revisadas manualmente (87,88%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 918 habilidades revisadas manualmente (89,04%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 906 habilidades revisadas manualmente (87,88%), distribuídas por 108/229 variantes.
-- 1.653 efeitos e condições estruturados identificados; 1.614 revisados manualmente e 39 ainda não revisados.
+- 918 habilidades revisadas manualmente (89,04%), distribuídas por 108/229 variantes.
+- 1.660 efeitos e condições estruturados identificados; 1.626 revisados manualmente e 34 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -305,3 +305,8 @@ Foram concluídos os kits de Shinobi Alliance Tsunade (S), Shinobi War Tobi (S) 
 ### Lote de revisão — 03/12/2026 (continuação 42)
 
 Foram concluídos os kits de Shizune, Shodai Hokage e Susanoo Itachi (S). A análise documentou a vulnerabilidade condicional de Poison Mist; a sinergia de Birth of the Trees com as duas habilidades de madeira; e a transformação de Susanoo, sua defesa destrutível acumulada e a distinção entre ignorar efeitos nocivos e ignorar dano. A cobertura chegou a 906/1.031 habilidades (87,88%), distribuídas por 205/229 variantes, com 199 variantes completas. A camada contém 1.653 efeitos/condições, dos quais 1.614 revisados manualmente e 39 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 43)
+
+Foram concluídos os kits de Tayuya, Temari e Tenten. A análise registrou as condições alternativas que aprimoram Doki Ghosts, os bônus de custo/duração de Temari preparados por Cutting Whirlwind e os stacks de Twin Rising Dragons consumidos por Trap, além dos três usos aprimorados de Full Release. A cobertura chegou a 918/1.031 habilidades (89,04%), distribuídas por 208/229 variantes, com 202 variantes completas. A camada contém 1.660 efeitos/condições, dos quais 1.626 revisados manualmente e 34 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
