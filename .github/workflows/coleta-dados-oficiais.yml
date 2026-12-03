@@ -9,6 +9,7 @@ on:
       - "data/interpretacoes-habilidades.json"
       - "data/habilidades.json"
       - "data/personagens.json"
+      - "data/schemas/**"
       - "data/sinergias.json"
       - "scripts/validar-sinergias.mjs"
       - "scripts/validar-interpretacoes.mjs"
