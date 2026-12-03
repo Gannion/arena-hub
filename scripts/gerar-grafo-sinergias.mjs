@@ -523,6 +523,7 @@ for (const [consumerId, effectType] of delayedSkillConsumers) {
     add(consumer, mindPuppetSwitch, "enemy_ability_replacement_timing_interaction", consumerEffect, mindPuppetSwitchEffect,
       "A consumidora reage ao uso de nova habilidade ofensiva; Mind Puppet Switch countera a primeira habilidade Física/Chakra contra Fu ou aliado e substitui todas as habilidades do atacante por 2 turnos, alterando a sequência reativa.",
       ["A substituição só ocorre após o counter da primeira habilidade ofensiva Física ou de Chakra usada contra Fu/aliado dentro da janela de 1 turno.",
+       "A substituição das habilidades do atacante permanece por 2 turnos.",
        "Validar se o gatilho reativo registra o uso da habilidade counterada ou a resolução da habilidade substituta.",
        "A habilidade substituta pode não atender aos requisitos de classe de consumidores específicos, como Physical-only; não tratar como cancelamento genérico."]);
   }
