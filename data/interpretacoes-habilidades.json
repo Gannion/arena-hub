@@ -2117,13 +2117,41 @@
       "ability_id": "uchiha-obito--piercing-stab-1",
       "character_variant_id": "uchiha-obito",
       "ability_name": "Piercing Stab",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_mangekyo_mode_piercing_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Encontrando uma brecha na defesa do inimigo, Obito rapidamente o apunhala, <Damage>causando 15 de dano<Damage> a um inimigo. Durante <SkillName>'Obito Sharingan'<SkillName>, essa habilidade irá <Damage>causar 25 de dano perfurante<Damage> que <Improvements>irá ignorar invulnerabilidade<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano normalmente. Durante Obito Sharingan, causa 25 de dano perfurante e ignora invulnerabilidade."
     },
     {
       "ability_id": "uchiha-obito--obito-goukakyuu-no-jutsu-2",
       "character_variant_id": "uchiha-obito",
       "ability_name": "Obito Goukakyuu no Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_over_time_and_sharingan_mode_instant_affliction",
+          "target": "as specified in official description",
+          "evidence": "Obito exala fogo ardente em um inimigo, <Damage>causando 15 de dano affliction<Damage> a ele por 2 turnos. Durante <SkillName>'Obito Sharingan'<SkillName>, essa habilidade irá <Damage>causar 30 de dano affliction<Damage> instantaneamente enquanto <Improvements>ignora invulnerabilidade<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction ao alvo por 2 turnos. Durante Obito Sharingan, causa 30 de dano affliction instantaneamente e ignora invulnerabilidade. O modo aprimorado substitui o dano ao longo de turnos por dano imediato."
     },
     {
       "ability_id": "uchiha-obito--obito-sharingan-3",
@@ -2131,32 +2159,39 @@
       "ability_name": "Obito Sharingan",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "ally",
-          "scope": "offensive_abilities",
-          "amount": 1,
-          "resource": "random_chakra",
-          "duration": "1 turno por ativação",
-          "trigger": "quando um aliado usar uma nova habilidade; não pode ativar duas vezes seguidas no mesmo aliado",
-          "evidence": "se algum <Classes>aliado de Obito usar uma nova habilidade<Classes>, o custo de suas <Invisible>habilidades ofensivas<Invisible> será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno.",
+          "type": "four_turn_damage_reduction_and_team_offensive_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Obito ativa seu Sharingan, ganhando 15 <Defense>pontos de redução de dano<Defense> por 4 turnos. Durante esse tempo, se algum <Classes>aliado de Obito usar uma nova habilidade<Classes>, o custo de suas <Invisible>habilidades ofensivas<Invisible> será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno. Essa habilidade não pode ser ativada duas vezes seguidas no mesmo aliado. Essa habilidade termina se Obito morrer.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Só reduz custo de habilidades ofensivas",
-            "Não pode ativar duas vezes seguidas no mesmo aliado",
-            "O efeito termina se Obito morrer"
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
           ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Interpretação revisada contra a descrição oficial literal."
+      "review_notes": "Concede 15 de redução de dano a Obito por 4 turnos. Durante esse período, quando um aliado usa nova habilidade, as habilidades ofensivas desse aliado custam 1 chakra aleatório a menos por 1 turno. Não pode ser ativada duas vezes seguidas no mesmo aliado e termina se Obito morrer. É uma preparação defensiva e de economia de recurso para toda a equipe."
     },
     {
       "ability_id": "uchiha-obito--sparkling-parry-4",
       "character_variant_id": "uchiha-obito",
       "ability_name": "Sparkling Parry",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Uchiha Obito <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Uchiha Obito por 1 turno."
     },
     {
       "ability_id": "nohara-rin--pit-trap-1",
@@ -3524,25 +3559,81 @@
       "ability_id": "tsurugi-misumi--flexible-twisting-joints-1",
       "character_variant_id": "tsurugi-misumi",
       "ability_name": "Flexible Twisting Joints",
-      "effects": []
+      "effects": [
+        {
+          "type": "dual_target_mode_enemy_damage_or_ally_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Usando suas articulações exageradamente soltas, Misumi atinge um aliado ou inimigo. Se usado em um inimigo, ele <Damage>causará 15 de dano<Damage> que <Classes>ignora invulnerabilidade<Classes>. Se usado em um aliado, esse aliado ganhará 15 <Defense>pontos de redução de dano<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Pode ser usada em aliado ou inimigo. Contra inimigo, causa 15 de dano que ignora invulnerabilidade; em aliado, concede 15 de redução de dano por 1 turno. É uma habilidade de dois modos por alvo."
     },
     {
       "ability_id": "tsurugi-misumi--soft-physique-modification-2",
       "character_variant_id": "tsurugi-misumi",
       "ability_name": "Soft Physique Modification",
-      "effects": []
+      "effects": [
+        {
+          "type": "two_turn_reactive_offensive_skill_reflection_and_target_defense_lock",
+          "target": "as specified in official description",
+          "evidence": "Misumi se envolve em torno de um inimigo. Por 2 turnos, todas as <Classes>novas habilidades<Classes> ofensivas usadas em Misumi serão <Defense>refletidas para aquele inimigo<Defense>. Durante esse tempo, aquele inimigo não poderá <Defense>reduzir dano<Defense> nem se tornar <Defense>invulnerável<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Vincula Misumi a um inimigo por 2 turnos: novas habilidades ofensivas usadas em Misumi são refletidas para esse inimigo, que também não pode reduzir dano nem ficar invulnerável. É uma defesa reativa que redireciona ataques e bloqueia as proteções do alvo vinculado."
     },
     {
       "ability_id": "tsurugi-misumi--tighten-joints-3",
       "character_variant_id": "tsurugi-misumi",
       "ability_name": "Tighten Joints",
-      "effects": []
+      "effects": [
+        {
+          "type": "self_destructible_defense_and_conditional_linked_enemy_damage_stun",
+          "target": "as specified in official description",
+          "evidence": "Misumi aperta suas articulações, ganhando 15 <Defense>pontos de defesa destrutível<Defense>. Se <SkillName>'Soft Physique Modification'<SkillName> estiver ativo, o inimigo no qual está ativo também <Damage>irá receber 20 de dano<Damage> e será <Effects>atordoado<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 15 de defesa destrutível a Misumi. Se Soft Physique Modification estiver ativa, o inimigo vinculado também recebe 20 de dano e stun por 1 turno. É o payoff ofensivo da postura de reflexão."
     },
     {
       "ability_id": "tsurugi-misumi--misumi-block-4",
       "character_variant_id": "tsurugi-misumi",
       "ability_name": "Misumi Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Tsurugi Misumi <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Tsurugi Misumi por 1 turno."
     },
     {
       "ability_id": "mitarashi-anko--dual-pin-1",
@@ -6055,13 +6146,41 @@
       "ability_id": "uchiha-itachi--mangekyo-sharingan-1",
       "character_variant_id": "uchiha-itachi",
       "ability_name": "Mangekyo Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability_named_skill_upgrade_cooldown_cost_increase_self_affliction_and_healing_immunity",
+          "target": "as specified in official description",
+          "evidence": "Itachi <Defense>se torna invulnerável<Defense>, <Improvements>aprimorando<Improvements> <SkillName>'Amaterasu'<SkillName> e <SkillName>'Tsukuyomi'<SkillName>, <Improvements>aumentando seus cooldowns em 2<Improvements> e <Improvements>dobrando seus custos<Improvements>. Durante esse tempo, Itachi irá <Damage>receber 15 de dano affliction por turno<Damage>, que <Defense>não pode ser ignorado<Defense>, e irá <Defense>ignorar efeitos de cura<Defense>. Essa habilidade pode ser <Improvements>usada novamente de graça<Improvements> para cancelá-la.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ativa um estado em que Itachi fica invulnerável e aprimora Amaterasu/Tsukuyomi, mas aumenta seus cooldowns em 2 e dobra seus custos. Enquanto ativo, Itachi recebe 15 de dano affliction por turno que não pode ser ignorado e ignora efeitos de cura. Pode ser reutilizada gratuitamente para cancelar o estado. É uma postura ofensiva de alto custo com autopenalidade recorrente e negação de cura."
     },
     {
       "ability_id": "uchiha-itachi--amaterasu-2",
       "character_variant_id": "uchiha-itachi",
       "ability_name": "Amaterasu",
-      "effects": []
+      "effects": [
+        {
+          "type": "nonstacking_affliction_damage_over_time_and_mangekyo_area_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Itachi queima um inimigo com suas chamas, <Damage>causando 15 de dano affliction<Damage> a ele e, no próximo turno e em cada turno seguinte, ele irá <Damage>receber 10 de dano affliction<Damage> por turno. Essa habilidade <Effects>não acumula<Effects>. Durante <SkillName>'Mangekyou Sharingan'<SkillName>, essa habilidade irá <Improvements>causar 30 de dano affliction inicial e atingir todos os inimigos<Improvements>. Termina se Itachi morrer.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano affliction inicial e 10 por turno a partir do próximo turno, sem acumular. Durante Mangekyo Sharingan, causa 30 de dano affliction inicial a todos os inimigos. Termina se Itachi morrer."
     },
     {
       "ability_id": "uchiha-itachi--tsukuyomi-3",
@@ -6069,22 +6188,39 @@
       "ability_name": "Tsukuyomi",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "go por 3 dias e noites em questão de segundos, <Damage>causando 20 de dano<Damage> a ele e <Effects>atordoando-o<Effects> por 1 turno. Se usada durante <SkillName>'Mangekyou Sharingan'<SkillName>, essa habilida",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": true
+          "type": "damage_stun_and_mangekyo_duration_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Itachi tortura mentalmente um inimigo por 3 dias e noites em questão de segundos, <Damage>causando 20 de dano<Damage> a ele e <Effects>atordoando-o<Effects> por 1 turno. Se usada durante <SkillName>'Mangekyou Sharingan'<SkillName>, essa habilidade irá <Improvements>durar 3 turnos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e atordoa o alvo por 1 turno. Durante Mangekyo Sharingan, o efeito dura 3 turnos. O estado aumenta a duração do controle, não altera o dano descrito."
     },
     {
       "ability_id": "uchiha-itachi--sharingan-insight-4",
       "character_variant_id": "uchiha-itachi",
       "ability_name": "Sharingan Insight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Uchiha Itachi <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; modos, custos e condições estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Uchiha Itachi por 1 turno."
     },
     {
       "ability_id": "uzumaki-naruto-s--oodama-rasengan-1",
@@ -26571,9 +26707,20 @@
       "tsunade--major-summoning-katsuyu-3",
       "tsunade--elbow-block-4",
       "tsunade--creation-rebirth-5",
-      "tsunade--tongue-tooth-sticky-acid-6"
+      "tsunade--tongue-tooth-sticky-acid-6",
+      "tsurugi-misumi--flexible-twisting-joints-1",
+      "tsurugi-misumi--soft-physique-modification-2",
+      "tsurugi-misumi--tighten-joints-3",
+      "tsurugi-misumi--misumi-block-4",
+      "uchiha-itachi--mangekyo-sharingan-1",
+      "uchiha-itachi--amaterasu-2",
+      "uchiha-itachi--tsukuyomi-3",
+      "uchiha-itachi--sharingan-insight-4",
+      "uchiha-obito--piercing-stab-1",
+      "uchiha-obito--obito-goukakyuu-no-jutsu-2",
+      "uchiha-obito--sparkling-parry-4"
     ],
-    "reviewed_count": 935,
+    "reviewed_count": 946,
     "reviewed_at": "2026-12-03"
   }
 }
