@@ -22,3 +22,18 @@
 .collection-toggle{margin-top:12px;width:100%}
 .collection-inline{margin:8px 0 0 10px;padding:5px 8px;font-size:11px}
 @media(max-width:600px){.collection-toolbar{align-items:flex-start;flex-direction:column}.collection-actions{width:100%}.action-button{flex:1}}
+
+/* Montador e equipes persistidas */
+.builder-create{margin-bottom:22px}
+.builder-create h3,.saved-teams-head h3{margin:0 0 5px}
+.builder-create>p{margin:0 0 14px}
+.form-label{display:block;margin:12px 0 6px;color:var(--muted);font-size:12px;font-weight:700}
+.team-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0 16px}
+.primary-action{background:#392650;border-color:var(--purple);color:var(--text)}
+.action-button:disabled{opacity:.45;cursor:not-allowed}
+#builder-hint{margin:10px 0 0}
+.saved-teams-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.saved-team ol{padding-left:22px;color:var(--text)}
+.saved-team li+li{margin-top:4px}
+.remove-team-button{margin-top:10px;border:1px solid #633541;border-radius:8px;background:transparent;color:#f0aab4;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}
+@media(max-width:600px){.team-slots{grid-template-columns:1fr}}
