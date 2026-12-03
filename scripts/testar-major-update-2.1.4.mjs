@@ -1,0 +1,37 @@
+import fs from "node:fs";
+import assert from "node:assert/strict";
+
+const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
+const update = read("../data/updates/major-update-2.1.4.json");
+const characters = read("../data/personagens.json").records || [];
+const abilities = read("../data/habilidades.json").records || [];
+const characterIds = new Set(characters.map((item) => item.id));
+const abilityById = new Map(abilities.map((item) => [item.id, item]));
+assert.equal(update.version, "2.1.4");
+assert.equal(update.published_at, "2026-12-02T18:00:00");
+const entries = [...(update.boosts || []), ...(update.tweaks || []), ...(update.nerfs || [])];
+assert.equal(entries.length, 8, "A atualização deve conter as oito mudanças de balanceamento transcritas.");
+const ids = new Set();
+for (const item of entries) {
+  assert.ok(item.ability_id, "Mudança sem ability_id: " + item.ability_name);
+  assert.ok(!ids.has(item.ability_id), "Mudança duplicada: " + item.ability_id);
+  ids.add(item.ability_id);
+  assert.ok(characterIds.has(item.character_variant_id), "Variante ausente: " + item.character_variant_id);
+  const ability = abilityById.get(item.ability_id);
+  assert.ok(ability, "Habilidade ausente: " + item.ability_id);
+  assert.equal(ability.character_variant_id, item.character_variant_id, "Habilidade vinculada à variante errada: " + item.ability_id);
+}
+const byName = new Map(entries.map((item) => [item.ability_name, item]));
+assert.equal(byName.get("Ash Pile Diversion").duration_turns, 3);
+assert.equal(byName.get("Crow Assault").damage, 10);
+assert.equal(byName.get("Crow Assault").duration_turns, 3);
+assert.equal(byName.get("Crow Assault").cooldown, 1);
+assert.equal(byName.get("Hiramekarei Kenjutsu").target_scope, "any_ally_on_chojuro_team");
+assert.equal(byName.get("Rehydration").conditional_class, "Instant");
+assert.equal(byName.get("Rubber Wall").damage_reduction_type, "normal");
+assert.equal(byName.get("Communication Telepathy").cooldown, 0);
+assert.equal(byName.get("Great Fire Annihilation").class, "Instant");
+assert.equal(byName.get("Passive: Jiongu Heart Collection").heart_health, 10);
+assert.equal(update.new_characters.length, 8);
+assert.equal(update.skins.length, 5);
+console.log("Major Update 2.1.4 validada: 8 alterações, 8 vínculos de habilidade/variante, 8 novos personagens e 5 skins.");
