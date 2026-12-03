@@ -7,6 +7,8 @@ let sources = [];
 let synergyRules = [];
 let abilitySignalRecords = [];
 let abilityInterpretations = [];
+let balanceUpdate = null;
+let balanceOverridesByAbilityId = new Map();
 let abilitiesByCharacterId = new Map();
 let abilitiesById = new Map();
 let interpretationsByAbilityId = new Map();
@@ -30,7 +32,7 @@ async function loadData() {
   status.textContent = "Carregando base de dados…";
 
   try {
-    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades"];
+    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4"];
     const responses = await Promise.all(files.map((name) => fetch("./data/" + name + ".json")));
     const failed = responses.find((response) => !response.ok);
     if (failed) throw new Error("Falha ao carregar um dos arquivos de dados.");
@@ -43,6 +45,14 @@ async function loadData() {
     synergyRules = Array.isArray(datasets[4].rules) ? datasets[4].rules : [];
     abilitySignalRecords = Array.isArray(datasets[5].records) ? datasets[5].records : [];
     abilityInterpretations = Array.isArray(datasets[6].records) ? datasets[6].records : [];
+    balanceUpdate = datasets[7] || null;
+    balanceOverridesByAbilityId = new Map();
+    if (balanceUpdate) {
+      ["boosts", "tweaks", "nerfs"].forEach((group) => (balanceUpdate[group] || []).forEach((item) => {
+        if (item.ability_id) balanceOverridesByAbilityId.set(item.ability_id, { ...item, group, version: balanceUpdate.version });
+      }));
+      abilities = abilities.map((ability) => ({ ...ability, balance_update: balanceOverridesByAbilityId.get(ability.id) || null }));
+    }
     abilitiesById = new Map(abilities.map((ability) => [ability.id, ability]));
     abilitiesByCharacterId = new Map();
     abilities.forEach((ability) => {
@@ -1063,6 +1073,20 @@ function saveTeam(event) {
 }
 
 function renderAbility(ability) {
+  const update = ability.balance_update;
+  const updateDetails = update ? [
+    update.duration_turns != null ? "Duração atual: " + update.duration_turns + " turno(s)" : null,
+    update.damage != null ? "Dano atual: " + update.damage : null,
+    update.cooldown != null ? "Cooldown atual: " + update.cooldown : null,
+    update.target_scope === "any_ally_on_chojuro_team" ? "Alvo: qualquer integrante da equipe" : null,
+    update.conditional_class ? "Classe Instant somente após " + String(update.condition || "").replace("used_after:", "") : null,
+    update.damage_reduction_type === "normal" ? "Redução de dano normal (não impenetrável)" : null,
+    update.class ? "Classe atual: " + update.class : null,
+    update.heart_health != null ? "Vida de cada coração: " + update.heart_health : null
+  ].filter(Boolean) : [];
+  const updateMarkup = update ? '<div class="tactical-signals"><strong>Balanceamento oficial ' + escapeHtml(update.version) + '</strong><div class="signal-list">' +
+    updateDetails.map((detail) => '<span class="tactical-signal">' + escapeHtml(detail) + '</span>').join("") +
+    '</div><p class="meta">Valores vigentes conforme atualização oficial. A descrição original abaixo é preservada como registro histórico.</p></div>' : "";
   const analysis = abilitySignalRecords.find((item) => item.ability_id === ability.id);
   const signals = (analysis?.signals || []).map((signal) =>
     '<span class="tactical-signal">' + escapeHtml(signal.label) + '</span>'
@@ -1072,7 +1096,7 @@ function renderAbility(ability) {
       '</div><p class="meta">Identificação automática por texto. São pistas de interpretação, não conclusões confirmadas.</p></div>'
     : "";
   return '<article class="record-detail"><strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
-    '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + signalMarkup +
+    '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + updateMarkup + signalMarkup +
     '<p class="meta">Status: ' + escapeHtml(statusLabels[ability.status] || ability.status || "Pendente") +
     ' · Tipos: ' + escapeHtml((ability.effect_type || []).join(", ") || "Não classificados") + '</p>' +
     '<p class="meta">Fontes:</p>' + sourceList(ability.sources) + '</article>';
