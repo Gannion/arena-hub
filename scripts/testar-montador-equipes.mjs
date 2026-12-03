@@ -69,6 +69,10 @@ assert.ok(appSource.includes('team.character_ids.every((id) => validIds.has(id) 
 assert.ok(appSource.includes('const graphConflicts = graphConflictCandidatesForPair(profiles).length;') &&
   appSource.includes('return b.graphConflicts - a.graphConflicts;'),
   "O ranking deve contabilizar conflitos semânticos do grafo e preferir menos conflitos quando as sinergias revisadas empatam.");
+assert.ok(appSource.includes('const allyHealing = allyTarget && effectTypeIncludes(effect, ["healing", "heal", "cura"]);'),
+  "O matcher de custo próprio deve aceitar cura de aliado, não qualquer defesa genérica.");
+assert.ok(!appSource.includes("if (hasAllyTarget && allyProtection)"),
+  "O matcher não deve criar proteção complementar só porque ambas as habilidades mencionam aliados.");
 assert.ok(appSource.includes('"enemy_ability_replacement_timing_interaction"'),
   "Substituição de habilidades do inimigo deve aparecer como risco temporal no montador.");
 assert.ok(appSource.includes('"enemy_skill_delay_timing_interaction"'),
