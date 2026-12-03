@@ -203,3 +203,6 @@ A revisão ampliada de 03/12/2026 incluiu, além dos primeiros casos, Akimichi C
 
 
 A rodada de 03/12/2026 também distinguiu custos impostos ao inimigo de custos adicionais do próprio usuário: Hidden Mist Technique (Zabuza) e Mind Shatter (Inoichi S) aumentam custos inimigos por classe; Raiton Gian (Kakuzu S) aumenta o custo das habilidades do inimigo atingido. Em contraste, Lava Wall (Mizukage S), Animal Path Summoning (Female Animal Path Pein S) e Human Bullet Tank (Shinobi Alliance Chouji S) possuem custos/efeitos ligados ao próprio usuário ou às habilidades do próprio personagem. Essas distinções impedem que disrupção inimiga seja confundida com suporte de recurso para aliados.
+
+
+A detecção de referências internas entre habilidades foi corrigida em 03/12/2026. A leitura atual identifica 331 referências explícitas a outra habilidade em 133 variantes. Cada referência é uma pista de pré-requisito, aprimoramento ou sequência; ainda é necessário interpretar direção, condição, ordem e possibilidade de uso conjunto antes de tratá-la como combo funcional.
