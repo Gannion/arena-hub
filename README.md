@@ -58,7 +58,7 @@ A enciclopédia agora exibe sinais táticos candidatos em 11 dimensões, com tre
 
 
 ### Interpretação estrutural das habilidades
-O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 444 habilidades já passaram por revisão manual individual. O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas. A detecção de referências explícitas entre habilidades foi corrigida e agora encontra referências em 133 variantes (331 ligações habilidade→habilidade no catálogo atual); elas são pistas de sequência interna, não prova de uso conjunto em partida.
+O projeto mantém uma camada separada de interpretações candidatas com alvo, destinatário, gatilho, duração e trecho de evidência. O analisador de equipes usa essa camada para evitar confundir, por exemplo, chakra recebido pelo próprio ninja com chakra concedido a um aliado, ou remoção de chakra inimigo com transferência de recurso. Em 03/12/2026, 456 habilidades já passaram por revisão manual individual. O cruzamento de parceiros do Montador agora considera somente efeitos marcados como `manually_reviewed`; candidatos heurísticos não são apresentados como compatibilidades confirmadas. A detecção de referências explícitas entre habilidades foi corrigida e agora encontra referências em 133 variantes (331 ligações habilidade→habilidade no catálogo atual); elas são pistas de sequência interna, não prova de uso conjunto em partida.
 
 
 ### Revisão semântica do elenco completo
@@ -75,3 +75,6 @@ Na rodada seguinte de 03/12/2026, foram concluídos os kits de Akimichi Chouji (
 
 
 Na rodada seguinte de 03/12/2026, foram concluídos os kits de Ao (S), Atsui (S) e Baki. A cobertura passou a 444/1.031 habilidades (43,06%), em 106/229 variantes; 81 variantes estão completas. A camada contém 1.282 efeitos/condições, com 1.117 revisados manualmente e 165 candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+Na continuação da revisão de 03/12/2026, foram concluídos os kits de Chiyo (S), Chojuro (S) e Cursed Seal Juugo (S). A leitura registrou dano em dois momentos e bônus preparado de Sanbou Kyuukai; suporte de Ally Puppetry com anulação por classe e amplificação de dano do aliado; remoção de defesa/redução de dano, aplicação condicional de Hiramekarei Strider por Hiramekarei Hammer e dano permanente aumentado contra inimigos counterados; além do roubo de vida e da melhoria condicional de Juugo, distinguindo imunidade a efeitos ofensivos de invulnerabilidade. A cobertura passou a 456/1.031 habilidades (44,23%), em 108/229 variantes, com 85 variantes completas. A camada contém 1.310 efeitos/condições, dos quais 1.147 revisados manualmente e 163 ainda candidatos. Validação de vínculos e evidências literais: 0 erros.
