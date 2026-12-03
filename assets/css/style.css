@@ -61,3 +61,14 @@
 .analysis-disclaimer{margin-top:12px;color:var(--muted);font-size:11px}
 @media(max-width:800px){.suggestion-list{grid-template-columns:1fr}}
 @media(max-width:600px){.coverage-grid{grid-template-columns:1fr}}
+
+/* Relações semânticas entre habilidades */
+.semantic-synergies{margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
+.semantic-synergies>h4{margin:0 0 12px;color:var(--gold)}
+.semantic-synergy{padding:12px 0;border-top:1px solid var(--line)}
+.semantic-synergy:first-of-type{border-top:0;padding-top:0}
+.semantic-synergy h5{margin:0 0 8px;font-size:14px}
+.semantic-synergy p{font-size:12px}
+.semantic-synergy ul{padding-left:20px}
+.semantic-synergy li{margin:8px 0;font-size:12px}
+.semantic-synergy .meta{color:var(--muted)}
