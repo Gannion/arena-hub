@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 21 habilidades revisadas manualmente; demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 27 habilidades revisadas manualmente; demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Duas regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,9 +71,12 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 21 habilidades revisadas manualmente (2,04%).
-- 272 efeitos estruturados identificados; 255 permanecem não revisados.
+- 27 habilidades revisadas manualmente (2,62%).
+- 278 efeitos estruturados identificados; 251 permanecem não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
 
 **Conclusão de status:** a base de dados está suficientemente estruturada para avançar o motor de análise, mas a interpretação semântica ainda não está madura para sustentar recomendações competitivas globais. A prioridade é ampliar a revisão por famílias de interação para todo o elenco enquanto se expande, com rótulos explícitos, a análise de pares/trios.
+
+
+A rodada adicional também revisou condições de Finishing Raikiri (Kakashi S), custos próprios crescentes/temporários de Akimichi Pills, High Speed Assault, Golem, Lightning Release e o custo condicional de Clones Assault. O objetivo foi corrigir destinatários e condições, não simplesmente aumentar o contador de revisões.
