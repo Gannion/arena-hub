@@ -706,6 +706,41 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "edo-tensei-ameyuri-s--lightning-rain-2" &&
   item.provider_ability_id === "edo-tensei-zabuza-s--executioner-strike-2"), false,
   "Aumento de cooldown não satisfaz condição que exige cooldown paralisado.");
+const markSetupCandidates = graph.candidates.filter((item) => item.relation === "setup_payoff_mark");
+assert.equal(markSetupCandidates.length, 0,
+  "Nenhuma consumidora atual depende de uma marca genérica externa: os payoffs documentados exigem marcas nominais, autoaplicadas ou são restrições.");
+for (const consumerId of [
+  "jiraiya-s--jiraya-s-rasengan-2",
+  "shinobi-alliance-bee-s--fatal-sting-5",
+  "edo-tensei-jinin-s--silent-killing-axe-1",
+  "edo-tensei-jinin-s--silent-killing-hammer-2",
+  "edo-tensei-jinin-s--axe-hammer-smash-3"
+]) {
+  assert.equal(graph.candidates.some((item) =>
+    item.relation === "setup_payoff_mark" && item.consumer_ability_id === consumerId), false,
+    "Marca nominal interna não pode ser substituída por qualquer marca de outro personagem: " + consumerId);
+}
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "setup_payoff_mark" &&
+  item.consumer_ability_id === "shinobi-alliance-kakashi-s--lightning-transmission-cable-3"), false,
+  "Lightning Transmission Cable já aplica sua própria marca a todos os inimigos; não precisa de provedor externo.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "setup_payoff_mark" &&
+  item.consumer_ability_id === "shinobi-alliance-bee-s--sting-pierce-1"), false,
+  "A restrição de não usar Sting Pierce em alvo já marcado não é payoff positivo de marca.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "setup_payoff_mark" &&
+  ["aburame-torune-s--armor-of-venom-1", "aburame-torune-s--jar-of-poison-2", "aburame-torune-s--venom-explosion-3"].includes(item.provider_ability_id)), false,
+  "Venom Beetle é um efeito/stack próprio, não uma marca genérica intercambiável.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "setup_payoff_mark" &&
+  ["edo-tensei-itachi-s--izanami-7", "edo-tensei-kidoumaru-s--the-spider-s-web-1"].includes(item.provider_ability_id)), false,
+  "Alvejar/selecionar um inimigo permanentemente não equivale a aplicar estado de marcado.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "setup_payoff_mark" &&
+  item.provider_ability_id === "yahiko-s--water-pillar-2"), false,
+  "Marca aplicada a aliado não pode satisfazer consumidor que exige inimigo marcado.");
+
 const stunSetupCandidates = graph.candidates.filter((item) => item.relation === "setup_payoff_stun");
 assert.equal(stunSetupCandidates.length, 28,
   "Somente dois payoffs genéricos de alvo atordoado devem cruzar com os 14 provedores de stun completo revisados.");
