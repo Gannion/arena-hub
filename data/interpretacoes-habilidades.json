@@ -13152,14 +13152,43 @@
       "ability_name": "Chakra Rod",
       "effects": [
         {
-          "type": "chakra_disruption",
+          "type": "reactive_damage",
           "target": "enemy",
-          "evidence": "migo. Quando esse inimigo usar uma nova habilidade, receberá 15 de dano perfurante e Deva removerá 1 chakra Bloodline ou Ninjutsu dele. Esta habilidade é invisível até ser ativa",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing",
+          "trigger": "alvo usar nova habilidade"
+        },
+        {
+          "type": "chakra_removal",
+          "target": "enemy",
+          "evidence": "removerá 1 chakra",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Bloodline ou Ninjutsu",
+          "trigger": "alvo usar nova habilidade"
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "invisível até ser ativada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "stacking",
+          "target": "enemy",
+          "evidence": "acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo; quando ele usar nova habilidade, recebe 15 de dano perfurante e perde 1 chakra Bloodline ou Ninjutsu. Invisível até ativar e acumula.",
+      "conditions": []
     },
     {
       "ability_id": "deva-path-pein-s--violent-water-wave-2",
@@ -13167,46 +13196,175 @@
       "ability_name": "Violent Water Wave",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "ter Wave em todos os inimigos. Por 1 turno, todas as habilidades ofensivas não-mental dos inimigos custarão 1 chakra aleatório adicional. Deva Path Pein recebe 15 pontos de redução de dano por 1 turno. Esta habilidade se torna 'Chibaku Ten",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "cost_increase",
+          "target": "enemy_offensive_abilities",
+          "evidence": "1 chakra aleatório adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "1 turno",
+          "scope": "habilidades ofensivas não-mentais"
         },
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Violent Water Wave em todos os inimigos. Por 1 turno, todas as habilidades ofensivas não-mental dos inimigos custarão 1 chakra aleatório adicional. Deva Path Pein recebe 15 pontos de redução de dano por 1 turno. Esta habilidade se torna 'Chi",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "15 pontos de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Chibaku Tensei",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa efeito em todos os inimigos: por 1 turno, habilidades ofensivas não-mentais custam 1 chakra aleatório adicional. Deva recebe 15 de redução de dano por 1 turno. Vira Chibaku Tensei por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "deva-path-pein-s--universal-pull-3",
       "character_variant_id": "deva-path-pein-s",
       "ability_name": "Universal Pull",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "enemy",
+          "evidence": "counterado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "alvo usar nova habilidade ofensiva"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "trigger": "habilidade counterada"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "10 a menos de dano não affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Shinra Tensei",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 1 turno. Se usar nova habilidade ofensiva, ela é counterada, recebe 20 de dano e causa 10 a menos de dano não-affliction por 1 turno. Vira Shinra Tensei por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "deva-path-pein-s--rinnegan-pressure-4",
       "character_variant_id": "deva-path-pein-s",
       "ability_name": "Rinnegan Pressure",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Deva Path Pein (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "deva-path-pein-s--shinra-tensei-5",
       "character_variant_id": "deva-path-pein-s",
       "ability_name": "Shinra Tensei",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Universal Pull",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "após uso"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a todos os inimigos e torna Deva Path Pein (S) invulnerável por 1 turno. Vira Universal Pull ao ser usada.",
+      "conditions": []
     },
     {
       "ability_id": "deva-path-pein-s--chibaku-tensei-6",
       "character_variant_id": "deva-path-pein-s",
       "ability_name": "Chibaku Tensei",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "team_damage_reduction",
+          "target": "enemy_team",
+          "evidence": "reduzido em 5",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "1 turno"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Violent Water Wave",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a todos os inimigos e reduz em 5 o dano causado pela equipe inimiga por 1 turno. Não pode ser counterada e vira Violent Water Wave.",
+      "conditions": []
     },
     {
       "ability_id": "zetsu-s--spore-technique-1",
@@ -13327,31 +13485,153 @@
       "ability_id": "masked-man--strange-jutsu-1",
       "character_variant_id": "masked-man",
       "ability_name": "Strange Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "isolation",
+          "target": "self_and_enemy",
+          "evidence": "isola a si mesmo e um inimigo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "scope": "interação limitada entre os dois personagens"
+        },
+        {
+          "type": "invulnerability",
+          "target": "self_and_enemy",
+          "evidence": "invulneráveis",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "scope": "todos os personagens exceto um ao outro"
+        },
+        {
+          "type": "ignore_immunity",
+          "target": "effect",
+          "evidence": "não pode ser ignorado",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "3 turnos"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, isola Masked Man e um inimigo; ambos ficam invulneráveis a todos os personagens exceto um ao outro. O efeito não pode ser ignorado. O inimigo recebe 15 de dano por turno.",
+      "conditions": []
     },
     {
       "ability_id": "masked-man--chain-assault-2",
       "character_variant_id": "masked-man",
       "ability_name": "Chain Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "enemy",
+          "evidence": "reduzindo o dano não affliction dele em 10",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "trigger": "alvo afetado por Strange Jutsu"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e reduz em 10 o dano não-affliction do alvo por 1 turno. Causa 30 de dano se o alvo estiver afetado por Strange Jutsu.",
+      "conditions": []
     },
     {
       "ability_id": "masked-man--summoning-kyuubi-3",
       "character_variant_id": "masked-man",
       "ability_name": "Summoning: Kyuubi",
-      "effects": []
+      "effects": [
+        {
+          "type": "activation_requirement",
+          "target": "self",
+          "evidence": "50 de vida ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "threshold": 50
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 40,
+          "duration": "permanente"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Summoned Kyuubi: Bijuudama",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "enquanto tiver essa defesa"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Só pode ser usada com 50 de vida ou menos. Concede 40 de defesa destrutível permanente; enquanto tiver essa defesa, vira Summoned Kyuubi: Bijuudama.",
+      "conditions": []
     },
     {
       "ability_id": "masked-man--masked-man-block-4",
       "character_variant_id": "masked-man",
       "ability_name": "Masked Man Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Masked Man invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "masked-man--summoned-kyuubi-bijuudama-5",
       "character_variant_id": "masked-man",
       "ability_name": "Summoned Kyuubi: Bijuudama",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "35 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "damage_type": "piercing"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante a todos os inimigos.",
+      "conditions": []
     },
     {
       "ability_id": "tobi-s--kamui-1",
@@ -14046,34 +14326,136 @@
       "ability_name": "Continuous Shadow Sewing",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing"
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Shikamaru <Damage>causa 30 de dano perfurante<Damage> a um inimigo e <Effects>atordoa<Effects> suas habilidades <Classes>não-chakra<Classes> por 1 turno. Se esse inimigo não usar nenhum",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>não-chakra<Classes> por 1 turno",
-          "conditional": true
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não-chakra"
+        },
+        {
+          "type": "conditional_damage",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing",
+          "trigger": "alvo não usar nova habilidade"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "15 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "Tatical Range Increase ativo"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e atordoa habilidades não-chakra por 1 turno. Se o alvo não usar nova habilidade, recebe 15 de dano perfurante adicional. Durante Tatical Range Increase, causa 15 de dano adicional.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-shikamaru-s--tatical-range-increase-2",
       "character_variant_id": "shinobi-alliance-shikamaru-s",
       "ability_name": "Tatical Range Increase",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_immunity",
+          "target": "self",
+          "evidence": "recebidos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "target_scope_change",
+          "target": "self_abilities",
+          "evidence": "todos os inimigos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "conditional_target_mark",
+          "target": "enemies",
+          "evidence": "usarem uma nova habilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "inimigo usar nova habilidade durante a janela",
+          "affected_ability": "Tatical Shadow Bind",
+          "duration": "1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Tatical Shadow Bind",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, Shikamaru ignora todo dano e pode atingir todos os inimigos. Inimigos que usarem nova habilidade podem ser alvos de Tatical Shadow Bind por 1 turno. Vira Tatical Shadow Bind por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-shikamaru-s--ally-shadow-control-3",
       "character_variant_id": "shinobi-alliance-shikamaru-s",
       "ability_name": "Ally Shadow Control",
-      "effects": []
+      "effects": [
+        {
+          "type": "cooldown_reduction",
+          "target": "ally_abilities",
+          "evidence": "1 turno a menos de recarga",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "reactive_invulnerability",
+          "target": "ally",
+          "evidence": "invulnerável a habilidades de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "Shikamaru usar nova habilidade"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Seleciona um aliado por 3 turnos, reduzindo em 1 turno o cooldown das habilidades dele. Se Shikamaru usar nova habilidade, o aliado fica invulnerável a habilidades de dano por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-shikamaru-s--hide-and-thinking-4",
       "character_variant_id": "shinobi-alliance-shikamaru-s",
       "ability_name": "Hide and Thinking",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Shinobi Alliance Shikamaru (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-shikamaru-s--tatical-shadow-bind-5",
@@ -14081,16 +14463,28 @@
       "ability_name": "Tatical Shadow Bind",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemies_with_tatical_range",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "trigger": "alvo afetado por Tatical Range Increase"
+        },
+        {
           "type": "stun",
-          "target": "all_enemies",
-          "evidence": "Shikamaru causa 30 de dano a todos os inimigos afetados por 'Tatical Range Increase' e atordoa por 2 turnos suas habilidades physical e chakra.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": "habilidades physical e chakra",
-          "conditional": false
+          "target": "enemies_with_tatical_range",
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "habilidades Physical e Chakra",
+          "trigger": "alvo afetado por Tatical Range Increase"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a todos os inimigos afetados por Tatical Range Increase e atordoa habilidades Physical e Chakra por 2 turnos.",
+      "conditions": []
     },
     {
       "ability_id": "shinobi-alliance-chouji-s--butterfly-bullet-bombing-1",
@@ -16720,8 +17114,19 @@
       "human-path-pein-s--sneak-attack-3",
       "human-path-pein-s--rinnegan-awareness-4",
       "human-path-pein-s--soul-steal-5",
+      "deva-path-pein-s--chakra-rod-1",
+      "deva-path-pein-s--violent-water-wave-2",
+      "deva-path-pein-s--universal-pull-3",
+      "deva-path-pein-s--rinnegan-pressure-4",
+      "deva-path-pein-s--shinra-tensei-5",
+      "deva-path-pein-s--chibaku-tensei-6",
       "zetsu-s--spore-technique-1",
       "white-zetsu-s--clones-assault-2",
+      "masked-man--strange-jutsu-1",
+      "masked-man--chain-assault-2",
+      "masked-man--summoning-kyuubi-3",
+      "masked-man--masked-man-block-4",
+      "masked-man--summoned-kyuubi-bijuudama-5",
       "tobi-s--kamui-1",
       "tobi-s--kamui-snare-2",
       "tobi-s--tobi-sharingan-3",
@@ -16739,9 +17144,14 @@
       "shinobi-alliance-naruto-s--planetary-rasengan-5",
       "shinobi-alliance-naruto-s--mini-bijuudama-6",
       "shinobi-alliance-naruto-s--mini-rasenshuriken-7",
+      "shinobi-alliance-shikamaru-s--continuous-shadow-sewing-1",
+      "shinobi-alliance-shikamaru-s--tatical-range-increase-2",
+      "shinobi-alliance-shikamaru-s--ally-shadow-control-3",
+      "shinobi-alliance-shikamaru-s--hide-and-thinking-4",
+      "shinobi-alliance-shikamaru-s--tatical-shadow-bind-5",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 317,
+    "reviewed_count": 333,
     "reviewed_at": "2026-12-03"
   }
 }
