@@ -433,4 +433,29 @@ assert.ok(gateReleaseImmunityCandidates.every((item) =>
   item.caveats.some((caveat) => /proteção parcial/i.test(caveat))),
   "Quando a imunidade dura menos que o custo Affliction de Gate Release, o grafo deve explicitar a cobertura parcial.");
 
+const ameyuriFreezePayoffs = graph.candidates.filter((item) =>
+  item.relation === "enemy_cooldown_setup" &&
+  item.consumer_ability_id === "edo-tensei-ameyuri-s--lightning-rain-2");
+assert.equal(ameyuriFreezePayoffs.length, 2,
+  "Lightning Rain exige cooldown paralisado e deve encontrar apenas os dois provedores Sasuke que congelam cooldowns inimigos.");
+assert.ok(ameyuriFreezePayoffs.every((item) =>
+  ["uchiha-sasuke-s--lightning-blade-3", "uchiha-sasuke-s--flying-corrupt-chidori-7"].includes(item.provider_ability_id)),
+  "A condição de cooldown paralisado não pode ser satisfeita por aumento simples de cooldown.");
+const ameyuriConditionalPayoffs = graph.candidates.filter((item) =>
+  item.relation === "enemy_cooldown_setup" &&
+  item.consumer_ability_id === "edo-tensei-ameyuri-s--silent-dual-sword-rampage-1");
+assert.ok(ameyuriConditionalPayoffs.length >= 8,
+  "Silent Dual Sword Rampage aceita aumento ou paralisação de cooldown do mesmo inimigo.");
+assert.ok(ameyuriConditionalPayoffs.every((item) =>
+  item.consumer_evidence.includes("tempos de recarga aumentados ou paralisados")),
+  "Candidatos de cooldown devem preservar a condição literal completa da consumidora.");
+assert.equal(ameyuriConditionalPayoffs.some((item) =>
+  item.provider_ability_id === "edo-tensei-ameyuri-s--lightning-rain-2" ||
+  item.provider_ability_id === "edo-tensei-ameyuri-s--lightning-flow-trap-3"), false,
+  "Não criar pares entre habilidades da mesma variante de Ameyuri.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "enemy_cooldown_setup" &&
+  item.consumer_ability_id === "edo-tensei-ameyuri-s--lightning-rain-2" &&
+  item.provider_ability_id === "edo-tensei-zabuza-s--executioner-strike-2"), false,
+  "Aumento de cooldown não satisfaz condição que exige cooldown paralisado.");
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
