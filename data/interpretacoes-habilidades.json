@@ -113,16 +113,9 @@
       "ability_id": "inuzuka-kiba--garouga-1",
       "character_variant_id": "inuzuka-kiba",
       "ability_name": "Garouga",
-      "effects": [
-        {
-          "type": "cost_reduction",
-          "target": "enemy",
-          "evidence": "a um inimigo. Durante <SkillName>'Double Headed Wolf'<SkillName>, essa habilidade é melhorada e <Improvements>custará 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
-        }
-      ]
+      "effects": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "A descrição de Garouga não concede nem gera redução de custo por conta própria. A redução é concedida por Double Headed Wolf e se aplica a esta habilidade."
     },
     {
       "ability_id": "inuzuka-kiba--double-headed-wolf-2",
@@ -130,22 +123,24 @@
       "ability_name": "Double Headed Wolf",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "es por 3 turnos. Nos próximos 3 turnos, <SkillName>'Garouga'<SkillName> é melhorado e <Improvements>custará 1 chakra aleatório a menos<Improvements>. Durante esse tempo, Kiba ganha 10 pontos de <Defense>redução de dano impenetrável<Defense>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
-        },
-        {
           "type": "cost_reduction",
-          "target": "unspecified",
-          "evidence": "mage> a eles por 3 turnos. Nos próximos 3 turnos, <SkillName>'Garouga'<SkillName> é melhorado e <Improvements>custará 1 chakra aleatório a menos<Improvements>. Durante esse tempo, Kiba ganha 10 pontos de <Defense>redução de dano impenetráv",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "target": "self_ability",
+          "affected_ability_id": "inuzuka-kiba--garouga-1",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "próximos 3 turnos",
+          "trigger": "após usar Double Headed Wolf",
+          "evidence": "Nos próximos 3 turnos, 'Garouga' é melhorado e custará 1 chakra aleatório a menos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A redução beneficia Garouga, não toda a equipe.",
+            "O efeito dura pelos próximos 3 turnos."
+          ]
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial literal. Double Headed Wolf não concede chakra: ela reduz condicionalmente o custo da habilidade Garouga em 1 chakra aleatório pelos próximos 3 turnos e concede redução de dano a Kiba."
     },
     {
       "ability_id": "inuzuka-kiba--dynamic-air-marking-3",
@@ -8961,9 +8956,11 @@
       "namikaze-minato--space-time-kunai-scatter-3",
       "sarutobi-asuma--flying-swallow-1",
       "itachi-body-double-s--finger-genjutsu-1",
-      "gaara-of-the-desert--third-eye-3"
+      "gaara-of-the-desert--third-eye-3",
+      "inuzuka-kiba--double-headed-wolf-2",
+      "inuzuka-kiba--garouga-1"
     ],
-    "reviewed_count": 12,
+    "reviewed_count": 14,
     "reviewed_at": "2026-12-03"
   }
 }
