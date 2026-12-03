@@ -136,6 +136,19 @@ assert.equal(graph.candidates.some((item) =>
   item.provider_ability_id === "sennin-jiraiya-s--bath-of-burning-oil-1"), false,
   "Reduzir a duração de counters inimigos não significa aplicar counter e não pode ser provedor.");
 
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "drunken-lee--unpredictable-assault-1"), false,
+  "Uma habilidade que apenas não pode ser counterada não é payoff de counter.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "aburame-shino-s--insect-barricade-2"), false,
+  "Aplicação e ativação vinculadas ao counter realizado pela própria habilidade não são payoff externo.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "edo-tensei-itachi-s--izanami-7"), false,
+  "Cooldown aplicado à habilidade counterada pela própria Izanami é resolução interna, não payoff cross-kit.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
   assert.ok(/counter|reflect/i.test(String(candidate.provider_effect_type || "")),
     "Provedor precisa aplicar counter/reflexão, não imunidade ou supressão dessas mecânicas.");
