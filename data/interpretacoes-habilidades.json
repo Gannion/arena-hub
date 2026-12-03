@@ -838,13 +838,41 @@
       "ability_id": "nara-shikamaru--meditate-1",
       "character_variant_id": "nara-shikamaru",
       "ability_name": "Meditate",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_unreflectable_long_mark_and_named_skill_duration_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Shikamaru começa a pensar em uma estratégia contra um inimigo, <Improvements>marcando<Improvements> ele por 5 turnos. Durante esse tempo, <SkillName>'Shadow-Neck Bind'<SkillName> and <SkillName>'Shadow Imitation'<SkillName> irão <Improvements>durar 1 turno adicional<Improvements> nele. Essa habilidade <Classes>não pode ser counterada<Classes> ou <Classes>refletida<Classes> e <Improvements>não pode ser usada<Improvements> em um inimigo já afetado por ela.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 5 turnos, e Shadow-Neck Bind e Shadow Imitation duram +1 turno contra ele. Não pode ser counterada nem refletida e não pode ser reaplicada a um inimigo já marcado. É preparação longa para as duas habilidades de controle."
     },
     {
       "ability_id": "nara-shikamaru--shadow-neck-bind-2",
       "character_variant_id": "nara-shikamaru",
       "ability_name": "Shadow-Neck Bind",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_defense_lock_damage_and_mark_duration_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Shikamaru estrangula todos os inimigos, deixando eles incapazes de <Defense>reduzir dano<Defense> ou se <Defense>tornar invulnerável<Defense>*, e <Damage>causando 15 de dano<Damage> a eles por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Impede todos os inimigos de reduzir dano ou ficar invulneráveis e causa 15 de dano por 1 turno. Contra o alvo marcado por Meditate, a duração aumenta em 1 turno."
     },
     {
       "ability_id": "nara-shikamaru--shadow-imitation-3",
@@ -852,25 +880,39 @@
       "ability_name": "Shadow Imitation",
       "effects": [
         {
-          "type": "stun",
-          "target": "all_enemies",
+          "type": "area_non_mental_stun_and_mark_duration_upgrade",
+          "target": "as specified in official description",
           "evidence": "Shikamaru captura todos os inimigos nas sombras, <Effects>atordoando<Effects> suas habilidades <Classes>não mentais<Classes> por 1 turno.",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "duration": "por 1 turno",
           "limitations": [
-            "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Atordoa habilidades não mentais de todos os inimigos por 1 turno; pode preparar o bônus de Konan contra um alvo, desde que o efeito ainda esteja ativo."
+      "review_notes": "Atordoa habilidades não mentais de todos os inimigos por 1 turno. Contra o alvo marcado por Meditate, a duração aumenta em 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikamaru--shikamaru-hide-4",
       "character_variant_id": "nara-shikamaru",
       "ability_name": "Shikamaru Hide",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Nara Shikamaru <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Nara Shikamaru por 1 turno."
     },
     {
       "ability_id": "akimichi-chouji--partial-double-size-1",
@@ -3535,26 +3577,39 @@
       "ability_name": "Flying Thunder God",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "self_ability",
-          "resource": "random_chakra",
-          "amount": 1,
-          "duration": "próximos 3 turnos",
-          "trigger": "após o uso",
-          "evidence": "Nos próximos 3 turnos, essa habilidade irá custar 1 chakra aleatório adicional",
+          "type": "dual_mode_attack_or_ally_protection_self_invulnerability_and_temporary_cost_damage_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Usando suas habilidades de teletransporte, Minato ataca um inimigo, <Damage>causando 20 de dano<Damage> a ele, ou protege um aliado, <Defense>tornando-o invulnerável<Defense> por 1 turno. Minato também <Defense>ficará invulnerável<Defense> por 1 turno. Nos próximos 3 turnos, essa habilidade irá custar 1 chakra aleatório adicional e irá causar 15 de dano adicional.\n",
           "review_status": "manually_reviewed",
-          "confidence": "high"
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Interpretação revisada contra a descrição oficial literal."
+      "review_notes": "Escolhe entre atacar um inimigo causando 20 de dano ou proteger um aliado com invulnerabilidade por 1 turno; em ambos os modos Minato também fica invulnerável por 1 turno. Nos 3 turnos seguintes, a habilidade custa +1 chakra aleatório e causa +15 dano. A descrição indica escalada temporária do custo e dano da própria habilidade, não aumento progressivo de custo a cada uso."
     },
     {
       "ability_id": "namikaze-minato--space-time-marking-2",
       "character_variant_id": "namikaze-minato",
       "ability_name": "Space-Time Marking",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_lock_mark_and_flying_thunder_god_damage_synergy",
+          "target": "as specified in official description",
+          "evidence": "Minato marca um inimigo, fazendo com que ele não possa <Defense>reduzir dan<Defense>o nem <Defense>se tornar invulnerável<Defense> por 2 turnos. Se <SkillName>'Flying Thunder God'<SkillName> for usada, esse inimigo irá <Improvements>receber 10 de dano adicional<Improvements> e sua <Invisible>marca<Invisible> será <Effects>renovada<Effects> por 1 turno. Esta habilidade <Classes>ignora invulnerabilidade<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 2 turnos, impedindo-o de reduzir dano ou ficar invulnerável. Se Flying Thunder God for usada, o alvo recebe +10 dano e a marca é renovada por 1 turno. A habilidade ignora invulnerabilidade. Marca é sinérgica com Flying Thunder God e amplia a janela de vulnerabilidade."
     },
     {
       "ability_id": "namikaze-minato--space-time-kunai-scatter-3",
@@ -3562,26 +3617,39 @@
       "ability_name": "Space-Time Kunai Scatter",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self",
-          "amount": 1,
-          "resource": "random_chakra",
-          "duration": "2 turnos",
-          "trigger": "ganho de chakra por turno enquanto o efeito estiver ativo",
-          "evidence": "Por 2 turnos, Minato <Effects>ganha 1 chakra aleatório<Effects>.",
+          "type": "area_marking_random_chakra_generation_and_mark_source_exception",
+          "target": "as specified in official description",
+          "evidence": "Espalhando kunais de hiraishin, Minato aplica <SkillName>'Space-Time Marking'<SkillName> em todos os inimigos. <SkillName>'Flying Thunder God'<SkillName> não afeta marcas aplicadas por essa habilidade. Por 2 turnos, Minato <Effects>ganha 1 chakra aleatório<Effects>. Esta habilidade <Classes>ignora invulnerabilidade<Classes>.",
           "review_status": "manually_reviewed",
-          "confidence": "high"
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Interpretação revisada contra a descrição oficial literal."
+      "review_notes": "Aplica Space-Time Marking a todos os inimigos e gera 1 chakra aleatório por turno durante 2 turnos. Ignora invulnerabilidade. Importante: marcas aplicadas por esta habilidade não são afetadas por Flying Thunder God, então não recebem o bônus de +10 nem a renovação descritos para Space-Time Marking aplicado individualmente."
     },
     {
       "ability_id": "namikaze-minato--seal-sensing-4",
       "character_variant_id": "namikaze-minato",
       "ability_name": "Seal Sensing",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Namikaze Minato <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Namikaze Minato por 1 turno."
     },
     {
       "ability_id": "uzumaki-kushina--four-symbols-seal-1",
@@ -16044,25 +16112,81 @@
       "ability_id": "nagato-s--demonic-statue-summoning-1",
       "character_variant_id": "nagato-s",
       "ability_name": "Demonic Statue Summoning",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_permanent_defense_and_named_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Nagato (S) atinge todos os inimigos e <Damage>causa 15 de dano<Damage> a eles. Nagato ganhará 10 de <Defense>defesa destrutível<Defense> permanente. No próximo turno, <SkillName>'Etheral Dragon'<SkillName> <Improvements>causará 10 de dano adicional<Improvements> aos inimigos <Improvements>afetados<Improvements> por esta habilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a todos os inimigos e concede 10 de defesa destrutível permanente a Nagato. No próximo turno, Etheral Dragon causa +10 dano aos inimigos afetados por esta habilidade. É uma preparação de dano em área que marca os alvos para o ataque nomeado."
     },
     {
       "ability_id": "nagato-s--etheral-dragon-2",
       "character_variant_id": "nagato-s",
       "ability_name": "Etheral Dragon",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_threshold_stun_and_conditional_setup_bonus",
+          "target": "as specified in official description",
+          "evidence": "Usando Etheral Dragon, Nagato <Damage>causa 20 de dano<Damage> a um inimigo. Se a <Classes>vida desse inimigo cair para 30 ou menos<Classes>, ele terá suas habilidades physical e mental <Effects>atordoado<Effects> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano a um inimigo. Se a vida dele cair para 30 ou menos, atordoa habilidades Physical e Mental por 1 turno. Recebe +10 dano se o alvo foi afetado por Demonic Statue Summoning no turno anterior."
     },
     {
       "ability_id": "nagato-s--samsara-of-heavenly-life-3",
       "character_variant_id": "nagato-s",
       "ability_name": "Samsara of Heavenly Life",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_healing_revival_invulnerability_and_per_revive_self_health_cost",
+          "target": "as specified in official description",
+          "evidence": "Nagato (S) usa Samsara of Heavenly Life para <Defense>curar todos os aliados em 40 de vida<Defense>. Qualquer <Classes>aliado morto<Classes> na equipe de Nagato será <Classes>revivido<Classes> com <Defense>30 de vida<Defense> e ficará <Defense>invulnerável<Defense> por 1 turno. Nagato <Damage>perderá 50% de sua vida atual<Damage>* para cada <Classes>aliado revivido<Classes> por esta habilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura todos os aliados em 40. Revive cada aliado morto com 30 de vida e invulnerabilidade por 1 turno. Para cada aliado revivido, Nagato perde 50% de sua vida atual. O custo de vida escala por aliado ressuscitado e é aplicado sobre a vida atual, não sobre a vida máxima."
     },
     {
       "ability_id": "nagato-s--bansho-block-4",
       "character_variant_id": "nagato-s",
       "ability_name": "Bansho Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Nagato (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Nagato (S) por 1 turno."
     },
     {
       "ability_id": "konan-s--sword-of-paper-1",
@@ -24302,9 +24426,18 @@
       "morino-ibiki-s--payback-1",
       "morino-ibiki-s--summoning-iron-maiden-2",
       "morino-ibiki-s--summoning-torture-chamber-3",
-      "morino-ibiki-s--sliding-evasion-4"
+      "morino-ibiki-s--sliding-evasion-4",
+      "nagato-s--demonic-statue-summoning-1",
+      "nagato-s--etheral-dragon-2",
+      "nagato-s--samsara-of-heavenly-life-3",
+      "nagato-s--bansho-block-4",
+      "namikaze-minato--space-time-marking-2",
+      "namikaze-minato--seal-sensing-4",
+      "nara-shikamaru--meditate-1",
+      "nara-shikamaru--shadow-neck-bind-2",
+      "nara-shikamaru--shikamaru-hide-4"
     ],
-    "reviewed_count": 741,
+    "reviewed_count": 750,
     "reviewed_at": "2026-12-03"
   }
 }
