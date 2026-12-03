@@ -175,4 +175,6 @@ A interpretação estratégica definitiva continua em `data/sinergias.json`, que
 
 As anotações automáticas permanecem `candidate` e exigem revisão. Interpretações revisadas individualmente recebem `review_status: manually_reviewed`, com confiança e ressalvas. A ausência de anotação não significa ausência do efeito: significa que o extrator ainda não o identificou com segurança.
 
-O analisador de equipe usa essas interpretações para filtrar possíveis parceiros. Um parceiro pode aparecer como candidato quando a compatibilidade depende de alvo, gatilho ou duração; a interface mostra essas limitações e a descrição original. A análise não afirma taxa de vitória ou eficácia competitiva.
+O analisador de equipe só apresenta como parceiro compatível um efeito com `review_status: manually_reviewed`. Sinais automáticos ainda não revisados permanecem disponíveis para inspeção, mas não entram no cruzamento de sinergias. A interface mostra a descrição original, o trecho literal de evidência e as limitações da interação. A análise não afirma taxa de vitória ou eficácia competitiva.
+
+Em 03/12/2026, foram revisadas manualmente 21 habilidades, incluindo fontes de atordoamento de Shikamaru, Tsunade, Dosu, Ino e Sai (S). Essas habilidades podem preparar o bônus condicional de dano de Konan (S), desde que o alvo seja o mesmo e o atordoamento ainda esteja ativo quando Sword of Paper for usada.
