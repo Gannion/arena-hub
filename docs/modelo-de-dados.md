@@ -104,3 +104,14 @@ Cada fonte externa pode manter:
 - `freshness_status`: `current`, `stale` ou `unknown`.
 
 Nunca preencher `last_published_update_at` com `last_checked_at`. Quando a fonte não publica uma data ou versão, o status deve permanecer `unknown`.
+
+
+## 9. Importação do Naruto Helper
+
+O Helper atual é a referência comunitária escolhida para personagens e habilidades: https://na-helper.vercel.app/.
+
+Foi localizado o repositório público histórico https://github.com/Patryqss/NA-Helper. O arquivo `frontend/src/allChars.json` contém 313 registros de personagens e 1.453 habilidades principais/alternativas, mas seu último commit é de 02/08/2022. Ele serve como referência para compreender o formato legado, não como fonte vigente para importar o elenco atual.
+
+A página atual do Helper não apresentou, na consulta, exportação pública, changelog, número de versão ou data de atualização publicada. Não registrar a data de consulta como data de atualização da ferramenta.
+
+A importação atual deverá aguardar um conjunto de dados público e verificável ou ser realizada em lotes a partir das fichas atuais. Regras detalhadas em `docs/importacao-naruto-helper.md`.
