@@ -439,7 +439,8 @@ Fonte: [notícia Major Update 2.1.4](https://www.naruto-arena.site/news/major-up
 - [x] Imunidade foi reduzida de 25 para 18 pares ao excluir Yota (S): ser atordoado é gatilho positivo de ganho de Rain Stack e cura, não vulnerabilidade que precise de imunidade.
 - [x] Limpeza de efeitos: 0 pares específicos cross-kit, mas foram documentados 8 provedores utilitários de limpeza para aliados/self selecionável (Rin, Shizune, Kakashi (S), Kabuto (S), Naraka Path Pein (S), Tobi (S), Sakura (S) e Haruno Sakura (S)). O índice de utilidade genérica deve ser separado do grafo de pares para não inventar consumidores.
 - [x] Grafo completo revalidado por verificações de integridade, lastro literal, variantes e casos positivos/negativos; 4.093 relações candidatas no snapshot atual.
-- [ ] Executar a suíte oficial de regressão Node/CI no repositório e revisar manualmente os 34 pares de counter/reflexão e 36 de interferência antes de qualquer promoção a sinergia confirmada.
+- [x] Suíte oficial Node/CI executada com sucesso no workflow de coleta #241: validação de interpretações, sinergias, cobertura, geração do grafo, regressões semânticas e Major Update 2.1.4 concluíram sem falhas; snapshot atualizado no commit `d76c7bc`.
+- [ ] Revisar manualmente os 34 pares de counter/reflexão e 36 de interferência antes de qualquer promoção a sinergia confirmada.
 - [ ] Próxima revisão: criar índice separado de provedores utilitários de limpeza, melhorar a modelagem de efeitos removíveis por classe/destinatário/duração e validar ordem de resolução em partidas controladas.
 
 **Critério semântico:** não inferir que counter equivale a reflexão, que remoção de Affliction limpa stun/marca, que imunidade a um efeito protege contra outros, ou que cooldown inimigo é suporte para aliado. Cada relação mantém evidência literal, escopo, ressalvas e status pendente de revisão de par.
