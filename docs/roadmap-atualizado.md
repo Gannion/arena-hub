@@ -72,7 +72,7 @@
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
 - 137 habilidades revisadas manualmente (13,29%), distribuídas por 49/229 variantes.
-- 522 efeitos estruturados identificados; 298 revisados manualmente e 224 ainda não revisados.
+- 519 efeitos estruturados identificados; 298 revisados manualmente e 221 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
