@@ -108,7 +108,8 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "ene
     "Interferência em habilidade inimiga deve ser sinalizada como possível conflito, não sinergia positiva.");
   assert.ok(/habilidade|habilidades|skill|skills/i.test(providerText) &&
     /anulad|remov|cancel|termin|substitu|atordo|incapaz|suppress|stun|replace/i.test(providerText),
-    "Interferência exige evidência literal de alteração de habilidades, não apenas bloqueio defensivo.");
+    "Interferência exige evidência literal de alteração de habilidades, não apenas bloqueio defensivo: " +
+      candidate.provider_ability_id + " — " + providerText);
 }
 assert.equal(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
