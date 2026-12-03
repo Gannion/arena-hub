@@ -49,3 +49,31 @@ Documentos de auditoria anteriores e a issue #1 ainda citam o snapshot de **4.24
 - Casos positivos e negativos cobrindo cada subtipo, com evidência literal.
 - M2/M3/M4 testados sem confundir candidatos com sinergias confirmadas.
 - M5 continua bloqueado até completar os dados semânticos e a ordem de resolução.
+
+
+## Atualização após cruzamento adicional — 03/12/2026
+
+O gerador foi expandido e o snapshot foi regenerado pelo workflow oficial. Estado atual:
+- **4.228 candidatos**, 229 variantes, 1.031 habilidades e 1.031 interpretações revisadas.
+- **152 variantes consumidoras** com pelo menos um candidato.
+- Counter/reflexão: 27 candidatos após excluir sete provedores com alvo fixo incompatível com Chojuro (S).
+- Interferência Delayed: 36 candidatos; terminação Action/Control nomeada: 12.
+- Preparação por cooldown inimigo: 13 candidatos (11 para Silent Dual Sword Rampage e 2 para Lightning Rain).
+- Conflito de invulnerabilidade subsequente de Kushina: 4.
+- Follow-up após remoção de habilidades aliadas aplicadas ao inimigo por Dust Implode: 2.
+- Supressão global de cura por Hanzo: 56; supressão global de defesa destrutível: 52.
+- Limpeza: 0 pares elegíveis; 13 utilitários permanecem no índice, sem forçar relações.
+
+Foi removido um falso positivo importante: Dust Implode remove habilidades aliadas aplicadas ao alvo, não as habilidades próprias do inimigo; portanto, não bloqueia o gatilho de novas habilidades de Gai Nunchaku Style ou Universal Pull.
+
+O índice de 27 operações de disrupção e o de 13 utilitários de limpeza foram cruzados com o snapshot. Seis habilidades únicas de disrupção e onze de limpeza não têm par candidato elegível; isso foi documentado como ausência de correspondência exata, não como falha de cadastro.
+
+Workflow oficial **#290**: sucesso, incluindo validação de interpretações, validação de sinergias, auditoria de cobertura, geração do grafo, testes semânticos e validação da Major Update 2.1.4. Snapshot vigente: `data/relacoes-sinergias-candidatas.json`.
+
+Documentos complementares:
+- `docs/revisao-pares-counter-interferencia-limpeza-2026-12-03.md`
+- `docs/auditoria-cooldown-inimigo-2026-12-03.md`
+- `docs/auditoria-conflitos-remocao-supressao-global-2026-12-03.md`
+- `docs/cobertura-utilitarios-disrupcao-limpeza-2026-12-03.md`
+
+A validação em CI confirma consistência de dados e regressões automatizadas. Ainda não substitui os testes em partidas reais exigidos para confirmar ordem de resolução e resultados de combate.
