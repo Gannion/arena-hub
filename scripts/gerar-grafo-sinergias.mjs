@@ -450,6 +450,13 @@ for (const consumer of abilities) {
         if (norm(risk.target) === "mixed") {
           immunityCaveats.push("O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo.");
         }
+        if (consumer.id === "akimichi-chouji--akimichi-pills-3") {
+          immunityCaveats.push("Akimichi Pills aumenta em 5 o dano Affliction de cada uso adicional e pode ser usada até três vezes; a imunidade precisa permanecer ativa em cada ativação que se pretende proteger.");
+        }
+        if (provider.id === "kankuro-s--sanshouo-shield-3") {
+          immunityCaveats.push("Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.");
+        }
+        immunityCaveats.push("Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior.");
         if (consumerRiskDuration && providerImmunityDuration && providerImmunityDuration < consumerRiskDuration) {
           immunityCaveats.push(`A imunidade cobre ${providerImmunityDuration} turnos, mas o risco próprio descrito pode durar ${consumerRiskDuration} turnos; proteção parcial.`);
         }
