@@ -5130,25 +5130,158 @@
       "ability_id": "akimichi-chouji-s--mega-palm-thrusts-1",
       "character_variant_id": "akimichi-chouji-s",
       "ability_name": "Mega Palm Thrusts",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "<Damage>causa 30 de dano<Damage>",
+          "amount": 30,
+          "resource": "damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "enemy_cost_increase",
+          "target": "enemy_abilities",
+          "evidence": "causa as suas habilidades ofensivas custarem mais 1 chakra aleatório por 1 turno.",
+          "amount": 1,
+          "resource": "random_chakra",
+          "trigger": "após Mega Palm Thrusts",
+          "duration": "1 turno",
+          "limitations": [
+            "O texto se refere às habilidades ofensivas do alvo; não afirma aumento no custo das habilidades de Chouji."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Causa 30 de dano a um inimigo e aumenta em 1 chakra aleatório o custo das habilidades ofensivas do alvo por 1 turno. O aumento é aplicado às habilidades do inimigo, não às de Chouji."
     },
     {
       "ability_id": "akimichi-chouji-s--spiked-meat-tank-2",
       "character_variant_id": "akimichi-chouji-s",
       "ability_name": "Spiked Meat Tank",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "o inimigo <Damage>receberá 25 de dano<Damage>",
+          "amount": 25,
+          "resource": "damage",
+          "trigger": "habilidade usada em inimigo",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Chouji se tornará <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "recipient": "self",
+          "trigger": "habilidade usada em inimigo",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "counter_grant",
+          "target": "ally_or_self",
+          "evidence": "por 1 turno, todas as habilidades <Classes>não mentais<Classes> usadas nesse aliado serão <Defense>counteradas<Defense>",
+          "duration": "1 turno",
+          "recipient": "self_or_ally",
+          "trigger": "habilidade usada em si ou aliado",
+          "limitations": [
+            "O counter cobre habilidades não mentais usadas no aliado protegido.",
+            "A descrição informa que o counter é invisível e tem 2 de cooldown."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "counter_damage",
+          "target": "enemy",
+          "evidence": "e qualquer inimigo counterado <Damage>receberá 10 de dano perfurante<Damage>*",
+          "amount": 10,
+          "resource": "piercing_damage",
+          "trigger": "inimigo é counterado",
+          "limitations": [
+            "A descrição inclui asterisco após o dano; o significado não é explicado."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. A habilidade tem dois modos por destinatário: usada em inimigo, causa 25 de dano e torna Chouji invulnerável por 1 turno; usada em si ou aliado, instala por 1 turno um counter contra habilidades não mentais usadas nesse aliado, causando 10 de dano perfurante ao inimigo counterado. O counter é invisível e tem cooldown próprio de 2."
     },
     {
       "ability_id": "akimichi-chouji-s--expansion-technique-3",
       "character_variant_id": "akimichi-chouji-s",
       "ability_name": "Expansion Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_grant",
+          "target": "self",
+          "evidence": "ganhando 45 de <Defense>defesa destrutível<Defense> por 3 turnos.",
+          "amount": 45,
+          "resource": "destructible_defense",
+          "duration": "3 turnos",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "target_scope_amplification",
+          "target": "self_ability",
+          "evidence": "Nos 3 turnos seguintes, <SkillName>'Mega Palm Thrusts'<SkillName> irá atingir todos os inimigos",
+          "trigger": "após Expansion Technique",
+          "duration": "3 turnos",
+          "recipient": "Mega Palm Thrusts",
+          "limitations": [
+            "O efeito altera o alcance para todos os inimigos; não declara aumento de dano."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "target_scope_amplification",
+          "target": "self_ability",
+          "evidence": "<SkillName>'Spiked Meat Tank'<SkillName> <Improvements>atingirá todos os inimigos<Improvements>, ou <Improvements>todos os aliados<Improvements> se usada em um aliado.",
+          "trigger": "após Expansion Technique",
+          "duration": "3 turnos",
+          "recipient": "Spiked Meat Tank",
+          "limitations": [
+            "Atinge todos os inimigos no modo ofensivo ou todos os aliados quando usada em aliado."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Expansion Technique concede 45 de defesa destrutível a Chouji por 3 turnos. Nos 3 turnos seguintes, Mega Palm Thrusts atinge todos os inimigos; Spiked Meat Tank também atinge todos os inimigos ou todos os aliados se for usada em aliado."
     },
     {
       "ability_id": "akimichi-chouji-s--chouji-leap-4",
       "character_variant_id": "akimichi-chouji-s",
       "ability_name": "Chouji Leap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Akimichi Chouji (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Chouji Leap torna Akimichi Chouji (S) invulnerável por 1 turno."
     },
     {
       "ability_id": "yamanaka-ino-s--mind-body-switch-1",
@@ -6489,25 +6622,157 @@
       "ability_id": "akimichi-chouza-s--chain-bind-1",
       "character_variant_id": "akimichi-chouza-s",
       "ability_name": "Chain Bind",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "causando 10 de dano",
+          "amount": 10,
+          "resource": "damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "damage_reduction",
+          "target": "enemy",
+          "evidence": "reduzindo em 10 todo dano Physical e chakra que ele causar por 1 turno.",
+          "amount": 10,
+          "resource": "physical_and_chakra_damage",
+          "duration": "1 turno",
+          "trigger": "inimigo afetado causa dano",
+          "limitations": [
+            "A redução não é descrita para dano affliction ou outras classes."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "defense_grant",
+          "target": "team",
+          "evidence": "Durante esse tempo, A equipe de Chouza também receberá 10 de defesa destrutível.",
+          "amount": 10,
+          "resource": "destructible_defense",
+          "duration": "1 turno",
+          "recipient": "team",
+          "limitations": [
+            "A duração é vinculada à janela de 1 turno descrita na frase anterior."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Chain Bind causa 10 de dano e reduz em 10 o dano Physical e Chakra causado pelo inimigo por 1 turno; durante essa janela, a equipe de Chouza recebe 10 de defesa destrutível."
     },
     {
       "ability_id": "akimichi-chouza-s--jounin-meat-tank-2",
       "character_variant_id": "akimichi-chouza-s",
       "ability_name": "Jounin Meat Tank",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time",
+          "target": "all_enemies",
+          "evidence": "causando 15 de dano a todos os inimigos por 2 turnos.",
+          "amount": 15,
+          "resource": "damage",
+          "duration": "2 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "periodic_defense_grant",
+          "target": "team",
+          "evidence": "Durante esse tempo, seu time irá ganhar 15 de defesa destrutível á cada turno.",
+          "amount": 15,
+          "resource": "destructible_defense",
+          "duration": "2 turnos",
+          "trigger": "a cada turno durante Jounin Meat Tank",
+          "recipient": "team",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Jounin Meat Tank causa 15 de dano a todos os inimigos por 2 turnos e concede 15 de defesa destrutível à equipe de Chouza a cada turno durante esse período."
     },
     {
       "ability_id": "akimichi-chouza-s--expansion-smash-3",
       "character_variant_id": "akimichi-chouza-s",
       "ability_name": "Expansion Smash",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_counter",
+          "target": "enemy",
+          "evidence": "Se usada em um inimigo, por 1 turno, a próxima habilidade ofensiva não mental que ele usar será counterada.",
+          "duration": "1 turno",
+          "trigger": "inimigo usa a próxima habilidade ofensiva não mental",
+          "recipient": "enemy",
+          "limitations": [
+            "Countera apenas a próxima habilidade ofensiva não mental usada pelo inimigo."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "conditional_counter",
+          "target": "ally",
+          "evidence": "Se usada em um aliado, por 1 turno, a próxima habilidade ofensiva não mental usada contra ele será counterada.",
+          "duration": "1 turno",
+          "trigger": "próxima habilidade ofensiva não mental usada contra o aliado",
+          "recipient": "ally",
+          "limitations": [
+            "Countera apenas a próxima habilidade ofensiva não mental usada contra o aliado."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "counter_damage",
+          "target": "enemy",
+          "evidence": "O inimigo counterado receberá 20 de dano.",
+          "amount": 20,
+          "resource": "damage",
+          "trigger": "inimigo é counterado",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "Esta habilidade é invisível.",
+          "recipient": "Expansion Smash",
+          "limitations": [
+            "A descrição marca a habilidade como invisível; não detalha a regra de detecção."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Expansion Smash possui dois modos: em inimigo, prepara o counter da próxima habilidade ofensiva não mental que ele usar; em aliado, prepara o counter da próxima habilidade ofensiva não mental usada contra ele. O inimigo counterado recebe 20 de dano. A habilidade é invisível."
     },
     {
       "ability_id": "akimichi-chouza-s--chouza-block-4",
       "character_variant_id": "akimichi-chouza-s",
       "ability_name": "Chouza Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Akimichi Chouza (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Chouza Block torna Akimichi Chouza (S) invulnerável por 1 turno."
     },
     {
       "ability_id": "hyuuga-hiashi-s--master-gentle-fist-1",
@@ -12896,25 +13161,139 @@
       "ability_id": "animal-path-pein-s--cerberus-hydra-1",
       "character_variant_id": "animal-path-pein-s",
       "ability_name": "Cerberus Hydra",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage",
+          "target": "all_enemies",
+          "evidence": "causando 20 de dano a todos os inimigo.",
+          "amount": 20,
+          "resource": "damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "reactive_damage",
+          "target": "enemy",
+          "evidence": "Por 2 turnos, qualquer inimigo que usar uma habilidade receberá 15 de dano perfurante.",
+          "amount": 15,
+          "resource": "piercing_damage",
+          "duration": "2 turnos",
+          "trigger": "inimigo usa uma habilidade",
+          "limitations": [
+            "A descrição não restringe a reação a habilidades ofensivas."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Cerberus Hydra causa 20 de dano a todos os inimigos. Durante 2 turnos, qualquer inimigo que usar uma habilidade recebe 15 de dano perfurante."
     },
     {
       "ability_id": "animal-path-pein-s--drill-bird-2",
       "character_variant_id": "animal-path-pein-s",
       "ability_name": "Drill Bird",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "causando 20 de dano a um inimigo",
+          "amount": 20,
+          "resource": "damage",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "secondary_random_damage",
+          "target": "random_enemy",
+          "evidence": "e 20 de dano a um outro inimigo aleatório por 2 turnos.",
+          "amount": 20,
+          "resource": "damage",
+          "duration": "2 turnos",
+          "limitations": [
+            "A descrição não deixa inequívoco se o dano ao segundo inimigo é repetido por dois turnos ou se o efeito permanece ativo nessa janela."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "conditional_cost_change",
+          "target": "self_ability",
+          "evidence": "No próximo turno, 'Cerberus Hydra' irá custar 1 ninjutsu e 1 random chakra.",
+          "resource": "ninjutsu_and_random_chakra",
+          "trigger": "após Drill Bird",
+          "duration": "próximo turno",
+          "recipient": "Cerberus Hydra",
+          "limitations": [
+            "O texto fornece o custo específico para o próximo turno; não afirma uma redução em relação ao custo-base."
+          ],
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Drill Bird causa 20 de dano a um inimigo e 20 de dano a outro inimigo aleatório por 2 turnos, conforme a duração expressa no texto. No turno seguinte, Cerberus Hydra passa a custar 1 chakra de ninjutsu e 1 aleatório. A duração exata da aplicação do dano permanece descrita de forma compacta na fonte."
     },
     {
       "ability_id": "animal-path-pein-s--invisible-chameleon-3",
       "character_variant_id": "animal-path-pein-s",
       "ability_name": "Invisible Chameleon",
-      "effects": []
+      "effects": [
+        {
+          "type": "stun_immunity",
+          "target": "self_or_ally",
+          "evidence": "Por 4 turnos, esse aliado irá ignorar efeitos de atordoamento",
+          "duration": "4 turnos",
+          "recipient": "self_or_ally",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "damage_reduction",
+          "target": "self_or_ally",
+          "evidence": "e receberá 50% de redução de dano.",
+          "amount": 50,
+          "resource": "damage_reduction",
+          "duration": "4 turnos",
+          "recipient": "self_or_ally",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "invisibility",
+          "target": "self_ability",
+          "evidence": "Essa habilidade é invisível.",
+          "recipient": "Invisible Chameleon",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Invisible Chameleon protege Animal Path Pein ou um aliado escolhido por 4 turnos, fazendo esse aliado ignorar efeitos de atordoamento e receber 50% de redução de dano. A habilidade é invisível."
     },
     {
       "ability_id": "animal-path-pein-s--panda-defense-4",
       "character_variant_id": "animal-path-pein-s",
       "ability_name": "Panda Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "Essa habilidade faz Animal Path Pein (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "duration": "1 turno",
+          "recipient": "self",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Revisado contra a descrição oficial. Panda Defense torna Animal Path Pein (S) invulnerável por 1 turno."
     },
     {
       "ability_id": "female-animal-path-pein-s--animal-path-summoning-1",
@@ -19513,9 +19892,21 @@
       "akimichi-chouji--effortless-block-4",
       "akimichi-chouji--passive-butterfly-mode-5",
       "akatsuchi-s--golem-chakra-devour-3",
-      "akatsuchi-s--akatsuchi-retreat-4"
+      "akatsuchi-s--akatsuchi-retreat-4",
+      "akimichi-chouji-s--mega-palm-thrusts-1",
+      "akimichi-chouji-s--spiked-meat-tank-2",
+      "akimichi-chouji-s--expansion-technique-3",
+      "akimichi-chouji-s--chouji-leap-4",
+      "akimichi-chouza-s--chain-bind-1",
+      "akimichi-chouza-s--jounin-meat-tank-2",
+      "akimichi-chouza-s--expansion-smash-3",
+      "akimichi-chouza-s--chouza-block-4",
+      "animal-path-pein-s--cerberus-hydra-1",
+      "animal-path-pein-s--drill-bird-2",
+      "animal-path-pein-s--invisible-chameleon-3",
+      "animal-path-pein-s--panda-defense-4"
     ],
-    "reviewed_count": 420,
+    "reviewed_count": 432,
     "reviewed_at": "2026-12-03"
   }
 }
