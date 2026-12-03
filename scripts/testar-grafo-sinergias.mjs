@@ -73,8 +73,8 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "def
 for (const candidate of graph.candidates.filter((item) => item.relation === "cooldown_support")) {
   const consumer = abilityById.get(candidate.consumer_ability_id);
   const provider = abilityById.get(candidate.provider_ability_id);
-  const effect = [...(interpretationByAbilityId.get(provider.id)?.effects || []),
-    ...(interpretationByAbilityId.get(provider.id)?.conditions || [])]
+  const effect = [...(interpretationById.get(provider.id)?.effects || []),
+    ...(interpretationById.get(provider.id)?.conditions || [])]
     .find((item) => item.evidence === candidate.provider_evidence);
   assert.ok(Number(consumer.cooldown) > 0, "Suporte de cooldown exige habilidade consumidora com cooldown positivo.");
   assert.ok(effect && /cooldown_reduction|cooldown_reset|team_cooldown_reduction|cooldown_removal/i.test(effect.type));
@@ -83,8 +83,8 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "coo
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "immunity_support")) {
   const provider = abilityById.get(candidate.provider_ability_id);
-  const effect = [...(interpretationByAbilityId.get(provider.id)?.effects || []),
-    ...(interpretationByAbilityId.get(provider.id)?.conditions || [])]
+  const effect = [...(interpretationById.get(provider.id)?.effects || []),
+    ...(interpretationById.get(provider.id)?.conditions || [])]
     .find((item) => item.evidence === candidate.provider_evidence);
   assert.ok(effect && /immunity/i.test(effect.type), "Imunidade precisa estar explícita no efeito provedor.");
   assert.ok(/ally|allies|aliad|team|equipe/i.test(effect.target), "Imunidade self não pode ser tratada como suporte externo.");
@@ -97,8 +97,8 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "ene
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "cleanse_support")) {
   const provider = abilityById.get(candidate.provider_ability_id);
-  const effect = [...(interpretationByAbilityId.get(provider.id)?.effects || []),
-    ...(interpretationByAbilityId.get(provider.id)?.conditions || [])]
+  const effect = [...(interpretationById.get(provider.id)?.effects || []),
+    ...(interpretationById.get(provider.id)?.conditions || [])]
     .find((item) => item.evidence === candidate.provider_evidence);
   assert.ok(effect && /remov|cleanse/i.test(effect.type + " " + effect.evidence));
   assert.ok(/ally|allies|aliad|team|equipe/i.test(effect.target));
