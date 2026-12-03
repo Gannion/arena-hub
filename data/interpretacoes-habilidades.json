@@ -17697,14 +17697,26 @@
       "ability_name": "Flying Strike",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "unspecified",
-          "evidence": "Jiroubou golpeia um inimigo, <Damage>causando 25 de dano<Damage> a ele e <Effects>concedendo 1 stack<Effects> de <SkillName>'Dark Chakra Unseal'<SkillName>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "stack_application",
+          "target": "enemy",
+          "evidence": "1 stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "affected_ability": "Dark Chakra Unseal"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e concede 1 Dark Chakra Unseal ao alvo.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-jiroubou-s--boulder-throw-2",
@@ -17712,34 +17724,95 @@
       "ability_name": "Boulder Throw",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Jiroubou arremessa uma rocha gigante na equipe inimiga, <Damage>causando 10 de dano<Damage> a ela e <Effects>concedendo 1 stack<Effects> de <SkillName>'Dark Chakra Unseal'<SkillName>. Depois disso, Jiroubou <Defense>ganha 10 pontos de defesa d",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage",
+          "target": "enemy_team",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10
         },
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "sando 10 de dano<Damage> a ela e <Effects>concedendo 1 stack<Effects> de <SkillName>'Dark Chakra Unseal'<SkillName>. Depois disso, Jiroubou <Defense>ganha 10 pontos de defesa destrutível permanente<Defense>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "stack_application",
+          "target": "enemy_team",
+          "evidence": "1 stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "affected_ability": "Dark Chakra Unseal"
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "10 pontos de defesa destrutível permanente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "permanente"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano à equipe inimiga, concede 1 Dark Chakra Unseal e Jiroubou ganha 10 de defesa destrutível permanente.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-jiroubou-s--hostage-kidnapping-3",
       "character_variant_id": "edo-tensei-jiroubou-s",
       "ability_name": "Hostage Kidnapping",
-      "effects": []
+      "effects": [
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "ignore todos os efeitos defensivos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Hostage Drain",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "stack_consumption",
+          "target": "enemy",
+          "evidence": "consumir todos os stacks",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource": "Dark Chakra Unseal"
+        },
+        {
+          "type": "conditional_duration_bonus",
+          "target": "self_ability",
+          "evidence": "durar 1 turno adicional por stack consumido",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "cada stack Dark Chakra Unseal consumido"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, o inimigo ignora todos os efeitos defensivos. A habilidade vira Hostage Drain. Consome todos os stacks Dark Chakra Unseal do alvo para durar 1 turno adicional por stack.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-jiroubou-s--jiroubou-bare-hands-block-4",
       "character_variant_id": "edo-tensei-jiroubou-s",
       "ability_name": "Jiroubou Bare Hands Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Jiroubou invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-jiroubou-s--hostage-drain-5",
@@ -17747,14 +17820,36 @@
       "ability_name": "Hostage Drain",
       "effects": [
         {
-          "type": "chakra_disruption",
+          "type": "life_steal",
           "target": "enemy",
-          "evidence": "iroubou alveja um inimigo afetado por <SkillName>'Hostage Kidnapping'<SkillName>, <Damage>roubando 10 de vida<Damage> e <Effects>1 chakra bloodline ou genjutsu<Effects> dele, e <Effects>concedendo a ele 1 st",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "evidence": "roubando 10 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "alvo afetado por Hostage Kidnapping"
+        },
+        {
+          "type": "chakra_removal",
+          "target": "enemy",
+          "evidence": "1 chakra bloodline ou genjutsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Bloodline ou Genjutsu"
+        },
+        {
+          "type": "stack_application",
+          "target": "enemy",
+          "evidence": "1 stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "affected_ability": "Dark Chakra Unseal"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Contra inimigo afetado por Hostage Kidnapping, rouba 10 de vida e 1 chakra Bloodline ou Genjutsu, e concede a ele 1 Dark Chakra Unseal.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-jiroubou-s--dark-chakra-unseal-6",
@@ -17762,20 +17857,60 @@
       "ability_name": "Dark Chakra Unseal",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "Inimigos afetados por <SkillName>'Dark Chakra Unseal'<SkillName> irão <Improvements>receber 5 de dano adicional<Improvements> das <SkillText>habilidades de Jiroubou<Skill",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "conditional_damage_amplification",
+          "target": "enemy",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "scope": "habilidades de Jiroubou"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Inimigos afetados recebem 5 de dano adicional das habilidades de Jiroubou.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kidoumaru-s--the-spider-s-web-1",
       "character_variant_id": "edo-tensei-kidoumaru-s",
       "ability_name": "The Spider's Web",
-      "effects": []
+      "effects": [
+        {
+          "type": "enemy_mark",
+          "target": "all_enemies",
+          "evidence": "alveja todos os inimigos permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "permanente"
+        },
+        {
+          "type": "reactive_stack_application",
+          "target": "enemy",
+          "evidence": "ganhar",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "affected_ability": "Web Stack",
+          "trigger": "inimigo usar nova habilidade ofensiva"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Sticky Golden Arrow",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca todos os inimigos permanentemente. Sempre que usam nova habilidade ofensiva, recebem 1 Web Stack. Ignora invulnerabilidade e vira Sticky Golden Arrow.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kidoumaru-s--sticky-gold-kunai-2",
@@ -17783,34 +17918,133 @@
       "ability_name": "Sticky Gold Kunai",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Kidoumaru <Damage>causa 20 de dano perfurante<Damage> a um inimigo e <Effects>atordoa<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno. Depois disso, todos os inimigo",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> por 1 turno",
-          "conditional": false
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não mentais"
+        },
+        {
+          "type": "conditional_damage",
+          "target": "all_enemies",
+          "evidence": "5 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "piercing",
+          "trigger": "por cada Web Stack no inimigo"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e atordoa habilidades não mentais por 1 turno. Depois, todos os inimigos recebem 5 de dano perfurante por cada Web Stack que tiverem.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kidoumaru-s--giant-spider-web-3",
       "character_variant_id": "edo-tensei-kidoumaru-s",
       "ability_name": "Giant Spider Web",
-      "effects": []
+      "effects": [
+        {
+          "type": "stack_application",
+          "target": "all_enemies",
+          "evidence": "1 stack adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "affected_ability": "Web Stack"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "all_enemies",
+          "evidence": "causem 10 de dano não-affliction a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 1 Web Stack adicional a todos os inimigos e faz com que causem 10 a menos de dano não-affliction por 1 turno. Não pode ser counterada.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kidoumaru-s--curse-mark-third-eye-4",
       "character_variant_id": "edo-tensei-kidoumaru-s",
       "ability_name": "Curse Mark Third Eye",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Kidoumaru invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kidoumaru-s--sticky-golden-arrow-5",
       "character_variant_id": "edo-tensei-kidoumaru-s",
       "ability_name": "Sticky Golden Arrow",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction",
+          "target": "enemy",
+          "evidence": "destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "stack_consumption",
+          "target": "enemy",
+          "evidence": "consumindo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource": "Web Stack"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional por stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "por cada Web Stack consumido"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível do inimigo, causa 25 de dano perfurante e consome todos os Web Stacks dele para causar 10 de dano adicional por stack.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-tayuya-s--demonic-melody-1",
@@ -17895,31 +18129,182 @@
       "ability_id": "edo-tensei-kimimaro-s--bone-rush-1",
       "character_variant_id": "edo-tensei-kimimaro-s",
       "ability_name": "Bone Rush",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "evidence": "ganhando 1 stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Bone Spikes"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional a cada 3 stacks",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "cada 3 stacks Bone Spikes"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e ganha 1 Bone Spikes. Causa 10 de dano adicional para cada 3 stacks Bone Spikes.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kimimaro-s--skeleton-splinters-2",
       "character_variant_id": "edo-tensei-kimimaro-s",
       "ability_name": "Skeleton Splinters",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "evidence": "ganhando 1 stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Bone Spikes"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "all_enemies",
+          "evidence": "5 de dano adicional a cada 3 stacks",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "cada 3 stacks Bone Spikes"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante a todos os inimigos e ganha 1 Bone Spikes. Causa 5 de dano adicional para cada 3 stacks Bone Spikes.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
       "character_variant_id": "edo-tensei-kimimaro-s",
       "ability_name": "Dead Man's Skewer",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "50 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage",
+          "target": "all_other_enemies",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "self",
+          "evidence": "stacks",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "required_resource": "Bone Spikes",
+          "amount": 5
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 50 de dano perfurante a um inimigo e 15 a todos os outros. Não pode ser counterada e requer pelo menos 5 Bone Spikes.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kimimaro-s--shikotsumyaku-guard-4",
       "character_variant_id": "edo-tensei-kimimaro-s",
       "ability_name": "Shikotsumyaku Guard",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "20 de defesa destrutível permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "permanente"
+        },
+        {
+          "type": "reactive_stack_gain",
+          "target": "self",
+          "evidence": "ganhar 1 stack",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "Bone Spikes",
+          "duration": "2 turnos",
+          "trigger": "inimigo usar nova habilidade não-mental em Kimimaro"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ganha 20 de defesa destrutível permanente. Pelos próximos 2 turnos, cada nova habilidade não-mental usada em Kimimaro concede 1 Bone Spikes.",
+      "conditions": []
     },
     {
       "ability_id": "edo-tensei-kimimaro-s--bone-spikes-5",
       "character_variant_id": "edo-tensei-kimimaro-s",
       "ability_name": "Bone Spikes",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "receber 3 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 3,
+          "damage_type": "piercing",
+          "trigger": "inimigo usar nova habilidade não-mental em Kimimaro"
+        },
+        {
+          "type": "stacking",
+          "target": "self_ability",
+          "evidence": "acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "removal_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser removida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Sempre que um inimigo usar nova habilidade não-mental em Kimimaro, recebe 3 de dano perfurante. Acumula e não pode ser removida.",
+      "conditions": []
     },
     {
       "ability_id": "white-snake-kabuto-s--snake-coil-1",
@@ -18863,9 +19248,25 @@
       "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "edo-tensei-yota-s--wather-manipulation-lightning-3",
       "edo-tensei-yota-s--yota-is-happy-don-t-bother-him-4",
-      "edo-tensei-yota-s--rain-stack-5"
+      "edo-tensei-yota-s--rain-stack-5",
+      "edo-tensei-jiroubou-s--flying-strike-1",
+      "edo-tensei-jiroubou-s--boulder-throw-2",
+      "edo-tensei-jiroubou-s--hostage-kidnapping-3",
+      "edo-tensei-jiroubou-s--jiroubou-bare-hands-block-4",
+      "edo-tensei-jiroubou-s--hostage-drain-5",
+      "edo-tensei-jiroubou-s--dark-chakra-unseal-6",
+      "edo-tensei-kidoumaru-s--the-spider-s-web-1",
+      "edo-tensei-kidoumaru-s--sticky-gold-kunai-2",
+      "edo-tensei-kidoumaru-s--giant-spider-web-3",
+      "edo-tensei-kidoumaru-s--curse-mark-third-eye-4",
+      "edo-tensei-kidoumaru-s--sticky-golden-arrow-5",
+      "edo-tensei-kimimaro-s--bone-rush-1",
+      "edo-tensei-kimimaro-s--skeleton-splinters-2",
+      "edo-tensei-kimimaro-s--dead-man-s-skewer-3",
+      "edo-tensei-kimimaro-s--shikotsumyaku-guard-4",
+      "edo-tensei-kimimaro-s--bone-spikes-5"
     ],
-    "reviewed_count": 396,
+    "reviewed_count": 412,
     "reviewed_at": "2026-12-03"
   }
 }
