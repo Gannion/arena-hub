@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 627 habilidades revisadas manualmente (60,81%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 639 habilidades revisadas manualmente (61,98%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 627 habilidades revisadas manualmente (60,81%), distribuídas por 108/229 variantes.
-- 1.453 efeitos e condições estruturados identificados; 1.339 revisados manualmente e 114 ainda não revisados.
+- 639 habilidades revisadas manualmente (61,98%), distribuídas por 108/229 variantes.
+- 1.463 efeitos e condições estruturados identificados; 1.351 revisados manualmente e 112 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -185,3 +185,8 @@ Foram concluídos os kits de Hatake Kakashi (S), Hebi Sasuke (S) e Hidan (S). A 
 ### Lote de revisão — 03/12/2026 (continuação 18)
 
 Foram concluídos os kits de Hoshigaki Kisame, Hoshigaki Kisame (S) e Hozuki Suigetsu (S). Foram documentados os atordoamentos por classe e drenagem de chakra de Kisame; a mecânica persistente de Hungry Sharks, o alvo reativo e a amplificação por Shark Bomb; e os stacks de defesa, dano e geração de chakra do kit de Suigetsu. A cobertura chegou a 627/1.031 habilidades (60,81%), distribuídas por 147/229 variantes, com 127 variantes completas. A camada contém 1.453 efeitos/condições, dos quais 1.339 revisados manualmente e 114 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 19)
+
+Foram concluídos os kits de Hyuuga Hanabi, Hyuuga Hiashi (S) e Hyuuga Hinata. A revisão registrou os danos em duas etapas e gatilhos por classe de Hanabi, a reflexão e dano em múltiplos alvos de Hiashi e as sinergias de Byakugan com Gentle Fist e 64 Palms Protection de Hinata. A cobertura chegou a 639/1.031 habilidades (61,98%), distribuídas por 150/229 variantes, com 130 variantes completas. A camada contém 1.463 efeitos/condições, dos quais 1.351 revisados manualmente e 112 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
