@@ -453,6 +453,7 @@ function semanticSynergyMatches(profiles) {
         const interpretation = interpretationFor(ability.id);
         (interpretation?.effects || []).forEach((effect) => {
           let compatible = false;
+          if (effect.review_status !== "manually_reviewed") return;
           if (rule.provider_match.kind === "enemy_stun") {
             compatible = effect.type === "stun" &&
               ["enemy", "all_enemies", "conditional_enemy"].includes(effect.target);
