@@ -123,7 +123,14 @@ for (const consumer of abilities) {
     /self|ability/i.test(norm(e.target)));
   const damageNeed = ce.filter((e) => typeIs(e, /^(damage|piercing_damage|affliction_damage|reactive_damage|damage_over_time)$/) &&
     isExplicitEnemy(e));
-  const selfCostNeed = ce.filter((e) => typeIs(e, /self_damage|self_affliction|life_cost|health_cost/));
+  const selfCostNeed = ce.filter((e) => {
+    const type = norm(e.type);
+    const target = norm(e.target);
+    const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_affliction_increase|self_health_cost|life_cost|health_cost/.test(type);
+    const directSelfDamage = /self_damage/.test(type) && !/reduction|immunity|defense|healing|removal/.test(type);
+    const mixedSelfCost = target === "mixed" && /(?:também|also).{0,45}(?:recebe|sofre|receberá|sofrerá|takes|receives)/i.test(e.evidence || "");
+    return (/self|ally|aliad/i.test(target) || mixedSelfCost) && (explicitSelfCost || directSelfDamage);
+  });
   const needsStun = targetStatusNeed.some((e) => /stun|atordo/i.test([e.trigger,e.evidence].join(" "))) ||
     /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}atordoado|(?:if|when|while).{0,70}(?:enemy|target).{0,45}stunned/i.test(description);
   const needsMark = targetStatusNeed.some((e) => /mark|marcad/i.test([e.trigger,e.evidence].join(" "))) ||
@@ -254,9 +261,11 @@ for (const consumer of abilities) {
       });
       const consumerSelfDamageRisk = ce.filter((e) => {
         const type = norm(e.type);
-        const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_health_cost|life_cost|health_cost/.test(type);
+        const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_affliction_increase|self_health_cost|life_cost|health_cost/.test(type);
         const directSelfDamage = /self_damage/.test(type) && !/reduction|immunity|defense|healing|removal/.test(type);
-        return /self|ally|aliad/i.test(norm(e.target)) && (explicitSelfCost || directSelfDamage);
+        const target = norm(e.target);
+        const mixedSelfCost = target === "mixed" && /(?:também|also).{0,45}(?:recebe|sofre|receberá|sofrerá|takes|receives)/i.test(e.evidence || "");
+        return /self|ally|aliad/i.test(target) || mixedSelfCost ? (explicitSelfCost || directSelfDamage) : false;
       });
 
       const providerCleanse = /(remov|cleanse)/i.test(norm(pe.type)) &&
@@ -371,10 +380,10 @@ for (const consumer of abilities) {
           "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
           ["Não considerar roubo/remoção de chakra inimigo como geração para aliado.", "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."]);
       }
-      if (selfCostNeed.length && isAlly(pe) && typeIs(pe, /damage_reduction|defense|invulnerability|healing|heal|immunity|protection/)) {
+      if (selfCostNeed.length && isAlly(pe) && typeIs(pe, /healing|heal/)) {
         add(consumer, provider, "protection_window", { evidence: selfCostNeed[0].evidence }, pe,
-          "A consumidora impõe custo/risco próprio e a provedora pode proteger ou curar aliados.",
-          ["A proteção não necessariamente anula custos próprios; confirmar se cobre o tipo de dano/efeito e a janela."]);
+          "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+          ["Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.", "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.", "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."]);
       }
     }
   }
