@@ -1,0 +1,68 @@
+import fs from "node:fs";
+
+const readJson = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
+const characters = readJson("../data/personagens.json").records || [];
+const abilities = readJson("../data/habilidades.json").records || [];
+const synergies = readJson("../data/sinergias.json");
+const errors = [];
+const characterById = new Map(characters.map((item) => [item.id, item]));
+const abilityById = new Map(abilities.map((item) => [item.id, item]));
+const familyIds = new Set([
+  "setup_payoff",
+  "resource_support",
+  "reactive_support",
+  "protection_window",
+  "control_counterplay",
+  "kit_sequence"
+]);
+const providerKinds = new Set([
+  "enemy_stun",
+  "ally_chakra_supply_or_cost_reduction",
+  "enemy_defense_disruption",
+  "enemy_damage_taken_amplification",
+  "enemy_mark",
+  "ally_protection_or_healing",
+  "ally_reactive_counter_or_reflect",
+  "ally_cooldown_support"
+]);
+const ruleIds = new Set();
+
+for (const rule of synergies.rules || []) {
+  if (!rule.id || ruleIds.has(rule.id)) errors.push(`ID de regra ausente/duplicado: ${rule.id || "(vazio)"}`);
+  ruleIds.add(rule.id);
+  const character = characterById.get(rule.consumer_character_variant_id);
+  const ability = abilityById.get(rule.consumer_ability_id);
+  if (!character) errors.push(`Personagem consumidor inexistente: ${rule.id}`);
+  if (!ability) errors.push(`Habilidade consumidora inexistente: ${rule.id}`);
+  else if (ability.character_variant_id !== rule.consumer_character_variant_id) {
+    errors.push(`Habilidade consumidora pertence a outra variante: ${rule.id}`);
+  }
+  if (!familyIds.has(rule.relation)) errors.push(`Família de interação inválida: ${rule.id}`);
+  if (!["direct", "semantic", "candidate"].includes(rule.evidence_level)) {
+    errors.push(`Nível de evidência inválido: ${rule.id}`);
+  }
+  if (!["low", "medium", "high"].includes(rule.confidence)) errors.push(`Confiança inválida: ${rule.id}`);
+  if (!providerKinds.has(rule.provider_match?.kind)) errors.push(`Tipo de provedor não suportado: ${rule.id}`);
+  if (!rule.consumer_condition?.description || !rule.provider_match?.description || !rule.notes) {
+    errors.push(`Regra sem condição, provedor ou ressalva explicável: ${rule.id}`);
+  }
+}
+
+for (const family of synergies.methodology?.coverage_policy?.interaction_families || []) {
+  if (!familyIds.has(family.id)) errors.push(`Família desconhecida na metodologia: ${family.id}`);
+}
+for (const id of familyIds) {
+  if (!(synergies.methodology?.coverage_policy?.interaction_families || []).some((item) => item.id === id)) {
+    errors.push(`Família ausente da metodologia: ${id}`);
+  }
+}
+for (const example of synergies.manual_examples || []) {
+  if (!ruleIds.has(example.related_rule_id)) errors.push(`Exemplo manual aponta para regra inexistente: ${example.id}`);
+}
+
+if (errors.length) {
+  console.error(errors.join("\n"));
+  process.exitCode = 1;
+} else {
+  console.log(`Sinergias válidas: ${ruleIds.size} regras, ${familyIds.size} famílias, referências de personagem/habilidade consistentes.`);
+}
