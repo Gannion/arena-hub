@@ -26,3 +26,6 @@ Redução do custo da própria habilidade provedora permanece recurso próprio, 
 A suíte de regressão exige 55 pares, 11 por provedor, as condições específicas acima e a ausência de Kankuro (S) — Puppet Manipulation: Father and Mother na família.
 
 **Status:** pares estruturais candidatos; tipo de chakra, duração, gatilho, morte do provedor e destinatário precisam ser respeitados. Não são sinergias confirmadas sem validação em partida.
+
+
+**Validação:** workflow GitHub Actions **#376** concluído com sucesso. O snapshot integral resultou em 2.233 relações candidatas, incluindo 55 pares de suporte de recurso; a regressão confirma a exclusão do custo próprio de Kankuro.
