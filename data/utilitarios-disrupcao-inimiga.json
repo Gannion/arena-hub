@@ -7,7 +7,9 @@
     "Cancelar habilidade, encerrar habilidade Delayed, atrasar habilidade, suprimir efeitos não-danosos, ignorar efeitos benéficos, remover habilidades e aumentar/paralisar cooldown são operações distintas.",
     "Encerrar o efeito do próprio provedor quando o inimigo age não significa cancelar a habilidade do inimigo.",
     "Substituição de uma habilidade do próprio usuário é sequência interna, não substituição da habilidade inimiga.",
-    "Efeitos globais que também atingem aliados devem ser marcados como risco misto, não suporte exclusivo contra inimigos."
+    "Efeitos globais que também atingem aliados devem ser marcados como risco misto, não suporte exclusivo contra inimigos.",
+    "Substituição real de habilidades inimigas só é registrada quando o destinatário do efeito é o atacante/inimigo; substituições do próprio kit permanecem sequências internas.",
+    "Terminação de habilidade inimiga só é registrada quando o efeito identifica habilidades do alvo; término de armadilhas, marcas ou efeitos do próprio provedor não é cancelamento inimigo."
   ],
   "providers": [
     {
@@ -606,6 +608,56 @@
         "A penalidade aplica-se apenas à habilidade counterada com sucesso; não é aumento global de cooldown."
       ],
       "interpretation_notes": "Após counterar uma habilidade inimiga com sucesso, aumenta em 3 o cooldown atual daquela habilidade.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "yamanaka-fu-s--mind-puppet-switch-3",
+      "character_variant_id": "yamanaka-fu-s",
+      "ability_name": "Mind Puppet Switch",
+      "operation": "enemy_ability_replacement",
+      "target_scope": "attacking_enemy_after_counter",
+      "effect_type": "ability_replacement",
+      "effect_target": "attacking_enemy",
+      "effect_duration": "2 turnos",
+      "trigger": null,
+      "evidence": "Mind Puppet Switch - Attack",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "reactive_counter_for_1_turn",
+        "all_attacker_abilities_replaced_for_2_turns"
+      ],
+      "caveats": [
+        "A substituição só ocorre após o counter da primeira habilidade Física ou de Chakra usada contra Fu/aliado dentro da janela de 1 turno.",
+        "É substituição real das habilidades do inimigo, diferente de habilidades que apenas substituem a própria habilidade do usuário."
+      ],
+      "interpretation_notes": "A primeira habilidade ofensiva Física ou de Chakra usada contra Fu ou um aliado é counterada; todas as habilidades do atacante são substituídas por Mind Puppet Switch - Attack por 2 turnos.",
+      "source_limitations": []
+    },
+    {
+      "ability_id": "jiraiya-s--toad-oil-projectile-1",
+      "character_variant_id": "jiraiya-s",
+      "ability_name": "Toad Oil Projectile",
+      "operation": "conditional_enemy_skill_termination",
+      "target_scope": "marked_enemies_action_and_control",
+      "effect_type": "effect_termination",
+      "effect_target": "marked_enemies",
+      "effect_duration": null,
+      "trigger": "alvo marcado por Wild Lion Mane",
+      "evidence": "encerradas",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "secondary_operations": [
+        "affliction_damage_10_to_all_enemies",
+        "permanent_katon_endan_damage_amplification_10",
+        "self_ability_replacement_with_katon_endan"
+      ],
+      "caveats": [
+        "Exige que o inimigo esteja marcado por Wild Lion Mane.",
+        "A terminação afeta apenas habilidades Action e Control do alvo marcado; não generalizar para Instant ou Delayed.",
+        "A substituição por Katon Endan é da própria habilidade de Jiraiya e é uma sequência interna separada."
+      ],
+      "interpretation_notes": "Encerra habilidades Action e Control de inimigos marcados por Wild Lion Mane.",
       "source_limitations": []
     }
   ]
