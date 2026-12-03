@@ -330,3 +330,8 @@ Foram concluídos os kits de Tsurugi Misumi, Uchiha Itachi e Uchiha Obito. A an�
 ### Lote de revisão — 03/12/2026 (continuação 9)
 
 Foram concluídos os kits de Edo Tensei Jinpachi (S), Edo Tensei Kinkaku (S) e Edo Tensei Mangetsu (S). A revisão cobriu as preparações alternativas de Silent Explosion com dano perfurante ou affliction permanente e retaliação por destruição de defesa; os efeitos reativos e counters invisíveis de Kinkaku; e o kit de Mangetsu com regeneração acumulativa até o limite de cinco usos, roubo de vida e efeito aleatório das Sete Espadas. O estado consolidado do catálogo é de 966/1.031 habilidades revisadas (93,70%), distribuídas por 216/229 variantes, com 212 variantes completas. A camada contém 1.688 efeitos/condições, dos quais 1.668 revisados manualmente e 20 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 10)
+
+Foram concluídos os kits de White Zetsu (S), Yahiko (S) e Yakushi Kabuto. A revisão cobriu geração/consumo de stacks e defesas por limiar, marcação e amplificação de dano de White Zetsu; reflexão condicional e proteção de aliados no kit de Yahiko; e pressão melee, aumento de custos, controle invisível e cura decrescente no kit de Kabuto. A cobertura chegou a 977/1.031 habilidades (94,76%), distribuídas por 217/229 variantes, com 215 variantes completas. A camada contém 1.696 efeitos/condições, dos quais 1.679 revisados manualmente e 17 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
