@@ -338,18 +338,7 @@
       "ability_id": "yamanaka-ino--change-of-heart-2",
       "character_variant_id": "yamanaka-ino",
       "ability_name": "Change of Heart",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Ino assume o controle da mente de um inimigo. Por 3 turnos, esse inimigo será <Effects>atordoado<Effects> e não poderá <Defense>reduzir dano<Defense> ou <Defense>se tornar invulnerável<Defense>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 3 turno",
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "yamanaka-ino--chakra-hair-strand-trap-3",
@@ -408,7 +397,16 @@
       "ability_id": "hyuuga-neji--neji-gentle-fist-1",
       "character_variant_id": "hyuuga-neji",
       "ability_name": "Neji Gentle Fist",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "enemy",
+          "evidence": "inimigo por 2 turnos. Cada turno, <Classes>as habilidades não-ofensivas<Classes> desse inimigo irão <Effects>custar 1 chakra aleatório adicional<Effects>. No próximo turno, <SkillName>'Eight Trigram Sixty-Four Palms'<SkillName> irá <Improv",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
+        }
+      ]
     },
     {
       "ability_id": "hyuuga-neji--eight-trigram-heavenly-spin-2",
@@ -545,7 +543,16 @@
       "ability_id": "temari--summoning-quick-beheading-dance-2",
       "character_variant_id": "temari",
       "ability_name": "Summoning Quick Beheading Dance",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "enemy",
+          "evidence": "inimigos. Se usada um turno após <SkillName>'Cutting Whirlwind'<SkillName>, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
+        }
+      ]
     },
     {
       "ability_id": "temari--dust-wind-3",
@@ -699,18 +706,7 @@
       "ability_id": "haku--demonic-ice-mirrors-3",
       "character_variant_id": "haku",
       "ability_name": "Demonic Ice Mirrors",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "tempo, Haku ganha 30 <Defense>pontos de defesa destrutível<Defense> e irá <Defense>ignorar efeitos atordoantes<Defense>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "haku--mirror-transfer-4",
@@ -838,35 +834,13 @@
       "ability_id": "hyuuga-hanabi--hanabi-kaiten-2",
       "character_variant_id": "hyuuga-hanabi",
       "ability_name": "Hanabi Kaiten",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "inimigo <Classes>usar uma nova habilidade não-physical<Classes>, as habilidades dele serão <Effects>atordoadas<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade não-physical<Classes>",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "hyuuga-hanabi--unyielding-tenacity-3",
       "character_variant_id": "hyuuga-hanabi",
       "ability_name": "Unyielding Tenacity",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "2 turnos, Hanabi não <Defense>poderá ser morta<Defense> e irá <Defense>ignorar todos os efeitos de atordoamento<Defense>. Durante esse tempo, <SkillName>'Hanabi Gentle Fist'<SkillName> e <SkillName>'Hanabi",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "hyuuga-hanabi--byakugan-insight-4",
@@ -878,18 +852,7 @@
       "ability_id": "demon-brothers--chain-wrap-1",
       "character_variant_id": "demon-brothers",
       "ability_name": "Chain Wrap",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "e ofensiva<Classes> nesse inimigo, as <Classes>habilidades não mentais<Classes> dele serão <Effects>atordoadas<Effects> por 1 turno. Durante esse tempo, Demon Brothers ficará <Defense>invulnerável a habilida",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> dele serão <Effects>atordoadas<Eff",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "demon-brothers--bladed-gauntlet-2",
@@ -942,7 +905,16 @@
       "ability_id": "momochi-zabuza--hidden-mist-technique-3",
       "character_variant_id": "momochi-zabuza",
       "ability_name": "Hidden Mist Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "enemy",
+          "evidence": "évoa densa. Por 2 turnos, todas as <Classes>habilidades Physical e Mental<Classes> dos inimigos irão <Effects>custar 1 chakra aleatório adicional<Effects>; Esse efeito <Damage>não pode ser ignorado<Damage>. Nos próximos 2 turnos, Zabuza irá",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
+        }
+      ]
     },
     {
       "ability_id": "momochi-zabuza--water-clone-zabuza-4",
@@ -1013,7 +985,16 @@
       "ability_id": "shiore-orochimaru--five-elements-seal-1",
       "character_variant_id": "shiore-orochimaru",
       "ability_name": "Five Elements Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "enemy",
+          "evidence": "rante esse tempo, esse inimigo irá causar 10 a menos de dano não-affliction e suas habilidades ofensivas irão custar 1 chakra aleatório adicional.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
+        }
+      ]
     },
     {
       "ability_id": "shiore-orochimaru--giant-snake-bind-2",
@@ -1335,18 +1316,7 @@
       "ability_id": "tsurugi-misumi--tighten-joints-3",
       "character_variant_id": "tsurugi-misumi",
       "ability_name": "Tighten Joints",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "r ativo, o inimigo no qual está ativo também <Damage>irá receber 20 de dano<Damage> e será <Effects>atordoado<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "tsurugi-misumi--misumi-block-4",
@@ -1364,7 +1334,16 @@
       "ability_id": "mitarashi-anko--twin-snakes-2",
       "character_variant_id": "mitarashi-anko",
       "ability_name": "Twin Snakes",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "self_or_actor",
+          "evidence": "efense> a habilidades <Defense>Physical<Defense>. No próximo turno, as habilidades de Anko <Improvements>irão custar 1 chakra aleatório a menos<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "mitarashi-anko--hidden-shadow-snake-hand-3",
@@ -1420,6 +1399,14 @@
           "confidence": "candidate",
           "review_required": true,
           "conditional": true
+        },
+        {
+          "type": "cost_increase",
+          "target": "enemy",
+          "evidence": "perfurante<Damage> a ele. Por 1 turno, as <Classes>habilidades ofensivas<Classes> desse inimigo irão <Defense>custar 1 chakra aleatório adicional<Defense>, e ele irá <Improvements>receber 10 de dano adicional<Improvements> de <Classes>habil",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
         }
       ]
     },
@@ -1428,16 +1415,6 @@
       "character_variant_id": "yakushi-kabuto",
       "ability_name": "Temple of Nirvana",
       "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "sar uma nova habilidade<Classes> terá suas habilidades <Classes>Physical e Chakra<Classes> <Effects>atordoadas<Effects> e <Improvements>receberá 10 de dano adicional<Improvements> de <Classes>habilidades Mel",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades <Classes>Physical e Chakra<Classes> <Effects>atordoadas<Effects>",
-          "conditional": false
-        },
         {
           "type": "chakra_gain",
           "target": "self_or_actor",
@@ -1472,16 +1449,6 @@
       "ability_name": "Summoning: Ninja Dogs",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "que mordem um inimigo. Esse inimigo terá as habilidades <Classes>não-Mental<Classes> dele <Effects>atordoadas<Effects> por 1 turno. Por 1 turno, esse inimigo irá <Effects>receber 5 de dano adicional<Effects",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>não-Mental<Classes> dele <Effects>atordoadas<Effects> p",
-          "conditional": true
-        },
-        {
           "type": "chakra_gain",
           "target": "self_or_actor",
           "evidence": "ses>não-Mental<Classes> dele <Effects>atordoadas<Effects> por 1 turno. Por 1 turno, esse inimigo irá <Effects>receber 5 de dano adicional<Effects> de <Classes>habilidades chakra<Classes>.",
@@ -1507,51 +1474,19 @@
       "ability_id": "yuhi-kurenai--cherry-blossom-suffocation-1",
       "character_variant_id": "yuhi-kurenai",
       "ability_name": "Cherry Blossom Suffocation",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "tado por essa habilidade, ele terá as habilidades <Classes>Physical e Chakra<Classes> dele <Effects>atordoado<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical e Chakra<Classes> dele <Effects>atordoado<Effe",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "yuhi-kurenai--plant-form-attack-2",
       "character_variant_id": "yuhi-kurenai",
       "ability_name": "Plant Form Attack",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "som Suffocation'<SkillName>, as habilidades <Classes>Physical e Chakra<Classes> dele serão <Effects>atordoadas<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical e Chakra<Classes> dele serão <Effects>atordoad",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
       "character_variant_id": "yuhi-kurenai",
       "ability_name": "Demonic Illusion: Tree Binding Death",
       "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "<Defense>counterado<Defense> terá as habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Effects> e irá <Improvements>receber o dobro de dano<Improvements> de habilidades <Classes>menta",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades <Classes>physical e chakra<Classes> dele <Effects>atordoadas<Eff",
-          "conditional": false
-        },
         {
           "type": "chakra_gain",
           "target": "self_or_actor",
@@ -1648,7 +1583,16 @@
       "ability_id": "namikaze-minato--flying-thunder-god-1",
       "character_variant_id": "namikaze-minato",
       "ability_name": "Flying Thunder God",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "self_or_actor",
+          "evidence": ". Minato também <Defense>ficará invulnerável<Defense> por 1 turno. Nos próximos 3 turnos, essa habilidade irá custar 1 chakra aleatório adicional e irá causar 15 de dano adicional.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "namikaze-minato--space-time-marking-2",
@@ -1941,28 +1885,7 @@
       "ability_id": "sandaime-hokage--dead-demon-consuming-seal-2",
       "character_variant_id": "sandaime-hokage",
       "ability_name": "Dead Demon Consuming Seal",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "us da morte suga a vida de um inimigo, que <Damage>recebe 40 de dano affliction<Damage>, é <Effects>atordoado<Effects> e não pode <Defense>reduzir dano<Defense> ou se tornar <Defense>invulnerável<Defense> a",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "el<Defense> a cada turno.* Sandaime também <Damage>recebe 20 de dano affliction<Damage> e é <Damage>atordoado<Damage> a cada turno. Esta habilidade não pode ser <Invisible>removida<Invisible> ou <Invisible>i",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade não pode ser <Invisible>removida<Invisible> ou <Invisib",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "sandaime-hokage--summoning-enma-3",
@@ -2038,18 +1961,7 @@
       "ability_id": "nidaime-hokage--water-collision-destruction-2",
       "character_variant_id": "nidaime-hokage",
       "ability_name": "Water Collision Destruction",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "all_enemies",
-          "evidence": "s. A cada turno, todos os inimigos terão as habilidades <Classes>Affliction<Classes> deles <Effects>atordoadas<Effects>. Nos 3 turnos seguintes, <SkillName>'Water Assault'<SkillName> <Improvements>causará 15",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades <Classes>Affliction<Classes> deles <Effects>atordoadas<Effects>",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "nidaime-hokage--bringer-of-darkness-3",
@@ -2336,16 +2248,6 @@
       "ability_name": "Samehada Slash",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ge>recebe 20 de dano<Damage> e tem as habilidades <Classes>Physical e Chakra<Classes> dele <Effects>atordoadas<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>Physical e Chakra<Classes> dele <Effects>atordoadas<Eff",
-          "conditional": false
-        },
-        {
           "type": "chakra_gain",
           "target": "self_or_actor",
           "evidence": "Usando sua espada, Samehada, Kisame corta um inimigo que <Damage>recebe 20 de dano<Damage> e tem as habilidades <Classes>Physical e Chakra<Classes> dele <Effects>atordoadas<Effects> por 1 turno.",
@@ -2457,16 +2359,6 @@
       "ability_name": "Kyuubi Boost",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ense>pontos de redução de dano<Defense>. Nos próximos 3 turnos, ele irá <Defense>ignorar efeitos de atordoamento<Defense> e essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Kyuubi",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade será <Improvements>substituída<Improvements> por <Skill",
-          "conditional": false
-        },
-        {
           "type": "chakra_gain",
           "target": "self_or_actor",
           "evidence": "Naruto <Damage>perde 10 de vida*<Damage> e <Effects>ganha 1 chakra ninjutsu<Effects>. Por 3 turnos, ele terá 10 <Defense>pontos de redução de dano",
@@ -2504,16 +2396,6 @@
       "character_variant_id": "uzumaki-naruto-s",
       "ability_name": "Passive: Three Tails Release",
       "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "s>, <Defense>concedendo 50% de redução de dano impenetrável<Defense>, <Defense>ignorando efeitos de atordoamento<Defense> e <Improvements>melhorando suas habilidades<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": false
-        },
         {
           "type": "chakra_disruption",
           "target": "enemy",
@@ -2600,16 +2482,6 @@
       "ability_name": "Adaptive Painting",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "Por 3 turnos, qualquer aliado que for <Effects>atordoado<Effects> ficará <Defense>invulnerável<Defense> por 1 turno; qualquer aliado que tiver seu <Effect",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 3 turno",
-          "target_classes": null,
-          "conditional": false
-        },
-        {
           "type": "chakra_disruption",
           "target": "enemy",
           "evidence": "ficará <Defense>invulnerável<Defense> por 1 turno; qualquer aliado que tiver seu <Effects>chakra removido/roubado ganhará 1 chakra aleatório<Effects>; Qualquer habilidade não-affli",
@@ -2654,13 +2526,11 @@
       "ability_name": "Piercing Fang",
       "effects": [
         {
-          "type": "stun",
+          "type": "cost_reduction",
           "target": "enemy",
-          "evidence": "ge>causa 20 de dano perfurante<Damage> a um inimigo. Por 1 turno, Kiba irá <Defense>ignorar efeitos atordoantes<Defense> e suas outras habilidades custarão <Improvements>1 chakra aleatório a menos<Improvemen",
+          "evidence": "> a um inimigo. Por 1 turno, Kiba irá <Defense>ignorar efeitos atordoantes<Defense> e suas outras habilidades custarão <Improvements>1 chakra aleatório a menos<Improvements>.",
           "confidence": "candidate",
           "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": "habilidades custarão <Improvements>1 chakra aleatório a menos<Impro",
           "conditional": false
         }
       ]
@@ -2890,18 +2760,7 @@
       "ability_id": "yamanaka-ino-s--mind-body-switch-1",
       "character_variant_id": "yamanaka-ino-s",
       "ability_name": "Mind Body Switch",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "habilidade <Classe>atrasada<Classe> que esse inimigo possui. Em seguida, esse inimigo será <Effects>atordoado<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade <Classe>atrasada<Classe> que esse inimigo possui",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "yamanaka-ino-s--proxy-surveillance-2",
@@ -2925,7 +2784,16 @@
       "ability_id": "tenten-s--weapon-upgrade-1",
       "character_variant_id": "tenten-s",
       "ability_name": "Weapon Upgrade",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "self_or_actor",
+          "evidence": "e, <SkillName>'Kunai Grenade'<SkillName> e <SkillName>'Heavenly Chain Disaster'<SkillName> irão <Improvements>custar 1 chakra Random a menos<Improvements>. Esta habilidade será <Improvements>substituída<Improvements> por <SkillName>'Ex",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "tenten-s--kunai-grenade-2",
@@ -3090,18 +2958,7 @@
       "ability_id": "hatake-kakashi-s--finishing-raikiri-5",
       "character_variant_id": "hatake-kakashi-s",
       "ability_name": "Finishing Raikiri",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "mprovements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes> ou se <SkillName>'Lightning Beast Fang'<SkillName> tiver sido <Classes>usada nele<Classe",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "yamato-s--sanctuary-enlightenment-enclosing-palm-1",
@@ -3113,18 +2970,7 @@
       "ability_id": "yamato-s--four-column-prison-2",
       "character_variant_id": "yamato-s",
       "ability_name": "Four Column Prison",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "imigo ou aliado. Se usada em um inimigo, ele terá suas skills <Classes>non-mental<Classes> <Effects>atordoadas<Effects> e ficará <Defense>invulnerável<Defense> a habilidades <Classes>defensivas<Classes> por",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades <Classes>defensivas<Classes> por",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "yamato-s--wood-clone-3",
@@ -3237,35 +3083,13 @@
       "ability_id": "izumo-and-kotetsu-s--mace-crush-1",
       "character_variant_id": "izumo-and-kotetsu-s",
       "ability_name": "Mace Crush",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "a habilidade <Improvements>causará 10 de dano adicional<Improvements> se o inimigo estiver <Effects>atordoado<Effects> pelo <SkillName>'Starch Syrup Capturing Field'<SkillName>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade <Improvements>causará 10 de dano adicional<Improvements",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "izumo-and-kotetsu-s--starch-syrup-capturing-field-2",
       "character_variant_id": "izumo-and-kotetsu-s",
       "ability_name": "Starch Syrup Capturing Field",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "lasses>usar uma nova habilidade não-mental<Classes> terá a classe específica da habilidade <Effects>atordoada<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade não-mental<Classes> terá a classe específica da habilid",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "izumo-and-kotetsu-s--devastate-3",
@@ -3295,18 +3119,7 @@
       "ability_id": "inuzuka-tsume-s--passing-fang-2",
       "character_variant_id": "inuzuka-tsume-s",
       "ability_name": "Passing Fang",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Tsume gira, causando 15 de dano perfurante a um inimigo por 2 turnos. Todas as habilidades de atordoamento que esse inimigo usar terão sua duração reduzida em 2 turnos. Se 'Summon: Kuromaru' estiver at",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": "habilidades de atordoamento que esse inimigo usar terão sua duração",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "inuzuka-tsume-s--flashbang-3",
@@ -3324,18 +3137,7 @@
       "ability_id": "inuzuka-tsume-s--fierce-bite-5",
       "character_variant_id": "inuzuka-tsume-s",
       "ability_name": "Fierce Bite",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "r neste turno, então por 2 turnos Tsume terá seu dano aumentado em 10, ignorará todos os efeitos de atordoamento e não poderá ser morta.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": null,
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "yamanaka-inoichi-s--mastered-mind-disturbance-1",
@@ -3358,7 +3160,40 @@
       "ability_id": "yamanaka-inoichi-s--mind-shatter-2",
       "character_variant_id": "yamanaka-inoichi-s",
       "ability_name": "Mind Shatter",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "enemy",
+          "evidence": "rante<Damage> a um inimigo. Por 1 turno, as <Classes>habilidades físicas<Classes> desse inimigo irão <Effects>custar 1 chakra taijutsu adicional<Effects>, suas <Classes>habilidades de chakra<Classes> irão <Effects>custar 1 chakra ninjutsu",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
+        },
+        {
+          "type": "cost_increase",
+          "target": "self_or_actor",
+          "evidence": "fects>custar 1 chakra taijutsu adicional<Effects>, suas <Classes>habilidades de chakra<Classes> irão <Effects>custar 1 chakra ninjutsu adicional<Effects>, suas <Classes>habilidades mentais<Classes> irão <Effects>custar 1 chakra genjutsu ad",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        },
+        {
+          "type": "cost_increase",
+          "target": "self_or_actor",
+          "evidence": "Effects>custar 1 chakra ninjutsu adicional<Effects>, suas <Classes>habilidades mentais<Classes> irão <Effects>custar 1 chakra genjutsu adicional<Effects> e suas <Classes>habilidades de affliction<Classes> irão <Effects>custar 1 chakra bloo",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        },
+        {
+          "type": "cost_increase",
+          "target": "self_or_actor",
+          "evidence": ">custar 1 chakra genjutsu adicional<Effects> e suas <Classes>habilidades de affliction<Classes> irão <Effects>custar 1 chakra bloodline adicional<Effects>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "yamanaka-inoichi-s--mental-invasion-3",
@@ -3376,7 +3211,16 @@
       "ability_id": "morino-ibiki-s--payback-1",
       "character_variant_id": "morino-ibiki-s",
       "ability_name": "Payback",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "self_or_actor",
+          "evidence": "fects>. Enquanto estiver ativa, as outras <Classes>habilidades ofensivas<Classes> de Ibiki irão <Improvements>custar 1 chakra aleatório a menos<Improvements>. Essa habilidade termina quando Ibiki ou o alvo morrer e <Effects>não pode ser u",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
+        }
+      ]
     },
     {
       "ability_id": "morino-ibiki-s--summoning-iron-maiden-2",
@@ -3457,55 +3301,13 @@
       "ability_id": "nara-shikaku-s--master-shadow-imitation-1",
       "character_variant_id": "nara-shikaku-s",
       "ability_name": "Master Shadow Imitation",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "<Damage>receberá 20 de dano<Damage> e terá suas habilidades <Classes>não-mentais<Classes> <Effects>atordoadas<Effects> por 2 turnos. No turno seguinte, esta habilidade será <Improvements>substituída<Improve",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": "habilidades <Classes>não-mentais<Classes> <Effects>atordoadas<Effects> por 2",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "nara-shikaku-s--black-spider-lily-2",
       "character_variant_id": "nara-shikaku-s",
       "ability_name": "Black Spider Lily",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "dades de Shikaku causarão 10 de dano adicional a eles e, cada vez que usarem uma nova habilidade de atordoamento, caso sejam atordoados por Shikaku nos próximos 3 turnos, o atordoamento durará 1 turno a mais",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade de atordoamento",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "10 de dano adicional a eles e, cada vez que usarem uma nova habilidade de atordoamento, caso sejam atordoados por Shikaku nos próximos 3 turnos, o atordoamento durará 1 turno a mais.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade de atordoamento",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "rem uma nova habilidade de atordoamento, caso sejam atordoados por Shikaku nos próximos 3 turnos, o atordoamento durará 1 turno a mais.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade de atordoamento",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "nara-shikaku-s--problem-analysis-3",
@@ -3909,18 +3711,7 @@
       "ability_id": "uzuki-yugao--sealing-technique-3",
       "character_variant_id": "uzuki-yugao",
       "ability_name": "Sealing Technique",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "asses>habilidades defensivas<Classes> e suas <Classes>habilidades ofensivas<Classes> serão <Effects>atordoadas<Effects>. Durante esse tempo, ele irá <Improvements>receber 5 de dano adicional<Improvements> de",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades defensivas<Classes> e suas <Classes>habilidades ofensiv",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "uzuki-yugao--yugao-hide-4",
@@ -3932,44 +3723,13 @@
       "ability_id": "dodai-s--rubber-wall-1",
       "character_variant_id": "dodai-s",
       "ability_name": "Rubber Wall",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "s ganharão 10 <Defense>pontos de redução de dano impenetrável<Defense> e <Defense>ignorarão efeitos atordoantes<Defense>. Durante esse tempo, eles se tornam <Effects>imunes<Effects> a <Damage>dano affliction",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "dodai-s--communication-telepathy-2",
       "character_variant_id": "dodai-s",
       "ability_name": "Communication Telepathy",
       "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ausando 20 de dano perfurante<Damage> a ele. Por 1 turno, esse inimigo terá as <Classes>habilidades atordoantes<Classes> dele <Effects>atordoadas<Effects> por 1 turno. Esta habilidade irá <Effects>atordoar c",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": "habilidades atordoantes<Classes> dele <Effects>atordoadas<Effects> ",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "e> a ele. Por 1 turno, esse inimigo terá as <Classes>habilidades atordoantes<Classes> dele <Effects>atordoadas<Effects> por 1 turno. Esta habilidade irá <Effects>atordoar completamente<Effects> um inimigo ma",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": "habilidades atordoantes<Classes> dele <Effects>atordoadas<Effects> ",
-          "conditional": true
-        },
         {
           "type": "stun",
           "target": "enemy",
@@ -4130,35 +3890,13 @@
       "ability_id": "kitsuchi-s--earth-rising-excavation-jutsu-2",
       "character_variant_id": "kitsuchi-s",
       "ability_name": "Earth Rising Excavation Jutsu",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "iados <Defense>ganham 10 pontos de redução de dano impenetrável<Defense> e <Defense>ignoram efeitos atordoantes<Defense>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "kitsuchi-s--earth-sandwich-jutsu-3",
       "character_variant_id": "kitsuchi-s",
       "ability_name": "Earth Sandwich Jutsu",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "age> a ele. Por 2 turnos, as <Classes>habilidades não mentais<Classes> desse inimigo serão <Effects>atordoadas<Effects>. Próximo turno <SkillName>'Earth Rising Excavation Jutsu'<SkillName> irá <Improvements>",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 2 turno",
-          "target_classes": "habilidades não mentais<Classes> desse inimigo serão <Effects>atord",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "kitsuchi-s--earth-shelter-4",
@@ -4326,18 +4064,7 @@
       "ability_id": "omoi-s--crescent-moon-reverse-beheading-3",
       "character_variant_id": "omoi-s",
       "ability_name": "Crescent Moon Reverse Beheading",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ofrerá 10 de dano perfurante<Damage> e terá as habilidades <Classes>Physical<Classes> dele <Effects>atordoadas<Effects>. O alvo desta habilidade é <Invisible>invisível<Invisible>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades <Classes>Physical<Classes> dele <Effects>atordoadas<Effects>",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "omoi-s--guard-position-4",
@@ -4475,24 +4202,22 @@
       "ability_id": "four-tail-kyuubi-naruto-s--four-tails-transformation-1",
       "character_variant_id": "four-tail-kyuubi-naruto-s",
       "ability_name": "Four Tails Transformation",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ontos de defesa destrutível<Defense> permanentemente. Durante esse tempo, ele <Defense>não pode ser atordoado<Defense>. A cada turno em que Naruto usar uma nova <Classes>habilidade ofensiva<Classes>, ele <Da",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade ofensiva<Classes>",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "four-tail-kyuubi-naruto-s--shockwave-smash-2",
       "character_variant_id": "four-tail-kyuubi-naruto-s",
       "ability_name": "Shockwave Smash",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "enemy",
+          "evidence": "mage> a todos os inimigos. No próximo turno, <SkillName>'Four Tailed Beast Bomb'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>. Requer <SkillName>'Four Tails Transformation'<SkillName>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "four-tail-kyuubi-naruto-s--four-tailed-beast-bomb-3",
@@ -4591,18 +4316,7 @@
       "ability_id": "fukasaku-and-shima-s--toad-confrontation-singing-3",
       "character_variant_id": "fukasaku-and-shima-s",
       "ability_name": "Toad Confrontation Singing",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "es usarem uma nova habilidade ofensiva não-Mental, eles terão suas habilidades ofensivas não-Mental atordoadas por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade ofensiva não-Mental",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "fukasaku-and-shima-s--frogs-tag-team-4",
@@ -4615,16 +4329,6 @@
       "character_variant_id": "sennin-naruto-s",
       "ability_name": "Frog Kata Kick",
       "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Kata Kick em 1 inimigo. Esse inimigo receberá 25 de dano e terá suas habilidades Physical e Chakra atordoadas por 1 turno. No turno seguinte, esta habilidade se tornará 'Rasenshuriken'.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades Physical e Chakra atordoadas por 1 turno",
-          "conditional": true
-        },
         {
           "type": "chakra_gain",
           "target": "self_or_actor",
@@ -4654,28 +4358,7 @@
       "ability_id": "sennin-naruto-s--natural-energy-assault-3",
       "character_variant_id": "sennin-naruto-s",
       "ability_name": "Natural Energy Assault",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "all_enemies",
-          "evidence": "nergy Assault' em todos os inimigos. Por 1 turno, todos os inimigos não poderão usar habilidades de atordoamento ou de remoção/roubo de chakra. Este é um efeito de atordoamento. Esta habilidade se tornará 'R",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": "habilidades de atordoamento ou de remoção/roubo de chakra",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "gos não poderão usar habilidades de atordoamento ou de remoção/roubo de chakra. Este é um efeito de atordoamento. Esta habilidade se tornará 'Rasengan Barrage' por 2 turnos.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": "habilidades de atordoamento ou de remoção/roubo de chakra",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "sennin-naruto-s--kunai-deflection-4",
@@ -4716,18 +4399,7 @@
       "ability_id": "orochimaru-s--snake-horde-2",
       "character_variant_id": "orochimaru-s",
       "ability_name": "Snake Horde",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "imaru <Damage>causa 20 de dano affliction<Damage> a um inimigo e faz com que os <Effects>efeitos de atordoamento dele durem 1 turno a menos<Effects> por 1 turno. Durante esse tempo, se esse inimigo usar uma",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "orochimaru-s--shadow-snake-ultimate-3",
@@ -4745,18 +4417,7 @@
       "ability_id": "orochimaru-s--triple-rashoumon-5",
       "character_variant_id": "orochimaru-s",
       "ability_name": "Triple Rashoumon",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "nha 20 pontos de defesa destrutível<Defense> que duram 3 turnos e também <Defense>ignora efeitos de atordoamento<Defense> até que essa defesa termine. Essa habilidade <Defense>ignora invulnerabilidade<Defens",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade <Defense>ignora invulnerabilidade<Defens",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "orochimaru-s--wave-of-swords-6",
@@ -4778,26 +4439,6 @@
           "duration": null,
           "target_classes": null,
           "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "uto cura 5 de vida, causa 20 de dano perfurante a esse inimigo e atordoa as habilidedes com efeitos atordoantes dele. <br> Se usada em um aliado ou nele mesmo: Cura 20 de vida, remove todas as habilidades Af",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades Af",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "liado ou nele mesmo: Cura 20 de vida, remove todas as habilidades Affliction, e faz ignorar efeitos atordoantes por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades Affliction",
-          "conditional": false
         }
       ]
     },
@@ -4918,18 +4559,7 @@
       "ability_id": "karin-s--minds-eye-of-kagura-1",
       "character_variant_id": "karin-s",
       "ability_name": "Minds Eye of Kagura",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ele será <Defense>counterado<Defense> e suas <Classes>habilidades ofensivas<Classes> serão <Effects>atordoadas<Effects> por 1 turno; se esse inimigo <Classes>usar uma habilidade defensiva<Classes>, o <Improv",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas<Classes> serão <Effects>atordoadas<Effects> p",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "karin-s--raging-punch-2",
@@ -4943,16 +4573,6 @@
           "confidence": "candidate",
           "review_required": true,
           "duration": "Por 2 turno",
-          "target_classes": "habilidades de atordoar<Classes> (isso é um efeito de atordoamento)",
-          "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ffects>não poderá usar <Effects>suas <Classes>habilidades de atordoar<Classes> (isso é um efeito de atordoamento); Não se acumula. Esta habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
           "target_classes": "habilidades de atordoar<Classes> (isso é um efeito de atordoamento)",
           "conditional": true
         }
@@ -5069,18 +4689,7 @@
       "ability_id": "mangekyou-sasuke-s--dark-genjutsu-3",
       "character_variant_id": "mangekyou-sasuke-s",
       "ability_name": "Dark Genjutsu",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "nte<Damage> a um inimigo. As <Classes>habilidades não mentais<Classes> desse inimigo serão <Effects>atordoadas<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> desse inimigo serão <Effects>atord",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "mangekyou-sasuke-s--hawk-summoning-4",
@@ -5186,6 +4795,14 @@
           "review_required": true,
           "duration": "por 1 turno",
           "target_classes": "habilidades <Classes>physical e chakra<Classes> por 1 turno",
+          "conditional": false
+        },
+        {
+          "type": "cost_increase",
+          "target": "self_or_actor",
+          "evidence": "all'<SkillName>, esta habilidade irá <Improvements>causar 35 de dano affliction<Improvements> e <Improvements>custar 1 chakra aleatório adicional<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
           "conditional": false
         }
       ]
@@ -5362,7 +4979,16 @@
       "ability_id": "senju-hashirama--wood-release-true-thousand-hands-3",
       "character_variant_id": "senju-hashirama",
       "ability_name": "Wood Release: True Thousand Hands",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "unspecified",
+          "evidence": "Wood Human!'<SkillName> irão inicialmente <Improvements>durar 1 turno adicional<Improvements> e <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "senju-hashirama--sage-knowledge-4",
@@ -5497,26 +5123,6 @@
       "character_variant_id": "karatachi-yagura",
       "ability_name": "Isobu Transformation",
       "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "Por 1 turno, Yagura <Defense>ignorará os efeitos de atordoamento<Defense> e <SkillName>'Bloodshed'<SkillName> <Improvements>custará 1 chakra aleatório<Improvem",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": null,
-          "conditional": false
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ez que Yagura <Classes>usar uma nova habilidade<Classes>, ele <Defense>ignorará todos os efeitos de atordoamento<Defense> por 1 turno. Durante esse tempo, esta habilidade pode ser usada para fazer com que <S",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade pode ser usada para fazer com que <S",
-          "conditional": true
-        },
         {
           "type": "chakra_disruption",
           "target": "enemy",
@@ -5934,7 +5540,16 @@
       "ability_id": "kakuzu-s--raiton-gian-2",
       "character_variant_id": "kakuzu-s",
       "ability_name": "Raiton Gian",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "enemy",
+          "evidence": "n Gian <Damage>causa 35 de dano<Damage> a um inimigo e por 1 turno as habilidades desse inimigo irão <Effects>custar 1 adicional random chakra<Effects>. No próximo turno, essa habilidade irá se tornar <SkillName>'Inferno Gu",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": true
+        }
+      ]
     },
     {
       "ability_id": "kakuzu-s--heart-steal-3",
@@ -6160,16 +5775,6 @@
       "ability_name": "Final Command",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "urnos, ele irá <Improvements>causar 15 de dano adicional<Improvements>, <Defense>ignorar efeitos de atordoamento<Defense> e <Effects>ganhar 1 random chakra<Effects> cada turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": false
-        },
-        {
           "type": "chakra_gain",
           "target": "self_or_actor",
           "evidence": "ments>causar 15 de dano adicional<Improvements>, <Defense>ignorar efeitos de atordoamento<Defense> e <Effects>ganhar 1 random chakra<Effects> cada turno.",
@@ -6195,18 +5800,7 @@
       "ability_id": "nagato-s--etheral-dragon-2",
       "character_variant_id": "nagato-s",
       "ability_name": "Etheral Dragon",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "desse inimigo cair para 30 ou menos<Classes>, ele terá suas habilidades physical e mental <Effects>atordoado<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades physical e mental <Effects>atordoado<Effects> por 1 tur",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "nagato-s--samsara-of-heavenly-life-3",
@@ -6224,35 +5818,13 @@
       "ability_id": "konan-s--sword-of-paper-1",
       "character_variant_id": "konan-s",
       "ability_name": "Sword of Paper",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "mprovements>causará 10 de dano adicional<Improvements> a esse inimigo <Classes>se o inimigo estiver atordoado<Classes>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "konan-s--origami-blanket-2",
       "character_variant_id": "konan-s",
       "ability_name": "Origami Blanket",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "2 turnos. A cada turno, esse inimigo terá as <Classes>habilidades ofensivas<Classes> dele <Effects>atordoadas<Effects> e ficará <Defense>invulnerável<Defense> a <Classes>habilidades defensivas<Classes>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades ofensivas<Classes> dele <Effects>atordoadas<Effects> e ",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "konan-s--dance-of-the-shikigami-3",
@@ -6282,18 +5854,7 @@
       "ability_id": "animal-path-pein-s--invisible-chameleon-3",
       "character_variant_id": "animal-path-pein-s",
       "ability_name": "Invisible Chameleon",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "a um camaleão, protegendo a si mesmo ou um aliado. Por 4 turnos, esse aliado irá ignorar efeitos de atordoamento e receberá 50% de redução de dano. Essa habilidade é invisível.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 4 turno",
-          "target_classes": "habilidade é invisível",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "animal-path-pein-s--panda-defense-4",
@@ -6305,7 +5866,16 @@
       "ability_id": "female-animal-path-pein-s--animal-path-summoning-1",
       "character_variant_id": "female-animal-path-pein-s",
       "ability_name": "Animal Path Summoning",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_increase",
+          "target": "self_or_actor",
+          "evidence": "vocados, <Effects>não podem ser pré-selecionados<Effects> nos próximos 3 turnos. Essa habilidade irá <Effects>custar 1 chakra aleatório adicional<Effects> para cada animal pré-selecionado. Esta habilidade <Classes>ignora invulnerabilidade<C",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "female-animal-path-pein-s--rampaging-buffalo-2",
@@ -6329,18 +5899,7 @@
       "ability_id": "female-animal-path-pein-s--stampeding-rhino-5",
       "character_variant_id": "female-animal-path-pein-s",
       "ability_name": "Stampeding Rhino",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "á <Damage>receber 20 de dano<Damage> e terá suas <Classes>habilidades não mentais<Classes> <Effects>atordoadas<Effects> por 1 turno. Essa habilidade será <Improvements>substituída<Improvements> por <SkillNam",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> <Effects>atordoadas<Effects> por 1",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "asura-path-pein-s--chakra-burst-1",
@@ -6628,18 +6187,7 @@
       "ability_id": "white-zetsu-s--white-zetsu-host-1",
       "character_variant_id": "white-zetsu-s",
       "ability_name": "White Zetsu Host",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "vel<Defense> permanentemente. A cada turno, ele <Effects>ganha 3 stacks de clone<Effects> e, se for atordoado, irá <Defense>ganhar 15 pontos de redução de dano impenetrável<Defense> no próximo turno. Com 3 s",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "white-zetsu-s--clones-assault-2",
@@ -7204,7 +6752,16 @@
       "ability_id": "shinobi-alliance-kiba-s--man-animal-tatics-3",
       "character_variant_id": "shinobi-alliance-kiba-s",
       "ability_name": "Man Animal Tatics",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "enemy",
+          "evidence": "dade ofensiva<Classes> inimiga for usada neles, as <SkillText>habilidades deles<SkillText> irão <Improvements>custar 1 chakra aleatório a menos<Improvements> por 1 turno.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "shinobi-alliance-kiba-s--kiba-block-4",
@@ -7350,16 +6907,6 @@
           "duration": "por 1 turno",
           "target_classes": "habilidades não-mental<Classes> dele por 1 turno",
           "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "onal<Improvements>. Durante <SkillName>'Mother's Absolute Defense'<SkillName>, o <Effects>efeito de atordoamento<Effects> dessa habilidade irá <Improvements>durar 1 turno adicional<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade irá <Improvements>durar 1 turno adicional<Improvements>",
-          "conditional": true
         }
       ]
     },
@@ -7444,13 +6991,31 @@
       "ability_id": "shinobi-alliance-kankuro-s--puppet-manipulation-sasori-2",
       "character_variant_id": "shinobi-alliance-kankuro-s",
       "ability_name": "Puppet Manipulation: Sasori",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "self_or_actor",
+          "evidence": "ro: Puppet Mastery'<SkillName> tiver 15 pontos de redução de dano ou menos, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "shinobi-alliance-kankuro-s--puppet-manipulation-father-and-mother-3",
       "character_variant_id": "shinobi-alliance-kankuro-s",
       "ability_name": "Puppet Manipulation: Father and Mother",
-      "effects": []
+      "effects": [
+        {
+          "type": "cost_reduction",
+          "target": "self_or_actor",
+          "evidence": "ou: Puppet Mastery'<SkillName> tiver 15 pontos de redução de dano ou menos, essa habilidade irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
+        }
+      ]
     },
     {
       "ability_id": "shinobi-alliance-kankuro-s--kankuro-sealing-technique-4",
@@ -7568,35 +7133,13 @@
       "ability_id": "shinobi-alliance-mei-s--acid-mud-2",
       "character_variant_id": "shinobi-alliance-mei-s",
       "ability_name": "Acid Mud",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "> dessa habilidade serão <Improvements>reaplicados<Improvements> se uma nova <Classes>habilidade de atordoamento<Classes> for usada em um <SkillText>inimigo afetado<SkillText>. Cada <Invisible>stack<Invisibl",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidade serão <Improvements>reaplicados<Improvements> se uma no",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "shinobi-alliance-mei-s--silent-mist-3",
       "character_variant_id": "shinobi-alliance-mei-s",
       "ability_name": "Silent Mist",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "um inimigo <Effects>usar uma nova habilidade <Classes>ofensiva<Classes><Effects>, ele será <Effects>atordoado<Effects> por 1 turno na <Classes>classe primária<Classes> dessa habilidade. Essa habilidade é <In",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade <Classes>ofensiva<Classes><Effects>",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "shinobi-alliance-mei-s--mei-flee-4",
@@ -7988,16 +7531,6 @@
           "duration": null,
           "target_classes": "habilidades não-mental",
           "conditional": true
-        },
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "es não-mental. Se usada em um inimigo com 3 ou mais stacks de 'Wire String', ele será completamente atordoado.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
         }
       ]
     },
@@ -8034,18 +7567,7 @@
       "ability_id": "edo-tensei-chiyo-s--possum-2",
       "character_variant_id": "edo-tensei-chiyo-s",
       "ability_name": "Possum",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "<Damage>receberá 20 de dano<Damage> e terá as habilidades <Classes>physical<Classes> dele <Effects>atordoadas<Effects> por 1 turno. <Invisible>Esta habilidade é invisível<Invisible>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>physical<Classes> dele <Effects>atordoadas<Effects> por",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "edo-tensei-chiyo-s--white-secret-art-illusion-3",
@@ -8117,18 +7639,7 @@
       "ability_id": "edo-tensei-ginkaku-s--shichiseiken-slash-1",
       "character_variant_id": "edo-tensei-ginkaku-s",
       "ability_name": "Shichiseiken Slash",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Ginkaku causa 20 de dano perfurante a um inimigo. Por este turno, qualquer novo efeito de atordoamento usado nesse inimigo durará 1 turno adicional.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "edo-tensei-ginkaku-s--silence-is-golden-2",
@@ -8274,18 +7785,7 @@
       "ability_id": "edo-tensei-nagato-s--human-path-1",
       "character_variant_id": "edo-tensei-nagato-s",
       "ability_name": "Human Path",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ausando 20 de dano<Damage>. As <Classes>habilidades ofensivas<Classes> desse inimigo serão <Effects>atordoadas<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas<Classes> desse inimigo serão <Effects>atordoa",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "edo-tensei-nagato-s--preta-path-2",
@@ -8536,18 +8036,7 @@
       "ability_id": "et-nidaime-mizukage-s--steam-imp-3",
       "character_variant_id": "et-nidaime-mizukage-s",
       "ability_name": "Steam Imp",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "all_enemies",
-          "evidence": "Por 1 turno, Gengetsu faz com que sua equipe <Defense>ignore todos os efeitos de atordoamento<Defense>. Se puder alvejar, todos os inimigos <Damage>receberão 10 de dano por aflição<Damage>",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "et-nidaime-mizukage-s--genjutsu-defense-4",
@@ -8571,18 +8060,7 @@
       "ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "character_variant_id": "edo-tensei-yota-s",
       "ability_name": "Weather Manipulation Rain: Water Spheres",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ora<Effects> e ganha 1 <SkillName>'Rain Stack'<SkillName>. Durante esse tempo, se <Classes>Yota for atordoado<Classes>, ele <Effects>chorará<Effects> ainda mais, ganhando 1 <SkillName>'Rain Stack'<SkillName>",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "edo-tensei-yota-s--wather-manipulation-lightning-3",
@@ -8748,18 +8226,7 @@
       "ability_id": "edo-tensei-tayuya-s--summoning-doki-demons-3",
       "character_variant_id": "edo-tensei-tayuya-s",
       "ability_name": "Summoning: Doki Demons",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "irá <Damage>receber 5 de dano<Damage> e terá suas <Classes>habilidades ofensivas<Classes> <Effects>atordoadas<Effects> por 1 turno. Essa habilidade é <Invisible>invisível<Invisible>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades ofensivas<Classes> <Effects>atordoadas<Effects> por 1 t",
-          "conditional": false
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "edo-tensei-tayuya-s--tayuya-chakra-unseal-4",
@@ -9107,16 +8574,6 @@
       "ability_name": "Inorganic Reanimation",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ma habilidade atrasada com sucesso, o inimigo que a usou terá suas <Effects>habilidades não-mentais atordoadas<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade atrasada com sucesso",
-          "conditional": false
-        },
-        {
           "type": "cost_increase",
           "target": "unspecified",
           "evidence": "15 de dano perfurante<Damage> a eles, <Effects>cancelando suas habilidades atrasadas<Effects> e <Improvements>aumentando o custo<Improvements> de suas <Classes>habilidades <Classes>em <Improvements>1 chakra aleatório <Impro",
@@ -9142,18 +8599,7 @@
       "ability_id": "sennin-kabuto-s--sage-art-mystical-palm-5",
       "character_variant_id": "sennin-kabuto-s",
       "ability_name": "Sage Art: Mystical Palm",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "cts> dele. Se isso cancelar uma habilidade atrasada com sucesso, o inimigo que a usou será <Effects>atordoado<Effects> por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade atrasada com sucesso",
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "sennin-kabuto-s--white-snake-bite-6",
@@ -9207,18 +8653,7 @@
       "ability_id": "young-kushina--red-hot-habanero-1",
       "character_variant_id": "young-kushina",
       "ability_name": "Red-Hot Habanero",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "ropping Kick', o aliado protegido irá curar 15 de vida. Durante esse tempo, ela irá ignorar efeitos atordoantes.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "young-kushina--fierce-punch-2",
@@ -9279,6 +8714,14 @@
           "duration": "por 1 turno",
           "target_classes": "habilidades não-mental<Classes><Effects> por 1 turno",
           "conditional": false
+        },
+        {
+          "type": "cost_reduction",
+          "target": "unspecified",
+          "evidence": "ffects> por 1 turno. No próximo turno, <SkillName>'Water Style: Wild Water Wave'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
         }
       ]
     },
@@ -9294,6 +8737,14 @@
           "confidence": "candidate",
           "review_required": true,
           "transfer_to_ally": false
+        },
+        {
+          "type": "cost_reduction",
+          "target": "unspecified",
+          "evidence": "bloodline<Effects>. No próximo turno, <SkillName>'Water Style: Wild Water Wave'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "confidence": "candidate",
+          "review_required": true,
+          "conditional": false
         }
       ]
     },
@@ -9365,18 +8816,7 @@
       "ability_id": "young-konan-s--paper-origami-3",
       "character_variant_id": "young-konan-s",
       "ability_name": "Paper Origami",
-      "effects": [
-        {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "róximos 3 turnos, Konan irá <Defense>ganhar 5 pontos de redução de dano<Defense> e <Effects>ignorar atordoamento<Effects>. Durante esse tempo, <SkillName>'Origami Rose'<SkillName> será <Improvements>aprimora",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": null,
-          "conditional": true
-        }
-      ]
+      "effects": []
     },
     {
       "ability_id": "young-konan-s--marvelous-frog-disguise-4",
