@@ -4742,34 +4742,134 @@
       "ability_name": "Shadow Sewing",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "a vários tentáculos de sombra para um inimigo, <Damage>causando 35 de dano<Damage> a ele e <Effects>atordoando<Effects> suas <Classes>habilidades não mentais<Classes> por 1 turno. Depois disso, esta habilidade",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não mentais<Classes> por 1 turno",
-          "conditional": false
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não mentais"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Shadow Sewing - Hold",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano e atordoa as habilidades não mentais do alvo por 1 turno. Depois vira Shadow Sewing - Hold por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikamaru-s--long-range-tactics-2",
       "character_variant_id": "nara-shikamaru-s",
       "ability_name": "Long-Range Tactics",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "Shikamaru usar nova habilidade ofensiva durante 4 turnos"
+        },
+        {
+          "type": "effect_suppression",
+          "target": "self_ability",
+          "evidence": "ignorada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "Shikamaru receber novo dano não-affliction"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Final Explosion",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "4 turnos seguintes"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, cada nova habilidade ofensiva usada por Shikamaru o torna invulnerável por 1 turno. Se receber novo dano não-affliction, esta habilidade é ignorada por 1 turno. Nos 4 turnos seguintes, vira Final Explosion.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikamaru-s--expert-analysis-3",
       "character_variant_id": "nara-shikamaru-s",
       "ability_name": "Expert Analysis",
-      "effects": []
+      "effects": [
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "trigger": "alvo usar nova habilidade"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "reduzir dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "trigger": "alvo usar nova habilidade"
+        },
+        {
+          "type": "counter_reflect_suppression",
+          "target": "enemy",
+          "evidence": "counterar",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "alvo usar nova habilidade"
+        },
+        {
+          "type": "counter_reflect_suppression",
+          "target": "enemy",
+          "evidence": "refletir",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "alvo usar nova habilidade"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 3 turnos. Sempre que ele usar nova habilidade, não poderá ficar invulnerável nem reduzir dano; efeitos defensivos de counter e reflect nele são ignorados por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikamaru-s--panicked-dodge-4",
       "character_variant_id": "nara-shikamaru-s",
       "ability_name": "Panicked Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Nara Shikamaru (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikamaru-s--shadow-sewing-hold-5",
@@ -4779,20 +4879,54 @@
         {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Shikamaru continua mantendo sua técnica, <Effects>atordoando<Effects> as <Classes>habilidades não mentais<Classes> do inimigo afetado por <SkillName>'Shadow Sew",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades não mentais<Classes> do inimigo afetado por <SkillName>",
-          "conditional": false
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não mentais",
+          "trigger": "alvo afetado por Shadow Sewing ou Shadow Sewing - Hold"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "persistent_effect",
+          "target": "enemy",
+          "evidence": "permanece ativa no inimigo",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa por 1 turno as habilidades não mentais do inimigo afetado por Shadow Sewing ou por esta habilidade e causa 20 de dano. Depois, permanece ativa no inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "nara-shikamaru-s--final-explosion-6",
       "character_variant_id": "nara-shikamaru-s",
       "ability_name": "Final Explosion",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage",
+          "target": "enemy",
+          "evidence": "100 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 100,
+          "trigger": "alvo sob Shadow Sewing/Shadow Sewing - Hold e Expert Analysis; Shikamaru invulnerável por Long-Range Tactics",
+          "limitations": [
+            "As três condições são cumulativas; a descrição não apresenta dano alternativo se alguma faltar."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 100 de dano somente se o inimigo estiver afetado por Shadow Sewing ou Shadow Sewing - Hold e por Expert Analysis, enquanto Shikamaru estiver invulnerável devido a Long-Range Tactics.",
+      "conditions": []
     },
     {
       "ability_id": "akimichi-chouji-s--mega-palm-thrusts-1",
@@ -5189,25 +5323,145 @@
       "ability_id": "maito-gai-s--gai-nunchaku-style-1",
       "character_variant_id": "maito-gai-s",
       "ability_name": "Gai Nunchaku Style",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "inimigo usar nova habilidade Physical contra Gai"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "marked_enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "affected_ability": "Reactive Taijutsu Rampage",
+          "trigger": "alvo de Gai Nunchaku Style"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano ao inimigo por 3 turnos. Sempre que um inimigo usar nova habilidade Physical contra Gai, recebe 15 de dano. Durante esse tempo, o alvo recebe 10 de dano adicional de Reactive Taijutsu Rampage.",
+      "conditions": []
     },
     {
       "ability_id": "maito-gai-s--reactive-taijutsu-rampage-2",
       "character_variant_id": "maito-gai-s",
       "ability_name": "Reactive Taijutsu Rampage",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a um inimigo e não pode ser counterada nem refletida.",
+      "conditions": []
     },
     {
       "ability_id": "maito-gai-s--gate-release-3",
       "character_variant_id": "maito-gai-s",
       "ability_name": "Gate Release",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "10% de",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "unit": "percent",
+          "duration": "6 turnos",
+          "scope": "impenetrável"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "self_abilities",
+          "evidence": "aumentando em 5",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "trigger": "a cada turno por 6 turnos",
+          "scope": "dano inicial de suas habilidades"
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "5 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "durante Gate Release"
+        },
+        {
+          "type": "healing_suppression",
+          "target": "self",
+          "evidence": "poderá",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "durante Gate Release"
+        },
+        {
+          "type": "transformation",
+          "target": "self",
+          "evidence": "Asakuujaku",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 6 turnos, Gai ganha 10% de redução de dano impenetrável e aumenta em 5 por turno o dano inicial de suas habilidades. Recebe 5 de dano affliction e não pode ser curado durante esse período. Transforma-se permanentemente em Asakuujaku.",
+      "conditions": []
     },
     {
       "ability_id": "maito-gai-s--muscle-block-4",
       "character_variant_id": "maito-gai-s",
       "ability_name": "Muscle Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Maito Gai (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "maito-gai-s--asakuujaku-5",
@@ -5215,46 +5469,227 @@
       "ability_name": "Asakuujaku",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "causa 15 de dano perfurante<Damage> e <Damage>10 de dano affliction<Damage> a um inimigo e <Effects>atordoa<Effects> suas habilidades por 1 turno. Esta habilidade não pode ser <Classes>counterada<Classes> ne",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno",
-          "conditional": false
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades do alvo"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante e 10 de dano affliction a um inimigo, atordoa suas habilidades por 1 turno e não pode ser counterada ou refletida.",
+      "conditions": []
     },
     {
       "ability_id": "sarutobi-asuma-s--thousand-armed-murder-1",
       "character_variant_id": "sarutobi-asuma-s",
       "ability_name": "Thousand-Armed Murder",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "50 de",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 50
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "repeatable_damage",
+          "target": "enemy",
+          "evidence": "dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "resource_cost": "1 chakra aleatório",
+          "trigger": "enquanto o efeito estiver ativo"
+        },
+        {
+          "type": "ability_lockout",
+          "target": "self_ability",
+          "evidence": "impossibilitado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "quando o efeito terminar"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ganha 50 de defesa destrutível e causa 25 de dano instantaneamente. Enquanto o efeito durar, pode reutilizar por 1 chakra aleatório para causar mais 25. Quando o efeito termina, fica impedido de usar a habilidade por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "sarutobi-asuma-s--ash-pile-burning-2",
       "character_variant_id": "sarutobi-asuma-s",
       "ability_name": "Ash Pile Burning",
-      "effects": []
+      "effects": [
+        {
+          "type": "cooldown_increase",
+          "target": "all_enemies",
+          "evidence": "tempo de recarga",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "duration": "não especificada"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Ash Pile Burning - Ignite",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aumenta em 1 turno o cooldown das habilidades de todos os inimigos e é substituída por Ash Pile Burning - Ignite.",
+      "conditions": []
     },
     {
       "ability_id": "sarutobi-asuma-s--decapitate-3",
       "character_variant_id": "sarutobi-asuma-s",
       "ability_name": "Decapitate",
-      "effects": []
+      "effects": [
+        {
+          "type": "instant_kill",
+          "target": "enemy",
+          "evidence": "25 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "vida do inimigo igual ou inferior a 25"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Mata instantaneamente um inimigo com 25 ou menos de vida. Ignora invulnerabilidade e não pode ser counterada nem refletida.",
+      "conditions": []
     },
     {
       "ability_id": "sarutobi-asuma-s--asuma-evasion-4",
       "character_variant_id": "sarutobi-asuma-s",
       "ability_name": "Asuma Evasion",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Sarutobi Asuma (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "sarutobi-asuma-s--ash-pile-burning-ignite-5",
       "character_variant_id": "sarutobi-asuma-s",
       "ability_name": "Ash Pile Burning - Ignite",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_damage",
+          "target": "all_enemies",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "trigger": "por stack de Ash Pile Cloud no inimigo"
+        },
+        {
+          "type": "effect_termination",
+          "target": "all_enemies",
+          "evidence": "encerrará",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Ash Pile Cloud"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos por cada stack de Ash Pile Cloud neles. Encerra Ash Pile Cloud, não pode ser counterada ou refletida e ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "yamashiro-aoba-s--crow-assault-1",
@@ -11515,12 +11950,28 @@
       "aburame-shino-s--parasitic-giant-beetle-infestation-3",
       "aburame-shino-s--insect-cocoon-4",
       "aburame-shino-s--insect-consumption-5",
+      "nara-shikamaru-s--shadow-sewing-1",
+      "nara-shikamaru-s--long-range-tactics-2",
+      "nara-shikamaru-s--expert-analysis-3",
+      "nara-shikamaru-s--panicked-dodge-4",
+      "nara-shikamaru-s--shadow-sewing-hold-5",
+      "nara-shikamaru-s--final-explosion-6",
       "tenten-s--weapon-upgrade-1",
       "tenten-s--kunai-grenade-2",
       "tenten-s--heavenly-chain-disaster-3",
       "tenten-s--leaping-dodge-4",
       "tenten-s--explosive-kunais-wave-5",
       "hatake-kakashi-s--finishing-raikiri-5",
+      "maito-gai-s--gai-nunchaku-style-1",
+      "maito-gai-s--reactive-taijutsu-rampage-2",
+      "maito-gai-s--gate-release-3",
+      "maito-gai-s--muscle-block-4",
+      "maito-gai-s--asakuujaku-5",
+      "sarutobi-asuma-s--thousand-armed-murder-1",
+      "sarutobi-asuma-s--ash-pile-burning-2",
+      "sarutobi-asuma-s--decapitate-3",
+      "sarutobi-asuma-s--asuma-evasion-4",
+      "sarutobi-asuma-s--ash-pile-burning-ignite-5",
       "yamanaka-inoichi-s--mind-shatter-2",
       "aburame-torune-s--armor-of-venom-1",
       "aburame-torune-s--jar-of-poison-2",
@@ -11541,7 +11992,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 121,
+    "reviewed_count": 137,
     "reviewed_at": "2026-12-03"
   }
 }
