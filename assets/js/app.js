@@ -7,6 +7,9 @@ let sources = [];
 let synergyRules = [];
 let abilitySignalRecords = [];
 let abilityInterpretations = [];
+let abilitiesByCharacterId = new Map();
+let abilitiesById = new Map();
+let interpretationsByAbilityId = new Map();
 let activeMissionSection = "character";
 const COLLECTION_STORAGE_KEY = "arenaHub.collection.v1";
 let unlockedCharacterIds = new Set();
@@ -40,6 +43,13 @@ async function loadData() {
     synergyRules = Array.isArray(datasets[4].rules) ? datasets[4].rules : [];
     abilitySignalRecords = Array.isArray(datasets[5].records) ? datasets[5].records : [];
     abilityInterpretations = Array.isArray(datasets[6].records) ? datasets[6].records : [];
+    abilitiesById = new Map(abilities.map((ability) => [ability.id, ability]));
+    abilitiesByCharacterId = new Map();
+    abilities.forEach((ability) => {
+      if (!abilitiesByCharacterId.has(ability.character_variant_id)) abilitiesByCharacterId.set(ability.character_variant_id, []);
+      abilitiesByCharacterId.get(ability.character_variant_id).push(ability);
+    });
+    interpretationsByAbilityId = new Map(abilityInterpretations.map((record) => [record.ability_id, record]));
 
     status.textContent = "Base carregada · " + characters.length + " personagens · " +
       abilities.length + " habilidades · " + missions.length + " missões";
@@ -310,7 +320,7 @@ const ROLE_DEFINITIONS = [
 ];
 
 function profileCharacter(character) {
-  const characterSkills = abilities.filter((ability) => ability.character_variant_id === character.id && ability.status === "confirmed");
+  const characterSkills = (abilitiesByCharacterId.get(character.id) || []).filter((ability) => ability.status === "confirmed");
   const matched = {};
   ROLE_DEFINITIONS.forEach((role) => {
     const hits = characterSkills.filter((ability) => {
@@ -344,7 +354,7 @@ function teamCoverage(profiles) {
 }
 
 function explicitInternalCombos(characterId) {
-  const ownSkills = abilities.filter((ability) => ability.character_variant_id === characterId && ability.status === "confirmed");
+  const ownSkills = (abilitiesByCharacterId.get(characterId) || []).filter((ability) => ability.status === "confirmed");
   const names = new Map(ownSkills.map((ability) => [ability.name.toLocaleLowerCase("pt-BR"), ability]));
   const combos = [];
   ownSkills.forEach((ability) => {
@@ -362,9 +372,22 @@ function explicitInternalCombos(characterId) {
 
 function scoreProfiles(profiles) {
   const coverage = teamCoverage(profiles);
-  const coveredRoles = coverage.filter((role) => role.count > 0).length;
-  const multiRoleDepth = coverage.reduce((sum, role) => sum + Math.max(0, role.count - 1), 0);
-  return coveredRoles * 10 + multiRoleDepth * 1.5;
+  const reviewedSynergies = semanticSynergyMatches(profiles)
+    .reduce((total, match) => total + match.providerHits.length, 0);
+  const candidateSynergies = candidateInteractionMatches(profiles).length;
+  return {
+    reviewedSynergies,
+    candidateSynergies,
+    coveredRoles: coverage.filter((role) => role.count > 0).length,
+    multiRoleDepth: coverage.reduce((sum, role) => sum + Math.max(0, role.count - 1), 0)
+  };
+}
+
+function compareTeamScores(a, b) {
+  for (const key of ["reviewedSynergies", "candidateSynergies", "coveredRoles", "multiRoleDepth"]) {
+    if (a[key] !== b[key]) return a[key] - b[key];
+  }
+  return 0;
 }
 
 function generateTeamSuggestions() {
@@ -381,11 +404,11 @@ function generateTeamSuggestions() {
     let chosen = [first];
     while (chosen.length < 3) {
       let best = null;
-      let bestScore = -Infinity;
+      let bestScore = null;
       profiles.forEach((candidate) => {
         if (chosen.some((item) => item.character.id === candidate.character.id)) return;
         const score = scoreProfiles([...chosen, candidate]);
-        if (score > bestScore) {
+        if (!bestScore || compareTeamScores(score, bestScore) > 0) {
           bestScore = score;
           best = candidate;
         }
@@ -399,7 +422,7 @@ function generateTeamSuggestions() {
       candidates.push({ key, ids, score: scoreProfiles(chosen), profiles: chosen });
     }
   });
-  candidates.sort((a, b) => b.score - a.score);
+  candidates.sort((a, b) => compareTeamScores(b.score, a.score));
   generatedSuggestions = [];
   candidates.forEach((candidate) => {
     if (generatedSuggestions.length >= 3) return;
@@ -418,10 +441,15 @@ function renderSuggestions() {
   $("#recommendations").innerHTML = '<div class="suggestion-list">' + generatedSuggestions.map((suggestion, index) => {
     const names = suggestion.profiles.map((profile) => profile.character.variant_name || profile.character.base_name);
     const roles = teamCoverage(suggestion.profiles).filter((role) => role.count).map((role) => role.label);
+    const interactionSummary = suggestion.score.reviewedSynergies
+      ? suggestion.score.reviewedSynergies + " interação(ões) com regra revisada"
+      : suggestion.score.candidateSynergies
+        ? suggestion.score.candidateSynergies + " interação(ões) candidatas a revisar"
+        : "sem interação cruzada identificada na camada semântica atual";
     return '<article class="suggestion-item"><div class="card-topline"><strong>Composição ' + (index + 1) +
       '</strong><span class="meta">' + roles.length + '/6 funções cobertas</span></div><ol>' +
       names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") + '</ol><p class="meta">' +
-      escapeHtml(roles.join(" · ")) + '</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
+      escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
       index + '">Usar no montador</button></article>';
   }).join("") + '</div><p class="analysis-disclaimer">Sugestões por cobertura textual das habilidades, não por taxa de vitória. Não são simulações nem comprovam sinergia competitiva.</p>';
   $("#recommendations").querySelectorAll("[data-suggestion-index]").forEach((button) => {
@@ -436,7 +464,7 @@ function renderSuggestions() {
 }
 
 function interpretationFor(abilityId) {
-  return abilityInterpretations.find((record) => record.ability_id === abilityId) || null;
+  return interpretationsByAbilityId.get(abilityId) || null;
 }
 
 function semanticSynergyMatches(profiles) {
@@ -477,6 +505,111 @@ function semanticSynergyMatches(profiles) {
     matches.push({ rule, consumer, consumerAbility, providerHits });
   });
   return matches;
+}
+
+function reviewedEffectsFor(ability) {
+  const interpretation = interpretationFor(ability.id);
+  return (interpretation?.effects || []).filter((effect) =>
+    effect.review_status === "manually_reviewed" && effect.evidence &&
+    ability.description_raw?.includes(effect.evidence)
+  );
+}
+
+function effectTargetsEnemy(effect) {
+  return ["enemy", "all_enemies", "conditional_enemy"].includes(effect.target);
+}
+
+function candidateInteractionMatches(profiles) {
+  const matches = [];
+  profiles.forEach((consumerProfile) => {
+    consumerProfile.skills.forEach((consumerAbility) => {
+      const description = consumerAbility.description_raw || "";
+      const lower = description.toLocaleLowerCase("en");
+      const hasStunnedTargetCondition =
+        /(?:if|when|while)\\s+(?:the\\s+)?(?:enemy|target)\\s+(?:is\\s+)?stunned/i.test(description) ||
+        /(?:se|quando|enquanto)\\s+(?:o\\s+)?(?:inimigo|alvo)\\s+(?:estiver\\s+)?atordoado/i.test(description);
+      const hasDamagePayoff = /(?:additional damage|dano adicional|caus(?:e|a|ará)\\s+\\d+\\s+(?:de\\s+)?dano)/i.test(description);
+      const interpretation = interpretationFor(consumerAbility.id);
+      const reviewedCostIncrease = (interpretation?.effects || []).some((effect) =>
+        effect.review_status === "manually_reviewed" &&
+        effect.type === "cost_increase" && effect.target === "self_ability"
+      );
+      const possibleCostIncrease = /(?:costs?|custará|custara|custa)\\s+(?:\\d+\\s+)?(?:random\\s+)?(?:chakra|chakra aleatório)\\s+(?:more|additional|adicional)/i.test(description);
+      const needsResourceSupport = reviewedCostIncrease || possibleCostIncrease;
+
+      if (!hasStunnedTargetCondition && !needsResourceSupport) return;
+      profiles.filter((profile) => profile.character.id !== consumerProfile.character.id).forEach((providerProfile) => {
+        providerProfile.skills.forEach((providerAbility) => {
+          reviewedEffectsFor(providerAbility).forEach((effect) => {
+            let relation = null;
+            let reason = "";
+            if (hasStunnedTargetCondition && hasDamagePayoff &&
+                effect.type === "stun" && effectTargetsEnemy(effect)) {
+              relation = "preparação de alvo";
+              reason = "O parceiro pode atordoar um inimigo; a habilidade analisada declara um benefício de dano condicionado a alvo atordoado. É necessário atingir o mesmo inimigo e respeitar a duração.";
+            }
+            if (needsResourceSupport) {
+              const allySupply = effect.type === "chakra_gain" &&
+                ["ally", "selected_ally", "ally_or_team"].includes(effect.target);
+              const allyCostReduction = effect.type === "cost_reduction" &&
+                ["ally", "ally_or_team"].includes(effect.target);
+              if (allySupply || allyCostReduction) {
+                relation = "suporte de recurso";
+                reason = "O parceiro possui um efeito revisado que pode conceder chakra a um aliado ou reduzir custo. Compatibilidade de tipo de chakra, classe, alvo, gatilho e duração ainda precisa ser conferida.";
+              }
+            }
+            if (!relation) return;
+            matches.push({
+              relation,
+              consumer: consumerProfile.character,
+              consumerAbility,
+              provider: providerProfile.character,
+              providerAbility,
+              effect,
+              reason,
+              evidenceLevel: "candidate"
+            });
+          });
+        });
+      });
+    });
+  });
+  const curatedPairs = new Set();
+  synergyRules.forEach((rule) => {
+    const consumer = profiles.find((profile) => profile.character.id === rule.consumer_character_variant_id);
+    if (!consumer) return;
+    const consumerAbility = consumer.skills.find((ability) => ability.id === rule.consumer_ability_id);
+    if (!consumerAbility) return;
+    profiles.filter((profile) => profile.character.id !== consumer.character.id).forEach((profile) => {
+      profile.skills.forEach((ability) => {
+        const interpretation = interpretationFor(ability.id);
+        (interpretation?.effects || []).forEach((effect) => {
+          const isStun = rule.provider_match.kind === "enemy_stun" &&
+            effect.review_status === "manually_reviewed" && effect.type === "stun" && effectTargetsEnemy(effect);
+          const isResource = rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction" &&
+            effect.review_status === "manually_reviewed" &&
+            ((effect.type === "chakra_gain" && ["ally", "selected_ally", "ally_or_team"].includes(effect.target)) ||
+             (effect.type === "cost_reduction" && ["ally", "ally_or_team"].includes(effect.target)));
+          if (isStun || isResource) curatedPairs.add(consumerAbility.id + "|" + ability.id);
+        });
+      });
+    });
+  });
+  return matches.filter((match) => !curatedPairs.has(match.consumerAbility.id + "|" + match.providerAbility.id));
+}
+
+function candidateInteractionMarkup(profiles) {
+  const matches = candidateInteractionMatches(profiles);
+  if (!matches.length) return "";
+  return '<section class="analysis-evidence"><strong>Interações possíveis que ainda exigem revisão</strong><p class="meta">Estas relações foram localizadas por sinais estruturais e efeitos parceiros revisados. Não são sinergias confirmadas: alvo, classe, duração, custo, ordem e condições precisam ser validados.</p><ul>' +
+    matches.map((match) => '<li><b>' + escapeHtml(match.provider.variant_name || match.provider.base_name) + ' — ' +
+      escapeHtml(match.providerAbility.name) + '</b> → <b>' +
+      escapeHtml(match.consumer.variant_name || match.consumer.base_name) + ' — ' +
+      escapeHtml(match.consumerAbility.name) + '</b><p class="meta">Relação candidata: ' +
+      escapeHtml(match.relation) + '. ' + escapeHtml(match.reason) + '</p><p class="meta">Evidência do parceiro: ' +
+      escapeHtml(match.effect.evidence) + '</p><p class="meta">Descrição da habilidade beneficiada: ' +
+      escapeHtml(match.consumerAbility.description_raw || "") + '</p></li>').join("") +
+    '</ul></section>';
 }
 
 function semanticSynergyMarkup(profiles) {
@@ -532,6 +665,7 @@ function semanticSynergyMarkup(profiles) {
 function renderTeamAnalysis(team) {
   const profiles = teamProfiles(team.character_ids);
   const semanticSynergies = semanticSynergyMarkup(profiles);
+  const candidateInteractions = candidateInteractionMarkup(profiles);
   const coverage = teamCoverage(profiles);
   const internalCombos = profiles.flatMap((profile) => explicitInternalCombos(profile.character.id).map((combo) => ({
     character: profile.character.variant_name || profile.character.base_name,
@@ -539,7 +673,7 @@ function renderTeamAnalysis(team) {
     to: combo.to.name
   })));
   const abilitySources = [...new Set(profiles.flatMap((profile) => profile.skills.flatMap((ability) => ability.sources || [])))];
-  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div><div class="coverage-grid">' +
+  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div>' + candidateInteractions + '<div class="coverage-grid">' +
     coverage.map((role) => '<div class="coverage-item"><span>' + escapeHtml(role.label) + '</span><strong>' +
       role.count + '/3</strong><div class="coverage-track"><i style="width:' + (role.count / 3 * 100) + '%"></i></div></div>').join("") +
     '</div><div class="analysis-evidence"><strong>O que sustenta a leitura</strong>' +
