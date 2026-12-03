@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 741 habilidades revisadas manualmente (71,87%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 750 habilidades revisadas manualmente (72,74%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 741 habilidades revisadas manualmente (71,87%), distribuídas por 108/229 variantes.
-- 1.538 efeitos e condições estruturados identificados; 1.451 revisados manualmente e 87 ainda não revisados.
+- 750 habilidades revisadas manualmente (72,74%), distribuídas por 108/229 variantes.
+- 1.547 efeitos e condições estruturados identificados; 1.460 revisados manualmente e 87 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -235,3 +235,8 @@ Foram concluídos os kits de Maito Gai, Maki (S) e Mangekyou Sasuke (S). Foram d
 ### Lote de revisão — 03/12/2026 (continuação 28)
 
 Foram concluídos os kits de Mizukage (S), Momochi Zabuza e Morino Ibiki (S). A revisão cobriu a cadeia de aprimoramento de Prison Lava Wall, o aumento de custo/defesa e ataque aprimorado de Hidden Mist Technique e os gatilhos opostos de Iron Maiden/Torture Chamber de Ibiki, além do dano affliction permanente e execução de Payback. A cobertura chegou a 741/1.031 habilidades (71,87%), distribuídas por 170/229 variantes, com 157 variantes completas. A camada contém 1.538 efeitos/condições, dos quais 1.451 revisados manualmente e 87 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 29)
+
+Foram concluídos os kits de Nagato (S), Namikaze Minato e Nara Shikamaru. A análise documentou o bônus condicional de Etheral Dragon e o custo de vida por aliado revivido; os dois modos de Flying Thunder God, a marca individual e a exceção das marcas aplicadas em área por Space-Time Kunai Scatter; e os upgrades de duração de Shadow-Neck Bind/Shadow Imitation por Meditate. A cobertura chegou a 750/1.031 habilidades (72,74%), distribuídas por 171/229 variantes, com 160 variantes completas. A camada contém 1.547 efeitos/condições, dos quais 1.460 revisados manualmente e 87 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
