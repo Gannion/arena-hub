@@ -4370,25 +4370,81 @@
       "ability_id": "nidaime-hokage--water-assault-1",
       "character_variant_id": "nidaime-hokage",
       "ability_name": "Water Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_defensive_effect_bypass",
+          "target": "as specified in official description",
+          "evidence": "Tobirama aprisiona um inimigo em água, fazendo com que ele <Defense>ignore todos os efeitos defensivos<Defense> por 1 turno e <Damage>causando 15 de dano<Damage> a ele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano e faz o alvo ignorar todos os efeitos defensivos por 1 turno. É um ataque com supressão ampla de defesas."
     },
     {
       "ability_id": "nidaime-hokage--water-collision-destruction-2",
       "character_variant_id": "nidaime-hokage",
       "ability_name": "Water Collision Destruction",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_affliction_skill_stun_and_named_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Invocando uma enorme onda de água, Tobirama <Damage>causa 10 de dano<Damage> a todos os inimigos por 3 turnos. A cada turno, todos os inimigos terão as habilidades <Classes>Affliction<Classes> deles <Effects>atordoadas<Effects>. Nos 3 turnos seguintes, <SkillName>'Water Assault'<SkillName> <Improvements>causará 15 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano a todos os inimigos por 3 turnos e atordoa habilidades Affliction de todos a cada turno. Nos 3 turnos seguintes, Water Assault causa +15 dano. Prepara o ataque principal e restringe uma classe de habilidade adversária."
     },
     {
       "ability_id": "nidaime-hokage--bringer-of-darkness-3",
       "character_variant_id": "nidaime-hokage",
       "ability_name": "Bringer of Darkness",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_physical_mental_skill_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Tobirama mergulha o campo de batalha em completa escuridão. Por 1 turno, Tobirama e seus aliados ficam <Defense>invulneráveis<Defense> a habilidades <Classes>Physical e Mental<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, Tobirama e seus aliados ficam invulneráveis a habilidades Physical e Mental. É proteção seletiva por classe, não invulnerabilidade universal."
     },
     {
       "ability_id": "nidaime-hokage--water-encampment-wall-4",
       "character_variant_id": "nidaime-hokage",
       "ability_name": "Water Encampment Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Nidaime Hokage <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Nidaime Hokage por 1 turno."
     },
     {
       "ability_id": "yondaime-hokage--hiraishin-rasengan-1",
@@ -10050,7 +10106,21 @@
       "ability_id": "nii-yugito-s--nibi-transformation-1",
       "character_variant_id": "nii-yugito-s",
       "ability_name": "Nibi Transformation",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_enemy_offensive_action_damage_scaling_heal_and_unpierceable_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Yugito ganha 5 pontos de redução de dano e mira em todos os inimigos. Cada vez que um inimigo usa uma nova habilidade ofensiva, Yugito causa 5 pontos de dano adicionais por 1 turno. Enquanto ativa, esta habilidade pode ser usada para curar 20 de vida e conceder 50% de redução de dano intransponível por 1 turno. Esta habilidade ignora invulnerabilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 5 de redução de dano e mira todos os inimigos. Cada nova habilidade ofensiva usada por qualquer inimigo concede a Yugito +5 dano por 1 turno. Enquanto ativa, pode ser usada novamente para curar 20 e conceder 50% de redução de dano impenetrável por 1 turno. Ignora invulnerabilidade. É uma postura reativa que converte ações ofensivas inimigas em bônus de dano, com modo de recuperação/mitigação."
     },
     {
       "ability_id": "nii-yugito-s--claw-swipe-2",
@@ -10058,26 +10128,59 @@
       "ability_name": "Claw Swipe",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "garra, causando 15 de dano a um inimigo por 2 turnos. Durante esse tempo, as habilidades úteis desse inimigo custarão 1 chakra aleatório adicional. Requer 'Nibi Transformation'.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "repeated_damage_and_useful_skill_cost_increase",
+          "target": "as specified in official description",
+          "evidence": "Yugito desfere um golpe poderoso com sua garra, causando 15 de dano a um inimigo por 2 turnos. Durante esse tempo, as habilidades úteis desse inimigo custarão 1 chakra aleatório adicional. Requer 'Nibi Transformation'.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano ao alvo por 2 turnos e aumenta em 1 chakra aleatório o custo de suas habilidades úteis durante esse período. Requer Nibi Transformation."
     },
     {
       "ability_id": "nii-yugito-s--spectral-fireball-3",
       "character_variant_id": "nii-yugito-s",
       "ability_name": "Spectral Fireball",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_target_non_affliction_damage_cap",
+          "target": "as specified in official description",
+          "evidence": "Yugito dispara uma grande bola de fogo de sua boca, causando 30 de dano perfurante a um inimigo. Por 1 turno, o dano não affliction desse inimigo será reduzido a um máximo de 25. Requer 'Nibi Transformation'.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e limita a 25 o dano não-affliction causado pelo alvo por 1 turno. Requer Nibi Transformation."
     },
     {
       "ability_id": "nii-yugito-s--rage-4",
       "character_variant_id": "nii-yugito-s",
       "ability_name": "Rage",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Nii Yugito (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Nii Yugito (S) por 1 turno."
     },
     {
       "ability_id": "killer-bee-s--kenjutsu-1",
@@ -16890,13 +16993,41 @@
       "ability_id": "naraka-path-pein-s--outer-path-1",
       "character_variant_id": "naraka-path-pein-s",
       "ability_name": "Outer Path",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_over_time_and_named_skill_unlock",
+          "target": "as specified in official description",
+          "evidence": "Naraka Path invoca o Outer Path, <Damage>causando 10 de dano affliction<Damage> a todos os inimigos por 3 turnos. Durante esse tempo, <SkillName>'Judgement'<SkillName> pode ser usado.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 10 de dano affliction a todos os inimigos por 3 turnos e habilita Judgement durante esse período. É a preparação global para o roubo de vida/finalizador."
     },
     {
       "ability_id": "naraka-path-pein-s--judgement-2",
       "character_variant_id": "naraka-path-pein-s",
       "ability_name": "Judgement",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_life_steal_and_healing_suppression",
+          "target": "as specified in official description",
+          "evidence": "Naraka executa um inimigo afetado por <SkillName>'Outer Path'<SkillName>, <Damage>roubando 35 de vida<Damage> dele. Por 1 turno, esse inimigo <Defense>ignorará<Defense> efeitos de <Defense>cura<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Só pode ser usado em inimigo afetado por Outer Path. Rouba 35 de vida do alvo e o faz ignorar efeitos de cura por 1 turno. É um payoff de alvo marcado, combinando roubo de vida e bloqueio de cura."
     },
     {
       "ability_id": "naraka-path-pein-s--rejuvenation-3",
@@ -16904,20 +17035,39 @@
       "ability_name": "Rejuvenation",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "dele. Esta habilidade pode ser usada em aliados mortos. Se usada em um aliado morto, 'Rejuvination' terá seu custo aumentado em 1 chakra Genjutsu e a cura aumentada em 15 permanentemente.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "healing_affliction_removal_and_dead_ally_revival_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Naraka Path Pein (S) usa Rejuvination em si mesmo ou em um aliado, curando-o em 25 de vida e removendo todas as habilidades aflitivas dele. Esta habilidade pode ser usada em aliados mortos. Se usada em um aliado morto, 'Rejuvination' terá seu custo aumentado em 1 chakra Genjutsu e a cura aumentada em 15 permanentemente.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura 25 de vida em si mesmo ou aliado e remove todas as habilidades affliction do alvo. Pode ser usada em aliado morto; nesse caso, o alvo é trazido de volta pela cura, o custo aumenta em 1 chakra Genjutsu e a cura recebe +15 permanente. O texto não informa um valor fixo de vida para a ressurreição além da cura aumentada."
     },
     {
       "ability_id": "naraka-path-pein-s--chakra-rod-deflection-4",
       "character_variant_id": "naraka-path-pein-s",
       "ability_name": "Chakra Rod Deflection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Naraka Path Pein (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Naraka Path Pein (S) por 1 turno."
     },
     {
       "ability_id": "deva-path-pein-s--chakra-rod-1",
@@ -24435,9 +24585,21 @@
       "namikaze-minato--seal-sensing-4",
       "nara-shikamaru--meditate-1",
       "nara-shikamaru--shadow-neck-bind-2",
-      "nara-shikamaru--shikamaru-hide-4"
+      "nara-shikamaru--shikamaru-hide-4",
+      "naraka-path-pein-s--outer-path-1",
+      "naraka-path-pein-s--judgement-2",
+      "naraka-path-pein-s--rejuvenation-3",
+      "naraka-path-pein-s--chakra-rod-deflection-4",
+      "nidaime-hokage--water-assault-1",
+      "nidaime-hokage--water-collision-destruction-2",
+      "nidaime-hokage--bringer-of-darkness-3",
+      "nidaime-hokage--water-encampment-wall-4",
+      "nii-yugito-s--nibi-transformation-1",
+      "nii-yugito-s--claw-swipe-2",
+      "nii-yugito-s--spectral-fireball-3",
+      "nii-yugito-s--rage-4"
     ],
-    "reviewed_count": 750,
+    "reviewed_count": 762,
     "reviewed_at": "2026-12-03"
   }
 }
