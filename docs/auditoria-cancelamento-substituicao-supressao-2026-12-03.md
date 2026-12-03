@@ -134,14 +134,18 @@ A suíte oficial compara os 27 registros com os efeitos revisados em `data/inter
 
 ## Próxima ação no motor
 
-O índice de provedores está estruturado; falta cruzar cada operação com consumidores compatíveis sem transformar utilidade genérica em sinergia inventada:
+**Cruzamentos já registrados e cobertos por regressão:**
+- 36 conflitos por cancelamento de habilidades Delayed.
+- 12 interações temporais de terminação nomeada (Toad Oil Projectile: Wild Lion Mane + Action/Control).
+- 12 interações temporais de atraso (White Rage) e 12 de substituição externa (Mind Puppet Switch).
+- 13 setups de cooldown, distinguindo aumento de cooldown de cooldown paralisado.
+- 56 conflitos de cura e 52 de defesa destrutível causados pelo campo global de Hanzo.
+- 4 conflitos de lockout de Kushina; 2 follow-ups e 2 conflitos de gatilho para Dust Implode.
 
-- `enemy_delayed_skill_cancellation`: manter a relação de conflito apenas com gatilhos reativos cujo comportamento dependa da resolução da habilidade Delayed; preservar a restrição de classe.
-- `named_effect_termination`: cruzar Toad Oil Projectile apenas com alvos marcados por Wild Lion Mane e habilidades Action/Control.
-- `enemy_ability_replacement`: cruzar Mind Puppet Switch apenas após counterar a primeira habilidade Física/Chakra contra Fu ou aliado; avaliar o que a substituição de todas as habilidades do atacante impede/habilita.
-- `enemy_effect_suppression_or_reversal`: distinguir supressão de efeitos não-danosos, bloqueio de efeitos benéficos e inversão de dano/cura; não tratar como cancelamento da habilidade.
-- `enemy_healing_suppression`: separar bloqueio de cura, stun de habilidades de cura e campos globais que também atingem aliados.
-- `enemy_cooldown_suppression`: distinguir aumento, congelamento/paralisação, atraso de habilidade e penalidade apenas sobre a habilidade counterada.
-- `enemy_defense_lock` e `destructible_defense_suppression`: manter separados de remoção de defesa destrutível e de cancelamento de habilidade.
+**Trabalho de cruzamento ainda pendente:**
+- `enemy_effect_suppression_or_reversal`: identificar consumidores que dependem explicitamente de efeitos não-danosos ou benéficos; não tratar supressão de efeito como cancelamento da habilidade.
+- `enemy_healing_suppression`: cruzar Pakura com efeitos de cura do lado inimigo; não gerar pares genéricos com qualquer habilidade de dano.
+- `chakra_removal_protection`: avaliar a proteção de Kisame Body Double contra remoção/roubo de chakra e quais estratégias aliadas dependem desse recurso.
+- Validar em partidas controladas a ordem de resolução dos gatilhos reativos diante de atraso, counter, substituição e terminação.
 
 Manter `ability_replacement` e `ability_unlock` internos ao kit, salvo o caso explícito de Mind Puppet Switch. Toda relação candidata deve conter alvo, classe, gatilho, duração e ressalva, e continuar não confirmada até revisão de par.
