@@ -5,6 +5,9 @@ let abilities = [];
 let missions = [];
 let sources = [];
 let activeMissionSection = "character";
+const COLLECTION_STORAGE_KEY = "arenaHub.collection.v1";
+let unlockedCharacterIds = new Set();
+let collectionStorageAvailable = true;
 
 const statusLabels = {
   confirmed: "Confirmado",
@@ -32,7 +35,9 @@ async function loadData() {
     status.textContent = "Base carregada · " + characters.length + " personagens · " +
       abilities.length + " habilidades · " + missions.length + " missões";
     status.classList.add("ok");
+    loadCollection();
     renderCharacters();
+    renderCollection();
   } catch (error) {
     status.textContent = "Não foi possível carregar a base de dados";
     status.classList.remove("ok");
@@ -123,6 +128,128 @@ function renderMissions() {
   }).join("") + '</div>';
 }
 
+function loadCollection() {
+  try {
+    const saved = localStorage.getItem(COLLECTION_STORAGE_KEY);
+    if (!saved) {
+      unlockedCharacterIds = new Set();
+      collectionStorageAvailable = true;
+      return;
+    }
+    const parsed = JSON.parse(saved);
+    if (!Array.isArray(parsed)) throw new Error("Formato de coleção inválido.");
+    const validIds = new Set(characters.map((character) => character.id));
+    unlockedCharacterIds = new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
+    collectionStorageAvailable = true;
+  } catch (error) {
+    collectionStorageAvailable = false;
+    unlockedCharacterIds = new Set();
+    console.warn("Não foi possível ler a coleção salva.", error);
+  }
+}
+
+function saveCollection() {
+  try {
+    localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify([...unlockedCharacterIds]));
+    collectionStorageAvailable = true;
+    return true;
+  } catch (error) {
+    collectionStorageAvailable = false;
+    console.error("Não foi possível salvar a coleção.", error);
+    return false;
+  }
+}
+
+function toggleCollectionCharacter(id) {
+  if (!characters.some((character) => character.id === id)) return;
+  if (unlockedCharacterIds.has(id)) unlockedCharacterIds.delete(id);
+  else unlockedCharacterIds.add(id);
+  const saved = saveCollection();
+  renderCollection();
+  if (!$("#encyclopedia-panel").classList.contains("hidden")) renderCharacters();
+  if (!saved) window.alert("O navegador não permitiu salvar a coleção. Verifique as permissões de armazenamento.");
+}
+
+function renderCollection() {
+  if (!$("#collection-results")) return;
+  const term = $("#collection-search").value.trim().toLocaleLowerCase("pt-BR");
+  const filter = $("#collection-filter").value;
+  const filtered = characters.filter((character) => {
+    const unlocked = unlockedCharacterIds.has(character.id);
+    const searchable = [character.base_name, character.variant_name, character.village, character.variant_code]
+      .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
+    return searchable.includes(term) &&
+      (filter === "all" || (filter === "unlocked" && unlocked) || (filter === "locked" && !unlocked));
+  });
+  $("#collection-count").textContent = unlockedCharacterIds.size + " desbloqueado(s)";
+  $("#collection-total").textContent = "de " + characters.length + " personagens";
+  $("#result-count").textContent = filtered.length + " registro(s)";
+  const notice = $("#collection-panel .notice");
+  if (!collectionStorageAvailable) {
+    notice.innerHTML = '<strong>Armazenamento indisponível</strong> · Não foi possível acessar o armazenamento local. A coleção pode não persistir após fechar a página.';
+  }
+  if (!filtered.length) {
+    $("#collection-results").innerHTML = '<div class="empty"><div class="empty-mark">▦</div><h3>' +
+      (filter === "unlocked" && !term ? "Sua coleção ainda está vazia" : "Nenhum personagem encontrado") +
+      '</h3><p>Use o botão em cada personagem para marcar os desbloqueios.</p></div>';
+    return;
+  }
+  $("#collection-results").innerHTML = '<div class="cards">' + filtered.map((character) => {
+    const unlocked = unlockedCharacterIds.has(character.id);
+    const name = character.variant_name || character.base_name;
+    return '<article class="card collection-card"><div class="card-topline"><span class="tag ' +
+      (unlocked ? "status-confirmed" : "status-pending") + '">' + (unlocked ? "Desbloqueado" : "Não desbloqueado") +
+      '</span><span class="meta">' + escapeHtml(character.base_name) + '</span></div><h3>' + escapeHtml(name) +
+      '</h3><button class="collection-toggle ' + (unlocked ? "is-unlocked" : "") + '" type="button" data-collection-toggle="' +
+      escapeHtml(character.id) + '">' + (unlocked ? "Remover da coleção" : "Adicionar à coleção") + '</button></article>';
+  }).join("") + '</div>';
+  $("#collection-results").querySelectorAll("[data-collection-toggle]").forEach((button) => {
+    button.addEventListener("click", () => toggleCollectionCharacter(button.dataset.collectionToggle));
+  });
+}
+
+function exportCollection() {
+  const backup = {
+    app: "Arena Hub",
+    format_version: 1,
+    exported_at: new Date().toISOString(),
+    unlocked_character_ids: [...unlockedCharacterIds]
+  };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "arena-hub-minha-colecao.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+async function importCollection(file) {
+  if (!file) return;
+  try {
+    const parsed = JSON.parse(await file.text());
+    const ids = Array.isArray(parsed) ? parsed : parsed.unlocked_character_ids;
+    if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) {
+      throw new Error("O arquivo não tem o formato de backup do Arena Hub.");
+    }
+    const validIds = new Set(characters.map((character) => character.id));
+    const accepted = ids.filter((id) => validIds.has(id));
+    const rejected = ids.length - accepted.length;
+    unlockedCharacterIds = new Set(accepted);
+    if (!saveCollection()) throw new Error("O navegador não permitiu salvar o backup importado.");
+    renderCollection();
+    renderCharacters();
+    window.alert("Backup importado. " + accepted.length + " personagem(ns) reconhecido(s)." +
+      (rejected ? " " + rejected + " registro(s) ignorado(s) por não corresponderem à base atual." : ""));
+  } catch (error) {
+    window.alert("Não foi possível importar o backup: " + error.message);
+  } finally {
+    $("#import-collection-file").value = "";
+  }
+}
+
 function renderAbility(ability) {
   return '<article class="record-detail"><strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
     '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' +
@@ -157,6 +284,7 @@ function renderCharacters() {
     const label = statusLabels[character.status] || "Sem classificação";
     const abilityCount = abilities.filter((item) => item.character_variant_id === character.id).length;
     const missionCount = missions.filter((item) => item.reward_character_variant_id === character.id).length;
+    const isUnlocked = unlockedCharacterIds.has(character.id);
 
     return '<article class="card">' +
       '<div class="card-topline"><span class="tag status-' + escapeHtml(character.status || "pending") + '">' + escapeHtml(label) + '</span>' +
@@ -166,10 +294,14 @@ function renderCharacters() {
       (character.village ? " · " + escapeHtml(character.village) : "") + '</div>' +
       '<div class="meta card-submeta">' + missionCount + ' missão(ões) vinculada(s)</div>' +
       '<button class="text-button" type="button" data-details="' + safeId + '">Ver ficha completa <span aria-hidden="true">→</span></button>' +
+      '<button class="collection-inline ' + (isUnlocked ? 'is-unlocked' : '') + '" type="button" data-collection-toggle="' + safeId + '">' + (isUnlocked ? '✓ Na minha coleção' : '+ Adicionar à coleção') + '</button>' +
       '<div class="character-details hidden" id="details-' + safeId + '"></div>' +
       '</article>';
   }).join("") + '</div>';
 
+  $("#results").querySelectorAll("[data-collection-toggle]").forEach((button) => {
+    button.addEventListener("click", () => toggleCollectionCharacter(button.dataset.collectionToggle));
+  });
   $("#results").querySelectorAll("[data-details]").forEach((button) => {
     button.addEventListener("click", () => toggleDetails(button.dataset.details));
   });
@@ -208,15 +340,19 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     document.querySelectorAll("[data-tab]").forEach((item) => item.classList.toggle("active", item === button));
     const isEncyclopedia = button.dataset.tab === "encyclopedia";
     const isMissions = button.dataset.tab === "missions";
-    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : button.textContent.trim();
+    const isCollection = button.dataset.tab === "collection";
+    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : button.textContent.trim();
     $("#section-description").textContent = isEncyclopedia
       ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
       : isMissions ? "Escolha entre missões para desbloquear personagens ou recompensas cosméticas."
+      : isCollection ? "Gerencie seus personagens desbloqueados e mantenha um backup da coleção."
       : "Este módulo será conectado à base de dados em uma próxima etapa.";
     $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
     $("#missions-panel").classList.toggle("hidden", !isMissions);
-    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions);
+    $("#collection-panel").classList.toggle("hidden", !isCollection);
+    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection);
     if (isMissions) renderMissions();
+    if (isCollection) renderCollection();
   });
 });
 
@@ -236,3 +372,9 @@ document.querySelectorAll("[data-mission-section]").forEach((button) => {
 });
 
 loadData();
+
+$("#collection-search").addEventListener("input", renderCollection);
+$("#collection-filter").addEventListener("change", renderCollection);
+$("#export-collection").addEventListener("click", exportCollection);
+$("#import-collection-button").addEventListener("click", () => $("#import-collection-file").click());
+$("#import-collection-file").addEventListener("change", (event) => importCollection(event.target.files[0]));
