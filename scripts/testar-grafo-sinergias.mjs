@@ -208,6 +208,34 @@ assert.ok(sandaimeDefenseCandidates.every((item) =>
   item.caveats.some((caveat) => /próprio usuário|dano Affliction/i.test(caveat))),
   "O custo próprio de Dead Demon Consuming Seal deve acompanhar os candidatos de janela defensiva.");
 
+const defenseWindowCandidates = graph.candidates.filter((item) =>
+  ["defense_window_followup", "defense_window_followup_conflict", "defense_window_followup_trigger_conflict"].includes(item.relation));
+assert.ok(defenseWindowCandidates.every((item) =>
+  item.consumer_effect_type && item.consumer_effect_target && item.consumer_evidence),
+  "Todo par de janela defensiva precisa preservar tipo, alvo e evidência do efeito consumidor revisado.");
+
+const universalPullTriggerConflicts = graph.candidates.filter((item) =>
+  item.relation === "defense_window_followup_trigger_conflict" &&
+  item.consumer_ability_id === "deva-path-pein-s--universal-pull-3");
+assert.equal(universalPullTriggerConflicts.length, 3,
+  "Universal Pull deve registrar conflitos com os três provedores que atordoam completamente o alvo.");
+for (const providerId of [
+  "yamanaka-ino--change-of-heart-2",
+  "tsuchi-kin--needle-and-bell-trap-2",
+  "sandaime-hokage--dead-demon-consuming-seal-2"
+]) {
+  assert.equal(graph.candidates.some((item) =>
+    item.relation === "defense_window_followup" &&
+    item.consumer_ability_id === "deva-path-pein-s--universal-pull-3" &&
+    item.provider_ability_id === providerId), false,
+    "Provedor que atordoa o alvo não pode ser classificado como janela positiva para o gatilho reativo: " + providerId);
+}
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "defense_window_followup_trigger_conflict" &&
+  item.consumer_ability_id === "deva-path-pein-s--universal-pull-3" &&
+  item.provider_ability_id === "sai-s--great-beast-painting-snake-2"), false,
+  "Atordoamento restrito a Physical/Chakra não deve ser tratado como bloqueio total de qualquer habilidade ofensiva.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "defense_window_followup")) {
   const consumer = abilityById.get(candidate.consumer_ability_id);
   const provider = abilityById.get(candidate.provider_ability_id);
