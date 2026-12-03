@@ -84,6 +84,7 @@ const counts = {
   cleanse_support: 0,
   setup_payoff_stun: 0,
   defense_window_followup: 0,
+  defense_window_followup_trigger_conflict: 0,
   counter_reflection_payoff: 0,
   enemy_skill_interference: 0,
   beneficial_effect_punishment_trigger_conflict: 0,
@@ -281,15 +282,35 @@ for (const consumer of abilities) {
       });
       const providerPunishesAllyFollowup = /conditional_target_healing|conditional_enemy_healing_on_ally_action/i.test(norm(pe.type)) &&
         /ally|aliad/i.test(providerText) && /heal|cura|curará|curará/i.test(providerText);
+      const reactiveTriggerEffect = ce.find((effect) =>
+        /reactive_counter|reactive_damage/.test(norm(effect.type)) &&
+        /nova habilidade ofensiva|new offensive skill/i.test(norm(effect.trigger || effect.evidence)));
+      const providerBlocksReactiveAction = Boolean(reactiveTriggerEffect) &&
+        reviewed(provider.id).some((effect) => {
+          const text = String(effect.evidence || "");
+          return isExplicitEnemy(effect) &&
+            /stun|atordo/i.test(norm(effect.type + " " + text)) &&
+            /(?:será|é|ficará) atordoado|will be stunned/i.test(text) &&
+            !/habilidades physical e chakra|habilidades defensivas|physical and chakra abilities|defensive abilities/i.test(text);
+        });
       const defenseWindowEligible = defenseDamageNeed.length > 0 && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
         !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock &&
         !consumerAlreadyDisablesDefenses;
+      const consumerWindowEffect = reactiveTriggerEffect
+        ? { ...defenseDamageNeed[0], trigger: reactiveTriggerEffect.trigger || reactiveTriggerEffect.evidence }
+        : defenseDamageNeed[0];
       if (defenseWindowEligible && providerPunishesAllyFollowup) {
-        add(consumer, provider, "defense_window_followup_conflict", { evidence: defenseDamageNeed[0].evidence }, pe,
+        add(consumer, provider, "defense_window_followup_conflict", consumerWindowEffect, pe,
           "O follow-up ofensivo no mesmo alvo ativa uma cura condicional do inimigo; a janela de bloqueio defensivo não é uma sinergia positiva automática.",
           ["O alvo inimigo recupera vida quando o aliado usa habilidade danosa ou nova ação nele durante o efeito.",
            "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
            "Classificado como conflito condicional, não como proibição absoluta de atacar."]);
+      } else if (defenseWindowEligible && providerBlocksReactiveAction) {
+        add(consumer, provider, "defense_window_followup_trigger_conflict", consumerWindowEffect, pe,
+          "A provedora abre uma janela de bloqueio defensivo, mas também atordoa completamente o mesmo inimigo; isso pode impedir a nova habilidade ofensiva exigida pelo gatilho reativo da consumidora.",
+          ["Conflito condicional de gatilho, não sinergia positiva: o inimigo precisa conseguir usar uma nova habilidade ofensiva durante a janela de Universal Pull.",
+           "O atordoamento pode impedir a ação que acionaria o counter e o dano reativo; confirmar duração e ordem de resolução em partida.",
+           "Não generalizar este conflito a consumidores de dano persistente, que não dependem de uma nova ação do inimigo."]);
       } else if (defenseWindowEligible) {
         const defenseWindowCaveats = [
           "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
@@ -304,7 +325,7 @@ for (const consumer of abilities) {
         if (/sandaime também.{0,80}(dano affliction|atordoado)|self_damage|self_affliction/i.test(providerText)) {
           defenseWindowCaveats.push("A provedora também impõe dano Affliction/atordoamento ao próprio usuário; avaliar esse custo antes de recomendar a janela.");
         }
-        add(consumer, provider, "defense_window_followup", { evidence: defenseDamageNeed[0].evidence }, pe,
+        add(consumer, provider, "defense_window_followup", consumerWindowEffect, pe,
           "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
           defenseWindowCaveats);
       }
