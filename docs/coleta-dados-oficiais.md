@@ -58,3 +58,47 @@ Após executar o script, conferir:
 6. Diferenças entre o snapshot coletado e os registros já mantidos no Arena Hub.
 
 Somente depois dessa revisão será criado o conversor para os schemas canônicos.
+
+
+## Primeira execução validada — 03/12/2026
+
+A coleta foi executada com sucesso no GitHub Actions, sem exigir computador local. O workflow verificou a sintaxe do script, consultou o site oficial e salvou os snapshots em `data/importacao-oficial/`.
+
+Identificadores observados:
+
+- Build do site: `aTMGsfcl-sS_HOxFtYPht`
+- Versão do catálogo: `9f0bdafd370987e702632bd47ec5d724c20e3684`
+- Chunk de personagens: `static/chunks/pages/ingame-862df5e9bf30cf64.js`
+- Chunk de missões: `static/chunks/6876-d5078ed822418b60.js`
+
+Contagens obtidas:
+
+| Conjunto | Resultado |
+|---|---:|
+| Personagens/variantes | 228 |
+| Habilidades no catálogo | 1.031 |
+| Personagens sem array de habilidades | 0 |
+| Nomes duplicados no catálogo | 0 |
+| Missões extraídas | 239 |
+| Missões com recompensa de personagem | 206 |
+| Missões com recompensa de borda de perfil | 33 |
+| Missões com pré-requisitos registrados | 169 |
+| Grupos de missão | 34 |
+| Tipos de objetivo encontrados | 2 (`win`, `useSkill`) |
+
+As missões estão distribuídas em 10 categorias gerais, incluindo `Skin Missions`. Os 34 grupos são chaves da estrutura de agrupamento do jogo; não devem ser confundidos com as 10 categorias.
+
+A amostra foi conferida para variantes importantes: Tsunade, Tsunade (S), Shinobi Alliance Tsunade (S), Haruno Sakura, Haruno Sakura (S) e Shinobi Alliance Sakura (S) aparecem como registros distintos, cada um com seu conjunto próprio de habilidades.
+
+### O que esses números significam — e o que não significam
+
+- A coleta técnica funcionou e os dados atuais foram obtidos diretamente do site oficial.
+- Os 1.031 registros de habilidade são a soma das habilidades presentes nos 228 personagens; não representam necessariamente 1.031 habilidades únicas.
+- Os 239 registros incluem missões de desbloqueio, missões de skins e recompensas de borda de perfil. Nem todas desbloqueiam personagens.
+- O catálogo retornou 4 a 8 habilidades por personagem. Não se deve impor automaticamente um limite fixo de quatro.
+- A coleta não confirma, por si só, que cada missão esteja ativa hoje ou que seus requisitos sejam os mesmos de patches anteriores.
+- O snapshot continua em staging e ainda não foi promovido para os JSONs canônicos do Arena Hub.
+
+### Próxima etapa
+
+Construir um conversor com IDs internos estáveis, preservar textos originais e metadados do jogo, separar missões de personagem/skin/borda, mapear recompensas e pré-requisitos, e validar os dados contra os schemas antes de importar qualquer registro canônico.
