@@ -380,7 +380,7 @@ for (const consumer of abilities) {
           "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
           ["Não considerar roubo/remoção de chakra inimigo como geração para aliado.", "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."]);
       }
-      if (selfCostNeed.length && isAlly(pe) && typeIs(pe, /healing|heal/)) {
+      if (selfCostNeed.length && isAlly(pe) && typeIs(pe, /healing|ally_heal|conditional_heal/)) {
         add(consumer, provider, "protection_window", { evidence: selfCostNeed[0].evidence }, pe,
           "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
           ["Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.", "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.", "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."]);
