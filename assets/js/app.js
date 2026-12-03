@@ -487,7 +487,10 @@ function semanticSynergyMarkup(profiles) {
     const providerMarkup = providerHits.length
       ? '<ul>' + providerHits.map((hit) => '<li><b>' + escapeHtml(hit.character) + ' — ' +
         escapeHtml(hit.ability.name) + '</b><p class="meta">' + escapeHtml(hit.ability.description_raw || "") +
-        '</p><p class="meta">Leitura candidata: ' + escapeHtml(hit.effect.type) + ' · Destinatário/alvo: ' + escapeHtml(hit.effect.target) +
+        '</p><p class="meta"><b>Trecho que sustenta a leitura:</b> ' + escapeHtml(hit.effect.evidence || "Trecho não disponível.") +
+        '</p><p class="meta">Leitura: ' + escapeHtml(hit.effect.type) + ' · Destinatário/alvo: ' + escapeHtml(hit.effect.target) +
+        (hit.effect.recipient_options?.length ? ' · Pode atingir: ' + escapeHtml(hit.effect.recipient_options.join(" ou ")) : '') +
+        (hit.effect.scope ? ' · Escopo: ' + escapeHtml(hit.effect.scope) : '') +
         (hit.effect.duration ? ' · Duração: ' + escapeHtml(hit.effect.duration) : '') +
         (hit.effect.trigger ? ' · Gatilho: ' + escapeHtml(hit.effect.trigger) : '') +
         (hit.effect.limitations?.length ? ' · Limitações: ' + escapeHtml(hit.effect.limitations.join("; ")) : '') +
