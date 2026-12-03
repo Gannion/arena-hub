@@ -87,7 +87,9 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "imm
   if (/affliction|aflição/i.test(candidate.consumer_evidence || "") && /damage|dano/i.test(candidate.consumer_evidence || "")) {
     assert.ok(/affliction_immunity|damage_immunity/i.test(String(candidate.provider_effect_type || "")) &&
       /affliction|aflição/i.test(String(candidate.provider_evidence || "")),
-      "Dano Affliction exige imunidade explícita a dano Affliction, não imunidade genérica a efeitos nocivos.");
+      "Dano Affliction exige imunidade explícita a dano Affliction, não imunidade genérica a efeitos nocivos: " +
+        candidate.consumer_ability_id + " -> " + candidate.provider_ability_id + " (" +
+        candidate.provider_effect_type + " / " + candidate.provider_evidence + ").");
   }
 }
 
