@@ -251,6 +251,18 @@ assert.ok(graph.candidates.some((item) =>
 const chojuroCounterCandidates = graph.candidates.filter((item) =>
   item.relation === "counter_reflection_payoff" &&
   item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3");
+for (const providerId of [
+  "sennin-naruto-s--rasengan-barrage-6",
+  "hebi-sasuke-s--cursed-seal-automatic-protection-2",
+  "guren-s--crystal-clone-3",
+  "hoshigaki-kisame-s--samehada-guard-3",
+  "shinobi-alliance-naruto-s--summoning-mayhem-3",
+  "shinobi-alliance-chouji-s--human-bullet-tank-2",
+  "shinobi-alliance-bee-s--sting-pierce-1"
+]) {
+  assert.equal(chojuroCounterCandidates.some((item) => item.provider_ability_id === providerId), false,
+    "Counter com alvo fixo em outro personagem não pode ser pareado com o payoff de Chojuro: " + providerId);
+}
 assert.ok(chojuroCounterCandidates.length > 0 && chojuroCounterCandidates.every((item) =>
   item.consumer_evidence.includes("Qualquer inimigo counterado") &&
   item.consumer_evidence.includes("habilidades não chakra")),
