@@ -900,31 +900,190 @@
       "ability_id": "rock-lee--high-speed-taijutsu-1",
       "character_variant_id": "rock-lee",
       "ability_name": "High Speed Taijutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "causa 10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "Front Lotus",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "High Speed Taijutsu ativo"
+        },
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5
+        },
+        {
+          "type": "stacking",
+          "target": "self_ability",
+          "evidence": "acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "Fifth Gate Opening",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "Fifth Gate Opening ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica dano por 3 turnos; melhora Front Lotus, concede redução de dano, acumula e melhora dano durante Fifth Gate Opening.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee--front-lotus-2",
       "character_variant_id": "rock-lee",
       "ability_name": "Front Lotus",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "High Speed Taijutsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "cada aplicação"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "Fifth Gate Opening",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "Fifth Gate Opening ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano; recebe bônus por cada High Speed Taijutsu e durante Fifth Gate Opening.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee--fifth-gate-opening-3",
       "character_variant_id": "rock-lee",
       "ability_name": "Fifth Gate Opening",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_removal",
+          "target": "self",
+          "evidence": "efeitos ofensivos",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "habilidades ofensivas"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Final Lotus",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos"
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "10 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "cada nova habilidade usada"
+        },
+        {
+          "type": "self_damage_immunity",
+          "target": "self",
+          "evidence": "não pode morrer",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove efeitos ofensivos, concede invulnerabilidade a habilidades ofensivas por 2 turnos, substitui a habilidade por Final Lotus e causa 10 de dano a Lee quando usa nova habilidade. A descrição impede que Lee morra por esse dano.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee--lee-block-4",
       "character_variant_id": "rock-lee",
       "ability_name": "Lee Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Rock Lee invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "rock-lee--final-lotus-5",
       "character_variant_id": "rock-lee",
       "ability_name": "Final Lotus",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "80 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 80
+        },
+        {
+          "type": "resource_consumption",
+          "target": "self",
+          "evidence": "chakra",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource": "todo o chakra"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self",
+          "evidence": "Fifth Gate Opening",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 80 de dano, gasta todo o chakra de Lee e encerra Fifth Gate Opening.",
+      "conditions": []
     },
     {
       "ability_id": "gaara-of-the-desert--desert-graveyard-1",
@@ -2284,22 +2443,82 @@
       "ability_name": "Four Symbols Seal",
       "effects": [
         {
+          "type": "destructible_defense_destruction",
+          "target": "enemy",
+          "evidence": "defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
           "type": "stun",
-          "target": "unspecified",
-          "evidence": "sua <Defense>defesa destrutível<Defense>, <Damage>causando 15 de dano perfurante<Damage>, <Effects>atordoando<Effects> suas habilidades por 1 turno e permanentemente <Improvements>diminuindo o dano não-afflict",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno e permanentemente <Improvements>diminuindo ",
-          "conditional": false
+          "target": "enemy",
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades do alvo"
+        },
+        {
+          "type": "permanent_damage_modifier",
+          "target": "enemy",
+          "evidence": "não-affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente",
+          "scope": "dano causado e recebido"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói defesa destrutível, causa 15 de dano perfurante, atordoa habilidades por 1 turno e reduz permanentemente em 5 o dano não-affliction causado e recebido.",
+      "conditions": []
     },
     {
       "ability_id": "uzumaki-kushina--life-link-2",
       "character_variant_id": "uzumaki-kushina",
       "ability_name": "Life Link",
-      "effects": []
+      "effects": [
+        {
+          "type": "conditional_death",
+          "target": "self_and_enemy",
+          "evidence": "morrer",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "4 turnos",
+          "trigger": "morte de Kushina ou do inimigo vinculado",
+          "limitations": [
+            "A descrição não detalha interações com ressurreição ou mortes simultâneas."
+          ]
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Life Transfer",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "4 turnos seguintes"
+        },
+        {
+          "type": "mechanic_immunity",
+          "target": "effect",
+          "evidence": "invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "não pode ser counterada, refletida, ignorada, removida ou interagir com outras habilidades"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, se Kushina ou inimigo morrer, o outro também morre. Nos 4 turnos seguintes, vira Life Transfer. Ignora invulnerabilidade e não pode ser counterada, refletida, ignorada, removida ou interagir com outras habilidades; interações com ressurreição não são detalhadas.",
+      "conditions": []
     },
     {
       "ability_id": "uzumaki-kushina--adamantine-sealing-chains-3",
@@ -2307,28 +2526,93 @@
       "ability_name": "Adamantine Sealing Chains",
       "effects": [
         {
+          "type": "effect_removal",
+          "target": "enemy",
+          "evidence": "defensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
           "type": "stun",
-          "target": "unspecified",
-          "evidence": "<Effects>remove<Effects> todas as <Classes>habilidades defensivas<Classes> nele, depois o <Effects>atordoa<Effects> e o torna <Defense>invulnerável<Defense> a quaisquer outras habilidades por 2 turnos. <Cla",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": "habilidades defensivas<Classes> nele",
-          "conditional": false
+          "target": "enemy",
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "invulnerability",
+          "target": "enemy",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "quaisquer outras habilidades",
+          "limitations": [
+            "Não afirma imunidade a dano direto ou efeitos que não sejam habilidades."
+          ]
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove habilidades defensivas, atordoa e torna o inimigo invulnerável a quaisquer outras habilidades por 2 turnos. A invulnerabilidade afeta o inimigo. Ignora invulnerabilidade e não pode ser counterada ou refletida.",
+      "conditions": []
     },
     {
       "ability_id": "uzumaki-kushina--adamantine-covering-chains-4",
       "character_variant_id": "uzumaki-kushina",
       "ability_name": "Adamantine Covering Chains",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Kushina invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uzumaki-kushina--life-transfer-5",
       "character_variant_id": "uzumaki-kushina",
       "ability_name": "Life Transfer",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing",
+          "target": "ally",
+          "evidence": "cura",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "self_damage",
+          "target": "self",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura um aliado em 25 pontos e causa 25 de dano à própria Kushina.",
+      "conditions": []
     },
     {
       "ability_id": "gekko-hayate--crescent-moon-slash-1",
@@ -10043,57 +10327,6 @@
   ],
   "manual_review_summary": {
     "reviewed_ability_ids": [
-      "konan-s--sword-of-paper-1",
-      "namikaze-minato--flying-thunder-god-1",
-      "uchiha-obito--obito-sharingan-3",
-      "orochimaru--cursed-seal-technique-2",
-      "chiyo-s--one-s-own-life-reincarnation-5",
-      "zetsu-s--spore-technique-1",
-      "sai-s--adaptive-painting-3",
-      "yahiko-s--final-command-3",
-      "namikaze-minato--space-time-kunai-scatter-3",
-      "sarutobi-asuma--flying-swallow-1",
-      "itachi-body-double-s--finger-genjutsu-1",
-      "gaara-of-the-desert--third-eye-3",
-      "inuzuka-kiba--double-headed-wolf-2",
-      "inuzuka-kiba--garouga-1",
-      "aburame-shino--chakra-leach-1",
-      "aburame-shino--female-bug-2",
-      "nara-shikamaru--shadow-imitation-3",
-      "tsunade--painful-sky-leg-1",
-      "kinuta-dosu--sound-manipulation-2",
-      "yamanaka-ino--mind-body-disturbance-1",
-      "sai-s--great-beast-painting-snake-2",
-      "akimichi-chouji--akimichi-pills-3",
-      "hatake-kakashi-s--finishing-raikiri-5",
-      "akatsuchi-s--high-speed-assault-1",
-      "akatsuchi-s--golem-2",
-      "raikage-s--lightning-release-1",
-      "white-zetsu-s--clones-assault-2",
-      "momochi-zabuza--hidden-mist-technique-3",
-      "yamanaka-inoichi-s--mind-shatter-2",
-      "kakuzu-s--raiton-gian-2",
-      "mizukage-s--lava-wall-1",
-      "female-animal-path-pein-s--animal-path-summoning-1",
-      "shinobi-alliance-chouji-s--human-bullet-tank-2",
-      "abumi-zaku--air-cutter-1",
-      "abumi-zaku--wall-of-air-2",
-      "abumi-zaku--extreme-air-cutter-3",
-      "abumi-zaku--airwave-deflection-4",
-      "aburame-shino-s--insect-swarm-1",
-      "aburame-shino-s--insect-barricade-2",
-      "aburame-shino-s--parasitic-giant-beetle-infestation-3",
-      "aburame-shino-s--insect-cocoon-4",
-      "aburame-shino-s--insect-consumption-5",
-      "aburame-torune-s--armor-of-venom-1",
-      "aburame-torune-s--jar-of-poison-2",
-      "aburame-torune-s--venom-explosion-3",
-      "aburame-torune-s--super-leap-4",
-      "aburame-torune-s--venom-beetle-5",
-      "akadou-yoroi--chakra-and-life-absorption-1",
-      "akadou-yoroi--energy-drain-2",
-      "akadou-yoroi--draining-assault-3",
-      "akadou-yoroi--chakra-block-4",
       "uzumaki-naruto--uzumaki-naruto-combo-1",
       "uzumaki-naruto--rasengan-2",
       "uzumaki-naruto--shadow-clones-3",
@@ -10107,9 +10340,70 @@
       "uchiha-sasuke--chidori-2",
       "uchiha-sasuke--sharingan-3",
       "uchiha-sasuke--swift-block-4",
-      "uchiha-sasuke--passive-cursed-seal-awakening-5"
+      "uchiha-sasuke--passive-cursed-seal-awakening-5",
+      "inuzuka-kiba--garouga-1",
+      "inuzuka-kiba--double-headed-wolf-2",
+      "aburame-shino--chakra-leach-1",
+      "aburame-shino--female-bug-2",
+      "nara-shikamaru--shadow-imitation-3",
+      "akimichi-chouji--akimichi-pills-3",
+      "yamanaka-ino--mind-body-disturbance-1",
+      "rock-lee--high-speed-taijutsu-1",
+      "rock-lee--front-lotus-2",
+      "rock-lee--fifth-gate-opening-3",
+      "rock-lee--lee-block-4",
+      "rock-lee--final-lotus-5",
+      "gaara-of-the-desert--third-eye-3",
+      "abumi-zaku--air-cutter-1",
+      "abumi-zaku--wall-of-air-2",
+      "abumi-zaku--extreme-air-cutter-3",
+      "abumi-zaku--airwave-deflection-4",
+      "kinuta-dosu--sound-manipulation-2",
+      "uchiha-obito--obito-sharingan-3",
+      "momochi-zabuza--hidden-mist-technique-3",
+      "akadou-yoroi--chakra-and-life-absorption-1",
+      "akadou-yoroi--energy-drain-2",
+      "akadou-yoroi--draining-assault-3",
+      "akadou-yoroi--chakra-block-4",
+      "sarutobi-asuma--flying-swallow-1",
+      "namikaze-minato--flying-thunder-god-1",
+      "namikaze-minato--space-time-kunai-scatter-3",
+      "uzumaki-kushina--four-symbols-seal-1",
+      "uzumaki-kushina--life-link-2",
+      "uzumaki-kushina--adamantine-sealing-chains-3",
+      "uzumaki-kushina--adamantine-covering-chains-4",
+      "uzumaki-kushina--life-transfer-5",
+      "orochimaru--cursed-seal-technique-2",
+      "tsunade--painful-sky-leg-1",
+      "sai-s--great-beast-painting-snake-2",
+      "sai-s--adaptive-painting-3",
+      "aburame-shino-s--insect-swarm-1",
+      "aburame-shino-s--insect-barricade-2",
+      "aburame-shino-s--parasitic-giant-beetle-infestation-3",
+      "aburame-shino-s--insect-cocoon-4",
+      "aburame-shino-s--insect-consumption-5",
+      "hatake-kakashi-s--finishing-raikiri-5",
+      "yamanaka-inoichi-s--mind-shatter-2",
+      "aburame-torune-s--armor-of-venom-1",
+      "aburame-torune-s--jar-of-poison-2",
+      "aburame-torune-s--venom-explosion-3",
+      "aburame-torune-s--super-leap-4",
+      "aburame-torune-s--venom-beetle-5",
+      "chiyo-s--one-s-own-life-reincarnation-5",
+      "akatsuchi-s--high-speed-assault-1",
+      "akatsuchi-s--golem-2",
+      "raikage-s--lightning-release-1",
+      "mizukage-s--lava-wall-1",
+      "itachi-body-double-s--finger-genjutsu-1",
+      "kakuzu-s--raiton-gian-2",
+      "yahiko-s--final-command-3",
+      "konan-s--sword-of-paper-1",
+      "female-animal-path-pein-s--animal-path-summoning-1",
+      "zetsu-s--spore-technique-1",
+      "white-zetsu-s--clones-assault-2",
+      "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 65,
+    "reviewed_count": 75,
     "reviewed_at": "2026-12-03"
   }
 }
