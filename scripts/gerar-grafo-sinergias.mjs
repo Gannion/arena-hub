@@ -316,7 +316,7 @@ for (const consumer of abilities) {
         (norm(pe.target) === "mixed" && /inimig|enemy|opponent/i.test(providerCooldownText));
       const providerMixedEnemyCooldown = norm(pe.target) === "mixed" &&
         /(?:inimig|enemy).{0,110}(?:habilidade|skill).{0,110}(?:cooldown|tempo de recarga).{0,45}(?:aumentad|increased)/i.test(providerCooldownText);
-      const providerIncreasesEnemyCooldown = (/cooldown_increase|cooldown.{0,35}(increase|aument)|recarga.{0,35}aument/i.test(providerCooldownText) &&
+      const providerIncreasesEnemyCooldown = (/cooldown_increase|cooldown.{0,35}(increase|aument|adicional|extra)|recarga.{0,35}aument/i.test(providerCooldownText) &&
         norm(pe.target) !== "mixed") || providerMixedEnemyCooldown;
       const providerFreezesEnemyCooldown = /cooldown_suppression|cooldown_freeze|(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,35}(paralisad|frozen|freeze)/i.test(providerCooldownText);
       const cooldownMechanicMatches =
