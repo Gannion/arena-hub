@@ -459,7 +459,7 @@ Fonte: [notícia Major Update 2.1.4](https://www.naruto-arena.site/news/major-up
 
 ### Atualização M2/M3/M4 — 03/12/2026 (validação de conflitos e recomendador)
 
-O snapshot vigente foi regenerado e contém **4.252 relações candidatas**, 229 variantes, 1.031 habilidades, 1.031 interpretações revisadas e 152 variantes consumidoras. Distribuição relevante da auditoria complementar:
+O snapshot vigente foi regenerado e contém **1.478 relações candidatas**, 229 variantes, 1.031 habilidades, 1.031 interpretações revisadas e 152 variantes consumidoras. Distribuição relevante da auditoria complementar:
 - 27 candidatos de payoff de counter/reflexão, após excluir sete provedores com alvo fixo incompatível com Chojuro (S).
 - 36 candidatos de interferência/cancelamento Delayed, 12 interações de atraso/substituição por Sage Art: White Rage e 12 interações de substituição do kit inimigo por Mind Puppet Switch (Fu S).
 - 13 preparações por cooldown inimigo: 11 para Silent Dual Sword Rampage e 2 para Lightning Rain.
@@ -479,3 +479,12 @@ Workflow oficial **#295** passou com o novo teste do Montador; os workflows **#2
 
 
 A relação de Mind Puppet Switch foi validada em CI: countera a primeira habilidade ofensiva Physical/Chakra usada contra Fu/aliado e substitui o kit do atacante por 2 turnos. O Montador a apresenta como risco temporal, não cancelamento genérico. O workflow #302 também passou com os testes de M4 e com a exibição dos riscos de atraso/substituição na análise de equipes.
+
+
+### Refinamento das famílias amplas — 03/12/2026
+
+O grafo foi reduzido para **1.478 candidatos**, com 143 variantes consumidoras. A família `protection_window` foi reduzida de 1.825 para 252 ao exigir custo próprio real e cura explícita de aliado; defesa destrutível, redução de dano, invulnerabilidade, imunidade genérica e troca de vida deixaram de ser presumidas como mitigação do custo. A família `setup_payoff_stun` caiu de 1.201 para 28: dois consumidores genéricos (Finishing Raikiri e Sword of Paper) cruzados com 14 provedores de stun completo do personagem. Stun apenas de habilidades foi excluído.
+
+As sequências Tayuya — Demonic Flute Illusion → Doki Ghosts e Izumo/Kotetsu (S) — Starch Syrup Capturing Field → Mace Crush são mantidas como combos internos, não como sinergias externas, e verificadas por teste automatizado.
+
+Workflow oficial **#321** passou com as regressões de stun, custo próprio, Montador e combos internos. A próxima auditoria de M2 deve priorizar a família de amplificação de dano (286 candidatos), cooldown aliado (350) e preparação por marca (154), verificando classe, alvo, duração, custo e ordem antes de ampliar as regras confirmadas.
