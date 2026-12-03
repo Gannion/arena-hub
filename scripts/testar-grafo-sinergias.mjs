@@ -82,12 +82,13 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "coo
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "immunity_support")) {
-  const provider = abilityById.get(candidate.provider_ability_id);
-  const effect = [...(interpretationById.get(provider.id)?.effects || []),
-    ...(interpretationById.get(provider.id)?.conditions || [])]
-    .find((item) => item.evidence === candidate.provider_evidence);
-  assert.ok(effect && /immunity/i.test(effect.type), "Imunidade precisa estar explícita no efeito provedor.");
+  assert.ok(/immunity/i.test(String(candidate.provider_effect_type || "")), "Imunidade precisa estar explícita no efeito provedor.");
   assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""), "Imunidade self não pode ser tratada como suporte externo.");
+  if (/affliction|aflição/i.test(candidate.consumer_evidence || "")) {
+    assert.ok(/affliction_immunity|damage_immunity/i.test(String(candidate.provider_effect_type || "")) &&
+      /affliction|aflição/i.test(String(candidate.provider_evidence || "")),
+      "Dano Affliction exige imunidade explícita a dano Affliction, não imunidade genérica a efeitos nocivos.");
+  }
 }
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "counter_reflection_payoff")) {
@@ -125,12 +126,22 @@ assert.equal(graph.candidates.some((item) =>
   "Bloqueio de redução de dano/invulnerabilidade não é supressão de habilidades inimigas.");
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "cleanse_support")) {
-  const provider = abilityById.get(candidate.provider_ability_id);
-  const effect = [...(interpretationById.get(provider.id)?.effects || []),
-    ...(interpretationById.get(provider.id)?.conditions || [])]
-    .find((item) => item.evidence === candidate.provider_evidence);
-  assert.ok(effect && /remov|cleanse/i.test(effect.type + " " + effect.evidence));
+  assert.ok(/remov|cleanse/i.test(String(candidate.provider_effect_type || "") + " " + candidate.provider_evidence));
   assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""));
+  assert.ok(!/damage|dano|cost|custo/i.test(String(candidate.consumer_effect_type || "")),
+    "Limpeza de efeitos não remove dano já recebido nem custos próprios.");
+  assert.ok(/affliction|aflição|stun|atordo|harmful|negative/i.test(candidate.consumer_evidence || ""),
+    "Limpeza exige evidência do efeito negativo específico.");
 }
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "cleanse_support" &&
+  item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
+  item.provider_ability_id === "shizune--healing-resuscitation-regeneration-3"), false,
+  "Remover habilidades Affliction não remove dano Affliction próprio já recebido.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "immunity_support" &&
+  item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
+  item.provider_ability_id === "baki--flak-jacket-3"), false,
+  "Imunidade a efeitos nocivos que exclui dano não protege contra dano Affliction.");
 
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
