@@ -50,7 +50,7 @@ As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O m
 
 
 ### Sinergias semânticas
-O modelo cobre famílias gerais de interação: preparação/aproveitamento, suporte de recurso, suporte reativo, proteção, controle/contrajogo e sequências internas de kit. As duas regras curadas iniciais são exemplos, não limites do sistema. O motor também identifica relações candidatas em outras variantes quando há sinais estruturais suficientes, sempre rotulando-as como não revisadas. Geração para aliado, redução de custo e remoção/roubo de chakra inimigo permanecem conceitos distintos. Evidências e limitações são exibidas; não há previsão de vitória.
+O modelo cobre famílias gerais de interação: preparação/aproveitamento, suporte de recurso, suporte reativo, proteção, controle/contrajogo e sequências internas de kit. As três regras curadas iniciais são exemplos, não limites do sistema. O motor também identifica relações candidatas em outras variantes quando há sinais estruturais suficientes, sempre rotulando-as como não revisadas. Geração para aliado, redução de custo e remoção/roubo de chakra inimigo permanecem conceitos distintos. Evidências e limitações são exibidas; não há previsão de vitória.
 
 
 ### Leitura tática das habilidades
