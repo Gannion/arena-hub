@@ -511,6 +511,22 @@ for (const [consumerId, effectType] of delayedSkillConsumers) {
        "A paralisia de 1 turno de White Rage pode impedir o inimigo de iniciar a habilidade durante a janela."]);
   }
 }
+// Mind Puppet Switch substitui o kit do atacante counterado; modelar a janela reativa sem presumir cancelamento.
+const mindPuppetSwitchId = "yamanaka-fu-s--mind-puppet-switch-3";
+const mindPuppetSwitch = abilityById.get(mindPuppetSwitchId);
+const mindPuppetSwitchEffect = reviewed(mindPuppetSwitchId).find((effect) =>
+  effect.type === "ability_replacement" && effect.target === "attacking_enemy");
+for (const [consumerId, effectType] of delayedSkillConsumers) {
+  const consumer = abilityById.get(consumerId);
+  const consumerEffect = reviewed(consumerId).find((effect) => effect.type === effectType);
+  if (consumer && mindPuppetSwitch && consumerEffect && mindPuppetSwitchEffect) {
+    add(consumer, mindPuppetSwitch, "enemy_ability_replacement_timing_interaction", consumerEffect, mindPuppetSwitchEffect,
+      "A consumidora reage ao uso de nova habilidade ofensiva; Mind Puppet Switch countera a primeira habilidade Física/Chakra contra Fu ou aliado e substitui todas as habilidades do atacante por 2 turnos, alterando a sequência reativa.",
+      ["A substituição só ocorre após o counter da primeira habilidade ofensiva Física ou de Chakra usada contra Fu/aliado dentro da janela de 1 turno.",
+       "Validar se o gatilho reativo registra o uso da habilidade counterada ou a resolução da habilidade substituta.",
+       "A habilidade substituta pode não atender aos requisitos de classe de consumidores específicos, como Physical-only; não tratar como cancelamento genérico."]);
+  }
+}
 
 const byConsumer = {};
 for (const item of candidates) {
