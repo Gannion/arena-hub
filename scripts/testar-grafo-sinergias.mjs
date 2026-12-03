@@ -314,6 +314,29 @@ assert.ok(namedTerminationInterference.every((item) =>
   item.caveats.some((caveat) => /Wild Lion Mane/i.test(caveat)) &&
   item.caveats.some((caveat) => /Action e Control/i.test(caveat))),
   "A terminação nomeada deve preservar marca, classes Action/Control e ressalva de ordem de resolução.");
+const kushinaFollowupLockouts = graph.candidates.filter((item) =>
+  item.relation === "enemy_followup_lockout_conflict" &&
+  item.provider_ability_id === "uzumaki-kushina--adamantine-sealing-chains-3");
+assert.equal(kushinaFollowupLockouts.length, 4,
+  "A invulnerabilidade de 2 turnos de Kushina deve bloquear condicionalmente os quatro follow-ups revisados.");
+assert.ok(kushinaFollowupLockouts.every((item) =>
+  item.provider_effect_type === "invulnerability" &&
+  item.caveats.some((caveat) => /invulnerabilidade subsequente/i.test(caveat))),
+  "O conflito de Kushina deve considerar a invulnerabilidade posterior à remoção de defesas.");
+const dustFollowups = graph.candidates.filter((item) =>
+  item.relation === "enemy_ability_removal_followup" &&
+  item.provider_ability_id === "tsuchikage-s--dust-implode-5");
+assert.equal(dustFollowups.length, 2,
+  "Dust Implode deve ser cruzada como follow-up de dano persistente com High Speed Taijutsu e Toad Oil Flame Bullet.");
+assert.ok(dustFollowups.every((item) => item.caveats.some((caveat) => /Detachment of Primitive World/i.test(caveat))));
+const dustTriggerConflicts = graph.candidates.filter((item) =>
+  item.relation === "enemy_ability_removal_trigger_conflict" &&
+  item.provider_ability_id === "tsuchikage-s--dust-implode-5");
+assert.equal(dustTriggerConflicts.length, 2,
+  "A remoção de habilidades de Dust Implode deve ser marcada como conflito para Gai Nunchaku Style e Universal Pull, que dependem de nova habilidade inimiga.");
+assert.ok(dustTriggerConflicts.every((item) =>
+  ["maito-gai-s--gai-nunchaku-style-1", "deva-path-pein-s--universal-pull-3"].includes(item.consumer_ability_id)));
+
 assert.equal(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
   item.consumer_ability_id === "kimimaro--dance-of-the-camellia-1"), false,
