@@ -20,6 +20,24 @@
       "retrieved_at": "2026-12-03T09:46:00-03:00",
       "game_version": null,
       "notes": "Snapshot público do catálogo de seleção. 228 personagens/variantes e 1.031 habilidades associadas. Nomes e descrições preservados; habilidades importadas com classes e custo de energia disponíveis no catálogo. Não contém a totalidade dos dados de missões."
+    },
+    {
+      "id": "user-confirmed-official-pool-2026-12-03",
+      "source_name": "Validação do usuário — presença na pool oficial",
+      "url": "https://www.naruto-arena.site/",
+      "source_type": "user_report",
+      "retrieved_at": "2026-12-03T09:46:00-03:00",
+      "game_version": null,
+      "notes": "O usuário confirmou que Roshi está disponível na pool oficial. A entrada não apareceu no snapshot público do endpoint de seleção coletado em 03/12/2026; manter com evidência reportada até investigar a divergência."
+    },
+    {
+      "id": "official-missions-bundle-2026-12-03",
+      "source_name": "Naruto Arena Classic — dados públicos de missões",
+      "url": "https://www.naruto-arena.site/_next/static/chunks/6876-d5078ed822418b60.js",
+      "source_type": "official",
+      "retrieved_at": "2026-12-03T09:46:00-03:00",
+      "game_version": null,
+      "notes": "Dados extraídos do bundle público da aplicação oficial. Inclui missões, objetivos, personagens desbloqueados, pré-requisitos e grupos. Snapshot em data/importacao-oficial/missoes-extraidas.json."
     }
   ]
 }
