@@ -353,6 +353,14 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "imm
 const immunitySupportCandidates = graph.candidates.filter((item) => item.relation === "immunity_support");
 assert.equal(immunitySupportCandidates.length, 20,
   "A família de imunidade deve manter somente os 20 pares de custos Affliction com destinatário aliado compatível.");
+const hachibiHealingEffect = interpretationById.get("shinobi-alliance-bee-s--hachibi-chakra-cloak-3").effects
+  .find((effect) => effect.type === "self_healing_over_time");
+assert.equal(hachibiHealingEffect.target, "self",
+  "A cura de Hachibi Chakra Cloak é exclusiva de Bee.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "protection_window" &&
+  item.provider_ability_id === "shinobi-alliance-bee-s--hachibi-chakra-cloak-3"), false,
+  "Cura própria de Hachibi Chakra Cloak não pode ser usada como cura de um aliado consumidor.");
 const karinChakraTransferCandidates = immunitySupportCandidates.filter((item) =>
   item.consumer_ability_id === "karin-s--chakra-transfer-3");
 assert.equal(karinChakraTransferCandidates.length, 2,
