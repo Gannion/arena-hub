@@ -1625,13 +1625,19 @@
       "effects": [
         {
           "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "'Flying Thunder God'<SkillName> não afeta marcas aplicadas por essa habilidade. Por 2 turnos, Minato <Effects>ganha 1 chakra aleatório<Effects>. Esta habilidade <Classes>ignora invulnerabilidade<Classes>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "target": "self",
+          "amount": 1,
+          "resource": "random_chakra",
+          "duration": "2 turnos",
+          "trigger": "ganho de chakra por turno enquanto o efeito estiver ativo",
+          "evidence": "Por 2 turnos, Minato ganha 1 chakra aleatório.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Interpretação revisada contra a descrição oficial literal."
     },
     {
       "ability_id": "namikaze-minato--seal-sensing-4",
@@ -8940,9 +8946,10 @@
       "chiyo-s--one-s-own-life-reincarnation-5",
       "zetsu-s--spore-technique-1",
       "sai-s--adaptive-painting-3",
-      "yahiko-s--final-command-3"
+      "yahiko-s--final-command-3",
+      "namikaze-minato--space-time-kunai-scatter-3"
     ],
-    "reviewed_count": 8,
+    "reviewed_count": 9,
     "reviewed_at": "2026-12-03"
   }
 }
