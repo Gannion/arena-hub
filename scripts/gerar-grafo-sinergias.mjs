@@ -320,10 +320,11 @@ for (const consumer of abilities) {
            "A supressão pode impedir o gatilho da consumidora; validar a ordem de resolução e o efeito exato.",
            "Os provedores Delayed identificados só interferem em habilidades atrasadas; não extrapolar para Action ou Instant."]);
       }
+      const providerNamedTerminationText = norm([pe.evidence, pe.trigger, pe.scope, ...(pe.limitations || [])].join(" "));
       const providerNamedSkillTermination = /effect_termination/.test(providerTypeForInterference) &&
-        norm(pe.target) === "markedenemies" &&
-        /action.{0,30}control|control.{0,30}action/i.test(providerText) &&
-        /wild lion mane/i.test(providerText);
+        /marked.?enemies|enemy/.test(norm(pe.target)) &&
+        /action.{0,30}control|control.{0,30}action/i.test(providerNamedTerminationText) &&
+        /wild lion mane/i.test(providerNamedTerminationText);
       if (consumerReactive && providerNamedSkillTermination) {
         add(consumer, provider, "enemy_named_skill_termination_interference", { evidence: consumer.description_raw }, pe,
           "A consumidora reage ao uso de nova habilidade ofensiva; a provedora pode encerrar habilidades Action/Control do mesmo inimigo quando ele está marcado por Wild Lion Mane.",
