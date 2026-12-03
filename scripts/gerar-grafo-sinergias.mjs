@@ -292,7 +292,9 @@ for (const consumer of abilities) {
           return isExplicitEnemy(effect) &&
             /stun|atordo/i.test(norm(effect.type + " " + plainText)) &&
             /(?:será|é|ficará) atordoado|will be stunned/i.test(plainText) &&
-            !/habilidades physical e chakra|habilidades defensivas|physical and chakra abilities|defensive abilities/i.test(plainText);
+            !/habilidades physical e chakra|habilidades defensivas|physical and chakra abilities|defensive abilities/i.test(plainText) &&
+            // O atordoamento só conflita se ocorrer dentro da janela reativa; stun no turno seguinte não bloqueia o gatilho atual.
+            !/(?:no|durante o) turno seguinte.{0,120}(?:atordoado|stunned)|(?:next turn|following turn).{0,120}stunned/i.test(plainText);
         });
       const defenseWindowEligible = defenseDamageNeed.length > 0 && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
         !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock &&
