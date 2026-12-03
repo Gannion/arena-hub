@@ -883,7 +883,7 @@ function pairAnalysisMarkup(profiles) {
     }
   }
   return '<section class="analysis-evidence"><strong>Análise dos pares</strong><p class="meta">Cada dupla é avaliada separadamente antes da leitura do trio. Menções nominais são pistas para conferir, não prova automática de sinergia. A ausência de uma relação detectada não prova incompatibilidade.</p>' +
-    pairs.map((pair) => '<div class="pair-analysis"><b>' + escapeHtml(pair.names.join(" + ")) + '</b><p class="meta">Regras revisadas aplicáveis: ' +
+    pairs.map((pair) => '<div class="pair-analysis"><b>' + escapeHtml(pair.names.join(" + ")) + '</b><p class="meta">Regras revisadas: ' + pair.reviewedRuleCount + ' · Provedores revisados: ' +
       pair.reviewedCount + ' · Relações candidatas: ' + pair.candidates.length + ' · Funções cobertas: ' +
       (pair.roles.length ? pair.roles.map((role) => escapeHtml(role.label)).join(", ") : "nenhuma identificada") + '</p>' +
       (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
