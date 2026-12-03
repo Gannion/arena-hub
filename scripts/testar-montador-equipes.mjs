@@ -33,7 +33,7 @@ vm.runInNewContext(`${internalComboFunction}\nglobalThis.testCombos = {
   izumo: explicitInternalCombos("izumo-and-kotetsu-s").map((item) => [item.from.id, item.to.id])
 };`, comboSandbox);
 assert.ok(comboSandbox.testCombos.tayuya.some(([from, to]) =>
-  from === "tayuya--demonic-flute-illusion-1" && to === "tayuya--doki-ghosts-2"),
+  from === "tayuya--demonic-flute-illusion-3" && to === "tayuya--doki-ghosts-2"),
   "Doki Ghosts deve ser reconhecida como sequência interna após Demonic Flute Illusion.");
 assert.ok(comboSandbox.testCombos.izumo.some(([from, to]) =>
   from === "izumo-and-kotetsu-s--starch-syrup-capturing-field-2" && to === "izumo-and-kotetsu-s--mace-crush-1"),
