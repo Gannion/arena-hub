@@ -335,3 +335,8 @@ Foram concluídos os kits de Edo Tensei Jinpachi (S), Edo Tensei Kinkaku (S) e E
 ### Lote de revisão — 03/12/2026 (continuação 10)
 
 Foram concluídos os kits de White Zetsu (S), Yahiko (S) e Yakushi Kabuto. A revisão cobriu geração/consumo de stacks e defesas por limiar, marcação e amplificação de dano de White Zetsu; reflexão condicional e proteção de aliados no kit de Yahiko; e pressão melee, aumento de custos, controle invisível e cura decrescente no kit de Kabuto. A cobertura chegou a 977/1.031 habilidades (94,76%), distribuídas por 217/229 variantes, com 215 variantes completas. A camada contém 1.696 efeitos/condições, dos quais 1.679 revisados manualmente e 17 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 11)
+
+Foram concluídos os kits de Yakushi Kabuto (S), Yamanaka Ino, Yamanaka Ino (S), Yamanaka Inoichi (S) e Yamashiro Aoba (S). A revisão cobriu efeitos de alvo alternativo, cura e remoção de Affliction, sobrevivência condicional, controle com substituição de habilidade, armadilhas invisíveis, interrupção de habilidades atrasadas, cura condicional, conversão ofensiva em cura e punição de respostas defensivas. O catálogo registra 996/1.031 habilidades revisadas (96,61%). Todas as 220 variantes que possuem habilidades estão completas; nove entradas não possuem habilidades associadas. A camada contém 1.711 efeitos/condições, dos quais 1.698 revisados manualmente e 13 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
