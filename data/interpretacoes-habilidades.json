@@ -2564,14 +2564,19 @@
       "ability_name": "Five Elements Seal",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "rante esse tempo, esse inimigo irá causar 10 a menos de dano não-affliction e suas habilidades ofensivas irão custar 1 chakra aleatório adicional.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "affliction_damage_over_time_damage_reduction_and_offensive_cost_increase",
+          "target": "as specified in official description",
+          "evidence": "Shiore sela um inimigo, causando 10 de dano affliction a ele por 3 turnos. Durante esse tempo, esse inimigo irá causar 10 a menos de dano não-affliction e suas habilidades ofensivas irão custar 1 chakra aleatório adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 10 de dano affliction ao inimigo por 3 turnos. Durante a marca, o alvo causa 10 menos dano não-affliction e suas habilidades ofensivas custam +1 chakra aleatório. Combina dano recorrente, redução ofensiva e aumento de custo."
     },
     {
       "ability_id": "shiore-orochimaru--giant-snake-bind-2",
@@ -2579,16 +2584,19 @@
       "ability_name": "Giant Snake Bind",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "igante e prende um inimigo, causando 20 de dano a ele por 2 turnos. No primeiro turno, esse inimigo será atordoado por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 2 turno",
-          "target_classes": null,
-          "conditional": true
+          "type": "damage_over_time_and_first_turn_stun",
+          "target": "as specified in official description",
+          "evidence": "Shiore invoca uma cobra gigante e prende um inimigo, causando 20 de dano a ele por 2 turnos. No primeiro turno, esse inimigo será atordoado por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano por 2 turnos e atordoa o alvo por 1 turno no primeiro turno. Controle inicial seguido de dano recorrente."
     },
     {
       "ability_id": "shiore-orochimaru--curse-seal-3",
@@ -2596,20 +2604,39 @@
       "ability_name": "Curse Seal",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "ativo, esse inimigo não poderá se tornar invulnerável*. Durante esse tempo, se esse inimigo for morto, Shiore ganha 1 chakra aleatório*.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "life_steal_over_time_invulnerability_lock_and_kill_triggered_chakra_gain",
+          "target": "as specified in official description",
+          "evidence": "Shiore coloca um selo amaldiçoado em um inimigo, roubando 5 de vida dele por 3 turnos. Enquanto ativo, esse inimigo não poderá se tornar invulnerável*. Durante esse tempo, se esse inimigo for morto, Shiore ganha 1 chakra aleatório*.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 5 de vida do inimigo por 3 turnos e impede que ele fique invulnerável enquanto o efeito estiver ativo. Se o alvo morrer durante esse período, Shiore ganha 1 chakra aleatório. É uma marca de drenagem que também prepara recompensa por execução."
     },
     {
       "ability_id": "shiore-orochimaru--snake-body-replacement-4",
       "character_variant_id": "shiore-orochimaru",
       "ability_name": "Snake Body Replacement",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Shiore Orochimaru <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Shiore Orochimaru por 1 turno."
     },
     {
       "ability_id": "jiroubou--nirvana-fist-style-1",
@@ -20494,13 +20521,41 @@
       "ability_id": "shinobi-alliance-tsunade-s--heavenly-spear-kick-1",
       "character_variant_id": "shinobi-alliance-tsunade-s",
       "ability_name": "Heavenly Spear Kick",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction_piercing_damage_physical_damage_reduction_and_strengthened_bonus",
+          "target": "as specified in official description",
+          "evidence": "Tsunade acerta um inimigo com um chute, <Defense>destruindo toda sua defesa destrutível<Defense> e <Damage>causando 20 de dano perfurante<Damage>. Por 1 turno, as habilidades <Classes>physical<Classes> desse inimigo <Effects>causarão 15 a menos dano de dano não-affliction<Effects>. Quando estiver <Improvements>fortalecida<Improvements>, esta habilidade <Damage>causará 40 de dano perfurante<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói toda a defesa destrutível do alvo, causa 20 de dano perfurante e reduz em 15 o dano não-affliction causado por habilidades Physical do alvo por 1 turno. Quando fortalecida, causa 40 de dano perfurante. O fortalecimento modifica o dano, mantendo os outros efeitos descritos."
     },
     {
       "ability_id": "shinobi-alliance-tsunade-s--enhanced-healing-palm-2",
       "character_variant_id": "shinobi-alliance-tsunade-s",
       "ability_name": "Enhanced Healing Palm",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_healing_over_time_and_strengthened_heal_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Tsunade canaliza chakra em um aliado, curando-o em 30 de vida. Além disso, esse personagem curará mais 10 de vida por 2 turnos. Se estiver fortalecida, esta habilidade curará 40 de vida e o efeito secundário durará 1 turno adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura um aliado em 30 e concede mais 10 de cura por turno durante 2 turnos. Quando fortalecida, cura 40 imediatamente e o efeito secundário dura +1 turno. A habilidade converte o estado fortalecido em maior cura imediata e maior duração da cura recorrente."
     },
     {
       "ability_id": "shinobi-alliance-tsunade-s--tsunade-strength-of-a-hundred-seal-3",
@@ -20508,20 +20563,39 @@
       "ability_name": "Tsunade: Strength of a Hundred Seal",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "ela será fortalecida. Se esta habilidade for usada enquanto estiver fortalecida, Tsunade curará 50 de vida e receberá 2 chakras aleatórios.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "conditional_healing_next_skill_upgrade_and_strengthened_reactivation",
+          "target": "as specified in official description",
+          "evidence": "Tsunade libera o poder do seu selo. Se ela estiver com 75 de vida ou menos, curará instantaneamente 15 de vida. Na próxima vez que usar uma habilidade, ela será fortalecida. Se esta habilidade for usada enquanto estiver fortalecida, Tsunade curará 50 de vida e receberá 2 chakras aleatórios.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Se Tsunade estiver com 75 de vida ou menos, cura 15 imediatamente. A próxima habilidade usada por ela fica fortalecida. Se usada enquanto já fortalecida, cura 50 e concede 2 chakras aleatórios. Tsunade Protection não é afetada pelo fortalecimento, conforme exclusão explícita em sua descrição."
     },
     {
       "ability_id": "shinobi-alliance-tsunade-s--tsunade-protection-4",
       "character_variant_id": "shinobi-alliance-tsunade-s",
       "ability_name": "Tsunade Protection",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability_excluded_from_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Tsunade (S) <Defense>invulnerável<Defense> por 1 turno. Essa habilidade não é afetada por <SkillName>'Tsunade: Strength of a Hundred Seal'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Tsunade (S) por 1 turno. A habilidade não recebe efeitos de fortalecimento de Tsunade: Strength of a Hundred Seal."
     },
     {
       "ability_id": "shinobi-alliance-mei-s--water-dragon-bomb-1",
@@ -24830,14 +24904,19 @@
       "ability_name": "Demonic Chakra Chains",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "Liberando as correntes de chakra da estátua demoníaca, Tobi <Damage>rouba 15 de vida<Damage> de um inimigo. Por 1 turno, se <Effects>esse inim",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "life_steal_conditional_chakra_storage_and_next_turn_area_chain_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Liberando as correntes de chakra da estátua demoníaca, Tobi <Damage>rouba 15 de vida<Damage> de um inimigo. Por 1 turno, se <Effects>esse inimigo usar uma nova habilidade<Effects>, 1 chakra bloodline será guardado em <SkillName>'Demonic Statue of the Outer Path'<SkillName>. No próximo turno, se Tobi usar <SkillName>'Demonic Statue of the Outer Path'<SkillName>, <SkillName>'Demonic Chakra Chains'<SkillName> também será <Effects>aplicada em todos os inimigos<Effects> e Tobi se tornará <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 15 de vida de um inimigo. Por 1 turno, se ele usar nova habilidade, 1 chakra Bloodline é armazenado em Demonic Statue of the Outer Path. No turno seguinte, se Tobi usar a estátua, Demonic Chakra Chains também é aplicada a todos os inimigos e Tobi fica invulnerável por 1 turno. A sequência depende do gatilho de ação do alvo e da ativação subsequente da estátua."
     },
     {
       "ability_id": "shinobi-war-tobi-s--demonic-statue-of-the-outer-path-2",
@@ -24845,26 +24924,59 @@
       "ability_name": "Demonic Statue of the Outer Path",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
+          "type": "stored_chakra_consumption_conditional_area_damage_and_chain_combo",
+          "target": "as specified in official description",
           "evidence": "Tobi invoca a estátua demoníaca, liberando seu poder destrutivo. Tobi <Effects>ganha todo o chakra guardado nessa habilidade<Effects>, consumindo o chakra guardado. Se possível, todos os inimigos recebem <Damage>25 de dano<Damage>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Tobi recebe todo o chakra armazenado nessa habilidade, consumindo-o. Se possível, causa 25 de dano a todos os inimigos. O recurso armazenado por Demonic Chakra Chains é convertido em chakra para Tobi; a ativação pode ainda espalhar Chains a todos os inimigos e conceder invulnerabilidade se ocorrer na janela indicada."
     },
     {
       "ability_id": "shinobi-war-tobi-s--six-paths-connection-3",
       "character_variant_id": "shinobi-war-tobi-s",
       "ability_name": "Six Paths Connection",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_permanent_damage_bonus_and_linked_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Tobi concede a um aliado o Sharingan e o Rinnegan, conectando-os através de seus poderes visuais. O Sharingan permanentemente <Improvements>aumenta o dano não-aflitivo desse aliado em 5<Improvements>. O Rinnegan conecta o aliado a Tobi, fazendo com que sempre que um deles <Effects>use uma habilidade<Defense> <Defense>de invulnerabilidade<Effects>, o outro também ficará <Defense>invulnerável<Defense> por 1 turno. Essa habilidade acaba se Tobi morre e só pode ser usada uma vez.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede Sharingan e Rinnegan a um aliado. Sharingan aumenta permanentemente em 5 o dano não-affliction do aliado. Rinnegan vincula o aliado a Tobi: quando um deles usa habilidade de invulnerabilidade, o outro também fica invulnerável por 1 turno. Termina se Tobi morrer e só pode ser usada uma vez. É uma sinergia direta entre as habilidades de invulnerabilidade dos dois personagens."
     },
     {
       "ability_id": "shinobi-war-tobi-s--kamui-intangibility-4",
       "character_variant_id": "shinobi-war-tobi-s",
       "ability_name": "Kamui: Intangibility",
-      "effects": []
+      "effects": [
+        {
+          "type": "alternate_turn_total_damage_negation",
+          "target": "as specified in official description",
+          "evidence": "Tobi usa Kamui para levar seu corpo à outra dimensão, evitando futuros ataques. Turno sim turno não, Tobi <Defense>ignora todo o dano causado a ele<Defense> por 1 turno. Essa habilidade <Effects>não pode ser usada enquanto ativa<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Em turnos alternados, Tobi ignora todo o dano recebido por 1 turno. Não pode ser usada enquanto estiver ativa. É uma proteção periódica de negação de dano, não uma habilidade que possa ser ativada em qualquer turno consecutivo."
     },
     {
       "ability_id": "young-kushina--red-hot-habanero-1",
@@ -26025,9 +26137,21 @@
       "shinobi-alliance-tenten-s--bashousen-coil-of-fire-1",
       "shinobi-alliance-tenten-s--bashousen-coil-of-wind-2",
       "shinobi-alliance-tenten-s--bashousen-strike-3",
-      "shinobi-alliance-tenten-s--reflective-paper-bombs-4"
+      "shinobi-alliance-tenten-s--reflective-paper-bombs-4",
+      "shinobi-alliance-tsunade-s--heavenly-spear-kick-1",
+      "shinobi-alliance-tsunade-s--enhanced-healing-palm-2",
+      "shinobi-alliance-tsunade-s--tsunade-strength-of-a-hundred-seal-3",
+      "shinobi-alliance-tsunade-s--tsunade-protection-4",
+      "shinobi-war-tobi-s--demonic-chakra-chains-1",
+      "shinobi-war-tobi-s--demonic-statue-of-the-outer-path-2",
+      "shinobi-war-tobi-s--six-paths-connection-3",
+      "shinobi-war-tobi-s--kamui-intangibility-4",
+      "shiore-orochimaru--five-elements-seal-1",
+      "shiore-orochimaru--giant-snake-bind-2",
+      "shiore-orochimaru--curse-seal-3",
+      "shiore-orochimaru--snake-body-replacement-4"
     ],
-    "reviewed_count": 882,
+    "reviewed_count": 894,
     "reviewed_at": "2026-12-03"
   }
 }
