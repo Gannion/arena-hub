@@ -16,6 +16,9 @@ const reviewed = (abilityId) => {
 const norm = (value) => String(value || "").toLocaleLowerCase("pt-BR");
 const enemyTargets = new Set(["enemy", "enemy_abilities", "all_enemies", "all_other_enemies", "primary_enemy", "mixed", "all_targets"]);
 const allyTargets = new Set(["ally", "self_or_ally", "self_and_allies", "all_allies", "team", "marked_ally", "selected ally"]);
+const enemyOnlyTargets = new Set(["enemy", "all_enemies", "all_other_enemies", "primary_enemy"]);
+const hasDamage = (ability) => (ability.effect_type || []).some((value) => /physical|chakra|mental|melee|affliction/i.test(value)) && /<Damage>|dano|damage/i.test(ability.description_raw || "");
+const abilityClasses = (ability) => new Set((ability.effect_type || []).map((value) => norm(value)).filter((value) => !["instant", "passive", "delayed"].includes(value)));
 const isEnemy = (effect) => enemyTargets.has(norm(effect.target));
 const isAlly = (effect) => allyTargets.has(norm(effect.target));
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
@@ -80,10 +83,24 @@ for (const consumer of abilities) {
           "A consumidora depende de alvo marcado e a provedora pode aplicar marca em inimigo.",
           ["Confirmar tipo de marca, mesmo alvo, duração e se a marca pode ser consumida/substituída."]);
       }
-      if (needsDamageAmp && typeIs(pe, /damage_taken_increase|damage_vulnerability|damage_amplification|target_damage_amplification/) && isEnemy(pe)) {
-        add(consumer, provider, "damage_amplification", { evidence: consumer.description_raw }, pe,
-          "A consumidora causa dano e declara vulnerabilidade/dano recebido aumentado; a provedora aplica amplificação ao inimigo.",
-          ["Conferir classe de dano, alvo exato, gatilho e janela ativa."]);
+      if (needsDamageAmp && isEnemy(pe) && /damage_taken_increase|damage_vulnerability|damage_amplification|target_damage_amplification/.test(norm(pe.type))) {
+        const scopeText = [pe.evidence, pe.trigger, ...(pe.limitations || [])].join(' ');
+        const namedSkill = [...scopeText.matchAll(/<SkillName>(.*?)<SkillName>/gi)].map((match) => norm(match[1]).replace(/['’]/g, '').trim());
+        const classMatch = scopeText.match(/<Classes>([^<]+)<Classes>/i);
+        const classScope = classMatch ? classMatch[1].split(/,| e | ou /i).map(norm) : [];
+        const explicitlyGeneric = /todas as habilidades|qualquer habilidade|all (?:of the )?abilities|all skills/i.test(scopeText);
+        const namedMatch = namedSkill.some((name) => norm(consumer.name).replace(/['’]/g, '').trim() === name);
+        const classMatchOk = classScope.length > 0 && [...abilityClasses(consumer)].some((value) => classScope.some((scope) => scope.includes(value) || value.includes(scope)));
+        if ((namedMatch || classMatchOk || explicitlyGeneric) && hasDamage(consumer)) {
+          add(consumer, provider, 'damage_amplification', { evidence: damageNeed[0].evidence }, pe,
+            'A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.',
+            ['A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.', 'Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.']);
+        }
+      }
+      if (needsDamageAmp && isEnemy(pe) && /effect_suppression|defense_lock|invulnerability_suppression|damage_reduction_suppression/.test(norm(pe.type))) {
+        add(consumer, provider, 'defense_disruption', { evidence: damageNeed[0].evidence }, pe,
+          'A consumidora causa dano e a provedora restringe defesa ou efeitos defensivos do inimigo.',
+          ['Confirmar se a restrição cobre o tipo de defesa usado contra a habilidade consumidora.', 'Não interpretar supressão de defesa como stun ou remoção universal de efeitos.']);
       }
       if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe)) {
         add(consumer, provider, "resource_support", { evidence: costNeed[0]?.evidence || consumer.description_raw }, pe,
