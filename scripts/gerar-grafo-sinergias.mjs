@@ -20,7 +20,13 @@ const enemyOnlyTargets = new Set(["enemy", "all_enemies", "all_other_enemies", "
 const hasDamage = (ability) => (ability.effect_type || []).some((value) => /physical|chakra|mental|melee|affliction/i.test(value)) && /<Damage>|dano|damage/i.test(ability.description_raw || "");
 const abilityClasses = (ability) => new Set((ability.effect_type || []).map((value) => norm(value)).filter((value) => !["instant", "passive", "delayed"].includes(value)));
 const isEnemy = (effect) => enemyTargets.has(norm(effect.target));
-const isAlly = (effect) => allyTargets.has(norm(effect.target));
+const isAlly = (effect) => allyTargets.has(norm(effect.target)) || /ally|aliad|team|equipe|self_and_allies/i.test(norm(effect.target));
+const isExplicitEnemy = (effect) => enemyOnlyTargets.has(norm(effect.target)) ||
+  (norm(effect.target) === "mixed" && /inimig|enemy|opponent/i.test(String(effect.evidence || "")));
+const isExplicitAlly = (effect) => isAlly(effect) && !/enemy|inimig/i.test(norm(effect.target));
+const hasPiercing = (ability) => /pierc|perfurant/i.test([...(ability.effect_type || []), ability.description_raw].join(" "));
+const isSlowClass = (ability) => (ability.effect_type || []).some((value) => /^(action|delayed)$/i.test(value));
+const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ...(effect.limitations || [])].filter(Boolean).join(" ");
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
 const candidates = [];
 const seen = new Set();
@@ -58,8 +64,8 @@ for (const consumer of abilities) {
     /stun|atordo|mark|marcad/i.test([e.trigger, e.evidence, ...(e.limitations || [])].join(" ")));
   const costNeed = ce.filter((e) => typeIs(e, /cost_increase|cost_escalation|conditional_cost_increase/) &&
     /self|ability/i.test(norm(e.target)));
-  const damageNeed = ce.filter((e) => typeIs(e, /^(damage|piercing_damage|affliction_damage|reactive_damage)$/) &&
-    (e.target === "enemy" || e.target === "all_enemies" || e.target === "mixed" || e.target === "primary_enemy"));
+  const damageNeed = ce.filter((e) => typeIs(e, /^(damage|piercing_damage|affliction_damage|reactive_damage|damage_over_time)$/) &&
+    isExplicitEnemy(e));
   const selfCostNeed = ce.filter((e) => typeIs(e, /self_damage|self_affliction|life_cost|health_cost/));
   const needsStun = targetStatusNeed.some((e) => /stun|atordo/i.test([e.trigger,e.evidence].join(" "))) ||
     /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}atordoado|(?:if|when|while).{0,70}(?:enemy|target).{0,45}stunned/i.test(description);
