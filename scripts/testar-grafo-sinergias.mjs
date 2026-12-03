@@ -84,7 +84,7 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "coo
 for (const candidate of graph.candidates.filter((item) => item.relation === "immunity_support")) {
   assert.ok(/immunity/i.test(String(candidate.provider_effect_type || "")), "Imunidade precisa estar explícita no efeito provedor.");
   assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""), "Imunidade self não pode ser tratada como suporte externo.");
-  if (/affliction|aflição/i.test(candidate.consumer_evidence || "")) {
+  if (/affliction|aflição/i.test(candidate.consumer_evidence || "") && /damage|dano/i.test(candidate.consumer_evidence || "")) {
     assert.ok(/affliction_immunity|damage_immunity/i.test(String(candidate.provider_effect_type || "")) &&
       /affliction|aflição/i.test(String(candidate.provider_evidence || "")),
       "Dano Affliction exige imunidade explícita a dano Affliction, não imunidade genérica a efeitos nocivos.");
@@ -120,6 +120,11 @@ assert.equal(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
   item.consumer_ability_id === "akimichi-chouji-s--spiked-meat-tank-2"), false,
   "Habilidade que concede o próprio counter e dano ao inimigo counterado não deve ser confundida com payoff de counter externo.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "yamanaka-fu-s--tanto-slash-1" &&
+  item.provider_ability_id === "abumi-zaku--wall-of-air-2"), false,
+  "Payoff condicionado a um counter nomeado exige o provedor exato, não qualquer counter.");
 assert.equal(graph.candidates.some((item) =>
   item.relation === "enemy_skill_interference" &&
   item.provider_ability_id === "uchiha-sasuke--passive-cursed-seal-awakening-5"), false,
