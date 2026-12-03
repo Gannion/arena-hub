@@ -407,6 +407,22 @@ assert.ok(graph.candidates.some((item) =>
   item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
   item.provider_ability_id === "shizune-s--katsuyu-interception-2"),
   "O alvo attacking_enemy representa o inimigo efetivamente counterado e deve ser elegível como provedor.");
+const reflectedEnemyPayoffEffects = interpretations.flatMap((item) =>
+  [...(item.effects || []), ...(item.conditions || [])]
+    .filter((effect) => /(?:enemy|inimigo).{0,70}(?:refletido|reflected)|(?:refletido|reflected).{0,70}(?:enemy|inimigo)/i.test(
+      [effect.type, effect.target, effect.trigger, effect.evidence, ...(effect.limitations || [])].join(" "))));
+assert.equal(reflectedEnemyPayoffEffects.length, 0,
+  "O catálogo atual não contém consumidor cujo payoff dependa de inimigo refletido; reflexão não deve ser inventada como sinergia de counter.");
+const counterReflectionImmunityEffects = interpretations.flatMap((item) =>
+  [...(item.effects || []), ...(item.conditions || [])]
+    .filter((effect) => effect.type === "counter_reflect_immunity"));
+assert.equal(counterReflectionImmunityEffects.length, 17,
+  "A auditoria deve preservar os 17 efeitos revisados de imunidade a counter/reflexão.");
+assert.ok(counterReflectionImmunityEffects.every((effect) => effect.target === "self_ability"),
+  "Imunidade a counter/reflexão da própria habilidade não é provedor de counter/reflexão para aliado.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" && /reflect/i.test(String(item.provider_effect_type || "")), false,
+  "Payoff de counter de Chojuro não pode ser satisfeito por imunidade à reflexão ou imunidade a counter.");
 const chojuroCounterCandidates = graph.candidates.filter((item) =>
   item.relation === "counter_reflection_payoff" &&
   item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3");
