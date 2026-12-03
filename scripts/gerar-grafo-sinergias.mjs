@@ -398,21 +398,12 @@ for (const consumerId of [highSpeedTaijutsu, toadOilFlameBullet, gaiNunchakuStyl
 for (const consumerId of [highSpeedTaijutsu, toadOilFlameBullet]) {
   addReviewedPair(consumerId, dustImplode, "damage_over_time", "effect_removal",
     "enemy_ability_removal_followup",
-    "Dust Implode remove as habilidades do inimigo afetado por Detachment of Primitive World; pressão de dano posterior pode aproveitar a ausência de habilidades defensivas.",
+    "Dust Implode remove habilidades aliadas aplicadas ao inimigo marcado por Detachment of Primitive World; um ataque posterior pode se beneficiar se entre elas houver uma defesa ou proteção ativa.",
     ["Exige que o mesmo alvo esteja afetado por Detachment of Primitive World quando Dust Implode resolve.",
-     "A remoção de habilidades não equivale a remover efeitos já aplicados; confirmar quais defesas ativas são removidas.",
+     "O efeito remove habilidades aliadas aplicadas ao alvo; não remove as habilidades próprias do inimigo nem impede que ele use novas habilidades.",
+     "O benefício ofensivo só existe se houver uma defesa/proteção aliada removível ativa no alvo; confirmar o efeito removido.",
      "Toad Oil Flame Bullet atinge todos os inimigos; o benefício específico é apenas no alvo marcado."]);
 }
-for (const consumerId of [gaiNunchakuStyle, universalPull]) {
-  const consumerEffectType = consumerId === gaiNunchakuStyle ? "reactive_damage" : "reactive_counter";
-  addReviewedPair(consumerId, dustImplode, consumerEffectType, "effect_removal",
-    "enemy_ability_removal_trigger_conflict",
-    "Dust Implode remove todas as habilidades do alvo; isso pode impedir o uso de nova habilidade exigido pelo gatilho reativo da consumidora.",
-    ["Exige o alvo afetado por Detachment of Primitive World.",
-     "Gai Nunchaku Style precisa que o inimigo use uma nova habilidade Physical; Universal Pull precisa de uma nova habilidade ofensiva.",
-     "Conflito potencial de gatilho, não bloqueio absoluto de todo o dano da habilidade consumidora."]);
-}
-
 // Efeitos globais de Hanzo também atingem aliados: registrar conflitos com curas e defesa destrutível do próprio time.
 const contaminatedBattlefieldId = "edo-tensei-hanzo-s--passive-contaminated-battlefield-5";
 const contaminatedBattlefield = abilityById.get(contaminatedBattlefieldId);
