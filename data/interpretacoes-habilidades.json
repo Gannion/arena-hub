@@ -1487,25 +1487,81 @@
       "ability_id": "kankuro--black-secret-machine-one-shot-1",
       "character_variant_id": "kankuro",
       "ability_name": "Black Secret Machine One Shot",
-      "effects": []
+      "effects": [
+        {
+          "type": "piercing_damage_and_preparation_bonus",
+          "target": "as specified in official description",
+          "evidence": "Kankuro usa duas de suas marionetes para esfaquear um inimigo, que <Damage>recebe 30 de dano perfurante<Damage>. Durante <SkillName>'Puppet Preparation'<SkillName>, essa habilidade irá <Improvements>causar 5 de dano adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante; durante Puppet Preparation, causa +5 dano. É uma das duas habilidades ofensivas diretamente aprimoradas pela preparação."
     },
     {
       "ability_id": "kankuro--poison-bomb-2",
       "character_variant_id": "kankuro",
       "ability_name": "Poison Bomb",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_affliction_damage_and_preparation_duration_bonus",
+          "target": "as specified in official description",
+          "evidence": "Uma das marionetes de Kankuro cria uma nuvem de fumaça, <Damage>causando 10 de dano affliction<Damage> a todos os inimigo. Durante <SkillName>'Puppet Preparation'<SkillName>, essa habilidade irá <Improvements>durar 1 turno adicional<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction a todos os inimigos; durante Puppet Preparation, dura +1 turno. O aprimoramento aumenta duração, não o dano por aplicação."
     },
     {
       "ability_id": "kankuro--puppet-preparation-3",
       "character_variant_id": "kankuro",
       "ability_name": "Puppet Preparation",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_defense_and_three_turn_named_skill_upgrades",
+          "target": "as specified in official description",
+          "evidence": "Kankuro prepara suas marionetes para o combate, <Defense>ganhando 10 pontos de defesa destrutível<Defense> permanentemente. Nos próximos 3 turnos, as habilidades de Kankuro serão <Improvements>melhoradas<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 10 de defesa destrutível permanente e aprimora as habilidades de Kankuro nos próximos 3 turnos. Durante essa janela, Black Secret Machine One Shot recebe +5 dano e Poison Bomb dura +1 turno."
     },
     {
       "ability_id": "kankuro--puppet-replacement-technique-4",
       "character_variant_id": "kankuro",
       "ability_name": "Puppet Replacement Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Kankuro <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Kankuro por 1 turno."
     },
     {
       "ability_id": "temari--cutting-whirlwind-1",
@@ -11745,7 +11801,21 @@
       "ability_id": "karin-s--minds-eye-of-kagura-1",
       "character_variant_id": "karin-s",
       "ability_name": "Minds Eye of Kagura",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_or_random_chakra_cost_increase",
+          "target": "as specified in official description",
+          "evidence": "Karin prevê um inimigo. Por 1 turno, se esse inimigo <Classes>usar uma habilidade ofensiva<Classes>, ele será <Defense>counterado<Defense> e suas <Classes>habilidades ofensivas<Classes> serão <Effects>atordoadas<Effects> por 1 turno; se esse inimigo <Classes>usar uma habilidade defensiva<Classes>, o <Improvements>custo das habilidades <Improvements>dele irá <Improvements>aumentar em 1 chakra aleatório <Improvements>por 2 turnos. Esta habilidade é<Invisible> invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Prevê um inimigo por 1 turno. Se usar habilidade ofensiva, é counterado e suas habilidades ofensivas são atordoadas por 1 turno. Se usar habilidade defensiva, o custo de suas habilidades aumenta em 1 chakra aleatório por 2 turnos. A habilidade é invisível; a consequência depende da classe da ação do alvo."
     },
     {
       "ability_id": "karin-s--raging-punch-2",
@@ -11753,28 +11823,59 @@
       "ability_name": "Raging Punch",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "inimigo. Por 2 turnos, esse inimigo <Effects>não poderá usar <Effects>suas <Classes>habilidades de atordoar<Classes> (isso é um efeito de atordoamento); Não se acumula. Esta habilidade <Invisible>ignora invu",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 2 turno",
-          "target_classes": "habilidades de atordoar<Classes> (isso é um efeito de atordoamento)",
-          "conditional": true
+          "type": "damage_stun_skill_lockout_and_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Karin <Damage>causa 30 de dano<Damage> a 1 inimigo. Por 2 turnos, esse inimigo <Effects>não poderá usar <Effects>suas <Classes>habilidades de atordoar<Classes> (isso é um efeito de atordoamento); Não se acumula. Esta habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano e impede o alvo de usar habilidades de atordoamento por 2 turnos. Não acumula e ignora invulnerabilidade. A restrição é específica a habilidades que atordoam, não um stun geral."
     },
     {
       "ability_id": "karin-s--chakra-transfer-3",
       "character_variant_id": "karin-s",
       "ability_name": "Chakra Transfer",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_healing_and_chakra_transfer_with_self_affliction_cost",
+          "target": "as specified in official description",
+          "evidence": "Karin permite que um aliado a morda, transferindo seu chakra para ele. Esse aliado será <Defense>curado em 35<Defense> de vida e Karin <Damage>receberá 5 de dano affliction<Damage>*.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Um aliado morde Karin e transfere chakra para ele; o aliado é curado em 35 de vida e Karin recebe 5 de dano affliction. O texto não especifica a quantidade ou os tipos de chakra transferidos, portanto não assumir valores."
     },
     {
       "ability_id": "karin-s--precipitous-retreat-4",
       "character_variant_id": "karin-s",
       "ability_name": "Precipitous Retreat",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Karin (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Karin (S) por 1 turno."
     },
     {
       "ability_id": "juugo-s--compression-blast-1",
@@ -13455,13 +13556,41 @@
       "ability_id": "karatachi-yagura--isobu-tailed-beast-bomb-1",
       "character_variant_id": "karatachi-yagura",
       "ability_name": "Isobu: Tailed Beast Bomb",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing_damage_and_extra_heal_scaled_damage",
+          "target": "as specified in official description",
+          "evidence": "Yagura <Defense>cura<Defense> 5 de <Defense>vida<Defense> e <Damage>causa 20 de dano<Damage> a um inimigo. Esta habilidade <Improvements>causa 10 de dano adicional <Improvements> para <Defense>cada 15 de vida extra que cura<Defense>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Yagura em 5 e causa 20 de dano a um inimigo. O dano aumenta em 10 para cada 15 pontos de vida extra curados. O valor adicional depende de cura extra efetivamente aplicada; não presumir cura além da descrita em outras fontes."
     },
     {
       "ability_id": "karatachi-yagura--bloodshed-2",
       "character_variant_id": "karatachi-yagura",
       "ability_name": "Bloodshed",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_area_piercing_damage_and_conditional_cooldown_or_permanent_healing_scaling",
+          "target": "as specified in official description",
+          "evidence": "Yagura <Damage>causa 10 de dano perfurante<Damage> a todos os inimigos. Por 2 turnos, se um inimigo não usar uma <Classes>nova habilidade<Classes>, suas <Effects>habilidades terão 1 de cooldown adicional<Effects> por 1 turno; caso contrário, <SkillName>'Isobu: Tailed Beast Bomb'<SkillName> <Improvements>curará 5 de vida adicionais permanentemente<Improvements>. Esta habilidade acumula e não pode ser <Classes>counterada<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante a todos os inimigos e acumula; não pode ser counterada. Por 2 turnos, inimigos que não usarem nova habilidade recebem +1 cooldown em suas habilidades por 1 turno. Se usarem nova habilidade, Isobu: Tailed Beast Bomb passa a curar permanentemente +5 vida. A condição divide os resultados entre controle de cooldown e escalada permanente de cura."
     },
     {
       "ability_id": "karatachi-yagura--isobu-transformation-3",
@@ -13469,20 +13598,39 @@
       "ability_name": "Isobu Transformation",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "a habilidade pode ser usada para fazer com que <SkillName>'Bloodshed'<SkillName>  custe 1 chakra aleatório por 1 turno. Esta habilidade não pode ser <Classes>removida.<Classes>",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "stun_immunity_and_bloodshed_cost_reduction_passive",
+          "target": "as specified in official description",
+          "evidence": "Por 1 turno, Yagura <Defense>ignorará os efeitos de atordoamento<Defense> e <SkillName>'Bloodshed'<SkillName> <Improvements>custará 1 chakra aleatório<Improvements>. Permanentemente, toda vez que Yagura <Classes>usar uma nova habilidade<Classes>, ele <Defense>ignorará todos os efeitos de atordoamento<Defense> por 1 turno. Durante esse tempo, esta habilidade pode ser usada para fazer com que <SkillName>'Bloodshed'<SkillName>  custe 1 chakra aleatório por 1 turno. Esta habilidade não pode ser <Classes>removida.<Classes>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, Yagura ignora stun e Bloodshed custa 1 chakra aleatório. Permanentemente, sempre que Yagura usa nova habilidade, ignora todos os efeitos de stun por 1 turno. Enquanto ativa, pode ser usada novamente para fazer Bloodshed custar 1 chakra aleatório por 1 turno. Não pode ser removida."
     },
     {
       "ability_id": "karatachi-yagura--isobu-chakra-skin-4",
       "character_variant_id": "karatachi-yagura",
       "ability_name": "Isobu: Chakra Skin",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Esta habilidade torna Yagura <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Yagura por 1 turno."
     },
     {
       "ability_id": "guren-s--crystal-dragon-1",
@@ -23474,9 +23622,21 @@
       "kakuzu-s--heart-steal-3",
       "kakuzu-s--iron-skin-technique-4",
       "kakuzu-s--katon-zukokku-5",
-      "kakuzu-s--inferno-gust-6"
+      "kakuzu-s--inferno-gust-6",
+      "kankuro--black-secret-machine-one-shot-1",
+      "kankuro--poison-bomb-2",
+      "kankuro--puppet-preparation-3",
+      "kankuro--puppet-replacement-technique-4",
+      "karatachi-yagura--isobu-tailed-beast-bomb-1",
+      "karatachi-yagura--bloodshed-2",
+      "karatachi-yagura--isobu-transformation-3",
+      "karatachi-yagura--isobu-chakra-skin-4",
+      "karin-s--minds-eye-of-kagura-1",
+      "karin-s--raging-punch-2",
+      "karin-s--chakra-transfer-3",
+      "karin-s--precipitous-retreat-4"
     ],
-    "reviewed_count": 673,
+    "reviewed_count": 685,
     "reviewed_at": "2026-12-03"
   }
 }
