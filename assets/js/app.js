@@ -451,6 +451,24 @@ function generateTeamSuggestions() {
       candidates.push({ key, ids, score: scoreProfiles(chosen), profiles: chosen });
     }
   });
+  // A busca gulosa pode convergir para a mesma composição em vários pontos de partida.
+  // Se houver pelo menos quatro desbloqueados, completar o conjunto com trios distintos.
+  if (profiles.length >= 4 && candidates.length < 3) {
+    const fallbackPool = profiles.slice(0, Math.min(profiles.length, 12));
+    const candidateKeys = new Set(candidates.map((item) => item.key));
+    for (let i = 0; i < fallbackPool.length && candidates.length < 3; i += 1) {
+      for (let j = i + 1; j < fallbackPool.length && candidates.length < 3; j += 1) {
+        for (let k = j + 1; k < fallbackPool.length && candidates.length < 3; k += 1) {
+          const trio = [fallbackPool[i], fallbackPool[j], fallbackPool[k]];
+          const ids = trio.map((profile) => profile.character.id);
+          const key = [...ids].sort().join("|");
+          if (candidateKeys.has(key)) continue;
+          candidateKeys.add(key);
+          candidates.push({ key, ids, score: scoreProfiles(trio), profiles: trio });
+        }
+      }
+    }
+  }
   candidates.sort((a, b) => compareTeamScores(b.score, a.score));
   generatedSuggestions = [];
   candidates.forEach((candidate) => {
