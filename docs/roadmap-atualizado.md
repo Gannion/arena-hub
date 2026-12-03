@@ -23,7 +23,7 @@
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
 | Interpretação semântica | Inicial | 33 habilidades revisadas manualmente; demais registros permanecem candidatos |
-| Banco de sinergias | Inicial | Duas regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
+| Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
 | Simulador | Não iniciado | Depende da consolidação das regras de jogo |
