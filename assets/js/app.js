@@ -445,10 +445,12 @@ function semanticSynergyMatches(profiles) {
         const description = ability.description_raw || "";
         let compatible = false;
         if (rule.provider_match.kind === "enemy_stun") {
-          compatible = /atordoa|atordoando|atordoar|atordoado|atordoadas|atordoados|atordoará/i.test(description);
+          compatible = /\b(?:atordoa|atordoando|atordoar|atordoado|atordoadas|atordoados|atordoará)\b/i.test(description);
         } else if (rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction") {
-          const grantsToAlly = /aliad[\s\S]{0,180}(?:ganha|ganhar|ganhando|recebe|receberá|concede|concedendo)[\s\S]{0,80}chakra|(?:ganha|ganhar|ganhando|recebe|receberá|concede|concedendo)[\s\S]{0,100}chakra[\s\S]{0,100}aliad/i.test(description);
-          const reducesAllyCost = /aliad[\s\S]{0,180}(?:custo|custar|custarão|custará)[\s\S]{0,100}(?:menos|reduz|diminu)/i.test(description);
+          const grantsToAlly = /(?:o aliado escolhido|esse aliado|qualquer aliado|um aliado)[\s\S]{0,220}(?:ganha|ganhará|ganhar|recebe|receberá)[\s\S]{0,60}chakra/i.test(description) ||
+            /aliado ou inimigo[\s\S]{0,120}concedendo[\s\S]{0,40}chakra[\s\S]{0,40}ao alvo/i.test(description) ||
+            /qualquer aliado que tiver seu chakra removido\/roubado ganhará[\s\S]{0,40}chakra/i.test(description);
+          const reducesAllyCost = /aliad[\s\S]{0,180}(?:usar|usarem|for usada|receber)[\s\S]{0,160}(?:custo|custar|custarão|custará)[\s\S]{0,100}(?:menos|reduz|diminu)/i.test(description);
           compatible = grantsToAlly || reducesAllyCost;
         }
         if (compatible) providerHits.push({
