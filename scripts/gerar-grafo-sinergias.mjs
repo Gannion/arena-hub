@@ -170,9 +170,18 @@ for (const consumer of abilities) {
           /enemy|inimig/i.test(norm(effect.target)) &&
           /defensiv|defensiv|habilidades do alvo|todas as habilidades|all defensive|all abilities/i.test(scopeText);
       });
-      if (needsDamageAmp && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
-          !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock &&
-          !consumerAlreadyDisablesDefenses) {
+      const providerPunishesAllyFollowup = /conditional_target_healing|conditional_enemy_healing_on_ally_action/i.test(norm(pe.type)) &&
+        /ally|aliad/i.test(providerText) && /heal|cura|curará|curará/i.test(providerText);
+      const defenseWindowEligible = needsDamageAmp && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
+        !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock &&
+        !consumerAlreadyDisablesDefenses;
+      if (defenseWindowEligible && providerPunishesAllyFollowup) {
+        add(consumer, provider, "defense_window_followup_conflict", { evidence: damageNeed[0].evidence }, pe,
+          "O follow-up ofensivo no mesmo alvo ativa uma cura condicional do inimigo; a janela de bloqueio defensivo não é uma sinergia positiva automática.",
+          ["O alvo inimigo recupera vida quando o aliado usa habilidade danosa ou nova ação nele durante o efeito.",
+           "A cura pode neutralizar parte ou todo o dano do follow-up; confirmar valor, ordem e duração antes de atacar.",
+           "Classificado como conflito condicional, não como proibição absoluta de atacar."]);
+      } else if (defenseWindowEligible) {
         add(consumer, provider, "defense_window_followup", { evidence: damageNeed[0].evidence }, pe,
           "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
           ["Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
@@ -324,8 +333,8 @@ const output = {
     status: "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
     balance_version: balanceUpdate.version,
     balance_source: balanceUpdate.source,
-    reviewed_interaction_families: ["defense window", "effect removal/cleanse", "counter/reflection", "immunity", "cooldown", "skill termination/cancellation/replacement/suppression"],
-    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Um counter próprio não invalida payoff separado explicitamente condicionado a inimigo counterado/refletido; o provedor externo ainda precisa corresponder à mecânica exata exigida.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades."],
+    reviewed_interaction_families: ["defense window", "defense follow-up conflict", "effect removal/cleanse", "counter/reflection", "immunity", "cooldown", "skill termination/cancellation/replacement/suppression"],
+    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Um counter próprio não invalida payoff separado explicitamente condicionado a inimigo counterado/refletido; o provedor externo ainda precisa corresponder à mecânica exata exigida.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades.", "Provedores que curam o alvo quando um aliado faz follow-up ofensivo são conflitos condicionais, não sinergias positivas de janela defensiva."],
     review_dimensions: ["alvo", "destinatário", "classe", "recurso", "gatilho", "duração", "ordem", "custo", "limitações"]
   },
   summary: {
