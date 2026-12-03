@@ -10723,37 +10723,193 @@
       "ability_id": "uchiha-shisui-s--shisui-susanoo-1",
       "character_variant_id": "uchiha-shisui-s",
       "ability_name": "Shisui: Susanoo",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "45 de defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 45
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Tsukumo",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "durante Shisui: Susanoo"
+        },
+        {
+          "type": "stack_reset",
+          "target": "self_ability",
+          "evidence": "reiniciará",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Tsukumo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Ganha 45 de defesa destrutível. Enquanto ativo, vira Tsukumo; usar Shisui: Susanoo reinicia os stacks de Tsukumo.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-shisui-s--body-flicker-2",
       "character_variant_id": "uchiha-shisui-s",
       "ability_name": "Body Flicker",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "restante do turno",
+          "scope": "todas as outras habilidades",
+          "trigger": "nova habilidade ofensiva usada contra Shisui durante 2 turnos"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "trigger": "inimigo usar nova habilidade ofensiva contra Shisui"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, se nova habilidade ofensiva for usada contra Shisui, ele fica invulnerável a todas as outras habilidades pelo restante do turno e causa 15 de dano ao atacante.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-shisui-s--kotoamatsukami-3",
       "character_variant_id": "uchiha-shisui-s",
       "ability_name": "Kotoamatsukami",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_copy",
+          "target": "random_enemy_team_member",
+          "evidence": "aplicada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "primeira habilidade ofensiva usada pelo inimigo marcado",
+          "scope": "repete a habilidade em membro aleatório da equipe inimiga"
+        },
+        {
+          "type": "delayed_damage",
+          "target": "marked_enemy",
+          "evidence": "25 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "damage_type": "piercing",
+          "duration": "próximo turno"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 1 turno: a primeira habilidade ofensiva usada por ele também é aplicada a um membro aleatório da equipe inimiga. No próximo turno, o alvo recebe 25 de dano perfurante. Ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-shisui-s--shisui-intercept-4",
       "character_variant_id": "uchiha-shisui-s",
       "ability_name": "Shisui Intercept",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Uchiha Shisui (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "uchiha-shisui-s--tsukumo-5",
       "character_variant_id": "uchiha-shisui-s",
       "ability_name": "Tsukumo",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "15 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "all_enemies",
+          "evidence": "não-affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "scope": "dano não-affliction",
+          "duration": "base não especificada"
+        },
+        {
+          "type": "conditional_duration_bonus",
+          "target": "damage_reduction_debuff",
+          "evidence": "durar 1 turno adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "trigger": "cada turno em que Shisui: Susanoo esteve ativado"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a todos os inimigos e reduz em 5 o dano não-affliction deles. Para cada turno em que Shisui: Susanoo esteve ativo, a duração da redução aumenta em 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "utakata-s--soap-bubble-1",
       "character_variant_id": "utakata-s",
       "ability_name": "Soap Bubble",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "effect_application",
+          "target": "enemy",
+          "evidence": "Bubble Prision",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Bubble Prision"
+        },
+        {
+          "type": "conditional_cost_increase",
+          "target": "self_ability",
+          "evidence": "1 random chakra",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "trigger": "primeira nova habilidade ofensiva do alvo",
+          "duration": "até o próximo uso de Soap Bubble"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano perfurante e aplica Bubble Prison ao inimigo. Quando o alvo usar sua primeira nova habilidade ofensiva, Soap Bubble passa a custar 1 chakra aleatório até seu próximo uso.",
+      "conditions": []
     },
     {
       "ability_id": "utakata-s--drowning-bubble-jutsu-2",
@@ -10762,15 +10918,57 @@
       "effects": [
         {
           "type": "stun",
-          "target": "all_enemies",
-          "evidence": "Utakata alveja todos os inimigos afetados pelo <SkillName>'Bubble Prision'<SkillName> e <Effects>atordoa<Effects> suas habilidades <Classes>não mentais<Classes> por 1 turno. Esses inimigos também <Improve",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades <Classes>não mentais<Classes> por 1 turno",
-          "conditional": false
+          "target": "enemies_with_bubble_prison",
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades não mentais"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemies_with_bubble_prison",
+          "evidence": "5 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "affected_ability": "Bubble Prison"
+        },
+        {
+          "type": "chakra_removal",
+          "target": "enemies_with_bubble_prison",
+          "evidence": "perderão 1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "trigger": "por aplicação de Bubble Prison"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "counter_reflect_immunity",
+          "target": "self_ability",
+          "evidence": "refletida",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora a invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa por 1 turno as habilidades não mentais de todos os inimigos afetados por Bubble Prison. Eles recebem 5 de dano adicional de Bubble Prison e perdem 1 chakra aleatório por aplicação de Bubble Prison. Não pode ser counterada/refletida e ignora invulnerabilidade.",
+      "conditions": []
     },
     {
       "ability_id": "utakata-s--rokubi-transformation-3",
@@ -10778,26 +10976,84 @@
       "ability_name": "Rokubi Transformation",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "torna <Defense>invulnerável<Defense> a habilidades <classes>Physical<classes> e <classes>Chakra<classes> por 2 turnos. Esta habilidade remove todos os acúmulos de <SkillName>'Soap Bubble'<SkillName>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "conditional_healing",
+          "target": "self",
+          "evidence": "cura",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "trigger": "cada uso de Soap Bubble"
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "2 turnos",
+          "scope": "habilidades Physical e Chakra"
+        },
+        {
+          "type": "stack_removal",
+          "target": "self",
+          "evidence": "acúmulos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "affected_ability": "Soap Bubble"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Utakata em 10 de vida cada vez que Soap Bubble é usada. Depois, torna-se invulnerável a habilidades Physical e Chakra por 2 turnos e remove todos os stacks de Soap Bubble.",
+      "conditions": []
     },
     {
       "ability_id": "utakata-s--bubble-dome-4",
       "character_variant_id": "utakata-s",
       "ability_name": "Bubble Dome",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Utakata (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "utakata-s--bubble-prision-5",
       "character_variant_id": "utakata-s",
       "ability_name": "Bubble Prision",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "enemy",
+          "evidence": "5 de dano affliction irremovível",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "affliction",
+          "duration": "permanente"
+        },
+        {
+          "type": "conditional_cost_increase",
+          "target": "self_ability",
+          "evidence": "1 random chakra",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "trigger": "primeira nova habilidade ofensiva do alvo",
+          "duration": "até o próximo uso de Soap Bubble"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 5 de dano affliction irremovível permanentemente. Na primeira nova habilidade ofensiva usada pelo alvo, Soap Bubble passa a custar 1 chakra aleatório até seu próximo uso.",
+      "conditions": []
     },
     {
       "ability_id": "karatachi-yagura--isobu-tailed-beast-bomb-1",
@@ -10838,46 +11094,171 @@
       "ability_name": "Crystal Dragon",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Guren envia um enorme dragão de cristal contra um inimigo, causando 35 de dano a ele e atordoando suas habilidades por 1 turno. No próximo turno, esse inimigo irá receber 10 de dano adicional de 'C",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno",
-          "conditional": true
+          "evidence": "atordoando",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades do alvo"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "10 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "affected_ability": "Crystal Barrage",
+          "duration": "próximo turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Crystal Barrage",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "permanente"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano e atordoa habilidades do alvo por 1 turno. No próximo turno, ele recebe 10 de dano adicional de Crystal Barrage. Vira Crystal Barrage permanentemente.",
+      "conditions": []
     },
     {
       "ability_id": "guren-s--crystal-prison-2",
       "character_variant_id": "guren-s",
       "ability_name": "Crystal Prison",
-      "effects": []
+      "effects": [
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "invulnerável a habilidades defensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Crystal Break",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "próximo turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, torna o inimigo invulnerável a habilidades defensivas. No próximo turno, vira Crystal Break.",
+      "conditions": []
     },
     {
       "ability_id": "guren-s--crystal-clone-3",
       "character_variant_id": "guren-s",
       "ability_name": "Crystal Clone",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira habilidade ofensiva contra Guren"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing",
+          "trigger": "habilidade counterada"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self_ability",
+          "evidence": "termina quando ativada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "counter bem-sucedido"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 1 turno, a primeira habilidade ofensiva usada contra Guren é counterada e o atacante recebe 20 de dano perfurante. A habilidade termina quando ativada.",
+      "conditions": []
     },
     {
       "ability_id": "guren-s--crystal-formation-arrow-of-light-4",
       "character_variant_id": "guren-s",
       "ability_name": "Crystal Formation: Arrow of Light",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Guren (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "guren-s--crystal-barrage-5",
       "character_variant_id": "guren-s",
       "ability_name": "Crystal Barrage",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Crystal Dragon",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "após uso"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano a todos os inimigos e depois vira Crystal Dragon.",
+      "conditions": []
     },
     {
       "ability_id": "guren-s--crystal-break-6",
       "character_variant_id": "guren-s",
       "ability_name": "Crystal Break",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing",
+          "trigger": "alvo afetado por Crystal Prison"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante a um inimigo afetado por Crystal Prison.",
+      "conditions": []
     },
     {
       "ability_id": "deidara-s--clay-molds-1",
@@ -14911,6 +15292,22 @@
       "uchiha-madara--madara-susanoo-3",
       "uchiha-madara--emergency-susanoo-defense-4",
       "uchiha-madara--armored-susanoo-assault-5",
+      "uchiha-shisui-s--shisui-susanoo-1",
+      "uchiha-shisui-s--body-flicker-2",
+      "uchiha-shisui-s--kotoamatsukami-3",
+      "uchiha-shisui-s--shisui-intercept-4",
+      "uchiha-shisui-s--tsukumo-5",
+      "utakata-s--soap-bubble-1",
+      "utakata-s--drowning-bubble-jutsu-2",
+      "utakata-s--rokubi-transformation-3",
+      "utakata-s--bubble-dome-4",
+      "utakata-s--bubble-prision-5",
+      "guren-s--crystal-dragon-1",
+      "guren-s--crystal-prison-2",
+      "guren-s--crystal-clone-3",
+      "guren-s--crystal-formation-arrow-of-light-4",
+      "guren-s--crystal-barrage-5",
+      "guren-s--crystal-break-6",
       "itachi-body-double-s--finger-genjutsu-1",
       "kakuzu-s--raiton-gian-2",
       "yahiko-s--final-command-3",
@@ -14920,7 +15317,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 250,
+    "reviewed_count": 266,
     "reviewed_at": "2026-12-03"
   }
 }
