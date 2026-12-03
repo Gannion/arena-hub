@@ -9658,16 +9658,43 @@
       "ability_name": "Detachment of Primitive World",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "invulnerável a habilidades defensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Por 1 turno, esse inimigo ficará invulnerável a habilidades defensivas e suas habilidades ofensivas serão atordoadas. No turno seguinte, esta habilidade será substituída por 'Dust Implode'.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "Por 1 turno",
-          "target_classes": "habilidades defensivas e suas habilidades ofensivas serão atordoada",
-          "conditional": true
+          "evidence": "habilidades ofensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "scope": "habilidades ofensivas"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Dust Implode",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "turno seguinte"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano affliction. Por 1 turno, o alvo fica invulnerável a habilidades defensivas e tem habilidades ofensivas atordoadas. No turno seguinte, vira Dust Implode.",
+      "conditions": []
     },
     {
       "ability_id": "tsuchikage-s--super-weighted-boulder-technique-2",
@@ -9676,85 +9703,376 @@
       "effects": [
         {
           "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "Ohnoki toca um inimigo e o torna muito mais pesado. Por 2 turnos, o custo das habilidades ofensivas desse inimigo será aumentado em 1 chakra aleatório.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "target": "enemy_offensive_abilities",
+          "evidence": "1 chakra aleatório",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 1,
+          "resource": "random chakra",
+          "duration": "2 turnos"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, aumenta em 1 chakra aleatório o custo das habilidades ofensivas do inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "tsuchikage-s--rock-fist-3",
       "character_variant_id": "tsuchikage-s",
       "ability_name": "Rock Fist",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30
+        },
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "evidence": "15 de defesa destrutível permanente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano a um inimigo e concede a Ohnoki 15 de defesa destrutível permanente.",
+      "conditions": []
     },
     {
       "ability_id": "tsuchikage-s--effortless-flight-4",
       "character_variant_id": "tsuchikage-s",
       "ability_name": "Effortless Flight",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Tsuchikage (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "tsuchikage-s--dust-implode-5",
       "character_variant_id": "tsuchikage-s",
       "ability_name": "Dust Implode",
-      "effects": []
+      "effects": [
+        {
+          "type": "effect_removal",
+          "target": "enemy",
+          "evidence": "habilidades",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades aliadas do alvo",
+          "trigger": "alvo afetado por Detachment of Primitive World"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "40 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 40,
+          "trigger": "alvo afetado por Detachment of Primitive World"
+        },
+        {
+          "type": "ignore_counter_immunity",
+          "target": "self_ability",
+          "evidence": "não pode ser ignorada ou counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Contra um inimigo preso por Detachment of Primitive World, remove todas as habilidades aliadas desse inimigo e causa 40 de dano. Não pode ser ignorada ou counterada.",
+      "conditions": []
     },
     {
       "ability_id": "tsunade-s--shattering-fist-1",
       "character_variant_id": "tsunade-s",
       "ability_name": "Shattering Fist",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction",
+          "target": "enemy",
+          "evidence": "destrói a defesa destrutível",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage_reduction_removal",
+          "target": "enemy",
+          "evidence": "remove a redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói a defesa destrutível, remove redução de dano do inimigo e causa 25 de dano.",
+      "conditions": []
     },
     {
       "ability_id": "tsunade-s--katsuyu-s-colossal-form-2",
       "character_variant_id": "tsunade-s",
       "ability_name": "Katsuyu's Colossal Form",
-      "effects": []
+      "effects": [
+        {
+          "type": "summon",
+          "target": "ally",
+          "evidence": "80 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 80,
+          "entity": "Katsuyu"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Network Healing",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "enquanto Katsuyu estiver invocada"
+        },
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "25% de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25,
+          "unit": "percent",
+          "limitations": [
+            "A redução não é ignorada por dano perfurante."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca Katsuyu com 80 de vida. Enquanto ela estiver invocada, a habilidade vira Network Healing e Tsunade recebe 25% de redução de dano que não é ignorada por dano perfurante.",
+      "conditions": []
     },
     {
       "ability_id": "tsunade-s--medical-chakra-synchronization-3",
       "character_variant_id": "tsunade-s",
       "ability_name": "Medical Chakra Synchronization",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing",
+          "target": "self",
+          "evidence": "curando a si mesma em 35 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35
+        },
+        {
+          "type": "health_set",
+          "target": "ally",
+          "evidence": "setando a vida deste aliado no mesmo valor",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "após a cura de Tsunade",
+          "scope": "vida do aliado passa a ser igual à vida atual de Tsunade"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Primeiro cura Tsunade em 35 de vida; depois define a vida do aliado para o mesmo valor da vida atual de Tsunade.",
+      "conditions": []
     },
     {
       "ability_id": "tsunade-s--exceptional-chakra-shielding-4",
       "character_variant_id": "tsunade-s",
       "ability_name": "Exceptional Chakra Shielding",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Tsunade invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "tsunade-s--network-healing-5",
       "character_variant_id": "tsunade-s",
       "ability_name": "Network Healing",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing",
+          "target": "self_or_ally",
+          "evidence": "curando aquele personagem em 20 de vida",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "resource_consumption",
+          "target": "Katsuyu",
+          "evidence": "reduzindo a vida de Katsuyu em 20 pontos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "resource": "vida de Katsuyu"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Tsunade ou um aliado em 20 de vida e reduz a vida de Katsuyu em 20 pontos.",
+      "conditions": []
     },
     {
       "ability_id": "mifune-s--samurai-troops-1",
       "character_variant_id": "mifune-s",
       "ability_name": "Samurai Troops",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "5 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "all_enemies",
+          "evidence": "5 de dano a menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "1 turno",
+          "scope": "habilidades não-affliction"
+        },
+        {
+          "type": "team_damage_bonus",
+          "target": "self_and_allies",
+          "evidence": "5 de dano a mais",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "1 turno",
+          "scope": "habilidades Melee"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Flash",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource_cost": "Bloodline"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 5 de dano perfurante a todos os inimigos; por 1 turno, eles causam 5 a menos com habilidades não-affliction. Por 1 turno, toda a equipe de Mifune causa 5 a mais com habilidades Melee. Vira Flash com custo Bloodline.",
+      "conditions": []
     },
     {
       "ability_id": "mifune-s--iaito-2",
       "character_variant_id": "mifune-s",
       "ability_name": "Iaito",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável a habilidades Physical",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Flash",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource_cost": "Taijutsu"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante e torna Mifune invulnerável a habilidades Physical por 1 turno. Vira Flash com custo Taijutsu.",
+      "conditions": []
     },
     {
       "ability_id": "mifune-s--raiton-pierce-3",
       "character_variant_id": "mifune-s",
       "ability_name": "Raiton Pierce",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "evidence": "invulnerável a novas habilidades defensivas",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "novas habilidades defensivas"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Flash",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "resource_cost": "Genjutsu"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano perfurante e torna o alvo invulnerável a novas habilidades defensivas. Vira Flash com custo Genjutsu.",
+      "conditions": []
     },
     {
       "ability_id": "mifune-s--samurai-guard-4",
       "character_variant_id": "mifune-s",
       "ability_name": "Samurai Guard",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Mifune (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "mifune-s--flash-5",
@@ -9762,16 +10080,34 @@
       "ability_name": "Flash",
       "effects": [
         {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "30 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 30,
+          "damage_type": "piercing"
+        },
+        {
           "type": "stun",
           "target": "enemy",
-          "evidence": "Com um corte mais poderoso, Mifune causa 30 de dano perfurante a um inimigo e atordoa suas habilidades não-mental. Esta habilidade custa um chakra específico dependendo da habilidade qu",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": null,
-          "target_classes": "habilidades não-mental",
-          "conditional": false
+          "evidence": "atordoa",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "scope": "habilidades não-mentais"
+        },
+        {
+          "type": "conditional_resource_cost",
+          "target": "self_ability",
+          "evidence": "custa um chakra específico",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "depende da habilidade substituída por Flash"
         }
-      ]
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante e atordoa as habilidades não-mentais do alvo. O custo de chakra específico depende da habilidade que foi substituída por Flash.",
+      "conditions": []
     },
     {
       "ability_id": "senju-hashirama--wood-release-wood-dragon-1",
@@ -14013,6 +14349,21 @@
       "orochimaru-s--wave-of-swords-6",
       "raikage-s--lightning-release-1",
       "mizukage-s--lava-wall-1",
+      "tsuchikage-s--detachment-of-primitive-world-1",
+      "tsuchikage-s--super-weighted-boulder-technique-2",
+      "tsuchikage-s--rock-fist-3",
+      "tsuchikage-s--effortless-flight-4",
+      "tsuchikage-s--dust-implode-5",
+      "tsunade-s--shattering-fist-1",
+      "tsunade-s--katsuyu-s-colossal-form-2",
+      "tsunade-s--medical-chakra-synchronization-3",
+      "tsunade-s--exceptional-chakra-shielding-4",
+      "tsunade-s--network-healing-5",
+      "mifune-s--samurai-troops-1",
+      "mifune-s--iaito-2",
+      "mifune-s--raiton-pierce-3",
+      "mifune-s--samurai-guard-4",
+      "mifune-s--flash-5",
       "itachi-body-double-s--finger-genjutsu-1",
       "kakuzu-s--raiton-gian-2",
       "yahiko-s--final-command-3",
@@ -14022,7 +14373,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 218,
+    "reviewed_count": 233,
     "reviewed_at": "2026-12-03"
   }
 }
