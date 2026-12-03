@@ -214,7 +214,7 @@
         "per_target_effect_ends_when_enemy_uses_new_skill"
       ],
       "caveats": [
-        "O efeito terminar no alvo quando ele usa nova habilidade não significa que essa nova habilidade foi cancelada."
+        "O término do efeito em cada alvo quando ele usa uma nova habilidade não significa cancelamento da habilidade nova."
       ],
       "interpretation_notes": "O cooldown das habilidades inimigas aumenta em 2 enquanto o efeito permanece em cada alvo.",
       "source_limitations": [
