@@ -2858,7 +2858,21 @@
       "ability_id": "hatake-kakashi--raikiri-1",
       "character_variant_id": "hatake-kakashi",
       "ability_name": "Raikiri",
-      "effects": []
+      "effects": [
+        {
+          "type": "uncounterable_unreflectable_piercing_damage",
+          "target": "as specified in official description",
+          "evidence": "Um ataque tão forte que dizem cortar relâmpagos. Essa habilidade <Damage>causa 35 de dano perfurante<Damage> a um inimigo. Essa habilidade não pode ser counterada ou refletida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante e não pode ser counterada nem refletida."
     },
     {
       "ability_id": "hatake-kakashi--summoning-ninja-dogs-2",
@@ -2866,26 +2880,59 @@
       "ability_name": "Summoning: Ninja Dogs",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self_or_actor",
-          "evidence": "ses>não-Mental<Classes> dele <Effects>atordoadas<Effects> por 1 turno. Por 1 turno, esse inimigo irá <Effects>receber 5 de dano adicional<Effects> de <Classes>habilidades chakra<Classes>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "non_mental_skill_stun_and_chakra_damage_amplification",
+          "target": "as specified in official description",
+          "evidence": "Kakashi invoca cães ninjas que mordem um inimigo. Esse inimigo terá as habilidades <Classes>não-Mental<Classes> dele <Effects>atordoadas<Effects> por 1 turno. Por 1 turno, esse inimigo irá <Effects>receber 5 de dano adicional<Effects> de <Classes>habilidades chakra<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Atordoa habilidades não-Mental do alvo por 1 turno e faz com que ele receba +5 dano de habilidades chakra por 1 turno. Combina controle com amplificação de dano de uma classe específica."
     },
     {
       "ability_id": "hatake-kakashi--kakashi-sharingan-3",
       "character_variant_id": "hatake-kakashi",
       "ability_name": "Kakashi Sharingan",
-      "effects": []
+      "effects": [
+        {
+          "type": "five_turn_random_enemy_skill_copy",
+          "target": "as specified in official description",
+          "evidence": "Kakashi ativa seu sharingan copiador. Por 5 turnos, Kakashi irá todo turno <Defense>imitar um jutsu<Defense> de um <Invisible>inimigo aleatório<Invisible>, <Effects>copiando<Effects> uma <Classes>habilidade ofensiva aleatória<Classes> desse inimigo, enquanto <Improvements>altera o custo<Improvements> da <Classes>habilidade copiada<Classes> para <Improvements>chakras aleatórios<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 5 turnos, a cada turno imita um jutsu de um inimigo aleatório, copiando uma habilidade ofensiva aleatória desse inimigo e alterando seu custo para chakras aleatórios. A descrição não especifica se Kakashi pode copiar a mesma habilidade repetidamente nem as restrições de classe além de ser ofensiva."
     },
     {
       "ability_id": "hatake-kakashi--clever-hiding-4",
       "character_variant_id": "hatake-kakashi",
       "ability_name": "Clever Hiding",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Hatake Kakashi <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hatake Kakashi por 1 turno."
     },
     {
       "ability_id": "yuhi-kurenai--cherry-blossom-suffocation-1",
@@ -4752,25 +4799,81 @@
       "ability_id": "haruno-sakura-s--chakra-enhanced-punch-1",
       "character_variant_id": "haruno-sakura-s",
       "ability_name": "Chakra Enhanced Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_destruction_piercing_damage_and_finisher_stack",
+          "target": "as specified in official description",
+          "evidence": "Aprimorando seu ataque com chakra finamente controlado, Sakura <Effects>destrói<Effects> a <Defense>defesa destrutível<Defense> de um inimigo e <Damage>causa 25 de dano perfurante<Damage>. Esta habilidade será <Improvements>substituída<Improvements> por <SkillName>'Blossom's Fury_skill_id_abkbp'<SkillName>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Destrói a defesa destrutível de um inimigo, causa 25 de dano perfurante e é substituída por Blossom's Fury. Cada uso prepara +10 dano em Blossom's Fury."
     },
     {
       "ability_id": "haruno-sakura-s--trained-healing-2",
       "character_variant_id": "haruno-sakura-s",
       "ability_name": "Trained Healing",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing_offensive_skill_removal_and_finisher_stack",
+          "target": "as specified in official description",
+          "evidence": "Usando suas habilidades de cura treinadas, Sakura <Defense>cura<Defense> a sí mesma ou um aliado <Defense>por 25 de vida<Defense> e <Effects>remove<Effects> todas as <Classes>habilidades de dano ofensivas<Classes> dele.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura Sakura ou um aliado em 25 de vida e remove todas as habilidades ofensivas de dano do alvo. Cada uso também prepara +10 dano em Blossom's Fury."
     },
     {
       "ability_id": "haruno-sakura-s--blossom-s-fury-3",
       "character_variant_id": "haruno-sakura-s",
       "ability_name": "Blossom's Fury",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_piercing_finisher_and_stack_consumption",
+          "target": "as specified in official description",
+          "evidence": "Sakura libera um soco devastador, <Damage>causando 25 de perfurante<Damage> a todos os inimigos. Essa habilidade irá <Improvements>causar 10 de dano adicional <Improvements>para cada uso de <SkillName>'Chakra Enhanced Punch'<SkillName> ou <SkillName>'Trained Healing'<SkillName>, removendo todos os stacks após isso.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano perfurante a todos os inimigos e recebe +10 dano por cada uso de Chakra Enhanced Punch ou Trained Healing. Depois do ataque, remove todos os stacks. A habilidade converte ações ofensivas e de cura em um finalizador em área."
     },
     {
       "ability_id": "haruno-sakura-s--insightful-dodge-4",
       "character_variant_id": "haruno-sakura-s",
       "ability_name": "Insightful Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Haruno Sakura (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Haruno Sakura (S) por 1 turno."
     },
     {
       "ability_id": "sai-s--great-beast-painting-lions-1",
@@ -21829,31 +21932,101 @@
       "ability_id": "hanzo-of-the-salamander-s--dance-of-the-sickle-1",
       "character_variant_id": "hanzo-of-the-salamander-s",
       "ability_name": "Dance of the Sickle",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_and_linked_damage_transfer",
+          "target": "as specified in official description",
+          "evidence": "Por 2 turnos, Hanzo <Damage>causa 15 de dano affliction<Damage> a um inimigo. Durante esse tempo, ele fica <Effects>ligado a Hanzo<Effects>, e <Invisible>50% de todo o dano não-affliction que Hanzo receber<Invisible> será <Effects>transferido<Effects> ao alvo como <Damage>dano affliction<Damage>*.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, aplica 15 de dano affliction ao inimigo e vincula o alvo a Hanzo. Durante a ligação, 50% do dano não-affliction recebido por Hanzo é transferido ao alvo como dano affliction. O dano transferido é reativo e depende de Hanzo receber dano não-affliction; não confundir com divisão de dano de Ibuse."
     },
     {
       "ability_id": "hanzo-of-the-salamander-s--antidote-2",
       "character_variant_id": "hanzo-of-the-salamander-s",
       "ability_name": "Antidote",
-      "effects": []
+      "effects": [
+        {
+          "type": "healing_affliction_immunity_and_conditional_ibuse_heal",
+          "target": "as specified in official description",
+          "evidence": "Hanzo pode usar o antídoto em si mesmo ou em um aliado, <Defense>recuperando 15 de vida<Defense> e fazendo o alvo <Defense>ignorar dano affliction<Defense> por 1 turno. Durante <SkillName>'Summoning: Ibuse'<SkillName>, essa habilidade também irá <Improvements>recuperar 15 de vida de Ibuse<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Cura 15 de vida em Hanzo ou aliado e concede imunidade a dano affliction por 1 turno. Enquanto Summoning: Ibuse estiver ativo, também cura Ibuse em 15. Isso prolonga potencialmente a vida de Ibuse e posterga a ativação de Explosive Tag Wrap."
     },
     {
       "ability_id": "hanzo-of-the-salamander-s--summoning-ibuse-3",
       "character_variant_id": "hanzo-of-the-salamander-s",
       "ability_name": "Summoning: Ibuse",
-      "effects": []
+      "effects": [
+        {
+          "type": "summon_damage_split_area_affliction_and_death_triggered_finisher",
+          "target": "as specified in official description",
+          "evidence": "Hanzo invoca <SkillText>Ibuse<SkillText> com <Effects>30 de vida<Effects>. <Defense>50% de todo o dano não-affliction causado<Defense> a Hanzo será <Effects>dividido<Effects> com Ibuse. Enquanto Ibuse estiver <Invisible>vivo<Invisible>, todos os inimigos irão <Damage>receber 5 de dano affliction<Damage> a cada turno. Quando essa habilidade <Effects>terminar<Effects> ou <Invisible>Ibuse for morto<Invisible>, Hanzo irá ativar <SkillName>'Explosive Tag Wrap'<SkillName> em todos os inimigos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invoca Ibuse com 30 de vida. 50% do dano não-affliction causado a Hanzo é dividido com Ibuse. Enquanto Ibuse estiver vivo, todos os inimigos recebem 5 de dano affliction por turno. Quando a habilidade termina ou Ibuse morre, ativa Explosive Tag Wrap em todos os inimigos. Antidote pode recuperar 15 de vida de Ibuse enquanto a invocação está ativa, ajudando a manter o dano periódico e potencialmente aumentando o dano final do Wrap."
     },
     {
       "ability_id": "hanzo-of-the-salamander-s--hanzo-body-flicker-jutsu-4",
       "character_variant_id": "hanzo-of-the-salamander-s",
       "ability_name": "Hanzo Body Flicker Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Hanzo of the Salamander (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Hanzo of the Salamander (S) por 1 turno."
     },
     {
       "ability_id": "hanzo-of-the-salamander-s--explosive-tag-wrap-5",
       "character_variant_id": "hanzo-of-the-salamander-s",
       "ability_name": "Explosive Tag Wrap",
-      "effects": []
+      "effects": [
+        {
+          "type": "summon_death_triggered_area_affliction_scaling",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade é ativada quando Ibuse é morto. Todos os inimigos irão <Damage>receber 15 de dano affliction<Damage> e <Improvements>5 de dano affliction adicional para cada 2 turnos em que Ibuse permaneceu vivo<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Quando Ibuse morre, causa 15 de dano affliction a todos os inimigos, mais 5 de dano affliction para cada 2 turnos em que Ibuse permaneceu vivo. É a explosão final que recompensa manter a invocação ativa por mais tempo."
     }
   ],
   "manual_review_summary": {
@@ -22447,9 +22620,22 @@
       "haku--flying-water-needles-of-death-1",
       "haku--acupuncture-2",
       "haku--demonic-ice-mirrors-3",
-      "haku--mirror-transfer-4"
+      "haku--mirror-transfer-4",
+      "hanzo-of-the-salamander-s--dance-of-the-sickle-1",
+      "hanzo-of-the-salamander-s--antidote-2",
+      "hanzo-of-the-salamander-s--summoning-ibuse-3",
+      "hanzo-of-the-salamander-s--hanzo-body-flicker-jutsu-4",
+      "hanzo-of-the-salamander-s--explosive-tag-wrap-5",
+      "haruno-sakura-s--chakra-enhanced-punch-1",
+      "haruno-sakura-s--trained-healing-2",
+      "haruno-sakura-s--blossom-s-fury-3",
+      "haruno-sakura-s--insightful-dodge-4",
+      "hatake-kakashi--raikiri-1",
+      "hatake-kakashi--summoning-ninja-dogs-2",
+      "hatake-kakashi--kakashi-sharingan-3",
+      "hatake-kakashi--clever-hiding-4"
     ],
-    "reviewed_count": 590,
+    "reviewed_count": 603,
     "reviewed_at": "2026-12-03"
   }
 }
