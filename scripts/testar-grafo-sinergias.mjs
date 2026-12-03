@@ -109,6 +109,10 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "kimimaro--dance-of-the-camellia-1"), false,
   "Habilidade que apenas não pode ser counterada/refletida não é payoff de counter/reflexão.");
 assert.equal(graph.candidates.some((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "akimichi-chouji-s--spiked-meat-tank-2"), false,
+  "Habilidade que concede o próprio counter e dano ao inimigo counterado não deve ser confundida com payoff de counter externo.");
+assert.equal(graph.candidates.some((item) =>
   item.relation === "enemy_skill_interference" &&
   item.provider_ability_id === "uchiha-sasuke--passive-cursed-seal-awakening-5"), false,
   "Bloqueio de redução de dano/invulnerabilidade não é supressão de habilidades inimigas.");
