@@ -36,6 +36,30 @@
         "reviewed_at": {
           "type": "string",
           "format": "date"
+        },
+        "reviewed_effects_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewed_conditions_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reviewed_effects_and_conditions_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "normalized_target_scopes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "generic_targets_remaining": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mixed_recipient_effects": {
+          "type": "integer",
+          "minimum": 0
         }
       },
       "additionalProperties": true
