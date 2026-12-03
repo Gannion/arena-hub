@@ -248,6 +248,13 @@ assert.ok(graph.candidates.some((item) =>
   item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
   item.provider_ability_id === "shizune-s--katsuyu-interception-2"),
   "O alvo attacking_enemy representa o inimigo efetivamente counterado e deve ser elegível como provedor.");
+const chojuroCounterCandidates = graph.candidates.filter((item) =>
+  item.relation === "counter_reflection_payoff" &&
+  item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3");
+assert.ok(chojuroCounterCandidates.length > 0 && chojuroCounterCandidates.every((item) =>
+  item.consumer_evidence.includes("Qualquer inimigo counterado") &&
+  item.consumer_evidence.includes("habilidades não chakra")),
+  "Candidatos de payoff de Chojuro devem preservar a descrição completa que delimita o counter e o alvo do bônus.");
 
 assert.equal(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
