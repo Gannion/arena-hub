@@ -1,0 +1,126 @@
+import fs from "node:fs";
+
+const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), "utf8"));
+const characters = read("../data/personagens.json").records || [];
+const abilities = read("../data/habilidades.json").records || [];
+const interpretations = read("../data/interpretacoes-habilidades.json").records || [];
+const characterById = new Map(characters.map((item) => [item.id, item]));
+const abilityById = new Map(abilities.map((item) => [item.id, item]));
+const interpretationById = new Map(interpretations.map((item) => [item.ability_id, item]));
+const reviewed = (abilityId) => {
+  const item = interpretationById.get(abilityId);
+  return item ? [...(item.effects || []), ...(item.conditions || [])].filter((effect) =>
+    effect.review_status === "manually_reviewed" && effect.evidence &&
+    abilityById.get(abilityId)?.description_raw?.includes(effect.evidence)) : [];
+};
+const norm = (value) => String(value || "").toLocaleLowerCase("pt-BR");
+const enemyTargets = new Set(["enemy", "enemy_abilities", "all_enemies", "all_other_enemies", "primary_enemy", "mixed", "all_targets"]);
+const allyTargets = new Set(["ally", "self_or_ally", "self_and_allies", "all_allies", "team", "marked_ally", "selected ally"]);
+const isEnemy = (effect) => enemyTargets.has(norm(effect.target));
+const isAlly = (effect) => allyTargets.has(norm(effect.target));
+const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
+const candidates = [];
+const seen = new Set();
+const counts = {};
+const add = (consumer, provider, relation, consumerEffect, providerEffect, reason, caveats) => {
+  if (consumer.character_variant_id === provider.character_variant_id) return;
+  const key = [consumer.id, provider.id, relation].join("|");
+  if (seen.has(key)) return;
+  seen.add(key);
+  candidates.push({
+    id: "candidate-" + (candidates.length + 1).toString().padStart(6, "0"),
+    consumer_character_variant_id: consumer.character_variant_id,
+    consumer_ability_id: consumer.id,
+    provider_character_variant_id: provider.character_variant_id,
+    provider_ability_id: provider.id,
+    relation,
+    evidence_level: "candidate",
+    review_status: "requires_manual_pair_review",
+    consumer_evidence: consumerEffect.evidence,
+    provider_evidence: providerEffect.evidence,
+    reason,
+    caveats
+  });
+  counts[relation] = (counts[relation] || 0) + 1;
+};
+
+for (const consumer of abilities) {
+  if (consumer.status !== "confirmed") continue;
+  const ci = interpretationById.get(consumer.id);
+  if (!ci) continue;
+  const ce = reviewed(consumer.id);
+  const description = norm(consumer.description_raw);
+  const conditionalBonus = ce.filter((e) => typeIs(e, /conditional_damage_bonus|ability_damage_amplification/));
+  const targetStatusNeed = ce.filter((e) => typeIs(e, /conditional_damage_bonus|conditional_effect/) &&
+    /stun|atordo|mark|marcad/i.test([e.trigger, e.evidence, ...(e.limitations || [])].join(" ")));
+  const costNeed = ce.filter((e) => typeIs(e, /cost_increase|cost_escalation|conditional_cost_increase/) &&
+    /self|ability/i.test(norm(e.target)));
+  const damageNeed = ce.filter((e) => typeIs(e, /damage|piercing_damage|conditional_damage_bonus/) &&
+    (e.target === "enemy" || e.target === "all_enemies" || e.target === "mixed"));
+  const selfCostNeed = ce.filter((e) => typeIs(e, /self_damage|self_affliction|life_cost|health_cost/));
+  const needsStun = targetStatusNeed.some((e) => /stun|atordo/i.test([e.trigger,e.evidence].join(" "))) ||
+    /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}atordoado|(?:if|when|while).{0,70}(?:enemy|target).{0,45}stunned/i.test(description);
+  const needsMark = targetStatusNeed.some((e) => /mark|marcad/i.test([e.trigger,e.evidence].join(" "))) ||
+    /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,70}(?:enemy|target).{0,45}marked/i.test(description);
+  const needsDamageAmp = damageNeed.length > 0 && /receberá.{0,35}(?:mais dano|dano adicional)|recebe.{0,35}mais dano|damage taken|vulnerab/i.test(description);
+  const needsResource = costNeed.length > 0 || /(?:custo|custará|custam|cost).{0,50}(?:adicional|a mais|extra|increase)/i.test(description);
+  if (!needsStun && !needsMark && !needsDamageAmp && !needsResource && !selfCostNeed.length) continue;
+
+  for (const provider of abilities) {
+    if (provider.status !== "confirmed" || provider.character_variant_id === consumer.character_variant_id) continue;
+    for (const pe of reviewed(provider.id)) {
+      if (needsStun && typeIs(pe, /stun|full_stun|conditional_full_stun/) && isEnemy(pe)) {
+        const cevidence = targetStatusNeed.find((e) => /stun|atordo/i.test([e.trigger,e.evidence].join(" ")))?.evidence || consumer.description_raw;
+        add(consumer, provider, "setup_payoff_stun", { evidence: cevidence }, pe,
+          "A habilidade consumidora apresenta condição/benefício ligado a alvo atordoado e a provedora aplica atordoamento a inimigo.",
+          ["Confirmar se o stun afeta a classe de habilidade que a consumidora exige.", "Confirmar mesmo alvo e duração; enemy_abilities não equivale a incapacitação total do personagem."]);
+      }
+      if (needsMark && typeIs(pe, /mark|enemy_mark|conditional_target_mark/) && isEnemy(pe)) {
+        add(consumer, provider, "setup_payoff_mark", { evidence: consumer.description_raw }, pe,
+          "A consumidora depende de alvo marcado e a provedora pode aplicar marca em inimigo.",
+          ["Confirmar tipo de marca, mesmo alvo, duração e se a marca pode ser consumida/substituída."]);
+      }
+      if (needsDamageAmp && typeIs(pe, /damage_taken_increase|damage_vulnerability|damage_amplification|target_damage_amplification/) && isEnemy(pe)) {
+        add(consumer, provider, "damage_amplification", { evidence: consumer.description_raw }, pe,
+          "A consumidora causa dano e declara vulnerabilidade/dano recebido aumentado; a provedora aplica amplificação ao inimigo.",
+          ["Conferir classe de dano, alvo exato, gatilho e janela ativa."]);
+      }
+      if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe)) {
+        add(consumer, provider, "resource_support", { evidence: costNeed[0]?.evidence || consumer.description_raw }, pe,
+          "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
+          ["Não considerar roubo/remoção de chakra inimigo como geração para aliado.", "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."]);
+      }
+      if (selfCostNeed.length && isAlly(pe) && typeIs(pe, /damage_reduction|defense|invulnerability|healing|heal|immunity|protection/)) {
+        add(consumer, provider, "protection_window", { evidence: selfCostNeed[0].evidence }, pe,
+          "A consumidora impõe custo/risco próprio e a provedora pode proteger ou curar aliados.",
+          ["A proteção não necessariamente anula custos próprios; confirmar se cobre o tipo de dano/efeito e a janela."]);
+      }
+    }
+  }
+}
+
+const byConsumer = {};
+for (const item of candidates) {
+  byConsumer[item.consumer_character_variant_id] = (byConsumer[item.consumer_character_variant_id] || 0) + 1;
+}
+const output = {
+  version: 1,
+  generated_at: new Date().toISOString(),
+  methodology: {
+    scope: "Catálogo completo; pares entre variantes distintas; somente efeitos/condições revisados manualmente com evidência literal.",
+    status: "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
+    exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram como candidatos e exigem conferência do destinatário real."],
+    review_dimensions: ["alvo", "destinatário", "classe", "recurso", "gatilho", "duração", "ordem", "custo", "limitações"]
+  },
+  summary: {
+    character_variants: characters.length,
+    abilities: abilities.length,
+    reviewed_interpretations: interpretations.filter((item) => item.review_status === "manually_reviewed").length,
+    candidate_relations: candidates.length,
+    consumer_variants_with_candidates: Object.keys(byConsumer).length,
+    relation_counts: counts
+  },
+  candidates
+};
+fs.writeFileSync(new URL("../data/relacoes-sinergias-candidatas.json", import.meta.url), JSON.stringify(output, null, 2) + "\n");
+console.log("Grafo candidato gerado:", JSON.stringify(output.summary));
