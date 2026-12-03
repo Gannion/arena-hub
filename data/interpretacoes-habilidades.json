@@ -19108,28 +19108,59 @@
       "ability_name": "Wood Release Roots",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Zetsu manipula raízes de madeira e ataca um inimigo por baixo, causando 30 de dano perfurante e atordoando as habilidades physical e chakra desse inimigo por 1 turno. Esta habilidade ignora invulnerabilidad",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades physical e chakra desse inimigo por 1 turno",
-          "conditional": true
+          "type": "piercing_damage_stun_and_invulnerability_bypass",
+          "target": "as specified in official description",
+          "evidence": "Zetsu manipula raízes de madeira e ataca um inimigo por baixo, causando 30 de dano perfurante e atordoando as habilidades physical e chakra desse inimigo por 1 turno. Esta habilidade ignora invulnerabilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante, atordoa habilidades Physical/Chakra por 1 turno e ignora invulnerabilidade. É uma ferramenta de controle e dano que atravessa uma das principais defesas."
     },
     {
       "ability_id": "zetsu-s--parasite-clone-trap-3",
       "character_variant_id": "zetsu-s",
       "ability_name": "Parasite Clone Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_permanent_damage_reduction_skill_copy_and_replacement",
+          "target": "as specified in official description",
+          "evidence": "Zetsu mira em um inimigo, reduzindo permanentemente o dano não-affliction dele em 10. Se esse inimigo usar uma nova habilidade, ela será copiada e 'Parasite Clone Trap' terminará. Esta habilidade será substituída pela habilidade copiada por 1 turno e irá custar random chakra. Esta habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Reduz permanentemente em 10 o dano não-affliction do alvo. Quando ele usar nova habilidade, essa habilidade é copiada e a armadilha termina; Parasite Clone Trap é substituída pela cópia por 1 turno e passa a custar chakra aleatório. A habilidade é invisível. A descrição não especifica quais propriedades da habilidade copiada são mantidas além do uso/substituição/custo."
     },
     {
       "ability_id": "zetsu-s--zetsu-split-4",
       "character_variant_id": "zetsu-s",
       "ability_name": "Zetsu Split",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Zetsu (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Zetsu (S) por 1 turno."
     },
     {
       "ability_id": "white-zetsu-s--white-zetsu-host-1",
@@ -26224,13 +26255,41 @@
       "ability_id": "young-kushina--red-hot-habanero-1",
       "character_variant_id": "young-kushina",
       "ability_name": "Red-Hot Habanero",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_heal_triggered_by_named_skills_and_stun_immunity",
+          "target": "as specified in official description",
+          "evidence": "Kushina usa sua força para proteger um aliado. Nos próximos 3 turnos, se Kushina usar 'Fierce Punch' ou 'Dropping Kick', o aliado protegido irá curar 15 de vida. Durante esse tempo, ela irá ignorar efeitos atordoantes.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege um aliado por 3 turnos: sempre que Kushina usar Fierce Punch ou Dropping Kick durante a janela, o aliado cura 15 de vida. Kushina ignora efeitos atordoantes durante o mesmo período. Sinergia direta com as duas habilidades de ataque; cura depende do uso delas."
     },
     {
       "ability_id": "young-kushina--fierce-punch-2",
       "character_variant_id": "young-kushina",
       "ability_name": "Fierce Punch",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_and_next_turn_named_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Kushina acerta um poderoso soco em um inimigo, causando 20 de dano a ele. No próximo turno, 'Dropping Kick' irá causar 20 de dano adicional.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e prepara Dropping Kick para causar +20 dano no turno seguinte. Forma uma sequência alternada com Dropping Kick."
     },
     {
       "ability_id": "young-kushina--dropping-kick-3",
@@ -26238,38 +26297,59 @@
       "ability_name": "Dropping Kick",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Kushina desfere um poderoso chute, causando 10 de dano a um inimigo e atordoando suas habilidades por 1 turno. No próximo turno, 'Fierce Punch' irá causar 10 de dano adicional e ir",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno",
-          "conditional": false
-        },
-        {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "uas habilidades por 1 turno. No próximo turno, 'Fierce Punch' irá causar 10 de dano adicional e irá atordoar um inimigo por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades por 1 turno",
-          "conditional": false
+          "type": "damage_stun_and_next_turn_named_skill_bonus",
+          "target": "as specified in official description",
+          "evidence": "Kushina desfere um poderoso chute, causando 10 de dano a um inimigo e atordoando suas habilidades por 1 turno. No próximo turno, 'Fierce Punch' irá causar 10 de dano adicional e irá atordoar um inimigo por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano e atordoa as habilidades do alvo por 1 turno. No turno seguinte, Fierce Punch recebe +10 dano e atordoa um inimigo por 1 turno. A sequência de retorno para Fierce Punch tem dano/controle adicionais."
     },
     {
       "ability_id": "young-kushina--skilled-landing-4",
       "character_variant_id": "young-kushina",
       "ability_name": "Skilled Landing",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Young Kushina <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Young Kushina por 1 turno."
     },
     {
       "ability_id": "young-yahiko-s--water-style-wild-water-wave-1",
       "character_variant_id": "young-yahiko-s",
       "ability_name": "Water Style: Wild Water Wave",
-      "effects": []
+      "effects": [
+        {
+          "type": "split_targeting_piercing_and_chakra_damage",
+          "target": "as specified in official description",
+          "evidence": "Yahiko expele água como uma cachoeira, <Damage>causando 30 de dano perfurante<Damage> a um inimigo e <Damage>20 de dano chakra<Damage> a todos os outros.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano perfurante a um inimigo e 20 de dano chakra a todos os demais. O dano é dividido por papel do alvo: perfurante no alvo principal e chakra nos outros."
     },
     {
       "ability_id": "young-yahiko-s--lateral-kick-2",
@@ -26277,24 +26357,19 @@
       "ability_name": "Lateral Kick",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Yahiko ataca um inimigo com um chute lateral, <Damage>causando 20 de dano<Damage> a ele e <Effects>atordoando <Effects>suas<Effects> <Classes>habilidades não-mental<Classes><Effects> por 1 turno. No próximo tu",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não-mental<Classes><Effects> por 1 turno",
-          "conditional": false
-        },
-        {
-          "type": "cost_reduction",
-          "target": "unspecified",
-          "evidence": "ffects> por 1 turno. No próximo turno, <SkillName>'Water Style: Wild Water Wave'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "damage_non_mental_stun_and_next_turn_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Yahiko ataca um inimigo com um chute lateral, <Damage>causando 20 de dano<Damage> a ele e <Effects>atordoando <Effects>suas<Effects> <Classes>habilidades não-mental<Classes><Effects> por 1 turno. No próximo turno, <SkillName>'Water Style: Wild Water Wave'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e atordoa habilidades não-mentais do alvo por 1 turno. No turno seguinte, Water Style: Wild Water Wave custa 1 chakra aleatório a menos. Prepara a habilidade de área para o próximo turno."
     },
     {
       "ability_id": "young-yahiko-s--descending-fist-3",
@@ -26302,34 +26377,59 @@
       "ability_name": "Descending Fist",
       "effects": [
         {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "com um golpe descendente, <Damage>causando 20 de dano perfurante<Damage> a ele e <Effects>removendo 1 chakra taijutsu ou bloodline<Effects>. No próximo turno, <SkillName>'Water S",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
-        },
-        {
-          "type": "cost_reduction",
-          "target": "unspecified",
-          "evidence": "bloodline<Effects>. No próximo turno, <SkillName>'Water Style: Wild Water Wave'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": false
+          "type": "piercing_damage_chakra_removal_and_next_turn_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Yahiko ataca um inimigo com um golpe descendente, <Damage>causando 20 de dano perfurante<Damage> a ele e <Effects>removendo 1 chakra taijutsu ou bloodline<Effects>. No próximo turno, <SkillName>'Water Style: Wild Water Wave'<SkillName> irá <Improvements>custar 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante, remove 1 chakra Taijutsu ou Bloodline do alvo e reduz em 1 chakra aleatório o custo de Water Style: Wild Water Wave no turno seguinte. Compartilha a preparação de custo com Lateral Kick; ambos podem preparar a mesma habilidade, mas a descrição não informa se os descontos acumulam."
     },
     {
       "ability_id": "young-yahiko-s--magnificent-frog-disguise-4",
       "character_variant_id": "young-yahiko-s",
       "ability_name": "Magnificent Frog Disguise",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Young Yahiko (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Young Yahiko (S) por 1 turno."
     },
     {
       "ability_id": "young-nagato-s--rinnegan-dominion-1",
       "character_variant_id": "young-nagato-s",
       "ability_name": "Rinnegan Dominion",
-      "effects": []
+      "effects": [
+        {
+          "type": "destructible_defense_named_skill_upgrade_and_self_scaling_cooldown",
+          "target": "as specified in official description",
+          "evidence": "Nagato desperta seu Rinnegan, <Defense>ganhando 20 pontos de defesa destrutível<Defense>. Por 1 turno, <SkillName>'Wind Style: Air Bullets'<SkillName> e <SkillName>'Amateur Shinra Tensei'<SkillName> serão <Improvements>aprimoradas<Improvements>. Cada vez que essa habilidade for usada, sua <Improvements>duração e cooldown irão aumentar em 1<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 20 de defesa destrutível e aprimora Wind Style: Air Bullets e Amateur Shinra Tensei por 1 turno. Cada uso aumenta permanentemente a duração e o cooldown da própria Rinnegan Dominion em 1. A habilidade oferece uma janela de potência crescente, mas fica progressivamente mais lenta para reutilização."
     },
     {
       "ability_id": "young-nagato-s--wind-style-air-bullets-2",
@@ -26337,34 +26437,79 @@
       "ability_name": "Wind Style: Air Bullets",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "ato dispara múltiplas balas de ar contra um inimigo, <Damage>causando 25 de dano<Damage> e <Effects>atordoando suas habilidades<Effects> por 1 turno. Durante <SkillName>'Rinnegan Dominion'<SkillName>, essa habi",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": true
+          "type": "damage_stun_and_conditional_double_damage",
+          "target": "as specified in official description",
+          "evidence": "Nagato dispara múltiplas balas de ar contra um inimigo, <Damage>causando 25 de dano<Damage> e <Effects>atordoando suas habilidades<Effects> por 1 turno. Durante <SkillName>'Rinnegan Dominion'<SkillName>, essa habilidade irá <Improvements>causar 100% a mais de dano<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e atordoa as habilidades do alvo por 1 turno. Durante Rinnegan Dominion, causa 100% a mais de dano (50 total, antes de outros modificadores). Sinergia explícita com a preparação de Rinnegan Dominion."
     },
     {
       "ability_id": "young-nagato-s--amateur-shinra-tensei-3",
       "character_variant_id": "young-nagato-s",
       "ability_name": "Amateur Shinra Tensei",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_invulnerability_heal_offensive_skill_removal_and_conditional_cost",
+          "target": "as specified in official description",
+          "evidence": "Ao ativar Shinra Tensei, Nagato protege um aliado. Por 1 turno, esse <Defense>aliado se torna invulnerável<Defense>. Depois disso, ele irá <Effects>recuperar 10 de vida<Effects> e <Effects>todas as habilidades ofensivas serão removidas<Effects> dele. Durante <SkillName>'Rinnegan Dominion'<SkillName>, essa habilidade irá <Improvements>custar 1 chakra aleatório<Improvements> em vez disso.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a um aliado por 1 turno; depois cura 10 e remove todas as habilidades ofensivas dele. Durante Rinnegan Dominion, a habilidade passa a custar 1 chakra aleatório em vez do custo normal. A melhoria indicada é de custo, não aumento numérico dos efeitos defensivos."
     },
     {
       "ability_id": "young-nagato-s--majestic-frog-disguise-4",
       "character_variant_id": "young-nagato-s",
       "ability_name": "Majestic Frog Disguise",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Young Nagato (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Young Nagato (S) por 1 turno."
     },
     {
       "ability_id": "young-konan-s--winding-paper-shuriken-1",
       "character_variant_id": "young-konan-s",
       "ability_name": "Winding Paper Shuriken",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_beneficial_effect_suppression",
+          "target": "as specified in official description",
+          "evidence": "Konan lança shurikens de papel em velocidade letal, <Damage>causando 20 de dano<Damage> a um inimigo, que irá <Effects>ignorar todos os efeitos benéficos<Effects> por 1 turno. ",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano e faz o alvo ignorar todos os efeitos benéficos por 1 turno. É um bloqueio de efeitos benéficos, não uma remoção explícita de efeitos já aplicados."
     },
     {
       "ability_id": "young-konan-s--origami-rose-2",
@@ -26372,28 +26517,59 @@
       "ability_name": "Origami Rose",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "Konan cria uma rosa de origami, <Damage>causando 40 de dano<Damage> a um inimigo e <Effects>atordoando suas habilidades<Effects> por 1 turno. Durante <SkillName>'Paper Origami'<SkillName>, essa habilida",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": null,
-          "conditional": true
+          "type": "damage_stun_and_conditional_cost_change",
+          "target": "as specified in official description",
+          "evidence": "Konan cria uma rosa de origami, <Damage>causando 40 de dano<Damage> a um inimigo e <Effects>atordoando suas habilidades<Effects> por 1 turno. Durante <SkillName>'Paper Origami'<SkillName>, essa habilidade irá <Improvements>custar 1 genjutsu e 1 chakra aleatório<Improvements> em vez disso.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 40 de dano e atordoa as habilidades do alvo por 1 turno. Durante Paper Origami, seu custo é substituído por 1 Genjutsu e 1 chakra aleatório. O efeito de Paper Origami é explicitamente uma mudança de custo."
     },
     {
       "ability_id": "young-konan-s--paper-origami-3",
       "character_variant_id": "young-konan-s",
       "ability_name": "Paper Origami",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_over_time_self_damage_reduction_stun_immunity_and_skill_upgrade",
+          "target": "as specified in official description",
+          "evidence": "Konan lança seus papéis contra um inimigo, <Damage>causando 10 de dano<Damage> a ele por 3 turnos. Nos próximos 3 turnos, Konan irá <Defense>ganhar 5 pontos de redução de dano<Defense> e <Effects>ignorar atordoamento<Effects>. Durante esse tempo, <SkillName>'Origami Rose'<SkillName> será <Improvements>aprimorada<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano ao alvo por 3 turnos; por 3 turnos, Konan ganha 5 de redução de dano e ignora atordoamento. Durante essa janela, Origami Rose fica aprimorada. A descrição não especifica em que consiste o aprimoramento além da mudança de custo descrita em Origami Rose? (a habilidade Rose indica custo especial durante Paper Origami)."
     },
     {
       "ability_id": "young-konan-s--marvelous-frog-disguise-4",
       "character_variant_id": "young-konan-s",
       "ability_name": "Marvelous Frog Disguise",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna este personagem <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Young Konan (S) por 1 turno."
     },
     {
       "ability_id": "hanzo-of-the-salamander-s--dance-of-the-sickle-1",
@@ -27509,9 +27685,28 @@
       "yamato-s--sanctuary-enlightenment-enclosing-palm-1",
       "yamato-s--four-column-prison-2",
       "yamato-s--wood-clone-3",
-      "yamato-s--wood-locking-wall-4"
+      "yamato-s--wood-locking-wall-4",
+      "zetsu-s--wood-release-roots-2",
+      "zetsu-s--parasite-clone-trap-3",
+      "zetsu-s--zetsu-split-4",
+      "young-kushina--red-hot-habanero-1",
+      "young-kushina--fierce-punch-2",
+      "young-kushina--dropping-kick-3",
+      "young-kushina--skilled-landing-4",
+      "young-yahiko-s--water-style-wild-water-wave-1",
+      "young-yahiko-s--lateral-kick-2",
+      "young-yahiko-s--descending-fist-3",
+      "young-yahiko-s--magnificent-frog-disguise-4",
+      "young-nagato-s--rinnegan-dominion-1",
+      "young-nagato-s--wind-style-air-bullets-2",
+      "young-nagato-s--amateur-shinra-tensei-3",
+      "young-nagato-s--majestic-frog-disguise-4",
+      "young-konan-s--winding-paper-shuriken-1",
+      "young-konan-s--origami-rose-2",
+      "young-konan-s--paper-origami-3",
+      "young-konan-s--marvelous-frog-disguise-4"
     ],
-    "reviewed_count": 1012,
+    "reviewed_count": 1031,
     "reviewed_at": "2026-12-03"
   }
 }
