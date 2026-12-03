@@ -728,7 +728,7 @@ function candidateInteractionMatches(profiles) {
             const providerDefenseLock = isDefenseDisruptionEffect(effect) && enemyTarget;
             const providerDamageAmp = effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]) && enemyTarget;
             const providerMark = effectTypeIncludes(effect, ["mark", "marca"]) && enemyTarget;
-            const allyHealing = allyTarget && effectTypeIncludes(effect, ["healing", "heal", "cura"]);
+            const allyHealing = allyTarget && effectTypeIncludes(effect, ["healing", "ally_heal", "conditional_heal"]);
             const cooldownSupport = effectTypeIncludes(effect, ["cooldown_reduction", "cooldown_reset", "cooldown_suppression"]) && allyTarget;
             const providerCooldownText = String(effect.evidence || "");
             const providerMixedEnemyCooldown = String(effect.target || "").toLowerCase() === "mixed" &&
