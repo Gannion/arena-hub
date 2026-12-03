@@ -271,14 +271,17 @@ for (const consumer of abilities) {
       }
 
       const consumerReactive = /se.{0,90}(inimigo|alvo).{0,60}(usar|utilizar).{0,50}(nova )?habilidade ofensiva|if.{0,90}(enemy|target).{0,60}(uses|uses a new).{0,50}offensive skill/i.test(consumer.description_raw || "");
-      const providerSkillSuppression = /ability_replacement|effect_termination|skill_cancellation|delayed_skill_termination|offensive_skill_removal|offensive_skill_suppression|skill_suppression/i.test(norm(pe.type)) &&
+      const providerTypeForInterference = norm(pe.type);
+      const providerSkillSuppression = /ability_replacement|skill_cancellation|delayed_skill_termination|delayed_skill_cancellation|offensive_skill_removal|offensive_skill_suppression|skill_suppression/i.test(providerTypeForInterference) &&
+        !/ally_offensive_skill_removal|self_offensive_skill_removal/i.test(providerTypeForInterference) &&
         /habilidade|habilidades|skill|skills/i.test(providerText) &&
         /anulad|remov|cancel|termin|substitu|atordo|incapaz|suppress|stun|replace/i.test(providerText);
       if (consumerReactive && providerSkillSuppression && isExplicitEnemy(pe)) {
         add(consumer, provider, "enemy_skill_interference", { evidence: consumer.description_raw }, pe,
-          "A consumidora reage ao uso de nova habilidade ofensiva pelo inimigo; a provedora interfere, suprime, termina, cancela ou substitui habilidades inimigas.",
+          "A consumidora reage ao uso de nova habilidade ofensiva pelo inimigo; a provedora pode cancelar, terminar, remover ou substituir uma habilidade inimiga antes de sua resolução.",
           ["Classificado como interação potencial de conflito/contrajogo, não como sinergia positiva automática.",
-           "A supressão pode impedir o gatilho da consumidora; validar a ordem de resolução e o efeito exato."]);
+           "A supressão pode impedir o gatilho da consumidora; validar a ordem de resolução e o efeito exato.",
+           "Os provedores Delayed identificados só interferem em habilidades atrasadas; não extrapolar para Action ou Instant."]);
       }
       if (needsResource && typeIs(pe, /chakra_gain|resource_gain|cost_reduction|cost_decrease/) && isAlly(pe)) {
         add(consumer, provider, "resource_support", { evidence: costNeed[0]?.evidence || consumer.description_raw }, pe,
