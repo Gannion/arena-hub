@@ -159,5 +159,9 @@ assert.equal(graph.candidates.some((item) =>
   item.relation === "immunity_support" &&
   item.consumer_ability_id === "tsunade--creation-rebirth-5"), false,
   "Uma habilidade que já concede imunidade própria não deve ser tratada como risco que precisa de imunidade externa.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "immunity_support" &&
+  item.consumer_ability_id === "inuzuka-kiba-s--piercing-fang-2"), false,
+  "Uma habilidade que já concede imunidade a stun não é uma vulnerabilidade que precise de proteção adicional.");
 
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
