@@ -563,9 +563,21 @@
       "ability_id": "inuzuka-kiba--garouga-1",
       "character_variant_id": "inuzuka-kiba",
       "ability_name": "Garouga",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damage_and_conditional_random_chakra_cost_reduction",
+          "target": "as specified in official description",
+          "evidence": "Kiba <Damage>causa 30 de dano<Damage> a um inimigo. Durante <SkillName>'Double Headed Wolf'<SkillName>, essa habilidade é melhorada e <Improvements>custará 1 chakra aleatório a menos<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
       "review_status": "manually_reviewed",
-      "review_notes": "A descrição de Garouga não concede nem gera redução de custo por conta própria. A redução é concedida por Double Headed Wolf e se aplica a esta habilidade."
+      "review_notes": "Causa 30 de dano. Durante Double Headed Wolf, fica aprimorada e custa 1 chakra aleatório a menos. É uma redução de custo condicional à janela de aprimoramento.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-kiba--double-headed-wolf-2",
@@ -573,36 +585,59 @@
       "ability_name": "Double Headed Wolf",
       "effects": [
         {
-          "type": "cost_reduction",
-          "target": "self_ability",
-          "affected_ability_id": "inuzuka-kiba--garouga-1",
-          "amount": 1,
-          "resource": "random_chakra",
-          "duration": "próximos 3 turnos",
-          "trigger": "após usar Double Headed Wolf",
-          "evidence": "Nos próximos 3 turnos, <SkillName>'Garouga'<SkillName> é melhorado e <Improvements>custará 1 chakra aleatório a menos<Improvements>.",
+          "type": "area_damage_over_time_named_skill_upgrade_and_unpierceable_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Kiba e Akamaru se transformam em uma besta gigante e atacam todos os inimigos, <Damage>causando 15 de dano<Damage> a eles por 3 turnos. Nos próximos 3 turnos, <SkillName>'Garouga'<SkillName> é melhorado e <Improvements>custará 1 chakra aleatório a menos<Improvements>. Durante esse tempo, Kiba ganha 10 pontos de <Defense>redução de dano impenetrável<Defense>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "A redução beneficia Garouga, não toda a equipe.",
-            "O efeito dura pelos próximos 3 turnos."
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado contra a descrição oficial literal. Double Headed Wolf não concede chakra: ela reduz condicionalmente o custo da habilidade Garouga em 1 chakra aleatório pelos próximos 3 turnos e concede redução de dano a Kiba."
+      "review_notes": "Causa 15 de dano a todos os inimigos por 3 turnos. Nos próximos 3 turnos, Garouga é aprimorada e custa 1 chakra aleatório a menos; Kiba também recebe 10 de redução de dano impenetrável durante esse período. Prepara o ataque principal e concede proteção própria.",
+      "conditions": []
     },
     {
       "ability_id": "inuzuka-kiba--dynamic-air-marking-3",
       "character_variant_id": "inuzuka-kiba",
       "ability_name": "Dynamic Air Marking",
-      "effects": []
+      "effects": [
+        {
+          "type": "defense_lock_and_named_skill_damage_amplification",
+          "target": "as specified in official description",
+          "evidence": "Akamaru espalha urina em um inimigo que não poderá <Defense>reduzir dano<Defense> ou <Defense>se tornar invulnerável<Defense> por 3 turnos. Durante esse tempo, <SkillName>'Double Headed Wolf'<SkillName> e <SkillName>'Garouga'<SkillName> irão <Improvements>causar 10 de dano adicional<Improvements> a ele. Essa habilidade <Improvements>não pode ser usada<Improvements> em um inimigo que já esteja afetado por ela.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 3 turnos, impedindo-o de reduzir dano ou ficar invulnerável. Durante a marca, Double Headed Wolf e Garouga causam +10 dano contra ele. Não pode ser reaplicada ao mesmo inimigo enquanto o efeito estiver ativo. Sinergia direta com ambas as habilidades ofensivas."
     },
     {
       "ability_id": "inuzuka-kiba--smoke-bomb-4",
       "character_variant_id": "inuzuka-kiba",
       "ability_name": "Smoke Bomb",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Inuzuka Kiba <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Inuzuka Kiba por 1 turno."
     },
     {
       "ability_id": "aburame-shino--chakra-leach-1",
@@ -9271,25 +9306,81 @@
       "ability_id": "ittan-s--battlefield-trenches-1",
       "character_variant_id": "ittan-s",
       "ability_name": "Battlefield Trenches",
-      "effects": []
+      "effects": [
+        {
+          "type": "global_non_affliction_damage_taken_increase_and_damage_decrease",
+          "target": "as specified in official description",
+          "evidence": "Por 2 turnos, todos os inimigos irão <Improvements>receber 5 de dano não-affliction adicional<Improvements> e <Effects>causar 5 de dano não-affliction a menos<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, todos os inimigos recebem +5 dano não-affliction e causam 5 dano não-affliction a menos. É um debuff global duplo: amplifica dano recebido e reduz o dano causado."
     },
     {
       "ability_id": "ittan-s--moving-earth-core-2",
       "character_variant_id": "ittan-s",
       "ability_name": "Moving Earth Core",
-      "effects": []
+      "effects": [
+        {
+          "type": "primary_and_area_damage_with_primary_target_damage_reduction",
+          "target": "as specified in official description",
+          "evidence": "Ittan <Damage>causa 30 de dano<Damage> a um inimigo e <Damage>5 de dano<Damage> a todos os outros inimigos. Por 1 turno, o alvo principal irá <Effects>causar 10 de dano não-affliction a menos<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano ao alvo principal e 5 a todos os outros inimigos. Por 1 turno, o alvo principal causa 10 dano não-affliction a menos. Combina dano em área com redução de dano ofensivo no alvo principal."
     },
     {
       "ability_id": "ittan-s--earth-dome-3",
       "character_variant_id": "ittan-s",
       "ability_name": "Earth Dome",
-      "effects": []
+      "effects": [
+        {
+          "type": "two_target_non_mental_skill_invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Ittan alveja um aliado e a si mesmo, tornando ambos <Defense>invulneráveis<Defense> a <Classes>habilidades não mentais<Classes> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Ittan e um aliado invulneráveis a habilidades não mentais por 1 turno. Proteção de dois alvos e limitada por classe."
     },
     {
       "ability_id": "ittan-s--trench-defense-4",
       "character_variant_id": "ittan-s",
       "ability_name": "Trench Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade torna Ittan <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Ittan por 1 turno."
     },
     {
       "ability_id": "kitsuchi-s--granite-fist-1",
@@ -14182,39 +14273,79 @@
       "ability_name": "Finger Genjutsu",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "self",
-          "amount": 1,
-          "resource": "genjutsu",
-          "trigger": "quando um inimigo afetado usa habilidade em Itachi Body Double (S) ou em seus aliados e é counterado",
-          "evidence": "o inimigo receberá 10 de dano e Itachi ganhará 1 chakra de genjutsu.",
+          "type": "invisible_conditional_counter_damage_and_genjutsu_gain",
+          "target": "as specified in official description",
+          "evidence": "Itachi afeta um inimigo com o Genjutsu do Dedo por 1 turno. Se o inimigo afetado usar qualquer habilidade em Itachi Body Double (S) ou em seus aliados, essa habilidade será counterada, o inimigo receberá 10 de dano e Itachi ganhará 1 chakra de genjutsu. O alvo dessa habilidade é invisível.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "O chakra é recebido por Itachi Body Double (S), não pelo aliado que foi alvo do ataque"
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
           ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: o destinatário do chakra é Itachi Body Double (S), não o aliado protegido."
+      "review_notes": "Marca um inimigo invisivelmente por 1 turno. Se ele usar qualquer habilidade em Itachi Body Double ou seus aliados, a habilidade é counterada, o atacante recebe 10 de dano e Itachi ganha 1 chakra Genjutsu. O gatilho não está limitado a habilidades ofensivas.",
+      "conditions": []
     },
     {
       "ability_id": "itachi-body-double-s--genjutsu-reversal-2",
       "character_variant_id": "itachi-body-double-s",
       "ability_name": "Genjutsu Reversal",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_two_turn_reactive_offensive_skill_reflection",
+          "target": "as specified in official description",
+          "evidence": "Por 2 turnos, a primeira <Classes>habilidade ofensiva<Classes> usada em Itachi Body Double (S) a cada turno será <Defense>refletida<Defense> de volta ao inimigo que a usou. Esta habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, reflete a primeira habilidade ofensiva usada em Itachi Body Double a cada turno. É invisível. Diferente de Finger Genjutsu, a reflexão é explicitamente limitada a habilidades ofensivas e ao próprio Itachi Body Double."
     },
     {
       "ability_id": "itachi-body-double-s--goukakyuu-no-jutsu-3",
       "character_variant_id": "itachi-body-double-s",
       "ability_name": "Goukakyuu no Jutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "single_target_and_delayed_area_affliction_damage",
+          "target": "as specified in official description",
+          "evidence": "Itachi Body Double (S) cria uma grande bola de fogo que incendeia o campo de batalha, <Damage>causando 20 de dano affliction<Damage> a um inimigo. No turno seguinte, todos os inimigos <Damage>receberão 10 de dano affliction<Damage>.*",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano affliction a um inimigo e, no turno seguinte, todos os inimigos recebem 10 de dano affliction. É uma sequência de dano pontual seguida de dano em área."
     },
     {
       "ability_id": "itachi-body-double-s--illusionary-raven-bunshin-4",
       "character_variant_id": "itachi-body-double-s",
       "ability_name": "Illusionary Raven Bunshin",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Itachi Body Double (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, gatilhos e distinções estão discriminados em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Itachi Body Double (S) por 1 turno."
     },
     {
       "ability_id": "sasori-of-the-red-sand-s--thousand-hands-1",
@@ -23175,9 +23306,18 @@
       "hyuuga-neji-s--eight-trigams-sky-palm-1",
       "hyuuga-neji-s--mountain-crusher-palm-2",
       "hyuuga-neji-s--reactive-rotation-3",
-      "hyuuga-neji-s--neji-insight-4"
+      "hyuuga-neji-s--neji-insight-4",
+      "inuzuka-kiba--dynamic-air-marking-3",
+      "inuzuka-kiba--smoke-bomb-4",
+      "itachi-body-double-s--genjutsu-reversal-2",
+      "itachi-body-double-s--goukakyuu-no-jutsu-3",
+      "itachi-body-double-s--illusionary-raven-bunshin-4",
+      "ittan-s--battlefield-trenches-1",
+      "ittan-s--moving-earth-core-2",
+      "ittan-s--earth-dome-3",
+      "ittan-s--trench-defense-4"
     ],
-    "reviewed_count": 651,
+    "reviewed_count": 660,
     "reviewed_at": "2026-12-03"
   }
 }
