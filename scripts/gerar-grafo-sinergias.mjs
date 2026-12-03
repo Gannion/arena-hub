@@ -487,9 +487,30 @@ for (const consumer of abilities) {
         (needsEnemyCooldownIncrease && providerIncreasesEnemyCooldown) ||
         (needsEnemyCooldownFreeze && providerFreezesEnemyCooldown);
       if ((needsEnemyCooldownIncrease || needsEnemyCooldownFreeze) && cooldownMechanicMatches && providerCooldownTarget) {
+        const enemyCooldownCaveats = [
+          "Confirmar que provedor e consumidora atingem o mesmo inimigo.",
+          "Cooldown aumentado e cooldown paralisado são operações diferentes; só a condição explicitamente exigida pela consumidora foi pareada.",
+          "Validar duração, janela, condição de ativação e se o aumento afeta a habilidade usada ou o cooldown ativo do alvo.",
+          "Efeitos condicionais ou aplicados a novas habilidades podem expirar/ser consumidos antes da resolução da consumidora."
+        ];
+        if (["kidoumaru--summoning-kyodaigumo-2", "kisame-body-double-s--explosive-water-shock-wave-3"].includes(provider.id)) {
+          enemyCooldownCaveats.push("O aumento só é aplicado quando o inimigo usa uma nova habilidade depois da ativação do provedor; a consumidora precisa atingir o alvo após esse evento e dentro da janela.");
+        }
+        if (provider.id === "karatachi-yagura--bloodshed-2") {
+          enemyCooldownCaveats.push("Bloodshed só aumenta cooldown se o inimigo não usar uma nova habilidade durante a condição; se ele agir, ocorre o ramo alternativo de cura permanente e não o aumento de cooldown.");
+        }
+        if (provider.id === "edo-tensei-kinkaku-s--bashosen-coil-of-fire-2") {
+          enemyCooldownCaveats.push("Bashosen: Coil of Fire termina no inimigo quando ele usa uma nova habilidade; confirmar se o cooldown aumentado permanece aplicado antes do término e se ainda está ativo quando Ameyuri ataca.");
+        }
+        if (provider.id === "edo-tensei-itachi-s--izanami-7") {
+          enemyCooldownCaveats.push("Izanami aumenta somente o cooldown atual da habilidade que foi counterada com sucesso; não significa aumento global de todos os cooldowns do inimigo.");
+        }
+        if (provider.id === "sennin-kabuto-s--sage-art-white-rage-3") {
+          enemyCooldownCaveats.push("White Rage aumenta cooldown em 1; a paralisia do personagem é um efeito separado e não deve ser interpretada como cooldown paralisado.");
+        }
         add(consumer, provider, "enemy_cooldown_setup", { evidence: consumer.description_raw }, pe,
           "A consumidora explicita bônus condicionado ao cooldown aumentado/paralisado do inimigo, e a provedora aplica a mesma operação a inimigo.",
-          ["Confirmar que provedor e consumidora atingem o mesmo inimigo.", "Cooldown aumentado e cooldown paralisado são operações diferentes; só a condição explicitamente exigida pela consumidora foi pareada.", "Validar duração, janela, condição de ativação e se o aumento afeta a habilidade usada ou o cooldown ativo do alvo.", "Efeitos condicionais ou aplicados a novas habilidades podem expirar/ser consumidos antes da resolução da consumidora."]);
+          enemyCooldownCaveats);
       }
 
       const providerTypeForInterference = norm(pe.type);
