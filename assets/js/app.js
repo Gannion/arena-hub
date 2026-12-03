@@ -503,6 +503,8 @@ function semanticSynergyMatches(profiles) {
     if (!consumer) return;
     const consumerAbility = consumer.skills.find((ability) => ability.id === rule.consumer_ability_id);
     if (!consumerAbility) return;
+    const requiredDamageClass = rule.consumer_condition?.damage_class;
+    if (requiredDamageClass && !(consumerAbility.effect_type || []).includes(requiredDamageClass)) return;
     const providers = profiles.filter((profile) => profile.character.id !== consumer.character.id);
     const providerHits = [];
     providers.forEach((profile) => {
