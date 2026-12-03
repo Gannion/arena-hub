@@ -6257,7 +6257,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Change of Heart, Mind Body Disturbance antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -6285,7 +6286,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Illusion Bell Needles antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -6509,7 +6511,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "A provedora também impõe dano Affliction/atordoamento ao próprio usuário; avaliar esse custo antes de recomendar a janela."
       ]
     },
     {
@@ -28719,7 +28722,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Change of Heart, Mind Body Disturbance antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -28747,7 +28751,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Illusion Bell Needles antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -28943,7 +28948,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "A provedora também impõe dano Affliction/atordoamento ao próprio usuário; avaliar esse custo antes de recomendar a janela."
       ]
     },
     {
@@ -56499,7 +56505,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Change of Heart, Mind Body Disturbance antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -56527,7 +56534,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Illusion Bell Needles antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -56751,7 +56759,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "A provedora também impõe dano Affliction/atordoamento ao próprio usuário; avaliar esse custo antes de recomendar a janela."
       ]
     },
     {
@@ -92654,7 +92663,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Change of Heart, Mind Body Disturbance antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -92682,7 +92692,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "Janela condicional: confirme o gatilho e a sequência com Illusion Bell Needles antes de contar com o bloqueio defensivo."
       ]
     },
     {
@@ -92878,7 +92889,8 @@
       "reason": "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
       "caveats": [
         "Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
-        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve."
+        "Confirmar mesmo alvo, ordem de resolução, duração restante e se a janela cobre o momento em que a habilidade consumidora resolve.",
+        "A provedora também impõe dano Affliction/atordoamento ao próprio usuário; avaliar esse custo antes de recomendar a janela."
       ]
     },
     {
