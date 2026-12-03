@@ -17427,13 +17427,41 @@
       "ability_id": "edo-tensei-mangetsu-s--hydrification-technique-1",
       "character_variant_id": "edo-tensei-mangetsu-s",
       "ability_name": "Hydrification Technique",
-      "effects": []
+      "effects": [
+        {
+          "type": "life_steal_and_random_class_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "ET Mangetsu rouba 20 de vida de um inimigo. Por 1 turno, uma classe de habilidade aleatória será escolhida, e ET Mangetsu ignorará todas as habilidades inimigas dessa classe, ou nenhuma se nenhuma classe for escolhida.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Rouba 20 de vida do inimigo. Por 1 turno, uma classe de habilidade aleatória é selecionada e Mangetsu ignora todas as habilidades inimigas dessa classe; a descrição também prevê a possibilidade de nenhuma classe ser selecionada, caso em que não há essa proteção."
     },
     {
       "ability_id": "edo-tensei-mangetsu-s--impure-world-regeneration-2",
       "character_variant_id": "edo-tensei-mangetsu-s",
       "ability_name": "Impure World Regeneration",
-      "effects": []
+      "effects": [
+        {
+          "type": "stacking_permanent_regeneration",
+          "target": "as specified in official description",
+          "evidence": "Quando esta habilidade for usada, ET Mangetsu irá recuperar 2 de vida a cada turno até o fim da partida. Este efeito acumula e pode ser usado no máximo 5 vezes.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "A cada uso, Mangetsu passa a recuperar 2 de vida por turno até o fim da partida. O efeito acumula e pode ser ativado no máximo 5 vezes, potencialmente escalando a cura recorrente até 10 por turno se todas as ativações forem permitidas e mantidas."
     },
     {
       "ability_id": "edo-tensei-mangetsu-s--mist-sword-summoning-3",
@@ -17441,30 +17469,39 @@
       "ability_name": "Mist Sword Summoning",
       "effects": [
         {
-          "type": "stun",
-          "target": "enemy",
-          "evidence": "de 10 de defesa destrutível permanente. / Samehada: Rouba 1 chakra aleatório do inimigo. / Nuibari: Atordoa habilidades não-mentais por 1 turno. / Shibuki: Causa 5 de dano dano affliction permanente. / Kabut",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidades não-mentais por 1 turno",
-          "conditional": false
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "vida adicional. / Kubikiribocho: Concede 10 de defesa destrutível permanente. / Samehada: Rouba 1 chakra aleatório do inimigo. / Nuibari: Atordoa habilidades não-mentais por",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "random_per_turn_skill_modifiers_from_seven_swords",
+          "target": "as specified in official description",
+          "evidence": "Mangetsu invoca aleatoriamente uma das Sete Espadas, concedendo um efeito único e aleatório à 'Hydrification Technique' a cada turno. Hiramekarei: Rouba 10 de vida adicional. / Kubikiribocho: Concede 10 de defesa destrutível permanente. / Samehada: Rouba 1 chakra aleatório do inimigo. / Nuibari: Atordoa habilidades não-mentais por 1 turno. / Shibuki: Causa 5 de dano dano affliction permanente. / Kabutowari: Destrói a defesa destrutível e causa 15 de dano perfurante. / Kiba: Causa 20 de dano affliction a todos os outros inimigos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "A cada turno, concede aleatoriamente um efeito de uma das Sete Espadas à Hydrification Technique: Hiramekarei aumenta o roubo de vida em 10; Kubikiribocho concede 10 de defesa destrutível permanente; Samehada rouba 1 chakra aleatório; Nuibari atordoa habilidades não mentais por 1 turno; Shibuki aplica 5 dano affliction permanente; Kabutowari destrói defesa destrutível e causa 15 piercing; Kiba causa 20 affliction a todos os outros inimigos. O efeito é aleatório e muda a função da habilidade de roubo de vida/defesa conforme a espada sorteada."
     },
     {
       "ability_id": "edo-tensei-mangetsu-s--mangetsu-block-4",
       "character_variant_id": "edo-tensei-mangetsu-s",
       "ability_name": "Mangetsu Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Mangetsu (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Mangetsu (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-jinpachi-s--explosive-tag-primer-1",
@@ -17472,14 +17509,19 @@
       "ability_name": "Explosive Tag Primer",
       "effects": [
         {
-          "type": "chakra_gain",
-          "target": "ally_or_enemy",
-          "evidence": "nha 10 de defesa destrutível permanente. O próximo uso de 'Silent Explosion' causará 15 de dano perfurante de chakra ao alvo. Se um inimigo destruir essa defesa, ele receberá 15 de dano perfurante e essa habilidade será encerrada.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "permanent_destructible_defense_and_next_skill_bonus_with_retaliation",
+          "target": "as specified in official description",
+          "evidence": "ET Jinpachi ganha 10 de defesa destrutível permanente. O próximo uso de 'Silent Explosion' causará 15 de dano perfurante de chakra ao alvo. Se um inimigo destruir essa defesa, ele receberá 15 de dano perfurante e essa habilidade será encerrada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 10 de defesa destrutível permanente e prepara o próximo Silent Explosion para causar +15 dano perfurante de chakra. Se um inimigo destruir essa defesa, recebe 15 dano perfurante e o efeito de Primer termina. É uma preparação com risco/retaliação: o adversário pode disparar a punição ao destruir a defesa."
     },
     {
       "ability_id": "edo-tensei-jinpachi-s--silent-explosion-2",
@@ -17487,26 +17529,59 @@
       "ability_name": "Silent Explosion",
       "effects": [
         {
-          "type": "cost_increase",
-          "target": "enemy",
-          "evidence": "-aflitivas dele em 5 por 1 turno. Se 'Explosive Tag Primer' tiver sido usada no último turno, esta habilidade custará 1 chakra aleatório adicional por 1 turno.",
-          "confidence": "candidate",
-          "review_required": true,
-          "conditional": true
+          "type": "piercing_damage_and_non_affliction_damage_reduction_with_conditional_cost",
+          "target": "as specified in official description",
+          "evidence": "Jinpachi causa 20 de dano perfurante a um inimigo e reduz o dano de habilidades não-aflitivas dele em 5 por 1 turno. Se 'Explosive Tag Primer' tiver sido usada no último turno, esta habilidade custará 1 chakra aleatório adicional por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e reduz em 5 o dano das habilidades não-affliction do alvo por 1 turno. Se Explosive Tag Primer foi usada no turno anterior, Silent Explosion custa +1 chakra aleatório por 1 turno. A habilidade recebe o bônus de dano perfurante preparado pelo Primer; o custo adicional é uma condição separada."
     },
     {
       "ability_id": "edo-tensei-jinpachi-s--shibuki-explosion-chain-3",
       "character_variant_id": "edo-tensei-jinpachi-s",
       "ability_name": "Shibuki Explosion Chain",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_destructible_defense_and_next_skill_permanent_affliction_with_retaliation",
+          "target": "as specified in official description",
+          "evidence": "ET Jinpachi ganha 10 de defesa destrutível permanente. O próximo uso de 'Silent Explosion' causará 10 de dano por aflição permanente ao alvo. Se um inimigo destruir essa defesa, ele receberá 10 de dano por aflição permanente e essa habilidade será encerrada.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 10 de defesa destrutível permanente e prepara o próximo Silent Explosion para aplicar 10 de dano affliction permanente ao alvo. Se um inimigo destruir essa defesa, recebe 10 dano affliction permanente e a preparação termina. Sinergia com Silent Explosion, que é o payoff da preparação."
     },
     {
       "ability_id": "edo-tensei-jinpachi-s--shibuki-defense-4",
       "character_variant_id": "edo-tensei-jinpachi-s",
       "ability_name": "Shibuki Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Jinpachi (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Jinpachi (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-jinin-s--silent-killing-axe-1",
@@ -18271,25 +18346,81 @@
       "ability_id": "edo-tensei-kinkaku-s--bashousen-assault-1",
       "character_variant_id": "edo-tensei-kinkaku-s",
       "ability_name": "Bashousen: Assault",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_and_reactive_affliction_punishment",
+          "target": "as specified in official description",
+          "evidence": "Kinaku ataca um inimigo com sua ferramenta preciosa, causando 25 de dano de aflição a eles. Por 1 turno, qualquer inimigo que usar uma nova habilidade non-mental em Kinkaku irá receber 10 de dano afltiivo.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano affliction a um inimigo. Por 1 turno, qualquer inimigo que usar nova habilidade non-mental em Kinkaku recebe 10 de dano affliction. O gatilho pune ações ofensivas ou utilitárias não mentais direcionadas a Kinkaku; não generalizar para habilidades mentais."
     },
     {
       "ability_id": "edo-tensei-kinkaku-s--bashosen-coil-of-fire-2",
       "character_variant_id": "edo-tensei-kinkaku-s",
       "ability_name": "Bashosen: Coil of Fire",
-      "effects": []
+      "effects": [
+        {
+          "type": "permanent_area_affliction_and_cooldown_increase_with_action_termination",
+          "target": "as specified in official description",
+          "evidence": "Kinkaku usa sua ferramenta preciosa para gerar uma onda de chamas, causando 15 de dano de aflição a todos os inimigos permanentemente. Durante esse tempo, eles terão o tempo de recarga de suas habilidades aumentado em 2 turnos. Esta habilidade terminará em um inimigo quando ele usar qualquer nova habilidade.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 15 de dano affliction permanente a todos os inimigos e aumenta em 2 turnos o cooldown de suas habilidades. O efeito termina individualmente em um inimigo quando ele usa qualquer nova habilidade. Controle de recarga e dano persistente, com encerramento condicionado à ação de cada alvo."
     },
     {
       "ability_id": "edo-tensei-kinkaku-s--koukinjou-counter-3",
       "character_variant_id": "edo-tensei-kinkaku-s",
       "ability_name": "Koukinjou Counter",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_conditional_counter_damage_and_assault_amplification",
+          "target": "as specified in official description",
+          "evidence": "Kinkaku mira um inimigo por 1 turno. Se esse inimigo usar uma nova habilidade ofensiva, ele será counterado e receberá 35 de dano. Se for bem-sucedido, esse inimigo também receberá 10 de dano adicional de 'Bashousen: Assault' por 1 turno. Esta habilidade é invisível.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo por 1 turno; se usar nova habilidade ofensiva, é counterado e recebe 35 de dano. Se o counter ocorrer, também recebe +10 dano de Bashousen: Assault por 1 turno. A habilidade é invisível. Sinergia direta com Bashousen: Assault para amplificar o dano no alvo counterado."
     },
     {
       "ability_id": "edo-tensei-kinkaku-s--koukinjou-block-4",
       "character_variant_id": "edo-tensei-kinkaku-s",
       "ability_name": "Koukinjou Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Edo Tensei Kinkaku (S) <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; condições, sequência e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Edo Tensei Kinkaku (S) por 1 turno."
     },
     {
       "ability_id": "edo-tensei-ginkaku-s--shichiseiken-slash-1",
@@ -21440,9 +21571,21 @@
       "edo-tensei-jinin-s--silent-killing-axe-1",
       "edo-tensei-jinin-s--silent-killing-hammer-2",
       "edo-tensei-jinin-s--axe-hammer-smash-3",
-      "edo-tensei-jinin-s--skilled-evasion-4"
+      "edo-tensei-jinin-s--skilled-evasion-4",
+      "edo-tensei-jinpachi-s--explosive-tag-primer-1",
+      "edo-tensei-jinpachi-s--silent-explosion-2",
+      "edo-tensei-jinpachi-s--shibuki-explosion-chain-3",
+      "edo-tensei-jinpachi-s--shibuki-defense-4",
+      "edo-tensei-kinkaku-s--bashousen-assault-1",
+      "edo-tensei-kinkaku-s--bashosen-coil-of-fire-2",
+      "edo-tensei-kinkaku-s--koukinjou-counter-3",
+      "edo-tensei-kinkaku-s--koukinjou-block-4",
+      "edo-tensei-mangetsu-s--hydrification-technique-1",
+      "edo-tensei-mangetsu-s--impure-world-regeneration-2",
+      "edo-tensei-mangetsu-s--mist-sword-summoning-3",
+      "edo-tensei-mangetsu-s--mangetsu-block-4"
     ],
-    "reviewed_count": 504,
+    "reviewed_count": 516,
     "reviewed_at": "2026-12-03"
   }
 }
