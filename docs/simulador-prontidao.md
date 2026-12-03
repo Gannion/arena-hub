@@ -35,7 +35,7 @@ Os campos de alvo, duração, condições e timing dos registros brutos de habil
 - Young Konan (S) — Winding Paper Shuriken
 - Hanzo of the Salamander (S) — Explosive Tag Wrap
 
-Não assumir cooldown zero. Resolver pela fonte oficial/helper ou manter unknown explícito até confirmação.
+Não substituir valor ausente por cooldown zero. Cooldown 0 explícito é um valor válido; os sete null devem ser resolvidos pela fonte oficial/helper ou mantidos como unknown até confirmação.
 
 ## Bloqueios para simulação fiel
 
