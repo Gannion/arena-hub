@@ -3607,9 +3607,21 @@
       "ability_id": "sarutobi-asuma--flying-swallow-1",
       "character_variant_id": "sarutobi-asuma",
       "ability_name": "Flying Swallow",
-      "effects": [],
+      "effects": [
+        {
+          "type": "team_damage_reduction_area_damage_over_time_and_per_turn_scaling",
+          "target": "as specified in official description",
+          "evidence": "Usando lâminas com chakra de vento, Asuma e seus aliados ganham 10 <Defense>pontos de redução de dano<Defense>, e todos os inimigos irão <Damage>receber 10 de dano<Damage> por 3 turnos. *Enquanto estiver ativa, <Invisible>cada turno<Invisible> essa habilidade irá <Effects>aumentar<Effects> o seu <Damage>dano<Damage> e <Defense>pontos de redução de dano<Defense> <Improvements>em 5<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado: a descrição concede redução de dano e dano por turno; não concede chakra."
+      "review_notes": "Concede 10 de redução de dano a Asuma e aliados e causa 10 de dano a todos os inimigos por 3 turnos. A cada turno, a habilidade aumenta seu próprio dano e a redução de dano em +5. É um efeito escalável por turno, com dano global e proteção coletiva.",
+      "conditions": []
     },
     {
       "ability_id": "sarutobi-asuma--finishing-blow-2",
@@ -3617,36 +3629,59 @@
       "ability_name": "Finishing Blow",
       "effects": [
         {
-          "type": "stun",
-          "target": "unspecified",
-          "evidence": "go. Durante o segundo turno de <SkillName>'Flying Swallow'<SkillName>, essa habilidade irá <Effects>atordoar completamente<Effects> por 1 turno. Durante o terceiro turno de <SkillName>'Flying Swallow'<SkillNa",
-          "confidence": "candidate",
-          "review_required": true,
-          "duration": "por 1 turno",
-          "target_classes": "habilidade irá <Effects>atordoar completamente<Effects> por 1 turn",
-          "conditional": true
-        },
-        {
-          "type": "chakra_disruption",
-          "target": "enemy",
-          "evidence": "illName>, essa habilidade irá <Classes>causar 5 de dano adicional<Classes> e irá <Effects>remover 1 chakra aleatório<Effects>.",
-          "confidence": "candidate",
-          "review_required": true,
-          "transfer_to_ally": false
+          "type": "damage_and_turn_specific_stun_or_chakra_removal",
+          "target": "as specified in official description",
+          "evidence": "Asuma <Damage>causa 35 de dano<Damage> a um inimigo. Durante o segundo turno de <SkillName>'Flying Swallow'<SkillName>, essa habilidade irá <Effects>atordoar completamente<Effects> por 1 turno. Durante o terceiro turno de <SkillName>'Flying Swallow'<SkillName>, essa habilidade irá <Classes>causar 5 de dano adicional<Classes> e irá <Effects>remover 1 chakra aleatório<Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
         }
-      ]
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano. Durante o segundo turno de Flying Swallow, atordoa completamente por 1 turno; durante o terceiro turno, causa +5 dano e remove 1 chakra aleatório. Os efeitos adicionais dependem do turno específico da preparação."
     },
     {
       "ability_id": "sarutobi-asuma--self-sacrifice-3",
       "character_variant_id": "sarutobi-asuma",
       "ability_name": "Self Sacrifice",
-      "effects": []
+      "effects": [
+        {
+          "type": "ally_offensive_skill_immunity",
+          "target": "as specified in official description",
+          "evidence": "Sarutobi Asuma protege um aliado do perigo. Por 1 turno, esse aliado se tornará <Defense>invulnerável<Defense> a habilidades <Classes>ofensivas<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege um aliado, tornando-o invulnerável a habilidades ofensivas por 1 turno. Não equivale a invulnerabilidade contra toda habilidade."
     },
     {
       "ability_id": "sarutobi-asuma--wind-chakra-blades-block-4",
       "character_variant_id": "sarutobi-asuma",
       "ability_name": "Wind Chakra Blades Block",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Sarutobi Asuma <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Sarutobi Asuma por 1 turno."
     },
     {
       "ability_id": "maito-gai--strong-whirlwind-1",
@@ -4474,25 +4509,81 @@
       "ability_id": "sandaime-hokage--fire-dragon-flame-missile-1",
       "character_variant_id": "sandaime-hokage",
       "ability_name": "Fire Dragon Flame Missile",
-      "effects": []
+      "effects": [
+        {
+          "type": "affliction_damage_and_delayed_affliction_damage",
+          "target": "as specified in official description",
+          "evidence": "Sandaime Hokage <Damage>causa 30 de dano affliction<Damage> a um inimigo. Esse inimigo também <Damage>receberá 10 de dano affliction<Damage> no turno seguinte.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 30 de dano affliction ao inimigo e mais 10 de dano affliction no turno seguinte."
     },
     {
       "ability_id": "sandaime-hokage--dead-demon-consuming-seal-2",
       "character_variant_id": "sandaime-hokage",
       "ability_name": "Dead Demon Consuming Seal",
-      "effects": []
+      "effects": [
+        {
+          "type": "persistent_affliction_damage_stun_and_defense_lock_with_self_damage_stun",
+          "target": "as specified in official description",
+          "evidence": "O deus da morte suga a vida de um inimigo, que <Damage>recebe 40 de dano affliction<Damage>, é <Effects>atordoado<Effects> e não pode <Defense>reduzir dano<Defense> ou se tornar <Defense>invulnerável<Defense> a cada turno.* Sandaime também <Damage>recebe 20 de dano affliction<Damage> e é <Damage>atordoado<Damage> a cada turno. Esta habilidade não pode ser <Invisible>removida<Invisible> ou <Invisible>ignorada<Invisible>, e é <Effects>terminada<Effects> quando Sandaime <Classes>morre<Classes>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Aplica 40 de dano affliction ao inimigo a cada turno, atordoa-o e impede redução de dano/invulnerabilidade em cada aplicação. Sandaime também recebe 20 de dano affliction e stun a cada turno. A habilidade não pode ser removida nem ignorada e termina quando Sandaime morre. É um vínculo de alto risco para ambos os lados, com autopenalidade contínua e interrupção por morte do usuário."
     },
     {
       "ability_id": "sandaime-hokage--summoning-enma-3",
       "character_variant_id": "sandaime-hokage",
       "ability_name": "Summoning: Enma",
-      "effects": []
+      "effects": [
+        {
+          "type": "team_damage_reduction_cannot_be_killed_and_conditional_area_damage",
+          "target": "as specified in official description",
+          "evidence": "Ao invocar Enma, Sandaime e todos os aliados irão ganhar <Defense>15 pontos de redução de dano<Defense> e eles <Defense>não poderão ser mortos<Defense> por 2 turnos. Se possível, Sandaime também <Damage>causará 15 de dano<Damage> a todos os inimigos por 2 turnos.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede a Sandaime e todos os aliados 15 de redução de dano e impede que sejam mortos por 2 turnos. Se possível, causa também 15 de dano a todos os inimigos por 2 turnos. A proteção impede morte, mas a descrição não afirma imunidade total a dano."
     },
     {
       "ability_id": "sandaime-hokage--earth-release-wall-4",
       "character_variant_id": "sandaime-hokage",
       "ability_name": "Earth Release Wall",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Sandaime Hokage <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Sandaime Hokage por 1 turno."
     },
     {
       "ability_id": "shodai-hokage--tree-strangulation-1",
@@ -7017,25 +7108,81 @@
       "ability_id": "sarutobi-konohamaru-s--unexpected-rasengan-1",
       "character_variant_id": "sarutobi-konohamaru-s",
       "ability_name": "Unexpected Rasengan",
-      "effects": []
+      "effects": [
+        {
+          "type": "invisible_delayed_damage_with_action_bonus_and_ash_pile_conversion",
+          "target": "as specified in official description",
+          "evidence": "Encontrando uma abertura nas defesas de seu oponente, Konohamaru ataca com um poderoso Rasengan. Konohamaru alveja um inimigo por 1 turno. No turno seguinte, aquele inimigo receberá <Damage>25 de dano<Damage>, e mais <Damage>15 de dano<Damage> <Effects>se ele usou uma habilidade naquele turno<Effects>. Essa habilidade é <Invisible>invisível<Invisible>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Marca um inimigo invisivelmente por 1 turno. No turno seguinte, ele recebe 25 de dano e mais 15 se tiver usado uma habilidade nesse turno. Ash Pile Diversion altera esse efeito: se o alvo estiver afetado pela cegueira, Unexpected Rasengan causa 40 de dano instantaneamente em vez do efeito atrasado."
     },
     {
       "ability_id": "sarutobi-konohamaru-s--ash-pile-diversion-2",
       "character_variant_id": "sarutobi-konohamaru-s",
       "ability_name": "Ash Pile Diversion",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_offensive_skill_target_randomization_and_named_skill_conversion",
+          "target": "as specified in official description",
+          "evidence": "Konohamaru escurece a visão de seus oponentes, <Effects>cegando<Effects> as habilidades <Classes>ofensivas<Classes> de todos os inimigos por 2 turnos (uma habilidade ofensiva cegada alvejará um inimigo aleatório ao invés de um inimigo específico). Se <SkillName>'Unexpected Rasengan'<SkillName> for usado em um inimigo afetado por essa habilidade, <SkillName>'Unexpected Rasengan'<SkillName> <Effects><Improvements>vai causar <Improvements><Effects><Damage><Improvements>40 de dano<Improvements><Damage><Improvements> <Improvements><Effects><Improvements>instantaneamente àquele inimigo ao invés de seu efeito original<Improvements><Effects>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 2 turnos, cega habilidades ofensivas de todos os inimigos, fazendo-as atingir um inimigo aleatório em vez do alvo escolhido. Se Unexpected Rasengan for usado em um inimigo afetado, o Rasengan causa 40 de dano instantaneamente em vez da marca/dano atrasado original. É sinergia explícita de conversão do ataque atrasado em dano imediato."
     },
     {
       "ability_id": "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
       "character_variant_id": "sarutobi-konohamaru-s",
       "ability_name": "Shuriken Shadow Clone Barrage",
-      "effects": []
+      "effects": [
+        {
+          "type": "area_damage_over_time_and_enemy_beneficial_effect_punishment",
+          "target": "as specified in official description",
+          "evidence": "Konohamaru lança um ataque coordenado em seus oponentes, causando <Damage>15 de dano<Damage> a todos os inimigos por 2 turnos. Também por 2 turnos*, qualquer inimigo que <Effects>for afetado por uma nova <Classes>habilidade benéfica<Classes> vinda de um membro do time dele<Effects> receberá <Damage>15 de dano<Damage>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a todos os inimigos por 2 turnos. Durante 2 turnos, inimigo que receber nova habilidade benéfica de um membro da própria equipe recebe também 15 de dano. Pune efeitos benéficos aplicados pelo próprio time adversário."
     },
     {
       "ability_id": "sarutobi-konohamaru-s--backflip-dodge-4",
       "character_variant_id": "sarutobi-konohamaru-s",
       "ability_name": "Backflip Dodge",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "as specified in official description",
+          "evidence": "Essa habilidade faz Konohamaru <Defense>invulnerável<Defense> por 1 turno.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "Efeito composto; duração, condições e ressalvas estão discriminadas em review_notes."
+          ]
+        }
+      ],
+      "conditions": [],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade a Sarutobi Konohamaru (S) por 1 turno."
     },
     {
       "ability_id": "hatake-kakashi-s--lightning-beast-fang-1",
@@ -24933,9 +25080,20 @@
       "samehada-fusion-kisame-s--water-prison-shark-dance-1",
       "samehada-fusion-kisame-s--non-stop-hunting-2",
       "samehada-fusion-kisame-s--great-water-shark-missile-3",
-      "samehada-fusion-kisame-s--shark-skin-4"
+      "samehada-fusion-kisame-s--shark-skin-4",
+      "sandaime-hokage--fire-dragon-flame-missile-1",
+      "sandaime-hokage--dead-demon-consuming-seal-2",
+      "sandaime-hokage--summoning-enma-3",
+      "sandaime-hokage--earth-release-wall-4",
+      "sarutobi-asuma--finishing-blow-2",
+      "sarutobi-asuma--self-sacrifice-3",
+      "sarutobi-asuma--wind-chakra-blades-block-4",
+      "sarutobi-konohamaru-s--unexpected-rasengan-1",
+      "sarutobi-konohamaru-s--ash-pile-diversion-2",
+      "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
+      "sarutobi-konohamaru-s--backflip-dodge-4"
     ],
-    "reviewed_count": 796,
+    "reviewed_count": 807,
     "reviewed_at": "2026-12-03"
   }
 }
