@@ -150,8 +150,15 @@ for (const consumer of abilities) {
       const consumerAlreadyHasDefenseLock = ce.some((effect) =>
         /defense_lock|damage_reduction_suppression|invulnerability_suppression/i.test(norm(effect.type)) ||
         /não poderá.{0,70}(reduzir dano|ficar invulnerável|se tornar invulnerável)|cannot.{0,70}(reduce damage|become invulnerable)/i.test(effectText(effect)));
+      const consumerAlreadyDisablesDefenses = ce.some((effect) => {
+        const scopeText = [effectText(effect), effect.scope, ...(effect.scope || [])].join(" ");
+        return /stun|restriction|ability_suppression|mechanic_suppression/i.test(norm(effect.type)) &&
+          /enemy|inimig/i.test(norm(effect.target)) &&
+          /defensiv|defensiv|habilidades do alvo|todas as habilidades|all defensive|all abilities/i.test(scopeText);
+      });
       if (needsDamageAmp && isExplicitEnemy(pe) && explicitDefenseLock && hasDamage(consumer) &&
-          !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock) {
+          !hasPiercing(consumer) && isSlowClass(consumer) && !consumerAlreadyHasDefenseLock &&
+          !consumerAlreadyDisablesDefenses) {
         add(consumer, provider, "defense_window_followup", { evidence: damageNeed[0].evidence }, pe,
           "A habilidade consumidora causa dano não perfurante e pertence à classe Action/Delayed; a provedora abre uma janela explícita em que o mesmo inimigo não pode reduzir dano ou ficar invulnerável.",
           ["Candidato restrito a ataques Action/Delayed não perfurantes; ataques Instant e perfurantes foram excluídos por menor dependência dessa janela.",
