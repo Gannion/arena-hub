@@ -53,7 +53,19 @@ const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ..
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
 const candidates = [];
 const seen = new Set();
-const counts = {};
+const counts = {
+  damage_amplification: 0,
+  cooldown_support: 0,
+  protection_window: 0,
+  resource_support: 0,
+  immunity_support: 0,
+  cleanse_support: 0,
+  setup_payoff_stun: 0,
+  defense_window_followup: 0,
+  counter_reflection_payoff: 0,
+  enemy_skill_interference: 0,
+  setup_payoff_mark: 0
+};
 const add = (consumer, provider, relation, consumerEffect, providerEffect, reason, caveats) => {
   if (consumer.character_variant_id === provider.character_variant_id) return;
   const key = [consumer.id, provider.id, relation].join("|");
@@ -257,6 +269,7 @@ const output = {
     status: "Candidatos heurísticos rastreáveis; não são sinergias confirmadas nem recomendações automáticas.",
     balance_version: balanceUpdate.version,
     balance_source: balanceUpdate.source,
+    reviewed_interaction_families: ["defense window", "effect removal/cleanse", "counter/reflection", "immunity", "cooldown", "skill termination/cancellation/replacement/suppression"],
     exclusions: ["Roubo/remoção de chakra inimigo não é geração de recurso para aliado.", "Efeitos self não são tratados como suporte a outro personagem.", "Escopos mixed só entram quando a evidência literal identifica o inimigo/aliado.", "Ataques Instant e perfurantes não entram na família de janela de disrupção defensiva; o benefício é restrito a ataques Action/Delayed não perfurantes.", "Kits que já concedem o próprio counter/reflexão não são tratados como consumidores de counter externo.", "Bloqueio de redução de dano/invulnerabilidade não é classificado como supressão/cancelamento de habilidades."],
     review_dimensions: ["alvo", "destinatário", "classe", "recurso", "gatilho", "duração", "ordem", "custo", "limitações"]
   },
