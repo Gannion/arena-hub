@@ -192,6 +192,31 @@ assert.equal(graph.candidates.some((item) =>
   item.provider_ability_id === "uchiha-sasuke--passive-cursed-seal-awakening-5"), false,
   "Bloqueio de redução de dano/invulnerabilidade não é supressão de habilidades inimigas.");
 
+assert.ok(graph.candidates.some((item) =>
+  item.relation === "enemy_skill_interference" &&
+  item.provider_ability_id === "yamanaka-ino-s--mind-body-switch-1"),
+  "Encerramento explícito de habilidades atrasadas do inimigo deve permanecer como interferência potencial.");
+assert.ok(graph.candidates.some((item) =>
+  item.relation === "enemy_skill_interference" &&
+  item.provider_ability_id === "sennin-kabuto-s--inorganic-reanimation-2"),
+  "Cancelamento explícito de habilidades atrasadas inimigas deve permanecer como interferência potencial.");
+assert.ok(graph.candidates.some((item) =>
+  item.relation === "enemy_skill_interference" &&
+  item.provider_ability_id === "sennin-kabuto-s--sage-art-mystical-palm-5"),
+  "Cancelamento de habilidade atrasada de um inimigo deve permanecer como interferência potencial.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "enemy_skill_interference" &&
+  item.provider_ability_id === "umino-iruka--sealed-bombs-square-formation-3"), false,
+  "Encerrar a própria armadilha após o inimigo agir não significa cancelar a habilidade do inimigo.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "enemy_skill_interference" &&
+  item.provider_ability_id === "shukaku-gaara--constricting-sand-prison-2"), false,
+  "Encerrar o próprio efeito após counter bem-sucedido não é cancelamento da habilidade inimiga.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "enemy_skill_interference" &&
+  item.provider_ability_id === "omoi-s--crescent-moon-beheading-1"), false,
+  "Remover habilidades ofensivas dos aliados do provedor não é interferência em habilidades inimigas.");
+
 for (const candidate of graph.candidates.filter((item) => item.relation === "cleanse_support")) {
   assert.ok(/remov|cleanse/i.test(String(candidate.provider_effect_type || "") + " " + candidate.provider_evidence));
   assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""));
