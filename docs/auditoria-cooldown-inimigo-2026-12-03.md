@@ -68,3 +68,17 @@ Aumento simples de cooldown não satisfaz a condição. A paralisia do personage
 ## Limite da conclusão
 
 Os pares não são sinergias confirmadas. A existência do estado de cooldown aumentado/paralisado, sua duração, a identidade do alvo e a ordem de resolução precisam ser confirmadas em partidas. A auditoria automatizada confirma consistência da classificação e das evidências, não o resultado final do combate.
+
+
+## Refinamento final dos 13 pares — escopo e temporalidade
+
+A matriz continua com 11 pares para Silent Dual Sword Rampage e 2 para Lightning Rain. Os caveats agora são específicos para os provedores com condições não intercambiáveis:
+
+- **Summoning: Kyodaigumo** e **Explosive Water Shock Wave:** só aumentam o cooldown quando o inimigo usa uma nova habilidade após a ativação do provedor. A habilidade de Ameyuri precisa atingir o mesmo inimigo depois desse evento e dentro da janela.
+- **Bloodshed:** só aumenta cooldown se o inimigo não usar nova habilidade durante a condição; se o inimigo agir, ocorre o ramo alternativo de cura permanente.
+- **Bashosen: Coil of Fire:** termina no inimigo quando ele usa nova habilidade. A ordem entre aplicar o aumento, terminar o efeito e Ameyuri atacar precisa ser confirmada.
+- **Izanami:** aumenta somente o cooldown atual da habilidade que foi counterada com sucesso; não é aumento global de todos os cooldowns.
+- **Sage Art: White Rage:** aumenta cooldown em 1; a paralisia do personagem é efeito separado e não satisfaz por si só o requisito de cooldown paralisado.
+- **Lightning Blade** e **Flying Corrupt Chidori:** são os únicos provedores atuais para Lightning Rain porque paralisam cooldowns ativos; aumento simples não atende à condição.
+
+A suíte de regressão agora exige essas ressalvas específicas além da contagem e da distinção entre aumento e paralisação. Os 13 pares continuam candidatos condicionais, aguardando validação de ordem em partidas.
