@@ -495,9 +495,14 @@ function semanticSynergyMarkup(profiles) {
       : '<p class="meta">Nenhum provedor compatível foi identificado entre os outros dois personagens desta equipe. A habilidade do próprio personagem pode oferecer suporte interno.</p>';
     let internalNote = "";
     if (rule.id === "minato-flying-thunder-god-resource-loop") {
-      const internal = consumer.skills.filter((ability) => /ganha.{0,40}chakra|ganhar.{0,40}chakra|ganhando.{0,40}chakra/i.test(ability.description_raw || ""));
+      const internal = consumer.skills.filter((ability) =>
+        (interpretationFor(ability.id)?.effects || []).some((effect) =>
+          effect.type === "chakra_gain" && effect.target === "self"
+        )
+      );
       if (internal.length) internalNote = '<p><b>Suporte interno:</b> ' + internal.map((ability) =>
-        escapeHtml(ability.name) + ' — ' + escapeHtml(ability.description_raw || "")).join("<br>") + '</p>';
+        escapeHtml(ability.name) + ' — ' + escapeHtml(ability.description_raw || "")).join("<br>") +
+        '</p><p class="meta">Esse ganho é destinado ao próprio Minato; não depende de outro integrante da equipe.</p>';
     }
     const disruption = rule.id === "minato-flying-thunder-god-resource-loop"
       ? providers.flatMap((profile) => profile.skills.filter((ability) =>
