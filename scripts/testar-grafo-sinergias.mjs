@@ -50,4 +50,55 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "res
     "Geração/redução de recurso em self não pode ser tratada como suporte externo.");
 }
 
+assert.equal(graph.summary.relation_counts.defense_disruption || 0, 0,
+  "A família ampla antiga defense_disruption não pode mais ser gerada.");
+assert.ok((graph.summary.relation_counts.defense_window_followup || 0) < 3697,
+  "A revisão deve reduzir os 3.697 candidatos amplos de disrupção defensiva.");
+
+for (const candidate of graph.candidates.filter((item) => item.relation === "defense_window_followup")) {
+  const consumer = abilityById.get(candidate.consumer_ability_id);
+  const provider = abilityById.get(candidate.provider_ability_id);
+  assert.ok((consumer.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)),
+    "Janela defensiva só deve apoiar habilidades Action/Delayed.");
+  assert.ok(!/pierc|perfurant/i.test([...(consumer.effect_type || []), consumer.description_raw].join(" ")),
+    "Habilidade perfurante não deve ser candidata a benefício de bloqueio de redução de dano.");
+  assert.ok(/reduzir dano|invulnerável|defensivos|defense_lock/i.test(candidate.provider_evidence),
+    "Provedor precisa evidenciar bloqueio defensivo explícito.");
+  assert.ok(provider.character_variant_id !== consumer.character_variant_id);
+}
+
+for (const candidate of graph.candidates.filter((item) => item.relation === "cooldown_support")) {
+  const consumer = abilityById.get(candidate.consumer_ability_id);
+  const provider = abilityById.get(candidate.provider_ability_id);
+  const effect = [...(interpretationByAbilityId.get(provider.id)?.effects || []),
+    ...(interpretationByAbilityId.get(provider.id)?.conditions || [])]
+    .find((item) => item.evidence === candidate.provider_evidence);
+  assert.ok(Number(consumer.cooldown) > 0, "Suporte de cooldown exige habilidade consumidora com cooldown positivo.");
+  assert.ok(effect && /cooldown_reduction|cooldown_reset|team_cooldown_reduction|cooldown_removal/i.test(effect.type));
+  assert.ok(/ally|aliad|team|equipe/i.test(effect.target), "Cooldown de inimigo não é suporte aliado.");
+}
+
+for (const candidate of graph.candidates.filter((item) => item.relation === "immunity_support")) {
+  const provider = abilityById.get(candidate.provider_ability_id);
+  const effect = [...(interpretationByAbilityId.get(provider.id)?.effects || []),
+    ...(interpretationByAbilityId.get(provider.id)?.conditions || [])]
+    .find((item) => item.evidence === candidate.provider_evidence);
+  assert.ok(effect && /immunity/i.test(effect.type), "Imunidade precisa estar explícita no efeito provedor.");
+  assert.ok(/ally|aliad|team|equipe/i.test(effect.target), "Imunidade self não pode ser tratada como suporte externo.");
+}
+
+for (const candidate of graph.candidates.filter((item) => item.relation === "enemy_skill_interference")) {
+  assert.ok(candidate.caveats.some((item) => /conflito|impedir o gatilho/i.test(item)),
+    "Interferência em habilidade inimiga deve ser sinalizada como possível conflito, não sinergia positiva.");
+}
+
+for (const candidate of graph.candidates.filter((item) => item.relation === "cleanse_support")) {
+  const provider = abilityById.get(candidate.provider_ability_id);
+  const effect = [...(interpretationByAbilityId.get(provider.id)?.effects || []),
+    ...(interpretationByAbilityId.get(provider.id)?.conditions || [])]
+    .find((item) => item.evidence === candidate.provider_evidence);
+  assert.ok(effect && /remov|cleanse/i.test(effect.type + " " + effect.evidence));
+  assert.ok(/ally|aliad|team|equipe/i.test(effect.target));
+}
+
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
