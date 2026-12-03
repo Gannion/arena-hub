@@ -25,7 +25,7 @@
 | Interpretação semântica | Concluída | 1.031/1.031 habilidades revisadas (100%); 1.733 efeitos/condições revisados; zero candidatos pendentes |
 | Banco de sinergias | Em expansão | Quatro regras curadas; seis famílias, oito tipos de provedor, motor de candidatos ampliado e validação automática em CI |
 | Avaliação de pares e trios | Em andamento | Análise pair-first implementada no Montador: três duplas avaliadas separadamente por regras, candidatas, funções e menções nominais; falta ampliar conflitos e validar combinações em partida |
-| Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
+| Recomendador inteligente | Em desenvolvimento | Usa apenas desbloqueados; ordenação lexicográfica sem pesos ocultos; cartões exibem cobertura, lacunas e riscos; falta validar diversidade e resultados em partida |
 | Simulador | Não iniciado | Depende da consolidação das regras de jogo |
 | Balanceamento/manutenção | Processo parcial | Coleta oficial e snapshots já existem; precisa manter rotina de reconciliação |
 
@@ -53,10 +53,11 @@
 - Incluir custo, ordem de uso, condição, duração, cooldown, dependência de alvo, vulnerabilidades e contrajogo.
 - Critério de aceite: análise de um trio explica interações positivas, conflitos, lacunas e dependências sem inferir vitória.
 
-### M4 — Recomendador com coleção
-- Gerar opções somente a partir da coleção desbloqueada.
-- Ordenar por evidência revisada, depois candidatos explícitos, cobertura e diversidade; não usar pesos arbitrários ocultos.
-- Exibir por que cada trio foi sugerido e o que ainda precisa ser testado.
+### M4 — Recomendador com coleção (implementação em validação)
+- Implementado: gerar opções somente a partir da coleção local de personagens desbloqueados.
+- Implementado: ordenação lexicográfica por regras revisadas, relações candidatas, sequências internas, cobertura e profundidade de funções; sem pesos arbitrários ocultos.
+- Implementado: cartões exibem funções cobertas, lacunas, contagem de relações e riscos de pressão de custo/interferência. Ao enviar uma composição ao Montador, a análise detalhada apresenta evidências e limitações.
+- Pendente: testar se o algoritmo entrega três composições distintas em coleções de diferentes tamanhos e verificar a qualidade dos resultados em partidas controladas.
 - Critério de aceite: pelo menos três composições distintas quando houver opções suficientes, com justificativas e limitações.
 
 ### M5 — Simulador
@@ -376,3 +377,8 @@ A validação de interpretações passou a exigir alvo/destinatário não vazio 
 
 
 A etapa pair-first foi complementada por uma síntese do trio: agrega regras revisadas e provedores, candidatos, funções cobertas/lacunas, pressão de custo e possíveis interferências entre kits. O ranking não trata esses sinais como força comprovada; a síntese serve para explicar dependências e riscos antes de qualquer validação competitiva.
+
+
+### Atualização de M3/M4 — 03/12/2026
+
+M3 agora apresenta uma síntese do trio após a avaliação individual dos três pares: regras semânticas, provedores compatíveis, candidatos, cobertura, lacunas, pressão de custo e possíveis interferências explícitas. M4 já usa apenas personagens desbloqueados na coleção local, aplica ordenação lexicográfica transparente e mostra cobertura/lacunas e riscos nos cartões de sugestão. A análise detalhada é carregada no Montador. Permanecem pendentes testes de diversidade das três composições em coleções pequenas/médias/grandes e validação competitiva controlada; o recomendador não é tratado como preditor de vitória.
