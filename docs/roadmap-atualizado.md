@@ -1,6 +1,6 @@
 # Arena Hub — Roadmap atualizado
 
-**Atualizado em:** 03/12/2026  
+**Atualizado em:** 03/12/2026 (auditoria M2 complementar)  
 **Objetivo do MVP:** apoiar a composição de equipes de três ninjas no Naruto Arena Classic com dados rastreáveis, coleção local e análise tática explicável. O MVP permanece gratuito e sem backend obrigatório.
 
 ## Princípios de desenvolvimento
@@ -43,7 +43,8 @@
 - O matcher suporta oito tipos de provedor: stun inimigo, recurso/custo para aliado, ruptura de defesa inimiga, amplificação de dano recebido, marca inimiga, proteção/cura de aliado, counter/reflexão reativa e suporte de cooldown para aliado.
 - Quatro regras curadas; uma nova relação de alta confiança liga Tree Binding Death (Kurenai) a Tsukuyomi (Itachi), com classe Mental, alvo e janela de 2 turnos explicitados.
 - 590 alvos genéricos normalizados a partir de evidência literal e review_notes; 86 efeitos preservam escopos mistos em `recipient_options`.
-- Próxima tarefa: decompor tipos compostos em efeitos atômicos quando isso melhorar a correspondência, sem apagar limitações; testar pares, conflitos de alvo/tempo e falsos positivos.
+- Auditoria complementar registrada em `docs/auditoria-sinergias-2026-12-03.md`: confirmou 1.031/1.031 habilidades, 1.733/1.733 efeitos/condições revisados, 1.634 sinais heurísticos, quatro regras curadas e seis famílias. A distribuição dos efeitos mostra que proteção, substituição de habilidade, dano reativo, supressão e encerramento também exigem cobertura além de stun/chakra.
+- Próxima tarefa: auditar escopos contextuais e tipos compostos; construir matriz global consumidor/provedor; registrar falsos positivos e descartes por alvo, destinatário, classe, recurso, gatilho e duração; testar conflitos de pares. Não promover candidatos automaticamente.
 - Critério de aceite: cada relação exibida tem caminho de evidência e ressalvas; candidatos não entram como relações confirmadas.
 
 ### M3 — Avaliação explicável de pares e trios
@@ -83,7 +84,7 @@
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
 
-**Conclusão de status:** a revisão semântica individual está concluída. Isso não valida eficácia competitiva nem significa que todos os alvos compostos já estejam normalizados em efeitos atômicos. A prioridade agora é ampliar o motor de relações entre habilidades, auditar a estrutura de efeitos compostos e avaliar pares antes de trios.
+**Conclusão de status:** a revisão semântica individual está concluída. A auditoria complementar de 03/12/2026 está registrada em `docs/auditoria-sinergias-2026-12-03.md`. Isso não valida eficácia competitiva nem significa que todos os alvos compostos já estejam normalizados em efeitos atômicos. A prioridade agora é ampliar o motor de relações entre habilidades, auditar a estrutura de efeitos compostos e avaliar pares antes de trios.
 
 
 A rodada adicional também revisou condições de Finishing Raikiri (Kakashi S), custos próprios crescentes/temporários de Akimichi Pills, High Speed Assault, Golem, Lightning Release e o custo condicional de Clones Assault. O objetivo foi corrigir destinatários e condições, não simplesmente aumentar o contador de revisões.
