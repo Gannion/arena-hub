@@ -22,21 +22,21 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 946 habilidades revisadas manualmente (91,76%); demais registros permanecem candidatos |
-| Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
-| Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
+| Interpretação semântica | Concluída | 1.031/1.031 habilidades revisadas (100%); 1.733 efeitos/condições revisados; zero candidatos pendentes |
+| Banco de sinergias | Em expansão | Três regras curadas; motor atual cobre preparação por atordoamento e suporte de recurso; próxima tarefa é ampliar as seis famílias de interação e auditar alvos compostos |
+| Avaliação de pares e trios | Parcial | Montador e cobertura funcional ativos; falta ampliar relações entre personagens, testar conflitos e explicar pares antes de trios |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
 | Simulador | Não iniciado | Depende da consolidação das regras de jogo |
 | Balanceamento/manutenção | Processo parcial | Coleta oficial e snapshots já existem; precisa manter rotina de reconciliação |
 
 ## Próximos marcos
 
-### M1 — Cobertura semântica do elenco
+### M1 — Cobertura semântica do elenco <badge>Concluído em 03/12/2026</badge>
 - Executar `scripts/relatorio-revisao-semantica.mjs` para produzir o mapa de revisão de todas as variantes.
 - Revisar habilidades em lotes, não por personagem favorito: primeiro efeitos de controle/atordoamento, condições de dano e pré-requisitos; depois economia de chakra/custos; em seguida proteção, cura, counters, efeitos reativos, dano contínuo e área.
 - Para cada efeito, confirmar destinatário, alvo, classe, gatilho, duração, custo, cooldown, condição e limitações.
 - Manter a evidência como substring literal da descrição oficial.
-- Critério de aceite: todos os efeitos que alimentam relações revisadas têm evidência literal, alvo/destinatário e limitações explícitos; a cobertura manual por variante é mensurável.
+- Critério de aceite atingido para revisão individual: 1.031/1.031 habilidades e 1.733/1.733 efeitos/condições revisados, evidência literal validada e zero candidatos pendentes. A normalização atômica de alvos compostos permanece como auditoria técnica do M2.
 
 ### M2 — Motor geral de relações entre habilidades
 - Expandir o motor para as famílias: preparação/aproveitamento, suporte de recurso, suporte reativo, proteção, controle/contrajogo e sequência interna de kit.
@@ -70,14 +70,14 @@
 
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
-- 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 946 habilidades revisadas manualmente (91,76%), distribuídas por 108/229 variantes.
-- 1.677 efeitos e condições estruturados identificados; 1.648 revisados manualmente e 29 ainda não revisados.
+- 1.031 registros estruturais de interpretação, todos revisados manualmente (100%).
+- 1.733 efeitos e condições estruturados; 1.733 revisados manualmente e zero candidatos pendentes.
+- 229 variantes catalogadas; 228 possuem habilidades e estão completas. Roshi está cadastrado sem habilidades associadas.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
 
-**Conclusão de status:** a base de dados está suficientemente estruturada para avançar o motor de análise, mas a interpretação semântica ainda não está madura para sustentar recomendações competitivas globais. A prioridade é ampliar a revisão por famílias de interação para todo o elenco enquanto se expande, com rótulos explícitos, a análise de pares/trios.
+**Conclusão de status:** a revisão semântica individual está concluída. Isso não valida eficácia competitiva nem significa que todos os alvos compostos já estejam normalizados em efeitos atômicos. A prioridade agora é ampliar o motor de relações entre habilidades, auditar a estrutura de efeitos compostos e avaliar pares antes de trios.
 
 
 A rodada adicional também revisou condições de Finishing Raikiri (Kakashi S), custos próprios crescentes/temporários de Akimichi Pills, High Speed Assault, Golem, Lightning Release e o custo condicional de Clones Assault. O objetivo foi corrigir destinatários e condições, não simplesmente aumentar o contador de revisões.
@@ -345,3 +345,8 @@ Foram concluídos os kits de Yakushi Kabuto (S), Yamanaka Ino, Yamanaka Ino (S),
 ### Marco concluído — Revisão integral de habilidades — 03/12/2026
 
 Concluída a revisão manual individual de 1.031/1.031 habilidades (100%), cobrindo as 229 variantes catalogadas. 228 variantes possuem habilidades e estão completas; Roshi permanece registrado sem habilidades associadas no dataset. Todos os 1.733 efeitos e condições foram revisados manualmente, com evidência literal vinculada às descrições originais. Não há habilidades nem efeitos/condições candidatos pendentes. Validação final: 1.031 registros, sem IDs duplicados, vínculos de variante incorretos ou evidências fora da descrição; zero erros.
+
+
+### Atualização de M1 e início de M2 — 03/12/2026
+
+M1 concluído: 1.031/1.031 habilidades revisadas manualmente (100%), 1.733/1.733 efeitos/condições revisados e nenhuma pendência candidata. A validação confirmou 1.031 registros sem IDs duplicados, variantes incorretas ou evidências fora das descrições originais. A auditoria técnica identificou que parte dos registros usa efeitos compostos e alvos descritivos genéricos; esses registros foram revisados individualmente, mas precisam ser normalizados em componentes atômicos para ampliar a cobertura automática de relações sem perder as ressalvas semânticas. M2 começa com três regras curadas e um motor de candidatos que atualmente reconhece preparação por atordoamento e suporte de recurso. A próxima expansão contempla suporte reativo, proteção, controle/contrajogo e sequência interna, com separação explícita entre relação confirmada e candidata.
