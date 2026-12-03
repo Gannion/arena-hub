@@ -1229,7 +1229,10 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Akimichi Pills aumenta em 5 o dano Affliction de cada uso adicional e pode ser usada até três vezes; a imunidade precisa permanecer ativa em cada ativação que se pretende proteger.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -1258,7 +1261,9 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Akimichi Pills aumenta em 5 o dano Affliction de cada uso adicional e pode ser usada até três vezes; a imunidade precisa permanecer ativa em cada ativação que se pretende proteger.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -7766,7 +7771,9 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -7795,7 +7802,8 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -11004,7 +11012,9 @@
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
         "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
-        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo."
+        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -11034,7 +11044,8 @@
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
         "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
-        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo."
+        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -12697,7 +12708,9 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -12726,7 +12739,8 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -17789,7 +17803,9 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -17818,7 +17834,8 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -18415,7 +18432,9 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -18444,7 +18463,8 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -20815,6 +20835,8 @@
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
         "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior.",
         "A imunidade cobre 3 turnos, mas o risco próprio descrito pode durar 6 turnos; proteção parcial."
       ]
     },
@@ -20845,6 +20867,7 @@
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
         "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior.",
         "A imunidade cobre 3 turnos, mas o risco próprio descrito pode durar 6 turnos; proteção parcial."
       ]
     },
@@ -24197,7 +24220,9 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -24226,7 +24251,8 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -33888,7 +33914,9 @@
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
         "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
         "Em Chakra Transfer, Karin recebe os 5 de dano Affliction; o aliado que a morde recebe a cura. Para cobrir o custo, Kankuro (S) ou Dodai precisa conceder imunidade à própria Karin.",
-        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo."
+        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -33919,7 +33947,8 @@
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
         "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
         "Em Chakra Transfer, Karin recebe os 5 de dano Affliction; o aliado que a morde recebe a cura. Para cobrir o custo, Kankuro (S) ou Dodai precisa conceder imunidade à própria Karin.",
-        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo."
+        "O efeito também atinge um inimigo; para neutralizar o custo próprio, o aliado protegido precisa ser o usuário da habilidade consumidora, não o inimigo alvo.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -41351,7 +41380,9 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Sanshouo Shield termina se Kankuro morrer, mesmo antes de completar os 3 turnos; a proteção não deve ser presumida após esse encerramento.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
@@ -41380,7 +41411,8 @@
       "caveats": [
         "Imunidade a efeitos nocivos não equivale a imunidade a dano; dano Affliction exige imunidade explícita a dano Affliction.",
         "Quando o risco é custo próprio da habilidade consumidora, a imunidade precisa proteger o usuário que paga o custo, não apenas o inimigo afetado ou o aliado beneficiário.",
-        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria."
+        "A imunidade precisa corresponder ao tipo de risco e estar ativa no momento em que ele ocorreria.",
+        "Imunidade previne o dano Affliction enquanto estiver ativa; não recupera vida já perdida por um custo anterior."
       ]
     },
     {
