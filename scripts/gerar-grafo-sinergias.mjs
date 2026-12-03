@@ -135,6 +135,12 @@ const stunPayoffConsumerIds = new Set([
   "hatake-kakashi-s--finishing-raikiri-5",
   "konan-s--sword-of-paper-1"
 ]);
+const damageAmplificationProviderIds = new Set([
+  "yuhi-kurenai--demonic-illusion-tree-binding-death-3",
+  "tsuchi-kin--unnerving-bells-3",
+  "shizune--poison-mist-2",
+  "hatake-kakashi--summoning-ninja-dogs-2"
+]);
 const fullStunProviderIds = new Set([
   "yamanaka-ino--change-of-heart-2",
   "tsuchi-kin--needle-and-bell-trap-2",
@@ -213,7 +219,7 @@ for (const consumer of abilities) {
           "A consumidora depende de alvo marcado e a provedora pode aplicar marca em inimigo.",
           ["Confirmar tipo de marca, mesmo alvo, duração e se a marca pode ser consumida/substituída."]);
       }
-      if (needsDamageAmp && isEnemy(pe) && /damage_taken_increase|damage_vulnerability|damage_amplification|target_damage_amplification/.test(norm(pe.type))) {
+      if (needsDamageAmp && damageAmplificationProviderIds.has(provider.id) && isEnemy(pe) && /damage_taken_increase|damage_vulnerability|damage_amplification|target_damage_amplification/.test(norm(pe.type))) {
         const scopeText = [pe.evidence, pe.trigger, ...(pe.limitations || [])].join(' ');
         const namedSkill = [...scopeText.matchAll(/<SkillName>(.*?)<SkillName>/gi)].map((match) => norm(match[1]).replace(/['’]/g, '').trim());
         const classTags = [...scopeText.matchAll(/<Classes>([^<]+)<Classes>/gi)].map((match) => match[1].trim());
