@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "title": "Índice de utilitários de remoção de efeitos",
+  "source": "data/interpretacoes-habilidades.json + data/habilidades.json",
+  "methodology": [
+    "Índice separado do grafo de sinergias: cleanse genérico não exige inventar uma habilidade consumidora.",
+    "Remover habilidades Affliction, remover dano Affliction e remover todos os efeitos ofensivos são escopos distintos.",
+    "Destinatário e modo de alvo são preservados; limpeza self-only não é suporte a aliado.",
+    "Remoção de habilidades ofensivas do próprio aliado pode ser custo/contrapartida, não cleanse positivo."
+  ],
+  "providers": [
+    {
+      "ability_id": "nohara-rin--healing-touch-2",
+      "character_variant_id": "nohara-rin",
+      "ability_name": "Healing Touch",
+      "utility_type": "ally_affliction_skill_cleanse",
+      "recipient_scope": "self_or_ally",
+      "removal_scope": [
+        "offensive_affliction_skills"
+      ],
+      "effect_type": "healing_and_offensive_affliction_skill_removal",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "ally"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Rin <Defense>cura<Defense> si mesma ou um aliado <Defense>por 25 de vida<Defense> e <Effects>remove<Effects> todas as <Classes>habilidades affliction ofensivas<Classes> dele.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Cura 25 de vida e remove habilidades Affliction ofensivas do alvo. Não é imunidade a dano Affliction.",
+      "limitations": [
+        "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+      ]
+    },
+    {
+      "ability_id": "shizune--healing-resuscitation-regeneration-3",
+      "character_variant_id": "shizune",
+      "ability_name": "Healing Resuscitation Regeneration",
+      "utility_type": "ally_affliction_skill_cleanse",
+      "recipient_scope": "ally",
+      "removal_scope": [
+        "enemy_affliction_skills"
+      ],
+      "effect_type": "ally_healing_and_affliction_skill_removal",
+      "effect_target": "ally",
+      "recipient_options": [],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Usando essa técnica avançada de cura, Shizune <Defense>cura<Defense> um aliado <Defense>em 35 de vida<Defense> e <Effects>remove<Effects> todas as <Classes>habilidades Affliction inimigas<Classes> dele.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Cura 35 de vida e remove habilidades Affliction inimigas do aliado. Não desfaz dano já recebido.",
+      "limitations": [
+        "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "hatake-kakashi-s--kakashi-kamui-2",
+      "character_variant_id": "hatake-kakashi-s",
+      "ability_name": "Kakashi Kamui",
+      "utility_type": "ally_offensive_effect_cleanse",
+      "recipient_scope": "ally_target_mode",
+      "removal_scope": [
+        "all_offensive_effects"
+      ],
+      "effect_type": "dual_target_mode_enemy_piercing_cost_increase_or_ally_cleanse_invulnerability",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "ally"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Se usada em um inimigo, ele <Damage>receberá 45 de dano perfurante<Damage> e por 1 turno o <Classes>custo de suas habilidades<Classes> será <Improvements>aumentado em 2 chakras aleatórios<Improvements>. Se usada em um aliado, todos os <Damage>efeitos ofensivos<Damage> nele serão <Defense>removidos<Defense> e ele se <Defense>tornará invulnerável<Defense> por 1 turno. Esta habilidade <Invisible>ignora invulnerabilidade<Invisible>.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Somente no modo aliado; o modo inimigo causa dano perfurante e aumenta custo. O modo aliado também concede invulnerabilidade por 1 turno.",
+      "limitations": [
+        "Efeito composto; condições, modos e interações estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "yakushi-kabuto-s--charged-mystical-palm-1",
+      "character_variant_id": "yakushi-kabuto-s",
+      "ability_name": "Charged Mystical Palm",
+      "utility_type": "ally_affliction_skill_cleanse",
+      "recipient_scope": "self_or_ally_target_mode",
+      "removal_scope": [
+        "affliction_skills"
+      ],
+      "effect_type": "dual_target_mode_damage_heal_affliction_removal_and_stun_effects",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "ally",
+        "self"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Se usada em um inimigo: Kabuto cura 5 de vida, causa 20 de dano perfurante a esse inimigo e atordoa as habilidedes com efeitos atordoantes dele. <br> Se usada em um aliado ou nele mesmo: Cura 20 de vida, remove todas as habilidades Affliction, e faz ignorar efeitos atordoantes por 1 turno.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Somente no modo aliado/self; o modo inimigo causa dano perfurante e atordoa habilidades. No modo aliado/self também ignora efeitos atordoantes por 1 turno.",
+      "limitations": [
+        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ]
+    },
+    {
+      "ability_id": "naraka-path-pein-s--rejuvenation-3",
+      "character_variant_id": "naraka-path-pein-s",
+      "ability_name": "Rejuvenation",
+      "utility_type": "ally_affliction_skill_cleanse",
+      "recipient_scope": "self_or_ally",
+      "removal_scope": [
+        "affliction_skills"
+      ],
+      "effect_type": "healing_affliction_removal_and_dead_ally_revival_upgrade",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "ally",
+        "self"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Naraka Path Pein (S) usa Rejuvination em si mesmo ou em um aliado, curando-o em 25 de vida e removendo todas as habilidades aflitivas dele. Esta habilidade pode ser usada em aliados mortos. Se usada em um aliado morto, 'Rejuvination' terá seu custo aumentado em 1 chakra Genjutsu e a cura aumentada em 15 permanentemente.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Cura 25 e remove habilidades Affliction. Pode ser usada em aliado morto; nesse caso há melhoria permanente de custo/cura.",
+      "limitations": [
+        "Efeito composto; condições, gatilhos e valores não especificados estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "tobi-s--tobi-sharingan-3",
+      "character_variant_id": "tobi-s",
+      "ability_name": "Tobi Sharingan",
+      "utility_type": "ally_offensive_effect_cleanse",
+      "recipient_scope": "ally_via_kamui_while_active",
+      "removal_scope": [
+        "all_offensive_effects"
+      ],
+      "effect_type": "effect_removal",
+      "effect_target": "ally",
+      "recipient_options": [],
+      "effect_duration": null,
+      "trigger": "Kamui usada em aliado durante Tobi Sharingan",
+      "evidence": "remove todos os efeitos ofensivos",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Tobi Sharingan precisa estar ativo; Kamui remove os efeitos ofensivos quando usada em aliado. A janela de Tobi Sharingan é 4 turnos.",
+      "limitations": []
+    },
+    {
+      "ability_id": "shinobi-alliance-sakura-s--superior-healing-2",
+      "character_variant_id": "shinobi-alliance-sakura-s",
+      "ability_name": "Superior Healing",
+      "utility_type": "ally_affliction_damage_cleanse",
+      "recipient_scope": "ally",
+      "removal_scope": [
+        "enemy_affliction_damage_effects"
+      ],
+      "effect_type": "proportional_healing_affliction_removal_and_seal_cost_cooldown_upgrade",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "ally"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Com suas habilidades superiores de cura, Sakura <Defense>restaura metade da vida perdida de um aliado<Defense>, arredondando para baixo, e <Defense>remove todos os efeitos de dano affliction inimigos<Defense> dele. Enquanto <SkillName>'Strength of a Hundred Seal'<SkillName> estiver ativa, essa habilidade <Improvements>irá custar 1 chakra aleatório e não terá cooldown<Improvements>.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Restaura metade da vida perdida e remove efeitos de dano Affliction inimigos do aliado. Não remover automaticamente outras classes de debuff.",
+      "limitations": [
+        "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "haruno-sakura-s--trained-healing-2",
+      "character_variant_id": "haruno-sakura-s",
+      "ability_name": "Trained Healing",
+      "utility_type": "ally_damage_skill_removal",
+      "recipient_scope": "self_or_ally",
+      "removal_scope": [
+        "offensive_damage_skills"
+      ],
+      "effect_type": "healing_offensive_skill_removal_and_finisher_stack",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "ally"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Usando suas habilidades de cura treinadas, Sakura <Defense>cura<Defense> a sí mesma ou um aliado <Defense>por 25 de vida<Defense> e <Effects>remove<Effects> todas as <Classes>habilidades de dano ofensivas<Classes> dele.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Cura 25 e remove habilidades ofensivas que causam dano. Não classificar como limpeza universal de todos os efeitos negativos.",
+      "limitations": [
+        "Efeito composto; condições, gatilhos e interações estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "shinobi-alliance-chouji-s--super-punch-5",
+      "character_variant_id": "shinobi-alliance-chouji-s",
+      "ability_name": "Super-Punch",
+      "utility_type": "self_negative_effect_cleanse",
+      "recipient_scope": "self_only_while_targeting_enemy",
+      "removal_scope": [
+        "all_negative_effects"
+      ],
+      "effect_type": "negative_effect_removal_damage_uncounterable_and_cost_penalty",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "self"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Chouji soca um inimigo com chakra concentrado, removendo todos os efeitos negativos dele mesmo e causando 30 de dano. Esta habilidade não pode ser counterada ou refletida, e as habilidades de Chouji custarão 2 chakras aleatórios a mais em seguida.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "O alvo do ataque é o inimigo, mas a limpeza é aplicada ao próprio Chouji. Após o uso, as habilidades dele custam +2 chakras aleatórios.",
+      "limitations": [
+        "Efeito composto; exceções, duração e gatilhos estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "yakushi-kabuto--secret-healing-wound-destruction-3",
+      "character_variant_id": "yakushi-kabuto",
+      "ability_name": "Secret Healing Wound Destruction",
+      "utility_type": "self_affliction_skill_cleanse",
+      "recipient_scope": "self",
+      "removal_scope": [
+        "enemy_affliction_skills"
+      ],
+      "effect_type": "affliction_removal_damage_reduction_heal_decay",
+      "effect_target": "self",
+      "recipient_options": [],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Kabuto <Effects>remove<Effects> todas as <Classes>habilidades Affliction inimigas<Classes> de si mesmo, ganha 20 <Defense>pontos de redução de dano<Defense> por 1 turno e <Defense>cura 35 de vida<Defense>. Essa habilidade <Effects>irá curar 5 de vida a menos<Effects> a cada vez que for usada.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Remove habilidades Affliction inimigas de Kabuto, concede redução de dano e cura; a cura diminui a cada uso.",
+      "limitations": [
+        "Efeito composto; detalhes, condições e possíveis interações estão discriminados em review_notes. Não extrapolar além da descrição literal.",
+        "Destinatário inferido como próprio personagem a partir do contexto do kit; confirmar em teste se houver efeito externo implícito."
+      ]
+    },
+    {
+      "ability_id": "tsunade--revitalizing-heal-2",
+      "character_variant_id": "tsunade",
+      "ability_name": "Revitalizing Heal",
+      "utility_type": "self_affliction_skill_cleanse",
+      "recipient_scope": "self_only_target_mode",
+      "removal_scope": [
+        "affliction_skills"
+      ],
+      "effect_type": "target_dependent_healing_or_self_cleanse_and_affliction_immunity",
+      "effect_target": "mixed",
+      "recipient_options": [
+        "enemy",
+        "ally",
+        "self"
+      ],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Se usada <Invisible>em um aliado:<Invisible> Esse aliado irá <Defense>curar 30 de vida<Defense> por 1 turno. <br> Se usada <Invisible>na Tsunade:<Invisible> Ela irá aplicar <SkillName>'Creation Rebirth'<SkillName> em si mesma, <Effects>removendo<Effects> todas as <Classes>habilidades Affliction<Classes> dela, <Defense>curando 35 de vida<Defense> e se tornando <Improvements>imune a dano affliction<Improvements> por 1 turno.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "A limpeza só ocorre quando Revitalizing Heal é usada na própria Tsunade e ativa Creation Rebirth. Usada em aliado, apenas cura.",
+      "limitations": [
+        "Efeito composto; gatilhos, modos e limites não especificados estão discriminados em review_notes."
+      ]
+    },
+    {
+      "ability_id": "uchiha-sasuke-s--passive-cursed-seal-protection-5",
+      "character_variant_id": "uchiha-sasuke-s",
+      "ability_name": "Passive: Cursed Seal Protection",
+      "utility_type": "self_affliction_skill_cleanse",
+      "recipient_scope": "self_triggered_at_health_threshold",
+      "removal_scope": [
+        "offensive_affliction_skills"
+      ],
+      "effect_type": "effect_removal",
+      "effect_target": "self",
+      "recipient_options": [],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "todas as habilidades affliction ofensivas",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Ativa quando Sasuke chega a 50 de vida ou menos; remove suas habilidades Affliction ofensivas e concede defesa destrutível.",
+      "limitations": []
+    },
+    {
+      "ability_id": "shinobi-alliance-sakura-s--strength-of-a-hundred-seal-3",
+      "character_variant_id": "shinobi-alliance-sakura-s",
+      "ability_name": "Strength of a Hundred Seal",
+      "utility_type": "self_offensive_effect_cleanse",
+      "recipient_scope": "self_while_seal_active",
+      "removal_scope": [
+        "all_offensive_effects"
+      ],
+      "effect_type": "three_stack_resource_and_self_cleanse_heal_reactivation",
+      "effect_target": "self_abilities",
+      "recipient_options": [],
+      "effect_duration": null,
+      "trigger": null,
+      "evidence": "Sakura ganha <Effects><SkillText>3 Selos<SkillText><Effects>. Durante esse tempo, sempre que <SkillText>usar uma habilidade que não seja sua invulnerabilidade<SkillText>, ela <Effects>consumirá 1 Selo<Effects>. Enquanto <SkillName>'Strength of a Hundred Seal'<SkillName> estiver ativa, Sakura pode usar essa habilidade novamente sem custo para <Defense>restaurar 25 de vida e remover todos os efeitos ofensivos<Defense> sobre si.",
+      "confidence": "high",
+      "review_status": "manually_reviewed",
+      "source_notes": "Enquanto o selo está ativo, Sakura pode reutilizar a habilidade sem custo para curar 25 e remover efeitos ofensivos sobre si. O consumo de selo nessa reutilização permanece a validar.",
+      "limitations": [
+        "Efeito composto; condições, stacks, gatilhos e ambiguidades estão discriminados em review_notes."
+      ]
+    }
+  ]
+}
