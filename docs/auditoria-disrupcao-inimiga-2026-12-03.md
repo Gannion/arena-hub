@@ -87,3 +87,36 @@ Não criar pares artificiais nem classificar supressão como cancelamento de hab
 4. habilidades marcadas e efeitos cuja duração é reduzida.
 
 Cada relação deverá preservar o alvo, o modo de seleção, o gatilho e a duração. Se não houver consumidor literal compatível, o provedor permanece apenas no índice de utilitários.
+
+
+## Expansão da busca: provedores revisados fora do índice de 27
+
+Uma varredura direcionada dos efeitos/condições manuais identificou outros registros com operações relevantes que não aparecem em `utilitarios-disrupcao-inimiga.json`. Abaixo estão os casos de maior confiança que merecem inclusão ou decisão explícita de escopo:
+
+| Habilidade | Operação literal identificada | Observação de classificação |
+|---|---|---|
+| Yamashiro Aoba (S) — Chakra Imbued Kunai | Imunidade condicional a efeitos benéficos | Só ativa após o inimigo receber habilidade de counter, reflexão ou invulnerabilidade; duração de 1 turno |
+| Yamanaka Inoichi (S) — Mental Invasion | Reversão de habilidade ofensiva e supressão de efeitos não-danosos | Habilidade ofensiva inimiga passa a curar em vez de causar dano; efeitos sem dano são anulados |
+| Yamanaka Ino (S) — Proxy Surveillance | Atraso condicional de habilidade ofensiva | Próxima habilidade ofensiva do inimigo é atrasada em 2 turnos |
+| Nara Shikamaru (S) — Expert Analysis | Supressão de defesa, counter e reflexão | Durante 3 turnos, cada nova habilidade do alvo abre uma janela de 1 turno sem esses efeitos defensivos |
+| Orochimaru (S) — Wave of Swords | Supressão de cura | O inimigo não pode ser curado durante o dano Affliction de 3 turnos |
+| Naraka Path Pein (S) — Judgement | Supressão condicional de cura | Exige alvo afetado por Outer Path; bloqueia cura por 1 turno |
+| Kitsuchi (S) — Granite Fist | Negação de efeitos não-danosos | Anula os efeitos sem dano de qualquer nova habilidade usada pelo alvo por 1 turno |
+| Ao (S) — Sensing Barrier | Supressão defensiva | Impede redução de dano e invulnerabilidade |
+| Yamato (S) — Sanctuary Enlightenment: Enclosing Palm | Supressão de efeitos defensivos | Faz o alvo ignorar todos os efeitos defensivos por 1 turno |
+| Edo Tensei Itachi (S) — Demonic Illusion: Mirage Crow | Supressão de redução de dano e invulnerabilidade | Mantém as duas mecânicas separadas na interpretação |
+| Drunken Lee — Drunken Fist | Supressão de dano | As habilidades do alvo causam 100% menos dano por 1 turno |
+
+Todos os registros acima foram encontrados em interpretações marcadas como revisão manual e possuem evidência na descrição da habilidade. Eles **ainda não foram adicionados ao índice** e não devem ser tratados como provedores já disponíveis no recomendador.
+
+### Exclusões importantes da varredura
+
+Não foram promovidos como disrupção inimiga:
+- efeitos que apenas encerram a própria armadilha/prisão quando o inimigo age;
+- substituições da própria habilidade do usuário;
+- remoção de chakra ou stacks sem relação com cancelamento/remoção de habilidades;
+- stun de habilidades que não implica cancelamento da habilidade em si.
+
+### Próxima implementação recomendada
+
+Separar os novos registros por operação — atraso, negação de efeitos não-danosos, supressão de cura, supressão de dano, supressão defensiva e supressão de counter/reflexão — antes de ampliar o índice. Em seguida, adicionar testes positivos e negativos para cada escopo, sem misturar supressão de efeito com cancelamento de habilidade.
