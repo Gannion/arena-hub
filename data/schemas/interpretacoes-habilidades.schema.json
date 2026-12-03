@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arena Hub - Interpretações de habilidades",
+  "type": "object",
+  "required": [
+    "version",
+    "generated_at",
+    "method",
+    "records"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "method": {
+      "type": "string"
+    },
+    "manual_review_summary": {
+      "type": "object"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "ability_id",
+          "character_variant_id",
+          "ability_name",
+          "effects"
+        ],
+        "properties": {
+          "ability_id": {
+            "type": "string"
+          },
+          "character_variant_id": {
+            "type": "string"
+          },
+          "ability_name": {
+            "type": "string"
+          },
+          "review_status": {
+            "type": "string"
+          },
+          "conditions": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "effects": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "type",
+                "target",
+                "evidence"
+              ],
+              "properties": {
+                "type": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "confidence": {
+                  "type": "string"
+                },
+                "review_required": {
+                  "type": "boolean"
+                },
+                "review_status": {
+                  "type": "string"
+                },
+                "duration": {
+                  "type": "string"
+                },
+                "trigger": {
+                  "type": "string"
+                },
+                "limitations": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "amount": {
+                  "type": "number"
+                },
+                "resource": {
+                  "type": "string"
+                },
+                "conditional": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}
