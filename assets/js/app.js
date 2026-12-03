@@ -449,7 +449,7 @@ function semanticSynergyMatches(profiles) {
         } else if (rule.provider_match.kind === "ally_chakra_supply_or_cost_reduction") {
           const grantsToAlly = /(?:o aliado escolhido|esse aliado|qualquer aliado|um aliado)[\s\S]{0,220}(?:ganha|ganhará|ganhar|recebe|receberá)[\s\S]{0,60}chakra/i.test(description) ||
             /aliado ou inimigo[\s\S]{0,120}concedendo[\s\S]{0,40}chakra[\s\S]{0,40}ao alvo/i.test(description) ||
-            /qualquer aliado que tiver seu chakra removido\/roubado ganhará[\s\S]{0,40}chakra/i.test(description);
+            /qualquer aliado que tiver seu chakra removido\/roubado ganhará[\s\S]{0,40}chakra|aliado ou inimigo[\s\S]{0,120}concedendo[\s\S]{0,40}chakra[\s\S]{0,40}ao alvo/i.test(description);
           const reducesAllyCost = /aliad[\s\S]{0,180}(?:usar|usarem|for usada|receber)[\s\S]{0,160}(?:custo|custar|custarão|custará)[\s\S]{0,100}(?:menos|reduz|diminu)/i.test(description);
           compatible = grantsToAlly || reducesAllyCost;
         }
