@@ -283,6 +283,21 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "imm
   }
 }
 
+const immunitySupportCandidates = graph.candidates.filter((item) => item.relation === "immunity_support");
+assert.equal(immunitySupportCandidates.length, 20,
+  "A família de imunidade deve manter somente os 20 pares de custos Affliction com destinatário aliado compatível.");
+const karinChakraTransferCandidates = immunitySupportCandidates.filter((item) =>
+  item.consumer_ability_id === "karin-s--chakra-transfer-3");
+assert.equal(karinChakraTransferCandidates.length, 2,
+  "Chakra Transfer deve cruzar os dois provedores de imunidade a dano Affliction.");
+assert.ok(karinChakraTransferCandidates.every((item) =>
+  item.consumer_effect_target === "mixed" &&
+  item.caveats.some((caveat) => /Karin recebe os 5 de dano Affliction.*própria Karin/i.test(caveat))),
+  "O custo Affliction de Chakra Transfer é recebido por Karin, não pelo aliado que recebe a cura.");
+const karinTransferInterpretation = interpretationById.get("karin-s--chakra-transfer-3");
+assert.equal(karinTransferInterpretation.effects[0].target, "mixed",
+  "Chakra Transfer deve preservar o destinatário misto: aliado beneficiado e Karin pagando o custo.");
+
 assert.ok(graph.candidates.some((item) =>
   item.relation === "counter_reflection_payoff" &&
   item.consumer_ability_id === "chojuro-s--hiramekarei-kenjutsu-3" &&
