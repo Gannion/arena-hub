@@ -6725,37 +6725,166 @@
       "ability_id": "kankuro-s--kuroari-trap-1",
       "character_variant_id": "kankuro-s",
       "ability_name": "Kuroari Trap",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "enemy",
+          "evidence": "counterada",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "alvo usar nova habilidade ofensiva durante 1 turno"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "15 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "affected_ability": "Karasu Knives",
+          "trigger": "Kuroari Trap counterar habilidade ofensiva"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Armadilha de 1 turno: se o inimigo usar nova habilidade ofensiva, ela é counterada e o alvo recebe 15 de dano adicional de Karasu Knives.",
+      "conditions": []
     },
     {
       "ability_id": "kankuro-s--karasu-knives-2",
       "character_variant_id": "kankuro-s",
       "ability_name": "Karasu Knives",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 25
+        },
+        {
+          "type": "delayed_damage",
+          "target": "enemy",
+          "evidence": "10 de dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "affliction",
+          "duration": "próximo turno"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Karasu: Finishing Knive",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 25 de dano e aplica 10 de dano affliction no próximo turno. Depois, vira Karasu: Finishing Knive por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "kankuro-s--sanshouo-shield-3",
       "character_variant_id": "kankuro-s",
       "ability_name": "Sanshouo Shield",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self_and_allies",
+          "evidence": "5 pontos de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "3 turnos"
+        },
+        {
+          "type": "damage_immunity",
+          "target": "self_and_allies",
+          "evidence": "imunes a dano affliction",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "3 turnos",
+          "scope": "dano affliction"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Salamander Puppet",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "durante o efeito"
+        },
+        {
+          "type": "effect_termination",
+          "target": "self_and_allies",
+          "evidence": "termina se Kankuro morrer",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "morte de Kankuro"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 3 turnos, Kankuro e seus aliados recebem 5 de redução de dano e ficam imunes a dano affliction. Vira Salamander Puppet e termina se Kankuro morrer.",
+      "conditions": []
     },
     {
       "ability_id": "kankuro-s--puppet-distraction-4",
       "character_variant_id": "kankuro-s",
       "ability_name": "Puppet Distraction",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Kankuro (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "kankuro-s--karasu-finishing-knive-5",
       "character_variant_id": "kankuro-s",
       "ability_name": "Karasu: Finishing Knive",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante a um inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "kankuro-s--salamander-puppet-6",
       "character_variant_id": "kankuro-s",
       "ability_name": "Salamander Puppet",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self_or_ally",
+          "evidence": "20 pontos de redução de dano impenetrável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "duration": "1 turno",
+          "scope": "impenetrável"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Kankuro ou um aliado por 1 turno, concedendo 20 pontos de redução de dano impenetrável.",
+      "conditions": []
     },
     {
       "ability_id": "kazekage-gaara-s--desert-missile-1",
@@ -6796,31 +6925,145 @@
       "ability_id": "temari-s--fan-increase-moon-1",
       "character_variant_id": "temari-s",
       "ability_name": "Fan Increase Moon",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "self",
+          "evidence": "5 pontos de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5
+        },
+        {
+          "type": "permanent_damage_bonus",
+          "target": "self",
+          "evidence": "aumenta seu dano em 5 permanentemente",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 5,
+          "duration": "permanente"
+        },
+        {
+          "type": "stacking",
+          "target": "self_ability",
+          "evidence": "acumula",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "max_uses": 3
+        },
+        {
+          "type": "use_limit",
+          "target": "self_ability",
+          "evidence": "3 vezes",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 3
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Fan Interception",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "após o terceiro uso",
+          "duration": "permanente"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede a Temari 5 de redução de dano e aumenta seu dano em 5 permanentemente. Acumula, pode ser usada 3 vezes e depois vira Fan Interception permanentemente.",
+      "conditions": []
     },
     {
       "ability_id": "temari-s--wind-scythe-2",
       "character_variant_id": "temari-s",
       "ability_name": "Wind Scythe",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante a um inimigo.",
+      "conditions": []
     },
     {
       "ability_id": "temari-s--immense-cutting-whirlwind-3",
       "character_variant_id": "temari-s",
       "ability_name": "Immense Cutting Whirlwind",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "evidence": "20 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "all_enemies",
+          "evidence": "reduzindo o dano não affliction deles em 10",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "duration": "1 turno",
+          "scope": "dano não-affliction causado"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano a todos os inimigos e reduz em 10 o dano não-affliction deles por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "temari-s--fan-barrier-4",
       "character_variant_id": "temari-s",
       "ability_name": "Fan Barrier",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Temari (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "temari-s--fan-interception-5",
       "character_variant_id": "temari-s",
       "ability_name": "Fan Interception",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage_reduction",
+          "target": "ally",
+          "evidence": "15 pontos de redução de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "duration": "1 turno"
+        },
+        {
+          "type": "death_immunity",
+          "target": "ally",
+          "evidence": "incapaz de ser morto",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede a um aliado 15 de redução de dano e impede que ele seja morto por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "maki-s--cloth-binding-1",
@@ -7156,31 +7399,157 @@
       "ability_id": "killer-bee-s--kenjutsu-1",
       "character_variant_id": "killer-bee-s",
       "ability_name": "Kenjutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "10 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 10,
+          "damage_type": "piercing",
+          "duration": "4 turnos",
+          "trigger": "inimigo usar nova habilidade não mental em Bee"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "20 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "affected_ability": "Buzz Saw",
+          "trigger": "Kenjutsu ativo"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "evidence": "Final Kenjutsu",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "durante Kenjutsu"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Por 4 turnos, se um inimigo usar nova habilidade não mental em Bee, recebe 10 de dano perfurante. Durante esse tempo, Buzz Saw causa 20 de dano adicional e a habilidade vira Final Kenjutsu.",
+      "conditions": []
     },
     {
       "ability_id": "killer-bee-s--buzz-saw-2",
       "character_variant_id": "killer-bee-s",
       "ability_name": "Buzz Saw",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "20 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "evidence": "20 de dano adicional",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 20,
+          "trigger": "Kenjutsu ativo"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano perfurante e causa 20 de dano adicional durante Kenjutsu.",
+      "conditions": []
     },
     {
       "ability_id": "killer-bee-s--chakra-stream-3",
       "character_variant_id": "killer-bee-s",
       "ability_name": "Chakra Stream",
-      "effects": []
+      "effects": [
+        {
+          "type": "reactive_counter",
+          "target": "attacking_enemy",
+          "evidence": "counterado",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno",
+          "trigger": "primeira nova habilidade usada no protegido"
+        },
+        {
+          "type": "reactive_damage",
+          "target": "attacking_enemy",
+          "evidence": "15 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 15,
+          "damage_type": "piercing",
+          "trigger": "habilidade counterada"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Protege Bee ou um aliado por 1 turno. O primeiro inimigo que usar nova habilidade nele é counterado e recebe 15 de dano perfurante.",
+      "conditions": []
     },
     {
       "ability_id": "killer-bee-s--strong-defense-4",
       "character_variant_id": "killer-bee-s",
       "ability_name": "Strong Defense",
-      "effects": []
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "evidence": "invulnerável",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "duration": "1 turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Torna Killer Bee (S) invulnerável por 1 turno.",
+      "conditions": []
     },
     {
       "ability_id": "killer-bee-s--final-kenjutsu-5",
       "character_variant_id": "killer-bee-s",
       "ability_name": "Final Kenjutsu",
-      "effects": []
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "evidence": "35 de dano perfurante",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "amount": 35,
+          "damage_type": "piercing"
+        },
+        {
+          "type": "conditional_instant_kill",
+          "target": "enemy",
+          "evidence": "5 ou menos",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "vida do inimigo cair para 5 ou menos"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "enemy",
+          "evidence": "ignora invulnerabilidade",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_requirement",
+          "target": "enemy",
+          "evidence": "recebeu dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed",
+          "trigger": "alvo recebeu dano de outra habilidade de Killer Bee no último turno"
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 35 de dano perfurante. Se a vida do inimigo cair para 5 ou menos, mata-o instantaneamente. Ignora invulnerabilidade e só pode ser usada em alvo que recebeu dano de outra habilidade de Killer Bee no turno anterior.",
+      "conditions": []
     },
     {
       "ability_id": "hachibi-bee-s--hachibi-chakra-bones-1",
@@ -12388,8 +12757,24 @@
       "aburame-torune-s--super-leap-4",
       "aburame-torune-s--venom-beetle-5",
       "chiyo-s--one-s-own-life-reincarnation-5",
+      "kankuro-s--kuroari-trap-1",
+      "kankuro-s--karasu-knives-2",
+      "kankuro-s--sanshouo-shield-3",
+      "kankuro-s--puppet-distraction-4",
+      "kankuro-s--karasu-finishing-knive-5",
+      "kankuro-s--salamander-puppet-6",
+      "temari-s--fan-increase-moon-1",
+      "temari-s--wind-scythe-2",
+      "temari-s--immense-cutting-whirlwind-3",
+      "temari-s--fan-barrier-4",
+      "temari-s--fan-interception-5",
       "akatsuchi-s--high-speed-assault-1",
       "akatsuchi-s--golem-2",
+      "killer-bee-s--kenjutsu-1",
+      "killer-bee-s--buzz-saw-2",
+      "killer-bee-s--chakra-stream-3",
+      "killer-bee-s--strong-defense-4",
+      "killer-bee-s--final-kenjutsu-5",
       "raikage-s--lightning-release-1",
       "mizukage-s--lava-wall-1",
       "itachi-body-double-s--finger-genjutsu-1",
@@ -12401,7 +12786,7 @@
       "white-zetsu-s--clones-assault-2",
       "shinobi-alliance-chouji-s--human-bullet-tank-2"
     ],
-    "reviewed_count": 153,
+    "reviewed_count": 169,
     "reviewed_at": "2026-12-03"
   }
 }
