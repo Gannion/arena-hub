@@ -18,7 +18,7 @@ const interpretationById = new Map(interpretations.map((item) => [item.ability_i
 const characterIds = new Set(characters.map((item) => item.id));
 
 assert.equal(enemyDisruptionUtilities.schema_version, 1, "Índice de disrupção inimiga precisa declarar schema version.");
-assert.equal(enemyDisruptionUtilities.providers.length, 28, "Índice deve manter os 27 provedores/operações de disrupção revisados.");
+assert.equal(enemyDisruptionUtilities.providers.length, 28, "Índice deve manter os 28 provedores/operações de disrupção revisados.");
 for (const utility of enemyDisruptionUtilities.providers) {
   const ability = abilityById.get(utility.ability_id);
   const interpretation = interpretationById.get(utility.ability_id);
