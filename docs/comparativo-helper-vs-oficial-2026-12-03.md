@@ -236,6 +236,41 @@ O usuário confirmou que **Gaara** e **Rehabilitated Gaara** são personagens di
 - Os nomes oficiais `Gaara of the Desert` e `Gaara Rehabilitated` devem ser avaliados separadamente como possíveis correspondências, respectivamente, e não como prova de que os dois registros do Helper sejam a mesma entidade.
 - Cada forma/versão deve manter seu próprio ID no Arena Hub. Uma equivalência de nome entre fontes só será aceita quando a identidade da versão estiver confirmada por evidências adicionais (habilidades, descrição, imagem ou documentação do jogo).
 
+## Validação da pool oficial pelo usuário
+
+Em 03/12/2026, o usuário confirmou que os seguintes nomes/variantes existem na pool oficial do jogo:
+
+- Touji Mizuki
+- Cursed Seal Mizuki
+- Sakon
+- Edo Tensei Sakon (S)
+- Kimimaro
+- Edo Tensei Kimimaro (S)
+- Yondaime Hokage (em vez do rótulo histórico do Helper, Hokage Minato)
+- Tsuchikage (S) (em vez do rótulo histórico Ohnoki)
+- Roshi
+- Tobi (S)
+- Shinobi War Tobi (S)
+- Uchiha Madara
+
+Correspondências registradas:
+- Mizuki → Touji Mizuki
+- Sakon and Ukon → Sakon
+- Edo Tensei Sakon and Ukon → Edo Tensei Sakon (S)
+- Kaguya Kimimaro → Kimimaro
+- Edo Tensei Kimimaro → Edo Tensei Kimimaro (S)
+- Hokage Minato → Yondaime Hokage
+- Ohnoki → Tsuchikage (S)
+- Uchiha Madara → Uchiha Madara
+
+**Roshi:** o usuário confirma que existe na pool oficial, mas a entrada não apareceu no snapshot de 228 personagens coletado nesta data. Isso é uma divergência de extração/catalogação que precisa ser investigada; a confirmação do usuário não deve ser descartada.
+
+**Tobi:** o usuário confirma duas variantes oficiais distintas, Tobi (S) e Shinobi War Tobi (S). O registro histórico Tobi do Helper não será associado automaticamente a uma delas. A relação permanece pendente para validação.
+
+O usuário também esclareceu que os demais nomes da lista preliminar de candidatos exclusivos do Helper que não foram citados acima não existem na pool oficial. Portanto, devem permanecer como registros históricos do Helper e não ser promovidos ao catálogo oficial do Arena Hub.
+
+O arquivo estruturado de mapeamento e validação é data/importacao-helper/mapeamento-aliases.json.
+
 ## Limitações importantes
 
 1. O arquivo do Helper é histórico e não representa necessariamente a versão atualmente hospedada em `na-helper.vercel.app`.
