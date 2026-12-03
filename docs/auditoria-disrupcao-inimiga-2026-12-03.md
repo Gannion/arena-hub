@@ -120,3 +120,20 @@ Não foram promovidos como disrupção inimiga:
 ### Próxima implementação recomendada
 
 Separar os novos registros por operação — atraso, negação de efeitos não-danosos, supressão de cura, supressão de dano, supressão defensiva e supressão de counter/reflexão — antes de ampliar o índice. Em seguida, adicionar testes positivos e negativos para cada escopo, sem misturar supressão de efeito com cancelamento de habilidade.
+
+
+## Caso de conflito confirmado para modelagem: Konohamaru (S)
+
+A habilidade `sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3` pune por 2 turnos um inimigo que receba uma nova habilidade benéfica de um membro da própria equipe, causando 15 de dano.
+
+O grafo atual não registra conflito com os seguintes provedores:
+
+| Provedor | Interação com o gatilho de Konohamaru | Classificação |
+|---|---|---|
+| Young Konan (S) — Winding Paper Shuriken | O alvo ignora todos os efeitos benéficos por 1 turno | Conflito direto, se o alvo e a janela coincidirem |
+| Yamashiro Aoba (S) — Chakra Imbued Kunai | Após receber habilidade de counter/reflexão/invulnerabilidade, o alvo ignora efeitos benéficos por 1 turno | Conflito condicional, se o gatilho de Aoba ocorrer durante a janela de Konohamaru |
+| Kitsuchi (S) — Granite Fist | Anula efeitos não-danosos de qualquer nova habilidade usada pelo alvo por 1 turno | Conflito provável, condicionado à mesma habilidade/alvo e à janela ativa |
+
+Outros supressores limitados à próxima habilidade ofensiva — Tobi (S) Kamui Snare, Edo Tensei Hanzo (S) Salamander Swallow e Yamanaka Inoichi (S) Mental Invasion — podem bloquear o componente benéfico quando a habilidade ofensiva usada pelo inimigo também concede esse tipo de efeito. Esses casos exigem ressalva explícita e não devem ser generalizados para qualquer habilidade benéfica.
+
+**Proposta de relação:** `beneficial_effect_punishment_trigger_conflict`, com evidência do gatilho consumidor e do efeito supressor, e ressalvas sobre mesmo inimigo, origem aliada do buff e sobreposição temporal. Essa relação deve ser classificada como conflito, nunca como sinergia positiva.
