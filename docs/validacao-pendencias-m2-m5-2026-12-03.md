@@ -92,3 +92,23 @@ O Montador agora:
 O novo teste `scripts/testar-montador-equipes.mjs` foi executado no workflow oficial **#302**, concluído com sucesso. Ele cobre coleções com 2, 3, 4 e 8 personagens, inclusive uma coleção parcialmente desbloqueada.
 
 O workflow **#300** também passou com a regressão de 12 interações de substituição de Mind Puppet Switch, incluindo a duração de 2 turnos e a distinção de cancelamento. O snapshot vigente preserva os 12 pares de atraso de White Rage e os 12 de substituição de Fu como interações temporais condicionais, não como sinergias positivas confirmadas.
+
+
+## Refinamento de stun e custo próprio — 03/12/2026
+
+O snapshot foi reduzido para **1.478 candidatos** (229 variantes, 1.031 habilidades e 143 variantes consumidoras). Duas famílias amplas foram refinadas:
+- `protection_window`: 1.825 → **252** candidatos; agora representa apenas cura explícita de aliado para possível recuperação de custo próprio, não defesa/invulnerabilidade genérica.
+- `setup_payoff_stun`: 1.201 → **28** candidatos; somente dois consumidores genéricos (Finishing Raikiri e Sword of Paper) e 14 provedores de stun do personagem inteiro. Stun de habilidades foi excluído.
+
+A revisão também separou sequências internas nomeadas:
+- Tayuya — Demonic Flute Illusion → Doki Ghosts.
+- Izumo e Kotetsu (S) — Starch Syrup Capturing Field → Mace Crush.
+
+Essas sequências não entram como sinergias externas e são verificadas pelo Montador via `explicitInternalCombos`.
+
+O workflow oficial **#321** passou com:
+- testes do grafo para os 28 pares de stun, incluindo caso positivo com Needle and Bell Trap e caso negativo com Rasengan;
+- regressões de custo próprio, incluindo cura de aliado e rejeição de defesa destrutível como mitigação Affliction;
+- teste dinâmico do Montador para personagens desbloqueados, diversidade de trios, riscos semânticos e sequências internas.
+
+A redução do total de 4.252 para 1.478 é resultado combinado dos refinamentos de custo próprio, stun, interferência e cooldown; não deve ser atribuída a uma única família.
