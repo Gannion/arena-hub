@@ -705,6 +705,7 @@ function semanticSynergyMarkup(profiles) {
   if (!matches.length) return '<p class="meta">Nenhuma regra semântica cadastrada se aplica a esta equipe.</p>';
   return matches.map(({ rule, consumer, consumerAbility, providerHits }) => {
     const consumerName = consumer.character.variant_name || consumer.character.base_name;
+    const providers = profiles.filter((profile) => profile.character.id !== consumer.character.id);
     const sourcesUsed = [...new Set([...(consumerAbility.sources || []), ...providerHits.flatMap((hit) => hit.ability.sources || [])])];
     const providerMarkup = providerHits.length
       ? '<ul>' + providerHits.map((hit) => '<li><b>' + escapeHtml(hit.character) + ' — ' +
