@@ -50,3 +50,21 @@ Para cada tipo de gatilho reativo, testar:
 3. Verificar se o gatilho reativo ocorre no uso, no atraso ou na resolução.
 4. Verificar se a habilidade original resolve no turno seguinte ou se Sage Art: Mystical Palm a substitui.
 5. Repetir com habilidades Action, Delayed e Instant, sem extrapolar a regra de uma classe para outra.
+
+
+## 2. Substituição de habilidades do inimigo — Mind Puppet Switch (Fu S)
+
+Foi identificada uma segunda interação temporal distinta de White Rage: **Mind Puppet Switch**, de Yamanaka Fu (S), countera a primeira habilidade ofensiva Física ou de Chakra usada contra Fu ou um aliado durante 1 turno e substitui todas as habilidades do atacante por **Mind Puppet Switch - Attack** durante 2 turnos.
+
+Foram gerados **12 candidatos** na família `enemy_ability_replacement_timing_interaction`, usando as mesmas 12 consumidoras reativas listadas acima.
+
+A relação não é cancelamento genérico:
+- O primeiro ataque elegível é counterado; a substituição acontece como consequência desse counter.
+- O atacante fica com o kit substituído por 2 turnos.
+- O gatilho reativo pode ser registrado no uso da habilidade original counterada ou na resolução da habilidade substituta; isso precisa ser testado.
+- A habilidade substituta pode não cumprir o requisito de classe de consumidores específicos, como um efeito que reage somente a Physical.
+- A janela de counter de Fu é de 1 turno; a substituição do kit dura 2 turnos.
+
+A família foi adicionada aos riscos semânticos exibidos no Montador e na síntese do trio. A suíte exige 12 pares, a variante provedora exata, a classe Física/Chakra, a duração de 2 turnos e a ressalva de que substituição não equivale a cancelamento.
+
+**Teste em partida necessário:** ativar cada consumidora antes de Mind Puppet Switch; fazer o inimigo usar uma habilidade Physical/Chakra contra Fu ou aliado; verificar se o gatilho reativo ocorre antes do counter, depois do counter ou quando a habilidade substituta resolve. Repetir com uma habilidade não elegível para confirmar que a armadilha não ativa.
