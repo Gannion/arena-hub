@@ -22,7 +22,7 @@
 | Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Inicial | 615 habilidades revisadas manualmente (59,65%); demais registros permanecem candidatos |
+| Interpretação semântica | Inicial | 627 habilidades revisadas manualmente (60,81%); demais registros permanecem candidatos |
 | Banco de sinergias | Inicial | Três regras curadas iniciais e motor para localizar relações candidatas de preparação de alvo e suporte de recurso |
 | Avaliação de pares e trios | Parcial | Cobertura de funções e cruzamento semântico; ainda faltam famílias de interação e revisão ampla |
 | Recomendador inteligente | Em desenvolvimento | Ordenação lexicográfica por evidência, candidatos, cobertura e diversidade; ainda não é recomendador competitivo validado |
@@ -71,8 +71,8 @@
 - 229 variantes de personagem.
 - 1.031 habilidades oficiais cadastradas.
 - 1.031 registros estruturais de interpretação, mas isso não significa revisão manual.
-- 615 habilidades revisadas manualmente (59,65%), distribuídas por 108/229 variantes.
-- 1.447 efeitos e condições estruturados identificados; 1.327 revisados manualmente e 120 ainda não revisados.
+- 627 habilidades revisadas manualmente (60,81%), distribuídas por 108/229 variantes.
+- 1.453 efeitos e condições estruturados identificados; 1.339 revisados manualmente e 114 ainda não revisados.
 - 1.634 sinais heurísticos candidatos em 11 categorias.
 - 331 referências explícitas entre habilidades em 133 variantes, agora detectadas pelo parser corrigido; ainda precisam de interpretação da ordem e condição.
 - O relatório por variante é gerado sob demanda pelo script de revisão semântica.
@@ -180,3 +180,8 @@ Foram concluídos os kits de Hanzo of the Salamander (S), Haruno Sakura (S) e Ha
 ### Lote de revisão — 03/12/2026 (continuação 17)
 
 Foram concluídos os kits de Hatake Kakashi (S), Hebi Sasuke (S) e Hidan (S). A análise registrou a preparação e finalização de Kakashi, incluindo a modalidade ofensiva/defensiva de Kamui; o bônus de dano global e execução por limiar de Kirin de Hebi Sasuke; e a sequência de marca, reflexão e finalizador de Hidan. A cobertura chegou a 615/1.031 habilidades (59,65%), distribuídas por 144/229 variantes, com 124 variantes completas. A camada contém 1.447 efeitos/condições, dos quais 1.327 revisados manualmente e 120 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Lote de revisão — 03/12/2026 (continuação 18)
+
+Foram concluídos os kits de Hoshigaki Kisame, Hoshigaki Kisame (S) e Hozuki Suigetsu (S). Foram documentados os atordoamentos por classe e drenagem de chakra de Kisame; a mecânica persistente de Hungry Sharks, o alvo reativo e a amplificação por Shark Bomb; e os stacks de defesa, dano e geração de chakra do kit de Suigetsu. A cobertura chegou a 627/1.031 habilidades (60,81%), distribuídas por 147/229 variantes, com 127 variantes completas. A camada contém 1.453 efeitos/condições, dos quais 1.339 revisados manualmente e 114 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
