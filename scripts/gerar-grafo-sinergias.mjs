@@ -370,7 +370,7 @@ for (const consumer of abilities) {
         if (counterProviderPhysicalOnly) {
           counterPairCaveats.push("Interseção de classe com Hiramekarei Kenjutsu: somente habilidades Physical satisfazem o par; habilidades Chakra são excluídas pelo requisito não-Chakra de Chojuro.");
         } else if (/ofensiva.{0,45}(?:dano|cause dano)|habilidade de dano ofensiva/i.test(counterProviderScopeText)) {
-          counterPairCaveats.push("O gatilho do provedor exige habilidade ofensiva que cause dano; habilidades não-danosas não ativam esse counter.");
+          counterPairCaveats.push("O gatilho do provedor exige habilidade ofensiva que cause dano e não-Chakra para coincidir com Chojuro; habilidades não-danosas ou Chakra não ativam este par.");
         } else {
           counterPairCaveats.push("A habilidade inimiga precisa respeitar o gatilho literal do provedor e também ser não-Chakra, conforme a janela de Chojuro.");
         }
