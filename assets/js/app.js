@@ -545,10 +545,6 @@ function isStunEffect(effect) {
   return effectTypeIncludes(effect, ["stun", "atordo"], ["immunity", "imunidade", "duration", "duração", "reduction", "redução"]);
 }
 
-function isDamageEffect(effect) {
-  return effectTypeIncludes(effect, ["damage", "dano", "piercing", "affliction", "aflição", "execute", "execução"], ["reduction", "redução", "immunity", "imunidade", "taken_increase", "vulnerability", "amplification", "bonus", "increase", "aumento"]);
-}
-
 function isDefenseDisruptionEffect(effect) {
   return effectTypeIncludes(effect, ["defense_lock", "defense_suppression", "destroy_defense", "defense_destruction", "disable_defense", "bypass_invulnerability", "damage_reduction_removal", "defensive_effect_bypass", "defense_lockout"]) ||
     /(?:não poderá|não pode|incapaz de).{0,60}(?:reduzir dano|se tornar invulnerável)|(?:ignora|ignorar|remove|destrói).{0,50}(?:invulnerabilidade|defesa destrutível|redução de dano)/i.test(effect?.evidence || "");
@@ -582,7 +578,10 @@ function candidateInteractionMatches(profiles) {
         effectTypeIncludes(effect, ["self_damage", "self_affliction", "life_cost", "health_cost", "self_health_cost"])
       ) || /(?:sofre|sofrerá|recebe|causa a si mesmo).{0,40}(?:dano|affliction|aflição)/i.test(description);
       const hasAllyTarget = /(?:um aliado|aliado escolhido|aliados|an ally|selected ally|allies)/i.test(description);
-      const hasCooldownNeed = /(?:cooldown|tempo de recarga).{0,60}(?:aument|adicional|reduz|reset|reinici)/i.test(consumerText);
+      const hasCooldownNeed = consumerEffects.some((effect) =>
+        effectTypeIncludes(effect, ["cooldown_increase", "cooldown_penalty"]) &&
+        /self_ability|self_abilities|self_all_abilities/i.test(String(effect.target || ""))
+      ) || /(?:essa habilidade|esta habilidade|this ability).{0,80}(?:cooldown|tempo de recarga).{0,45}(?:aumentará|aumenta|increased|increases)/i.test(description);
       if (!hasDamagePayoff && !hasStunnedTargetCondition && !hasMarkedTargetCondition && !hasDamageTakenCondition && !needsResourceSupport && !hasSelfCost && !hasAllyTarget && !hasCooldownNeed) return;
 
       profiles.filter((profile) => profile.character.id !== consumerProfile.character.id).forEach((providerProfile) => {
@@ -590,7 +589,6 @@ function candidateInteractionMatches(profiles) {
           reviewedEffectsFor(providerAbility).forEach((effect) => {
             const enemyTarget = effectTargetsEnemy(effect, providerAbility);
             const allyTarget = effectTargetsAlly(effect, providerAbility);
-            const type = String(effect.type || "").toLocaleLowerCase("pt-BR");
             const allySupply = effectTypeIncludes(effect, ["chakra_gain", "resource_gain", "chakra_transfer"]) && allyTarget;
             const allyCostReduction = effectTypeIncludes(effect, ["cost_reduction", "cost_decrease"]) && allyTarget;
             const providerStun = isStunEffect(effect) && enemyTarget;
@@ -598,8 +596,8 @@ function candidateInteractionMatches(profiles) {
             const providerDamageAmp = effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]) && enemyTarget;
             const providerMark = effectTypeIncludes(effect, ["mark", "marca"]) && enemyTarget;
             const allyProtection = allyTarget && effectTypeIncludes(effect, ["damage_reduction", "defense", "invulnerability", "counter", "reflect", "healing", "heal", "immunity", "protection", "cura"]);
-            const cooldownSupport = effectTypeIncludes(effect, ["cooldown_reduction", "cooldown_reset", "cooldown_suppression"]) &&
-              (allyTarget || /self_abilities|self_ability|self_all_abilities/.test(String(effect.target || "")));
+            const cooldownSupport = effectTypeIncludes(effect, ["cooldown_reduction", "cooldown_reset", "cooldown_suppression"]) && allyTarget;
+            const reactiveSupport = allyTarget && effectTypeIncludes(effect, ["counter", "reflect", "reactive_damage", "reactive_counter", "reactive_reflect"]);
             const add = (relation, reason, family) => {
               const key = consumerAbility.id + "|" + providerAbility.id + "|" + relation;
               if (seen.has(key)) return;
@@ -633,6 +631,9 @@ function candidateInteractionMatches(profiles) {
             }
             if (hasAllyTarget && allyProtection) {
               add("proteção complementar de aliado", "Ambas as habilidades interagem com aliados: uma oferece proteção/recuperação e a outra tem alvo aliado. A compatibilidade depende de o mesmo aliado poder receber os dois efeitos.", "protection_window");
+            }
+            if ((hasAllyTarget || hasSelfCost) && reactiveSupport) {
+              add("contrajogo reativo", "O parceiro possui counter/reflexão ou efeito reativo direcionado a aliado, enquanto a outra habilidade envolve aliado ou custo próprio. Confirmar o alvo protegido, a classe que aciona o gatilho e a janela de duração.", "reactive_support");
             }
             if (hasCooldownNeed && cooldownSupport) {
               add("suporte de recarga", "Uma habilidade do parceiro reduz ou reinicia recarga, enquanto o kit beneficiado apresenta dependência de cooldown. Confirmar se a habilidade afetada é a mesma e se o efeito pode alcançar outro personagem.", "resource_support");
