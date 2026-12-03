@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "comparison_date": "2026-12-03",
+  "sources": {
+    "helper": {
+      "repository": "Patryqss/NA-Helper",
+      "path": "frontend/src/allChars.json",
+      "commit_blob": "263ce670ada216e482ffee5148df2d6a2e040ed5",
+      "status": "historical_snapshot"
+    },
+    "official": {
+      "path": "data/importacao-oficial/catalogo-personagens.json",
+      "catalog_version": "9f0bdafd370987e702632bd47ec5d724c20e3684"
+    }
+  },
+  "identity_rules": [
+    "Do not merge distinct character forms merely because their names share a base name.",
+    "Keep normal and (S) variants separate unless the game explicitly establishes they are the same record.",
+    "A confirmed cross-source alias maps two source labels to one identity; it does not erase distinct forms within either source."
+  ],
+  "matches": [
+    {
+      "helper_name": "Gaara",
+      "official_name": "Gaara of the Desert",
+      "status": "confirmed_alias",
+      "confidence": "high",
+      "evidence": ["Identical character description in both snapshots", "Matching character concept and form"]
+    },
+    {
+      "helper_name": "Rehabilitated Gaara",
+      "official_name": "Gaara Rehabilitated",
+      "status": "confirmed_alias",
+      "confidence": "high",
+      "evidence": ["Descriptions identify the same post-Naruto rehabilitated form", "Matching character form"]
+    },
+    {
+      "helper_name": "Shukaku Gaara",
+      "official_name": "Shukaku Gaara",
+      "status": "exact_name",
+      "confidence": "high",
+      "evidence": ["Exact name in both snapshots", "Descriptions identify the same Shukaku form"]
+    },
+    {
+      "helper_name": "Kazekage Gaara",
+      "official_name": "Kazekage Gaara (S)",
+      "status": "needs_user_validation",
+      "confidence": "medium",
+      "evidence": ["Matching skill names: Desert Missile, Desert Prison, Sand Summoning, Sand Sphere", "Official source explicitly marks the variant (S), Helper snapshot does not"]
+    },
+    {
+      "helper_name": "Commander Gaara",
+      "official_name": "Shinobi Alliance Gaara (S)",
+      "status": "needs_user_validation",
+      "confidence": "medium",
+      "evidence": ["Matching description of Gaara as commander of the Shinobi Alliance", "Matching skills: Sand Binding Prison and Desert Layered Imperial Funeral Seal", "Official source explicitly marks the variant (S), Helper snapshot does not"]
+    }
+  ],
+  "confirmed_distinct_forms": [
+    {
+      "helper_names": ["Gaara", "Rehabilitated Gaara"],
+      "status": "distinct_characters",
+      "validated_by": "user",
+      "evidence": "User explicitly confirmed these are different characters."
+    }
+  ]
+}
