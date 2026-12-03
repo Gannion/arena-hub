@@ -85,6 +85,25 @@ O arquivo `data/utilitarios-remocao-efeitos.json` agora registra **13 utilitári
 - A suíte de regressão valida cada entrada contra a habilidade e a interpretação revisada de origem.
 - Remoção de habilidades de dano (Trained Healing) permanece separada de cleanse universal; modos self-only não são apresentados como suporte a parceiro.
 
+## Índice estruturado de disrupção inimiga
+
+O arquivo `data/utilitarios-disrupcao-inimiga.json` registra **25 operações/provedores** com evidência literal, tipo interpretado, destinatário, duração, gatilho, operações secundárias e ressalvas. Ele mantém separadas:
+- Supressão de efeitos não-danosos, supressão de efeitos benéficos e redução de duração.
+- Supressão de cura e supressão global de defesa destrutível.
+- Aumento de cooldown, congelamento/paralisia de cooldown e penalidade aplicada apenas à habilidade counterada.
+- Atraso de habilidade, encerramento de habilidade Delayed e cancelamento de habilidade Delayed.
+- Remoção de habilidades defensivas e remoção condicional de habilidades do inimigo.
+
+**Distinções semânticas cobertas por regressão:**
+- Kamui Snare e Salamander Swallow suprimem efeitos não-danosos; não cancelam a habilidade inteira.
+- White Rage atrasa a habilidade ofensiva inimiga; a substituição no próximo turno é da própria habilidade White Rage por Mystical Palm.
+- Bashosen: Coil of Fire encerra o efeito em cada inimigo quando ele usa uma nova habilidade; não cancela essa nova habilidade.
+- Contaminated Battlefield afeta todos os personagens, inclusive aliados de Hanzo.
+- Izanami aumenta em 3 o cooldown da habilidade que foi counterada com sucesso, não todos os cooldowns do inimigo.
+- Dust Implode só remove habilidades quando o alvo está afetado por Detachment of Primitive World.
+
+A suíte oficial compara os 25 registros com os efeitos revisados em `data/interpretacoes-habilidades.json` e com a descrição literal da habilidade.
+
 ## Próxima ação no motor
 
 Criar provedores distintos:
