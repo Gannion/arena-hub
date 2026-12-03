@@ -150,5 +150,14 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
   item.provider_ability_id === "baki--flak-jacket-3"), false,
   "Imunidade a efeitos nocivos que exclui dano não protege contra dano Affliction.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "immunity_support" &&
+  item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
+  item.provider_ability_id === "yahiko-s--squad-leader-4"), false,
+  "Imunidade pessoal de Yahiko não deve ser atribuída ao aliado protegido pela reflexão.");
+assert.equal(graph.candidates.some((item) =>
+  item.relation === "immunity_support" &&
+  item.consumer_ability_id === "tsunade--creation-rebirth-5"), false,
+  "Uma habilidade que já concede imunidade própria não deve ser tratada como risco que precisa de imunidade externa.");
 
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
