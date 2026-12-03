@@ -685,6 +685,18 @@ assert.ok(ameyuriConditionalPayoffs.length >= 8,
 assert.ok(ameyuriConditionalPayoffs.every((item) =>
   item.consumer_evidence.includes("tempos de recarga aumentados ou paralisados")),
   "Candidatos de cooldown devem preservar a condição literal completa da consumidora.");
+for (const [providerId, expectedCaveat] of [
+  ["edo-tensei-itachi-s--izanami-7", /somente o cooldown atual da habilidade que foi counterada/i],
+  ["karatachi-yagura--bloodshed-2", /só aumenta cooldown se o inimigo não usar uma nova habilidade/i],
+  ["edo-tensei-kinkaku-s--bashosen-coil-of-fire-2", /termina no inimigo quando ele usa uma nova habilidade/i],
+  ["sennin-kabuto-s--sage-art-white-rage-3", /paralisia do personagem é um efeito separado/i],
+  ["kidoumaru--summoning-kyodaigumo-2", /nova habilidade depois da ativação do provedor/i],
+  ["kisame-body-double-s--explosive-water-shock-wave-3", /nova habilidade depois da ativação do provedor/i]
+]) {
+  const pair = ameyuriConditionalPayoffs.find((item) => item.provider_ability_id === providerId);
+  assert.ok(pair && pair.caveats.some((caveat) => expectedCaveat.test(caveat)),
+    "Setup por cooldown precisa preservar a condição específica do provedor: " + providerId);
+}
 assert.equal(ameyuriConditionalPayoffs.some((item) =>
   item.provider_ability_id === "edo-tensei-ameyuri-s--lightning-rain-2" ||
   item.provider_ability_id === "edo-tensei-ameyuri-s--lightning-flow-trap-3"), false,
