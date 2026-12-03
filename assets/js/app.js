@@ -662,6 +662,8 @@ function candidateInteractionMatches(profiles) {
       const notes = consumerInterpretation?.review_notes || "";
       const consumerText = (description + " " + notes).toLocaleLowerCase("pt-BR");
       const hasDamagePayoff = /(?:caus(?:a|ando|ar|ará)|receb(?:e|erá)|causar|causa).{0,45}(?:\d+\s+de\s+)?(?:dano|damage)|dano perfurante|piercing damage/i.test(description);
+      const needsEnemyCooldownIncrease = /(?:dano adicional|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)/i.test(description);
+      const needsEnemyCooldownFreeze = /(?:dano adicional|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)/i.test(description);
       const hasStunnedTargetCondition =
         /(?:if|when|while).{0,55}(?:enemy|target).{0,35}(?:stunned|marked)|(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}(?:atordoado|marcado)|(?:alvo|inimigo).{0,35}(?:atordoado|marcado)/i.test(consumerText);
       const hasMarkedTargetCondition = /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,55}(?:enemy|target).{0,35}marked/i.test(consumerText);
@@ -683,7 +685,7 @@ function candidateInteractionMatches(profiles) {
         effectTypeIncludes(effect, ["cooldown_increase", "cooldown_penalty"]) &&
         /self_ability|self_abilities|self_all_abilities/i.test(String(effect.target || ""))
       ) || /(?:essa habilidade|esta habilidade|this ability).{0,80}(?:cooldown|tempo de recarga).{0,45}(?:aumentará|aumenta|increased|increases)/i.test(description);
-      if (!hasDamagePayoff && !hasStunnedTargetCondition && !hasMarkedTargetCondition && !hasDamageTakenCondition && !needsResourceSupport && !hasSelfCost && !hasAllyTarget && !hasCooldownNeed) return;
+      if (!hasDamagePayoff && !hasStunnedTargetCondition && !hasMarkedTargetCondition && !hasDamageTakenCondition && !needsResourceSupport && !hasSelfCost && !hasAllyTarget && !hasCooldownNeed && !needsEnemyCooldownIncrease && !needsEnemyCooldownFreeze) return;
 
       profiles.filter((profile) => profile.character.id !== consumerProfile.character.id).forEach((providerProfile) => {
         providerProfile.skills.forEach((providerAbility) => {
@@ -698,6 +700,14 @@ function candidateInteractionMatches(profiles) {
             const providerMark = effectTypeIncludes(effect, ["mark", "marca"]) && enemyTarget;
             const allyProtection = allyTarget && effectTypeIncludes(effect, ["damage_reduction", "defense", "invulnerability", "counter", "reflect", "healing", "heal", "immunity", "protection", "cura"]);
             const cooldownSupport = effectTypeIncludes(effect, ["cooldown_reduction", "cooldown_reset", "cooldown_suppression"]) && allyTarget;
+            const providerCooldownText = String(effect.evidence || "");
+            const providerMixedEnemyCooldown = String(effect.target || "").toLowerCase() === "mixed" &&
+              /(?:(?:inimig|enemy).{0,110}(?:habilidade|skill).{0,110}(?:cooldown|tempo de recarga).{0,45}(?:aumentad|adicional)|(?:habilidade|skill).{0,110}(?:inimig|enemy).{0,110}(?:cooldown|tempo de recarga).{0,45}(?:aumentad|adicional))/i.test(providerCooldownText);
+            const enemyCooldownTarget = ["enemy", "all_enemies", "enemy skills", "enemy_active_cooldowns", "new_enemy_skills", "countered_ability"].includes(String(effect.target || "").toLowerCase()) || providerMixedEnemyCooldown;
+            const providerCooldownIncrease = enemyCooldownTarget &&
+              (effectTypeIncludes(effect, ["cooldown_increase"]) || /(?:cooldown|tempo de recarga).{0,35}(?:aumentad|adicional|extra)/i.test(providerCooldownText));
+            const providerCooldownFreeze = enemyCooldownTarget &&
+              (effectTypeIncludes(effect, ["cooldown_suppression", "cooldown_freeze"]) || /(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,35}paralisad/i.test(providerCooldownText));
             const reactiveSupport = allyTarget && effectTypeIncludes(effect, ["counter", "reflect", "reactive_damage", "reactive_counter", "reactive_reflect"]);
             const add = (relation, reason, family) => {
               const key = consumerAbility.id + "|" + providerAbility.id + "|" + relation;
@@ -735,6 +745,9 @@ function candidateInteractionMatches(profiles) {
             }
             if ((hasAllyTarget || hasSelfCost) && reactiveSupport) {
               add("contrajogo reativo", "O parceiro possui counter/reflexão ou efeito reativo direcionado a aliado, enquanto a outra habilidade envolve aliado ou custo próprio. Confirmar o alvo protegido, a classe que aciona o gatilho e a janela de duração.", "reactive_support");
+            }
+            if (hasDamagePayoff && ((needsEnemyCooldownIncrease && providerCooldownIncrease) || (needsEnemyCooldownFreeze && providerCooldownFreeze))) {
+              add("preparação por cooldown inimigo", "A habilidade beneficiada exige cooldown aumentado ou paralisado no inimigo; o parceiro aplica a operação correspondente. Confirmar mesmo alvo, janela e se a operação altera cooldown da habilidade ou cooldown ativo.", "control_counterplay");
             }
             if (hasCooldownNeed && cooldownSupport) {
               add("suporte de recarga", "Uma habilidade do parceiro reduz ou reinicia recarga, enquanto o kit beneficiado apresenta dependência de cooldown. Confirmar se a habilidade afetada é a mesma e se o efeito pode alcançar outro personagem.", "resource_support");
