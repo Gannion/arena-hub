@@ -904,11 +904,41 @@ function pairAnalysisMarkup(profiles) {
       '</div>').join("") + '</section>';
 }
 
+function trioSynthesisMarkup(profiles) {
+  const reviewed = semanticSynergyMatches(profiles).filter((match) => match.providerHits.length);
+  const reviewedProviders = reviewed.reduce((total, match) => total + match.providerHits.length, 0);
+  const candidates = candidateInteractionMatches(profiles);
+  const coverage = teamCoverage(profiles);
+  const missingRoles = coverage.filter((role) => role.count === 0);
+  const pairConflicts = [];
+  const explicitInterferences = [];
+  for (let i = 0; i < profiles.length; i += 1) {
+    for (let j = i + 1; j < profiles.length; j += 1) {
+      const pair = [profiles[i], profiles[j]];
+      pairConflicts.push(...pairResourceConflicts(pair));
+      explicitInterferences.push(...explicitCrossCharacterReferences(pair).filter((item) => item.isTermination));
+    }
+  }
+  return '<section class="analysis-evidence"><strong>Síntese do trio</strong><p class="meta">Regras semânticas aplicáveis: ' +
+    reviewed.length + ' · Provedores revisados compatíveis: ' + reviewedProviders +
+    ' · Relações candidatas: ' + candidates.length + ' · Funções identificadas: ' +
+    coverage.filter((role) => role.count > 0).length + '/' + coverage.length + '</p>' +
+    (missingRoles.length ? '<p class="meta"><b>Lacunas de função:</b> ' +
+      missingRoles.map((role) => escapeHtml(role.label)).join(", ") + '</p>' :
+      '<p class="meta">Todas as funções do catálogo tático têm ao menos uma evidência textual nesta equipe; isso não mede eficácia.</p>') +
+    (pairConflicts.length ? '<p class="meta"><b>Pressões de custo identificadas:</b> ' + pairConflicts.length +
+      ' relação(ões) em que uma habilidade pode aumentar custos de aliados. Conferir escopo, classe e duração.</p>' : '') +
+    (explicitInterferences.length ? '<p class="meta"><b>Possíveis interferências explícitas:</b> ' + explicitInterferences.length +
+      ' menção(ões) de encerramento/remoção de habilidade de outro kit; revisar o contexto antes de concluir conflito.</p>' : '') +
+    '<p class="analysis-disclaimer">A síntese organiza evidências e lacunas. Não é nota de força, simulação nem previsão de vitória.</p></section>';
+}
+
 function renderTeamAnalysis(team) {
   const profiles = teamProfiles(team.character_ids);
   const semanticSynergies = semanticSynergyMarkup(profiles);
   const candidateInteractions = candidateInteractionMarkup(profiles);
   const pairAnalysis = pairAnalysisMarkup(profiles);
+  const trioSynthesis = trioSynthesisMarkup(profiles);
   const coverage = teamCoverage(profiles);
   const internalCombos = profiles.flatMap((profile) => explicitInternalCombos(profile.character.id).map((combo) => ({
     character: profile.character.variant_name || profile.character.base_name,
@@ -916,7 +946,7 @@ function renderTeamAnalysis(team) {
     to: combo.to.name
   })));
   const abilitySources = [...new Set(profiles.flatMap((profile) => profile.skills.flatMap((ability) => ability.sources || [])))];
-  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div>' + candidateInteractions + pairAnalysis + '<div class="coverage-grid">' +
+  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div>' + candidateInteractions + pairAnalysis + trioSynthesis + '<div class="coverage-grid">' +
     coverage.map((role) => '<div class="coverage-item"><span>' + escapeHtml(role.label) + '</span><strong>' +
       role.count + '/3</strong><div class="coverage-track"><i style="width:' + (role.count / 3 * 100) + '%"></i></div></div>').join("") +
     '</div><div class="analysis-evidence"><strong>O que sustenta a leitura</strong>' +
