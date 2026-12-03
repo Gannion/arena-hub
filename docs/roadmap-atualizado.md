@@ -340,3 +340,8 @@ Foram concluídos os kits de White Zetsu (S), Yahiko (S) e Yakushi Kabuto. A rev
 ### Lote de revisão — 03/12/2026 (continuação 11)
 
 Foram concluídos os kits de Yakushi Kabuto (S), Yamanaka Ino, Yamanaka Ino (S), Yamanaka Inoichi (S) e Yamashiro Aoba (S). A revisão cobriu efeitos de alvo alternativo, cura e remoção de Affliction, sobrevivência condicional, controle com substituição de habilidade, armadilhas invisíveis, interrupção de habilidades atrasadas, cura condicional, conversão ofensiva em cura e punição de respostas defensivas. O catálogo registra 996/1.031 habilidades revisadas (96,61%). Todas as 220 variantes que possuem habilidades estão completas; nove entradas não possuem habilidades associadas. A camada contém 1.711 efeitos/condições, dos quais 1.698 revisados manualmente e 13 ainda candidatos. A validação de vínculos e evidências literais não encontrou erros.
+
+
+### Marco concluído — Revisão integral de habilidades — 03/12/2026
+
+Concluída a revisão manual individual de 1.031/1.031 habilidades (100%), cobrindo as 229 variantes catalogadas. 228 variantes possuem habilidades e estão completas; Roshi permanece registrado sem habilidades associadas no dataset. Todos os 1.733 efeitos e condições foram revisados manualmente, com evidência literal vinculada às descrições originais. Não há habilidades nem efeitos/condições candidatos pendentes. Validação final: 1.031 registros, sem IDs duplicados, vínculos de variante incorretos ou evidências fora da descrição; zero erros.
