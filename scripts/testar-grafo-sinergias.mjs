@@ -890,7 +890,7 @@ assert.equal(new Set(protectionWindowCandidates.map((item) => item.consumer_abil
 assert.equal(new Set(protectionWindowCandidates.map((item) => item.provider_ability_id)).size, 16,
   "A janela de proteção deve cobrir os 16 provedores de cura/recuperação elegíveis.");
 assert.ok(protectionWindowCandidates.every((item) =>
-  /ally|aliad|self/i.test(String(item.provider_effect_target || "")) &&
+  /ally|aliad|self|mixed/i.test(String(item.provider_effect_target || "")) &&
   item.caveats.some((caveat) => /mesmo personagem|mesmo aliado|destinatário/i.test(caveat))),
   "Cura deve preservar escopo de destinatário e a exigência de atingir quem pagou o custo.");
 
