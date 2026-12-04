@@ -371,6 +371,8 @@
       unlockedIds.has(item.consumer_character_variant_id) &&
       unlockedIds.has(item.provider_character_variant_id) &&
       item.consumer_character_variant_id !== item.provider_character_variant_id &&
+      // Redução genérica de cooldown beneficia muitos kits, mas não comprova sinergia específica.
+      item.relation !== "cooldown_support" &&
       (fullPool || item.consumer_character_variant_id === anchorId || item.provider_character_variant_id === anchorId)
     );
     const ruleTasks = [];
