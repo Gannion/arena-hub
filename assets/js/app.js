@@ -1434,12 +1434,10 @@ function renderCharacters() {
 
 function toggleDetails(id) {
   const character = characters.find((item) => item.id === id);
-  const panel = document.getElementById("details-" + id);
-  if (!character || !panel) return;
+  if (!character) return;
 
-  const willOpen = panel.classList.contains("hidden");
-  panel.classList.toggle("hidden", !willOpen);
-  if (!willOpen) return;
+  const existing = document.getElementById("character-detail-overlay");
+  if (existing) existing.remove();
 
   const characterAbilities = abilities.filter((item) => item.character_variant_id === id);
   const characterMissions = missions.filter((item) => item.reward_character_variant_id === id);
@@ -1449,12 +1447,42 @@ function toggleDetails(id) {
   const missionMarkup = characterMissions.length
     ? characterMissions.map(renderMission).join("")
     : '<p class="meta">Missão de obtenção ainda não cadastrada e verificada. Nenhum requisito será presumido.</p>';
+  const label = unlockedCharacterIds.has(id) ? "Obtido" : inProgressCharacterIds.has(id) ? "Em andamento" : "Não obtido";
+  const overlay = document.createElement("div");
+  overlay.id = "character-detail-overlay";
+  overlay.className = "character-detail-overlay";
+  overlay.innerHTML =
+    '<section class="character-detail-modal" role="dialog" aria-modal="true" aria-labelledby="character-detail-title">' +
+      '<aside class="character-detail-aside">' +
+        imageMarkup(characterImage(character), character.variant_name || character.base_name, "character-detail-portrait") +
+        '<span class="tag">' + escapeHtml(label) + '</span>' +
+        '<h2 id="character-detail-title">' + escapeHtml(character.variant_name || character.base_name) + '</h2>' +
+        '<p class="meta">' + escapeHtml(character.base_name) + (character.village ? " · " + escapeHtml(character.village) : "") + '</p>' +
+        '<p class="meta">' + characterAbilities.length + ' habilidade(s) · ' + characterMissions.length + ' missão(ões)</p>' +
+      '</aside>' +
+      '<div class="character-detail-content">' +
+        '<button class="character-detail-close" type="button" aria-label="Fechar ficha">×</button>' +
+        '<div class="detail-block"><strong>Habilidades</strong>' + abilityMarkup + '</div>' +
+        '<div class="detail-block"><strong>Missões e desbloqueio</strong>' + missionMarkup + '</div>' +
+      '</div>' +
+    '</section>';
+  document.body.appendChild(overlay);
+  document.body.classList.add("detail-modal-open");
 
-  panel.innerHTML =
-    '<div class="detail-block"><strong>Identificação</strong><p>' +
-    escapeHtml(character.variant_name || character.base_name) + '</p></div>' +
-    '<div class="detail-block"><strong>Habilidades</strong>' + abilityMarkup + '</div>' +
-    '<div class="detail-block"><strong>Missões e desbloqueio</strong>' + missionMarkup + '</div>';
+  const close = () => {
+    overlay.remove();
+    document.body.classList.remove("detail-modal-open");
+    document.removeEventListener("keydown", onKeyDown);
+  };
+  const onKeyDown = (event) => {
+    if (event.key === "Escape") close();
+  };
+  overlay.addEventListener("click", (event) => {
+    if (event.target === overlay) close();
+  });
+  overlay.querySelector(".character-detail-close").addEventListener("click", close);
+  document.addEventListener("keydown", onKeyDown);
+  overlay.querySelector(".character-detail-close").focus();
 }
 
 document.querySelectorAll("[data-tab]").forEach((button) => {
