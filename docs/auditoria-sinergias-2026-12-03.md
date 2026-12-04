@@ -228,3 +228,12 @@ Os números são candidatos heurísticos com evidência literal e exigem valida�
 ### Lacuna descoberta no catálogo oficial
 
 O snapshot pós-2.1.4 tem 236 variantes, enquanto a base canônica tem 228. A diferença é exatamente os oito personagens novos anunciados na atualização, com 40 habilidades. Eles foram colocados em fila de revisão separada e não entram no grafo até receberem interpretação manual. A auditoria de sinergias sobre a base canônica de 228 variantes ainda não pode ser declarada completa para o roster oficial atual.
+
+
+### Correções adicionais do recomendador — 04/12/2026
+
+- A pontuação de relações agora usa a lista explícita `GRAPH_CONFLICT_RELATIONS`, não apenas palavras como `conflict` no nome da categoria. Interferência, encerramento nomeado, atraso e substituição que podem impedir o gatilho de uma habilidade não somam pontos positivos de controle.
+- A busca focada agora também inclui regras em que o ninja principal é o provedor genérico de recurso; antes, algumas regras só eram consideradas quando o ninja principal era o consumidor.
+- Os índices revisados de remoção/limpeza (13 provedores) e disrupção inimiga (28 provedores) passaram a ser carregados pelo Montador e exibidos separadamente das sinergias entre pares.
+- A cobertura de utilidade contribui de forma limitada para a escolha do trio. Efeitos globais que também atingem aliados são exibidos como risco misto e não aumentam a pontuação positiva.
+- Testes estáticos foram adicionados para impedir que conflitos voltem a ser classificados como sinergias positivas e para verificar a integração dos dois índices.
