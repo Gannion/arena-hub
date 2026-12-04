@@ -107,3 +107,12 @@ Construir um conversor com IDs internos estáveis, preservar textos originais e 
 ### Estado atual do staging — 03/12/2026
 
 A execução real foi concluída e os snapshots estão versionados em `data/importacao-oficial/`. O catálogo bruto retornou 228 variantes e 1.031 habilidades; a base canônica contém 229 variantes, incluindo Roshi sem array de habilidades. Essa diferença deve ser reconciliada antes da promoção. As 239 missões extraídas incluem recompensas de personagem, borda e missões de skin, portanto ainda precisam ser separadas e verificadas por tipo de recompensa, pré-requisito e grupo. A coleta técnica está concluída; a conversão/validação semântica das missões e a promoção controlada para os arquivos canônicos permanecem pendentes.
+
+
+## Atualização após Major Update 2.1.4 — 04/12/2026
+
+A coleta oficial executada em 04/12/2026 concluiu com sucesso no GitHub Actions. O novo snapshot registra **236 variantes e 253 missões** (35 grupos), no build de catálogo `712c45bec73c34cec9261733dfea36dd8ee0cee5`.
+
+A comparação nominal com os 228 registros canônicos identificou oito variantes novas, todas anunciadas na Major Update 2.1.4: Mitarashi Anko (S), Shinobi Alliance Ohnoki (S), Shinobi Alliance Ay (S), Edo Tensei Hizashi (S), Edo Tensei Han (S), Edo Tensei Utakata (S), Edo Tensei Madara (S) e ET Susanoo Madara (S). Elas somam **40 habilidades**.
+
+Os 8 personagens e 40 conjuntos de habilidades foram preservados em `data/importacao-oficial/revisao-major-update-2.1.4.json`, com estado `pending_manual_interpretation`. **Não foram inseridos no catálogo canônico nem no grafo de sinergias**: cada habilidade precisa receber interpretação individual de efeitos, destinatários, classes, gatilhos, duração e condições, seguida dos validadores. Assim, os 1.031 registros atualmente revisados continuam íntegros, mas não representam ainda cobertura completa do roster pós-2.1.4.
