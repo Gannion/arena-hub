@@ -31,3 +31,5 @@ jobs:
         run: node scripts/validar-sinergias.mjs
       - name: Testar grafo de relações candidatas
         run: node scripts/testar-grafo-sinergias.mjs
+      - name: Testar Montador de Equipes
+        run: node scripts/testar-montador-equipes.mjs
