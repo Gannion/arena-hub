@@ -1,6 +1,6 @@
 {
   "version": 3,
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "methodology": {
     "principle": "Interpretar condições, custos, alvos, duração e consequências das habilidades. Uma sinergia existe quando uma habilidade de um ninja prepara, habilita, potencializa, protege ou financia uma habilidade de outro.",
     "evidence_levels": {
@@ -184,6 +184,226 @@
       "evidence_level": "semantic",
       "confidence": "high",
       "notes": "Compatibilidade direta de classe: Tsukuyomi é Mental e causa dano; a habilidade de Kurenai duplica o dano recebido de habilidades Mental pelo inimigo counterado. A janela só existe após Kurenai counterar com sucesso uma habilidade Physical/Chakra usada nela ou em um aliado. Itachi precisa atingir exatamente esse inimigo dentro dos 2 turnos."
+    },
+    {
+      "id": "resource-support-akimichi-chouji--akimichi-pills-3",
+      "title": "Sustentar akimichi pills 3 com suporte de chakra",
+      "consumer_character_variant_id": "akimichi-chouji",
+      "consumer_ability_id": "akimichi-chouji--akimichi-pills-3",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Akimichi Pills recebe +2 chakra aleatório de custo a cada uso, limitado a três usos. O recurso recebido ou a redução de custo pode financiar o uso seguinte; não remove o dano Affliction crescente nem altera o limite de pílulas.",
+        "evidence": "<Improvements>custará 2 chakra aleatório adicional<Improvements>. Chouji pode comer apenas <Classes>três<Classes> pílulas."
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Akimichi Pills recebe +2 chakra aleatório de custo a cada uso, limitado a três usos. O recurso recebido ou a redução de custo pode financiar o uso seguinte; não remove o dano Affliction crescente nem altera o limite de pílulas."
+    },
+    {
+      "id": "resource-support-cursed-seal-sasuke--cursed-seal-3",
+      "title": "Sustentar cursed seal 3 com suporte de chakra",
+      "consumer_character_variant_id": "cursed-seal-sasuke",
+      "consumer_ability_id": "cursed-seal-sasuke--cursed-seal-3",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "No turno seguinte, Corrupt Chidori custa 1 chakra aleatório; Katon: Goukakyuu no Jutsu fica sem custo. O suporte de recurso só é relevante para Corrupt Chidori, não para a habilidade gratuita nem para o custo da ativação de Cursed Seal.",
+        "evidence": "<SkillName>'Corrupt Chidori'<SkillName> <Improvements>custará 1 chakra aleatório<Improvements>"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. No turno seguinte, Corrupt Chidori custa 1 chakra aleatório; Katon: Goukakyuu no Jutsu fica sem custo. O suporte de recurso só é relevante para Corrupt Chidori, não para a habilidade gratuita nem para o custo da ativação de Cursed Seal."
+    },
+    {
+      "id": "resource-support-uchiha-itachi--mangekyo-sharingan-1",
+      "title": "Sustentar mangekyo sharingan 1 com suporte de chakra",
+      "consumer_character_variant_id": "uchiha-itachi",
+      "consumer_ability_id": "uchiha-itachi--mangekyo-sharingan-1",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Mangekyo Sharingan dobra os custos de Amaterasu e Tsukuyomi durante o aprimoramento. A geração/redução de custo pode ajudar nessas habilidades ofensivas, mas não elimina o dano Affliction por turno, o aumento de cooldown nem a imunidade à cura.",
+        "evidence": "<Improvements>dobrando seus custos<Improvements>"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Mangekyo Sharingan dobra os custos de Amaterasu e Tsukuyomi durante o aprimoramento. A geração/redução de custo pode ajudar nessas habilidades ofensivas, mas não elimina o dano Affliction por turno, o aumento de cooldown nem a imunidade à cura."
+    },
+    {
+      "id": "resource-support-akatsuchi-s--high-speed-assault-1",
+      "title": "Sustentar high speed assault 1 com suporte de chakra",
+      "consumer_character_variant_id": "akatsuchi-s",
+      "consumer_ability_id": "akatsuchi-s--high-speed-assault-1",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "High Speed Assault custa +1 chakra aleatório nos três turnos seguintes ao uso; o suporte ajuda a repetir essa habilidade dentro da janela, desde que a habilidade do provedor e a janela coincidam.",
+        "evidence": "Nos 3 turnos seguintes, esta habilidade custará 1 chakra aleatório adicional"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. High Speed Assault custa +1 chakra aleatório nos três turnos seguintes ao uso; o suporte ajuda a repetir essa habilidade dentro da janela, desde que a habilidade do provedor e a janela coincidam."
+    },
+    {
+      "id": "resource-support-akatsuchi-s--golem-2",
+      "title": "Sustentar golem 2 com suporte de chakra",
+      "consumer_character_variant_id": "akatsuchi-s",
+      "consumer_ability_id": "akatsuchi-s--golem-2",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Golem custa +1 chakra aleatório nos três turnos seguintes ao uso; o suporte ajuda a repetir Golem dentro da janela, desde que a habilidade do provedor e a janela coincidam.",
+        "evidence": "Nos 3 turnos seguintes, esta habilidade custará 1 chakra aleatório adicional"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Golem custa +1 chakra aleatório nos três turnos seguintes ao uso; o suporte ajuda a repetir Golem dentro da janela, desde que a habilidade do provedor e a janela coincidam."
+    },
+    {
+      "id": "resource-support-raikage-s--lightning-release-1",
+      "title": "Sustentar lightning release 1 com suporte de chakra",
+      "consumer_character_variant_id": "raikage-s",
+      "consumer_ability_id": "raikage-s--lightning-release-1",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Lightning Release acumula +1 chakra aleatório de custo a cada uso. Suporte de recurso pode sustentar ativações posteriores, mas não remove a escalada do custo nem o estado de redução de dano.",
+        "evidence": "Cada vez que essa habilidade é usada, ela custa 1 chakra aleatório adicional"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Lightning Release acumula +1 chakra aleatório de custo a cada uso. Suporte de recurso pode sustentar ativações posteriores, mas não remove a escalada do custo nem o estado de redução de dano."
+    },
+    {
+      "id": "resource-support-utakata-s--soap-bubble-1",
+      "title": "Sustentar soap bubble 1 com suporte de chakra",
+      "consumer_character_variant_id": "utakata-s",
+      "consumer_ability_id": "utakata-s--soap-bubble-1",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Soap Bubble passa a custar 1 chakra aleatório após o alvo usar sua primeira habilidade ofensiva, até o próximo uso de Soap Bubble. O suporte só é pertinente após esse gatilho e antes da próxima utilização.",
+        "evidence": "<SkillName>'Soap Bubble'<SkillName> passe a <Improvements>custar 1 random chakra<Improvements>"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Soap Bubble passa a custar 1 chakra aleatório após o alvo usar sua primeira habilidade ofensiva, até o próximo uso de Soap Bubble. O suporte só é pertinente após esse gatilho e antes da próxima utilização."
+    },
+    {
+      "id": "resource-support-utakata-s--bubble-prision-5",
+      "title": "Sustentar bubble prision 5 com suporte de chakra",
+      "consumer_character_variant_id": "utakata-s",
+      "consumer_ability_id": "utakata-s--bubble-prision-5",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Bubble Prision aplica o gatilho que aumenta o custo da habilidade irmã Soap Bubble; o consumidor de recurso é Soap Bubble, não Bubble Prision. A regra representa a sequência do kit, e não um custo adicional da habilidade atual.",
+        "evidence": "<SkillName>'Soap Bubble'<SkillName> passe a <Improvements>custar 1 random chakra<Improvements>"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Bubble Prision aplica o gatilho que aumenta o custo da habilidade irmã Soap Bubble; o consumidor de recurso é Soap Bubble, não Bubble Prision. A regra representa a sequência do kit, e não um custo adicional da habilidade atual."
+    },
+    {
+      "id": "resource-support-hiruko-sasori-s--poisonous-tail-stab-1",
+      "title": "Sustentar poisonous tail stab 1 com suporte de chakra",
+      "consumer_character_variant_id": "hiruko-sasori-s",
+      "consumer_ability_id": "hiruko-sasori-s--poisonous-tail-stab-1",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Poisonous Tail Stab custa +1 chakra aleatório por um turno após seu uso. O suporte pode financiar uma repetição dentro dessa janela; não amplia Venom Stack nem o dano por stack.",
+        "evidence": "Essa habilidade irá <Effects>custar 1 chakra aleatório<Effects> por 1 turno após ser usada"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Poisonous Tail Stab custa +1 chakra aleatório por um turno após seu uso. O suporte pode financiar uma repetição dentro dessa janela; não amplia Venom Stack nem o dano por stack."
+    },
+    {
+      "id": "resource-support-white-zetsu-s--clones-assault-2",
+      "title": "Sustentar clones assault 2 com suporte de chakra",
+      "consumer_character_variant_id": "white-zetsu-s",
+      "consumer_ability_id": "white-zetsu-s--clones-assault-2",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Clones Assault custa +1 chakra aleatório quando White Zetsu tem 3, 6 ou 9 clones. O suporte pode financiar o custo nesses estados; não confundir os limiares de clone com escalada por uso.",
+        "evidence": "Com 3/6/9 clones, essa habilidade <Effects>custa 1 chakra aleatório adicional<Effects>"
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Clones Assault custa +1 chakra aleatório quando White Zetsu tem 3, 6 ou 9 clones. O suporte pode financiar o custo nesses estados; não confundir os limiares de clone com escalada por uso."
+    },
+    {
+      "id": "resource-support-edo-tensei-jinpachi-s--silent-explosion-2",
+      "title": "Sustentar silent explosion 2 com suporte de chakra",
+      "consumer_character_variant_id": "edo-tensei-jinpachi-s",
+      "consumer_ability_id": "edo-tensei-jinpachi-s--silent-explosion-2",
+      "consumer_condition": {
+        "kind": "resource_cost_condition",
+        "resource": "chakra",
+        "description": "Silent Explosion custa +1 chakra aleatório se Explosive Tag Primer foi usada no turno anterior. O suporte só é relevante nessa janela; não é um custo permanente.",
+        "evidence": "Se 'Explosive Tag Primer' tiver sido usada no último turno, esta habilidade custará 1 chakra aleatório adicional por 1 turno."
+      },
+      "provider_match": {
+        "kind": "ally_chakra_supply_or_cost_reduction",
+        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
+      },
+      "relation": "resource_support",
+      "evidence_level": "semantic",
+      "confidence": "medium",
+      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Silent Explosion custa +1 chakra aleatório se Explosive Tag Primer foi usada no turno anterior. O suporte só é relevante nessa janela; não é um custo permanente."
     }
   ],
   "manual_examples": [
