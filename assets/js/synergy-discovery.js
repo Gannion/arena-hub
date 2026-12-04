@@ -21,7 +21,8 @@
     setup_payoff_stun: "Atordoamento seguido de ataque",
     defense_window_followup: "Ataque após abrir a defesa",
     counter_reflection_payoff: "Resposta com contra-ataque",
-    enemy_skill_interference: "Interrupção de habilidades inimigas",
+    enemy_skill_interference: "Interferência em habilidade inimiga",
+    enemy_named_skill_termination_interference: "Encerramento que pode interromper um gatilho",
     enemy_cooldown_setup: "Aumento da recarga inimiga",
     enemy_skill_delay_timing_interaction: "Atraso de habilidade",
     enemy_ability_replacement_timing_interaction: "Substituição de habilidade",
@@ -51,8 +52,11 @@
     if (/cleanse_support/i.test(type)) {
       return provider + " pode remover um efeito negativo que esteja prejudicando o uso de " + consumer + ".";
     }
-    if (/enemy_skill_interference|enemy_cooldown_setup|enemy_skill_delay|enemy_ability_replacement/i.test(type)) {
-      return provider + " pode dificultar a resposta do adversário enquanto a equipe prepara " + consumer + ".";
+    if (/enemy_skill_interference|enemy_named_skill_termination_interference|enemy_skill_delay_timing_interaction|enemy_ability_replacement_timing_interaction/i.test(type)) {
+      return provider + " pode interromper, atrasar ou substituir uma habilidade inimiga que também serve de gatilho para " + consumer + ". Isso pode impedir ou alterar a resolução esperada; trate como conflito potencial e confira a ordem dos efeitos.";
+    }
+    if (/enemy_cooldown_setup|enemy_ability_removal_followup/i.test(type)) {
+      return provider + " pode limitar a resposta inimiga ou abrir uma janela para " + consumer + ", respeitando o alvo e a duração descritos.";
     }
     if (/setup_payoff_stun/i.test(type)) {
       return provider + " pode atordoar o alvo e criar uma oportunidade para usar " + consumer + ".";
@@ -67,7 +71,7 @@
     { id: "offense", label: "Pressão ofensiva", description: "Prioriza amplificação de dano, abertura de defesas e oportunidades para ataques mais fortes.",
       relations: /damage_amplification|defense_disruption|setup_payoff_stun|defense_window_followup|counter_reflection_payoff/ },
     { id: "control", label: "Controle e interrupção", description: "Busca limitar respostas inimigas por atordoamento, interferência em habilidades e pressão de recarga.",
-      relations: /setup_payoff_stun|enemy_skill_interference|enemy_cooldown_setup|enemy_skill_delay|enemy_ability_replacement|cooldown_support/ },
+      relations: /setup_payoff_stun|enemy_cooldown_setup|cooldown_support/ },
     { id: "sustain", label: "Sustentação e proteção", description: "Valoriza proteção, imunidade, suporte de recurso e janelas para manter a equipe ativa.",
       relations: /resource_support|protection_window|immunity_support|cleanse_support|cooldown_support|defense_window_followup/ },
     { id: "reactive", label: "Resposta reativa", description: "Procura aproveitar counters, reflexões e gatilhos defensivos para responder às ações adversárias.",
@@ -93,7 +97,7 @@
     if (record.relations.some((entry) => entry.signature === signature)) return;
     record.relations.push({ ...item, signature });
     if (item.reviewed) record.reviewed += 1;
-    if (/conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) record.conflicts += 1;
+    if (GRAPH_CONFLICT_RELATIONS.has(item.relation) || /conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) record.conflicts += 1;
   }
 
   function relationCategory(relation) {
@@ -104,7 +108,7 @@
   function relationStrength(record, category) {
     if (!record) return 0;
     return record.relations.reduce((sum, item) => {
-      if (/conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) return sum;
+      if (GRAPH_CONFLICT_RELATIONS.has(item.relation) || /conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) return sum;
       const match = category ? Boolean(strategyDefinitions.find((strategy) => strategy.id === category)?.relations.test(item.relation || "")) : true;
       return sum + (match ? (item.reviewed ? 5 : 1) : 0);
     }, 0);
@@ -378,8 +382,6 @@
     const ruleTasks = [];
     synergyRules.forEach((rule) => {
       if (!unlockedIds.has(rule.consumer_character_variant_id)) return;
-      if (!fullPool && rule.consumer_character_variant_id !== anchorId &&
-          rule.provider_match.required_character_variant_id !== anchorId) return;
       available.forEach((provider) => {
         if (provider.id === rule.consumer_character_variant_id) return;
         if (rule.provider_match.required_character_variant_id &&
