@@ -82,3 +82,15 @@
 
 /* Página centralizada de referências */
 .reference-link{display:inline-block;margin-top:8px;color:var(--gold);font-size:12px;font-weight:700;text-decoration:none}.reference-link:hover{text-decoration:underline}
+
+
+/* Paleta semântica das descrições de habilidades */
+.effect-highlight{display:inline;padding:1px 4px;border-radius:5px;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.effect-damage{color:#ffaaa5;background:rgba(224,65,65,.16);box-shadow:inset 0 -1px rgba(255,115,105,.42)}
+.effect-defense{color:#9bcaff;background:rgba(55,135,230,.16);box-shadow:inset 0 -1px rgba(105,175,255,.42)}
+.effect-improvements{color:#a9e6b5;background:rgba(55,165,95,.16);box-shadow:inset 0 -1px rgba(100,210,130,.4)}
+.effect-effects{color:#d4b4ff;background:rgba(145,90,220,.17);box-shadow:inset 0 -1px rgba(185,135,255,.4)}
+.effect-classes{color:#8ee5dc;background:rgba(35,160,150,.16);box-shadow:inset 0 -1px rgba(85,210,195,.4)}
+.effect-skill-name{color:#f5d58a;background:rgba(205,155,55,.15);box-shadow:inset 0 -1px rgba(235,190,95,.4)}
+.effect-skill-text{color:#e2c4a4;background:rgba(180,130,90,.15)}
+.effect-invisible{color:#c3c9d5;background:rgba(125,140,165,.17);box-shadow:inset 0 -1px rgba(165,180,205,.35)}
