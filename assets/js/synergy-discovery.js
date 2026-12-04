@@ -101,8 +101,11 @@
   function teamUtilityScore(ids) {
     const utilities = teamUtilityRecords(ids);
     const removalTypes = new Set(utilities.removal.map((item) => item.utility_type));
-    const disruptionTypes = new Set(utilities.disruption.map((item) => item.operation));
-    return Math.min(3, removalTypes.size) + Math.min(3, disruptionTypes.size);
+    const safeDisruptionTypes = new Set(utilities.disruption
+      .filter((item) => !/all_characters_including_allies|all_characters/i.test(String(item.target_scope || "")))
+      .map((item) => item.operation));
+    // Efeitos globais que também atingem aliados são risco misto, não utilidade positiva.
+    return Math.min(3, removalTypes.size) + Math.min(3, safeDisruptionTypes.size);
   }
 
   function teamUtilityMarkup(ids) {
