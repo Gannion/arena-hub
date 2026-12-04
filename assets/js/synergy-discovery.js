@@ -1,162 +1,412 @@
 (() => {
   "use strict";
-  const button = document.querySelector("#start-synergy-search");
-  if (!button) return;
+  const start = document.querySelector("#start-synergy-search");
+  if (!start) return;
 
-  // Intercepta o clique antes do listener antigo e mantém a navegação livre entre lotes.
-  button.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    runAnchoredDiscovery();
-  }, true);
+  let activeRun = 0;
+  let cancelled = false;
+  let latestTeams = [];
+  let expandedTeam = null;
 
-  function runAnchoredDiscovery() {
-    const anchorId = document.querySelector("#synergy-anchor")?.value || "";
+  const $ = (selector) => document.querySelector(selector);
+  const pairKey = (a, b) => [a, b].sort().join("|");
+  const nameOf = (character) => character?.variant_name || character?.base_name || "Ninja";
+  const labelFor = (relation) => ({
+    damage_amplification: "Amplificação de dano",
+    cooldown_support: "Suporte de recarga",
+    protection_window: "Janela de proteção",
+    resource_support: "Suporte de recurso",
+    immunity_support: "Suporte de imunidade",
+    cleanse_support: "Remoção de efeitos",
+    setup_payoff_stun: "Preparação por atordoamento",
+    defense_window_followup: "Aproveitamento de janela defensiva",
+    counter_reflection_payoff: "Aproveitamento de counter/reflexão",
+    enemy_skill_interference: "Interferência em habilidades inimigas",
+    enemy_cooldown_setup: "Pressão de recarga",
+    enemy_skill_delay_timing_interaction: "Interação com habilidades atrasadas",
+    enemy_ability_replacement_timing_interaction: "Interação com substituição",
+    defense_disruption: "Abertura de defesa"
+  }[relation] || String(relation || "Interação").replaceAll("_", " "));
+
+  const strategyDefinitions = [
+    { id: "offense", label: "Pressão ofensiva", description: "Prioriza amplificação de dano, abertura de defesas e oportunidades para ataques mais fortes.",
+      relations: /damage_amplification|defense_disruption|setup_payoff_stun|defense_window_followup|counter_reflection_payoff/ },
+    { id: "control", label: "Controle e interrupção", description: "Busca limitar respostas inimigas por atordoamento, interferência em habilidades e pressão de recarga.",
+      relations: /setup_payoff_stun|enemy_skill_interference|enemy_cooldown_setup|enemy_skill_delay|enemy_ability_replacement|cooldown_support/ },
+    { id: "sustain", label: "Sustentação e proteção", description: "Valoriza proteção, imunidade, suporte de recurso e janelas para manter a equipe ativa.",
+      relations: /resource_support|protection_window|immunity_support|cleanse_support|cooldown_support|defense_window_followup/ },
+    { id: "reactive", label: "Resposta reativa", description: "Procura aproveitar counters, reflexões e gatilhos defensivos para responder às ações adversárias.",
+      relations: /counter_reflection_payoff|defense_window_followup|immunity_support/ }
+  ];
+
+  function profileCacheFor(available) {
+    const map = new Map();
+    available.forEach((character) => map.set(character.id, profileCharacter(character)));
+    return map;
+  }
+
+  function pairRecord(map, a, b) {
+    const key = pairKey(a, b);
+    if (!map.has(key)) map.set(key, { ids: [a, b], relations: [], reviewed: 0, conflicts: 0 });
+    return map.get(key);
+  }
+
+  function addRelation(map, a, b, item) {
+    if (!a || !b || a === b) return;
+    const record = pairRecord(map, a, b);
+    const signature = [item.relation, item.providerAbilityId, item.consumerAbilityId, item.reviewed ? "r" : "c"].join("|");
+    if (record.relations.some((entry) => entry.signature === signature)) return;
+    record.relations.push({ ...item, signature });
+    if (item.reviewed) record.reviewed += 1;
+    if (/conflict|interference|suppression_conflict|trigger_conflict/i.test(item.relation || "")) record.conflicts += 1;
+  }
+
+  function relationCategory(relation) {
+    const value = String(relation || "");
+    return strategyDefinitions.find((strategy) => strategy.relations.test(value))?.id || "other";
+  }
+
+  function relationStrength(record, category) {
+    if (!record) return 0;
+    return record.relations.reduce((sum, item) => {
+      if (/conflict|interference|suppression_conflict|trigger_conflict/i.test(item.relation || "")) return sum;
+      const match = category ? relationCategory(item.relation) === category : true;
+      return sum + (match ? (item.reviewed ? 5 : 1) : 0);
+    }, 0);
+  }
+
+  function teamPairRecords(ids, pairMap) {
+    return [[ids[0], ids[1]], [ids[0], ids[2]], [ids[1], ids[2]]]
+      .map(([a, b]) => pairMap.get(pairKey(a, b))).filter(Boolean);
+  }
+
+  function teamCategoryScore(ids, pairMap, category) {
+    return teamPairRecords(ids, pairMap).reduce((sum, record) => sum + relationStrength(record, category), 0);
+  }
+
+  function buildTeamSeeds(available, anchorId, pairMap, profiles) {
+    const availableIds = new Set(available.map((character) => character.id));
+    const seeds = [];
+    const categories = strategyDefinitions;
+    categories.forEach((strategy) => {
+      const candidatePairs = [...pairMap.values()]
+        .filter((record) => record.ids.every((id) => availableIds.has(id)) &&
+          (!anchorId || record.ids.includes(anchorId)) &&
+          relationStrength(record, strategy.id) > 0)
+        .sort((a, b) => relationStrength(b, strategy.id) - relationStrength(a, strategy.id) ||
+          b.reviewed - a.reviewed);
+      if (!candidatePairs.length) return;
+      for (const seed of candidatePairs) {
+        const [a, b] = seed.ids;
+        const thirdOptions = available.filter((character) =>
+          character.id !== a && character.id !== b &&
+          (!anchorId || a === anchorId || b === anchorId)
+        ).map((character) => {
+          const ids = [a, b, character.id];
+          const links = teamPairRecords(ids, pairMap);
+          const conflicts = links.reduce((sum, record) => sum + record.conflicts, 0);
+          const roles = teamCoverage(ids.map((id) => profiles.get(id))).filter((role) => role.count > 0).length;
+          const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
+          return { character, ids, score:
+            teamCategoryScore(ids, pairMap, strategy.id) * 10 +
+            links.reduce((sum, record) => sum + record.reviewed * 3 + record.relations.length, 0) +
+            roles * 2 + Math.min(internal, 4) - conflicts * 8 };
+        }).sort((x, y) => y.score - x.score);
+        if (thirdOptions.length) {
+          seeds.push({ ids: [a, b, thirdOptions[0].character.id], strategy, score: thirdOptions[0].score });
+          break;
+        }
+      }
+    });
+    return seeds;
+  }
+
+  function makeFallbackTeams(available, anchorId, profiles, usedKeys) {
+    const teams = [];
+    const ranked = available.map((character) => {
+      const profile = profiles.get(character.id);
+      return { character, roles: Object.keys(profile.roles).length,
+        sequences: explicitInternalCombos(character.id).length,
+        skills: profile.skills.length };
+    }).sort((a, b) => b.roles - a.roles || b.sequences - a.sequences || b.skills - a.skills);
+    const first = anchorId ? available.find((item) => item.id === anchorId) : ranked[0]?.character;
+    const bases = [
+      { label: "Cobertura equilibrada", description: "Composição priorizada pela variedade de funções identificadas nos kits." },
+      { label: "Pressão e versatilidade", description: "Composição priorizada por dano, controle e variedade de respostas identificadas." },
+      { label: "Proteção e sustentação", description: "Composição priorizada por proteção, cura, suporte e continuidade." }
+    ];
+    bases.forEach((strategy, index) => {
+      const chosen = [first];
+      const candidates = ranked.filter((entry) => entry.character.id !== first.id)
+        .sort((a, b) => {
+          const roleA = Object.keys(profiles.get(a.character.id).roles);
+          const roleB = Object.keys(profiles.get(b.character.id).roles);
+          const diversityA = chosen.reduce((sum, item) => sum + roleA.filter((role) => !profiles.get(item.id).roles[role]).length, 0);
+          const diversityB = chosen.reduce((sum, item) => sum + roleB.filter((role) => !profiles.get(item.id).roles[role]).length, 0);
+          return diversityB - diversityA || b.roles - a.roles;
+        });
+      for (const candidate of candidates) {
+        if (chosen.length === 3) break;
+        chosen.push(candidate.character);
+      }
+      if (chosen.length === 3) {
+        const ids = chosen.map((item) => item.id);
+        const key = [...ids].sort().join("|");
+        if (!usedKeys.has(key)) {
+          usedKeys.add(key);
+          teams.push({ ids, strategy, score: 0, fallback: true });
+        }
+      }
+    });
+    return teams;
+  }
+
+  function selectThreeTeams(available, anchorId, pairMap, profiles) {
+    const seeds = buildTeamSeeds(available, anchorId, pairMap, profiles);
+    const selected = [];
+    const usedKeys = new Set();
+    const usedStrategies = new Set();
+
+    seeds.sort((a, b) => b.score - a.score);
+    for (const seed of seeds) {
+      const key = [...seed.ids].sort().join("|");
+      if (usedKeys.has(key) || usedStrategies.has(seed.strategy.id)) continue;
+      selected.push(seed);
+      usedKeys.add(key);
+      usedStrategies.add(seed.strategy.id);
+      if (selected.length === 3) break;
+    }
+
+    const fallback = makeFallbackTeams(available, anchorId, profiles, usedKeys);
+    for (const team of fallback) {
+      if (selected.length === 3) break;
+      selected.push(team);
+    }
+
+    // Se os candidatos gerarem trios repetidos, completa com trios distintos da coleção.
+    if (selected.length < 3) {
+      const base = anchorId ? [available.find((item) => item.id === anchorId)] : [];
+      const others = available.filter((item) => !base.some((entry) => entry?.id === item.id));
+      for (let i = 0; i < others.length && selected.length < 3; i++) {
+        for (let j = i + 1; j < others.length && selected.length < 3; j++) {
+          const ids = [...base.filter(Boolean).map((item) => item.id), others[i].id, others[j].id].slice(0, 3);
+          if (ids.length !== 3) continue;
+          const key = [...ids].sort().join("|");
+          if (usedKeys.has(key)) continue;
+          usedKeys.add(key);
+          selected.push({ ids, strategy: { label: "Composição alternativa", description: "Trio distinto sugerido pela cobertura dos kits disponíveis." }, score: 0, fallback: true });
+        }
+      }
+    }
+    return selected.slice(0, 3);
+  }
+
+  function renderTeams(teams, pairMap, profiles, anchorId, fullPool) {
+    const target = $("#recommendations");
+    latestTeams = teams;
+    expandedTeam = null;
+    if (!teams.length) {
+      target.innerHTML = '<p class="meta">Não foi possível montar três equipes com os personagens desbloqueados. Confira sua coleção.</p>';
+      return;
+    }
+    target.innerHTML = '<div class="synergy-team-grid">' + teams.map((team, index) => {
+      const members = team.ids.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
+      return '<button class="synergy-team-card" type="button" data-team-index="' + index + '" aria-expanded="false">' +
+        '<div class="synergy-team-card-head"><strong>Equipe ' + (index + 1) + '</strong><span>' + escapeHtml(team.strategy.label) + '</span></div>' +
+        '<div class="synergy-team-portraits">' + members.map((character) =>
+          '<div class="synergy-team-member">' +
+          (characterImage(character) ? imageMarkup(characterImage(character), nameOf(character), "synergy-team-portrait") :
+            '<span class="synergy-team-placeholder">' + escapeHtml(nameOf(character).slice(0, 1)) + '</span>') +
+          '<span>' + escapeHtml(nameOf(character)) + '</span></div>'
+        ).join("") + '</div><span class="synergy-team-open">Ver estratégia e análise ↗</span></button>';
+    }).join("") + '</div><div id="synergy-team-detail" class="synergy-team-detail" hidden></div>' +
+      '<p class="analysis-disclaimer">As três equipes usam somente personagens desbloqueados. A ordem prioriza evidências de interação e diversidade de estratégia; compatibilidade textual não comprova desempenho em partida.</p>';
+
+    target.querySelectorAll("[data-team-index]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.teamIndex);
+        const team = latestTeams[index];
+        if (!team) return;
+        const detail = $("#synergy-team-detail");
+        if (expandedTeam === index) {
+          expandedTeam = null;
+          detail.hidden = true;
+          detail.innerHTML = "";
+          button.setAttribute("aria-expanded", "false");
+          return;
+        }
+        expandedTeam = index;
+        target.querySelectorAll("[data-team-index]").forEach((card) => card.setAttribute("aria-expanded", "false"));
+        button.setAttribute("aria-expanded", "true");
+        detail.hidden = false;
+        const members = team.ids.map((id) => characters.find((character) => character.id === id));
+        const links = teamPairRecords(team.ids, pairMap);
+        const relationMarkup = links.length ? links.map((record) => {
+          const names = record.ids.map((id) => nameOf(characters.find((character) => character.id === id)));
+          return '<div class="synergy-team-link"><strong>' + escapeHtml(names.join(" ↔ ")) + '</strong><ul>' +
+            record.relations.slice(0, 5).map((relation) =>
+              '<li><b>' + escapeHtml(labelFor(relation.relation)) + '</b>' +
+              (relation.reviewed ? ' <span class="tag status-confirmed">Regra revisada</span>' : ' <span class="tag status-pending">Candidata</span>') +
+              '<p class="meta">' + escapeHtml(relation.providerAbilityName || relation.providerAbilityId || "") +
+              (relation.consumerAbilityName ? ' → ' + escapeHtml(relation.consumerAbilityName) : '') + '</p>' +
+              (relation.reason ? '<p class="meta">' + escapeHtml(relation.reason) + '</p>' : '') +
+              (relation.caveats?.length ? '<p class="meta">Atenção: ' + escapeHtml(relation.caveats.join(" ")) + '</p>' : '') +
+              '</li>'
+            ).join("") + '</ul></div>';
+        }).join("") : '<p class="meta">Não há relação entre personagens registrada para este trio. A composição foi formada pela cobertura de funções dos kits, sem afirmar sinergia confirmada.</p>';
+        detail.innerHTML = '<div class="synergy-team-detail-head"><div><h4>' + escapeHtml(team.strategy.label) +
+          '</h4><p class="meta">' + escapeHtml(team.strategy.description) + '</p></div><button class="action-button" type="button" data-close-team>Fechar</button></div>' +
+          '<div class="synergy-team-members-line">' + members.map((character) => '<span>' + escapeHtml(nameOf(character)) + '</span>').join(' · ') + '</div>' +
+          '<h5>Relações encontradas entre os integrantes</h5>' + relationMarkup +
+          renderTeamAnalysis({ character_ids: team.ids }) +
+          '<button class="action-button primary-action" type="button" data-use-team>Usar esta equipe no Montador</button>';
+        detail.querySelector("[data-close-team]")?.addEventListener("click", () => {
+          expandedTeam = null;
+          detail.hidden = true;
+          detail.innerHTML = "";
+          button.setAttribute("aria-expanded", "false");
+        });
+        detail.querySelector("[data-use-team]")?.addEventListener("click", () => {
+          team.ids.forEach((id, slot) => { $("#team-slot-" + (slot + 1)).value = id; });
+          $("#team-name").value = "Equipe sugerida " + (index + 1);
+          document.querySelector('[data-tab="builder"]')?.click();
+          $("#team-name").focus();
+        });
+        detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  }
+
+  function runDiscovery() {
+    const anchorId = $("#synergy-anchor")?.value || "";
+    const fullPool = Boolean($("#synergy-full-pool")?.checked);
     const available = characters.filter((character) => unlockedCharacterIds.has(character.id));
-    const target = document.querySelector("#recommendations");
-    const progress = document.querySelector("#synergy-progress");
-    const cancel = document.querySelector("#cancel-synergy-search");
-    const start = document.querySelector("#start-synergy-search");
+    const target = $("#recommendations");
+    const progress = $("#synergy-progress");
+    const cancel = $("#cancel-synergy-search");
 
-    if (!anchorId) {
-      target.innerHTML = '<p class="meta">Escolha um ninja principal. A busca focada evita varrer toda a coleção e reduz o tempo de processamento.</p>';
+    if (available.length < 3) {
+      target.innerHTML = '<p class="meta">Marque pelo menos três ninjas como desbloqueados na Minha coleção.</p>';
       return;
     }
-    if (!unlockedCharacterIds.has(anchorId)) {
-      target.innerHTML = '<p class="meta">O ninja principal precisa estar marcado como desbloqueado na Minha coleção.</p>';
+    if (!fullPool && !anchorId) {
+      target.innerHTML = '<p class="meta">Escolha um ninja principal ou ative a análise completa da pool.</p>';
       return;
     }
-    if (available.length < 2) {
-      target.innerHTML = '<p class="meta">Marque pelo menos dois ninjas como desbloqueados para procurar parceiros.</p>';
+    if (anchorId && !unlockedCharacterIds.has(anchorId)) {
+      target.innerHTML = '<p class="meta">O ninja principal precisa estar desbloqueado na Minha coleção.</p>';
       return;
     }
 
-    const runId = ++synergyDiscoveryRun;
-    synergyDiscoveryCancelled = false;
+    const runId = ++activeRun;
+    cancelled = false;
     start.disabled = true;
     cancel.hidden = false;
     progress.hidden = false;
-    progress.textContent = "Preparando a busca focada…";
-    target.innerHTML = '<p class="meta">A análise pode levar algum tempo. Ela continuará em pequenos lotes; você pode navegar pelo Arena Hub enquanto isso.</p>';
+    progress.textContent = fullPool ? "Preparando análise completa da pool…" : "Preparando análise do ninja escolhido…";
+    target.innerHTML = '<p class="meta">Vamos analisar as relações em pequenos lotes. Você pode navegar pelo Arena Hub enquanto o processamento continua.</p>';
 
+    const unlockedIds = new Set(available.map((character) => character.id));
     const byId = new Map(available.map((character) => [character.id, character]));
     const graphTasks = synergyGraphCandidates.filter((item) =>
+      unlockedIds.has(item.consumer_character_variant_id) &&
+      unlockedIds.has(item.provider_character_variant_id) &&
       item.consumer_character_variant_id !== item.provider_character_variant_id &&
-      (item.consumer_character_variant_id === anchorId || item.provider_character_variant_id === anchorId) &&
-      byId.has(item.consumer_character_variant_id) && byId.has(item.provider_character_variant_id)
+      (fullPool || item.consumer_character_variant_id === anchorId || item.provider_character_variant_id === anchorId)
     );
     const ruleTasks = [];
     synergyRules.forEach((rule) => {
-      const consumerId = rule.consumer_character_variant_id;
-      if (!byId.has(consumerId)) return;
-      if (consumerId !== anchorId && rule.provider_match.required_character_variant_id !== anchorId) return;
-      const providers = available.filter((character) =>
-        character.id !== consumerId &&
-        (!rule.provider_match.required_character_variant_id ||
-          character.id === rule.provider_match.required_character_variant_id) &&
-        (character.id === anchorId || consumerId === anchorId)
-      );
-      providers.forEach((provider) => ruleTasks.push({ rule, provider }));
+      if (!unlockedIds.has(rule.consumer_character_variant_id)) return;
+      if (!fullPool && rule.consumer_character_variant_id !== anchorId &&
+          rule.provider_match.required_character_variant_id !== anchorId) return;
+      available.forEach((provider) => {
+        if (provider.id === rule.consumer_character_variant_id) return;
+        if (rule.provider_match.required_character_variant_id &&
+            provider.id !== rule.provider_match.required_character_variant_id) return;
+        if (!fullPool && provider.id !== anchorId && rule.consumer_character_variant_id !== anchorId) return;
+        ruleTasks.push({ rule, provider });
+      });
     });
 
-    const total = graphTasks.length + ruleTasks.length;
-    if (!total) {
-      start.disabled = false;
-      cancel.hidden = true;
-      progress.textContent = "Busca concluída · nenhuma relação cadastrada para esse ninja entre os desbloqueados.";
-      target.innerHTML = '<p class="meta">Não há relações cadastradas para esse ninja com os parceiros atualmente desbloqueados. Isso não significa que ele não tenha combinações possíveis; significa que a base ainda não registra uma relação verificável.</p>';
-      return;
-    }
-
-    const profileCache = new Map();
-    const getProfile = (id) => {
-      if (!profileCache.has(id)) profileCache.set(id, profileCharacter(byId.get(id)));
-      return profileCache.get(id);
-    };
-    const results = [];
-    const seen = new Set();
+    const pairMap = new Map();
     let cursor = 0;
-    const batchSize = 4;
+    const total = graphTasks.length + ruleTasks.length;
+    const profiles = profileCacheFor(available);
+    const batchSize = fullPool ? 36 : 20;
 
-    const finish = (message) => {
+    const finish = () => {
+      if (runId !== activeRun || cancelled) return;
+      const teams = selectThreeTeams(available, fullPool ? "" : anchorId, pairMap, profiles);
+      renderTeams(teams, pairMap, profiles, anchorId, fullPool);
       start.disabled = false;
       cancel.hidden = true;
-      progress.textContent = message;
-      if (!results.length) renderSynergyDiscoveryResults([], anchorId);
+      progress.textContent = (fullPool ? "Análise completa concluída" : "Análise focada concluída") +
+        " · " + cursor.toLocaleString("pt-BR") + " relações verificadas · " + teams.length + " equipes montadas";
     };
 
     const processBatch = () => {
-      if (runId !== synergyDiscoveryRun || synergyDiscoveryCancelled) return;
+      if (runId !== activeRun || cancelled) return;
       const stopAt = Math.min(cursor + batchSize, total);
       while (cursor < stopAt) {
         if (cursor < graphTasks.length) {
           const item = graphTasks[cursor];
-          const key = item.consumer_ability_id + "|" + item.provider_ability_id + "|" + item.relation;
-          if (!seen.has(key)) {
-            seen.add(key);
-            const consumer = byId.get(item.consumer_character_variant_id);
-            const provider = byId.get(item.provider_character_variant_id);
-            results.push({
-              consumerId: consumer.id, providerId: provider.id,
-              consumerName: consumer.variant_name || consumer.base_name,
-              providerName: provider.variant_name || provider.base_name,
-              consumerAbilityName: abilitiesById.get(item.consumer_ability_id)?.name || item.consumer_ability_id,
-              providerAbilityName: abilitiesById.get(item.provider_ability_id)?.name || item.provider_ability_id,
-              relation: item.relation, reason: item.reason,
-              providerEvidence: item.provider_evidence, consumerEvidence: item.consumer_evidence,
-              caveats: item.caveats || [],
-              notes: "Relação candidata; confira alvo, classe, duração, custos e sequência."
-            });
-          }
+          addRelation(pairMap, item.consumer_character_variant_id, item.provider_character_variant_id, {
+            relation: item.relation,
+            providerAbilityId: item.provider_ability_id,
+            consumerAbilityId: item.consumer_ability_id,
+            providerAbilityName: abilitiesById.get(item.provider_ability_id)?.name || item.provider_ability_id,
+            consumerAbilityName: abilitiesById.get(item.consumer_ability_id)?.name || item.consumer_ability_id,
+            reason: item.reason,
+            caveats: item.caveats || [],
+            reviewed: false
+          });
         } else {
           const task = ruleTasks[cursor - graphTasks.length];
           const consumer = byId.get(task.rule.consumer_character_variant_id);
           const provider = task.provider;
-          const matches = semanticSynergyMatches([getProfile(consumer.id), getProfile(provider.id)]);
+          const matches = semanticSynergyMatches([profiles.get(consumer.id), profiles.get(provider.id)]);
           matches.filter((match) => match.rule.id === task.rule.id).forEach((match) => {
-            match.providerHits.forEach((hit) => {
-              const key = match.consumerAbility.id + "|" + hit.ability.id + "|reviewed";
-              if (seen.has(key)) return;
-              seen.add(key);
-              results.push({
-                reviewed: true, title: task.rule.title,
-                consumerId: consumer.id, providerId: provider.id,
-                consumerName: consumer.variant_name || consumer.base_name,
-                providerName: provider.variant_name || provider.base_name,
-                consumerAbilityName: match.consumerAbility.name,
-                providerAbilityName: hit.ability.name,
-                description: task.rule.consumer_condition.description,
-                reason: task.rule.notes,
-                providerEvidence: hit.effect.evidence,
-                consumerEvidence: match.consumerAbility.description_raw,
-                caveats: hit.effect.limitations || [],
-                notes: "Grau de confiança: " + task.rule.confidence + ". Base: " + task.rule.evidence_level + "."
-              });
-            });
+            match.providerHits.forEach((hit) => addRelation(pairMap, consumer.id, provider.id, {
+              relation: task.rule.id || "reviewed_synergy",
+              providerAbilityId: hit.ability.id,
+              consumerAbilityId: match.consumerAbility.id,
+              providerAbilityName: hit.ability.name,
+              consumerAbilityName: match.consumerAbility.name,
+              reason: task.rule.notes || task.rule.title,
+              caveats: hit.effect.limitations || [],
+              reviewed: true
+            }));
           });
         }
         cursor += 1;
       }
-      results.sort((a, b) => Number(Boolean(b.reviewed)) - Number(Boolean(a.reviewed)));
-      if (cursor === total || cursor % 20 === 0) renderSynergyDiscoveryResults(results, anchorId);
-      progress.textContent = "Analisando " + (byId.get(anchorId).variant_name || byId.get(anchorId).base_name) +
-        " · " + Math.round(cursor / total * 100) + "% · " + results.length + " relação(ões) encontradas";
+      const percent = total ? Math.round(cursor / total * 100) : 100;
+      progress.textContent = (fullPool ? "Analisando toda a pool" : "Analisando " + nameOf(byId.get(anchorId))) +
+        " · " + percent + "% · " + pairMap.size + " pares com relações";
       if (cursor < total) window.setTimeout(processBatch, 0);
-      else finish("Busca concluída · " + results.length + " relação(ões) encontradas");
+      else finish();
     };
+
+    if (!total) {
+      finish();
+      return;
+    }
     window.setTimeout(processBatch, 0);
   }
 
-  // O botão de cancelamento também interrompe imediatamente o próximo lote.
-  const cancel = document.querySelector("#cancel-synergy-search");
-  cancel?.addEventListener("click", (event) => {
+  start.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    synergyDiscoveryCancelled = true;
-    synergyDiscoveryRun += 1;
-    document.querySelector("#start-synergy-search").disabled = false;
-    cancel.hidden = true;
-    document.querySelector("#synergy-progress").textContent =
-      "Busca pausada. A navegação continua disponível; você pode iniciar outra busca quando quiser.";
+    runDiscovery();
+  }, true);
+
+  $("#cancel-synergy-search")?.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    cancelled = true;
+    activeRun += 1;
+    start.disabled = false;
+    $("#cancel-synergy-search").hidden = true;
+    $("#synergy-progress").textContent = "Análise pausada. A navegação continua disponível.";
   }, true);
 })();
