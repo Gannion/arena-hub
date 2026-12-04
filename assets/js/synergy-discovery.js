@@ -287,16 +287,17 @@
             if (consumerName && !item.consumerAbilityNames.includes(consumerName)) item.consumerAbilityNames.push(consumerName);
             (relation.caveats || []).forEach((caveat) => { if (!item.caveats.includes(caveat)) item.caveats.push(caveat); });
           });
-          return '<div class="synergy-team-link"><strong>' + escapeHtml(names.join(" ↔ ")) + '</strong><ul>' +
-            [...grouped.values()].slice(0, 5).map((relation) =>
-              '<li><b>' + escapeHtml(labelFor(relation.relation, relation.relationTitle)) + '</b>' +
-              (relation.reviewed ? ' <span class="tag status-confirmed">Revisada</span>' : ' <span class="tag status-pending">Possível interação</span>') +
-              '<p class="meta"><b>Habilidade de apoio:</b> ' + escapeHtml(relation.providerAbilityName || "Não identificada") + '</p>' +
-              '<p class="meta"><b>Habilidades que podem se beneficiar:</b> ' + escapeHtml(relation.consumerAbilityNames.join(", ") || "Não identificadas") + '</p>' +
-              '<p class="meta">' + escapeHtml(explainRelation(relation)) + '</p>' +
-              (relation.caveats?.length ? '<p class="meta"><b>Limites:</b> ' + escapeHtml(relation.caveats.slice(0, 2).join(" ")) + '</p>' : '') +
-              '</li>'
-            ).join("") + '</ul></div>';
+          const summaries = [...grouped.values()].slice(0, 5).map((relation) => {
+            const status = relation.reviewed ? "Interação revisada" : "Possível interação";
+            const abilities = relation.consumerAbilityNames.length
+              ? " Pode ajudar nas habilidades " + relation.consumerAbilityNames.join(", ") + "."
+              : "";
+            const limits = relation.caveats?.length ? " Limite: " + relation.caveats.slice(0, 1).join(" ") : "";
+            return status + ": " + (relation.providerAbilityName || "Habilidade de apoio") +
+              abilities + " " + explainRelation(relation) + limits;
+          });
+          return '<div class="synergy-team-link"><strong>' + escapeHtml(names.join(" ↔ ")) +
+            '</strong><p class="meta">' + escapeHtml(summaries.join(" ")) + '</p></div>';
         }).join("") : '<p class="meta">Não há relação entre personagens registrada para este trio. A composição foi formada pela cobertura de funções dos kits, sem afirmar sinergia confirmada.</p>';
         let analysisMarkup = '';
         let analysisError = '';
