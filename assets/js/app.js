@@ -1372,6 +1372,7 @@ function effectCategoryMatches(category, type) {
 function renderCharacters() {
   const term = $("#search").value.trim().toLocaleLowerCase("pt-BR");
   const filters = [...document.querySelectorAll("[data-progress-filter]:checked")].map((input) => input.value);
+  const eraFilters = [...document.querySelectorAll("[data-era-filter]:checked")].map((input) => input.value);
   const selectedEffects = [...document.querySelectorAll("[data-effect-filter]:checked")].map((input) => input.value);
 
   const filtered = characters.filter((character) => {
@@ -1383,7 +1384,8 @@ function renderCharacters() {
     const ownedAbilities = abilities.filter((ability) => ability.character_variant_id === character.id);
     const effectTypes = ownedAbilities.flatMap((ability) => (interpretationsByAbilityId.get(ability.id)?.effects || []).map((effect) => effect.type || ""));
     const effectMatches = !selectedEffects.length || selectedEffects.some((category) => effectTypes.some((type) => effectCategoryMatches(category, type)));
-    return searchable.includes(term) && statusMatches && effectMatches;
+    const eraMatches = !eraFilters.length || eraFilters.some((era) => (character.eras || []).includes(era));
+    return searchable.includes(term) && statusMatches && effectMatches && eraMatches;
   });
 
   $("#result-count").textContent = filtered.length + " registro(s)";
