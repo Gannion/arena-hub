@@ -254,11 +254,25 @@
               '</li>'
             ).join("") + '</ul></div>';
         }).join("") : '<p class="meta">Não há relação entre personagens registrada para este trio. A composição foi formada pela cobertura de funções dos kits, sem afirmar sinergia confirmada.</p>';
+        let analysisMarkup = '';
+        let analysisError = '';
+        try {
+          analysisMarkup = renderTeamAnalysis({ character_ids: team.ids });
+        } catch (error) {
+          console.error('Falha ao montar análise detalhada da equipe:', error);
+          analysisError = '<section class="analysis-evidence"><strong>Análise detalhada indisponível</strong><p class="meta">O detalhamento automático encontrou um erro: ' +
+            escapeHtml(error?.message || String(error)) +
+            '. As relações listadas acima continuam disponíveis; este erro não deve impedir a abertura do restante da equipe.</p></section>';
+        }
         detail.innerHTML = '<div class="synergy-team-detail-head"><div><h4>' + escapeHtml(team.strategy.label) +
           '</h4><p class="meta">' + escapeHtml(team.strategy.description) + '</p></div><button class="action-button" type="button" data-close-team>Fechar</button></div>' +
           '<div class="synergy-team-members-line">' + members.map((character) => '<span>' + escapeHtml(nameOf(character)) + '</span>').join(' · ') + '</div>' +
-          '<h5>Relações encontradas entre os integrantes</h5>' + relationMarkup +
-          renderTeamAnalysis({ character_ids: team.ids }) +
+          '<section class="analysis-evidence"><strong>Plano estratégico da equipe</strong><p class="meta">' +
+          escapeHtml(team.strategy.description) + '</p><p class="meta">' +
+          (team.fallback ? 'Esta composição foi montada por cobertura dos kits; não foi encontrada evidência suficiente para classificá-la como sinergia confirmada.' :
+            'A estratégia foi selecionada pelas relações registradas entre os integrantes e pela cobertura de funções identificadas nos kits.') +
+          '</p></section><h5>Relações encontradas entre os integrantes</h5>' + relationMarkup +
+          analysisMarkup + analysisError +
           '<button class="action-button primary-action" type="button" data-use-team>Usar esta equipe no Montador</button>';
         detail.querySelector("[data-close-team]")?.addEventListener("click", () => {
           expandedTeam = null;
