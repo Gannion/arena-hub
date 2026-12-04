@@ -7,6 +7,20 @@ const characters = read("../data/personagens.json").records || [];
 const abilities = read("../data/habilidades.json").records || [];
 const characterIds = new Set(characters.map((item) => item.id));
 const abilityById = new Map(abilities.map((item) => [item.id, item]));
+const stagingReview = read("../data/importacao-oficial/revisao-major-update-2.1.4.json");
+assert.equal(stagingReview.status, "pending_manual_interpretation");
+assert.deepEqual(stagingReview.variants.map((item) => item.name).sort(), update.new_characters.slice().sort(),
+  "Os oito personagens anunciados devem permanecer na fila de revisão até interpretação manual.");
+assert.equal(stagingReview.variants.reduce((total, item) => total + item.skills.length, 0), 40,
+  "A fila da 2.1.4 deve preservar as 40 habilidades dos oito personagens novos.");
+assert.ok(stagingReview.variants.every((item) => item.skills.every((skill) =>
+  skill.review_status === "pending_manual_interpretation")),
+  "Nenhuma habilidade nova pode ser promovida automaticamente a interpretação revisada.");
+assert.ok(stagingReview.variants.every((item) => !characterIds.has(
+  item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-s$/, "-s")
+)),
+  "A fila de staging não deve ser confundida com o catálogo canônico.");
+
 assert.equal(update.version, "2.1.4");
 assert.equal(update.published_at, "2026-12-02T18:00:00");
 const entries = [...(update.boosts || []), ...(update.tweaks || []), ...(update.nerfs || [])];
@@ -34,4 +48,4 @@ assert.equal(byName.get("Great Fire Annihilation").class, "Instant");
 assert.equal(byName.get("Passive: Jiongu Heart Collection").heart_health, 10);
 assert.equal(update.new_characters.length, 8);
 assert.equal(update.skins.length, 5);
-console.log("Major Update 2.1.4 validada: 8 alterações, 8 vínculos de habilidade/variante, 8 novos personagens e 5 skins.");
+console.log("Major Update 2.1.4 validada: 8 alterações de balanceamento, 8 personagens/40 habilidades preservados em staging para revisão manual e 5 skins.");
