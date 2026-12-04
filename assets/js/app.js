@@ -1349,7 +1349,8 @@ function renderAbility(ability) {
   const updateMarkup = update ? '<div class="tactical-signals"><strong>Balanceamento oficial ' + escapeHtml(update.version) + '</strong><div class="signal-list">' +
     updateDetails.map((detail) => '<span class="tactical-signal">' + escapeHtml(detail) + '</span>').join("") +
     '</div><p class="meta">Valores vigentes conforme atualização oficial. A descrição original abaixo é preservada como registro histórico.</p></div>' : "";
-  // Sinais automáticos de auditoria permanecem nos dados internos e não são exibidos na ficha pública.\n  const signalMarkup = "";
+  // Sinais automáticos de auditoria permanecem nos dados internos e não são exibidos na ficha pública.
+  const signalMarkup = "";
   return '<article class="record-detail ability-detail">' + imageMarkup(abilityImage(ability), ability.name || "Ícone da habilidade", "ability-icon") + '<strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
     '<p>' + formatGameDescription(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + updateMarkup + signalMarkup +
     '</article>';
