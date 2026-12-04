@@ -193,20 +193,20 @@ function sourceList(ids) {
 
 function formatMissionRequirement(item) {
   const raw = String(item || "").trim();
-  const objective = raw.match(/^Objetivo\\s+win\\s*[—-]\\s*(\\d+)\\s*\\[personagens\\/condições:\\s*(.*?)\\]$/i);
+  const objective = raw.match(/^Objetivo\s+win\s*[—-]\s*(\d+)\s*\[personagens\/condições:\s*(.*?)\]$/i);
   if (objective) {
-    const people = objective[2].split(/,\\s*/).filter(Boolean);
+    const people = objective[2].split(/,\s*/).filter(Boolean);
     return 'Vença ' + objective[1] + ' partida(s) usando ' + people.join(' e ') + '.';
   }
-  if (/^Nível mínimo:/i.test(raw)) return raw.replace(/^Nível mínimo:/i, 'Nível mínimo:');
+  if (/^Nível mínimo:/i.test(raw)) return raw;
   if (/^Concluir missão:/i.test(raw)) return 'Conclua a missão ' + raw.replace(/^Concluir missão:/i, '').trim() + '.';
-  return raw.replace(/\\s*\\[personagens\\/condições:[^\\]]*\\]/gi, '').trim();
+  return raw.replace(/\s*\[personagens\/condições:[^\]]*\]/gi, '').trim();
 }
 
 function renderMission(mission) {
   const requirements = (mission.requirements || []).map((item) => "<li>" + escapeHtml(formatMissionRequirement(item)) + "</li>").join("");
   const requiredCharacters = (mission.required_characters || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
-  const category = String(mission.description || "").match(/Categoria:\\s*(.*?)\\s*·/i)?.[1];
+  const category = String(mission.description || "").match(/Categoria:\s*(.*?)\s*·/i)?.[1];
   return '<article class="record-detail"><strong>' + escapeHtml(mission.name) + '</strong>' +
     (category ? '<p class="meta">' + escapeHtml(category) + '</p>' : '') +
     (requirements ? '<p class="meta">Requisitos e objetivos</p><ul>' + requirements + '</ul>' : '') +
@@ -214,7 +214,6 @@ function renderMission(mission) {
     (mission.required_wins != null ? '<p class="meta">Vitórias necessárias: ' + escapeHtml(mission.required_wins) + '</p>' : '') +
     '</article>';
 }
-
 
 function cosmeticRewardLabel(rewardId) {
   const raw = String(rewardId || "");
