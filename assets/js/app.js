@@ -36,19 +36,42 @@ async function loadData() {
   status.textContent = "Carregando base de dados…";
 
   try {
-    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4", "relacoes-sinergias-candidatas", "imagens"];
-    const responses = await Promise.all(files.map((name) => fetch("./data/" + name + ".json")));
-    const failed = responses.find((response) => !response.ok);
-    if (failed) throw new Error("Falha ao carregar um dos arquivos de dados.");
-
-    const datasets = await Promise.all(responses.map((response) => response.json()));
+    const coreFiles = ["personagens", "habilidades", "missoes"];
+    const optionalFiles = ["fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4", "relacoes-sinergias-candidatas", "imagens"];
+    const fetchDataset = async (name) => {
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => controller.abort(), 12000);
+      try {
+        const response = await fetch("./data/" + name + ".json", { signal: controller.signal, cache: "no-cache" });
+        if (!response.ok) throw new Error(name + ": HTTP " + response.status);
+        return await response.json();
+      } catch (error) {
+        if (error.name === "AbortError") throw new Error(name + ": tempo limite de 12 segundos excedido");
+        throw error;
+      } finally {
+        window.clearTimeout(timeout);
+      }
+    };
+    const [coreDatasets, optionalDatasets] = await Promise.all([
+      Promise.all(coreFiles.map(fetchDataset)),
+      Promise.all(optionalFiles.map(async (name) => {
+        try {
+          return await fetchDataset(name);
+        } catch (error) {
+          console.warn("Arquivo complementar indisponível:", error);
+          return null;
+        }
+      }))
+    ]);
+    const datasets = [...coreDatasets, ...optionalDatasets];
+    const missingOptional = optionalFiles.filter((name, index) => optionalDatasets[index] === null);
     characters = Array.isArray(datasets[0].records) ? datasets[0].records : [];
     abilities = Array.isArray(datasets[1].records) ? datasets[1].records : [];
     missions = Array.isArray(datasets[2].records) ? datasets[2].records : [];
-    sources = Array.isArray(datasets[3].records) ? datasets[3].records : [];
-    synergyRules = Array.isArray(datasets[4].rules) ? datasets[4].rules : [];
-    abilitySignalRecords = Array.isArray(datasets[5].records) ? datasets[5].records : [];
-    abilityInterpretations = Array.isArray(datasets[6].records) ? datasets[6].records : [];
+    sources = Array.isArray(datasets[3]?.records) ? datasets[3].records : [];
+    synergyRules = Array.isArray(datasets[4]?.rules) ? datasets[4].rules : [];
+    abilitySignalRecords = Array.isArray(datasets[5]?.records) ? datasets[5].records : [];
+    abilityInterpretations = Array.isArray(datasets[6]?.records) ? datasets[6].records : [];
     balanceUpdate = datasets[7] || null;
     synergyGraphCandidates = Array.isArray(datasets[8]?.candidates) ? datasets[8].candidates : [];
     synergyGraphSummary = datasets[8]?.summary || null;
@@ -80,7 +103,7 @@ async function loadData() {
     interpretationsByAbilityId = new Map(abilityInterpretations.map((record) => [record.ability_id, record]));
 
     status.textContent = "Base carregada · Naruto Arena " + (balanceUpdate?.version || "versão não informada") + " · " + characters.length + " personagens · " +
-      abilities.length + " habilidades · " + missions.length + " missões";
+      abilities.length + " habilidades · " + missions.length + " missões" + (missingOptional.length ? " · " + missingOptional.length + " complemento(s) indisponível(is)" : "");
     status.classList.add("ok");
     loadCollection();
     renderCharacters();
