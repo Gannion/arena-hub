@@ -44,12 +44,12 @@
     "character_variants": 228,
     "abilities": 1031,
     "reviewed_interpretations": 1031,
-    "candidate_relations": 1398,
-    "consumer_variants_with_candidates": 218,
+    "candidate_relations": 1393,
+    "consumer_variants_with_candidates": 215,
     "relation_counts": {
       "damage_amplification": 734,
       "protection_window": 237,
-      "resource_support": 55,
+      "resource_support": 50,
       "immunity_support": 20,
       "defense_window_followup": 89,
       "defense_window_followup_conflict": 4,
@@ -23482,152 +23482,6 @@
         "Classificado como interação potencial de conflito/contrajogo, não como sinergia positiva automática.",
         "A supressão pode impedir o gatilho da consumidora; validar a ordem de resolução e o efeito exato.",
         "Os provedores Delayed identificados só interferem em habilidades atrasadas; não extrapolar para Action ou Instant."
-      ]
-    },
-    {
-      "id": "candidate-001264",
-      "consumer_character_variant_id": "utakata-s",
-      "consumer_ability_id": "utakata-s--bubble-prision-5",
-      "provider_character_variant_id": "uchiha-obito",
-      "provider_ability_id": "uchiha-obito--obito-sharingan-3",
-      "relation": "resource_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "1 random chakra",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Obito ativa seu Sharingan, ganhando 15 <Defense>pontos de redução de dano<Defense> por 4 turnos. Durante esse tempo, se algum <Classes>aliado de Obito usar uma nova habilidade<Classes>, o custo de suas <Invisible>habilidades ofensivas<Invisible> será <Improvements>reduzido em 1 chakra aleatório<Improvements> por 1 turno. Essa habilidade não pode ser ativada duas vezes seguidas no mesmo aliado. Essa habilidade termina se Obito morrer.",
-      "provider_effect_type": "four_turn_damage_reduction_and_team_offensive_cost_reduction",
-      "provider_effect_target": "ally_or_team",
-      "provider_effect_trigger": null,
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "Efeito composto; modos, custos e condições estão discriminados em review_notes."
-      ],
-      "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
-      "caveats": [
-        "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
-        "Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.",
-        "A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado."
-      ]
-    },
-    {
-      "id": "candidate-001265",
-      "consumer_character_variant_id": "utakata-s",
-      "consumer_ability_id": "utakata-s--bubble-prision-5",
-      "provider_character_variant_id": "chiyo-s",
-      "provider_ability_id": "chiyo-s--one-s-own-life-reincarnation-5",
-      "relation": "resource_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "1 random chakra",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "O aliado escolhido ganha 1 chakra aleatório pelo resto do jogo.",
-      "provider_effect_type": "chakra_gain",
-      "provider_effect_target": "selected_ally",
-      "provider_effect_trigger": "após Chiyo transferir sua vida restante e morrer",
-      "provider_effect_duration": "pelo resto do jogo",
-      "provider_effect_limitations": [
-        "Chiyo morre instantaneamente após o uso",
-        "A habilidade também pode ser usada em aliados mortos"
-      ],
-      "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
-      "caveats": [
-        "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
-        "O aliado escolhido recebe 1 chakra aleatório pelo resto do jogo somente depois de Chiyo transferir sua vida restante e morrer; pode ser usado em aliado morto."
-      ]
-    },
-    {
-      "id": "candidate-001266",
-      "consumer_character_variant_id": "utakata-s",
-      "consumer_ability_id": "utakata-s--bubble-prision-5",
-      "provider_character_variant_id": "yahiko-s",
-      "provider_ability_id": "yahiko-s--final-command-3",
-      "relation": "resource_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "1 random chakra",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Por 2 turnos, ele irá <Improvements>causar 15 de dano adicional<Improvements>, <Defense>ignorar efeitos de atordoamento<Defense> e <Effects>ganhar 1 random chakra<Effects> cada turno.",
-      "provider_effect_type": "chakra_gain",
-      "provider_effect_target": "selected_ally",
-      "provider_effect_trigger": "a cada turno, após Yahiko sacrificar a própria vida para escolher o aliado",
-      "provider_effect_duration": "2 turnos",
-      "provider_effect_limitations": [
-        "Yahiko precisa ter 25 de vida ou menos",
-        "Yahiko morre instantaneamente"
-      ],
-      "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
-      "caveats": [
-        "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
-        "Yahiko precisa ter 25 de vida ou menos e morre ao executar o comando; o aliado escolhido ganha 1 chakra aleatório por turno durante 2 turnos."
-      ]
-    },
-    {
-      "id": "candidate-001267",
-      "consumer_character_variant_id": "utakata-s",
-      "consumer_ability_id": "utakata-s--bubble-prision-5",
-      "provider_character_variant_id": "zetsu-s",
-      "provider_ability_id": "zetsu-s--spore-technique-1",
-      "relation": "resource_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "1 random chakra",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "Quando destruída, esse aliado ganhará 1 chakra aleatório.",
-      "provider_effect_type": "chakra_gain",
-      "provider_effect_target": "ally",
-      "provider_effect_trigger": "quando a defesa destrutível concedida for destruída",
-      "provider_effect_duration": null,
-      "provider_effect_limitations": [
-        "O chakra só é concedido após a defesa ser destruída"
-      ],
-      "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
-      "caveats": [
-        "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
-        "O chakra só é concedido quando a defesa destrutível aplicada ao aliado é destruída; não é geração imediata."
-      ]
-    },
-    {
-      "id": "candidate-001268",
-      "consumer_character_variant_id": "utakata-s",
-      "consumer_ability_id": "utakata-s--bubble-prision-5",
-      "provider_character_variant_id": "shinobi-alliance-kiba-s",
-      "provider_ability_id": "shinobi-alliance-kiba-s--man-animal-tatics-3",
-      "relation": "resource_support",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "1 random chakra",
-      "consumer_effect_type": null,
-      "consumer_effect_target": null,
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "provider_evidence": "custar 1 chakra aleatório a menos",
-      "provider_effect_type": "conditional_cost_reduction",
-      "provider_effect_target": "self_and_ally",
-      "provider_effect_trigger": "nova habilidade ofensiva inimiga usada em Kiba ou aliado",
-      "provider_effect_duration": "1 turno",
-      "provider_effect_limitations": [],
-      "reason": "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
-      "caveats": [
-        "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
-        "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora.",
-        "Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido."
       ]
     },
     {
