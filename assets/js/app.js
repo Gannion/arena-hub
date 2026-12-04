@@ -1330,9 +1330,7 @@ function toggleDetails(id) {
     '<div class="detail-block"><strong>Identificação</strong><p>' +
     escapeHtml(character.variant_name || character.base_name) + '</p></div>' +
     '<div class="detail-block"><strong>Habilidades</strong>' + abilityMarkup + '</div>' +
-    '<div class="detail-block"><strong>Missões e desbloqueio</strong>' + missionMarkup + '</div>' +
-    
-    
+    '<div class="detail-block"><strong>Missões e desbloqueio</strong>' + missionMarkup + '</div>';
 }
 
 document.querySelectorAll("[data-tab]").forEach((button) => {
