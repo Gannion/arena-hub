@@ -629,16 +629,55 @@ function generateTeamSuggestions() {
     $("#recommendations").innerHTML = '<p class="meta">Marque pelo menos três personagens como desbloqueados para gerar sugestões.</p>';
     return;
   }
+
+  // O cálculo anterior avaliava milhares de trios e reabria, em cada tentativa,
+  // a análise completa de efeitos de todos os personagens. Isso bloqueava a thread
+  // principal do navegador quando a coleção crescia.
+  // A busca agora usa uma amostra limitada e métricas pré-calculadas por personagem.
   const profiles = available.map(profileCharacter);
-  const candidates = [];
-  profiles.forEach((first) => {
+  const rankedProfiles = profiles.map((profile) => ({
+    profile,
+    roleCount: Object.keys(profile.roles).length,
+    skillCount: profile.skills.length,
+    kitSequences: explicitInternalCombos(profile.character.id).length
+  })).sort((a, b) =>
+    b.roleCount - a.roleCount ||
+    b.kitSequences - a.kitSequences ||
+    b.skillCount - a.skillCount ||
+    String(a.profile.character.id).localeCompare(String(b.profile.character.id))
+  );
+
+  const pool = rankedProfiles.slice(0, 24).map((item) => item.profile);
+  const pairConflicts = new Set();
+  synergyGraphCandidates.forEach((item) => {
+    if (!GRAPH_CONFLICT_RELATIONS.has(item.relation)) return;
+    const ids = [item.consumer_character_variant_id, item.provider_character_variant_id].sort();
+    pairConflicts.add(ids.join("|"));
+  });
+  const profileStats = new Map(rankedProfiles.map((item) => [item.profile.character.id, item]));
+  const quickScore = (team) => {
+    const coverage = teamCoverage(team);
+    const coveredRoles = coverage.filter((role) => role.count > 0).length;
+    const multiRoleDepth = coverage.reduce((sum, role) => sum + Math.max(0, role.count - 1), 0);
+    const conflicts = [
+      [team[0], team[1]], [team[0], team[2]], [team[1], team[2]]
+    ].filter(([a, b]) => pairConflicts.has([a.character.id, b.character.id].sort().join("|"))).length;
+    const kitSequences = team.reduce((sum, profile) =>
+      sum + (profileStats.get(profile.character.id)?.kitSequences || 0), 0);
+    return { reviewedSynergies: 0, graphConflicts: conflicts, candidateSynergies: 0,
+      kitSequences, coveredRoles, multiRoleDepth };
+  };
+
+  const candidates = new Map();
+  pool.forEach((first) => {
     let chosen = [first];
     while (chosen.length < 3) {
       let best = null;
       let bestScore = null;
-      profiles.forEach((candidate) => {
+      pool.forEach((candidate) => {
         if (chosen.some((item) => item.character.id === candidate.character.id)) return;
-        const score = scoreProfiles([...chosen, candidate]);
+        const trial = [...chosen, candidate];
+        const score = quickScore(trial);
         if (!bestScore || compareTeamScores(score, bestScore) > 0) {
           bestScore = score;
           best = candidate;
@@ -649,36 +688,32 @@ function generateTeamSuggestions() {
     }
     const ids = chosen.map((profile) => profile.character.id);
     const key = [...ids].sort().join("|");
-    if (!candidates.some((item) => item.key === key)) {
-      candidates.push({ key, ids, score: scoreProfiles(chosen), profiles: chosen });
-    }
+    if (!candidates.has(key)) candidates.set(key, { key, ids, score: quickScore(chosen), profiles: chosen });
   });
-  // A busca gulosa pode convergir para a mesma composição em vários pontos de partida.
-  // Se houver pelo menos quatro desbloqueados, completar o conjunto com trios distintos.
-  if (profiles.length >= 4 && candidates.length < 3) {
-    const fallbackPool = profiles.slice(0, Math.min(profiles.length, 12));
-    const candidateKeys = new Set(candidates.map((item) => item.key));
-    for (let i = 0; i < fallbackPool.length && candidates.length < 3; i += 1) {
-      for (let j = i + 1; j < fallbackPool.length && candidates.length < 3; j += 1) {
-        for (let k = j + 1; k < fallbackPool.length && candidates.length < 3; k += 1) {
-          const trio = [fallbackPool[i], fallbackPool[j], fallbackPool[k]];
-          const ids = trio.map((profile) => profile.character.id);
-          const key = [...ids].sort().join("|");
-          if (candidateKeys.has(key)) continue;
-          candidateKeys.add(key);
-          candidates.push({ key, ids, score: scoreProfiles(trio), profiles: trio });
-        }
-      }
-    }
-  }
-  candidates.sort((a, b) => compareTeamScores(b.score, a.score));
+
+  const rankedCandidates = [...candidates.values()].sort((a, b) => compareTeamScores(b.score, a.score));
   generatedSuggestions = [];
-  candidates.forEach((candidate) => {
+  rankedCandidates.forEach((candidate) => {
     if (generatedSuggestions.length >= 3) return;
     const diverse = generatedSuggestions.every((selected) =>
       selected.ids.filter((id) => candidate.ids.includes(id)).length < 3);
     if (diverse) generatedSuggestions.push(candidate);
   });
+
+  // Se a busca gulosa convergir para menos de três equipes, completa com trios
+  // distintos do conjunto limitado, sem reprocessar o catálogo inteiro.
+  if (generatedSuggestions.length < 3 && pool.length >= 4) {
+    for (let i = 0; i < pool.length && generatedSuggestions.length < 3; i += 1) {
+      for (let j = i + 1; j < pool.length && generatedSuggestions.length < 3; j += 1) {
+        for (let k = j + 1; k < pool.length && generatedSuggestions.length < 3; k += 1) {
+          const trio = [pool[i], pool[j], pool[k]];
+          const ids = trio.map((profile) => profile.character.id);
+          if (generatedSuggestions.some((item) => item.ids.every((id) => ids.includes(id)))) continue;
+          generatedSuggestions.push({ key: [...ids].sort().join("|"), ids, score: quickScore(trio), profiles: trio });
+        }
+      }
+    }
+  }
   renderSuggestions();
 }
 
