@@ -171,3 +171,64 @@
   #results .character-card .text-button,
   #results .character-card .collection-inline { font-size: 9px; margin-top: 7px; }
 }
+
+
+/* Cartões clicáveis e controles compactos */
+#results .character-card { cursor: pointer; }
+#results .character-card h3 {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 7px 0 2px;
+}
+#results .collection-icon {
+  position: absolute;
+  z-index: 2;
+  top: 7px;
+  right: 7px;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(13,10,20,.88);
+  color: var(--gold);
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+#results .collection-icon.is-unlocked {
+  color: var(--green);
+  border-color: rgba(139,213,174,.55);
+}
+#results .character-card:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.filter-collapse {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 10px 12px;
+}
+.filter-collapse > summary {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.filter-collapse[open] > fieldset { margin-top: 10px; }
+.filter-collapse .progress-filters,
+.filter-collapse .era-filters {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+@media (max-width: 720px) {
+  .filters { gap: 8px; }
+  .filter-collapse { padding: 9px 11px; }
+  #results .collection-icon { top: 5px; right: 5px; width: 24px; height: 24px; }
+}
