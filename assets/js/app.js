@@ -112,7 +112,7 @@ function formatGameDescription(value) {
     Invisible: "effect-invisible"
   };
   const raw = String(value ?? "");
-  const paired = /<([A-Za-z][A-Za-z0-9_-]*)>([\\s\\S]*?)<\\1>/g;
+  const paired = /<([A-Za-z][A-Za-z0-9_-]*)>([\s\S]*?)<\1>/g;
   let output = "";
   let cursor = 0;
   let match;
@@ -127,7 +127,7 @@ function formatGameDescription(value) {
   }
   output += escapeHtml(raw.slice(cursor)).replace(/&lt;br&gt;/gi, "<br>");
   // Remove apenas marcadores residuais desconhecidos; o conteúdo continua escapado.
-  return output.replace(/&lt;\\/?[A-Za-z][A-Za-z0-9_-]*&gt;/g, "");
+  return output.replace(/&lt;\/?[A-Za-z][A-Za-z0-9_-]*&gt;/g, "");
 }
 
 function renderSources() {
