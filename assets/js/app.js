@@ -419,22 +419,70 @@ function renderCollection() {
   $("#collection-results").querySelectorAll("[data-progress-toggle]").forEach((button) => button.addEventListener("click", () => toggleInProgress(button.dataset.progressToggle)));
 }
 
-function buildCollectionBackup() {
-  return {
-    app: "Arena Hub",
-    format_version: 3,
-    exported_at: new Date().toISOString(),
-    unlocked_character_ids: [...unlockedCharacterIds],
-    in_progress_character_ids: [...inProgressCharacterIds],
-    saved_teams: savedTeams
-  };
+function collectionOrderSignature(ids) {
+  let hash = 2166136261;
+  ids.forEach((id) => {
+    for (let i = 0; i < id.length; i++) {
+      hash ^= id.charCodeAt(i);
+      hash = Math.imul(hash, 16777619);
+    }
+    hash ^= 0;
+    hash = Math.imul(hash, 16777619);
+  });
+  return (hash >>> 0).toString(36);
+}
+
+function encodeIndexBits(ids, indexById, count) {
+  const bytes = new Uint8Array(Math.ceil(count / 8));
+  ids.forEach((id) => {
+    const index = indexById.get(id);
+    if (index !== undefined) bytes[index >> 3] |= 1 << (index & 7);
+  });
+  let binary = "";
+  bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+  return btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+}
+
+function decodeIndexBits(encoded, count) {
+  const binary = atob(encoded.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - encoded.length % 4) % 4));
+  const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
+  if (bytes.length !== Math.ceil(count / 8)) throw new Error("Código incompatível com a versão atual do catálogo.");
+  const indexes = [];
+  for (let i = 0; i < count; i++) if (bytes[i >> 3] & (1 << (i & 7))) indexes.push(i);
+  return indexes;
 }
 
 function encodeCollectionCode() {
-  const json = JSON.stringify(buildCollectionBackup());
-  return "ARENA1-" + btoa(unescape(encodeURIComponent(json)));
+  const orderedIds = characters.map((character) => character.id);
+  const indexById = new Map(orderedIds.map((id, index) => [id, index]));
+  const payload = {
+    v: 2,
+    n: orderedIds.length,
+    h: collectionOrderSignature(orderedIds),
+    u: encodeIndexBits(unlockedCharacterIds, indexById, orderedIds.length),
+    p: encodeIndexBits(inProgressCharacterIds, indexById, orderedIds.length),
+    t: savedTeams.map((team) => [team.name, ...team.character_ids.map((id) => indexById.get(id))])
+      .filter((team) => team.slice(1).every(Number.isInteger))
+  };
+  const binary = unescape(encodeURIComponent(JSON.stringify(payload)));
+  return "AH2-" + btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
 }
 
+function decodeCollectionCode(code) {
+  const binary = atob(code.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - code.length % 4) % 4));
+  const parsed = JSON.parse(decodeURIComponent(escape(binary)));
+  if (parsed?.v !== 2 || parsed.n !== characters.length ||
+      parsed.h !== collectionOrderSignature(characters.map((character) => character.id))) {
+    throw new Error("Este código foi criado com outra versão do catálogo. Use um backup mais recente.");
+  }
+  const ids = characters.map((character) => character.id);
+  const unlocked = decodeIndexBits(parsed.u, parsed.n).map((index) => ids[index]);
+  const inProgress = decodeIndexBits(parsed.p, parsed.n).map((index) => ids[index]);
+  const teams = Array.isArray(parsed.t) ? parsed.t.map((team) => ({
+    name: team[0], character_ids: team.slice(1).map((index) => ids[index])
+  })) : [];
+  return { unlocked_character_ids: unlocked, in_progress_character_ids: inProgress, saved_teams: teams };
+}
 async function exportCollection() {
   const code = encodeCollectionCode();
   try {
@@ -450,8 +498,12 @@ async function importCollection(source) {
   if (!source) return;
   try {
     let raw = typeof source === "string" ? source.trim() : await source.text();
-    if (raw.startsWith("ARENA1-")) raw = decodeURIComponent(escape(atob(raw.slice(7))));
-    const parsed = JSON.parse(raw);
+    let parsed;
+    if (raw.startsWith("AH2-")) parsed = decodeCollectionCode(raw.slice(4));
+    else {
+      if (raw.startsWith("ARENA1-")) raw = decodeURIComponent(escape(atob(raw.slice(7))));
+      parsed = JSON.parse(raw);
+    }
     const ids = Array.isArray(parsed) ? parsed : parsed?.unlocked_character_ids;
     if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) {
       throw new Error("O arquivo não tem o formato de backup do Arena Hub.");
@@ -460,6 +512,8 @@ async function importCollection(source) {
     const accepted = ids.filter((id) => validIds.has(id));
     const rejected = ids.length - accepted.length;
     unlockedCharacterIds = new Set(accepted);
+    const rawProgress = Array.isArray(parsed) ? [] : Array.isArray(parsed.in_progress_character_ids) ? parsed.in_progress_character_ids : [];
+    inProgressCharacterIds = new Set(rawProgress.filter((id) => validIds.has(id) && !unlockedCharacterIds.has(id)));
     const rawTeams = Array.isArray(parsed) ? [] : Array.isArray(parsed.saved_teams) ? parsed.saved_teams : [];
     savedTeams = rawTeams.filter((team) => team && typeof team.name === "string" &&
       Array.isArray(team.character_ids) && team.character_ids.length === 3 &&
