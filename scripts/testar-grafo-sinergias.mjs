@@ -314,29 +314,8 @@ for (const candidate of graph.candidates.filter((item) => item.relation === "def
     "Habilidade que já abre sua própria janela de disrupção não deve ser consumidora de outra janela.");
 }
 
-for (const candidate of graph.candidates.filter((item) => item.relation === "cooldown_support")) {
-  const consumer = abilityById.get(candidate.consumer_ability_id);
-  const provider = abilityById.get(candidate.provider_ability_id);
-  const effect = [...(interpretationById.get(provider.id)?.effects || []),
-    ...(interpretationById.get(provider.id)?.conditions || [])]
-    .find((item) => item.evidence === candidate.provider_evidence);
-  assert.ok(Number(consumer.cooldown) > 0, "Suporte de cooldown exige habilidade consumidora com cooldown positivo.");
-  assert.ok(effect && /cooldown_reduction|cooldown_reset|team_cooldown_reduction|cooldown_removal/i.test(effect.type));
-  assert.ok(/ally|allies|aliad|team|equipe/i.test(candidate.provider_effect_target || ""), "Cooldown de inimigo não é suporte aliado.");
-}
-const cooldownSupportCandidates = graph.candidates.filter((item) => item.relation === "cooldown_support");
-assert.equal(cooldownSupportCandidates.length, 820,
-  "A família de suporte de cooldown deve manter os 820 pares com consumidores de cooldown positivo.");
-for (const [providerId, expectedCount, caveatPattern] of [
-  ["hatake-kakashi-s--team-tactics-3", 274, /todos os aliados de Kakashi durante 3 turnos/i],
-  ["shinobi-alliance-shikamaru-s--ally-shadow-control-3", 273, /seleciona um único aliado por 3 turnos/i],
-  ["sennin-kabuto-s--cursed-seal-life-giving-4", 273, /aplicação pontual, não redução contínua/i]
-]) {
-  const pairs = cooldownSupportCandidates.filter((item) => item.provider_ability_id === providerId);
-  assert.equal(pairs.length, expectedCount, "Contagem de suporte de cooldown divergente: " + providerId);
-  assert.ok(pairs.every((item) => item.caveats.some((caveat) => caveatPattern.test(caveat))),
-    "O par deve preservar a modalidade temporal e o destinatário do provedor: " + providerId);
-}
+assert.equal(graph.candidates.filter((item) => item.relation === "cooldown_support").length, 0,
+  "Cooldown positivo por si só é utilidade ampla, não sinergia específica para recomendar equipes.");
 
 for (const candidate of graph.candidates.filter((item) => item.relation === "immunity_support")) {
   assert.ok(/immunity/i.test(String(candidate.provider_effect_type || "")), "Imunidade precisa estar explícita no efeito provedor.");
