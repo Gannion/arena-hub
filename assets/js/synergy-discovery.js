@@ -30,7 +30,7 @@
 
   function explainRelation(relation) {
     const provider = relation.providerAbilityName || "a habilidade de apoio";
-    const consumer = relation.consumerAbilityName || "a habilidade principal";
+    const consumer = (relation.consumerAbilityNames || [relation.consumerAbilityName || "a habilidade principal"]).join(", ");
     const type = relation.relation || "";
     if (/cooldown_support|cooldown/i.test(type)) {
       return provider + " pode reduzir ou reiniciar o tempo de recarga de " + consumer +
@@ -278,12 +278,23 @@
         const links = teamPairRecords(team.ids, pairMap);
         const relationMarkup = links.length ? links.map((record) => {
           const names = record.ids.map((id) => nameOf(characters.find((character) => character.id === id)));
+          const grouped = new Map();
+          record.relations.forEach((relation) => {
+            const key = [relation.relation, relation.relationTitle || "", relation.providerAbilityId || relation.providerAbilityName || "", relation.reviewed ? "reviewed" : "candidate"].join("|");
+            if (!grouped.has(key)) grouped.set(key, { ...relation, consumerAbilityNames: [], caveats: [] });
+            const item = grouped.get(key);
+            const consumerName = relation.consumerAbilityName || relation.consumerAbilityId;
+            if (consumerName && !item.consumerAbilityNames.includes(consumerName)) item.consumerAbilityNames.push(consumerName);
+            (relation.caveats || []).forEach((caveat) => { if (!item.caveats.includes(caveat)) item.caveats.push(caveat); });
+          });
           return '<div class="synergy-team-link"><strong>' + escapeHtml(names.join(" ↔ ")) + '</strong><ul>' +
-            record.relations.slice(0, 5).map((relation) =>
+            [...grouped.values()].slice(0, 5).map((relation) =>
               '<li><b>' + escapeHtml(labelFor(relation.relation, relation.relationTitle)) + '</b>' +
-              (relation.reviewed ? ' <span class="tag status-confirmed">Regra revisada</span>' : ' <span class="tag status-pending">Candidata</span>') +
-              '<p class="meta"><b>Como as habilidades podem trabalhar juntas:</b> ' + escapeHtml(explainRelation(relation)) + '</p>' +
-              (relation.caveats?.length ? '<p class="meta"><b>O que conferir:</b> ' + escapeHtml(relation.caveats.slice(0, 2).join(" ")) + '</p>' : '') +
+              (relation.reviewed ? ' <span class="tag status-confirmed">Revisada</span>' : ' <span class="tag status-pending">Possível interação</span>') +
+              '<p class="meta"><b>Habilidade de apoio:</b> ' + escapeHtml(relation.providerAbilityName || "Não identificada") + '</p>' +
+              '<p class="meta"><b>Habilidades que podem se beneficiar:</b> ' + escapeHtml(relation.consumerAbilityNames.join(", ") || "Não identificadas") + '</p>' +
+              '<p class="meta">' + escapeHtml(explainRelation(relation)) + '</p>' +
+              (relation.caveats?.length ? '<p class="meta"><b>Limites:</b> ' + escapeHtml(relation.caveats.slice(0, 2).join(" ")) + '</p>' : '') +
               '</li>'
             ).join("") + '</ul></div>';
         }).join("") : '<p class="meta">Não há relação entre personagens registrada para este trio. A composição foi formada pela cobertura de funções dos kits, sem afirmar sinergia confirmada.</p>';
