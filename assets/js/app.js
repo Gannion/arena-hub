@@ -370,6 +370,11 @@ function renderCollection() {
       '</h3><p>Use o botão em cada personagem para marcar os desbloqueios.</p></div>';
     return;
   }
+  // Preserve os grupos abertos quando a coleção for redesenhada após uma ação.
+  const openEraGroups = new Set(
+    [...$("#collection-results").querySelectorAll(".collection-era-group[open]")]
+      .map((group) => group.dataset.eraGroup)
+  );
   const eraGroups = [
     { id: "classic", label: "Clássico" },
     { id: "shippuden", label: "Shippuden" },
@@ -401,6 +406,9 @@ function renderCollection() {
       '<summary><span>' + group.label + '</span><span class="collection-era-count">' + members.length + '</span></summary>' +
       '<div class="cards">' + members.map(renderCharacterCard).join("") + '</div></details>';
   }).join("");
+  $("#collection-results").querySelectorAll(".collection-era-group").forEach((group) => {
+    group.open = openEraGroups.has(group.dataset.eraGroup);
+  });
 
   $("#collection-results").querySelectorAll("[data-collection-toggle]").forEach((button) => {
     button.addEventListener("click", () => toggleCollectionCharacter(button.dataset.collectionToggle));
