@@ -99,8 +99,38 @@ function escapeHtml(value) {
 }
 
 function formatGameDescription(value) {
-  // As tags do catálogo são marcadores semânticos, não HTML visível.
-  return escapeHtml(String(value ?? "").replace(/<[^>]*>/g, ""));
+  // Os pares de tags do catálogo identificam semanticamente trechos da descrição.
+  // A conversão gera spans próprios da interface, sem permitir HTML vindo dos dados.
+  const palette = {
+    Damage: "effect-damage",
+    Defense: "effect-defense",
+    Improvements: "effect-improvements",
+    Effects: "effect-effects",
+    Classes: "effect-classes",
+    SkillName: "effect-skill-name",
+    SkillText: "effect-skill-text",
+    skillText: "effect-skill-text",
+    classes: "effect-classes",
+    Classe: "effect-classes",
+    Invisible: "effect-invisible"
+  };
+  const raw = String(value ?? "");
+  const paired = /<([A-Za-z][A-Za-z0-9_-]*)>([\s\S]*?)<\1>/g;
+  let output = "";
+  let cursor = 0;
+  let match;
+  while ((match = paired.exec(raw)) !== null) {
+    output += escapeHtml(raw.slice(cursor, match.index)).replace(/&lt;br&gt;/gi, "<br>");
+    const category = palette[match[1]];
+    const content = escapeHtml(match[2]).replace(/&lt;br&gt;/gi, "<br>");
+    output += category
+      ? '<span class="effect-highlight ' + category + '">' + content + '</span>'
+      : content;
+    cursor = match.index + match[0].length;
+  }
+  output += escapeHtml(raw.slice(cursor)).replace(/&lt;br&gt;/gi, "<br>");
+  // Remove apenas marcadores residuais desconhecidos; o conteúdo continua escapado.
+  return output.replace(/&lt;\/?[A-Za-z][A-Za-z0-9_-]*&gt;/g, "");
 }
 
 function renderSources() {
