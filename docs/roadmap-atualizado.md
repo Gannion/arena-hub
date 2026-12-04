@@ -23,7 +23,7 @@
 | Coleção/pool | Implementada | Persistência local e backup JSON |
 | Montador de equipes | Implementado | Três personagens, somente desbloqueados |
 | Interpretação semântica | Concluída | 1.031/1.031 habilidades revisadas (100%); 1.733 efeitos/condições revisados; zero candidatos pendentes |
-| Banco de sinergias | Em expansão | Quatro regras curadas; seis famílias, oito tipos de provedor, motor de candidatos ampliado e validação automática em CI |
+| Banco de sinergias | Em expansão | 14 regras curadas (11 de sustentação de recurso/chakra); 1.393 relações candidatas após correção de falso positivo; seis famílias e oito tipos de provedor |
 | Avaliação de pares e trios | Em validação | Análise pair-first inclui candidatos do grafo, conflitos globais, lockouts, atraso/terminação de habilidades e síntese do trio; faltam partidas controladas para confirmar ordem de resolução |
 | Recomendador inteligente | Em validação | Usa apenas desbloqueados, penaliza conflitos do grafo antes de candidatos heurísticos e garante três trios distintos quando há pelo menos quatro opções; falta validar qualidade em partidas controladas |
 | Simulador | Não iniciado | Depende da consolidação das regras de jogo |
@@ -41,7 +41,7 @@
 ### M2 — Motor geral de relações entre habilidades
 - Motor expandido para seis famílias: preparação/aproveitamento, suporte de recurso, suporte reativo, janela de proteção, controle/contrajogo e sequência interna de kit.
 - O matcher suporta oito tipos de provedor: stun inimigo, recurso/custo para aliado, ruptura de defesa inimiga, amplificação de dano recebido, marca inimiga, proteção/cura de aliado, counter/reflexão reativa e suporte de cooldown para aliado.
-- Quatro regras curadas; uma nova relação de alta confiança liga Tree Binding Death (Kurenai) a Tsukuyomi (Itachi), com classe Mental, alvo e janela de 2 turnos explicitados.
+- 14 regras curadas, incluindo 11 regras de sustentação de recurso/chakra. A auditoria dos 55 candidatos de recurso identificou 10 habilidades consumidoras reais × 5 provedores; Bubble Prision foi excluída porque a penalidade pertence a Soap Bubble.
 - 590 alvos genéricos normalizados a partir de evidência literal e review_notes; 86 efeitos preservam escopos mistos em `recipient_options`.
 - Auditoria complementar registrada em `docs/auditoria-sinergias-2026-12-03.md`: confirmou 1.031/1.031 habilidades, 1.733/1.733 efeitos/condições revisados, 1.634 sinais heurísticos, quatro regras curadas e seis famílias. A distribuição dos efeitos mostra que proteção, substituição de habilidade, dano reativo, supressão e encerramento também exigem cobertura além de stun/chakra.
 - Próxima tarefa: auditar escopos contextuais e tipos compostos; construir matriz global consumidor/provedor; registrar falsos positivos e descartes por alvo, destinatário, classe, recurso, gatilho e duração; testar conflitos de pares. Não promover candidatos automaticamente.
