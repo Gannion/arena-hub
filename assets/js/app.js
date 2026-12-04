@@ -109,6 +109,9 @@ function formatGameDescription(value) {
     Classes: "effect-classes",
     SkillName: "effect-skill-name",
     SkillText: "effect-skill-text",
+    skillText: "effect-skill-text",
+    classes: "effect-classes",
+    Classe: "effect-classes",
     Invisible: "effect-invisible"
   };
   const raw = String(value ?? "");
