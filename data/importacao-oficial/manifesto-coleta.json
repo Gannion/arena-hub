@@ -1,11 +1,11 @@
 {
-  "collected_at": "2026-12-04T15:09:54.031Z",
+  "collected_at": "2026-12-04T18:21:28.916Z",
   "game_site": "https://www.naruto-arena.site",
-  "build_id": "qtCb1X1vX3CQUn3LYFIgu",
-  "manifest_url": "https://www.naruto-arena.site/_next/static/qtCb1X1vX3CQUn3LYFIgu/_buildManifest.js",
-  "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=4fdf13485aaed0fbe02633155b4403d518362b7e",
-  "catalog_version": "4fdf13485aaed0fbe02633155b4403d518362b7e",
-  "character_chunk": "static/chunks/pages/ingame-9a3e2f250116ce46.js",
+  "build_id": "asq_4A_uIpOcgqWk5HANA",
+  "manifest_url": "https://www.naruto-arena.site/_next/static/asq_4A_uIpOcgqWk5HANA/_buildManifest.js",
+  "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=712c45bec73c34cec9261733dfea36dd8ee0cee5",
+  "catalog_version": "712c45bec73c34cec9261733dfea36dd8ee0cee5",
+  "character_chunk": "static/chunks/pages/ingame-1ec06bb589140a9f.js",
   "mission_chunk": "static/chunks/6876-c7a30fc8370de01f.js",
   "policy": "Dados públicos sem login; arquivos de staging; nenhum JSON canônico sobrescrito."
 }
