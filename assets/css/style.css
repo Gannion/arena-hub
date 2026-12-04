@@ -606,3 +606,11 @@ body.detail-modal-open { overflow: hidden; }
 #collection-results .collection-era-group>.cards{padding:0 10px 12px;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 @media(max-width:1050px){#collection-results .collection-era-group>.cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:720px){#collection-results .collection-era-group>.cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0 7px 9px}}
+
+
+/* Minha coleção: a própria imagem é a área de toque para marcar obtidos */
+.collection-portrait-toggle{display:block;width:100%;padding:0;margin:0;border:0;background:transparent;cursor:pointer;border-radius:12px}
+.collection-portrait-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.collection-portrait-toggle .character-portrait{margin-bottom:1rem}
+#collection-results .collection-card .collection-portrait-toggle:active .character-portrait{transform:scale(.97)}
+@media(max-width:720px){#collection-results .collection-card .collection-portrait-toggle .character-portrait{margin-bottom:6px}}
