@@ -959,6 +959,10 @@ assert.ok(discoverySource.includes("function teamUtilityMarkup(ids)") &&
   discoverySource.includes("Utilidades táticas revisadas") &&
   discoverySource.includes("efeito global misto: também pode atingir aliados"),
   "O detalhe da equipe deve separar limpeza/disrupção de sinergias e alertar sobre efeitos globais mistos.");
+assert.ok(discoverySource.includes("safeDisruptionTypes") &&
+  discoverySource.includes("all_characters_including_allies|all_characters"),
+  "Supressão global que também atinge aliados não pode aumentar a pontuação positiva de utilidade.");
+
 
 
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
