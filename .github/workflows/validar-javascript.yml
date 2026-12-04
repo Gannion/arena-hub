@@ -1,20 +1,33 @@
-name: Validar JavaScript
+name: Validar JavaScript e dados semânticos
 on:
   push:
     branches: [main]
     paths:
       - "assets/js/**"
+      - "scripts/**"
+      - "data/**"
       - ".github/workflows/validar-javascript.yml"
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  syntax:
+  validation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Validar sintaxe do aplicativo
-        run: node --check assets/js/app.js
+      - name: Validar sintaxe JavaScript
+        run: |
+          for file in assets/js/*.js scripts/*.mjs; do
+            node --check "$file"
+          done
+      - name: Validar interpretações das habilidades
+        run: node scripts/validar-interpretacoes.mjs
+      - name: Auditar cobertura semântica
+        run: node scripts/auditar-cobertura-sinergias.mjs
+      - name: Validar regras de sinergia
+        run: node scripts/validar-sinergias.mjs
+      - name: Testar grafo de relações candidatas
+        run: node scripts/testar-grafo-sinergias.mjs
