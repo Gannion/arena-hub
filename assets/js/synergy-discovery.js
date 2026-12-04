@@ -285,8 +285,8 @@
     const progress = $("#synergy-progress");
     const cancel = $("#cancel-synergy-search");
 
-    if (available.length < 3) {
-      target.innerHTML = '<p class="meta">Marque pelo menos três ninjas como desbloqueados na Minha coleção.</p>';
+    if (available.length < 4) {
+      target.innerHTML = '<p class="meta">Para apresentar três equipes diferentes, marque pelo menos quatro ninjas como desbloqueados na Minha coleção.</p>';
       return;
     }
     if (!fullPool && !anchorId) {
