@@ -665,7 +665,7 @@ function generateTeamSuggestions() {
     const kitSequences = team.reduce((sum, profile) =>
       sum + (profileStats.get(profile.character.id)?.kitSequences || 0), 0);
     return { reviewedSynergies: 0, graphConflicts: conflicts, candidateSynergies: 0,
-      kitSequences, coveredRoles, multiRoleDepth };
+      kitSequences, coveredRoles, multiRoleDepth, analysisLimited: true };
   };
 
   const candidates = new Map();
@@ -747,7 +747,8 @@ function renderSuggestions() {
       suggestion.score.reviewedSynergies ? suggestion.score.reviewedSynergies + " interação(ões) identificada(s)" : "",
       suggestion.score.candidateSynergies ? suggestion.score.candidateSynergies + " possível(is) possível(is) interação(ões)" : "",
       suggestion.score.kitSequences ? suggestion.score.kitSequences + " combinação(ões) entre habilidades do mesmo personagem" : ""
-    ].filter(Boolean).join(" · ") || "nenhuma interação entre personagens identificada";
+    ].filter(Boolean).join(" · ") || (suggestion.score.analysisLimited
+        ? "sinergias detalhadas não avaliadas nesta etapa" : "nenhuma interação entre personagens identificada");
     return '<article class="suggestion-item"><div class="card-topline"><strong>Composição ' + (index + 1) +
       '</strong><span class="meta">' + roles.length + '/6 funções cobertas</span></div><ol>' +
       names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") + '</ol><p class="meta">' +
