@@ -22,6 +22,8 @@ let inProgressCharacterIds = new Set();
 let savedTeams = [];
 let activeAnalysisTeamId = null;
 let generatedSuggestions = [];
+let synergyDiscoveryRun = 0;
+let synergyDiscoveryCancelled = false;
 let collectionStorageAvailable = true;
 
 const statusLabels = {
@@ -715,6 +717,198 @@ function generateTeamSuggestions() {
     }
   }
   renderSuggestions();
+}
+
+
+const SYNERGY_RELATION_LABELS = {
+  damage_amplification: "Amplificação de dano",
+  stun_setup: "Preparação por atordoamento",
+  cooldown_support: "Suporte de recarga",
+  resource_support: "Suporte de recurso",
+  defense_disruption: "Abertura de defesa",
+  mark_setup: "Preparação por marca",
+  healing_support: "Suporte de cura",
+  counter_support: "Suporte reativo",
+  setup_payoff: "Preparação e aproveitamento",
+  control_counterplay: "Controle e contrajogo"
+};
+
+function renderSynergyDiscoveryResults(results, anchorId) {
+  const target = $("#recommendations");
+  if (!results.length) {
+    target.innerHTML = '<p class="meta">' + (anchorId
+      ? "Ainda não encontramos uma relação cadastrada para esse ninja com os personagens desbloqueados."
+      : "A busca terminou sem encontrar relações cadastradas entre os personagens desbloqueados.") + '</p>';
+    return;
+  }
+  target.innerHTML = '<div class="synergy-discovery-list">' + results.slice(0, 80).map((item) => {
+    const consumerName = item.consumerName;
+    const providerName = item.providerName;
+    const relation = item.reviewed ? item.title : (SYNERGY_RELATION_LABELS[item.relation] || item.relation || "Possível interação");
+    const status = item.reviewed ? "Regra revisada" : "Possível combinação";
+    return '<article class="synergy-discovery-item"><div class="card-topline"><strong>' + escapeHtml(relation) +
+      '</strong><span class="tag">' + status + '</span></div><h4>' + escapeHtml(providerName) +
+      ' <span aria-hidden="true">→</span> ' + escapeHtml(consumerName) + '</h4><p><b>' +
+      escapeHtml(item.providerAbilityName) + '</b> → <b>' + escapeHtml(item.consumerAbilityName) +
+      '</b></p><p class="meta">' + escapeHtml(item.reason || item.description || "") + '</p>' +
+      (item.providerEvidence ? '<div class="synergy-evidence"><b>Habilidade parceira</b><p>' +
+        formatGameDescription(item.providerEvidence) + '</p></div>' : '') +
+      (item.consumerEvidence ? '<div class="synergy-evidence"><b>O que a outra habilidade aproveita</b><p>' +
+        formatGameDescription(item.consumerEvidence) + '</p></div>' : '') +
+      (item.caveats?.length ? '<p class="meta"><b>Condições a conferir:</b> ' + escapeHtml(item.caveats.join(" ")) + '</p>' : '') +
+      (item.notes ? '<p class="meta">' + escapeHtml(item.notes) + '</p>' : '') +
+      '<button class="action-button add-synergy-pair" type="button" data-provider="' + escapeHtml(item.providerId) +
+      '" data-consumer="' + escapeHtml(item.consumerId) + '">Usar esta dupla</button></article>';
+  }).join("") + '</div>' + (results.length > 80 ? '<p class="meta">Exibindo as primeiras 80 relações encontradas. Refine a busca escolhendo um ninja principal.</p>' : '');
+  target.querySelectorAll("[data-provider][data-consumer]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const ids = [button.dataset.provider, button.dataset.consumer];
+      const free = characters.filter((character) => unlockedCharacterIds.has(character.id) && !ids.includes(character.id));
+      $("#team-slot-1").value = ids[0];
+      $("#team-slot-2").value = ids[1];
+      if (free.length) $("#team-slot-3").value = free[0].id;
+      $("#team-name").value = "Sinergia: " + ids.map((id) => {
+        const character = characters.find((entry) => entry.id === id);
+        return character?.variant_name || character?.base_name || id;
+      }).join(" + ");
+      $("#team-name").focus();
+    });
+  });
+}
+
+function startSynergyDiscovery() {
+  const available = characters.filter((character) => unlockedCharacterIds.has(character.id));
+  const anchorId = $("#synergy-anchor")?.value || "";
+  if (available.length < 2) {
+    $("#recommendations").innerHTML = '<p class="meta">Marque pelo menos dois ninjas como desbloqueados na Minha coleção.</p>';
+    return;
+  }
+  if (anchorId && !unlockedCharacterIds.has(anchorId)) return;
+
+  const runId = ++synergyDiscoveryRun;
+  synergyDiscoveryCancelled = false;
+  const target = $("#recommendations");
+  const progress = $("#synergy-progress");
+  const cancel = $("#cancel-synergy-search");
+  const start = $("#start-synergy-search");
+  start.disabled = true;
+  cancel.hidden = false;
+  progress.hidden = false;
+  progress.textContent = "Preparando a busca…";
+  target.innerHTML = "";
+
+  const unlockedIds = new Set(available.map((character) => character.id));
+  const characterById = new Map(available.map((character) => [character.id, character]));
+  const graphTasks = synergyGraphCandidates.filter((item) =>
+    unlockedIds.has(item.consumer_character_variant_id) &&
+    unlockedIds.has(item.provider_character_variant_id) &&
+    item.consumer_character_variant_id !== item.provider_character_variant_id &&
+    (!anchorId || item.consumer_character_variant_id === anchorId || item.provider_character_variant_id === anchorId)
+  );
+  const ruleTasks = [];
+  synergyRules.forEach((rule) => {
+    if (!unlockedIds.has(rule.consumer_character_variant_id)) return;
+    if (anchorId && rule.consumer_character_variant_id !== anchorId) {
+      // O ninja escolhido também pode ser o parceiro de uma habilidade consumidora.
+      if (!rule.provider_match.required_character_variant_id ||
+          rule.provider_match.required_character_variant_id !== anchorId) return;
+    }
+    const providers = available.filter((character) =>
+      character.id !== rule.consumer_character_variant_id &&
+      (!rule.provider_match.required_character_variant_id || character.id === rule.provider_match.required_character_variant_id) &&
+      (!anchorId || character.id === anchorId || rule.consumer_character_variant_id === anchorId)
+    );
+    providers.forEach((provider) => ruleTasks.push({ rule, provider }));
+  });
+
+  const total = graphTasks.length + ruleTasks.length;
+  if (!total) {
+    start.disabled = false;
+    cancel.hidden = true;
+    progress.textContent = "Não há relações cadastradas para essa seleção entre os ninjas desbloqueados.";
+    return;
+  }
+  const results = [];
+  const seen = new Set();
+  let cursor = 0;
+  const batchSize = 24;
+  const processBatch = () => {
+    if (runId !== synergyDiscoveryRun || synergyDiscoveryCancelled) return;
+    const stopAt = Math.min(cursor + batchSize, total);
+    while (cursor < stopAt) {
+      if (cursor < graphTasks.length) {
+        const item = graphTasks[cursor];
+        const key = item.consumer_ability_id + "|" + item.provider_ability_id + "|" + item.relation;
+        if (!seen.has(key)) {
+          seen.add(key);
+          const consumer = characterById.get(item.consumer_character_variant_id);
+          const provider = characterById.get(item.provider_character_variant_id);
+          if (consumer && provider) results.push({
+            consumerId: consumer.id, providerId: provider.id,
+            consumerName: consumer.variant_name || consumer.base_name,
+            providerName: provider.variant_name || provider.base_name,
+            consumerAbilityName: item.consumer_ability_id,
+            providerAbilityName: item.provider_ability_id,
+            relation: item.relation, reason: item.reason,
+            providerEvidence: item.provider_evidence,
+            consumerEvidence: item.consumer_evidence,
+            caveats: item.caveats || [],
+            notes: "Relação candidata; ainda depende de conferir alvo, classe, duração, custos e sequência."
+          });
+        }
+      } else {
+        const task = ruleTasks[cursor - graphTasks.length];
+        const consumer = characterById.get(task.rule.consumer_character_variant_id);
+        const provider = task.provider;
+        if (consumer && provider) {
+          const matches = semanticSynergyMatches([profileCharacter(consumer), profileCharacter(provider)]);
+          matches.filter((match) => match.rule.id === task.rule.id).forEach((match) => {
+            match.providerHits.forEach((hit) => {
+              const key = match.consumerAbility.id + "|" + hit.ability.id + "|reviewed";
+              if (seen.has(key)) return;
+              seen.add(key);
+              results.push({
+                reviewed: true, title: task.rule.title,
+                consumerId: consumer.id, providerId: provider.id,
+                consumerName: consumer.variant_name || consumer.base_name,
+                providerName: provider.variant_name || provider.base_name,
+                consumerAbilityName: match.consumerAbility.name,
+                providerAbilityName: hit.ability.name,
+                description: task.rule.consumer_condition.description,
+                reason: task.rule.notes,
+                providerEvidence: hit.effect.evidence,
+                consumerEvidence: match.consumerAbility.description_raw,
+                caveats: hit.effect.limitations || [],
+                notes: "Grau de confiança: " + task.rule.confidence + ". Base: " + task.rule.evidence_level + "."
+              });
+            });
+          });
+        }
+      }
+      cursor += 1;
+    }
+    results.sort((a, b) => Number(Boolean(b.reviewed)) - Number(Boolean(a.reviewed)));
+    renderSynergyDiscoveryResults(results, anchorId);
+    const percent = Math.round(cursor / total * 100);
+    progress.textContent = "Analisando relações: " + percent + "% · " + results.length + " combinação(ões) encontradas";
+    if (cursor < total) {
+      window.setTimeout(processBatch, 0);
+    } else {
+      start.disabled = false;
+      cancel.hidden = true;
+      progress.textContent = "Busca concluída · " + results.length + " combinação(ões) encontradas";
+      if (!results.length) renderSynergyDiscoveryResults(results, anchorId);
+    }
+  };
+  window.setTimeout(processBatch, 0);
+}
+
+function cancelSynergyDiscovery() {
+  synergyDiscoveryCancelled = true;
+  synergyDiscoveryRun += 1;
+  $("#start-synergy-search").disabled = false;
+  $("#cancel-synergy-search").hidden = true;
+  $("#synergy-progress").textContent = "Busca pausada. Você pode navegar ou iniciar outra busca quando quiser.";
 }
 
 function teamPairRiskSummary(profiles) {
