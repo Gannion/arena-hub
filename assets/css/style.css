@@ -628,3 +628,38 @@ body.detail-modal-open { overflow: hidden; }
 .synergy-evidence p{margin:5px 0 0}
 .synergy-discovery-item .add-synergy-pair{margin-top:9px}
 @media(max-width:700px){.synergy-discovery-list{grid-template-columns:1fr}}
+
+
+/* Recomendador visual: três equipes compactas e análise sob demanda */
+.synergy-full-pool-toggle{display:flex;align-items:center;gap:8px;width:max-content;max-width:100%;margin:2px 0 10px;color:var(--muted);font-size:12px;cursor:pointer}
+.synergy-full-pool-toggle input{accent-color:var(--purple);width:15px;height:15px}
+.synergy-help{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--muted);border-radius:50%;color:var(--gold);font-size:11px;font-weight:800;cursor:help;position:relative}
+.synergy-help:hover::after,.synergy-help:focus-visible::after{content:attr(title);position:absolute;z-index:20;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:min(270px,75vw);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#21192d;color:var(--text);font-size:11px;font-weight:500;line-height:1.45;white-space:normal;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+.synergy-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.synergy-team-card{display:block;min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);text-align:left;cursor:pointer;transition:border-color .16s,transform .16s}
+.synergy-team-card:hover,.synergy-team-card[aria-expanded=true]{border-color:var(--purple);transform:translateY(-2px)}
+.synergy-team-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.synergy-team-card-head{display:flex;flex-direction:column;gap:3px;min-height:40px;margin-bottom:9px}
+.synergy-team-card-head strong{font-size:12px}
+.synergy-team-card-head span{color:var(--gold);font-size:10px;line-height:1.25}
+.synergy-team-portraits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.synergy-team-member{display:flex;min-width:0;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.synergy-team-portrait,.synergy-team-placeholder{display:grid;width:100%;max-width:76px;aspect-ratio:1;place-items:center;object-fit:contain;border-radius:9px;background:radial-gradient(ellipse at center,#392650,#171220 78%)}
+.synergy-team-placeholder{color:var(--gold);font-size:22px;font-weight:800}
+.synergy-team-member>span:last-child{width:100%;color:var(--text);font-size:10px;line-height:1.2;overflow-wrap:anywhere}
+.synergy-team-open{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;text-align:center}
+.synergy-team-detail{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
+.synergy-team-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.synergy-team-detail-head h4{margin:0 0 4px;color:var(--gold)}
+.synergy-team-detail-head p{margin:0}
+.synergy-team-members-line{margin:12px 0;padding:9px 10px;border-radius:8px;background:var(--surface2);font-size:12px;font-weight:700}
+.synergy-team-detail h5{margin:14px 0 7px;font-size:12px}
+.synergy-team-link{padding:9px 0;border-top:1px solid var(--line)}
+.synergy-team-link>strong{font-size:12px}
+.synergy-team-link ul{margin:6px 0;padding-left:18px}
+.synergy-team-link li{margin:8px 0;font-size:11px}
+.synergy-team-link li p{margin:4px 0}
+.synergy-team-detail .team-analysis{margin-top:16px}
+.synergy-team-detail>[data-use-team]{margin-top:14px}
+@media(max-width:760px){.synergy-team-grid{gap:7px}.synergy-team-card{padding:7px}.synergy-team-card-head strong{font-size:11px}.synergy-team-card-head span{font-size:9px}.synergy-team-member>span:last-child{font-size:9px}.synergy-team-open{font-size:9px}}
+@media(max-width:480px){.synergy-team-grid{grid-template-columns:1fr}.synergy-team-card{padding:10px}.synergy-team-card-head{min-height:0}.synergy-team-portraits{grid-template-columns:repeat(3,minmax(0,76px));justify-content:center}.synergy-team-member>span:last-child{font-size:10px}}
