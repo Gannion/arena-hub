@@ -836,7 +836,7 @@ function candidateInteractionMarkup(profiles) {
       (match.effect.duration ? '<p class="meta">Duração: ' + escapeHtml(match.effect.duration) + '</p>' : '') +
       (match.effect.limitations?.length ? '<p class="meta">Limitações: ' + escapeHtml(match.effect.limitations.join("; ")) + '</p>' : '') +
       '<p class="meta">Descrição da habilidade beneficiada: ' +
-      escapeHtml(match.consumerAbility.description_raw || "") + '</p></li>').join("") +
+      formatGameDescription(match.consumerAbility.description_raw || "") + '</p></li>').join("") +
     '</ul></section>';
 }
 
@@ -857,7 +857,7 @@ function semanticSynergyMarkup(profiles) {
     const sourcesUsed = [...new Set([...(consumerAbility.sources || []), ...providerHits.flatMap((hit) => hit.ability.sources || [])])];
     const providerMarkup = providerHits.length
       ? '<ul>' + providerHits.map((hit) => '<li><b>' + escapeHtml(hit.character) + ' — ' +
-        escapeHtml(hit.ability.name) + '</b><p class="meta">' + escapeHtml(hit.ability.description_raw || "") +
+        escapeHtml(hit.ability.name) + '</b><p class="meta">' + formatGameDescription(hit.ability.description_raw || "") +
         '</p><p class="meta"><b>Trecho que sustenta a leitura:</b> ' + escapeHtml(hit.effect.evidence || "Trecho não disponível.") +
         '</p><p class="meta">Leitura: ' + escapeHtml(hit.effect.type) + ' · Destinatário/alvo: ' + escapeHtml(hit.effect.target) +
         (hit.effect.recipient_options?.length ? ' · Pode atingir: ' + escapeHtml(hit.effect.recipient_options.join(" ou ")) : '') +
@@ -875,7 +875,7 @@ function semanticSynergyMarkup(profiles) {
         )
       );
       if (internal.length) internalNote = '<p><b>Suporte interno:</b> ' + internal.map((ability) =>
-        escapeHtml(ability.name) + ' — ' + escapeHtml(ability.description_raw || "")).join("<br>") +
+        escapeHtml(ability.name) + ' — ' + formatGameDescription(ability.description_raw || "")).join("<br>") +
         '</p><p class="meta">Esse ganho é destinado ao próprio Minato; não depende de outro integrante da equipe.</p>';
     }
     const disruption = rule.id === "minato-flying-thunder-god-resource-loop"
@@ -886,7 +886,7 @@ function semanticSynergyMarkup(profiles) {
     const disruptionMarkup = disruption.length
       ? '<div class="analysis-evidence"><strong>Pressão sobre o chakra inimigo (efeito diferente)</strong><ul>' +
         disruption.map((hit) => '<li>' + escapeHtml(hit.name) + ' — ' + escapeHtml(hit.ability.name) +
-          '<p class="meta">' + escapeHtml(hit.ability.description_raw || "") + '</p></li>').join("") +
+          '<p class="meta">' + formatGameDescription(hit.ability.description_raw || "") + '</p></li>').join("") +
         '</ul><p class="meta">Remover ou roubar chakra do adversário não reabastece Minato automaticamente. Só conte como geração se a descrição transferir chakra para um aliado.</p></div>'
       : "";
     return '<section class="semantic-synergy"><h5>' + escapeHtml(rule.title) + '</h5><p><b>Personagem que aproveita:</b> ' +
