@@ -13,6 +13,7 @@ on:
       - "data/habilidades.json"
       - "data/personagens.json"
       - "data/updates/**"
+      - "data/importacao-oficial/revisao-major-update-2.1.4.json"
       - "scripts/testar-major-update-2.1.4.mjs"
       - "data/schemas/**"
       - "data/sinergias.json"
