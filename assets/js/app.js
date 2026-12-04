@@ -191,18 +191,29 @@ function sourceList(ids) {
   ).join("") + '</ul>';
 }
 
-function renderMission(mission) {
-  const requirements = (mission.requirements || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
-  const requiredCharacters = (mission.required_characters || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
-  return '<article class="record-detail"><strong>' + escapeHtml(mission.name) + '</strong>' +
-    (mission.description ? '<p>' + formatGameDescription(mission.description) + '</p>' : '') +
-    (requirements ? '<p class="meta">Requisitos</p><ul>' + requirements + '</ul>' : '') +
-    (requiredCharacters ? '<p class="meta">Personagens necessários</p><ul>' + requiredCharacters + '</ul>' : '') +
-    '<p class="meta">Vitórias necessárias: ' + (mission.required_wins == null ? "Não informado" : escapeHtml(mission.required_wins)) +
-    ' · Status: ' + escapeHtml(statusLabels[mission.status] || mission.status || "Pendente") + '</p>' +
-    '<p class="meta">Referências na aba própria do aplicativo.</p></article>';
+function formatMissionRequirement(item) {
+  const raw = String(item || "").trim();
+  const objective = raw.match(/^Objetivo\s+win\s*[—-]\s*(\d+)\s*\[personagens\/condições:\s*(.*?)\]$/i);
+  if (objective) {
+    const people = objective[2].split(/,\s*/).filter(Boolean);
+    return 'Vença ' + objective[1] + ' partida(s) usando ' + people.join(' e ') + '.';
+  }
+  if (/^Nível mínimo:/i.test(raw)) return raw;
+  if (/^Concluir missão:/i.test(raw)) return 'Conclua a missão ' + raw.replace(/^Concluir missão:/i, '').trim() + '.';
+  return raw.replace(/\s*\[personagens\/condições:[^\]]*\]/gi, '').trim();
 }
 
+function renderMission(mission) {
+  const requirements = (mission.requirements || []).map((item) => "<li>" + escapeHtml(formatMissionRequirement(item)) + "</li>").join("");
+  const requiredCharacters = (mission.required_characters || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
+  const category = String(mission.description || "").match(/Categoria:\s*(.*?)\s*·/i)?.[1];
+  return '<article class="record-detail"><strong>' + escapeHtml(mission.name) + '</strong>' +
+    (category ? '<p class="meta">' + escapeHtml(category) + '</p>' : '') +
+    (requirements ? '<p class="meta">Requisitos e objetivos</p><ul>' + requirements + '</ul>' : '') +
+    (requiredCharacters ? '<p class="meta">Personagens necessários</p><ul>' + requiredCharacters + '</ul>' : '') +
+    (mission.required_wins != null ? '<p class="meta">Vitórias necessárias: ' + escapeHtml(mission.required_wins) + '</p>' : '') +
+    '</article>';
+}
 
 function cosmeticRewardLabel(rewardId) {
   const raw = String(rewardId || "");
@@ -1338,19 +1349,11 @@ function renderAbility(ability) {
   const updateMarkup = update ? '<div class="tactical-signals"><strong>Balanceamento oficial ' + escapeHtml(update.version) + '</strong><div class="signal-list">' +
     updateDetails.map((detail) => '<span class="tactical-signal">' + escapeHtml(detail) + '</span>').join("") +
     '</div><p class="meta">Valores vigentes conforme atualização oficial. A descrição original abaixo é preservada como registro histórico.</p></div>' : "";
-  const analysis = abilitySignalRecords.find((item) => item.ability_id === ability.id);
-  const signals = (analysis?.signals || []).map((signal) =>
-    '<span class="tactical-signal">' + escapeHtml(signal.label) + '</span>'
-  ).join("");
-  const signalMarkup = signals
-    ? '<div class="tactical-signals"><strong>Sinais táticos para revisão</strong><div class="signal-list">' + signals +
-      '</div><p class="meta">Identificação automática por texto. São pistas de interpretação, não conclusões confirmadas.</p></div>'
-    : "";
+  // Sinais automáticos de auditoria permanecem nos dados internos e não são exibidos na ficha pública.
+  const signalMarkup = "";
   return '<article class="record-detail ability-detail">' + imageMarkup(abilityImage(ability), ability.name || "Ícone da habilidade", "ability-icon") + '<strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
     '<p>' + formatGameDescription(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + updateMarkup + signalMarkup +
-    '<p class="meta">Status: ' + escapeHtml(statusLabels[ability.status] || ability.status || "Pendente") +
-    ' · Tipos: ' + escapeHtml((ability.effect_type || []).join(", ") || "Não classificados") + '</p>' +
-    '<p class="meta">Referências na aba própria do aplicativo.</p></article>';
+    '</article>';
 }
 
 
