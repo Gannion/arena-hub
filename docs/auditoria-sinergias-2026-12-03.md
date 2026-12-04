@@ -188,3 +188,43 @@ A validação integral mais recente foi concluída com sucesso no GitHub Actions
 - Os 36 conflitos de interferência Delayed, 12 de terminação Action/Control, 12 de atraso temporal e 12 de substituição continuam separados; nenhum foi promovido automaticamente a sinergia positiva.
 
 **Regra de interpretação:** as 2.218 relações são candidatos rastreáveis, não 2.218 sinergias comprovadas. O CI valida integridade, evidência, escopos e regressões estruturais; ordem real de resolução, competição entre counters e janelas temporais ainda exigem partidas documentadas.
+
+
+## Atualização de execução — 04/12/2026
+
+### Correções e validações aplicadas
+
+- Removido o suporte genérico de cooldown como sinergia positiva automática.
+- A matriz de suporte de chakra foi refinada de 55 para 50 candidatos: dez consumidores reais × cinco provedores. Bubble Prision foi excluída como consumidora porque a penalidade de custo se aplica à habilidade irmã Soap Bubble.
+- Adicionadas dez regras específicas de consumo de recurso, além da regra existente de Minato; o catálogo agora possui 14 regras curadas.
+- Testes reforçados para cura de custo próprio (237 pares), imunidade explícita a Affliction (20 pares), amplificação de dano (734), payoff de counter de Chojuro (27) e conflitos globais.
+- Corrigido um erro no Montador: o cálculo de conflitos tentava acessar o terceiro integrante enquanto o trio ainda estava sendo montado. Agora só avalia pares já existentes.
+- O CI foi ampliado para executar sintaxe, interpretação, cobertura semântica, validação de regras, grafo e Montador.
+
+### Estado do grafo após regeneração
+
+| Família | Candidatos |
+|---|---:|
+| Amplificação de dano | 734 |
+| Janela de proteção/cura pós-custo | 237 |
+| Suporte de chakra | 50 |
+| Suporte de imunidade | 20 |
+| Preparação por stun | 28 |
+| Follow-up em janela defensiva | 89 |
+| Payoff de counter de Chojuro (S) | 27 |
+| Interferência em habilidade inimiga | 36 |
+| Supressão global de cura (conflito) | 56 |
+| Supressão global de defesa destrutível (conflito) | 52 |
+| **Total de relações candidatas** | **1.393** |
+
+Os números são candidatos heurísticos com evidência literal e exigem validação de par; não são 1.393 sinergias confirmadas.
+
+### Execução automática
+
+- GitHub Actions de validação semântica e grafo: concluída com sucesso no commit `c68b1f37924b496d20b09ab8bec5632156ba278c`.
+- Coleta oficial e gravação do snapshot de staging: concluída com sucesso no mesmo commit.
+- CI atualizado para incluir o teste do Montador, além dos validadores semânticos.
+
+### Lacuna descoberta no catálogo oficial
+
+O snapshot pós-2.1.4 tem 236 variantes, enquanto a base canônica tem 228. A diferença é exatamente os oito personagens novos anunciados na atualização, com 40 habilidades. Eles foram colocados em fila de revisão separada e não entram no grafo até receberem interpretação manual. A auditoria de sinergias sobre a base canônica de 228 variantes ainda não pode ser declarada completa para o roster oficial atual.
