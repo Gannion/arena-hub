@@ -512,6 +512,8 @@ async function importCollection(source) {
     const accepted = ids.filter((id) => validIds.has(id));
     const rejected = ids.length - accepted.length;
     unlockedCharacterIds = new Set(accepted);
+    const rawProgress = Array.isArray(parsed) ? [] : Array.isArray(parsed.in_progress_character_ids) ? parsed.in_progress_character_ids : [];
+    inProgressCharacterIds = new Set(rawProgress.filter((id) => validIds.has(id) && !unlockedCharacterIds.has(id)));
     const rawTeams = Array.isArray(parsed) ? [] : Array.isArray(parsed.saved_teams) ? parsed.saved_teams : [];
     savedTeams = rawTeams.filter((team) => team && typeof team.name === "string" &&
       Array.isArray(team.character_ids) && team.character_ids.length === 3 &&
