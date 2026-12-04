@@ -1421,7 +1421,7 @@ function renderCharacters() {
   });
   $("#results").querySelectorAll("[data-card-details]").forEach((card) => {
     card.addEventListener("click", (event) => {
-      if (event.target.closest("[data-collection-toggle]")) return;
+      if (event.target.closest("[data-collection-toggle], .character-details")) return;
       toggleDetails(card.dataset.cardDetails);
     });
     card.addEventListener("keydown", (event) => {
