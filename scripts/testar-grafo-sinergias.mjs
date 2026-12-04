@@ -948,5 +948,17 @@ assert.ok(!/enemy_skill_interference|enemy_named_skill_termination_interference|
   "Interferências que podem cancelar o gatilho não podem somar pontos positivos de controle.");
 assert.ok(!discoverySource.includes("if (!fullPool && rule.consumer_character_variant_id !== anchorId &&"),
   "Busca focada também deve avaliar regras em que o ninja âncora é o provedor.");
+const appSource = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
+assert.ok(appSource.includes('"utilitarios-remocao-efeitos"') &&
+  appSource.includes('"utilitarios-disrupcao-inimiga"'),
+  "A aplicação deve carregar os índices revisados de limpeza e disrupção.");
+assert.ok(appSource.includes("removalUtilityProviders = Array.isArray(datasets[9]?.providers)") &&
+  appSource.includes("enemyDisruptionProviders = Array.isArray(datasets[10]?.providers)"),
+  "Os utilitários precisam ser associados às respectivas listas de provedores.");
+assert.ok(discoverySource.includes("function teamUtilityMarkup(ids)") &&
+  discoverySource.includes("Utilidades táticas revisadas") &&
+  discoverySource.includes("efeito global misto: também pode atingir aliados"),
+  "O detalhe da equipe deve separar limpeza/disrupção de sinergias e alertar sobre efeitos globais mistos.");
+
 
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
