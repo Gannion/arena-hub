@@ -45,6 +45,10 @@ function runSuggestions(total, unlockedIndexes) {
     characters,
     unlockedCharacterIds,
     generatedSuggestions: [],
+    synergyGraphCandidates: [],
+    GRAPH_CONFLICT_RELATIONS: new Set(),
+    explicitInternalCombos: () => [],
+    teamCoverage: () => [],
     profileCharacter: (character) => ({ character, skills: [], roles: {} }),
     scoreProfiles: (profiles) => ({
       reviewedSynergies: 0,
