@@ -73,6 +73,31 @@ for (const rule of synergies.rules || []) {
   }
 }
 
+const reviewedResourceConsumers = [
+  "akimichi-chouji--akimichi-pills-3",
+  "cursed-seal-sasuke--cursed-seal-3",
+  "uchiha-itachi--mangekyo-sharingan-1",
+  "akatsuchi-s--high-speed-assault-1",
+  "akatsuchi-s--golem-2",
+  "raikage-s--lightning-release-1",
+  "utakata-s--soap-bubble-1",
+  "hiruko-sasori-s--poisonous-tail-stab-1",
+  "white-zetsu-s--clones-assault-2",
+  "edo-tensei-jinpachi-s--silent-explosion-2"
+];
+for (const abilityId of reviewedResourceConsumers) {
+  const rule = (synergies.rules || []).find((item) =>
+    item.consumer_ability_id === abilityId && item.relation === "resource_support");
+  if (!rule) errors.push(`Regra de sustentação de chakra ausente: ${abilityId}`);
+  else if (rule.consumer_condition?.resource !== "chakra" ||
+    rule.provider_match?.kind !== "ally_chakra_supply_or_cost_reduction") {
+    errors.push(`Regra de recurso sem escopo de chakra/aliado: ${abilityId}`);
+  }
+}
+if ((synergies.rules || []).some((item) => item.consumer_ability_id === "utakata-s--bubble-prision-5" && item.relation === "resource_support")) {
+  errors.push("Bubble Prision não consome o recurso aumentado; a penalidade pertence a Soap Bubble.");
+}
+
 for (const family of synergies.methodology?.coverage_policy?.interaction_families || []) {
   if (!familyIds.has(family.id)) errors.push(`Família desconhecida na metodologia: ${family.id}`);
 }
