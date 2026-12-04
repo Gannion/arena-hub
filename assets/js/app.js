@@ -1441,33 +1441,75 @@ function toggleDetails(id) {
 
   const characterAbilities = abilities.filter((item) => item.character_variant_id === id);
   const characterMissions = missions.filter((item) => item.reward_character_variant_id === id);
-  const abilityMarkup = characterAbilities.length
-    ? characterAbilities.map(renderAbility).join("")
-    : '<p class="meta">Habilidades ainda não cadastradas e verificadas.</p>';
-  const missionMarkup = characterMissions.length
-    ? characterMissions.map(renderMission).join("")
-    : '<p class="meta">Missão de obtenção ainda não cadastrada e verificada. Nenhum requisito será presumido.</p>';
   const label = unlockedCharacterIds.has(id) ? "Obtido" : inProgressCharacterIds.has(id) ? "Em andamento" : "Não obtido";
   const overlay = document.createElement("div");
   overlay.id = "character-detail-overlay";
   overlay.className = "character-detail-overlay";
+
+  const abilityButtons = characterAbilities.map((ability, index) => {
+    const image = abilityImage(ability);
+    return '<button class="ability-select' + (index === 0 ? ' active' : '') + '" type="button" data-ability-index="' + index + '" aria-label="' + escapeHtml(ability.name || ('Habilidade ' + (index + 1))) + '" title="' + escapeHtml(ability.name || ('Habilidade ' + (index + 1))) + '">' +
+      (image ? imageMarkup(image, ability.name || "Habilidade", "ability-select-icon") : '<span class="ability-select-fallback">' + (index + 1) + '</span>') +
+      '</button>';
+  }).join("");
+
+  const missionMarkup = characterMissions.length
+    ? characterMissions.map(renderMission).join("")
+    : '<p class="meta">Missão de obtenção ainda não cadastrada e verificada. Nenhum requisito será presumido.</p>';
+
   overlay.innerHTML =
     '<section class="character-detail-modal" role="dialog" aria-modal="true" aria-labelledby="character-detail-title">' +
-      '<aside class="character-detail-aside">' +
+      '<header class="character-sheet-header">' +
         imageMarkup(characterImage(character), character.variant_name || character.base_name, "character-detail-portrait") +
-        '<span class="tag">' + escapeHtml(label) + '</span>' +
-        '<h2 id="character-detail-title">' + escapeHtml(character.variant_name || character.base_name) + '</h2>' +
-        '<p class="meta">' + escapeHtml(character.base_name) + (character.village ? " · " + escapeHtml(character.village) : "") + '</p>' +
-        '<p class="meta">' + characterAbilities.length + ' habilidade(s) · ' + characterMissions.length + ' missão(ões)</p>' +
-      '</aside>' +
-      '<div class="character-detail-content">' +
+        '<div class="character-sheet-identity">' +
+          '<span class="tag">' + escapeHtml(label) + '</span>' +
+          '<h2 id="character-detail-title">' + escapeHtml(character.variant_name || character.base_name) + '</h2>' +
+          '<p class="meta">' + escapeHtml(character.base_name) + (character.village ? " · " + escapeHtml(character.village) : "") + '</p>' +
+          '<p class="meta">' + characterAbilities.length + ' habilidade(s) · ' + characterMissions.length + ' missão(ões)</p>' +
+        '</div>' +
         '<button class="character-detail-close" type="button" aria-label="Fechar ficha">×</button>' +
-        '<div class="detail-block"><strong>Habilidades</strong>' + abilityMarkup + '</div>' +
-        '<div class="detail-block"><strong>Missões e desbloqueio</strong>' + missionMarkup + '</div>' +
+      '</header>' +
+      '<div class="character-sheet-tabs" role="tablist">' +
+        '<button type="button" class="sheet-tab active" data-sheet-tab="abilities" role="tab" aria-selected="true">Habilidades</button>' +
+        '<button type="button" class="sheet-tab" data-sheet-tab="missions" role="tab" aria-selected="false">Missões e desbloqueio</button>' +
       '</div>' +
+      '<section class="character-sheet-panel" data-sheet-panel="abilities">' +
+        '<div class="ability-select-strip" aria-label="Selecionar habilidade">' +
+          (abilityButtons || '<p class="meta">Nenhuma habilidade cadastrada.</p>') +
+        '</div>' +
+        '<div class="selected-ability-content" id="selected-ability-content">' +
+          (characterAbilities.length ? renderAbility(characterAbilities[0]) : '<p class="meta">Habilidades ainda não cadastradas e verificadas.</p>') +
+        '</div>' +
+      '</section>' +
+      '<section class="character-sheet-panel hidden" data-sheet-panel="missions">' +
+        '<div class="mission-sheet-content">' + missionMarkup + '</div>' +
+      '</section>' +
     '</section>';
+
   document.body.appendChild(overlay);
   document.body.classList.add("detail-modal-open");
+
+  overlay.querySelectorAll("[data-ability-index]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const index = Number(button.dataset.abilityIndex);
+      const ability = characterAbilities[index];
+      if (!ability) return;
+      overlay.querySelectorAll("[data-ability-index]").forEach((item) => item.classList.toggle("active", item === button));
+      overlay.querySelector("#selected-ability-content").innerHTML = renderAbility(ability);
+    });
+  });
+
+  overlay.querySelectorAll("[data-sheet-tab]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const tab = button.dataset.sheetTab;
+      overlay.querySelectorAll("[data-sheet-tab]").forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      overlay.querySelectorAll("[data-sheet-panel]").forEach((panel) => panel.classList.toggle("hidden", panel.dataset.sheetPanel !== tab));
+    });
+  });
 
   const close = () => {
     overlay.remove();

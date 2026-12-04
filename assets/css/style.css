@@ -410,3 +410,170 @@ body.detail-modal-open { overflow: hidden; }
   .character-detail-content .ability-icon { width: 40px; height: 40px; }
   .character-detail-close { width: 30px; height: 30px; margin: -8px -5px 8px 8px; }
 }
+
+
+/* Ficha inspirada na interface do jogo: identidade, faixa de habilidades e detalhe selecionado */
+body.detail-modal-open { overflow: hidden; }
+.character-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  background: rgba(5, 3, 10, .84);
+  backdrop-filter: blur(6px);
+  overscroll-behavior: contain;
+}
+.character-detail-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(940px, 100%);
+  height: min(760px, 88dvh);
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 24px 80px rgba(0,0,0,.55);
+}
+.character-sheet-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(100deg, rgba(126,78,180,.22), transparent 75%);
+}
+.character-detail-portrait {
+  display: block;
+  flex: 0 0 82px;
+  width: 82px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: var(--surface2);
+}
+.character-sheet-identity { min-width: 0; flex: 1; }
+.character-sheet-identity h2 {
+  margin: 5px 0 2px;
+  color: var(--text);
+  font-size: 20px;
+  line-height: 1.2;
+}
+.character-sheet-identity p { margin: 3px 0; }
+.character-detail-close {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
+}
+.character-sheet-tabs {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+  padding: 10px 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-tab {
+  padding: 9px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sheet-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.character-sheet-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.ability-select-strip {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+}
+.ability-select {
+  display: grid;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface2);
+  cursor: pointer;
+}
+.ability-select.active {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px rgba(242,198,109,.15);
+}
+.ability-select-icon { width: 100%; height: 100%; object-fit: contain; border-radius: 6px; }
+.ability-select-fallback { color: var(--gold); font-weight: 800; font-size: 20px; }
+.selected-ability-content,
+.mission-sheet-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 16px 18px 22px;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+}
+.selected-ability-content .ability-detail {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: start;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.selected-ability-content .ability-detail > strong { align-self: center; color: var(--purple); font-size: 18px; }
+.selected-ability-content .ability-detail > p,
+.selected-ability-content .ability-detail > .tactical-signals { grid-column: 1 / -1; }
+.selected-ability-content .ability-icon { width: 54px; height: 54px; object-fit: contain; }
+.selected-ability-content .ability-detail p { line-height: 1.6; }
+.mission-sheet-content .record-detail { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .character-detail-overlay { padding: 8px; align-items: center; }
+  .character-detail-modal { width: 100%; height: 88dvh; max-height: 88dvh; border-radius: 13px; }
+  .character-sheet-header { gap: 10px; padding: 10px; }
+  .character-detail-portrait { flex-basis: 66px; width: 66px; height: 66px; }
+  .character-sheet-identity h2 { font-size: 16px; }
+  .character-sheet-identity .meta { font-size: 10px; }
+  .character-detail-close { flex-basis: 32px; width: 32px; height: 32px; }
+  .character-sheet-tabs { padding: 7px 10px 0; gap: 4px; }
+  .sheet-tab { padding: 8px 9px; font-size: 12px; }
+  .ability-select-strip { gap: 8px; padding: 10px; }
+  .ability-select { flex-basis: 56px; width: 56px; height: 56px; }
+  .selected-ability-content, .mission-sheet-content { padding: 12px 12px 18px; }
+  .selected-ability-content .ability-detail { grid-template-columns: 44px minmax(0,1fr); gap: 9px; }
+  .selected-ability-content .ability-icon { width: 44px; height: 44px; }
+  .selected-ability-content .ability-detail > strong { font-size: 16px; }
+}
