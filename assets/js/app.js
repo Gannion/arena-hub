@@ -11,6 +11,8 @@ let abilityInterpretations = [];
 let balanceUpdate = null;
 let synergyGraphCandidates = [];
 let synergyGraphSummary = null;
+let removalUtilityProviders = [];
+let enemyDisruptionProviders = [];
 let balanceOverridesByAbilityId = new Map();
 let abilitiesByCharacterId = new Map();
 let abilitiesById = new Map();
@@ -39,7 +41,7 @@ async function loadData() {
 
   try {
     const coreFiles = ["personagens", "habilidades", "missoes"];
-    const optionalFiles = ["fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4", "relacoes-sinergias-candidatas", "imagens"];
+    const optionalFiles = ["fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4", "relacoes-sinergias-candidatas", "utilitarios-remocao-efeitos", "utilitarios-disrupcao-inimiga", "imagens"];
     const fetchDataset = async (name) => {
       const controller = new AbortController();
       const timeout = window.setTimeout(() => controller.abort(), 12000);
@@ -77,7 +79,9 @@ async function loadData() {
     balanceUpdate = datasets[7] || null;
     synergyGraphCandidates = Array.isArray(datasets[8]?.candidates) ? datasets[8].candidates : [];
     synergyGraphSummary = datasets[8]?.summary || null;
-    gameImages = datasets[9] || { characters: {}, abilities: {} };
+    removalUtilityProviders = Array.isArray(datasets[9]?.providers) ? datasets[9].providers : [];
+    enemyDisruptionProviders = Array.isArray(datasets[10]?.providers) ? datasets[10].providers : [];
+    gameImages = datasets[11] || { characters: {}, abilities: {} };
     balanceOverridesByAbilityId = new Map();
     if (balanceUpdate) {
       ["boosts", "tweaks", "nerfs"].forEach((group) => (balanceUpdate[group] || []).forEach((item) => {
