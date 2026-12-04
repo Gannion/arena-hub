@@ -732,8 +732,7 @@ function effectAllyClauses(effect, ability) {
   return [effect?.evidence, ability?.description_raw].filter(Boolean)
     .join(" ")
     .toLocaleLowerCase("pt-BR")
-    .split(/[.;
-]+/)
+    .split(/[.;\\n]+/)
     .filter((clause) => /aliad|equipe|\bally\b|\ballies\b|\bteam\b/i.test(clause));
 }
 
