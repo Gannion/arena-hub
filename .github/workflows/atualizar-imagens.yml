@@ -1,0 +1,31 @@
+name: Atualizar imagens oficiais do Naruto Arena
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/atualizar-imagens.yml"
+      - "scripts/atualizar-imagens.js"
+  workflow_dispatch:
+  schedule:
+    - cron: "17 6 * * 1"
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Consultar catálogo público e gerar índice de imagens
+        run: node scripts/atualizar-imagens.js
+      - name: Salvar índice atualizado
+        run: |
+          if ! git diff --quiet -- data/imagens.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/imagens.json
+            git commit -m "Atualiza índice de imagens oficiais"
+            git push
+          fi
