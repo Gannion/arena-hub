@@ -1397,6 +1397,7 @@ const graphRelationLabels = {
 function graphCandidatesForPair(profiles) {
   const ids = new Set(profiles.map((profile) => profile.character.id));
   return synergyGraphCandidates.filter((item) =>
+    item.relation !== "cooldown_support" &&
     ids.has(item.consumer_character_variant_id) && ids.has(item.provider_character_variant_id));
 }
 
