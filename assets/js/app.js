@@ -370,7 +370,13 @@ function renderCollection() {
       '</h3><p>Use o botão em cada personagem para marcar os desbloqueios.</p></div>';
     return;
   }
-  $("#collection-results").innerHTML = '<div class="cards">' + filtered.map((character) => {
+  const eraGroups = [
+    { id: "classic", label: "Clássico" },
+    { id: "shippuden", label: "Shippuden" },
+    { id: "shinobi-alliance", label: "Shinobi Alliance" },
+    { id: "edo-tensei", label: "Edo Tensei" }
+  ];
+  const renderCharacterCard = (character) => {
     const unlocked = unlockedCharacterIds.has(character.id);
     const name = character.variant_name || character.base_name;
     const inProgress = inProgressCharacterIds.has(character.id);
@@ -387,7 +393,15 @@ function renderCollection() {
       '<span class="tag ' + (unlocked ? "status-confirmed" : inProgress ? "status-disputed" : "status-pending") + '">' +
       (unlocked ? "Obtido" : inProgress ? "Em andamento" : "Não obtido") + '</span>' +
       '<h3>' + escapeHtml(name) + '</h3></article>';
-  }).join("") + '</div>';
+  };
+  $("#collection-results").innerHTML = eraGroups.map((group) => {
+    const members = filtered.filter((character) => (character.eras || []).includes(group.id));
+    if (!members.length) return "";
+    return '<details class="collection-era-group" data-era-group="' + group.id + '">' +
+      '<summary><span>' + group.label + '</span><span class="collection-era-count">' + members.length + '</span></summary>' +
+      '<div class="cards">' + members.map(renderCharacterCard).join("") + '</div></details>';
+  }).join("");
+
   $("#collection-results").querySelectorAll("[data-collection-toggle]").forEach((button) => {
     button.addEventListener("click", () => toggleCollectionCharacter(button.dataset.collectionToggle));
   });
