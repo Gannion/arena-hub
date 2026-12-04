@@ -38,6 +38,24 @@
       "retrieved_at": "2026-12-03T09:46:00-03:00",
       "game_version": null,
       "notes": "Dados extraídos do bundle público da aplicação oficial. Inclui missões, objetivos, personagens desbloqueados, pré-requisitos e grupos. Snapshot em data/importacao-oficial/missoes-extraidas.json."
+    },
+    {
+      "id": "naruto-arena-major-update-2-1-4",
+      "source_name": "Naruto Arena Classic — Major Update 2.1.4",
+      "url": "https://www.naruto-arena.site/news/major-update-214",
+      "source_type": "official",
+      "retrieved_at": "2026-12-04T23:05:17.043Z",
+      "game_version": "2.1.4",
+      "notes": "Confirma oito novos personagens lançados em 02/12/2026. Os oito aparecem no snapshot de catálogo oficial coletado em 04/12/2026; os 40 conjuntos de habilidades permanecem em staging para interpretação manual antes da promoção ao catálogo canônico."
+    },
+    {
+      "id": "official-selection-catalog-2026-12-04",
+      "source_name": "Naruto Arena Classic — Catálogo oficial de seleção de personagens e habilidades",
+      "url": "https://www.naruto-arena.site/api/selection-catalog?v=712c45bec73c34cec9261733dfea36dd8ee0cee5",
+      "source_type": "official",
+      "retrieved_at": "2026-12-04T23:05:17.043Z",
+      "game_version": "2.1.4",
+      "notes": "Snapshot bruto após Major Update 2.1.4: 236 variantes, 1.071 habilidades e 253 missões. Os oito personagens novos e suas 40 habilidades foram comparados com o catálogo canônico; a fila de revisão está em data/importacao-oficial/revisao-major-update-2.1.4.json."
     }
   ]
 }
