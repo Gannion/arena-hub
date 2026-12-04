@@ -400,10 +400,13 @@ function renderCollection() {
       '<h3>' + escapeHtml(name) + '</h3></article>';
   };
   $("#collection-results").innerHTML = eraGroups.map((group) => {
+    const allMembers = characters.filter((character) => (character.eras || []).includes(group.id));
     const members = filtered.filter((character) => (character.eras || []).includes(group.id));
     if (!members.length) return "";
+    const unlockedInEra = allMembers.filter((character) => unlockedCharacterIds.has(character.id)).length;
     return '<details class="collection-era-group" data-era-group="' + group.id + '">' +
-      '<summary><span>' + group.label + '</span><span class="collection-era-count">' + members.length + '</span></summary>' +
+      '<summary><span>' + group.label + '</span><span class="collection-era-count">' +
+      unlockedInEra + '/' + allMembers.length + '</span></summary>' +
       '<div class="cards">' + members.map(renderCharacterCard).join("") + '</div></details>';
   }).join("");
   $("#collection-results").querySelectorAll(".collection-era-group").forEach((group) => {
