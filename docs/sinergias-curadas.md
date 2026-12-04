@@ -1,6 +1,6 @@
 # Sinergias curadas — Arena Hub
 
-Atualizado em 03/12/2026.
+Atualizado em 04/12/2026.
 
 Este documento registra as regras semânticas curadas do motor. Uma regra descreve compatibilidade entre efeitos; não comprova taxa de vitória nem garante que a sequência seja executável em qualquer partida.
 
@@ -66,6 +66,16 @@ Foram adicionadas regras semânticas específicas para dez habilidades consumido
 **Provedores reconhecidos:** Obito Sharingan (redução condicional de custo de habilidades ofensivas), One's Own Life Reincarnation (1 chakra aleatório permanente após a morte de Chiyo), Final Command (1 chakra aleatório por turno durante 2 turnos, com Yahiko a 25 de vida ou menos e morte na ativação), Spore Technique (1 chakra aleatório quando a defesa destrutível do aliado é destruída) e Man Animal Tatics (redução de 1 chakra aleatório após habilidade ofensiva inimiga atingir Kiba ou o aliado escolhido).
 
 **Limites:** o suporte só é compatível quando o destinatário é o consumidor correto e a janela coincide. Chakra aleatório não é convertido em tipo fixo. O custo de Soap Bubble não deve ser atribuído a Bubble Prision: esta última aplica o gatilho, mas a habilidade que efetivamente recebe o custo é Soap Bubble. A lista de 50 cruzamentos candidatos corresponde a 10 consumidores × 5 provedores; não representa 50 sinergias confirmadas independentes.
+
+## Utilitários independentes integrados ao detalhe das equipes
+
+Os índices de utilidade são distintos das sinergias entre pares e agora são carregados pelo Montador e exibidos no detalhe das equipes:
+
+- **13 provedores de remoção/limpeza**, separados por tipo: remoção de habilidades Affliction, remoção de dano Affliction, remoção de efeitos ofensivos, remoção de habilidades de dano e limpeza self-only.
+- **28 provedores de disrupção contra inimigos**, cobrindo aumento/paralisação de cooldown, supressão de efeitos não-danosos, encerramento/cancelamento de habilidades, remoção/substituição de habilidades e supressão de cura/defesa.
+- Destinatário e escopo são preservados. Limpeza self-only não é apresentada como suporte a aliado.
+- Operações globais que também atingem aliados recebem aviso de efeito misto; não são tratadas como suporte exclusivamente ofensivo.
+- Os utilitários contribuem para a cobertura tática das equipes, mas permanecem separados de relações de sinergia confirmadas. Não é criada uma habilidade consumidora artificial para justificar uma limpeza genérica.
 
 ## Famílias cobertas pelo motor
 
