@@ -371,9 +371,9 @@
       unlockedIds.has(item.consumer_character_variant_id) &&
       unlockedIds.has(item.provider_character_variant_id) &&
       item.consumer_character_variant_id !== item.provider_character_variant_id &&
-      // Redução genérica de cooldown beneficia muitos kits, mas não comprova sinergia específica.
-      item.relation !== "cooldown_support" &&
-      (fullPool || item.consumer_character_variant_id === anchorId || item.provider_character_variant_id === anchorId)
+      // No modo focado, a âncora limita as equipes sugeridas, não as relações
+      // avaliadas: também precisamos enxergar sinergias entre os outros dois integrantes.
+      item.relation !== "cooldown_support"
     );
     const ruleTasks = [];
     synergyRules.forEach((rule) => {
