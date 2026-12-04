@@ -32,10 +32,22 @@
 <div class="filters"><input class="field" id="collection-search" type="search" placeholder="Buscar personagem ou variante…" aria-label="Buscar na coleção"><span class="meta">Os filtros de progresso acima também se aplicam à coleção.</span></div>
 <div id="collection-results" aria-live="polite"></div>
 </section><section id="builder-panel" class="hidden">
-<div class="notice"><strong>Montador de equipes</strong> · Cada equipe tem três ninjas. Só aparecem personagens que você marcou como desbloqueados na Minha coleção. As equipes são salvas neste navegador.</div>
+<div class="notice"><strong>Montador de equipes</strong> · Descubra combinações entre ninjas desbloqueados, monte equipes de três e salve suas composições neste navegador.</div>
+<section class="recommendation-panel card">
+<h3>Descobrir sinergias</h3>
+<p class="meta">Escolha um ninja para encontrar parceiros que complementem suas habilidades. Se ainda não tiver um ponto de partida, deixe a opção geral selecionada para analisar sua coleção em etapas.</p>
+<label class="form-label" for="synergy-anchor">Ninja principal (opcional)</label>
+<select class="field" id="synergy-anchor"><option value="">Ainda não sei — analisar minha coleção</option></select>
+<div class="synergy-search-actions">
+<button class="action-button primary-action" id="start-synergy-search" type="button">Encontrar sinergias</button>
+<button class="action-button" id="cancel-synergy-search" type="button" hidden>Cancelar busca</button>
+</div>
+<p id="synergy-progress" class="meta" role="status" aria-live="polite" hidden></p>
+<div id="recommendations" aria-live="polite"></div>
+</section>
 <div class="builder-create card">
-<h3>Montar nova equipe</h3>
-<p class="meta">Escolha três personagens diferentes da sua coleção e dê um nome para a equipe.</p>
+<h3>Montar equipe manualmente</h3>
+<p class="meta">Você também pode escolher três ninjas desbloqueados e salvar a equipe sem usar as sugestões.</p>
 <form id="team-form">
 <label class="form-label" for="team-name">Nome da equipe</label>
 <input class="field" id="team-name" type="text" maxlength="50" placeholder="Ex.: Time de controle" required>
@@ -48,12 +60,6 @@
 </form>
 <p id="builder-hint" class="meta" aria-live="polite"></p>
 </div>
-<section class="recommendation-panel card">
-<h3>Sugestões de equipes</h3>
-<p class="meta">Composições ordenadas por interações semânticas revisadas, relações candidatas, cobertura de funções e diversidade. Use a análise para conferir condições, alvos, custos e limitações.</p>
-<button class="action-button" id="generate-recommendations" type="button">Gerar sugestões com minha coleção</button>
-<div id="recommendations" aria-live="polite"></div>
-</section>
 <div class="saved-teams-head"><h3>Minhas equipes salvas</h3><span id="saved-team-count" class="meta">0 equipes</span></div>
 <div id="saved-teams" aria-live="polite"></div>
 </section><section id="references-panel" class="hidden">

@@ -614,3 +614,17 @@ body.detail-modal-open { overflow: hidden; }
 .collection-portrait-toggle .character-portrait{margin-bottom:1rem}
 #collection-results .collection-card .collection-portrait-toggle:active .character-portrait{transform:scale(.97)}
 @media(max-width:720px){#collection-results .collection-card .collection-portrait-toggle .character-portrait{margin-bottom:6px}}
+
+
+/* Descoberta de sinergias em etapas sem bloquear a navegação */
+.synergy-search-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+#synergy-progress{padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--surface2)}
+.synergy-discovery-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.synergy-discovery-item{min-width:0;padding:13px;border:1px solid var(--line);border-radius:11px;background:var(--surface2)}
+.synergy-discovery-item h4{margin:9px 0;font-size:14px}
+.synergy-discovery-item p{font-size:12px}
+.synergy-evidence{margin-top:9px;padding:9px;border-left:2px solid var(--gold);background:var(--surface);border-radius:0 7px 7px 0}
+.synergy-evidence b{font-size:11px}
+.synergy-evidence p{margin:5px 0 0}
+.synergy-discovery-item .add-synergy-pair{margin-top:9px}
+@media(max-width:700px){.synergy-discovery-list{grid-template-columns:1fr}}
