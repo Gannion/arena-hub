@@ -941,7 +941,7 @@ function semanticSynergyMarkup(profiles) {
       ? '<ul>' + providerHits.map((hit) => '<li><b>' + escapeHtml(hit.character) + ' — ' +
         escapeHtml(hit.ability.name) + '</b><p class="meta">' + formatGameDescription(hit.ability.description_raw || "") +
         '</p><p class="meta"><b>Trecho da habilidade:</b> ' + escapeHtml(hit.effect.evidence || "Trecho não disponível.") +
-        '</p><p class="meta">Leitura: ' + escapeHtml(hit.effect.type) + ' · Destinatário/alvo: ' + escapeHtml(hit.effect.target) +
+        '</p><p class="meta">Alvo: ' + escapeHtml(hit.effect.target) +
         (hit.effect.recipient_options?.length ? ' · Pode atingir: ' + escapeHtml(hit.effect.recipient_options.join(" ou ")) : '') +
         (hit.effect.scope ? ' · Escopo: ' + escapeHtml(hit.effect.scope) : '') +
         (hit.effect.duration ? ' · Duração: ' + escapeHtml(hit.effect.duration) : '') +
