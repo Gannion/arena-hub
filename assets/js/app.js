@@ -98,6 +98,27 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function formatGameDescription(value) {
+  // As tags do catálogo são marcadores semânticos, não HTML visível.
+  return escapeHtml(String(value ?? "").replace(/<[^>]*>/g, ""));
+}
+
+function renderSources() {
+  const term = ($("#source-search")?.value || "").trim().toLocaleLowerCase("pt-BR");
+  const filtered = sources.filter((source) =>
+    [source.source_name, source.id, source.url, source.game_version, source.notes]
+      .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR").includes(term));
+  $("#source-count").textContent = filtered.length + " referência(s)";
+  $("#source-results").innerHTML = filtered.length
+    ? '<div class="cards">' + filtered.map((source) =>
+      '<article class="card"><h3>' + escapeHtml(source.source_name || source.id) + '</h3>' +
+      '<p class="meta">' + escapeHtml(source.game_version ? "Versão " + source.game_version : source.retrieved_at || "Data não informada") + '</p>' +
+      (source.notes ? '<p>' + escapeHtml(source.notes) + '</p>' : '') +
+      '<a class="reference-link" href="' + escapeHtml(source.url) + '" target="_blank" rel="noopener noreferrer">Abrir fonte oficial ↗</a></article>'
+    ).join("") + '</div>'
+    : '<div class="empty"><h3>Nenhuma referência encontrada</h3><p>Tente outro termo.</p></div>';
+}
+
 function sourceFor(id) {
   return sources.find((source) => source.id === id);
 }
@@ -118,12 +139,12 @@ function renderMission(mission) {
   const requirements = (mission.requirements || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
   const requiredCharacters = (mission.required_characters || []).map((item) => "<li>" + escapeHtml(item) + "</li>").join("");
   return '<article class="record-detail"><strong>' + escapeHtml(mission.name) + '</strong>' +
-    (mission.description ? '<p>' + escapeHtml(mission.description) + '</p>' : '') +
+    (mission.description ? '<p>' + formatGameDescription(mission.description) + '</p>' : '') +
     (requirements ? '<p class="meta">Requisitos</p><ul>' + requirements + '</ul>' : '') +
     (requiredCharacters ? '<p class="meta">Personagens necessários</p><ul>' + requiredCharacters + '</ul>' : '') +
     '<p class="meta">Vitórias necessárias: ' + (mission.required_wins == null ? "Não informado" : escapeHtml(mission.required_wins)) +
     ' · Status: ' + escapeHtml(statusLabels[mission.status] || mission.status || "Pendente") + '</p>' +
-    '<p class="meta">Fontes:</p>' + sourceList(mission.sources) + '</article>';
+    '<p class="meta">Referências na aba própria do aplicativo.</p></article>';
 }
 
 
@@ -1120,7 +1141,7 @@ function renderTeamAnalysis(team) {
       return '<p><b>' + escapeHtml(name) + '</b>: ' +
         (roles.length ? roles.map((role) => escapeHtml(role.label) + '<ul>' +
           profile.roles[role.id].slice(0, 2).map((ability) => '<li><b>' + escapeHtml(ability.name) + '</b><br><span class="meta">' +
-            escapeHtml(ability.description_raw || "Descrição não disponível.") + '</span></li>').join("") + '</ul>').join("")
+            formatGameDescription(ability.description_raw || "Descrição não disponível.") + '</span></li>').join("") + '</ul>').join("")
           : 'nenhuma função identificada pelos critérios atuais') + '</p>';
     }).join("") + '</div>' +
     '<div class="analysis-evidence"><strong>Interações explícitas dentro do kit</strong>' +
@@ -1231,10 +1252,10 @@ function renderAbility(ability) {
       '</div><p class="meta">Identificação automática por texto. São pistas de interpretação, não conclusões confirmadas.</p></div>'
     : "";
   return '<article class="record-detail"><strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
-    '<p>' + escapeHtml(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + updateMarkup + signalMarkup +
+    '<p>' + formatGameDescription(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + updateMarkup + signalMarkup +
     '<p class="meta">Status: ' + escapeHtml(statusLabels[ability.status] || ability.status || "Pendente") +
     ' · Tipos: ' + escapeHtml((ability.effect_type || []).join(", ") || "Não classificados") + '</p>' +
-    '<p class="meta">Fontes:</p>' + sourceList(ability.sources) + '</article>';
+    '<p class="meta">Referências na aba própria do aplicativo.</p></article>';
 }
 
 function renderCharacters() {
@@ -1309,8 +1330,8 @@ function toggleDetails(id) {
     escapeHtml(character.variant_name || character.base_name) + '</p></div>' +
     '<div class="detail-block"><strong>Habilidades</strong>' + abilityMarkup + '</div>' +
     '<div class="detail-block"><strong>Missões e desbloqueio</strong>' + missionMarkup + '</div>' +
-    '<div class="detail-block"><strong>Fontes do personagem</strong>' + sourceList(character.sources) + '</div>' +
-    '<div class="detail-block meta">Última verificação: ' + escapeHtml(character.last_verified_at || "Não informada") + '</div>';
+    
+    
 }
 
 document.querySelectorAll("[data-tab]").forEach((button) => {
@@ -1320,13 +1341,13 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     const isEncyclopedia = button.dataset.tab === "encyclopedia";
     const isMissions = button.dataset.tab === "missions";
     const isCollection = button.dataset.tab === "collection";
-    const isBuilder = button.dataset.tab === "builder";
-    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : isBuilder ? "Montador" : button.textContent.trim();
+    const isBuilder = button.dataset.tab === "builder";\n    const isReferences = button.dataset.tab === "references";
+    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : isBuilder ? "Montador" : isReferences ? "Referências" : button.textContent.trim();
     $("#section-description").textContent = isEncyclopedia
       ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
       : isMissions ? "Escolha entre missões para desbloquear personagens ou recompensas cosméticas."
       : isCollection ? "Gerencie seus personagens desbloqueados e mantenha um backup da coleção."
-      : isBuilder ? "Monte e salve equipes usando apenas seus personagens desbloqueados."
+      : isBuilder ? "Monte e salve equipes usando apenas seus personagens desbloqueados."\n      : isReferences ? "Fontes oficiais e registros usados para montar a base de dados."
       : "Este módulo será conectado à base de dados em uma próxima etapa.";
     $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
     $("#missions-panel").classList.toggle("hidden", !isMissions);
@@ -1335,7 +1356,7 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection || isBuilder);
     if (isMissions) renderMissions();
     if (isCollection) renderCollection();
-    if (isBuilder) renderBuilder();
+    if (isBuilder) renderBuilder();\n    if (isReferences) renderSources();
   });
 });
 
