@@ -11,22 +11,57 @@
   const $ = (selector) => document.querySelector(selector);
   const pairKey = (a, b) => [a, b].sort().join("|");
   const nameOf = (character) => character?.variant_name || character?.base_name || "Ninja";
-  const labelFor = (relation) => ({
-    damage_amplification: "Amplificação de dano",
-    cooldown_support: "Suporte de recarga",
-    protection_window: "Janela de proteção",
-    resource_support: "Suporte de recurso",
-    immunity_support: "Suporte de imunidade",
-    cleanse_support: "Remoção de efeitos",
-    setup_payoff_stun: "Preparação por atordoamento",
-    defense_window_followup: "Aproveitamento de janela defensiva",
-    counter_reflection_payoff: "Aproveitamento de counter/reflexão",
-    enemy_skill_interference: "Interferência em habilidades inimigas",
-    enemy_cooldown_setup: "Pressão de recarga",
-    enemy_skill_delay_timing_interaction: "Interação com habilidades atrasadas",
-    enemy_ability_replacement_timing_interaction: "Interação com substituição",
-    defense_disruption: "Abertura de defesa"
-  }[relation] || String(relation || "Interação").replaceAll("_", " "));
+  const labelFor = (relation, title) => title || ({
+    damage_amplification: "Aumento de dano",
+    cooldown_support: "Redução de tempo de recarga",
+    protection_window: "Proteção para atacar",
+    resource_support: "Ganho de chakra",
+    immunity_support: "Imunidade a efeitos",
+    cleanse_support: "Remoção de efeitos negativos",
+    setup_payoff_stun: "Atordoamento seguido de ataque",
+    defense_window_followup: "Ataque após abrir a defesa",
+    counter_reflection_payoff: "Resposta com contra-ataque",
+    enemy_skill_interference: "Interrupção de habilidades inimigas",
+    enemy_cooldown_setup: "Aumento da recarga inimiga",
+    enemy_skill_delay_timing_interaction: "Atraso de habilidade",
+    enemy_ability_replacement_timing_interaction: "Substituição de habilidade",
+    defense_disruption: "Quebra de defesa"
+  }[relation] || String(relation || "Interação").replace(/[-_]+/g, " ").replace(/\\b\\w/g, (letter) => letter.toLocaleUpperCase("pt-BR")));
+
+  function explainRelation(relation) {
+    const provider = relation.providerAbilityName || "a habilidade de apoio";
+    const consumer = relation.consumerAbilityName || "a habilidade principal";
+    const type = relation.relation || "";
+    if (/cooldown_support|cooldown/i.test(type)) {
+      return provider + " pode reduzir ou reiniciar o tempo de recarga de " + consumer +
+        ", permitindo tentar usá-la novamente mais cedo se o efeito alcançar esse aliado.";
+    }
+    if (/damage_amplification/i.test(type)) {
+      return provider + " pode aumentar o dano causado por " + consumer + " quando as condições descritas na habilidade forem atendidas.";
+    }
+    if (/protection_window/i.test(type)) {
+      return provider + " pode proteger o aliado durante a preparação ou execução de " + consumer + ".";
+    }
+    if (/resource_support/i.test(type)) {
+      return provider + " pode fornecer chakra para ajudar a pagar o custo de " + consumer + ".";
+    }
+    if (/immunity_support/i.test(type)) {
+      return provider + " pode proteger o aliado contra efeitos que atrapalhariam o uso de " + consumer + ".";
+    }
+    if (/cleanse_support/i.test(type)) {
+      return provider + " pode remover um efeito negativo que esteja prejudicando o uso de " + consumer + ".";
+    }
+    if (/enemy_skill_interference|enemy_cooldown_setup|enemy_skill_delay|enemy_ability_replacement/i.test(type)) {
+      return provider + " pode dificultar a resposta do adversário enquanto a equipe prepara " + consumer + ".";
+    }
+    if (/setup_payoff_stun/i.test(type)) {
+      return provider + " pode atordoar o alvo e criar uma oportunidade para usar " + consumer + ".";
+    }
+    if (/counter_reflection_payoff/i.test(type)) {
+      return provider + " pode abrir uma oportunidade de resposta para " + consumer + ".";
+    }
+    return provider + " pode criar uma condição favorável para " + consumer + ". Confira o alcance, o alvo e a duração do efeito.";
+  }
 
   const strategyDefinitions = [
     { id: "offense", label: "Pressão ofensiva", description: "Prioriza amplificação de dano, abertura de defesas e oportunidades para ataques mais fortes.",
@@ -245,12 +280,10 @@
           const names = record.ids.map((id) => nameOf(characters.find((character) => character.id === id)));
           return '<div class="synergy-team-link"><strong>' + escapeHtml(names.join(" ↔ ")) + '</strong><ul>' +
             record.relations.slice(0, 5).map((relation) =>
-              '<li><b>' + escapeHtml(labelFor(relation.relation)) + '</b>' +
+              '<li><b>' + escapeHtml(labelFor(relation.relation, relation.relationTitle)) + '</b>' +
               (relation.reviewed ? ' <span class="tag status-confirmed">Regra revisada</span>' : ' <span class="tag status-pending">Candidata</span>') +
-              '<p class="meta">' + escapeHtml(relation.providerAbilityName || relation.providerAbilityId || "") +
-              (relation.consumerAbilityName ? ' → ' + escapeHtml(relation.consumerAbilityName) : '') + '</p>' +
-              (relation.reason ? '<p class="meta">' + escapeHtml(relation.reason) + '</p>' : '') +
-              (relation.caveats?.length ? '<p class="meta">Atenção: ' + escapeHtml(relation.caveats.join(" ")) + '</p>' : '') +
+              '<p class="meta"><b>Como as habilidades podem trabalhar juntas:</b> ' + escapeHtml(explainRelation(relation)) + '</p>' +
+              (relation.caveats?.length ? '<p class="meta"><b>O que conferir:</b> ' + escapeHtml(relation.caveats.slice(0, 2).join(" ")) + '</p>' : '') +
               '</li>'
             ).join("") + '</ul></div>';
         }).join("") : '<p class="meta">Não há relação entre personagens registrada para este trio. A composição foi formada pela cobertura de funções dos kits, sem afirmar sinergia confirmada.</p>';
@@ -381,7 +414,8 @@
           const matches = semanticSynergyMatches([profiles.get(consumer.id), profiles.get(provider.id)]);
           matches.filter((match) => match.rule.id === task.rule.id).forEach((match) => {
             match.providerHits.forEach((hit) => addRelation(pairMap, consumer.id, provider.id, {
-              relation: task.rule.id || "reviewed_synergy",
+              relation: task.rule.relation || task.rule.id || "reviewed_synergy",
+              relationTitle: task.rule.title,
               providerAbilityId: hit.ability.id,
               consumerAbilityId: match.consumerAbility.id,
               providerAbilityName: hit.ability.name,
