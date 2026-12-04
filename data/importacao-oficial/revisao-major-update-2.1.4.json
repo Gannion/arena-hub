@@ -1,0 +1,674 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "revisao-major-update-2.1.4",
+  "game": "Naruto Arena Classic",
+  "source": "https://www.naruto-arena.site/news/major-update-214",
+  "catalog_build": "712c45bec73c34cec9261733dfea36dd8ee0cee5",
+  "status": "pending_manual_interpretation",
+  "note": "Staging only. These official variants are absent from the canonical 228-variant dataset. Do not include them in synergy scoring until their 40 skills receive individual semantic interpretation and validation.",
+  "variants": [
+    {
+      "name": "Mitarashi Anko (S)",
+      "description": "Única sobrevivente dos dez testes do Selo Amaldiçoado do Céu, Anko liderou a equipe de infiltração e reconhecimento de Konoha na caça a Kabuto. Cada ferida que recebe alimenta o selo, e é o selo que ela usa para caçar.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 5,
+      "skills": [
+        {
+          "name": "Viper Strike",
+          "slot": 1,
+          "description": "Anko ataca um inimigo usando cobras escondidas, causando <Damage>15 de dano<Damage> a ele, mais <Improvements>5 de dano adicional<Improvements> para cada Marca de Selo que ela tem.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Cursed Seal of Heaven: Surge",
+          "slot": 2,
+          "description": "Anko libera o poder de seu selo amaldiçoado, recebendo <Damage>10 de dano aflitivo<Damage> que não pode matá-la e <Effects>ganhando 2 Marcas de Selo<Effects>.",
+          "energy": [],
+          "classes": [
+            "Affliction",
+            "Instant"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Serpent Hunt",
+          "slot": 3,
+          "description": "Anko ataca com cobras venenosas, causando <Damage>15 de dano aflitivo<Damage> a um inimigo, mais <Improvements>5 de dano aflitivo adicional<Improvements> para cada Marca de Selo que ela tem. Por 1 turno, aquele inimigo terá suas habilidades <Classes>não-mental<Classes> <Effects>atordoadas<Effects> e <Effects>não poderá se tornar invulnerável<Effects>. Se Anko possuir 4 ou mais Marcas de Selo, aquele inimigo também terá todas as habilidades <Classes>benéficas<Classes> <Effects>removidas<Effects> dele.",
+          "energy": [
+            "Nin"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Serpent Molting",
+          "slot": 4,
+          "description": "Essa habilidade faz Anko <Defense>invulnerável<Defense> por 1 turno. Anko <Effects>ganha 1 Marca de Selo<Effects>.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Passive: Survivor's Mark",
+          "slot": 5,
+          "description": "É através do selo que Anko caça. Sempre que Anko <Effects>recebe dano de uma nova habilidade inimiga<Effects>, ela <Effects>ganha 1 Marca de Selo<Effects>.",
+          "energy": [],
+          "classes": [
+            "Instant"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    },
+    {
+      "name": "Shinobi Alliance Ohnoki (S)",
+      "description": "Sendo o Terceiro Tsuchikage da Vila Oculta da Pedra, Ohnoki se junta à Aliança Shinobi na Quarta Grande Guerra Ninja, deixando de lado rivalidades antigas para proteger o mundo ninja. Apesar de sua idade avançada, Ohnoki ainda é um lutador formidável, controlando a devastadora Liberação de Poeira.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 4,
+      "skills": [
+        {
+          "name": "Dust Release: Atomic Dismantling",
+          "slot": 1,
+          "description": "Ohnoki libera sua devastadora Liberação de Poeira,<Damage> causando 30 de dano aflitivo<Damage> a um inimigo e <Effects>transferindo todos os efeitos<Classes> ofensivos<Classes><Effects> em si para aquele inimigo.",
+          "energy": [
+            "Gen",
+            "Random"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Earth Release: Stone Golem",
+          "slot": 2,
+          "description": "Ohnoki invoca um golem gigante de pedra para defender a si ou um aliado de ataques, concendo àquele personagem <Defense>60 pontos de defesa destrutível <Defense>por 1 turno. No próximo turno, essa habilidade <Effects>pode ser usada novamente<Effects> (com um tempo de recarga de 1 turno) para <Damage>causar dano<Damage> a um inimigo* igual a defesa destrutível restante concedita por essa habilidade.",
+          "energy": [
+            "Random",
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Ranged*"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Light-Weight Chakra Adaptation",
+          "slot": 3,
+          "description": "Manipulando o peso do corpo e chakra de seu aliado, Ohnoki <Effects>reduz o custo das habilidades daquele aliado em 1 chakra <Effects>por 5 turnos. O tipo de chakra reduzido <Effects>muda a cada turno<Effects> na seguinte ordem: aleatório, taijutsu, ninjutsu, genjutsu e bloodline. Se essa habilidade for usada no mesmo aliado de novo,<Effects> sua duração e sequência de redução irão reiniciar.<Effects>",
+          "energy": [
+            "Blood"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Dust Release: Protective Barrier",
+          "slot": 4,
+          "description": "Essa habilidade faz Ohnoki <Defense>invulnerável<Defense> por 1 turno.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    },
+    {
+      "name": "Shinobi Alliance Ay (S)",
+      "description": "Sendo o Quarto Raikage da Vila Oculta da Nuvem, Ay lidera a Aliança Shinobi na Quarta Grande Guerra Ninja com velocidade e força física inigualáveis. Canalizando chakra de relâmpago pelo seu corpo, Ay realiza ataques devastadores.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 4,
+      "skills": [
+        {
+          "name": "Defense Breaker",
+          "slot": 1,
+          "description": "Ay ataca através das defesas de um inimigo e o deixa vulnerável, causando <Damage>30 de dano<Damage> a um inimigo. Pelos próximos 2 turnos, essa habilidade <Improvements>não terá custo<Improvements> e terá um novo efeito: <Effects>ela vai fazer um inimigo ignorar todos os <Classes>efeitos benéficos<Classes> até o fim daquele turno<Effects>.",
+          "energy": [
+            "Random",
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Thunderous Chase",
+          "slot": 2,
+          "description": "Ay ataca e persegue implacavelmente qualquer um que ouse revidar. Todos os inimigos recebem <Damage>10 de dano <Damage>a cada turno. Essa habilidade <Effects>acabará em inimigos que não usem uma nova habilidade<Effects><Classes>. <Classes>Essa habilidade não se empilha.",
+          "energy": [
+            "Tai"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 2,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Thunderous Expansion",
+          "slot": 3,
+          "description": "Ay canaliza seu chakra de relâmpago em um aliado, amplificando o alcance dos ataques dele. Se aquele aliado <Effects>usar uma nova<Effects> <Classes>habilidade ofensiva<Classes> no turno seguinte, aquela habilidade <Improvements>alvejará todos os inimigos disponíveis<Improvements>.",
+          "energy": [
+            "Tai",
+            "Random"
+          ],
+          "classes": [
+            "Chakra",
+            "Control"
+          ],
+          "cooldown": 2,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Grounded Guard",
+          "slot": 4,
+          "description": "Essa habilidade faz Ay <Defense>invulnerável<Defense> por 1 turno.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    },
+    {
+      "name": "Edo Tensei Hizashi (S)",
+      "description": "Revivido através do Edo Tensei, Hizashi retorna ao campo de batalha. Uma vez um membro da família-galho que sacrificou sua vida para proteger seu irmão, Hizashi agora usa seu controle preciso de chakra, técnicas defensivas e maestria dos Oito Trigramas para derrotar seus inimigos.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 4,
+      "skills": [
+        {
+          "name": "Chakra Pathway Assault",
+          "slot": 1,
+          "description": "Usando o Punho Suave, Hizashi acerta pontos de chakra, causando <Damage>20 de dano<Damage> a um inimigo. Por 1 turno, <Effects>se esse inimigo usar uma nova<Effects> <Classes>habilidade ofensiva<Classes>, o custo das <Classes>habilidades ofensivas<Classes> dele <Effects>será aumentado em 1 chakra aleatório<Effects> por 2 turnos. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 ninjutsu<Improvements>. Essa habilidade não se empilha.",
+          "energy": [
+            "Tai"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Blasting Palm Chakra Expulsion",
+          "slot": 2,
+          "description": "Hizashi libera uma explosão poderosa de chakra de sua palma, causando <Damage>20 de dano<Damage> a um inimigo e <Effects>removendo 1 taijutsu<Effects> dele.",
+          "energy": [
+            "Tai",
+            "Blood"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Byakugan Countermeasure",
+          "slot": 3,
+          "description": "Usando seu Byakugan com táticas de retaliação, Hizashi ganha <Defense>15 pontos de redução<Defense> de dano por 3 turnos. Também por 3 turnos, <SkillName>'Chakra Pathway Assault'<SkillName> causa <Improvements>10 de dano adicional<Improvements> e sempre que seu efeito condicional <Effects>não for ativado<Effects>, Hizashi <Effects>ganha 1 taijutsu<Effects>. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 genjutsu<Improvements>. Essa habilidade não se empilha.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Mental",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Eight Trigrams: Guardian Rotation",
+          "slot": 4,
+          "description": "Essa habilidade faz Hizashi <Defense>invulnerável<Defense> por 1 turno. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 bloodline<Improvements>. Essa habilidade não se empilha.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    },
+    {
+      "name": "Edo Tensei Han (S)",
+      "description": "Revivido por Kabuto durante a Quarta Grande Guerra Ninja, Han foi transformado em um dos Seis Caminhos da Dor de Tobi. Sendo o antigo jinchuuriki do Cinco Caudas, ele combina força física com técnicas baseadas em vapor, atacando seus inimigos com uma força imparável.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 5,
+      "skills": [
+        {
+          "name": "Erupting Strong Foot",
+          "slot": 1,
+          "description": "Canalizando o poder de sua liberação de vapor, Han realiza um chute devastador, causando <Damage>15 de dano<Damage> a um inimigo. Permanentemente, <SkillName>'Erupting Strong Foot'<SkillName> <Improvements>causará 5 de dano adicional<Improvements> e <SkillName>'Five-Tails Chakra Arms'<SkillName> <Improvements>causará 2 de dano adicional<Improvements>. Essa habilidade <Effects>pode ser empilhada<Effects>.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Five-Tails Chakra Arms",
+          "slot": 2,
+          "description": "Através dos ataques aflitivos de seu bijuu, Han causa <Damage>15 de dano aflitivo<Damage> a todos os inimigos.",
+          "energy": [
+            "Blood"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Kokuou's Onslaught",
+          "slot": 3,
+          "description": "Han libera um ataque esmagador através da forma bijuu do Kokuou, causando <Damage>35 de dano<Damage> a um inimigo e <Damage>15 de dano<Damage> a todos os outros inimigos. O alvo primário será <Effects>atordoado<Effects> por 1 turno. Por 5 turnos, os efeitos de aumento de dano dos novos usos de <SkillName>'Erupting Strong Foot'<SkillName> <Improvements>serão dobrados<Improvements> e essa habilidade <Effects>será substituída por<Effects> <SkillName>'Horn Breaking'<SkillName>.",
+          "energy": [
+            "Tai",
+            "Blood"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 5,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Chakra Skin Barrier",
+          "slot": 4,
+          "description": "Essa habilidade faz Han <Defense>invulnerável<Defense> por 1 turno.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Horn Breaking",
+          "slot": 5,
+          "description": "Utilizando a força bruta de Kokuou, Han causa <Damage>15 de dano aflitivo<Damage> a todos os inimigos. Por 1 turno, os efeitos de aumento de dano de um novo uso de <SkillName>'Erupting Strong Foot'<SkillName> <Improvements>serão triplicados.<Improvements>",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    },
+    {
+      "name": "Edo Tensei Utakata (S)",
+      "description": "Revivido através do Edo Tensei, Utakata retorna ao campo de batalha como um antigo jinchuuriki do Seis Caudas, Saiken. Combinando sua liberação única de Bolhas com as habilidades corrosivas de Saiken, Utakata enfrenta seus oponentes com facilidade.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 5,
+      "skills": [
+        {
+          "name": "Bubble Trap Formation",
+          "slot": 1,
+          "description": "Utakata sopra uma corrente de bolhas de chakra, cercando seus inimigos com armadilhas explosivas. Ele <Effects>aplica 3 bolhas<Effects> em cada inimigo. Sempre que um inimigo<Effects> usa uma<Effects> <Effects>nova<Effects> <Classes>habilidade ofensiva<Classes>, 1 bolha explode e aquele inimigo recebe <Damage>15 de dano perfurante<Damage>. Essa habilidade não se empilha, <Effects>se torna<Effects> <SkillName>'Forced Detonation'<SkillName> por 4 turnos depois de usada e acaba se Utakata morre.",
+          "energy": [
+            "Tai",
+            "Nin"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 5,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Corrosive Retaliation",
+          "slot": 2,
+          "description": "Usando as propriedades corrosivas do Saiken, Utakata causa <Damage>20 de dano aflitivo<Damage> a um inimigo. Se <SkillName>'Six-Tails: Acidic Haze'<SkillName> estiver ativa no alvo dessa habilidade, a duração dela será <Effects>extendida em 1 turno<Effects> nele. Pelo resto do jogo, Utakata <Effects>causará<Effects> <Damage>5 de dano aflitivo<Damage> <Effects>a qualquer inimigo que usar uma nova habilidade <Classes>não-mental<Classes> nele<Effects> (empilha).",
+          "energy": [
+            "Tai"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 1,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Six-Tails: Acidic Haze",
+          "slot": 3,
+          "description": "Liberando uma névoa rosa densa que cobre o campo de batalha, Utakata causa <Damage>10 de dano aflitivo<Damage> a todos os inimigos por 2 turnos. Também por 2 turnos, todos os inimigos <Effects>causarão 5 de dano não-aflitivo a menos<Effects>.",
+          "energy": [
+            "Nin",
+            "Random"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 3,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Rokubi's Insightful Dodge",
+          "slot": 4,
+          "description": "Essa habilidade faz Utakata <Defense>invulnerável<Defense> por 1 turno.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Forced Detonation",
+          "slot": 5,
+          "description": "Utakata <Damage>explode as bolhas explosivas<Damage> cercando um inimigo. Aquele inimigo <Effects>se tornará incapaz de reduzir dano ou de se tornar invulnerável<Effects> por 1 turno para cada bolha explodida por essa habilidade.",
+          "energy": [
+            "Nin"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    },
+    {
+      "name": "Edo Tensei Madara (S)",
+      "description": "Revivido durante a Quarta Grande Guerra Ninja, Madara retorna ao campo de batalha com um corpo imortal e um poder surpreendente. Possuindo o Rinnegan, o Susanoo, e a Liberação de Madara, Madara libera técnicas devastadoras cujos efeitos persistem na batalha.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 8,
+      "skills": [
+        {
+          "name": "Majestic Sea of Flames",
+          "slot": 1,
+          "description": "Madara preenche o campo de batalha com chamas, causando <Damage>10 de dano aflitivo<Damage> a todos os inimigos. Por 1 turno, qualquer inimigo que <Effects>usar uma nova habilidade<Effects> receberá <Damage>20 de dano aflitivo<Damage>. Depois de usada, essa habilidade é <Effects>re-aplicada<Effects> a cada 3 turnos e se torna <SkillName>'Draconic Flame Assault'<SkillName> permanentemente. Essa habilidade <Effects>acaba se Madara morre<Effects>.",
+          "energy": [
+            "Blood",
+            "Nin"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Rinnegan: Celestial Discharge",
+          "slot": 2,
+          "description": "Madara usa seu Rinnegan ambos ofensivamente e defensivamente, causando <Damage>25 de dano<Damage> a um inimigo e ganhando <Defense>40 pontos de defesa destrutível<Defense> por 1 turno. Depois de usada, essa habilidade é <Effects>re-aplicada<Effects> a cada 3 turnos e se torna <SkillName>'Gunbai Deflection'<SkillName> permanentemente. Essa habilidade <Effects>acaba se Madara morre<Effects>.",
+          "energy": [
+            "Nin",
+            "Gen"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Heaven's Calamity",
+          "slot": 3,
+          "description": "Madara invoca meteoros colossais dos céus, primeiro <Effects>removendo todas as <Classes>habilidades benéficas<Classes> de todos os inimigos<Effects> e então causando <Damage>20 de dano<Damage> a eles. Depois de usada, essa habilidade é <Effects>re-aplicada<Effects> a cada 3 turnos e se torna <SkillName>'Battlefield Rampage'<SkillName> permanentemente. Essa habilidade <Effects>acaba se Madara morre<Effects>.",
+          "energy": [
+            "Tai",
+            "Blood"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Nativity of a World of Trees",
+          "slot": 4,
+          "description": "Fazendo uma floresta gigante emergir do chão, Madara alveja todos. Por 1 turno, as habilidades dos inimigos <Effects>custarão 1 chakra aleatório adicional<Effects> e as habilidades dos aliados <Effects>custarão 1 chakra aleatório a menos<Effects> por 1 turno. Depois de usada, essa habilidade é <Effects>re-aplicada<Effects> a cada 3 turnos e se torna <SkillName>'Parasitic Blossom'<SkillName> permanentemente. Essa habilidade <Effects>acaba se Madara morre<Effects>.",
+          "energy": [
+            "Blood",
+            "Gen"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Draconic Flame Assault",
+          "slot": 5,
+          "description": "Madara libera uma barragem de projéteis em chamas, causando <Damage>20 de dano aflitivo<Damage> a um inimigo. Por 1 turno, as habilidades ofensivas daquele inimigo serão <Effects>cegadas<Effects>.",
+          "energy": [
+            "Nin"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": null,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Gunbai Deflection",
+          "slot": 6,
+          "description": "Madara usa seu infame leque para se defender, ganhando <Defense>50 pontos de defesa destrutível<Defense> por 2 turnos.",
+          "energy": [
+            "Gen"
+          ],
+          "classes": [
+            "Physical",
+            "Instant"
+          ],
+          "cooldown": 3,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Battlefield Rampage",
+          "slot": 7,
+          "description": "Madara se esquiva entre os inimigos, causando <Damage>15 de dano<Damage> a todos os inimigos e se <Defense>tornando invulnerável<Defense> por 1 turno.",
+          "energy": [
+            "Tai"
+          ],
+          "classes": [
+            "Physical",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 2,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Parasitic Blossom",
+          "slot": 8,
+          "description": "Madara manipula sua Liberação de Madeira para afetar o chakra de um inimigo. Ele alveja um inimigo, <Effects>removendo 1 chakra aleatório<Effects> e <Effects>roubando outro chakra aleatório<Effects> dele.",
+          "energy": [
+            "Blood"
+          ],
+          "classes": [
+            "Affliction",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 3,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    },
+    {
+      "name": "ET Susanoo Madara (S)",
+      "description": "Madara demonstra seu poder dominante do Susanoo, controlando suas técnicas destrutivas e criar múltiplas manifestações de sua vontade. Combinando pressão ofensiva com uma defesa incrivelmente poderosa, Madara transforma o campo de batalha em uma amostragem de seu poder que não se exaure.",
+      "isSpecial": false,
+      "isPrivateOnly": false,
+      "skill_count": 5,
+      "skills": [
+        {
+          "name": "Susanoo Blade Cleave",
+          "slot": 1,
+          "description": "Madara ataca um inimigo com uma força avassaladora, causando <Damage>35 de dano<Damage> a ele. Por 1 turno, se esse inimigo<Effects> for afetado por uma nova <Classes>habilidade benéfica<Classes> vinda de um membro do time dele<Effects>, ele será <Effects>atordoado<Effects> por 1 turno. Se essa habilidade matar seu alvo, Madara <Defense>ganhará 30 Pontos de Escudo<Defense>.",
+          "energy": [
+            "Nin",
+            "Random"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant",
+            "Melee"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Quickened Yasaka Magatama",
+          "slot": 2,
+          "description": "Manifestando uma série de projéteis condensados de chakra, Madara causa <Damage>25 de dano perfurante<Damage> a um inimigo e <Defense>ganha 10 Pontos de Escudo<Defense>. Se essa habilidade for usada novamente no turno seguinte, ela vai <Effects>conceder a Madara 20 Pontos de Escudo<Effects> ao invés de 10.",
+          "energy": [
+            "Blood"
+          ],
+          "classes": [
+            "Chakra",
+            "Instant",
+            "Ranged"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Susanoo Clone Legion",
+          "slot": 3,
+          "description": "Madara cria múltiplos clones capazes de manifestarem seu próprio Susanoo, e então alveja a si mesmo ou a um aliado, fazendo aquele personagem <Defense>ignorar todos os <Defense><Classes>efeitos ofensivos<Classes><Defense> até que 5 novas <Defense><Classes>habilidades ofensivas<Classes><Defense> sejam usadas nele<Defense>. Esse efeito <Effects>termina depois de 4 turnos se não tiver acabado ainda<Effects>. Se Madara possuir 15 de vida ou menos quando essa habilidade é usada, por 1 turno o dano de <SkillName>'Quickened Yasaka Magatama'<SkillName> <Improvements>será quintuplicado<Improvements>.",
+          "energy": [
+            "Blood",
+            "Nin"
+          ],
+          "classes": [
+            "Physical",
+            "Instant"
+          ],
+          "cooldown": 6,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Ethereal Aegis",
+          "slot": 4,
+          "description": "Essa habilidade faz Madara <Defense>invulnerável<Defense> por 1 turno. Madara <Defense>ganha 10 Pontos de Escudo<Defense>.",
+          "energy": [
+            "Random"
+          ],
+          "classes": [
+            "Physical",
+            "Instant"
+          ],
+          "cooldown": 4,
+          "review_status": "pending_manual_interpretation"
+        },
+        {
+          "name": "Passive: Everlasting Susanoo",
+          "slot": 5,
+          "description": "Madara sempre fortifica e reconstrói seu Susanoo. Madara começa a partida com <Defense>0 Pontos de Escudo<Defense>. Todo turno, Madara <Defense>ganhará defesa destrutível por 1 turno igual a sua quantidade atual de Pontos de Escudo<Defense>.",
+          "energy": [],
+          "classes": [
+            "Instant"
+          ],
+          "cooldown": 0,
+          "review_status": "pending_manual_interpretation"
+        }
+      ]
+    }
+  ]
+}
