@@ -48,6 +48,25 @@ Este documento registra as regras semânticas curadas do motor. Uma regra descre
 - Evidência: Tsukuyomi é classificada como Mental e causa dano; Tree Binding Death especifica a amplificação de dano Mental.
 - Limite: Kurenai precisa obter o counter bem-sucedido; Itachi precisa atingir exatamente o inimigo counterado dentro da janela de 2 turnos. A regra restringe o provedor à habilidade exata de Kurenai.
 
+### 5. Suporte de chakra — consumidores com custo adicional ou escalonado
+
+Foram adicionadas regras semânticas específicas para dez habilidades consumidoras, além da regra existente de Minato:
+
+- Akimichi Chouji — **Akimichi Pills**: +2 chakra aleatório por uso, limitado a três pílulas.
+- Cursed Seal Sasuke — **Cursed Seal**: no turno seguinte, Corrupt Chidori custa 1 chakra aleatório; Katon: Goukakyuu no Jutsu fica gratuito.
+- Uchiha Itachi — **Mangekyo Sharingan**: dobra os custos de Amaterasu e Tsukuyomi durante o aprimoramento.
+- Akatsuchi (S) — **High Speed Assault**: +1 chakra aleatório por três turnos após o uso.
+- Akatsuchi (S) — **Golem**: +1 chakra aleatório por três turnos após o uso.
+- Raikage (S) — **Lightning Release**: +1 chakra aleatório a cada ativação.
+- Utakata (S) — **Soap Bubble**: passa a custar 1 chakra aleatório após a primeira habilidade ofensiva do alvo, até seu próximo uso.
+- Hiruko (Sasori) (S) — **Poisonous Tail Stab**: +1 chakra aleatório por um turno após o uso.
+- White Zetsu (S) — **Clones Assault**: +1 chakra aleatório com 3, 6 ou 9 clones.
+- Edo Tensei Jinpachi (S) — **Silent Explosion**: +1 chakra aleatório se Explosive Tag Primer foi usada no turno anterior.
+
+**Provedores reconhecidos:** Obito Sharingan (redução condicional de custo de habilidades ofensivas), One's Own Life Reincarnation (1 chakra aleatório permanente após a morte de Chiyo), Final Command (1 chakra aleatório por turno durante 2 turnos, com Yahiko a 25 de vida ou menos e morte na ativação), Spore Technique (1 chakra aleatório quando a defesa destrutível do aliado é destruída) e Man Animal Tatics (redução de 1 chakra aleatório após habilidade ofensiva inimiga atingir Kiba ou o aliado escolhido).
+
+**Limites:** o suporte só é compatível quando o destinatário é o consumidor correto e a janela coincide. Chakra aleatório não é convertido em tipo fixo. O custo de Soap Bubble não deve ser atribuído a Bubble Prision: esta última aplica o gatilho, mas a habilidade que efetivamente recebe o custo é Soap Bubble. A lista de 50 cruzamentos candidatos corresponde a 10 consumidores × 5 provedores; não representa 50 sinergias confirmadas independentes.
+
 ## Famílias cobertas pelo motor
 
 1. Preparação e aproveitamento.
