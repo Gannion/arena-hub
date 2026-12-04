@@ -4,7 +4,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const API = "https://www.naruto-arena.site/api/selection-catalog";
-const normalize = (value) => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+const normalize = (value) => String(value || "").normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 (async () => {
   const response = await fetch(API, { headers: { accept: "application/json" } });
   if (!response.ok) throw new Error("Catálogo oficial respondeu HTTP " + response.status);
