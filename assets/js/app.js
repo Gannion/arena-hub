@@ -1406,15 +1406,12 @@ function renderCharacters() {
     const missionCount = missions.filter((item) => item.reward_character_variant_id === character.id).length;
     const isUnlocked = unlockedCharacterIds.has(character.id);
 
-    return '<article class="card character-card">' + imageMarkup(characterImage(character), character.variant_name || character.base_name, "character-portrait") +
+    return '<article class="card character-card" data-card-details="' + safeId + '" tabindex="0" aria-label="Abrir ficha de ' + escapeHtml(character.variant_name || character.base_name) + '">' +
+      '<button class="collection-icon ' + (isUnlocked ? 'is-unlocked' : '') + '" type="button" data-collection-toggle="' + safeId + '" aria-label="' + (isUnlocked ? 'Remover da coleção' : 'Adicionar à coleção') + '" title="' + (isUnlocked ? 'Na coleção' : 'Adicionar à coleção') + '">' + (isUnlocked ? '✓' : '+') + '</button>' +
+      imageMarkup(characterImage(character), character.variant_name || character.base_name, "character-portrait") +
       '<div class="card-topline"><span class="tag status-' + escapeHtml(character.status || "pending") + '">' + escapeHtml(label) + '</span>' +
-      '<span class="meta">' + abilityCount + ' habilidade(s)</span></div>' +
+      '<span class="meta">' + abilityCount + ' hab.</span></div>' +
       '<h3>' + escapeHtml(character.variant_name || character.base_name) + '</h3>' +
-      '<div class="meta">' + escapeHtml(character.base_name) +
-      (character.village ? " · " + escapeHtml(character.village) : "") + '</div>' +
-      '<div class="meta card-submeta">' + missionCount + ' missão(ões) vinculada(s)</div>' +
-      '<button class="text-button" type="button" data-details="' + safeId + '">Ver ficha completa <span aria-hidden="true">→</span></button>' +
-      '<button class="collection-inline ' + (isUnlocked ? 'is-unlocked' : '') + '" type="button" data-collection-toggle="' + safeId + '">' + (isUnlocked ? '✓ Na minha coleção' : '+ Adicionar à coleção') + '</button>' +
       '<div class="character-details hidden" id="details-' + safeId + '"></div>' +
       '</article>';
   }).join("") + '</div>';
@@ -1422,8 +1419,16 @@ function renderCharacters() {
   $("#results").querySelectorAll("[data-collection-toggle]").forEach((button) => {
     button.addEventListener("click", () => toggleCollectionCharacter(button.dataset.collectionToggle));
   });
-  $("#results").querySelectorAll("[data-details]").forEach((button) => {
-    button.addEventListener("click", () => toggleDetails(button.dataset.details));
+  $("#results").querySelectorAll("[data-card-details]").forEach((card) => {
+    card.addEventListener("click", (event) => {
+      if (event.target.closest("[data-collection-toggle]")) return;
+      toggleDetails(card.dataset.cardDetails);
+    });
+    card.addEventListener("keydown", (event) => {
+      if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
+      event.preventDefault();
+      toggleDetails(card.dataset.cardDetails);
+    });
   });
 }
 
