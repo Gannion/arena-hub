@@ -58,7 +58,7 @@
     if (record.relations.some((entry) => entry.signature === signature)) return;
     record.relations.push({ ...item, signature });
     if (item.reviewed) record.reviewed += 1;
-    if (/conflict|interference|suppression_conflict|trigger_conflict/i.test(item.relation || "")) record.conflicts += 1;
+    if (/conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) record.conflicts += 1;
   }
 
   function relationCategory(relation) {
@@ -70,7 +70,7 @@
     if (!record) return 0;
     return record.relations.reduce((sum, item) => {
       if (/conflict|interference|suppression_conflict|trigger_conflict/i.test(item.relation || "")) return sum;
-      const match = category ? relationCategory(item.relation) === category : true;
+      const match = category ? Boolean(strategyDefinitions.find((strategy) => strategy.id === category)?.relations.test(item.relation || "")) : true;
       return sum + (match ? (item.reviewed ? 5 : 1) : 0);
     }, 0);
   }
