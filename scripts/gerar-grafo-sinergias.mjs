@@ -178,7 +178,12 @@ for (const consumer of abilities) {
   const conditionalBonus = ce.filter((e) => typeIs(e, /conditional_damage_bonus|ability_damage_amplification/));
   const targetStatusNeed = ce.filter((e) => typeIs(e, /conditional_damage_bonus|conditional_effect/) &&
     /stun|atordo|mark|marcad/i.test([e.trigger, e.evidence, ...(e.limitations || [])].join(" ")));
-  const costNeed = ce.filter((e) => typeIs(e, /cost_increase|cost_escalation|conditional_cost_increase/) &&
+  const resourceSupportExcludedConsumerIds = new Set([
+    // Bubble Prision aplica o aumento de custo à habilidade irmã Soap Bubble; o custo pertence ao consumidor Soap Bubble.
+    "utakata-s--bubble-prision-5"
+  ]);
+  const costNeed = resourceSupportExcludedConsumerIds.has(consumer.id) ? [] : ce.filter((e) =>
+    typeIs(e, /cost_increase|cost_escalation|conditional_cost_increase/) &&
     /self|ability/i.test(norm(e.target)));
   const damageNeed = ce.filter((e) => {
     const type = norm(e.type);
