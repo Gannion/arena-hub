@@ -373,11 +373,20 @@ function renderCollection() {
   $("#collection-results").innerHTML = '<div class="cards">' + filtered.map((character) => {
     const unlocked = unlockedCharacterIds.has(character.id);
     const name = character.variant_name || character.base_name;
-    return '<article class="card collection-card">' + imageMarkup(characterImage(character), name, "character-portrait") + '<div class="card-topline"><span class="tag ' +
-      (unlocked ? "status-confirmed" : inProgressCharacterIds.has(character.id) ? "status-disputed" : "status-pending") + '">' + (unlocked ? "Obtido" : inProgressCharacterIds.has(character.id) ? "Em andamento" : "Não obtido") +
-      '</span><span class="meta">' + escapeHtml(character.base_name) + '</span></div><h3>' + escapeHtml(name) +
-      '</h3><button class="collection-toggle ' + (unlocked ? "is-unlocked" : "") + '" type="button" data-collection-toggle="' +
-      escapeHtml(character.id) + '">' + (unlocked ? "Remover dos obtidos" : "Marcar como obtido") + '</button>' + (!unlocked ? '<button class="collection-toggle progress-toggle" type="button" data-progress-toggle="' + escapeHtml(character.id) + '">' + (inProgressCharacterIds.has(character.id) ? "Remover andamento" : "Marcar em andamento") + '</button>' : "") + '</article>';
+    const inProgress = inProgressCharacterIds.has(character.id);
+    return '<article class="card collection-card">' +
+      '<div class="collection-card-actions"><button class="collection-icon-toggle ' + (unlocked ? "is-unlocked" : "") +
+      '" type="button" data-collection-toggle="' + escapeHtml(character.id) + '" aria-label="' +
+      (unlocked ? "Remover " + name + " dos obtidos" : "Marcar " + name + " como obtido") + '" title="' +
+      (unlocked ? "Obtido" : "Marcar como obtido") + '">' + (unlocked ? "✓" : "+") + '</button>' +
+      (!unlocked ? '<button class="collection-icon-toggle progress-icon-toggle ' + (inProgress ? "is-in-progress" : "") +
+      '" type="button" data-progress-toggle="' + escapeHtml(character.id) + '" aria-label="' +
+      (inProgress ? "Remover " + name + " de em andamento" : "Marcar " + name + " em andamento") + '" title="Em andamento">' +
+      (inProgress ? "…" : "◷") + '</button>' : '') + '</div>' +
+      imageMarkup(characterImage(character), name, "character-portrait") +
+      '<span class="tag ' + (unlocked ? "status-confirmed" : inProgress ? "status-disputed" : "status-pending") + '">' +
+      (unlocked ? "Obtido" : inProgress ? "Em andamento" : "Não obtido") + '</span>' +
+      '<h3>' + escapeHtml(name) + '</h3></article>';
   }).join("") + '</div>';
   $("#collection-results").querySelectorAll("[data-collection-toggle]").forEach((button) => {
     button.addEventListener("click", () => toggleCollectionCharacter(button.dataset.collectionToggle));
