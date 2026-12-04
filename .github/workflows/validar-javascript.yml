@@ -33,3 +33,5 @@ jobs:
         run: node scripts/testar-grafo-sinergias.mjs
       - name: Testar Montador de Equipes
         run: node scripts/testar-montador-equipes.mjs
+      - name: Testar Major Update 2.1.4 e fila de revisão
+        run: node scripts/testar-major-update-2.1.4.mjs
