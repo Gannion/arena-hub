@@ -206,6 +206,22 @@ assert.equal(resourceSupportCandidates.length, 50,
 assert.equal(resourceSupportCandidates.some((item) =>
   item.consumer_ability_id === "utakata-s--bubble-prision-5"), false,
   "Bubble Prision aplica o custo à habilidade irmã Soap Bubble; não pode aparecer como habilidade consumidora.");
+const expectedResourceConsumers = [
+  "akimichi-chouji--akimichi-pills-3",
+  "cursed-seal-sasuke--cursed-seal-3",
+  "uchiha-itachi--mangekyo-sharingan-1",
+  "akatsuchi-s--high-speed-assault-1",
+  "akatsuchi-s--golem-2",
+  "raikage-s--lightning-release-1",
+  "utakata-s--soap-bubble-1",
+  "hiruko-sasori-s--poisonous-tail-stab-1",
+  "white-zetsu-s--clones-assault-2",
+  "edo-tensei-jinpachi-s--silent-explosion-2"
+].sort();
+assert.deepEqual([...new Set(resourceSupportCandidates.map((item) => item.consumer_ability_id))].sort(),
+  expectedResourceConsumers,
+  "A matriz deve conter exatamente os dez consumidores de custo revisados, sem duplicar habilidade que apenas aplica o gatilho.");
+
 assert.ok(resourceSupportCandidates.some((item) =>
   item.consumer_ability_id === "utakata-s--soap-bubble-1"),
   "Soap Bubble deve permanecer como a habilidade que efetivamente recebe o custo adicional.");
