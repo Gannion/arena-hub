@@ -661,9 +661,15 @@ function generateTeamSuggestions() {
     const coverage = teamCoverage(team);
     const coveredRoles = coverage.filter((role) => role.count > 0).length;
     const multiRoleDepth = coverage.reduce((sum, role) => sum + Math.max(0, role.count - 1), 0);
-    const conflicts = [
-      [team[0], team[1]], [team[0], team[2]], [team[1], team[2]]
-    ].filter(([a, b]) => pairConflicts.has([a.character.id, b.character.id].sort().join("|"))).length;
+    const teamPairs = [];
+    for (let i = 0; i < team.length; i += 1) {
+      for (let j = i + 1; j < team.length; j += 1) {
+        teamPairs.push([team[i], team[j]]);
+      }
+    }
+    const conflicts = teamPairs.filter(([a, b]) =>
+      pairConflicts.has([a.character.id, b.character.id].sort().join("|"))
+    ).length;
     const kitSequences = team.reduce((sum, profile) =>
       sum + (profileStats.get(profile.character.id)?.kitSequences || 0), 0);
     return { reviewedSynergies: 0, graphConflicts: conflicts, candidateSynergies: 0,
