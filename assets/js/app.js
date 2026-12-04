@@ -888,8 +888,8 @@ function startSynergyDiscovery() {
       cursor += 1;
     }
     results.sort((a, b) => Number(Boolean(b.reviewed)) - Number(Boolean(a.reviewed)));
-    renderSynergyDiscoveryResults(results, anchorId);
     const percent = Math.round(cursor / total * 100);
+    if (cursor === total || cursor % (batchSize * 4) === 0) renderSynergyDiscoveryResults(results, anchorId);
     progress.textContent = "Analisando relações: " + percent + "% · " + results.length + " combinação(ões) encontradas";
     if (cursor < total) {
       window.setTimeout(processBatch, 0);
