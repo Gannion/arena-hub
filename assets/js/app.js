@@ -386,15 +386,15 @@ function renderCollection() {
     const name = character.variant_name || character.base_name;
     const inProgress = inProgressCharacterIds.has(character.id);
     return '<article class="card collection-card">' +
-      '<div class="collection-card-actions"><button class="collection-icon-toggle ' + (unlocked ? "is-unlocked" : "") +
-      '" type="button" data-collection-toggle="' + escapeHtml(character.id) + '" aria-label="' +
-      (unlocked ? "Remover " + name + " dos obtidos" : "Marcar " + name + " como obtido") + '" title="' +
-      (unlocked ? "Obtido" : "Marcar como obtido") + '">' + (unlocked ? "✓" : "+") + '</button>' +
+      '<div class="collection-card-actions">' +
       (!unlocked ? '<button class="collection-icon-toggle progress-icon-toggle ' + (inProgress ? "is-in-progress" : "") +
       '" type="button" data-progress-toggle="' + escapeHtml(character.id) + '" aria-label="' +
       (inProgress ? "Remover " + name + " de em andamento" : "Marcar " + name + " em andamento") + '" title="Em andamento">' +
       (inProgress ? "…" : "◷") + '</button>' : '') + '</div>' +
-      imageMarkup(characterImage(character), name, "character-portrait") +
+      '<button class="collection-portrait-toggle" type="button" data-collection-toggle="' + escapeHtml(character.id) +
+      '" aria-label="' + (unlocked ? "Remover " + name + " dos obtidos" : "Marcar " + name + " como obtido") +
+      '" title="' + (unlocked ? "Obtido — tocar para remover" : "Toque na imagem para marcar como obtido") + '">' +
+      imageMarkup(characterImage(character), name, "character-portrait") + '</button>' +
       '<span class="tag ' + (unlocked ? "status-confirmed" : inProgress ? "status-disputed" : "status-pending") + '">' +
       (unlocked ? "Obtido" : inProgress ? "Em andamento" : "Não obtido") + '</span>' +
       '<h3>' + escapeHtml(name) + '</h3></article>';
@@ -419,8 +419,8 @@ function renderCollection() {
   $("#collection-results").querySelectorAll("[data-progress-toggle]").forEach((button) => button.addEventListener("click", () => toggleInProgress(button.dataset.progressToggle)));
 }
 
-function exportCollection() {
-  const backup = {
+function buildCollectionBackup() {
+  return {
     app: "Arena Hub",
     format_version: 3,
     exported_at: new Date().toISOString(),
@@ -428,21 +428,30 @@ function exportCollection() {
     in_progress_character_ids: [...inProgressCharacterIds],
     saved_teams: savedTeams
   };
-  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "arena-hub-backup.json";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
 }
 
-async function importCollection(file) {
-  if (!file) return;
+function encodeCollectionCode() {
+  const json = JSON.stringify(buildCollectionBackup());
+  return "ARENA1-" + btoa(unescape(encodeURIComponent(json)));
+}
+
+async function exportCollection() {
+  const code = encodeCollectionCode();
   try {
-    const parsed = JSON.parse(await file.text());
+    if (!navigator.clipboard?.writeText) throw new Error("Área de transferência indisponível");
+    await navigator.clipboard.writeText(code);
+    window.alert("Código da coleção copiado! Guarde-o para restaurar sua coleção em outro navegador ou aparelho.");
+  } catch (error) {
+    window.prompt("Copie o código de backup da sua coleção:", code);
+  }
+}
+
+async function importCollection(source) {
+  if (!source) return;
+  try {
+    let raw = typeof source === "string" ? source.trim() : await source.text();
+    if (raw.startsWith("ARENA1-")) raw = decodeURIComponent(escape(atob(raw.slice(7))));
+    const parsed = JSON.parse(raw);
     const ids = Array.isArray(parsed) ? parsed : parsed?.unlocked_character_ids;
     if (!Array.isArray(ids) || ids.some((id) => typeof id !== "string")) {
       throw new Error("O arquivo não tem o formato de backup do Arena Hub.");
@@ -469,7 +478,8 @@ async function importCollection(file) {
   } catch (error) {
     window.alert("Não foi possível importar o backup: " + error.message);
   } finally {
-    $("#import-collection-file").value = "";
+    const fileInput = $("#import-collection-file");
+    if (fileInput) fileInput.value = "";
   }
 }
 
@@ -1613,8 +1623,11 @@ loadData();
 $("#collection-search").addEventListener("input", renderCollection);
 
 $("#export-collection").addEventListener("click", exportCollection);
-$("#import-collection-button").addEventListener("click", () => $("#import-collection-file").click());
-$("#import-collection-file").addEventListener("change", (event) => importCollection(event.target.files[0]));
+$("#import-collection-button").addEventListener("click", () => {
+  const code = window.prompt("Cole aqui o código de backup do Arena Hub:");
+  if (code) importCollection(code);
+});
+$("#import-collection-file")?.addEventListener("change", (event) => importCollection(event.target.files[0]));
 
 $("#team-form").addEventListener("submit", saveTeam);
 $("#generate-recommendations").addEventListener("click", generateTeamSuggestions);
