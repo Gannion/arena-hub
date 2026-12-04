@@ -587,8 +587,15 @@ for (const consumer of abilities) {
         if (provider.id === "shinobi-alliance-kiba-s--man-animal-tatics-3") {
           resourceSupportCaveats.push("Kiba e um aliado recebem redução de custo somente depois que uma nova habilidade ofensiva inimiga é usada em um deles; o personagem consumidor precisa ser Kiba ou o aliado escolhido.");
         }
+        const providerSuppliesChakra = typeIs(pe, /chakra_gain|resource_gain/);
+        const providerReducesAllyCost = typeIs(pe, /cost_reduction|cost_decrease/);
+        const resourceReason = providerSuppliesChakra
+          ? "A habilidade consumidora apresenta custo adicional de chakra; a provedora concede chakra aleatório a um aliado."
+          : providerReducesAllyCost
+            ? "A habilidade consumidora apresenta custo adicional de chakra; a provedora reduz condicionalmente o custo de habilidades do aliado."
+            : "A habilidade consumidora apresenta uma condição de custo de chakra compatível com o efeito de recurso revisado da provedora.";
         add(consumer, provider, "resource_support", { evidence: costNeed[0]?.evidence || consumer.description_raw }, pe,
-          "A consumidora tem custo crescente/penalidade de recurso e a provedora concede recurso ou reduz custo para aliado/equipe.",
+          resourceReason,
           resourceSupportCaveats);
       }
       if (selfCostNeed.length && isExplicitAlly(pe) && typeIs(pe, /healing|ally_heal|conditional_heal/)) {
