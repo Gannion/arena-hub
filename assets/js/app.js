@@ -1,6 +1,7 @@
 const $ = (selector) => document.querySelector(selector);
 
 let characters = [];
+let gameImages = { characters: {}, abilities: {} };
 let abilities = [];
 let missions = [];
 let sources = [];
@@ -34,7 +35,7 @@ async function loadData() {
   status.textContent = "Carregando base de dados…";
 
   try {
-    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4", "relacoes-sinergias-candidatas"];
+    const files = ["personagens", "habilidades", "missoes", "fontes", "sinergias", "analise-habilidades", "interpretacoes-habilidades", "updates/major-update-2.1.4", "relacoes-sinergias-candidatas", "imagens"];
     const responses = await Promise.all(files.map((name) => fetch("./data/" + name + ".json")));
     const failed = responses.find((response) => !response.ok);
     if (failed) throw new Error("Falha ao carregar um dos arquivos de dados.");
@@ -50,6 +51,7 @@ async function loadData() {
     balanceUpdate = datasets[7] || null;
     synergyGraphCandidates = Array.isArray(datasets[8]?.candidates) ? datasets[8].candidates : [];
     synergyGraphSummary = datasets[8]?.summary || null;
+    gameImages = datasets[9] || { characters: {}, abilities: {} };
     balanceOverridesByAbilityId = new Map();
     if (balanceUpdate) {
       ["boosts", "tweaks", "nerfs"].forEach((group) => (balanceUpdate[group] || []).forEach((item) => {
@@ -322,7 +324,7 @@ function renderCollection() {
   $("#collection-results").innerHTML = '<div class="cards">' + filtered.map((character) => {
     const unlocked = unlockedCharacterIds.has(character.id);
     const name = character.variant_name || character.base_name;
-    return '<article class="card collection-card"><div class="card-topline"><span class="tag ' +
+    return '<article class="card collection-card">' + imageMarkup(characterImage(character), name, "character-portrait") + '<div class="card-topline"><span class="tag ' +
       (unlocked ? "status-confirmed" : "status-pending") + '">' + (unlocked ? "Desbloqueado" : "Não desbloqueado") +
       '</span><span class="meta">' + escapeHtml(character.base_name) + '</span></div><h3>' + escapeHtml(name) +
       '</h3><button class="collection-toggle ' + (unlocked ? "is-unlocked" : "") + '" type="button" data-collection-toggle="' +
@@ -1259,6 +1261,27 @@ function saveTeam(event) {
   renderBuilder();
 }
 
+function imageKey(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+function characterImage(character) {
+  return gameImages.characters?.[imageKey(character.variant_name || character.base_name)] ||
+    gameImages.characters?.[imageKey(character.base_name)] || "";
+}
+
+function abilityImage(ability) {
+  const character = characters.find((item) => item.id === ability.character_variant_id);
+  if (!character) return "";
+  const key = imageKey(character.variant_name || character.base_name);
+  return gameImages.abilities?.[key + "|" + imageKey(ability.name)] ||
+    gameImages.abilities?.[imageKey(character.base_name) + "|" + imageKey(ability.name)] || "";
+}
+
+function imageMarkup(url, alt, className) {
+  return url ? '<img class="' + className + '" src="' + escapeHtml(url) + '" alt="' + escapeHtml(alt) + '" loading="lazy" referrerpolicy="no-referrer" onerror="this.hidden=true">' : "";
+}
+
 function renderAbility(ability) {
   const update = ability.balance_update;
   const updateDetails = update ? [
@@ -1282,7 +1305,7 @@ function renderAbility(ability) {
     ? '<div class="tactical-signals"><strong>Sinais táticos para revisão</strong><div class="signal-list">' + signals +
       '</div><p class="meta">Identificação automática por texto. São pistas de interpretação, não conclusões confirmadas.</p></div>'
     : "";
-  return '<article class="record-detail"><strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
+  return '<article class="record-detail ability-detail">' + imageMarkup(abilityImage(ability), ability.name || "Ícone da habilidade", "ability-icon") + '<strong>' + escapeHtml(ability.name || "Habilidade sem nome cadastrado") + '</strong>' +
     '<p>' + formatGameDescription(ability.description_raw || "Descrição ainda não cadastrada.") + '</p>' + updateMarkup + signalMarkup +
     '<p class="meta">Status: ' + escapeHtml(statusLabels[ability.status] || ability.status || "Pendente") +
     ' · Tipos: ' + escapeHtml((ability.effect_type || []).join(", ") || "Não classificados") + '</p>' +
@@ -1317,7 +1340,7 @@ function renderCharacters() {
     const missionCount = missions.filter((item) => item.reward_character_variant_id === character.id).length;
     const isUnlocked = unlockedCharacterIds.has(character.id);
 
-    return '<article class="card">' +
+    return '<article class="card character-card">' + imageMarkup(characterImage(character), character.variant_name || character.base_name, "character-portrait") +
       '<div class="card-topline"><span class="tag status-' + escapeHtml(character.status || "pending") + '">' + escapeHtml(label) + '</span>' +
       '<span class="meta">' + abilityCount + ' habilidade(s)</span></div>' +
       '<h3>' + escapeHtml(character.variant_name || character.base_name) + '</h3>' +
