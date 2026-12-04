@@ -18,6 +18,7 @@ let interpretationsByAbilityId = new Map();
 let activeMissionSection = "character";
 const COLLECTION_STORAGE_KEY = "arenaHub.collection.v1";
 let unlockedCharacterIds = new Set();
+let inProgressCharacterIds = new Set();
 let savedTeams = [];
 let activeAnalysisTeamId = null;
 let generatedSuggestions = [];
@@ -231,6 +232,7 @@ function loadCollection() {
     const saved = localStorage.getItem(COLLECTION_STORAGE_KEY);
     if (!saved) {
       unlockedCharacterIds = new Set();
+      inProgressCharacterIds = new Set();
       savedTeams = [];
       collectionStorageAvailable = true;
       return;
@@ -240,9 +242,11 @@ function loadCollection() {
     if (Array.isArray(parsed)) {
       // Migração automática da primeira versão, que armazenava apenas uma lista de IDs.
       unlockedCharacterIds = new Set(parsed.filter((id) => typeof id === "string" && validIds.has(id)));
+      inProgressCharacterIds = new Set();
       savedTeams = [];
     } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.unlocked_character_ids)) {
       unlockedCharacterIds = new Set(parsed.unlocked_character_ids.filter((id) => typeof id === "string" && validIds.has(id)));
+      inProgressCharacterIds = new Set((parsed.in_progress_character_ids || []).filter((id) => typeof id === "string" && validIds.has(id) && !unlockedCharacterIds.has(id)));
       const unlocked = unlockedCharacterIds;
       savedTeams = Array.isArray(parsed.saved_teams) ? parsed.saved_teams
         .filter((team) => team && typeof team.name === "string" && Array.isArray(team.character_ids) &&
@@ -256,6 +260,7 @@ function loadCollection() {
   } catch (error) {
     collectionStorageAvailable = false;
     unlockedCharacterIds = new Set();
+    inProgressCharacterIds = new Set();
     savedTeams = [];
     console.warn("Não foi possível ler a coleção salva.", error);
   }
@@ -264,8 +269,9 @@ function loadCollection() {
 function saveCollection() {
   try {
     localStorage.setItem(COLLECTION_STORAGE_KEY, JSON.stringify({
-      format_version: 2,
+      format_version: 3,
       unlocked_character_ids: [...unlockedCharacterIds],
+      in_progress_character_ids: [...inProgressCharacterIds],
       saved_teams: savedTeams
     }));
     collectionStorageAvailable = true;
@@ -284,9 +290,11 @@ function toggleCollectionCharacter(id) {
     const affectedTeams = savedTeams.filter((team) => team.character_ids.includes(id));
     if (affectedTeams.length && !window.confirm("Este personagem está em " + affectedTeams.length + " equipe(s) salva(s). Removê-lo da coleção também excluirá essas equipes. Continuar?")) return;
     unlockedCharacterIds.delete(id);
+    inProgressCharacterIds.delete(id);
     savedTeams = savedTeams.filter((team) => !team.character_ids.includes(id));
   } else {
     unlockedCharacterIds.add(id);
+    inProgressCharacterIds.delete(id);
   }
   const saved = saveCollection();
   generatedSuggestions = [];
@@ -300,13 +308,13 @@ function toggleCollectionCharacter(id) {
 function renderCollection() {
   if (!$("#collection-results")) return;
   const term = $("#collection-search").value.trim().toLocaleLowerCase("pt-BR");
-  const filter = $("#collection-filter").value;
+  const filters = [...document.querySelectorAll("[data-progress-filter]:checked")].map((input) => input.value);
   const filtered = characters.filter((character) => {
     const unlocked = unlockedCharacterIds.has(character.id);
     const searchable = [character.base_name, character.variant_name, character.village, character.variant_code]
       .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
     return searchable.includes(term) &&
-      (filter === "all" || (filter === "unlocked" && unlocked) || (filter === "locked" && !unlocked));
+      (!filters.length || (unlocked && filters.includes("obtained")) || (!unlocked && inProgressCharacterIds.has(character.id) && filters.includes("in-progress")) || (!unlocked && !inProgressCharacterIds.has(character.id) && filters.includes("not-obtained")));
   });
   $("#collection-count").textContent = unlockedCharacterIds.size + " desbloqueado(s)";
   $("#collection-total").textContent = "de " + characters.length + " personagens";
@@ -317,7 +325,7 @@ function renderCollection() {
   }
   if (!filtered.length) {
     $("#collection-results").innerHTML = '<div class="empty"><div class="empty-mark">▦</div><h3>' +
-      (filter === "unlocked" && !term ? "Sua coleção ainda está vazia" : "Nenhum personagem encontrado") +
+      (filters.length === 1 && filters[0] === "obtained" && !term ? "Sua coleção ainda está vazia" : "Nenhum personagem encontrado") +
       '</h3><p>Use o botão em cada personagem para marcar os desbloqueios.</p></div>';
     return;
   }
@@ -1312,14 +1320,37 @@ function renderAbility(ability) {
     '<p class="meta">Referências na aba própria do aplicativo.</p></article>';
 }
 
+
+function effectCategoryMatches(category, type) {
+  const value = String(type || "").toLowerCase();
+  const patterns = {
+    defense: /defen[cs]|damage_reduction|invulnerab|immunity|protection|destructible/,
+    counter: /counter/,
+    piercing: /piercing|bypass/,
+    damage: /damage|affliction|execute|instant_kill/,
+    healing: /healing|heal|health_restore|life_steal|regeneration|revival/,
+    control: /stun|paraly|restriction|lock|silence|disable/,
+    reflection: /reflect/,
+    disruption: /removal|cancel|termination|suppression|negat|cooldown|replacement|steal|drain/
+  };
+  return Boolean(patterns[category]?.test(value));
+}
+
 function renderCharacters() {
   const term = $("#search").value.trim().toLocaleLowerCase("pt-BR");
-  const status = $("#status-filter").value;
+  const filters = [...document.querySelectorAll("[data-progress-filter]:checked")].map((input) => input.value);
+  const selectedEffects = [...document.querySelectorAll("[data-effect-filter]:checked")].map((input) => input.value);
 
   const filtered = characters.filter((character) => {
     const searchable = [character.base_name, character.variant_name, character.village, character.variant_code]
       .filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
-    return searchable.includes(term) && (!status || character.status === status);
+    const obtained = unlockedCharacterIds.has(character.id);
+    const inProgress = inProgressCharacterIds.has(character.id);
+    const statusMatches = !filters.length || (obtained && filters.includes("obtained")) || (!obtained && inProgress && filters.includes("in-progress")) || (!obtained && !inProgress && filters.includes("not-obtained"));
+    const ownedAbilities = abilities.filter((ability) => ability.character_variant_id === character.id);
+    const effectTypes = ownedAbilities.flatMap((ability) => (interpretationsByAbilityId.get(ability.id)?.effects || []).map((effect) => effect.type || ""));
+    const effectMatches = !selectedEffects.length || selectedEffects.some((category) => effectTypes.some((type) => effectCategoryMatches(category, type)));
+    return searchable.includes(term) && statusMatches && effectMatches;
   });
 
   $("#result-count").textContent = filtered.length + " registro(s)";
@@ -1335,7 +1366,7 @@ function renderCharacters() {
 
   $("#results").innerHTML = '<div class="cards">' + filtered.map((character) => {
     const safeId = escapeHtml(character.id);
-    const label = statusLabels[character.status] || "Sem classificação";
+    const label = unlockedCharacterIds.has(character.id) ? "Obtido" : inProgressCharacterIds.has(character.id) ? "Em andamento" : "Não obtido";
     const abilityCount = abilities.filter((item) => item.character_variant_id === character.id).length;
     const missionCount = missions.filter((item) => item.reward_character_variant_id === character.id).length;
     const isUnlocked = unlockedCharacterIds.has(character.id);
@@ -1418,7 +1449,7 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
 
 $("#search").addEventListener("input", renderCharacters);
 $("#source-search").addEventListener("input", renderSources);
-$("#status-filter").addEventListener("change", renderCharacters);
+document.querySelectorAll("[data-progress-filter], [data-effect-filter]").forEach((input) => input.addEventListener("change", () => { renderCharacters(); renderCollection(); }));
 $("#mission-search").addEventListener("input", renderMissions);
 document.querySelectorAll("[data-mission-section]").forEach((button) => {
   button.addEventListener("click", () => {
@@ -1435,7 +1466,7 @@ document.querySelectorAll("[data-mission-section]").forEach((button) => {
 loadData();
 
 $("#collection-search").addEventListener("input", renderCollection);
-$("#collection-filter").addEventListener("change", renderCollection);
+
 $("#export-collection").addEventListener("click", exportCollection);
 $("#import-collection-button").addEventListener("click", () => $("#import-collection-file").click());
 $("#import-collection-file").addEventListener("change", (event) => importCollection(event.target.files[0]));
