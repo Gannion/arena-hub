@@ -232,3 +232,12 @@
   .filter-collapse { padding: 9px 11px; }
   #results .collection-icon { top: 5px; right: 5px; width: 24px; height: 24px; }
 }
+
+
+/* Fieldsets have display:flex, so explicitly hide them while details is closed. */
+.filter-collapse:not([open]) > fieldset {
+  display: none !important;
+}
+.filter-collapse[open] > fieldset {
+  display: flex;
+}
