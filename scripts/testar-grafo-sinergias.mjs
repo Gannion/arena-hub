@@ -936,4 +936,17 @@ assert.equal(protectionWindowCandidates.some((item) =>
   item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
   item.provider_ability_id === "aburame-shino--bug-wall-3"), false,
   "Defesa destrutível não deve ser presumida como mitigação de custo próprio Affliction.");
+
+const discoverySource = fs.readFileSync(new URL("../assets/js/synergy-discovery.js", import.meta.url), "utf8");
+assert.ok(discoverySource.includes("GRAPH_CONFLICT_RELATIONS.has(item.relation)"),
+  "O testador deve pontuar conflitos pela lista explícita de relações.");
+assert.ok(discoverySource.includes("Isso pode impedir ou alterar a resolução esperada"),
+  "Interferência temporal deve ser explicada como conflito potencial, não como sinergia positiva.");
+const controlStrategy = discoverySource.match(/\{ id: "control"[\s\S]*?relations: (\/[^/]+\/) \}/);
+assert.ok(controlStrategy, "Estratégia de controle precisa continuar declarada.");
+assert.ok(!/enemy_skill_interference|enemy_named_skill_termination_interference|enemy_skill_delay_timing_interaction|enemy_ability_replacement_timing_interaction/.test(controlStrategy[1]),
+  "Interferências que podem cancelar o gatilho não podem somar pontos positivos de controle.");
+assert.ok(!discoverySource.includes("if (!fullPool && rule.consumer_character_variant_id !== anchorId &&"),
+  "Busca focada também deve avaliar regras em que o ninja âncora é o provedor.");
+
 console.log("Grafo semântico validado:", graph.summary.candidate_relations, "candidatos; casos positivos/negativos e evidências aprovados.");
