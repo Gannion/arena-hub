@@ -810,7 +810,7 @@ function startSynergyDiscovery() {
     if (!unlockedIds.has(rule.consumer_character_variant_id)) return;
     if (anchorId && rule.consumer_character_variant_id !== anchorId) {
       // O ninja escolhido também pode ser o parceiro de uma habilidade consumidora.
-      if (!rule.provider_match.required_character_variant_id ||
+      if (rule.provider_match.required_character_variant_id &&
           rule.provider_match.required_character_variant_id !== anchorId) return;
     }
     const providers = available.filter((character) =>
@@ -847,8 +847,8 @@ function startSynergyDiscovery() {
             consumerId: consumer.id, providerId: provider.id,
             consumerName: consumer.variant_name || consumer.base_name,
             providerName: provider.variant_name || provider.base_name,
-            consumerAbilityName: item.consumer_ability_id,
-            providerAbilityName: item.provider_ability_id,
+            consumerAbilityName: abilitiesById.get(item.consumer_ability_id)?.name || item.consumer_ability_id,
+            providerAbilityName: abilitiesById.get(item.provider_ability_id)?.name || item.provider_ability_id,
             relation: item.relation, reason: item.reason,
             providerEvidence: item.provider_evidence,
             consumerEvidence: item.consumer_evidence,
@@ -1574,10 +1574,17 @@ function renderBuilder() {
     if (available.some((character) => character.id === previous)) select.value = previous;
     select.disabled = available.length < 3;
   });
+  const anchor = $("#synergy-anchor");
+  if (anchor) {
+    const previousAnchor = anchor.value;
+    anchor.innerHTML = '<option value="">Ainda não sei — analisar minha coleção</option>' + selectMarkup.replace('<option value="">Selecione um personagem</option>', '');
+    if (available.some((character) => character.id === previousAnchor)) anchor.value = previousAnchor;
+    anchor.disabled = available.length < 2;
+  }
   $("#team-name").disabled = available.length < 3;
   $("#save-team-button").disabled = available.length < 3;
   $("#builder-hint").textContent = available.length < 3
-    ? "Você precisa marcar pelo menos três personagens como desbloqueados na Minha coleção para montar uma equipe."
+    ? "Marque pelo menos três personagens como desbloqueados para montar e salvar uma equipe."
     : available.length + " personagem(ns) disponíveis na sua coleção.";
   $("#saved-team-count").textContent = savedTeams.length + (savedTeams.length === 1 ? " equipe salva" : " equipes salvas");
   if (!savedTeams.length) {
@@ -1914,4 +1921,5 @@ $("#import-collection-button").addEventListener("click", () => {
 $("#import-collection-file")?.addEventListener("change", (event) => importCollection(event.target.files[0]));
 
 $("#team-form").addEventListener("submit", saveTeam);
-$("#generate-recommendations").addEventListener("click", generateTeamSuggestions);
+$("#start-synergy-search")?.addEventListener("click", startSynergyDiscovery);
+$("#cancel-synergy-search")?.addEventListener("click", cancelSynergyDiscovery);
