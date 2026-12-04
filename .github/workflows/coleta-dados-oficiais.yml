@@ -25,7 +25,7 @@ on:
       - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
   schedule:
-    - cron: "17 8 * * 1"
+    - cron: "17 8 * * 5"
 
 concurrency:
   group: arena-hub-coleta-oficial
