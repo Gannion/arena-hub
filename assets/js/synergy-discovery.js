@@ -90,6 +90,49 @@
     return map.get(key);
   }
 
+  function teamUtilityRecords(ids) {
+    const selected = new Set(ids);
+    return {
+      removal: (removalUtilityProviders || []).filter((item) => selected.has(item.character_variant_id)),
+      disruption: (enemyDisruptionProviders || []).filter((item) => selected.has(item.character_variant_id))
+    };
+  }
+
+  function teamUtilityScore(ids) {
+    const utilities = teamUtilityRecords(ids);
+    const removalTypes = new Set(utilities.removal.map((item) => item.utility_type));
+    const disruptionTypes = new Set(utilities.disruption.map((item) => item.operation));
+    return Math.min(3, removalTypes.size) + Math.min(3, disruptionTypes.size);
+  }
+
+  function teamUtilityMarkup(ids) {
+    const utilities = teamUtilityRecords(ids);
+    const renderEntries = (items, kind) => items.map((item) => {
+      const ability = abilitiesById.get(item.ability_id);
+      const character = characters.find((entry) => entry.id === item.character_variant_id);
+      const name = nameOf(character);
+      const title = ability?.name || item.ability_name || item.ability_id;
+      const scope = kind === "removal"
+        ? (item.removal_scope || []).join(", ") + " · destinatário: " + (item.recipient_scope || "não especificado")
+        : (item.operation || "disrupção") + " · alvo: " + (item.target_scope || "não especificado");
+      const evidence = item.evidence || item.interpretation_notes || "";
+      const caveats = [...(item.limitations || []), ...(item.caveats || []), ...(item.source_limitations || [])];
+      const mixed = /all_characters_including_allies|all_characters/i.test(String(item.target_scope || ""));
+      return '<li><b>' + escapeHtml(name + " — " + title) + '</b><p class="meta">' +
+        escapeHtml(scope) + (mixed ? ' · <b>efeito global misto: também pode atingir aliados</b>' : '') +
+        '</p><p class="meta">' + escapeHtml(evidence) + '</p>' +
+        (caveats.length ? '<p class="meta">Limites: ' + escapeHtml(caveats.join("; ")) + '</p>' : '') +
+        '</li>';
+    }).join("");
+    if (!utilities.removal.length && !utilities.disruption.length) {
+      return '<section class="analysis-evidence"><strong>Utilidades táticas</strong><p class="meta">Nenhum utilitário de limpeza ou disrupção revisado foi identificado nos kits desta equipe. Isso não prova ausência de outras formas de resposta.</p></section>';
+    }
+    return '<section class="analysis-evidence"><strong>Utilidades táticas revisadas</strong>' +
+      (utilities.removal.length ? '<h5>Remoção de efeitos negativos (' + utilities.removal.length + ')</h5><ul>' + renderEntries(utilities.removal, "removal") + '</ul>' : '') +
+      (utilities.disruption.length ? '<h5>Disrupção contra inimigos (' + utilities.disruption.length + ')</h5><ul>' + renderEntries(utilities.disruption, "disruption") + '</ul>' : '') +
+      '<p class="meta">Esses utilitários são exibidos separadamente das sinergias entre pares. Remover uma habilidade, remover dano Affliction, impedir efeitos benéficos, atrasar, encerrar e alterar cooldown são operações diferentes.</p></section>';
+  }
+
   function addRelation(map, a, b, item) {
     if (!a || !b || a === b) return;
     const record = pairRecord(map, a, b);
@@ -149,7 +192,7 @@
           return { character, ids, score:
             teamCategoryScore(ids, pairMap, strategy.id) * 10 +
             links.reduce((sum, record) => sum + record.reviewed * 3 + record.relations.length, 0) +
-            roles * 2 + Math.min(internal, 4) - conflicts * 8 };
+            roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
         }).sort((x, y) => y.score - x.score);
         if (thirdOptions.length) {
           seeds.push({ ids: [a, b, thirdOptions[0].character.id], strategy, score: thirdOptions[0].score });
@@ -166,6 +209,7 @@
       const profile = profiles.get(character.id);
       return { character, roles: Object.keys(profile.roles).length,
         sequences: explicitInternalCombos(character.id).length,
+        utilities: teamUtilityScore([character.id]),
         skills: profile.skills.length };
     }).sort((a, b) => b.roles - a.roles || b.sequences - a.sequences || b.skills - a.skills);
     const first = anchorId ? available.find((item) => item.id === anchorId) : ranked[0]?.character;
@@ -182,7 +226,7 @@
           const roleB = Object.keys(profiles.get(b.character.id).roles);
           const diversityA = chosen.reduce((sum, item) => sum + roleA.filter((role) => !profiles.get(item.id).roles[role]).length, 0);
           const diversityB = chosen.reduce((sum, item) => sum + roleB.filter((role) => !profiles.get(item.id).roles[role]).length, 0);
-          return diversityB - diversityA || b.roles - a.roles;
+          return diversityB - diversityA || b.utilities - a.utilities || b.roles - a.roles;
         });
       for (const candidate of candidates) {
         if (chosen.length === 3) break;
@@ -280,6 +324,7 @@
         detail.hidden = false;
         const members = team.ids.map((id) => characters.find((character) => character.id === id));
         const links = teamPairRecords(team.ids, pairMap);
+        const utilityMarkup = teamUtilityMarkup(team.ids);
         const relationMarkup = links.length ? links.map((record) => {
           const names = record.ids.map((id) => nameOf(characters.find((character) => character.id === id)));
           const grouped = new Map();
@@ -321,7 +366,7 @@
           (team.fallback ? 'Esta composição foi montada por cobertura dos kits; não foi encontrada evidência suficiente para classificá-la como sinergia confirmada.' :
             'A estratégia foi selecionada pelas relações registradas entre os integrantes e pela cobertura de funções identificadas nos kits.') +
           '</p></section><h5>Relações encontradas entre os integrantes</h5>' + relationMarkup +
-          analysisMarkup + analysisError +
+          utilityMarkup + analysisMarkup + analysisError +
           '<button class="action-button primary-action" type="button" data-use-team>Usar esta equipe no Montador</button>';
         detail.querySelector("[data-close-team]")?.addEventListener("click", () => {
           expandedTeam = null;
