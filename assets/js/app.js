@@ -305,6 +305,15 @@ function toggleCollectionCharacter(id) {
   if (!saved) window.alert("O navegador não permitiu salvar a coleção. Verifique as permissões de armazenamento.");
 }
 
+function toggleInProgress(id) {
+  if (unlockedCharacterIds.has(id)) return;
+  if (inProgressCharacterIds.has(id)) inProgressCharacterIds.delete(id);
+  else inProgressCharacterIds.add(id);
+  saveCollection();
+  renderCollection();
+  renderCharacters();
+}
+
 function renderCollection() {
   if (!$("#collection-results")) return;
   const term = $("#collection-search").value.trim().toLocaleLowerCase("pt-BR");
@@ -333,22 +342,24 @@ function renderCollection() {
     const unlocked = unlockedCharacterIds.has(character.id);
     const name = character.variant_name || character.base_name;
     return '<article class="card collection-card">' + imageMarkup(characterImage(character), name, "character-portrait") + '<div class="card-topline"><span class="tag ' +
-      (unlocked ? "status-confirmed" : "status-pending") + '">' + (unlocked ? "Desbloqueado" : "Não desbloqueado") +
+      (unlocked ? "status-confirmed" : inProgressCharacterIds.has(character.id) ? "status-disputed" : "status-pending") + '">' + (unlocked ? "Obtido" : inProgressCharacterIds.has(character.id) ? "Em andamento" : "Não obtido") +
       '</span><span class="meta">' + escapeHtml(character.base_name) + '</span></div><h3>' + escapeHtml(name) +
       '</h3><button class="collection-toggle ' + (unlocked ? "is-unlocked" : "") + '" type="button" data-collection-toggle="' +
-      escapeHtml(character.id) + '">' + (unlocked ? "Remover da coleção" : "Adicionar à coleção") + '</button></article>';
+      escapeHtml(character.id) + '">' + (unlocked ? "Remover dos obtidos" : "Marcar como obtido") + '</button>' + (!unlocked ? '<button class="collection-toggle progress-toggle" type="button" data-progress-toggle="' + escapeHtml(character.id) + '">' + (inProgressCharacterIds.has(character.id) ? "Remover andamento" : "Marcar em andamento") + '</button>' : "") + '</article>';
   }).join("") + '</div>';
   $("#collection-results").querySelectorAll("[data-collection-toggle]").forEach((button) => {
     button.addEventListener("click", () => toggleCollectionCharacter(button.dataset.collectionToggle));
   });
+  $("#collection-results").querySelectorAll("[data-progress-toggle]").forEach((button) => button.addEventListener("click", () => toggleInProgress(button.dataset.progressToggle)));
 }
 
 function exportCollection() {
   const backup = {
     app: "Arena Hub",
-    format_version: 2,
+    format_version: 3,
     exported_at: new Date().toISOString(),
     unlocked_character_ids: [...unlockedCharacterIds],
+    in_progress_character_ids: [...inProgressCharacterIds],
     saved_teams: savedTeams
   };
   const blob = new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" });
