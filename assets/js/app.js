@@ -658,7 +658,8 @@ function effectAllyClauses(effect, ability) {
   return [effect?.evidence, ability?.description_raw].filter(Boolean)
     .join(" ")
     .toLocaleLowerCase("pt-BR")
-    .split(/[.;\n]+/)
+    .split(/[.;
+]+/)
     .filter((clause) => /aliad|equipe|\bally\b|\ballies\b|\bteam\b/i.test(clause));
 }
 
@@ -1130,7 +1131,7 @@ function renderTeamAnalysis(team) {
     from: combo.from.name,
     to: combo.to.name
   })));
-  const abilitySources = [...new Set(profiles.flatMap((profile) => profile.skills.flatMap((ability) => ability.sources || [])))];
+  
   return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div>' + candidateInteractions + pairAnalysis + trioSynthesis + '<div class="coverage-grid">' +
     coverage.map((role) => '<div class="coverage-item"><span>' + escapeHtml(role.label) + '</span><strong>' +
       role.count + '/3</strong><div class="coverage-track"><i style="width:' + (role.count / 3 * 100) + '%"></i></div></div>').join("") +
@@ -1341,26 +1342,31 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     const isEncyclopedia = button.dataset.tab === "encyclopedia";
     const isMissions = button.dataset.tab === "missions";
     const isCollection = button.dataset.tab === "collection";
-    const isBuilder = button.dataset.tab === "builder";\n    const isReferences = button.dataset.tab === "references";
+    const isBuilder = button.dataset.tab === "builder";
+    const isReferences = button.dataset.tab === "references";
     $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : isBuilder ? "Montador" : isReferences ? "Referências" : button.textContent.trim();
     $("#section-description").textContent = isEncyclopedia
       ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
       : isMissions ? "Escolha entre missões para desbloquear personagens ou recompensas cosméticas."
       : isCollection ? "Gerencie seus personagens desbloqueados e mantenha um backup da coleção."
-      : isBuilder ? "Monte e salve equipes usando apenas seus personagens desbloqueados."\n      : isReferences ? "Fontes oficiais e registros usados para montar a base de dados."
+      : isBuilder ? "Monte e salve equipes usando apenas seus personagens desbloqueados."
+      : isReferences ? "Fontes oficiais e registros usados para montar a base de dados."
       : "Este módulo será conectado à base de dados em uma próxima etapa.";
     $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
     $("#missions-panel").classList.toggle("hidden", !isMissions);
     $("#collection-panel").classList.toggle("hidden", !isCollection);
     $("#builder-panel").classList.toggle("hidden", !isBuilder);
-    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection || isBuilder);
+    $("#references-panel").classList.toggle("hidden", !isReferences);
+    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection || isBuilder || isReferences);
     if (isMissions) renderMissions();
     if (isCollection) renderCollection();
-    if (isBuilder) renderBuilder();\n    if (isReferences) renderSources();
+    if (isBuilder) renderBuilder();
+    if (isReferences) renderSources();
   });
 });
 
 $("#search").addEventListener("input", renderCharacters);
+$("#source-search").addEventListener("input", renderSources);
 $("#status-filter").addEventListener("change", renderCharacters);
 $("#mission-search").addEventListener("input", renderMissions);
 document.querySelectorAll("[data-mission-section]").forEach((button) => {
