@@ -241,3 +241,67 @@
 .filter-collapse[open] > fieldset {
   display: flex;
 }
+
+
+/* Consistência visual: todos os filtros recolhíveis usam o mesmo painel */
+#encyclopedia-panel .filters > details.filter-collapse {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--muted);
+}
+#encyclopedia-panel .filters > details.filter-collapse > summary {
+  display: list-item;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+  cursor: pointer;
+}
+#encyclopedia-panel .filters > details.filter-collapse[open] > fieldset {
+  display: flex;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+#encyclopedia-panel .filters > details.filter-collapse:not([open]) > fieldset {
+  display: none !important;
+}
+#results .character-card > .collection-icon {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  z-index: 3;
+  width: 29px;
+  height: 29px;
+  min-width: 29px;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface2);
+  color: var(--gold);
+  box-shadow: none;
+  font: 700 19px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+#results .character-card > .collection-icon.is-unlocked {
+  color: var(--green);
+  border-color: rgba(139,213,174,.65);
+}
+@media (max-width: 720px) {
+  #encyclopedia-panel .filters > details.filter-collapse { padding: 10px 12px; }
+  #results .character-card > .collection-icon {
+    top: 5px; right: 5px; width: 27px; height: 27px; min-width: 27px;
+  }
+}
