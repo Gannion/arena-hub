@@ -883,6 +883,17 @@ assert.ok(poisonMistPair?.caveats.some((item) => /3 turnos/i.test(item) && /1 tu
 const protectionWindowCandidates = graph.candidates.filter((item) => item.relation === "protection_window");
 assert.ok(protectionWindowCandidates.length < 300,
   "A família de custo próprio deve ser restringida a suporte de cura compatível, não a qualquer defesa/efeito protetor.");
+assert.equal(protectionWindowCandidates.length, 237,
+  "A matriz de cura deve preservar os 237 cruzamentos revisados como candidatos.");
+assert.equal(new Set(protectionWindowCandidates.map((item) => item.consumer_ability_id)).size, 15,
+  "A janela de proteção deve cobrir exatamente 15 habilidades com custo de vida próprio.");
+assert.equal(new Set(protectionWindowCandidates.map((item) => item.provider_ability_id)).size, 16,
+  "A janela de proteção deve cobrir os 16 provedores de cura/recuperação elegíveis.");
+assert.ok(protectionWindowCandidates.every((item) =>
+  /ally|aliad|self/i.test(String(item.provider_effect_target || "")) &&
+  item.caveats.some((caveat) => /mesmo personagem|mesmo aliado|destinatário/i.test(caveat))),
+  "Cura deve preservar escopo de destinatário e a exigência de atingir quem pagou o custo.");
+
 assert.equal(protectionWindowCandidates.some((item) =>
   item.consumer_ability_id === "momochi-zabuza--hidden-mist-technique-3" ||
   item.consumer_ability_id === "tayuya--summoning-doki-1"), false,
@@ -891,6 +902,20 @@ assert.ok(protectionWindowCandidates.some((item) =>
   item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
   item.provider_ability_id === "haruno-sakura--cure-2"),
   "Cura explícita de aliado pode compensar parcialmente o dano Affliction de Akimichi Pills.");
+const immunityCandidates = graph.candidates.filter((item) => item.relation === "immunity_support");
+assert.equal(immunityCandidates.length, 20,
+  "A imunidade específica a dano Affliction deve manter 20 cruzamentos candidatos.");
+assert.equal(new Set(immunityCandidates.map((item) => item.consumer_ability_id)).size, 10,
+  "A imunidade deve cobrir dez habilidades com risco Affliction próprio.");
+assert.deepEqual([...new Set(immunityCandidates.map((item) => item.provider_ability_id))].sort(), [
+  "dodai-s--rubber-wall-1",
+  "kankuro-s--sanshouo-shield-3"
+].sort(), "Somente provedores com imunidade explícita a dano Affliction entram nessa família.");
+assert.ok(immunityCandidates.every((item) =>
+  /affliction/i.test(item.provider_evidence) &&
+  item.caveats.some((caveat) => /dano Affliction exige imunidade explícita/i.test(caveat))),
+  "Imunidade genérica a efeitos nocivos não pode substituir imunidade explícita a dano Affliction.");
+
 assert.equal(protectionWindowCandidates.some((item) =>
   item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
   item.provider_ability_id === "aburame-shino--bug-wall-3"), false,
