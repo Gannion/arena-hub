@@ -947,7 +947,7 @@ function semanticSynergyMarkup(profiles) {
         (hit.effect.duration ? ' · Duração: ' + escapeHtml(hit.effect.duration) : '') +
         (hit.effect.trigger ? ' · Gatilho: ' + escapeHtml(hit.effect.trigger) : '') +
         (hit.effect.limitations?.length ? ' · Limitações: ' + escapeHtml(hit.effect.limitations.join("; ")) : '') +
-         + '</p></li>').join("") + '</ul>'
+        '</p></li>').join("") + '</ul>'
       : '<p class="meta">Nenhum efeito de outro personagem foi identificado como parceiro desta habilidade. A habilidade do próprio personagem pode oferecer suporte interno.</p>';
     let internalNote = "";
     if (rule.id === "minato-flying-thunder-god-resource-loop") {
