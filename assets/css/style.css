@@ -577,3 +577,18 @@ body.detail-modal-open { overflow: hidden; }
   .selected-ability-content .ability-icon { width: 44px; height: 44px; }
   .selected-ability-content .ability-detail > strong { font-size: 16px; }
 }
+
+
+/* Grade compacta da coleção: mesmos padrões visuais da enciclopédia */
+#collection-results .cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+#collection-results .collection-card{position:relative;min-width:0;padding:9px;border-radius:12px;overflow:hidden}
+#collection-results .collection-card .character-portrait{height:142px;margin:0 auto 8px;border-radius:9px}
+#collection-results .collection-card h3{margin:7px 0 0;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+#collection-results .collection-card .tag{font-size:9px;padding:3px 6px;max-width:100%;white-space:normal}
+.collection-card-actions{position:absolute;z-index:2;top:6px;right:6px;display:flex;gap:4px}
+.collection-icon-toggle{width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:rgba(13,10,20,.92);color:var(--gold);font-size:17px;font-weight:800;line-height:1;cursor:pointer}
+.collection-icon-toggle.is-unlocked{color:var(--green);border-color:#356b54}
+.collection-icon-toggle.is-in-progress{color:#f0aab4;border-color:#70404c}
+.collection-icon-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:1050px){#collection-results .cards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:720px){#collection-results .cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}#collection-results .collection-card{padding:6px;border-radius:9px}#collection-results .collection-card .character-portrait{height:clamp(76px,25vw,112px);margin-bottom:6px}#collection-results .collection-card h3{font-size:11px;margin:5px 0 2px}#collection-results .collection-card .tag{font-size:8px;padding:2px 5px}.collection-card-actions{top:4px;right:4px;gap:3px}.collection-icon-toggle{width:23px;height:23px;font-size:15px}}
