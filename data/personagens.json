@@ -2278,22 +2278,6 @@
       ]
     },
     {
-      "id": "roshi",
-      "base_name": "Roshi",
-      "variant_name": "Roshi",
-      "variant_code": null,
-      "village": null,
-      "status": "confirmed",
-      "evidence": "reported",
-      "sources": [
-        "user-confirmed-official-pool-2026-12-03"
-      ],
-      "last_verified_at": "2026-12-03T09:46:00-03:00",
-      "eras": [
-        "classic"
-      ]
-    },
-    {
       "id": "sai-s",
       "base_name": "Sai",
       "variant_name": "Sai (S)",
