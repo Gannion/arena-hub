@@ -77,7 +77,6 @@ const chojuroFixedTargetCounterProviders = new Set([
 ]);
 const counts = {
   damage_amplification: 0,
-  cooldown_support: 0,
   protection_window: 0,
   resource_support: 0,
   immunity_support: 0,
@@ -495,28 +494,6 @@ for (const consumer of abilities) {
         add(consumer, provider, "immunity_support", risk, pe,
           "A consumidora documenta risco específico e a provedora concede imunidade compatível ao aliado.",
           immunityCaveats);
-      }
-
-      const consumerCooldown = Number(consumer.cooldown);
-      const providerCooldownSupport = /cooldown_reduction|cooldown_reset|team_cooldown_reduction|cooldown_removal/i.test(norm(pe.type)) &&
-        isExplicitAlly(pe);
-      if (Number.isFinite(consumerCooldown) && consumerCooldown > 0 && providerCooldownSupport) {
-        const cooldownSupportCaveats = [
-          "Confirmar se a redução/reset alcança esta habilidade específica e se respeita limites de uso/cooldown.",
-          "Efeitos que aumentam cooldown inimigo não são suporte de cooldown para aliados."
-        ];
-        if (provider.id === "hatake-kakashi-s--team-tactics-3") {
-          cooldownSupportCaveats.push("Team Tactics reduz em 1 turno os cooldowns das habilidades de todos os aliados de Kakashi durante 3 turnos; confirmar que o personagem consumidor está na equipe aliada e que o cooldown está ativo em cada pulso.");
-        }
-        if (provider.id === "shinobi-alliance-shikamaru-s--ally-shadow-control-3") {
-          cooldownSupportCaveats.push("Ally Shadow Control seleciona um único aliado por 3 turnos e reduz em 1 turno os cooldowns das habilidades desse aliado; a invulnerabilidade que ocorre se Shikamaru agir é um efeito separado.");
-        }
-        if (provider.id === "sennin-kabuto-s--cursed-seal-life-giving-4") {
-          cooldownSupportCaveats.push("Cursed Seal Life-Giving reduz em 1 turno os cooldowns que estiverem ativos no aliado escolhido após igualar vida e curá-lo em 15; é uma aplicação pontual, não redução contínua.");
-        }
-        add(consumer, provider, "cooldown_support", { evidence: consumer.description_raw }, pe,
-          "A consumidora possui cooldown positivo e a provedora reduz/remove/resetta cooldowns de aliados.",
-          cooldownSupportCaveats);
       }
 
       const providerCooldownText = [pe.type, pe.evidence, pe.trigger, ...(pe.limitations || [])].join(" ");
