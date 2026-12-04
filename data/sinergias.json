@@ -326,26 +326,6 @@
       "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Soap Bubble passa a custar 1 chakra aleatório após o alvo usar sua primeira habilidade ofensiva, até o próximo uso de Soap Bubble. O suporte só é pertinente após esse gatilho e antes da próxima utilização."
     },
     {
-      "id": "resource-support-utakata-s--bubble-prision-5",
-      "title": "Sustentar bubble prision 5 com suporte de chakra",
-      "consumer_character_variant_id": "utakata-s",
-      "consumer_ability_id": "utakata-s--bubble-prision-5",
-      "consumer_condition": {
-        "kind": "resource_cost_condition",
-        "resource": "chakra",
-        "description": "Bubble Prision aplica o gatilho que aumenta o custo da habilidade irmã Soap Bubble; o consumidor de recurso é Soap Bubble, não Bubble Prision. A regra representa a sequência do kit, e não um custo adicional da habilidade atual.",
-        "evidence": "<SkillName>'Soap Bubble'<SkillName> passe a <Improvements>custar 1 random chakra<Improvements>"
-      },
-      "provider_match": {
-        "kind": "ally_chakra_supply_or_cost_reduction",
-        "description": "Outra habilidade da equipe concede chakra aleatório ao aliado escolhido, gera chakra para um aliado ou reduz condicionalmente o custo de habilidades do aliado. Validar destinatário, gatilho, duração e se o recurso chega antes da habilidade consumidora."
-      },
-      "relation": "resource_support",
-      "evidence_level": "semantic",
-      "confidence": "medium",
-      "notes": "Regra baseada em efeito/custo descrito literalmente e interpretação revisada. Não significa que todo provedor funciona em toda partida: Obito só reduz custos ofensivos após uma nova habilidade do aliado e encerra se morrer; Chiyo concede 1 chakra aleatório pelo resto do jogo apenas ao morrer e pode selecionar aliado morto; Yahiko precisa estar com 25 de vida ou menos, morre ao ativar e concede 1 chakra aleatório por turno por 2 turnos; Zetsu só concede chakra quando a defesa destrutível do aliado é destruída; Kiba e um aliado escolhido só recebem redução após uma nova habilidade ofensiva inimiga ser usada em um deles. Chakra aleatório só cobre custos compatíveis; não presume conversão para tipo fixo. Bubble Prision aplica o gatilho que aumenta o custo da habilidade irmã Soap Bubble; o consumidor de recurso é Soap Bubble, não Bubble Prision. A regra representa a sequência do kit, e não um custo adicional da habilidade atual."
-    },
-    {
       "id": "resource-support-hiruko-sasori-s--poisonous-tail-stab-1",
       "title": "Sustentar poisonous tail stab 1 com suporte de chakra",
       "consumer_character_variant_id": "hiruko-sasori-s",
