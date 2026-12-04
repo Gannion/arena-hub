@@ -352,7 +352,7 @@ function renderCollection() {
   $("#collection-total").textContent = "de " + characters.length + " personagens";
   $("#result-count").textContent = filtered.length + " registro(s)";
   const notice = $("#collection-panel .notice");
-  if (!collectionStorageAvailable) {
+  if (!collectionStorageAvailable && notice) {
     notice.innerHTML = '<strong>Armazenamento indisponível</strong> · Não foi possível acessar o armazenamento local. A coleção pode não persistir após fechar a página.';
   }
   if (!filtered.length) {
