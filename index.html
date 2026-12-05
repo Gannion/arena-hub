@@ -72,10 +72,11 @@
 <div><label class="form-label" for="sim-health">Vida inicial por ninja (cenário)</label><input class="field" id="sim-health" type="number" min="1" max="500" value="100"></div>
 <div><label class="form-label" for="sim-round-limit">Limite de rodadas</label><input class="field" id="sim-round-limit" type="number" min="1" max="50" value="20"></div>
 </div>
+<div class="filters simulator-settings"><div><label class="form-label" for="sim-opponent-mode">Adversário</label><select class="field" id="sim-opponent-mode"><option value="random">Aleatório · uma equipe nova por partida</option><option value="manual">Escolher equipe específica / meta</option></select></div></div>
 <div class="simulator-teams">
 <div><h3>Equipe A <span class="meta" id="sim-team-a-label">Sua equipe</span></h3>
 <div class="sim-team-selects"><select class="field" id="sim-a-1"></select><select class="field" id="sim-a-2"></select><select class="field" id="sim-a-3"></select></div></div>
-<div><h3>Equipe B <span class="meta">Adversários</span></h3>
+<div id="sim-opponent-team-wrap" hidden><h3>Equipe B <span class="meta">Adversários escolhidos</span></h3>
 <div class="sim-team-selects"><select class="field" id="sim-b-1"></select><select class="field" id="sim-b-2"></select><select class="field" id="sim-b-3"></select></div></div>
 </div>
 <div class="simulator-actions"><button class="action-button primary-action" id="sim-start" type="button">Iniciar partida</button><label class="sim-batch-count" id="sim-batch-wrap" hidden>Partidas por lote <input class="field" id="sim-batch-count" type="number" min="10" max="1000" value="100"></label><button class="action-button" id="sim-run-batch" type="button" hidden>Executar lote</button></div>
