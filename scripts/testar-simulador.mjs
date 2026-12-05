@@ -338,6 +338,40 @@ assert.equal(venomState.teams[1].members[0].hp,40,
 assert.equal(venomState.teams[1].members[1].stacks.reduce((sum,item)=>sum+item.count,0),2,
   "O terceiro uso acumula Venom Stack novamente nos outros inimigos.");
 
+const kimimaroAbilities=officialSasoriAbilities.filter((item)=>["edo-tensei-kimimaro-s--bone-rush-1","edo-tensei-kimimaro-s--skeleton-splinters-2"].includes(item.id));
+const kimimaroRecords=officialSasoriRecords.filter((item)=>kimimaroAbilities.some((ability)=>ability.id===item.ability_id));
+const kimimaroId=kimimaroAbilities[0].character_variant_id;
+const kimimaroInterpretations=new Map(kimimaroRecords.map((item)=>[item.ability_id,item]));
+const boneRush=kimimaroAbilities.find((item)=>item.id==="edo-tensei-kimimaro-s--bone-rush-1");
+const skeletonSplinters=kimimaroAbilities.find((item)=>item.id==="edo-tensei-kimimaro-s--skeleton-splinters-2");
+assert.equal(engine.abilitySupport(boneRush,kimimaroInterpretations.get(boneRush.id)).supported,true,
+  "Bone Rush deve ser elegível com ganho e bônus por limiar de stacks.");
+assert.equal(engine.abilitySupport(skeletonSplinters,kimimaroInterpretations.get(skeletonSplinters.id)).supported,true,
+  "Skeleton Splinters deve ser elegível com ganho, dano em área e bônus por limiar.");
+const kimimaroData={characters:[...characters,{id:kimimaroId,base_name:"Kimimaro",variant_name:"Kimimaro (S)",status:"confirmed"}],
+  abilities:kimimaroAbilities,interpretations:kimimaroInterpretations};
+const kimimaroState=engine.createMatch({teamA:[kimimaroId,"a2","a3"],teamB:["b1","b2","b3"],data:kimimaroData,maxHealth:100,maxRounds:10,seed:788});
+for(let use=1;use<=3;use+=1){
+  kimimaroState.teams[0].chakra.Tai=1;
+  engine.commitTurn(kimimaroState,0,[{characterId:kimimaroId,abilityId:boneRush.id,targetId:"b1"}]);
+  if(use===1)assert.equal(kimimaroState.teams[1].members[0].hp,75,"Primeiro Bone Rush causa 25, sem bônus.");
+  if(use===2)assert.equal(kimimaroState.teams[1].members[0].hp,50,"Segundo Bone Rush ainda não cruza o limiar de 3 stacks.");
+  if(use<3)engine.commitTurn(kimimaroState,1,[]);
+}
+assert.equal(kimimaroState.teams[0].members[0].stacks.find((item)=>item.name==="Bone Spikes").count,3,
+  "Três usos de Bone Rush acumulam três Bone Spikes.");
+assert.equal(kimimaroState.teams[1].members[0].hp,15,
+  "O terceiro Bone Rush causa 25 base + 10 ao atingir três stacks.");
+engine.commitTurn(kimimaroState,1,[]);
+kimimaroState.teams[0].chakra.Blood=1;
+engine.commitTurn(kimimaroState,0,[{characterId:kimimaroId,abilityId:skeletonSplinters.id,targetId:"b1"}]);
+assert.equal(kimimaroState.teams[1].members[0].hp,0,
+  "Skeleton Splinters deve causar 15 perfurante + 5 de bônus no alvo primário, derrotando-o.");
+assert.equal(kimimaroState.teams[1].members[1].hp,80,
+  "Skeleton Splinters deve atingir todos os inimigos com 15 + 5 de bônus por três stacks.");
+assert.equal(kimimaroState.teams[1].members[2].hp,80,
+  "O bônus por Bone Spikes deve ser aplicado a todos os inimigos atingidos.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
