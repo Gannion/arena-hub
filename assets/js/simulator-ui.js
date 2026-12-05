@@ -35,6 +35,7 @@
     };
     populateTeams();
     $("#sim-mode").addEventListener("change", updateMode);
+    $("#sim-opponent-mode").addEventListener("change", updateOpponentMode);
     $("#sim-start").addEventListener("click", startManual);
     $("#sim-run-batch").addEventListener("click", runBatch);
     $("#sim-confirm-turn").addEventListener("click", confirmTurn);
@@ -52,6 +53,7 @@
     });
     $("#sim-setup-hint").textContent = "O simulador só habilita habilidades cujos efeitos revisados podem ser reproduzidos pelo motor atual.";
     updateMode();
+    updateOpponentMode();
   }
 
   function populateTeams() {
@@ -69,6 +71,25 @@
       : "Marque seus ninjas em Minha coleção para montar a Equipe A. A simulação não altera sua coleção.";
   }
 
+  function randomOpponentTeam(exclude = []) {
+    const pool = characters.filter((item) => item.status === "confirmed" && !exclude.includes(item.id));
+    if (pool.length < 3) return [];
+    const shuffled = pool.slice();
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled.slice(0, 3).map((item) => item.id);
+  }
+
+  function updateOpponentMode() {
+    const random = $("#sim-opponent-mode").value === "random";
+    $("#sim-opponent-team-wrap").hidden = random;
+    $("#sim-setup-hint").textContent = random
+      ? "Adversário aleatório: uma equipe diferente será sorteada a cada partida do lote, usando o catálogo confirmado."
+      : "Adversário definido manualmente: escolha qualquer equipe do catálogo confirmado, inclusive uma composição meta.";
+  }
+
   function updateMode() {
     const automatic = $("#sim-mode").value === "auto";
     $("#sim-start").hidden = automatic;
@@ -81,11 +102,14 @@
   }
 
   function validateTeams() {
-    const a = teamIds("a"), b = teamIds("b");
-    if (a.length !== 3 || b.length !== 3) return { error: "Selecione os três ninjas de cada equipe." };
+    const a = teamIds("a");
+    const randomOpponent = $("#sim-opponent-mode").value === "random";
+    const b = randomOpponent ? randomOpponentTeam(a) : teamIds("b");
+    if (a.length !== 3 || b.length !== 3) return { error: "Selecione os três ninjas da sua equipe e, no modo manual, os três adversários." };
     if (new Set(a).size !== 3 || new Set(b).size !== 3) return { error: "Não repita o mesmo ninja dentro de uma equipe." };
     if (a.some((id) => !unlockedCharacterIds.has(id))) return { error: "A Equipe A deve conter somente personagens marcados como obtidos em Minha coleção." };
-    return { a, b };
+    if (randomOpponent) [1, 2, 3].forEach((slot) => { $("#sim-b-" + slot).value = b[slot - 1]; });
+    return { a, b, randomOpponent };
   }
 
   function supportedCounts(ids) {
@@ -104,7 +128,7 @@
     selectedTeams = validated;
     lastRecordedMatch = null;
     match = ArenaSimulatorEngine.createMatch({
-      teamA: validated.a, teamB: validated.b, data, maxHealth: selectedHealth(),
+      teamA: validated.a, teamB: validated.b, nameB: validated.randomOpponent ? "Adversários sorteados" : "Adversários escolhidos", data, maxHealth: selectedHealth(),
       maxRounds: selectedRounds(), seed: seedCounter++
     });
     $("#sim-summary").innerHTML = "";
@@ -284,24 +308,29 @@
     $("#sim-setup-hint").textContent = "Simulando 0/" + count + " partidas. Você pode navegar pela aplicação enquanto o lote avança.";
     try {
       const result = await ArenaSimulatorEngine.runBatchAsync({
-        teamA: validated.a, teamB: validated.b, data, maxHealth: selectedHealth(),
+        teamA: validated.a, teamB: validated.b, randomOpponent: validated.randomOpponent,
+        opponentPool: characters.filter((item) => item.status === "confirmed" && !validated.a.includes(item.id)).map((item) => item.id),
+        data, maxHealth: selectedHealth(),
         maxRounds: selectedRounds(), count, seed: seedCounter++
       }, (done, total) => {
         $("#sim-setup-hint").textContent = "Simulando " + done + "/" + total + " partidas…";
       });
       saveTeamEvidence({
-        kind: "simulation_batch", teamIds: validated.a.slice().sort(), opponentIds: validated.b.slice().sort(),
+        kind: "simulation_batch", teamIds: validated.a.slice().sort(),
+        opponentMode: validated.randomOpponent ? "random" : "manual",
+        opponentIds: validated.randomOpponent ? [] : validated.b.slice().sort(),
         count: result.count, wins: result.winsA, losses: result.winsB, draws: result.draws,
         winRate: result.winRateA, simulatedAt: new Date().toISOString(),
         metrics: { averageDamage: result.averageDamageA, averageDamageTaken: result.averageDamageTakenA,
           averageChakraSpent: result.averageChakraSpentA, averageKnockouts: result.averageKnockoutsA,
           averageSurvivors: result.averageSurvivorsA, averageRounds: result.averageRounds }
       });
-      const supportA = supportedCounts(validated.a), supportB = supportedCounts(validated.b);
+      const supportA = supportedCounts(validated.a), supportB = validated.randomOpponent
+        ? { supported: 0, total: 0 } : supportedCounts(validated.b);
       $("#sim-summary").innerHTML =
         '<div class="card simulator-result"><h3>Resultado de ' + result.count + ' partidas simuladas</h3>' +
         '<p class="meta">Habilidades cobertas pelo motor: Equipe A ' + supportA.supported + '/' + supportA.total +
-        ' · Equipe B ' + supportB.supported + '/' + supportB.total + '</p>' +
+        (validated.randomOpponent ? ' · Equipe B: composição variável por partida' : ' · Equipe B ' + supportB.supported + '/' + supportB.total) + '</p>' +
         '<div class="sim-result-grid"><div><strong>' + (result.winRateA * 100).toFixed(1) + '%</strong><small>Vitórias da Equipe A</small></div>' +
         '<div><strong>' + (result.winRateB * 100).toFixed(1) + '%</strong><small>Vitórias da Equipe B</small></div>' +
         '<div><strong>' + (result.drawRate * 100).toFixed(1) + '%</strong><small>Empates</small></div></div>' +
@@ -312,12 +341,15 @@
         result.averageKnockoutsA.toFixed(1) + '/' + result.averageKnockoutsB.toFixed(1) +
         ' · Chakra gasto médio A/B: ' + result.averageChakraSpentA.toFixed(1) + '/' + result.averageChakraSpentB.toFixed(1) +
         ' · Sobreviventes médios A/B: ' + result.averageSurvivorsA.toFixed(1) + '/' + result.averageSurvivorsB.toFixed(1) + '</p>' +
-        '<p class="meta">IA heurística: prioriza dano direto, cura e proteção simples. As taxas não representam win rate real e não devem ser usadas como prova competitiva.</p>' +
+        '<p class="meta">IA heurística: prioriza dano direto, cura e proteção simples. ' +
+        (validated.randomOpponent ? 'Cada partida recebeu uma equipe adversária sorteada do catálogo confirmado. ' : '') +
+        'As taxas não representam win rate real e não devem ser usadas como prova competitiva.</p>' +
         '<details><summary>Causas de nocaute observadas no lote</summary><ul>' +
         Object.entries(result.eliminationCauses).sort((a,b)=>b[1]-a[1]).slice(0,8)
           .map(([cause,count])=>'<li>'+escape(cause)+': '+count+'</li>').join("") +
         '</ul></details></div>' + renderSimulationComparison(validated.b);
-      $("#sim-setup-hint").textContent = "Lote concluído: " + result.count + " partidas processadas. Para comparar as três sugestões, repita o lote mantendo a Equipe B igual.";
+      $("#sim-setup-hint").textContent = "Lote concluído: " + result.count + " partidas processadas. " +
+        (validated.randomOpponent ? "Cada partida enfrentou uma equipe aleatória; repita o lote para uma nova amostra." : "Para comparar sugestões, repita o lote mantendo a Equipe B igual.");
     } catch (error) {
       $("#sim-setup-hint").textContent = "Falha ao executar o lote: " + (error?.message || "erro inesperado");
     } finally {
