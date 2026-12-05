@@ -461,7 +461,48 @@
       selected.forEach((targetUnit) => targetUnit.marks.push({ sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
+    if (type === "effect_application") {
+      const stackName = String(effect.affected_ability || "");
+      if (stackName !== "Venom Stack") return [];
+      const stackCount = (unit) => (unit.stacks || []).filter((item) => norm(item.name) === norm(stackName))
+        .reduce((sum, item) => sum + item.count, 0);
+      if (target === "all_other_enemies") {
+        const primary = enemy.members.find((unit) => unit.id === targetId);
+        const previous = primary?.stackHistory?.[ability.id] ?? 0;
+        if (norm(effect.trigger) === "alvo já possuir venom stack" && previous <= 0) return [];
+      }
+      const selected = targets.length ? targets : [];
+      selected.forEach((targetUnit) => {
+        if (target === "enemy") targetUnit.stackHistory[ability.id] = stackCount(targetUnit);
+        const existing = targetUnit.stacks.find((item) => norm(item.name) === norm(stackName) &&
+          item.sourceSide === side);
+        if (existing) existing.count += 1;
+        else targetUnit.stacks.push({ name: stackName, count: 1, sourceSide: side, sourceAbilityId: ability.id });
+      });
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: stackName + " aplicado" }));
+    }
+    if (type === "cost_increase") {
+      const turns = duration(effect.duration);
+      actor.costModifiers.push({ abilityId: ability.id, amount, resource: effect.resource,
+        untilOwnTurn: own.ownTurn + turns });
+      return [{ target: actor.name, effect: type, value: "+" + amount + " chakra aleatório por " + turns + " turno(s)" }];
+    }
     if (type === "conditional_damage_bonus") {
+      const stackMatch = norm(effect.trigger).match(/^alvo j[aá] possuir (.+)$/);
+      if (stackMatch) {
+        const stackName = stackMatch[1].trim();
+        const stackCount = (unit) => (unit.stacks || []).filter((item) => norm(item.name) === norm(stackName))
+          .reduce((sum, item) => sum + item.count, 0);
+        const selected = targets.length ? targets : [];
+        return selected.map((targetUnit) => {
+          const count = targetUnit.stackHistory?.[ability.id] ?? stackCount(targetUnit);
+          const bonus = amount * count;
+          const kind = effect.damage_type === "affliction" ? "affliction_damage" :
+            effect.damage_type === "piercing" ? "piercing_damage" : "damage";
+          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name) : 0;
+          return { target: targetUnit.name, effect: type, value: dealt, stacks: count };
+        });
+      }
       if (target === "enemy" && typeof effect.affected_ability === "string" && effect.affected_ability) {
         const alternate = actor.skills.find((item) => norm(item.ability.name) === norm(effect.affected_ability));
         if (!alternate) return [];
