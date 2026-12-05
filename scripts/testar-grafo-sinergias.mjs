@@ -162,8 +162,7 @@ for (const [providerId, expectedCount] of damageAmplificationByProvider) {
     item.relation === "damage_amplification" && item.provider_ability_id === providerId);
   assert.equal(pairs.length, expectedCount, "Contagem revisada de amplificação divergiu: " + providerId);
   for (const pair of pairs) {
-    const consumer = abilityById.get(pair.consumer_ability_id);
-    const classes = (consumer.effect_type || []).map((value) => String(value).toLowerCase());
+    const classes = pair.consumer_ability_classes || [];
     if (providerId === "tsuchi-kin--unnerving-bells-3") {
       assert.ok(classes.includes("melee"), "Unnerving Bells só pode cruzar habilidades Melee.");
     } else if (providerId === "hatake-kakashi--summoning-ninja-dogs-2") {
