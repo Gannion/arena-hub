@@ -52,3 +52,14 @@ O histórico de evidências é salvo no armazenamento local do navegador. Não �
 ## Validação desta atualização
 
 A validação automatizada está sendo executada no GitHub Actions para o commit mais recente. A cobertura elegível deve ser reportada somente após a conclusão do teste do motor com o catálogo real. O modo aleatório e a escolha manual também têm testes regressivos de sorteio sem repetição e reprodutibilidade por seed.
+
+
+## Continuação da auditoria — bônus condicionais por estado próprio
+
+- A cobertura validada do simulador subiu de **100 para 104 de 1.031 habilidades elegíveis**, após acrescentar o suporte explícito a bônus de dano vinculados a um estado ativo do próprio personagem.
+- O motor normaliza a duração do bônus a partir de um estado de duração explícita na mesma habilidade de preparação; o bônus só é aplicado enquanto esse estado estiver ativo.
+- O caso real de Naruto foi incluído na regressão: **Shadow Clones** prepara o bônus de **Uzumaki Naruto Combo**, que passa de 20 para 30 de dano enquanto o estado estiver ativo e volta ao dano base após expirar.
+- O caso real de Sasuke continua coberto: Sharingan marca um inimigo, habilita Chidori e prepara +15 para Lion Combo/Chidori no alvo marcado.
+- Foi corrigida uma regressão detectada nos testes: condições de bônus por alvo atordoado continuam sendo avaliadas pelo stun do alvo; não são confundidas com estados ativos do próprio ninja. Também foi evitada a contagem duplicada do bônus quando a preparação e o golpe descrevem a mesma melhoria.
+- A validação completa do GitHub Actions passou no commit `cc8ccdf`: sintaxe, interpretações, cobertura, regras de sinergia, grafo candidato, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
+- A cobertura permanece experimental e limitada: **104/1.031 (aprox. 10,1%)**. Os demais efeitos condicionais não foram liberados por aproximação. Bônus por stack, progressão por turnos acumulados, transformações/substituições, alvos múltiplos e condições compostas continuam exigindo modelagem própria.
