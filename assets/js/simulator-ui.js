@@ -231,5 +231,4 @@
   }
 
   window.addEventListener("arenaHub:data-ready", initialize);
-  if (document.readyState === "complete" || document.readyState === "interactive") initialize();
 })();
