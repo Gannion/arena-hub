@@ -21,7 +21,7 @@
 | Enciclopédia, missões e coleção | Implementadas | Busca, fichas, missões e persistência local com backup |
 | Montador de equipes | Implementado | Somente desbloqueados; pares alternativos, regras revisadas, candidatos e conflitos separados |
 | Interpretação semântica | Concluída na base canônica | 1.031/1.031 habilidades; 1.731 efeitos e 5 condições revisados |
-| Grafo de relações | Em auditoria | 14 regras curadas e 1.393 candidatos com evidência do consumidor e provedor |
+| Grafo de relações | Em auditoria | 14 regras curadas e 1.397 candidatos com evidência do consumidor e provedor |
 | Índices táticos | Em expansão | 13 provedores de limpeza e 28 de disrupção; exigem validação por alvo e timing |
 | Recomendador | Em validação competitiva | Busca ambos os papéis do ninja âncora e compara múltiplos pares; qualidade competitiva ainda depende de partidas reais |
 | Simulador | MVP experimental implementado | Manual jogador vs. IA e lotes IA vs. IA; 89/1.031 habilidades elegíveis |
