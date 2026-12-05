@@ -120,3 +120,14 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - O teste de regressão cobre a aplicação do dano atrasado, a troca de habilidade, o uso da alternativa e a restauração da habilidade original.
 - A validação completa passou no commit `e4593a6`. Cobertura atual: **112/1.031 (aprox. 10,9%)**.
 - Permanecem excluídos atrasos por múltiplos turnos, efeitos acumuláveis, múltiplos alvos aleatórios e efeitos encadeados como Dark Void, que dependem de término condicional de outro estado.
+
+
+## Ciclo de substituição e bônus de alvo — Guren (S)
+
+- Foi ampliado o suporte a substituições encadeadas: uma habilidade pode trocar para uma alternativa e a alternativa pode trocar de volta para a habilidade anterior. A substituição sem duração literal só é normalizada quando a interpretação declara explicitamente que ocorre **após o uso**; a habilidade alternativa precisa existir e estar validada no mesmo personagem.
+- O motor diferencia a habilidade inicial de uma alternativa liberada por uma substituição. Isso evita esconder a habilidade base em ciclos como **Crystal Dragon → Crystal Barrage → Crystal Dragon**.
+- Foi adicionado bônus de dano preparado para uma habilidade nomeada e para um alvo específico. A janela é medida pelos turnos próprios de quem prepara o bônus, e o bônus é consumido apenas quando a habilidade beneficiada atinge aquele alvo.
+- O caso oficial **Guren (S)** passou a ter teste completo: Crystal Dragon causa 35, prepara +10 apenas no alvo escolhido para Crystal Barrage, troca a habilidade; Crystal Barrage causa 25 em todos os inimigos, soma os 10 somente no alvo preparado e depois restaura Crystal Dragon.
+- O teste também confirmou a interpretação de stun de todas as habilidades do alvo e revelou/corrigiu um erro no seletor de alvos: habilidades de área agora atingem todos os alvos definidos, mesmo quando a interface envia um alvo selecionado.
+- A validação completa passou no commit `f627170`. Cobertura atual: **118/1.031 (aprox. 11,4%)**.
+- O ciclo acima é validado para este par de habilidades. Substituições com condições de uso, stacks, múltiplos caminhos e alternativas não suportadas continuam bloqueadas.
