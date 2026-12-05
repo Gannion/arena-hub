@@ -340,8 +340,9 @@
               conditionalBonus: !configured };
           });
       }
-      const activeStateName = norm(effect.trigger).replace(/\s+ativo$/i, "").trim();
-      if (activeStateName) {
+      const activeStateMatch = norm(effect.trigger).match(/^(.+)\s+ativo$/i);
+      if (activeStateMatch) {
+        const activeStateName = activeStateMatch[1].trim();
         return selected.filter(() => actor.abilityStates.some((status) =>
           norm(status.sourceAbilityName) === activeStateName && status.until >= state.round))
           .map((targetUnit) => ({ target: targetUnit.name, effect: type,
