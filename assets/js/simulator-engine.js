@@ -315,7 +315,8 @@
       const due = unit.delayedDamage.filter((effect) => effect.dueOwnTurn <= team.ownTurn);
       unit.delayedDamage = unit.delayedDamage.filter((effect) => effect.dueOwnTurn > team.ownTurn);
       due.forEach((effect) => {
-        const dealt = applyDamage(state, state.teams[effect.sourceSide], unit, effect.amount, effect.damageType, effect.abilityName);
+        const dealt = applyDamage(state, state.teams[effect.sourceSide], unit, effect.amount, effect.damageType, effect.abilityName,
+          state.teams[effect.sourceSide].members.find((source) => source.id === effect.sourceId));
         state.log.push({ type: "delayed", round: state.round, side: effect.sourceSide,
           text: unit.name + " recebeu " + dealt + " de dano atrasado de " + effect.abilityName + "." });
       });
@@ -431,7 +432,7 @@
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
       return selected.map((target) => {
-        const base = applyDamage(state, own, target, amount, type, ability.name);
+        const base = applyDamage(state, own, target, amount, type, ability.name, actor);
         const markBonuses = (target.markBonuses || []).filter((bonus) => bonus.until >= state.round &&
           bonus.abilityIds.includes(ability.id) && target.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
         const ownBonuses = actor.abilityStates.filter((bonus) => bonus.mode === "damage_bonus" &&
@@ -443,7 +444,7 @@
           ownBonuses.reduce((sum, bonus) => sum + bonus.amount, 0) +
           preparedBonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
         preparedBonuses.forEach((bonus) => { bonus.consumed = true; });
-        const bonusDamage = extra ? applyDamage(state, own, target, extra, type, ability.name) : 0;
+        const bonusDamage = extra ? applyDamage(state, own, target, extra, type, ability.name, actor) : 0;
         return { target: target.name, effect: type, value: base + bonusDamage, baseDamage: base, conditionalBonus: bonusDamage };
       });
     }
@@ -459,7 +460,7 @@
       selected.forEach((targetUnit) => targetUnit.delayedDamage.push({
         amount, damageType: effect.damage_type === "piercing" ? "piercing_damage" :
           effect.damage_type === "affliction" ? "affliction_damage" : "damage",
-        sourceSide: side, abilityName: ability.name, dueOwnTurn: targetTeam.ownTurn + 1
+        sourceSide: side, sourceId: actor.id, abilityName: ability.name, dueOwnTurn: targetTeam.ownTurn + 1
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "próximo turno" }));
     }
@@ -602,7 +603,7 @@
           const bonus = amount * count;
           const kind = effect.damage_type === "piercing" ? "piercing_damage" :
             effect.damage_type === "affliction" ? "affliction_damage" : "damage";
-          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name) : 0;
+          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name, actor) : 0;
           return { target: targetUnit.name, effect: type, value: dealt, stacks: count };
         });
       }
@@ -680,7 +681,7 @@
             const configured = targetUnit.markBonuses.some((bonus) => bonus.abilityIds.includes(ability.id) &&
               targetUnit.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
             return { target: targetUnit.name, effect: type,
-              value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name),
+              value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name, actor),
               conditionalBonus: !configured };
           });
       }
@@ -862,7 +863,8 @@
         continue;
       }
       if (effect.type === "reactive_damage") {
-        const dealt = applyDamage(state, state.teams[effect.sourceSide], actor, effect.amount, effect.damageType, effect.abilityName);
+        const dealt = applyDamage(state, state.teams[effect.sourceSide], actor, effect.amount, effect.damageType, effect.abilityName,
+          state.teams[effect.sourceSide].members.find((unit) => unit.id === effect.sourceId));
         effect.consumed = true;
         state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
           text: actor.name + " acionou " + effect.abilityName + " e recebeu " + dealt + " de dano reativo." });
@@ -887,7 +889,8 @@
         item.sourceId === effect.sourceId && item.sourceSide === effect.sourceSide &&
         item.abilityId === effect.abilityId && !item.consumed && item.until >= state.round);
       pairedDamage.forEach((item) => {
-        const dealt = applyDamage(state, state.teams[item.sourceSide], actor, item.amount, item.damageType, item.abilityName);
+        const dealt = applyDamage(state, state.teams[item.sourceSide], actor, item.amount, item.damageType, item.abilityName,
+          state.teams[item.sourceSide].members.find((unit) => unit.id === item.sourceId));
         item.consumed = true;
         state.log.push({ type: "reactive", round: state.round, side: item.sourceSide,
           text: actor.name + " recebeu " + dealt + " de dano reativo de " + item.abilityName + " após o counter." });
