@@ -85,6 +85,9 @@
     if (type === "mechanic_piercing") return target === "enemy" && /invulner/i.test(String(effect.evidence || ""));
     if (type === "stack_consumption") return target === "enemy" && effect.resource === "Web Stack";
     if (type === "destructible_defense_destruction") return target === "enemy";
+    if (type === "damage_reduction_debuff") return target === "all_enemies" &&
+      number(effect.amount) !== null && duration(effect.duration) !== null;
+    if (type === "counter_immunity") return target === "self_ability" && /counter/i.test(String(effect.evidence || ""));
     if (type === "cost_increase") return target === "self_ability" &&
       number(effect.amount) !== null && effect.amount > 0 &&
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null;
@@ -239,7 +242,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -386,11 +389,14 @@
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
 
-  function applyDamage(state, sourceTeam, target, amount, kind, abilityName) {
+  function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null) {
     if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
     if (target.damageReductionUntil < state.round) target.damageReduction = 0;
     let remaining = amount;
+    if (kind !== "affliction_damage" && sourceUnit?.damageDealtReductionUntil >= state.round) {
+      remaining = Math.max(0, remaining - (sourceUnit.damageDealtReduction || 0));
+    }
     if (kind !== "affliction_damage") {
       if (target.shield > 0) {
         const absorbed = Math.min(target.shield, remaining);
@@ -544,6 +550,16 @@
       selected.forEach((targetUnit) => { targetUnit.shield = 0; targetUnit.shieldUntil = 0; });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "defesa destrutível removida" }));
     }
+    if (type === "damage_reduction_debuff") {
+      const selected = targets.length ? targets : [];
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => {
+        targetUnit.damageDealtReduction = Math.max(targetUnit.damageDealtReduction || 0, amount);
+        targetUnit.damageDealtReductionUntil = Math.max(targetUnit.damageDealtReductionUntil || 0, until);
+      });
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " a menos de dano não-affliction" }));
+    }
+    if (type === "counter_immunity") return [{ target: actor.name, effect: type, value: "imune a counter" }];
     if (type === "stack_gain") {
       const stackName = String(effect.resource || "");
       const existing = actor.stacks.find((item) => norm(item.name) === norm(stackName) && item.sourceSide === side);
@@ -828,7 +844,7 @@
       ...(protectedTarget ? protectedTarget.reactiveEffects.filter((item) => item.mode === "protected_target") : [])
     ].filter((item) => !item.consumed && item.until >= state.round);
     const immunityEvidence = (interpretation?.effects || [])
-      .filter((item) => item.type === "counter_reflect_immunity")
+      .filter((item) => ["counter_reflect_immunity", "counter_immunity"].includes(item.type))
       .map((item) => norm(item.evidence || ""));
     const cannotBeCountered = immunityEvidence.some((value) => /counter/.test(value));
     const cannotBeReflected = immunityEvidence.some((value) => /reflet|reflect/.test(value));
