@@ -158,6 +158,10 @@ const supportedRealAbilities = realAbilities.filter((ability) =>
   engine.abilitySupport(ability,realInterpretations.get(ability.id)).supported);
 assert.ok(supportedRealAbilities.length > 0,
   "A base oficial precisa conter habilidades simples e totalmente cobertas para iniciar partidas simuladas.");
+const sasoriReflection = realAbilities.find((item)=>item.id==="edo-tensei-sasori-s--chakra-threads-puppet-trap-3");
+assert.ok(sasoriReflection,"Chakra Threads: Puppet Trap deve existir no catálogo oficial.");
+assert.equal(engine.abilitySupport(sasoriReflection,realInterpretations.get(sasoriReflection.id)).supported,true,
+  "A reflexão ofensiva de alvo único do Sasori deve ser simulável a partir da duração e do gatilho explicitados nas notas revisadas.");
 const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2");
 assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
 assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,false,
