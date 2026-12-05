@@ -134,6 +134,7 @@
         (unit.shield ? '<small>Escudo ' + unit.shield + '</small>' : '') +
         (unit.damageReduction ? '<small>Redução ' + unit.damageReduction + '</small>' : '') +
         (unit.stunned.some((effect) => effect.until >= match.round) ? '<small>Atordoado</small>' : '') +
+        (unit.reactiveEffects.some((effect) => !effect.consumed && effect.until >= match.round) ? '<small>Gatilho reativo ativo</small>' : '') +
         '</div>').join("") + '</div>'
     ).join("");
     if (match.finished) {
@@ -221,6 +222,7 @@
     $("#sim-log").innerHTML = match.log.slice(-35).map((entry) => {
       if (entry.type === "turn") return '<li><strong>' + escape(entry.text) + '</strong></li>';
       if (entry.type === "warning") return '<li class="sim-warning">' + escape(entry.text) + '</li>';
+      if (entry.type === "reactive") return '<li class="sim-reactive">' + escape(entry.text) + '</li>';
       const outcomes = (entry.outcomes || []).map((outcome) =>
         escape(outcome.target) + ": " + escape(outcome.effect) + " (" + escape(outcome.value) + ")").join("; ");
       return '<li>' + escape(entry.actor) + " usou " + escape(entry.ability) +
