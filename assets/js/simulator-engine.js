@@ -24,7 +24,7 @@
     const type = norm(effect.type);
     const target = targetKind(effect);
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
-      return number(effect.amount) !== null && /enemy|all_enemies|primary_enemy|all_other_enemies/.test(target);
+      return number(effect.amount) !== null && ["enemy", "all_enemies", "primary_enemy", "all_other_enemies"].includes(target);
     }
     if (type === "healing") {
       return number(effect.amount) !== null && /self|ally|team/.test(target);
@@ -49,8 +49,7 @@
     const effects = interpretation?.effects || [];
     if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
     const unsupported = effects.filter((effect) =>
-      effect.review_status !== "manually_reviewed" || !supportedEffect(effect) ||
-      (effect.trigger && !["damage", "piercing_damage", "affliction_damage", "healing"].includes(norm(effect.type)))
+      effect.review_status !== "manually_reviewed" || !supportedEffect(effect) || Boolean(effect.trigger)
     );
     if (unsupported.length) {
       return { supported: false, reason: "Inclui mecânica ainda não reproduzida: " + unsupported.map((item) => item.type).join(", ") + "." };
