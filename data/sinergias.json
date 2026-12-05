@@ -113,7 +113,7 @@
         "kind": "enemy_stun",
         "description": "Outra habilidade da equipe precisa atordoar habilidades do mesmo inimigo antes de Konan usar Sword of Paper."
       },
-      "relation": "setup_payoff",
+      "relation": "setup_payoff_stun",
       "evidence_level": "semantic",
       "confidence": "high",
       "notes": "A condição e o bônus estão explícitos na habilidade de Konan (S). A compatibilidade depende de o atordoamento ainda estar ativo no momento do ataque e de a habilidade provedora afetar o alvo escolhido."
@@ -156,7 +156,7 @@
         "kind": "enemy_stun",
         "description": "Uma habilidade de outro personagem pode atordoar o mesmo inimigo antes de Finishing Raikiri; conferir classes afetadas e duração."
       },
-      "relation": "setup_payoff",
+      "relation": "setup_payoff_stun",
       "evidence_level": "semantic",
       "confidence": "high",
       "notes": "A condição de bônus de dano está explícita na descrição oficial e foi revisada manualmente. A interação com outro personagem só existe se o atordoamento afetar as habilidades relevantes do mesmo inimigo e continuar ativo no momento do ataque. Lightning Beast Fang é uma rota alternativa interna ao kit de Kakashi (S), não um parceiro externo."
@@ -180,7 +180,7 @@
         "required_character_variant_id": "yuhi-kurenai",
         "required_ability_id": "yuhi-kurenai--demonic-illusion-tree-binding-death-3"
       },
-      "relation": "setup_payoff",
+      "relation": "damage_amplification",
       "evidence_level": "semantic",
       "confidence": "high",
       "notes": "Compatibilidade direta de classe: Tsukuyomi é Mental e causa dano; a habilidade de Kurenai duplica o dano recebido de habilidades Mental pelo inimigo counterado. A janela só existe após Kurenai counterar com sucesso uma habilidade Physical/Chakra usada nela ou em um aliado. Itachi precisa atingir exatamente esse inimigo dentro dos 2 turnos."
