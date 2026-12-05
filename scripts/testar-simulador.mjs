@@ -270,9 +270,9 @@ const gurenData={characters:[...characters,{id:gurenReplacementId,base_name:"Gur
 const gurenState=engine.createMatch({teamA:[gurenReplacementId,"a2","a3"],teamB:["b1","b2","b3"],data:gurenData,maxHealth:100,maxRounds:7,seed:786});
 gurenState.teams[0].chakra.Blood=1;
 gurenState.teams[0].chakra.Tai=1;
-engine.commitTurn(gurenState,0,[{characterId:gurenReplacementId,abilityId:crystalDragon.id,targetId:"b1"}]);
+const crystalDragonResult=engine.commitTurn(gurenState,0,[{characterId:gurenReplacementId,abilityId:crystalDragon.id,targetId:"b1"}]);
 assert.equal(gurenState.teams[1].members[0].hp,65,
-  "Crystal Dragon deve causar 35 de dano no alvo.");
+  "Crystal Dragon deve causar 35 de dano no alvo: " + JSON.stringify({result:crystalDragonResult,chakra:gurenState.teams[0].chakra,skills:gurenState.teams[0].members[0].skills.map((item)=>({id:item.ability.id,supported:item.support.supported,reason:item.support.reason}))}));
 engine.commitTurn(gurenState,1,[]);
 const gurenUnit=gurenState.teams[0].members[0];
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalDragon.id),false,
