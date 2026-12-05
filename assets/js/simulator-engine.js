@@ -485,7 +485,7 @@
     const cannotBeReflected = immunityEvidence.some((value) => /reflet|reflect/.test(value));
     for (const effect of effects) {
       if (!reactiveScopeMatches(effect, ability)) continue;
-      if (effect.type === "counter" && cannotBeCountered) continue;
+      if (/counter/.test(norm(effect.type)) && cannotBeCountered) continue;
       if (effect.type === "skill_reflection" && cannotBeReflected) continue;
       if (effect.type === "reactive_damage") {
         const dealt = applyDamage(state, state.teams[effect.sourceSide], actor, effect.amount, effect.damageType, effect.abilityName);
