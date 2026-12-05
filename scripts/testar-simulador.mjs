@@ -114,7 +114,7 @@ assert.ok(html.includes('data-tab="simulator"') && html.includes('id="simulator-
   "A aba do simulador precisa carregar o motor antes da interface.");
 assert.ok(app.includes('arenaHub:data-ready') && app.includes('!isSimulator'),
   "A interface deve ser inicializada após o carregamento da base e integrada à navegação.");
-assert.ok(ui.includes("Manual · Você vs IA") && ui.includes("Automático · IA vs IA") &&
+assert.ok(html.includes("Manual · Você vs IA") && html.includes("Automático · IA vs IA") &&
   ui.includes("runBatch") && ui.includes("confirmTurn"),
   "Os dois modos do simulador precisam estar ligados à interface.");
 
