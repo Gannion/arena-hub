@@ -179,7 +179,8 @@
           (!anchorId || record.ids.includes(anchorId)) &&
           relationStrength(record, strategy.id) > 0)
         .sort((a, b) => relationStrength(b, strategy.id) - relationStrength(a, strategy.id) ||
-          b.reviewed - a.reviewed);
+          b.reviewed - a.reviewed)
+        .slice(0, 12); // Mantém alternativas reais sem explodir o custo da busca completa.
       if (!candidatePairs.length) return;
       for (const seed of candidatePairs) {
         const [a, b] = seed.ids;
@@ -199,7 +200,6 @@
         }).sort((x, y) => y.score - x.score);
         if (thirdOptions.length) {
           seeds.push({ ids: [a, b, thirdOptions[0].character.id], strategy, score: thirdOptions[0].score });
-          break;
         }
       }
     });
