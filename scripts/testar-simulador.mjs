@@ -171,6 +171,25 @@ const unmarkedState=engine.createMatch({...teams,data:sasukeData,maxHealth:100,m
 engine.commitTurn(unmarkedState,0,[{characterId:"a1",abilityId:sasukeBonusAbility.id,targetId:"b1"}]);
 assert.equal(unmarkedState.teams[1].members[0].hp,70,"O bônus de Sharingan não pode ser aplicado a um alvo sem a marca correspondente.");
 
+const sasukeRealRecords = JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records;
+const sasukeRealAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
+const sasukeSharingan = sasukeRealAbilities.find((item)=>item.id==="uchiha-sasuke--sharingan-3");
+const sasukeLion = sasukeRealAbilities.find((item)=>item.id==="uchiha-sasuke--lion-combo-1");
+const sasukeSharinganRecord = sasukeRealRecords.find((item)=>item.ability_id===sasukeSharingan.id);
+const sasukeLionRecord = sasukeRealRecords.find((item)=>item.ability_id===sasukeLion.id);
+assert.equal(engine.abilitySupport(sasukeSharingan,sasukeSharinganRecord).supported,true,
+  "Sharingan deve ser elegível com marca e bônus condicionado a habilidades nomeadas.");
+assert.equal(engine.abilitySupport(sasukeLion,sasukeLionRecord).supported,true,
+  "Lion Combo deve ser elegível quando o alvo estiver marcado pelo Sharingan.");
+const sasukeRealData={characters:[...characters,{id:"uchiha-sasuke",base_name:"Sasuke",variant_name:"Sasuke",status:"confirmed"}],
+  abilities:[sasukeSharingan,sasukeLion],interpretations:new Map([[sasukeSharingan.id,sasukeSharinganRecord],[sasukeLion.id,sasukeLionRecord]])};
+const sasukeRealState=engine.createMatch({teamA:["uchiha-sasuke","a2","a3"],teamB:["b1","b2","b3"],data:sasukeRealData,maxHealth:100,maxRounds:5,seed:90});
+engine.commitTurn(sasukeRealState,0,[{characterId:"uchiha-sasuke",abilityId:sasukeSharingan.id,targetId:"b1"}]);
+engine.commitTurn(sasukeRealState,1,[]);
+engine.commitTurn(sasukeRealState,0,[{characterId:"uchiha-sasuke",abilityId:sasukeLion.id,targetId:"b1"}]);
+assert.equal(sasukeRealState.teams[1].members[0].hp,55,
+  "O dado oficial deve produzir 30 de dano base mais 15 do bônus contra a marca Sharingan.");
+
 const batch = engine.runBatch({...teams,data,count:10,maxHealth:100,maxRounds:5,seed:123});
 assert.equal(batch.count,10,"O modo automático precisa executar o lote solicitado.");
 assert.ok(batch.averageRounds > 0 && batch.averageRounds <= 5,"O lote deve reportar rodadas médias válidas.");
