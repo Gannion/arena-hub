@@ -602,7 +602,7 @@
     const record = unit.skills.find((item) => item.ability.id === action.abilityId);
     if (!record || !record.support.supported) return { ok: false, reason: "Habilidade fora do escopo do simulador." };
     const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
-    const replacementTargets = new Set(unit.skills.flatMap((item) => item.support.effects
+    const replacementTargets = new Set(unit.skills.flatMap((item) => (item.support.effects || [])
       .filter((effect) => effect.type === "ability_replacement")
       .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
       .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
