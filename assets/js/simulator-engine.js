@@ -46,7 +46,9 @@
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(type)) {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
       const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical"]);
-      return duration(effect.duration) !== null && Boolean(effect.trigger) &&
+      const trigger = norm(effect.trigger);
+      const scopeIsExplicit = scopes.length > 0 || /offensiv|physical|chakra|mental/.test(trigger);
+      return duration(effect.duration) !== null && Boolean(effect.trigger) && scopeIsExplicit &&
         (target === "enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
     if (type === "reactive_damage") return number(effect.amount) !== null &&
@@ -341,7 +343,7 @@
   function reactiveScopeMatches(effect, ability) {
     const classes = (ability.effect_type || []).map((value) => norm(value).replace(/[ -]+/g, "_"));
     const trigger = effect.trigger || "";
-    const offensive = classes.some((item) => ["physical", "chakra", "mental", "offensive"].includes(item)) &&
+    const offensive = classes.some((item) => ["physical", "chakra", "mental", "affliction", "offensive"].includes(item)) &&
       !classes.some((item) => ["passive", "delayed", "control"].includes(item));
     if (effect.scope.includes("offensive") || effect.scope.includes("new_offensive") || /offensiv/.test(trigger)) {
       if (!offensive) return false;
