@@ -61,6 +61,8 @@
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
     if (type === "counter_reflect_immunity") return target === "self_ability" &&
       /counter|reflet|reflect/i.test(String(effect.evidence || ""));
+    if (type === "effect_termination") return target === "self_ability" &&
+      /counter bem-sucedido|ap[oó]s counterar o primeiro atacante/i.test(String(effect.trigger || ""));
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -310,6 +312,15 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "effect_termination") {
+      const trigger = norm(effect.trigger);
+      if (/counter bem-sucedido|ap[oó]s counterar o primeiro atacante/.test(trigger)) {
+        actor.reactiveEffects.forEach((reactive) => {
+          if (reactive.abilityId === ability.id) reactive.terminateOnCounter = true;
+        });
+      }
+      return [];
+    }
     if (type === "mark") {
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
       const until = state.round + durationRemaining(effect, state.round) - 1;
@@ -416,7 +427,7 @@
       const selected = targets.length ? targets : [];
       const mode = target.includes("enemy") ? "marked_actor" : "protected_target";
       selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
-        type, mode, sourceId: actor.id, sourceSide: side, abilityName: ability.name,
+        type, mode, sourceId: actor.id, sourceSide: side, abilityId: ability.id, abilityName: ability.name,
         scope: (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_")),
         trigger: String(effect.trigger || "").toLowerCase(), amount: number(effect.amount) || 0,
         damageType: effect.damage_type === "piercing" ? "piercing_damage" : effect.damage_type === "affliction" ? "affliction_damage" : "damage",
@@ -509,6 +520,10 @@
         return { countered: true, reflected: true };
       }
       effect.consumed = true;
+      if (effect.terminateOnCounter) {
+        const source = state.teams[effect.sourceSide].members.find((unit) => unit.id === effect.sourceId);
+        if (source) source.reactiveEffects = source.reactiveEffects.filter((item) => item.abilityId !== effect.abilityId);
+      }
       state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
         text: actor.name + " teve " + ability.name + " counterada por " + effect.abilityName + "." });
       return { countered: true };
