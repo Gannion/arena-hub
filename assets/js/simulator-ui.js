@@ -347,7 +347,7 @@
         '<details><summary>Causas de nocaute observadas no lote</summary><ul>' +
         Object.entries(result.eliminationCauses).sort((a,b)=>b[1]-a[1]).slice(0,8)
           .map(([cause,count])=>'<li>'+escape(cause)+': '+count+'</li>').join("") +
-        '</ul></details></div>' + renderSimulationComparison(validated.b);
+        '</ul></details></div>' + (validated.randomOpponent ? "" : renderSimulationComparison(validated.b));
       $("#sim-setup-hint").textContent = "Lote concluído: " + result.count + " partidas processadas. " +
         (validated.randomOpponent ? "Cada partida enfrentou uma equipe aleatória; repita o lote para uma nova amostra." : "Para comparar sugestões, repita o lote mantendo a Equipe B igual.");
     } catch (error) {
