@@ -15,6 +15,7 @@
 <button data-tab="missions">⌖ Missões</button>
 <button data-tab="collection">▦ Minha coleção</button>
 <button data-tab="builder">⚔ Montador</button>
+<button data-tab="simulator">▣ Simulador</button>
 <button data-tab="references">⌑ Referências</button>
 </nav><main class="content">
 <div class="section-head"><div><h2 id="section-title">Enciclopédia</h2><p id="section-description">Consulte personagens e variantes cadastrados no jogo.</p></div><span class="count" id="result-count">Carregando…</span></div>
@@ -63,9 +64,37 @@
 </div>
 <div class="saved-teams-head"><h3>Minhas equipes salvas</h3><span id="saved-team-count" class="meta">0 equipes</span></div>
 <div id="saved-teams" aria-live="polite"></div>
-</section><section id="references-panel" class="hidden">
+</section><section id="simulator-panel" class="hidden">
+<div class="notice"><strong>Simulador experimental</strong> · Executa apenas habilidades cujos efeitos revisados estão cobertos pelo motor. Habilidades com mecânicas não implementadas ficam indisponíveis, sem inventar resultados.</div>
+<div class="card simulator-setup">
+<div class="filters simulator-settings">
+<div><label class="form-label" for="sim-mode">Modo</label><select class="field" id="sim-mode"><option value="manual">Manual · Você vs IA</option><option value="auto">Automático · IA vs IA</option></select></div>
+<div><label class="form-label" for="sim-health">Vida inicial por ninja</label><input class="field" id="sim-health" type="number" min="1" max="500" value="100"></div>
+<div><label class="form-label" for="sim-round-limit">Limite de rodadas</label><input class="field" id="sim-round-limit" type="number" min="1" max="50" value="20"></div>
+</div>
+<div class="simulator-teams">
+<div><h3>Equipe A <span class="meta" id="sim-team-a-label">Sua equipe</span></h3>
+<div class="sim-team-selects"><select class="field" id="sim-a-1"></select><select class="field" id="sim-a-2"></select><select class="field" id="sim-a-3"></select></div></div>
+<div><h3>Equipe B <span class="meta">Adversários</span></h3>
+<div class="sim-team-selects"><select class="field" id="sim-b-1"></select><select class="field" id="sim-b-2"></select><select class="field" id="sim-b-3"></select></div></div>
+</div>
+<div class="simulator-actions"><button class="action-button primary-action" id="sim-start" type="button">Iniciar partida</button><label class="sim-batch-count" id="sim-batch-wrap" hidden>Partidas por lote <input class="field" id="sim-batch-count" type="number" min="10" max="1000" value="100"></label><button class="action-button" id="sim-run-batch" type="button" hidden>Executar lote</button></div>
+<p class="meta" id="sim-setup-hint" role="status"></p>
+</div>
+<div id="sim-summary" aria-live="polite"></div>
+<div id="sim-match" class="hidden">
+<div class="card simulator-board">
+<div class="simulator-board-head"><strong id="sim-turn-label">Turno 1</strong><span id="sim-chakra-label" class="meta"></span></div>
+<div id="sim-team-board" class="simulator-team-board"></div>
+<div id="sim-action-editor"></div>
+<button class="action-button primary-action" id="sim-confirm-turn" type="button">Confirmar turno</button>
+</div>
+<div class="card simulator-log-card"><h3>Registro da partida</h3><ol id="sim-log" class="sim-log"></ol></div>
+</div>
+</section>
+<section id="references-panel" class="hidden">
 <div class="notice"><strong>Referências e fontes</strong> · Consulte aqui as fontes e registros que sustentam os dados do Arena Hub. Elas não ocupam mais espaço nas fichas dos personagens.</div>
 <div class="filters mission-search"><input class="field" id="source-search" type="search" placeholder="Buscar fonte, versão ou assunto…" aria-label="Buscar referências"><span class="count" id="source-count"></span></div>
 <div id="source-results" aria-live="polite"></div>
 </section><section id="coming-soon" class="empty hidden"><div class="empty-mark">✧</div><h3>Módulo em desenvolvimento</h3><p>Esta área será liberada quando sua estrutura e seus dados estiverem prontos.</p></section>
-</main></div><footer class="footer"><span>ARENA HUB · PROJETO INDEPENDENTE</span><span>Dados com fonte e histórico de verificação</span></footer></div><script src="./assets/js/app.js?v={{ site.github.build_revision }}" defer></script><script src="./assets/js/synergy-discovery.js?v={{ site.github.build_revision }}" defer></script></body></html>
+</main></div><footer class="footer"><span>ARENA HUB · PROJETO INDEPENDENTE</span><span>Dados com fonte e histórico de verificação</span></footer></div><script src="./assets/js/app.js?v={{ site.github.build_revision }}" defer></script><script src="./assets/js/synergy-discovery.js?v={{ site.github.build_revision }}" defer></script><script src="./assets/js/simulator-engine.js?v={{ site.github.build_revision }}" defer></script><script src="./assets/js/simulator-ui.js?v={{ site.github.build_revision }}" defer></script></body></html>
