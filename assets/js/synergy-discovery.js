@@ -305,11 +305,21 @@
     const records = teamEvidenceFor(ids);
     const simulated = records.filter((item) => item.kind === "simulation" || item.kind === "simulation_batch");
     const real = records.filter((item) => item.kind === "real_match" && item.evidenceReference);
+    const simulationDetails = simulated.slice(0, 3).map((item) => {
+      const summary = item.kind === "simulation_batch"
+        ? item.count + " partidas · " + Number(item.winRate * 100).toFixed(1) + "% de vitórias simuladas · dano médio " + Number(item.metrics?.averageDamage || 0).toFixed(1)
+        : "Partida manual · " + (item.outcome === "win" ? "vitória" : item.outcome === "loss" ? "derrota" : "empate") + " · " + item.rounds + " rodadas";
+      return '<li class="meta">' + escapeHtml(new Date(item.simulatedAt).toLocaleString("pt-BR") + " · " + summary) + '</li>';
+    }).join("");
+    const realDetails = real.slice(0, 3).map((item) =>
+      '<li class="meta">' + escapeHtml(item.date + " · " + (item.outcome === "win" ? "vitória" : item.outcome === "loss" ? "derrota" : "empate") +
+        (item.opponent ? " · adversários: " + item.opponent : "") + " · " + item.notes + " · referência: " + item.evidenceReference) + '</li>'
+    ).join("");
     return '<section class="analysis-evidence" data-evidence-status><strong>Estado das evidências desta composição</strong>' +
       '<p class="meta">Candidata · recomendação gerada por relações textuais e semânticas; ainda não prova eficácia.</p>' +
-      (simulated.length ? '<p class="meta">Simulada · ' + simulated.length + ' registro(s) de simulação local. Resultados não equivalem a partidas reais.</p>' :
+      (simulated.length ? '<p class="meta">Simulada · ' + simulated.length + ' registro(s) de simulação local. Resultados não equivalem a partidas reais.</p><ul>' + simulationDetails + '</ul>' :
         '<p class="meta">Simulada · ainda sem registro de execução para este trio.</p>') +
-      (real.length ? '<p class="meta">Partida real documentada · ' + real.length + ' registro(s) informado(s) pelo jogador. Referências fornecidas não são verificadas automaticamente.</p>' :
+      (real.length ? '<p class="meta">Partida real documentada · ' + real.length + ' registro(s) informado(s) pelo jogador. Referências fornecidas não são verificadas automaticamente.</p><ul>' + realDetails + '</ul>' :
         '<p class="meta">Partida real documentada · ainda sem registro de partida com evidência.</p>') +
       '</section>';
   }
