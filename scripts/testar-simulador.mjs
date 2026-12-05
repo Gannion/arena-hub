@@ -300,7 +300,8 @@ const venomAbility=officialSasoriAbilities.find((item)=>item.id==="hiruko-sasori
 const venomRecord=officialSasoriRecords.find((item)=>item.ability_id===venomAbility.id);
 const hirukoId=venomAbility.character_variant_id;
 assert.equal(engine.abilitySupport(venomAbility,venomRecord).supported,true,
-  "Poisonous Tail Stab deve ser elegível com stacks, bônus por stack e custo temporário.");
+  "Poisonous Tail Stab deve ser elegível com stacks, bônus por stack e custo temporário: " +
+  JSON.stringify(engine.abilitySupport(venomAbility,venomRecord)));
 const venomData={characters:[...characters,{id:hirukoId,base_name:"Hiruko Sasori",variant_name:"Hiruko Sasori (S)",status:"confirmed"}],
   abilities:[venomAbility],interpretations:new Map([[venomAbility.id,venomRecord]])};
 const venomState=engine.createMatch({teamA:[hirukoId,"a2","a3"],teamB:["b1","b2","b3"],data:venomData,maxHealth:100,maxRounds:8,seed:787});
