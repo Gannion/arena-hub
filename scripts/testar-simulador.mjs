@@ -192,9 +192,9 @@ const sasukeRealState=engine.createMatch({teamA:["uchiha-sasuke","a2","a3"],team
 assert.equal(engine.availableSkills(sasukeRealState,0,sasukeRealState.teams[0].members[0]).some((item)=>item.ability.id===sasukeChidori.id),false,
   "Chidori deve permanecer bloqueado antes da ativação de Sharingan.");
 engine.commitTurn(sasukeRealState,0,[{characterId:"uchiha-sasuke",abilityId:sasukeSharingan.id,targetId:"b1"}]);
+engine.commitTurn(sasukeRealState,1,[]);
 assert.equal(engine.availableSkills(sasukeRealState,0,sasukeRealState.teams[0].members[0]).some((item)=>item.ability.id===sasukeChidori.id),true,
   "Sharingan deve habilitar Chidori durante a janela de quatro turnos.");
-engine.commitTurn(sasukeRealState,1,[]);
 engine.commitTurn(sasukeRealState,0,[{characterId:"uchiha-sasuke",abilityId:sasukeLion.id,targetId:"b1"}]);
 assert.equal(sasukeRealState.teams[1].members[0].hp,55,
   "O dado oficial deve produzir 30 de dano base mais 15 do bônus contra a marca Sharingan.");
