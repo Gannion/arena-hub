@@ -138,6 +138,26 @@ engine.commitTurn(oneShotState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:
 assert.equal(oneShotState.teams[0].members[0].hp,85,
   "O segundo ataque não deve ser counterado pelo efeito já encerrado.");
 
+const officialAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
+const officialInterpretations = JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records;
+const crystalClone = officialAbilities.find((item)=>item.id==="guren-s--crystal-clone-3");
+const crystalCloneRecord = officialInterpretations.find((item)=>item.ability_id===crystalClone.id);
+const gurenId = crystalClone.character_variant_id;
+assert.equal(engine.abilitySupport(crystalClone,crystalCloneRecord).supported,true,
+  "Crystal Clone oficial deve ser elegível com counter, dano reativo e encerramento explícitos.");
+const crystalCloneData={characters:[...characters,{id:gurenId,base_name:"Guren",variant_name:"Guren",status:"confirmed"}],
+  abilities:[crystalClone,{...abilities.find((item)=>item.id==="b1-hit"),character_variant_id:"b1"}],
+  interpretations:new Map([[crystalClone.id,crystalCloneRecord],["b1-hit",interpretations.get("b1-hit")]])};
+const crystalCloneState=engine.createMatch({teamA:[gurenId,"a2","a3"],teamB:["b1","b2","b3"],data:crystalCloneData,maxHealth:100,maxRounds:6,seed:782});
+engine.commitTurn(crystalCloneState,0,[{characterId:gurenId,abilityId:crystalClone.id,targetId:"b1"}]);
+engine.commitTurn(crystalCloneState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:gurenId}]);
+assert.equal(crystalCloneState.teams[1].members[0].hp,80,
+  "Crystal Clone deve causar 20 de dano perfurante ao atacante counterado.");
+assert.equal(crystalCloneState.teams[0].members[0].reactiveEffects.length,0,
+  "Crystal Clone deve terminar após o counter bem-sucedido.");
+assert.ok(crystalCloneState.log.some((entry)=>entry.type==="reactive" && /dano reativo/.test(entry.text)),
+  "O log deve registrar o dano reativo aplicado após o counter.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
