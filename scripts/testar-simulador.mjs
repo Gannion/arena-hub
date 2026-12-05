@@ -189,6 +189,42 @@ assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>ite
 assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>item.ability.id===replaceAlternate.id),false,
   "A habilidade substituta deve voltar a ficar indisponível após a janela.");
 
+const officialSasoriAbilities=JSON.parse(fs.readFileSync(new URL("../data/habilidades.json",import.meta.url),"utf8")).records;
+const officialSasoriRecords=JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json",import.meta.url),"utf8")).records;
+const satetsu=officialSasoriAbilities.find((item)=>item.id==="sasori-of-the-red-sand-s--satetsu-kaiho-5");
+const satetsuRecord=officialSasoriRecords.find((item)=>item.ability_id===satetsu.id);
+const sasoriId=satetsu.character_variant_id;
+const suppressionDefense={id:"b1-suppression-defense",character_variant_id:"b1",name:"Defensive Stance",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const suppressionAttack={id:"a2-suppression-attack",character_variant_id:"a2",name:"Follow-up Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const suppressionRecords=new Map([
+  [satetsu.id,satetsuRecord],
+  [suppressionDefense.id,{effects:[
+    {type:"damage_reduction",target:"self",amount:10,duration:"1 turno",evidence:"10 reduction",review_status:"manually_reviewed"},
+    {type:"invulnerability",target:"self",duration:"1 turno",evidence:"invulnerable",review_status:"manually_reviewed"}
+  ]}],
+  [suppressionAttack.id,{effects:[{type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}]}]
+]);
+const suppressionData={characters:[...characters,{id:sasoriId,base_name:"Sasori",variant_name:"Sasori (S)",status:"confirmed"}],
+  abilities:[satetsu,suppressionDefense,suppressionAttack],interpretations:suppressionRecords};
+assert.equal(engine.abilitySupport(satetsu,satetsuRecord).supported,true,
+  "Satetsu Kaiho deve ser elegível com supressão explícita de redução de dano e invulnerabilidade.");
+const suppressionState=engine.createMatch({teamA:[sasoriId,"a2","a3"],teamB:["b1","b2","b3"],data:suppressionData,maxHealth:100,maxRounds:6,seed:784});
+suppressionState.teams[0].chakra.Nin=1;
+suppressionState.teams[0].chakra.Tai=1;
+engine.commitTurn(suppressionState,0,[{characterId:sasoriId,abilityId:satetsu.id,targetId:"b1"}]);
+assert.equal(suppressionState.teams[1].members[0].hp,70,
+  "Satetsu Kaiho deve causar 30 de dano perfurante.");
+engine.commitTurn(suppressionState,1,[{characterId:"b1",abilityId:suppressionDefense.id,targetId:"b1"}]);
+assert.equal(suppressionState.teams[1].members[0].damageReduction,0,
+  "O alvo não pode ganhar redução de dano enquanto estiver suprimido.");
+assert.equal(suppressionState.teams[1].members[0].invulnerableUntil,0,
+  "O alvo não pode ganhar invulnerabilidade enquanto estiver suprimido.");
+suppressionState.teams[1].members[0].damageReduction=10;
+suppressionState.teams[1].members[0].damageReductionUntil=2;
+engine.commitTurn(suppressionState,0,[{characterId:"a2",abilityId:suppressionAttack.id,targetId:"b1"}]);
+assert.equal(suppressionState.teams[1].members[0].hp,50,
+  "A supressão deve impedir que a redução de dano existente diminua o dano recebido.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
