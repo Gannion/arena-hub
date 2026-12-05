@@ -411,6 +411,36 @@ assert.equal(webState.teams[1].members[0].stacks.filter((item)=>item.name==="Web
 assert.equal(webState.teams[1].members[1].stacks.find((item)=>item.name==="Web Stack").count,2,
   "Consumir stacks de um inimigo não deve remover os stacks dos outros.");
 
+const spiderWeb=officialSasoriAbilities.find((item)=>item.id==="edo-tensei-kidoumaru-s--the-spider-s-web-1");
+const spiderWebRecord=officialSasoriRecords.find((item)=>item.ability_id===spiderWeb.id);
+const spiderAlt=stickyArrow;
+const spiderKidoumaruId=spiderWeb.character_variant_id;
+const spiderData={characters:[...characters,{id:spiderKidoumaruId,base_name:"Kidoumaru",variant_name:"Kidoumaru (S)",status:"confirmed"}],
+  abilities:[spiderWeb,spiderAlt,abilities.find((item)=>item.id==="b1-hit")],
+  interpretations:new Map([[spiderWeb.id,spiderWebRecord],[spiderAlt.id,kidoumaruInterpretations.get(spiderAlt.id)],["b1-hit",interpretations.get("b1-hit")]])};
+assert.equal(engine.abilitySupport(spiderWeb,spiderWebRecord).supported,true,
+  "The Spider's Web deve ser elegível com marca permanente, ganho reativo de stack e substituição.");
+const spiderState=engine.createMatch({teamA:[spiderKidoumaruId,"a2","a3"],teamB:["b1","b2","b3"],data:spiderData,maxHealth:100,maxRounds:7,seed:790});
+engine.commitTurn(spiderState,0,[{characterId:spiderKidoumaruId,abilityId:spiderWeb.id}]);
+assert.equal(engine.availableSkills(spiderState,0,spiderState.teams[0].members[0]).some((item)=>item.ability.id===spiderAlt.id),false,
+  "Sticky Golden Arrow deve ficar oculta antes da ativação de The Spider's Web.");
+engine.commitTurn(spiderState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
+assert.equal(spiderState.teams[1].members[0].stacks.find((item)=>item.name==="Web Stack").count,1,
+  "O primeiro ataque ofensivo do inimigo marcado deve conceder um Web Stack.");
+assert.equal(spiderState.teams[1].members[1].stacks.length,0,
+  "Inimigos marcados que ainda não atacaram não devem receber Web Stack.");
+const spiderUnit=spiderState.teams[0].members[0];
+assert.equal(engine.availableSkills(spiderState,0,spiderUnit).some((item)=>item.ability.id===spiderWeb.id),false,
+  "The Spider's Web deve ser substituída após o uso.");
+assert.equal(engine.availableSkills(spiderState,0,spiderUnit).some((item)=>item.ability.id===spiderAlt.id),true,
+  "Sticky Golden Arrow deve ficar disponível após a substituição.");
+spiderState.teams[0].chakra.Tai=1;
+engine.commitTurn(spiderState,0,[{characterId:spiderKidoumaruId,abilityId:spiderAlt.id,targetId:"b1"}]);
+assert.equal(spiderState.teams[1].members[0].hp,65,
+  "Sticky Golden Arrow deve consumir o Web Stack reativo e causar 25 + 10 de dano.");
+assert.equal(spiderState.teams[1].members[0].stacks.length,0,
+  "O Web Stack reativo deve ser consumido pelo ataque final.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
