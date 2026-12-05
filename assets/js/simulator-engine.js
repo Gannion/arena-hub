@@ -427,12 +427,8 @@
     };
   }
 
-  function runBatch(options) {
-    const count = Math.max(1, Math.min(1000, Number(options.count) || 100));
-    const results = [];
-    for (let index = 0; index < count; index += 1) {
-      results.push(runAutomaticMatch({ ...options, seed: (Number(options.seed) || 1) + index }));
-    }
+  function summarizeBatch(results) {
+    const count = results.length;
     const winsA = results.filter((item) => item.winner === 0).length;
     const winsB = results.filter((item) => item.winner === 1).length;
     const draws = count - winsA - winsB;
@@ -458,8 +454,31 @@
     };
   }
 
+  function runBatch(options) {
+    const count = Math.max(1, Math.min(1000, Number(options.count) || 100));
+    const results = [];
+    for (let index = 0; index < count; index += 1) {
+      results.push(runAutomaticMatch({ ...options, seed: (Number(options.seed) || 1) + index }));
+    }
+    return summarizeBatch(results);
+  }
+
+  async function runBatchAsync(options, onProgress) {
+    const count = Math.max(1, Math.min(1000, Number(options.count) || 100));
+    const results = [];
+    const chunkSize = 20;
+    for (let index = 0; index < count; index += 1) {
+      results.push(runAutomaticMatch({ ...options, seed: (Number(options.seed) || 1) + index }));
+      if ((index + 1) % chunkSize === 0 || index + 1 === count) {
+        if (typeof onProgress === "function") onProgress(index + 1, count);
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      }
+    }
+    return summarizeBatch(results);
+  }
+
   globalThis.ArenaSimulatorEngine = {
     CHAKRA, abilitySupport, createMatch, availableSkills, commitTurn,
-    chooseAiActions, runAutomaticMatch, runBatch, alive, totalChakra
+    chooseAiActions, runAutomaticMatch, runBatch, runBatchAsync, alive, totalChakra
   };
 })();
