@@ -669,3 +669,5 @@ body.detail-modal-open { overflow: hidden; }
 @media(max-width:720px){.simulator-settings,.simulator-teams,.simulator-team-board{grid-template-columns:1fr}.sim-action-row{grid-template-columns:1fr}.simulator-board-head{align-items:flex-start;flex-direction:column}}
 
 @media(min-width:721px){.sim-action-row{grid-template-columns:minmax(110px,.7fr) minmax(170px,1.2fr) minmax(130px,.8fr) 100px}}
+
+.sim-log .sim-warning{color:var(--danger,#d97757);font-weight:600}
