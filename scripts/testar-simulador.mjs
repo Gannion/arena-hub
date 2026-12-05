@@ -171,6 +171,30 @@ const unmarkedState=engine.createMatch({...teams,data:sasukeData,maxHealth:100,m
 engine.commitTurn(unmarkedState,0,[{characterId:"a1",abilityId:sasukeBonusAbility.id,targetId:"b1"}]);
 assert.equal(unmarkedState.teams[1].members[0].hp,70,"O bônus de Sharingan não pode ser aplicado a um alvo sem a marca correspondente.");
 
+const narutoRecords = JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records;
+const narutoAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
+const shadowClones = narutoAbilities.find((item)=>item.id==="uzumaki-naruto--shadow-clones-3");
+const narutoCombo = narutoAbilities.find((item)=>item.id==="uzumaki-naruto--uzumaki-naruto-combo-1");
+const shadowRecord = narutoRecords.find((item)=>item.ability_id===shadowClones.id);
+const comboRecord = narutoRecords.find((item)=>item.ability_id===narutoCombo.id);
+assert.equal(engine.abilitySupport(shadowClones,shadowRecord).supported,true,
+  "Shadow Clones deve ser elegível com bônus explícito e duração declarada no estado defensivo.");
+assert.equal(engine.abilitySupport(narutoCombo,comboRecord).supported,true,
+  "Uzumaki Naruto Combo deve ser elegível com bônus condicionado ao estado do próprio Naruto.");
+const narutoData={characters:[...characters,{id:"uzumaki-naruto",base_name:"Naruto",variant_name:"Naruto",status:"confirmed"}],
+  abilities:[shadowClones,narutoCombo],interpretations:new Map([[shadowClones.id,shadowRecord],[narutoCombo.id,comboRecord]])};
+const narutoState=engine.createMatch({teamA:["uzumaki-naruto","a2","a3"],teamB:["b1","b2","b3"],data:narutoData,maxHealth:100,maxRounds:8,seed:91});
+engine.commitTurn(narutoState,0,[{characterId:"uzumaki-naruto",abilityId:shadowClones.id}]);
+engine.commitTurn(narutoState,1,[]);
+engine.commitTurn(narutoState,0,[{characterId:"uzumaki-naruto",abilityId:narutoCombo.id,targetId:"b1"}]);
+assert.equal(narutoState.teams[1].members[0].hp,70,
+  "Naruto Combo deve causar 20 base + 10 enquanto Shadow Clones estiver ativo.");
+const narutoExpired=engine.createMatch({teamA:["uzumaki-naruto","a2","a3"],teamB:["b1","b2","b3"],data:narutoData,maxHealth:100,maxRounds:10,seed:92});
+engine.commitTurn(narutoExpired,0,[{characterId:"uzumaki-naruto",abilityId:shadowClones.id}]);
+for(let turn=0;turn<5;turn+=1){engine.commitTurn(narutoExpired,1,[]);engine.commitTurn(narutoExpired,0,[]);}
+assert.equal(narutoExpired.teams[0].members[0].abilityStates.some((item)=>item.mode==="damage_bonus"&&item.abilityId===narutoCombo.id),false,
+  "O bônus do Shadow Clones deve expirar ao fim dos cinco turnos.");
+
 const sasukeRealRecords = JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records;
 const sasukeRealAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
 const sasukeSharingan = sasukeRealAbilities.find((item)=>item.id==="uchiha-sasuke--sharingan-3");
