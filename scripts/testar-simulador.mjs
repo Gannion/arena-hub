@@ -114,6 +114,24 @@ engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1
 assert.equal(trapState.teams[1].members[0].hp,85,"Dano reativo deve ser aplicado ao atacante antes da resolução da habilidade.");
 assert.ok(trapState.log.some((entry)=>entry.type==="reactive" && /dano reativo/.test(entry.text)),"O log deve registrar o gatilho de dano reativo.");
 
+
+const reflectionAbility={id:"a1-reflect",character_variant_id:"a1",name:"Reflective Barrier",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const reflectionAttack={id:"b1-reflectable",character_variant_id:"b1",name:"Reflected Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const reflectionAbilities=abilities.filter((item)=>item.id!=="b1-hit").concat([reflectionAbility,reflectionAttack]);
+const reflectionInterpretations=new Map(interpretations);
+reflectionInterpretations.set("a1-reflect",{effects:[{type:"skill_reflection",target:"ally",scope:["offensive"],duration:"1 turno",trigger:"nova habilidade ofensiva usada no aliado",evidence:"reflect offensive skill",review_status:"manually_reviewed"}]});
+reflectionInterpretations.set("b1-reflectable",{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]});
+const reflectionData={characters,abilities:reflectionAbilities,interpretations:reflectionInterpretations};
+assert.equal(engine.abilitySupport(reflectionAbility,reflectionInterpretations.get("a1-reflect")).supported,true,
+  "Reflexão reativa com classe, destinatário, duração e gatilho explícitos deve ser elegível.");
+const reflectionState=engine.createMatch({...teams,data:reflectionData,maxHealth:100,maxRounds:5,seed:79});
+engine.commitTurn(reflectionState,0,[{characterId:"a1",abilityId:"a1-reflect",targetId:"a2"}]);
+engine.commitTurn(reflectionState,1,[{characterId:"b1",abilityId:"b1-reflectable",targetId:"a2"}]);
+assert.equal(reflectionState.teams[0].members[1].hp,100,"A habilidade refletida não deve atingir o aliado protegido.");
+assert.equal(reflectionState.teams[1].members[0].hp,85,"A habilidade ofensiva refletida deve atingir o usuário original.");
+assert.ok(reflectionState.log.some((entry)=>entry.type==="reactive" && /refletida/.test(entry.text)),
+  "O log deve registrar a reflexão.");
+
 const batch = engine.runBatch({...teams,data,count:10,maxHealth:100,maxRounds:5,seed:123});
 assert.equal(batch.count,10,"O modo automático precisa executar o lote solicitado.");
 assert.ok(batch.averageRounds > 0 && batch.averageRounds <= 5,"O lote deve reportar rodadas médias válidas.");
