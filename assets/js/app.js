@@ -115,6 +115,7 @@ async function loadData() {
     renderCharacters();
     renderCollection();
     renderBuilder();
+    window.dispatchEvent(new CustomEvent("arenaHub:data-ready"));
   } catch (error) {
     status.textContent = "Não foi possível carregar a base de dados";
     status.classList.remove("ok");
@@ -1882,21 +1883,24 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
     const isMissions = button.dataset.tab === "missions";
     const isCollection = button.dataset.tab === "collection";
     const isBuilder = button.dataset.tab === "builder";
+    const isSimulator = button.dataset.tab === "simulator";
     const isReferences = button.dataset.tab === "references";
-    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : isBuilder ? "Montador" : isReferences ? "Referências" : button.textContent.trim();
+    $("#section-title").textContent = isEncyclopedia ? "Enciclopédia" : isMissions ? "Missões" : isCollection ? "Minha coleção" : isBuilder ? "Montador" : isSimulator ? "Simulador" : isReferences ? "Referências" : button.textContent.trim();
     $("#section-description").textContent = isEncyclopedia
       ? "Consulte personagens, variantes e habilidades cadastrados no jogo."
       : isMissions ? "Escolha entre missões para desbloquear personagens ou recompensas cosméticas."
       : isCollection ? "Gerencie seus personagens desbloqueados e mantenha um backup da coleção."
       : isBuilder ? "Monte e salve equipes usando apenas seus personagens desbloqueados."
+      : isSimulator ? "Teste equipes em cenários controlados, com mecânicas explicitamente suportadas."
       : isReferences ? "Fontes oficiais e registros usados para montar a base de dados."
       : "Este módulo será conectado à base de dados em uma próxima etapa.";
     $("#encyclopedia-panel").classList.toggle("hidden", !isEncyclopedia);
     $("#missions-panel").classList.toggle("hidden", !isMissions);
     $("#collection-panel").classList.toggle("hidden", !isCollection);
     $("#builder-panel").classList.toggle("hidden", !isBuilder);
+    $("#simulator-panel").classList.toggle("hidden", !isSimulator);
     $("#references-panel").classList.toggle("hidden", !isReferences);
-    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection || isBuilder || isReferences);
+    $("#coming-soon").classList.toggle("hidden", isEncyclopedia || isMissions || isCollection || isBuilder || isSimulator || isReferences);
     if (isMissions) renderMissions();
     if (isCollection) renderCollection();
     if (isBuilder) renderBuilder();
