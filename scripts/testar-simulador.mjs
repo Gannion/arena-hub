@@ -443,6 +443,32 @@ assert.equal(spiderState.teams[1].members[0].hp,65,
 assert.equal(spiderState.teams[1].members[0].stacks.length,0,
   "O Web Stack reativo deve ser consumido pelo ataque final.");
 
+const giantSpiderWeb=officialSasoriAbilities.find((item)=>item.name==="Giant Spider Web"&&item.character_variant_id===kidoumaruId);
+const giantSpiderWebRecord=officialSasoriRecords.find((item)=>item.ability_id===giantSpiderWeb.id);
+const giantData={characters:[...characters,{id:kidoumaruId,base_name:"Kidoumaru",variant_name:"Kidoumaru (S)",status:"confirmed"}],
+  abilities:[giantSpiderWeb,stickyArrow,abilities.find((item)=>item.id==="b1-hit")],
+  interpretations:new Map([[giantSpiderWeb.id,giantSpiderWebRecord],[stickyArrow.id,kidoumaruInterpretations.get(stickyArrow.id)],["b1-hit",interpretations.get("b1-hit")]])};
+assert.equal(engine.abilitySupport(giantSpiderWeb,giantSpiderWebRecord).supported,true,
+  "Giant Spider Web deve ser elegível com stack em área, debuff de dano e imunidade a counter.");
+const giantState=engine.createMatch({teamA:[kidoumaruId,"a2","a3"],teamB:["b1","b2","b3"],data:giantData,maxHealth:100,maxRounds:6,seed:791});
+giantState.teams[0].chakra.Blood=1;
+engine.commitTurn(giantState,0,[{characterId:kidoumaruId,abilityId:giantSpiderWeb.id}]);
+assert.equal(giantState.teams[1].members[0].stacks.find((item)=>item.name==="Web Stack").count,1,
+  "Giant Spider Web concede um Web Stack a cada inimigo.");
+assert.equal(giantState.teams[1].members[0].damageDealtReduction,10,
+  "Giant Spider Web reduz o dano não-affliction causado por cada inimigo.");
+engine.commitTurn(giantState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
+assert.equal(giantState.teams[0].members[0].hp,95,
+  "O inimigo afetado deve causar 10 a menos de dano não-affliction (15 vira 5).");
+engine.commitTurn(giantState,0,[]);
+giantState.teams[0].chakra.Blood=1;
+giantState.teams[0].chakra.Tai=1;
+engine.commitTurn(giantState,0,[{characterId:kidoumaruId,abilityId:stickyArrow.id,targetId:"b1"}]);
+assert.equal(giantState.teams[1].members[0].hp,65,
+  "Sticky Golden Arrow consome o stack concedido por Giant Spider Web e causa 25 + 10.");
+assert.equal(giantState.teams[1].members[0].stacks.length,0,
+  "O Web Stack aplicado por Giant Spider Web deve ser consumido.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
