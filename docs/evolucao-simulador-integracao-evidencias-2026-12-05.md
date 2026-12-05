@@ -1,0 +1,37 @@
+# Evolução do simulador, Montador e evidências — 05/12/2026
+
+## Implementado nesta etapa
+
+- O motor aceita counters reativos quando alvo, escopo, gatilho e duração estão explícitos e revisados.
+- O motor aplica dano reativo quando o tipo, valor, alvo, gatilho e duração estão estruturados.
+- O motor simula reflexão de habilidade ofensiva de alvo único quando a regra está explicitamente normalizada.
+- A interpretação de Edo Tensei Sasori — Chakra Threads: Puppet Trap é normalizada a partir das notas revisadas: escolhe um aliado por 1 turno e reflete a primeira habilidade ofensiva usada nele.
+- Bônus condicional de dano contra alvo atualmente atordoado pode ser simulado quando a condição é genérica e inequívoca.
+- Habilidades com condição ambígua ou efeito composto parcialmente modelado continuam bloqueadas.
+- As equipes sugeridas agora têm ação direta para carregar a composição na Equipe A do Simulador; o usuário escolhe os adversários e inicia a partida.
+- Resultados de partidas manuais e lotes automáticos são registrados localmente no navegador como simulações.
+- A ficha expandida da equipe separa candidata, simulada e partida real documentada. O registro real exige data, descrição e referência fornecida pelo jogador.
+
+## Regras de evidência
+
+1. **Candidata:** relação derivada de texto, interpretação ou grafo. Não comprova eficácia.
+2. **Simulada:** composição executada no motor do Arena Hub. Estatísticas são resultados de cenário, não win rate real.
+3. **Partida real documentada:** registro informado pelo jogador com referência de evidência. O Arena Hub não verifica automaticamente a autenticidade da referência.
+
+O histórico de evidências é salvo no armazenamento local do navegador. Não é sincronizado entre dispositivos e pode ser perdido se os dados locais forem apagados.
+
+## Limites que permanecem
+
+- Counters com escopo, duração ou consequência ambígua continuam excluídos.
+- Reflexões em área, em equipe, atrasadas ou com múltiplos modos permanecem excluídas até que alvo, escopo, duração e ordem sejam estruturados individualmente.
+- Bônus condicionais que dependem de marcas, stacks, modos nomeados, sequências de habilidades ou condições múltiplas permanecem excluídos até que essas condições sejam reproduzidas.
+- A IA automática continua heurística. Resultado de lote não demonstra superioridade competitiva.
+- A classificação de uma equipe como simulada ou documentada é da composição exata dos três personagens; não promove automaticamente cada relação individual a sinergia comprovada.
+
+## Próximos critérios de conclusão
+
+1. Expandir as condições estruturadas e os gatilhos por família, com regressões específicas.
+2. Cobrir reflexão em equipe/área e consequências de counters compostos sem inferir regras ausentes.
+3. Registrar testes de cada habilidade real promovida ao escopo.
+4. Executar os 28 cenários de validação em partidas reais e anexar referências.
+5. Revisar as 40 habilidades da Major Update 2.1.4 antes de incluí-las no simulador ou no ranking.
