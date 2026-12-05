@@ -42,6 +42,14 @@
     if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target) &&
       /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
     if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
+    if (["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(type)) {
+      const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
+      const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical"]);
+      return duration(effect.duration) !== null && Boolean(effect.trigger) &&
+        (target === "enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
+    }
+    if (type === "reactive_damage") return number(effect.amount) !== null &&
+      duration(effect.duration) !== null && Boolean(effect.trigger) && ["enemy", "attacking_enemy"].includes(target);
     return false;
   };
 
@@ -69,7 +77,7 @@
       return { supported: false, reason: "Efeitos exigem alvos diferentes na mesma habilidade." };
     }
     const unsupported = effects.filter((effect) =>
-      effect.review_status !== "manually_reviewed" || !supportedEffect(effect) || Boolean(effect.trigger)
+      effect.review_status !== "manually_reviewed" || !supportedEffect(effect)
     );
     if (unsupported.length) {
       return { supported: false, reason: "Inclui mecânica ainda não reproduzida: " + unsupported.map((item) => item.type).join(", ") + "." };
@@ -95,7 +103,7 @@
     return {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], reactiveEffects: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -290,6 +298,18 @@
       }));
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
+    if (["counter", "counter_grant", "conditional_counter", "reactive_counter", "reactive_damage"].includes(type)) {
+      const selected = targets.length ? targets : [];
+      const mode = target.includes("enemy") ? "marked_actor" : "protected_target";
+      selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
+        type, mode, sourceId: actor.id, sourceSide: side, abilityName: ability.name,
+        scope: (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_")),
+        trigger: String(effect.trigger || "").toLowerCase(), amount: number(effect.amount) || 0,
+        damageType: effect.damage_type === "piercing" ? "piercing_damage" : effect.damage_type === "affliction" ? "affliction_damage" : "damage",
+        until: state.round + durationRemaining(effect, state.round) - 1, consumed: false
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
+    }
     return [];
   }
 
@@ -312,6 +332,48 @@
       !isStunned(unit, item.ability, state.round) &&
       canPay(team, item.ability));
   }
+  function reactiveScopeMatches(effect, ability) {
+    const classes = (ability.effect_type || []).map((value) => norm(value).replace(/[ -]+/g, "_"));
+    const trigger = effect.trigger || "";
+    const offensive = classes.some((item) => ["physical", "chakra", "mental", "offensive"].includes(item)) &&
+      !classes.some((item) => ["passive", "delayed", "control"].includes(item));
+    if (effect.scope.includes("offensive") || effect.scope.includes("new_offensive") || /offensiv/.test(trigger)) {
+      if (!offensive) return false;
+    }
+    if (effect.scope.includes("non_mental") || /não.?mental|non.?mental/.test(trigger)) {
+      if (classes.includes("mental")) return false;
+    }
+    if (effect.scope.includes("physical") && !classes.includes("physical")) return false;
+    if (effect.scope.includes("chakra") && !classes.includes("chakra")) return false;
+    if (effect.scope.includes("mental") && !classes.includes("mental")) return false;
+    return true;
+  }
+
+  function interceptReactiveEffects(state, side, actor, ability, targetId) {
+    const protectedTarget = state.teams[1 - side].members.find((unit) => unit.id === targetId && unit.alive);
+    const effects = [
+      ...actor.reactiveEffects.filter((item) => item.mode === "marked_actor"),
+      ...(protectedTarget ? protectedTarget.reactiveEffects.filter((item) => item.mode === "protected_target") : [])
+    ].filter((item) => !item.consumed && item.until >= state.round);
+    for (const effect of effects) {
+      if (!reactiveScopeMatches(effect, ability)) continue;
+      if (effect.type === "reactive_damage") {
+        const dealt = applyDamage(state, state.teams[effect.sourceSide], actor, effect.amount, effect.damageType, effect.abilityName);
+        effect.consumed = true;
+        state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
+          text: actor.name + " acionou " + effect.abilityName + " e recebeu " + dealt + " de dano reativo." });
+        continue;
+      }
+      effect.consumed = true;
+      state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
+        text: actor.name + " teve " + ability.name + " counterada por " + effect.abilityName + "." });
+      return { countered: true };
+    }
+    actor.reactiveEffects = actor.reactiveEffects.filter((item) => !item.consumed && item.until >= state.round);
+    if (protectedTarget) protectedTarget.reactiveEffects = protectedTarget.reactiveEffects.filter((item) => !item.consumed && item.until >= state.round);
+    return { countered: false };
+  }
+
   function resolveAction(state, side, action) {
     const team = state.teams[side];
     const unit = team.members.find((item) => item.id === action.characterId && item.alive);
@@ -322,12 +384,14 @@
     if ((unit.cooldownReady[action.abilityId] || 0) > team.ownTurn) return { ok: false, reason: "Cooldown ativo." };
     if (isStunned(unit, record.ability, state.round)) return { ok: false, reason: "Habilidade bloqueada por stun." };
     if (!payCost(team, record.ability)) return { ok: false, reason: "Chakra insuficiente." };
+    const reactive = interceptReactiveEffects(state, side, unit, record.ability, action.targetId);
     unit.usedThisTurn = true;
     const cooldown = Number(record.ability.cooldown);
     unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
     team.skillsUsed += 1;
-    const outcomes = record.interpretation.effects.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
-    const summary = { ok: true, actor: unit.name, ability: record.ability.name, outcomes };
+    const outcomes = reactive.countered ? [] :
+      record.interpretation.effects.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
+    const summary = { ok: true, countered: reactive.countered, actor: unit.name, ability: record.ability.name, outcomes };
     state.log.push({ type: "action", round: state.round, side, ...summary });
     checkWinner(state);
     return summary;
