@@ -136,6 +136,31 @@ assert.equal(reflectionState.teams[1].members[0].hp,85,"A habilidade ofensiva re
 assert.ok(reflectionState.log.some((entry)=>entry.type==="reactive" && /refletida/.test(entry.text)),
   "O log deve registrar a reflexão.");
 
+const immuneAttack={id:"b1-immune",character_variant_id:"b1",name:"Uncounterable Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const immuneInterpretation={effects:[
+  {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"},
+  {type:"counter_reflect_immunity",target:"self_ability",evidence:"não pode ser counterada",review_status:"manually_reviewed"},
+  {type:"counter_reflect_immunity",target:"self_ability",evidence:"não pode ser refletida",review_status:"manually_reviewed"}
+]};
+const immuneAbilities=reflectionAbilities.concat(immuneAttack);
+const immuneInterpretations=new Map(reflectionInterpretations);
+immuneInterpretations.set(immuneAttack.id,immuneInterpretation);
+const immuneData={characters,abilities:immuneAbilities,interpretations:immuneInterpretations};
+assert.equal(engine.abilitySupport(immuneAttack,immuneInterpretation).supported,true,
+  "Imunidade explícita a counter/reflection deve ser elegível.");
+const immuneCounterState=engine.createMatch({...teams,data:immuneData,maxHealth:100,maxRounds:5,seed:791});
+engine.commitTurn(immuneCounterState,0,[{characterId:"a1",abilityId:"a1-counter",targetId:"a2"}]);
+engine.commitTurn(immuneCounterState,1,[{characterId:"b1",abilityId:"b1-immune",targetId:"a2"}]);
+assert.equal(immuneCounterState.teams[0].members[1].hp,85,
+  "Habilidade explicitamente imune a counter deve causar seu dano normalmente.");
+const immuneReflectionState=engine.createMatch({...teams,data:immuneData,maxHealth:100,maxRounds:5,seed:792});
+engine.commitTurn(immuneReflectionState,0,[{characterId:"a1",abilityId:"a1-reflect",targetId:"a2"}]);
+engine.commitTurn(immuneReflectionState,1,[{characterId:"b1",abilityId:"b1-immune",targetId:"a2"}]);
+assert.equal(immuneReflectionState.teams[0].members[1].hp,85,
+  "Habilidade explicitamente imune a reflexão deve atingir o alvo original.");
+assert.equal(immuneReflectionState.teams[1].members[0].hp,100,
+  "Imunidade à reflexão impede que o dano seja redirecionado ao usuário.");
+
 const conditionalAbility={id:"a1-conditional",character_variant_id:"a1",name:"Punish Stunned",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
 const conditionalInterpretation={effects:[
   {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
