@@ -115,7 +115,7 @@ assert.ok(counterState.log.some((entry)=>entry.type==="reactive" && /counterada/
 
 const oneShotCounter={id:"a1-one-shot-counter",character_variant_id:"a1",name:"Crystal Clone",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
 const oneShotInterpretation={effects:[
-  {type:"counter",target:"self",scope:["offensive"],duration:"1 turno",trigger:"primeira habilidade ofensiva usada contra si",evidence:"counter first offensive skill",review_status:"manually_reviewed"},
+  {type:"reactive_counter",target:"attacking_enemy",scope:["offensive"],duration:"1 turno",trigger:"primeira habilidade ofensiva contra Guren",evidence:"counter first offensive skill",review_status:"manually_reviewed"},
   {type:"effect_termination",target:"self_ability",trigger:"counter bem-sucedido",evidence:"termina quando ativada",review_status:"manually_reviewed"}
 ]};
 const oneShotAbilities=reactiveAbilities.concat(oneShotCounter);
@@ -125,7 +125,7 @@ const oneShotData={characters,abilities:oneShotAbilities,interpretations:oneShot
 assert.equal(engine.abilitySupport(oneShotCounter,oneShotInterpretation).supported,true,
   "Counter reativo com encerramento após sucesso deve ser elegível.");
 const oneShotState=engine.createMatch({...teams,data:oneShotData,maxHealth:100,maxRounds:6,seed:781});
-engine.commitTurn(oneShotState,0,[{characterId:"a1",abilityId:oneShotCounter.id,targetId:"a1"}]);
+engine.commitTurn(oneShotState,0,[{characterId:"a1",abilityId:oneShotCounter.id,targetId:"b1"}]);
 assert.equal(oneShotState.teams[0].members[0].reactiveEffects.length,1,
   "Crystal Clone deve manter um counter armado antes do gatilho.");
 engine.commitTurn(oneShotState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
