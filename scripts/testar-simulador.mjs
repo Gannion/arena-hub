@@ -267,7 +267,7 @@ assert.equal(engine.abilitySupport(crystalBarrage,gurenInterpretations.get(cryst
   "Crystal Barrage deve ser elegível com substituição após uso.");
 const gurenData={characters:[...characters,{id:gurenReplacementId,base_name:"Guren",variant_name:"Guren (S)",status:"confirmed"}],
   abilities:gurenAbilities,interpretations:gurenInterpretations};
-const gurenState=engine.createMatch({teamA:[gurenId,"a2","a3"],teamB:["b1","b2","b3"],data:gurenData,maxHealth:100,maxRounds:7,seed:786});
+const gurenState=engine.createMatch({teamA:[gurenReplacementId,"a2","a3"],teamB:["b1","b2","b3"],data:gurenData,maxHealth:100,maxRounds:7,seed:786});
 gurenState.teams[0].chakra.Blood=1;
 gurenState.teams[0].chakra.Tai=1;
 engine.commitTurn(gurenState,0,[{characterId:gurenReplacementId,abilityId:crystalDragon.id,targetId:"b1"}]);
