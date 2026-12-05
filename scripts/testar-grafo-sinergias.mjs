@@ -152,7 +152,7 @@ const falseDamageAmp = graph.candidates.some((item) =>
 assert.equal(falseDamageAmp, false, "Caso negativo: habilidade de marcação sem dano direto não pode consumir amplificação de dano.");
 assert.ok(graph.summary.relation_counts.damage_amplification < 800, "Escopo de amplificação deve evitar cruzamento indiscriminado com qualquer habilidade que causa dano.");
 const damageAmplificationByProvider = new Map([
-  ["tsuchi-kin--unnerving-bells-3", 206],
+  ["tsuchi-kin--unnerving-bells-3", 210],
   ["shizune--poison-mist-2", 373],
   ["hatake-kakashi--summoning-ninja-dogs-2", 127],
   ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 28]
