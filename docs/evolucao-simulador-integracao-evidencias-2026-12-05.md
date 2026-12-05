@@ -131,3 +131,14 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - O teste também confirmou a interpretação de stun de todas as habilidades do alvo e revelou/corrigiu um erro no seletor de alvos: habilidades de área agora atingem todos os alvos definidos, mesmo quando a interface envia um alvo selecionado.
 - A validação completa passou no commit `f627170`. Cobertura atual: **118/1.031 (aprox. 11,4%)**.
 - O ciclo acima é validado para este par de habilidades. Substituições com condições de uso, stacks, múltiplos caminhos e alternativas não suportadas continuam bloqueadas.
+
+
+## Stacks acumuláveis — Hiruko Sasori (S), Venom Stack
+
+- Foi adicionado suporte inicial a **Venom Stack** como estado acumulável por alvo, preservando a origem e a quantidade de stacks.
+- O simulador registra quantos stacks existiam **antes** da aplicação do golpe. Assim, o primeiro uso não recebe bônus por um stack que ele mesmo acabou de aplicar; usos seguintes recebem 5 de dano affliction adicional por stack prévio.
+- Quando o alvo principal já tinha Venom Stack antes do golpe, um stack adicional é aplicado aos outros inimigos. A seleção `all_other_enemies` agora exclui corretamente o alvo primário.
+- Foi modelado também o custo temporário de +1 chakra aleatório após o uso. O custo adicional é cobrado na próxima utilização da mesma habilidade e respeita a disponibilidade real de chakra.
+- O caso oficial **Poisonous Tail Stab** passou por regressão de três usos: primeiro golpe sem bônus, segundo com +5, terceiro com +10; stacks se acumulam no alvo e são espalhados aos outros inimigos a partir do segundo uso.
+- A validação completa passou no commit `ba19ba3`. Cobertura atual: **121/1.031 (aprox. 11,7%)**.
+- Este suporte é específico para Venom Stack. Web Stacks, Bone Spikes, Venom acumulado com dano por turno, consumo de múltiplos stacks e stacks com limite/decadência ainda não foram liberados.
