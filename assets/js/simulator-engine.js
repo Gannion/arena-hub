@@ -343,10 +343,14 @@
       const activeStateMatch = norm(effect.trigger).match(/^(.+)\s+ativo$/i);
       if (activeStateMatch) {
         const activeStateName = activeStateMatch[1].trim();
-        return selected.filter(() => actor.abilityStates.some((status) =>
-          norm(status.sourceAbilityName) === activeStateName && status.until >= state.round))
-          .map((targetUnit) => ({ target: targetUnit.name, effect: type,
-            value: applyDamage(state, own, targetUnit, amount, "damage", ability.name), conditionalBonus: true }));
+        const active = actor.abilityStates.some((status) =>
+          norm(status.sourceAbilityName) === activeStateName && status.until >= state.round);
+        if (!active) return [];
+        const configured = actor.abilityStates.some((status) => status.mode === "damage_bonus" &&
+          status.abilityId === ability.id && status.until >= state.round);
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name),
+          conditionalBonus: true, bonusConfiguredOnSource: configured }));
       }
       return selected.filter((targetUnit) => targetUnit.stunned.some((status) => status.until >= state.round))
         .map((targetUnit) => ({ target: targetUnit.name, effect: type, value: applyDamage(state, own, targetUnit, amount, "damage", ability.name) }));
