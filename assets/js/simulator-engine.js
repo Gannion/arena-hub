@@ -30,10 +30,12 @@
       return number(effect.amount) !== null && /self|ally|team/.test(target);
     }
     if (type === "invulnerability") return duration(effect.duration) !== null && /self|ally/.test(target);
-    if (type === "stun") return duration(effect.duration) !== null && /enemy/.test(target);
+    if (type === "stun") return duration(effect.duration) !== null &&
+      (target === "enemy_abilities" || (target === "enemy" && Array.isArray(effect.scope) && effect.scope.length > 0));
     if (type === "damage_reduction") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "destructible_defense_gain") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
-    if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target);
+    if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target) &&
+      /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
     if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
     return false;
   };
@@ -43,8 +45,11 @@
     if ((ability.effect_type || []).some((item) => /passive|delayed|action|control/i.test(item))) {
       return { supported: false, reason: "Persistência ou passiva ainda não reproduzida pelo motor." };
     }
-    if (ability.cooldown == null || costOf(ability) == null) {
-      return { supported: false, reason: "Custo ou cooldown não informado." };
+    const cooldown = Number(ability.cooldown);
+    const cost = costOf(ability);
+    if (ability.cooldown == null || !Number.isFinite(cooldown) || cooldown < 0 || cost == null ||
+        !cost.every((item) => item === RANDOM || CHAKRA.includes(item))) {
+      return { supported: false, reason: "Custo ou cooldown ausente/não reconhecido." };
     }
     const effects = interpretation?.effects || [];
     if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
