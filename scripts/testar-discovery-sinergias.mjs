@@ -20,7 +20,7 @@ function extractFunction(source, name) {
   throw new Error(`Função não fechada: ${name}`);
 }
 
-const relationForRule = vm.runInNewContext(extractFunction(discoverySource, "relationForRule"));
+const relationForRule = vm.runInNewContext(extractFunction(discoverySource, "relationForRule") + "\\nrelationForRule;");
 const konan = rules.find((rule) => rule.id === "konan-sword-of-paper-stun");
 const kakashi = rules.find((rule) => rule.id === "hatake-kakashi-s-finishing-raikiri-stun");
 const kurenai = rules.find((rule) => rule.id === "kurenai-tree-binding-itachi-tsukuyomi");
