@@ -468,6 +468,43 @@ assert.equal(giantState.teams[1].members[0].hp,65,
 assert.equal(giantState.teams[1].members[0].stacks.length,0,
   "O Web Stack aplicado por Giant Spider Web deve ser consumido.");
 
+const eightWaves=officialSasoriAbilities.find((item)=>item.id==="hiruko-sasori-s--eight-waves-of-needles-5");
+const eightWavesRecord=officialSasoriRecords.find((item)=>item.ability_id===eightWaves.id);
+const hirukoNeedlesId=eightWaves.character_variant_id;
+const alliedNeedleHit={id:"a2-needle-hit",character_variant_id:"a2",name:"Needle Follow-up",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const needleData={characters:[...characters,{id:hirukoNeedlesId,base_name:"Hiruko Sasori",variant_name:"Hiruko Sasori (S)",status:"confirmed"}],
+  abilities:[eightWaves,alliedNeedleHit,abilities.find((item)=>item.id==="a3-control"),abilities.find((item)=>item.id==="b1-hit")],
+  interpretations:new Map([[eightWaves.id,eightWavesRecord],
+    [alliedNeedleHit.id,{effects:[{type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}]}],
+    ["a3-control",interpretations.get("a3-control")],["b1-hit",interpretations.get("b1-hit")]])};
+assert.equal(engine.abilitySupport(eightWaves,eightWavesRecord).supported,true,
+  "Eight Waves of Needles deve ser elegível com Needle Marks temporárias e consumo reativo.");
+const needleState=engine.createMatch({teamA:[hirukoNeedlesId,"a2","a3"],teamB:["b1","b2","b3"],data:needleData,maxHealth:100,maxRounds:8,seed:792});
+needleState.teams[0].chakra.Tai=1;
+engine.commitTurn(needleState,0,[{characterId:hirukoNeedlesId,abilityId:eightWaves.id}]);
+assert.equal(needleState.teams[1].members[0].stacks.find((item)=>item.name==="Needle Marks").count,2,
+  "Eight Waves of Needles aplica duas Needle Marks ao alvo.");
+needleState.teams[1].chakra.Tai=1;
+engine.commitTurn(needleState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a2"}]);
+assert.equal(needleState.teams[1].members[0].stacks.find((item)=>item.name==="Needle Marks").count,2,
+  "Dano causado pelo inimigo não consome as marcas aplicadas por Hiruko.");
+needleState.teams[0].chakra.Tai=1;
+engine.commitTurn(needleState,0,[{characterId:"a2",abilityId:alliedNeedleHit.id,targetId:"b1"}]);
+assert.equal(needleState.teams[1].members[0].hp,70,
+  "O primeiro dano aliado causa 20 base + 10 affliction e consome uma Needle Mark.");
+assert.equal(needleState.teams[1].members[0].stacks.find((item)=>item.name==="Needle Marks").count,1,
+  "A primeira reação consome exatamente uma Needle Mark.");
+needleState.teams[1].chakra.Tai=1;
+engine.commitTurn(needleState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a2"}]);
+assert.equal(needleState.teams[1].members[0].stacks.find((item)=>item.name==="Needle Marks").count,1,
+  "O ataque do inimigo não deve consumir a segunda Needle Mark.");
+needleState.teams[0].chakra.Tai=1;
+engine.commitTurn(needleState,0,[{characterId:"a3",abilityId:"a3-control",targetId:"b1"}]);
+assert.equal(needleState.teams[1].members[0].hp,40,
+  "O segundo dano aliado também causa 20 base + 10 affliction.");
+assert.equal(needleState.teams[1].members[0].stacks.filter((item)=>item.name==="Needle Marks").length,0,
+  "A segunda reação consome a última Needle Mark.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
