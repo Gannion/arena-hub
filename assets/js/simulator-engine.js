@@ -69,6 +69,9 @@
       duration(effect.duration) !== null;
     if (type === "mechanic_suppression") return target === "enemy" &&
       duration(effect.duration) !== null && ["damage_reduction", "invulnerability"].includes(effect.suppression);
+    if (type === "delayed_damage") return number(effect.amount) !== null &&
+      ["enemy", "all_enemies"].includes(target) && duration(effect.duration) === 1 &&
+      ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -176,7 +179,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], suppressedMechanics: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -235,6 +238,17 @@
       unit.suppressedMechanics = unit.suppressedMechanics.filter((effect) => effect.until >= state.round);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
     });
+    team.members.forEach((unit) => {
+      const due = unit.delayedDamage.filter((effect) => effect.dueOwnTurn <= team.ownTurn);
+      unit.delayedDamage = unit.delayedDamage.filter((effect) => effect.dueOwnTurn > team.ownTurn);
+      due.forEach((effect) => {
+        const dealt = applyDamage(state, state.teams[effect.sourceSide], unit, effect.amount, effect.damageType, effect.abilityName);
+        state.log.push({ type: "delayed", round: state.round, side: effect.sourceSide,
+          text: unit.name + " recebeu " + dealt + " de dano atrasado de " + effect.abilityName + "." });
+      });
+    });
+    checkWinner(state);
+    if (state.finished) return;
     const gain = firstMove ? 1 : team.chakraToDraw;
     drawChakra(state, team, gain);
     state.log.push({ type: "turn", round: state.round, side, text: team.name + " recebe " + gain + " chakra aleatório." });
@@ -351,6 +365,16 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "delayed_damage") {
+      const selected = targets.length ? targets : (/all_enemies/.test(target) ? alive(enemy) : []);
+      const targetTeam = state.teams[1 - side];
+      selected.forEach((targetUnit) => targetUnit.delayedDamage.push({
+        amount, damageType: effect.damage_type === "piercing" ? "piercing_damage" :
+          effect.damage_type === "affliction" ? "affliction_damage" : "damage",
+        sourceSide: side, abilityName: ability.name, dueOwnTurn: targetTeam.ownTurn + 1
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "próximo turno" }));
+    }
     if (type === "mechanic_suppression") {
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
