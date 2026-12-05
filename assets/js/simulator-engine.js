@@ -200,7 +200,8 @@
 
   function applyEffect(state, side, actor, ability, effect, targetId) {
     const own = state.teams[side], enemy = state.teams[1 - side];
-    const targets = parseTarget(targetId, state, side, effect);
+    const target = targetKind(effect);
+    const targets = /^self$/.test(target) ? [actor] : parseTarget(targetId, state, side, effect);
     const type = norm(effect.type);
     const amount = number(effect.amount);
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
