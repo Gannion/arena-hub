@@ -24,7 +24,7 @@ const interpretations = new Map([
   ["a2-guard",{effects:[{type:"damage_reduction",target:"self",amount:10,duration:"2 turns",evidence:"10 reduction for 2 turns",review_status:"manually_reviewed"}]}],
   ["a3-control",{effects:[
     {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
-    {type:"stun",target:"enemy",duration:"1 turn",evidence:"stun 1 turn",review_status:"manually_reviewed"}
+    {type:"stun",target:"enemy",scope:["physical"],duration:"1 turn",evidence:"stun 1 turn",review_status:"manually_reviewed"}
   ]}],
   ...["b1","b2","b3"].map((id) => [id+"-hit",{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]}])
 ]);
