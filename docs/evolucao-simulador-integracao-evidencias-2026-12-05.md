@@ -162,3 +162,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - O teste usa uma aplicação controlada de Web Stacks e as duas habilidades reais de Kidoumaru; valida dano, consumo, bônus por alvo e isolamento dos stacks.
 - A validação completa passou no commit `4a5de9f`. Cobertura atual: **126/1.031 (aprox. 12,2%)**.
 - A origem oficial dos Web Stacks ainda não está integralmente simulada: The Spider's Web exige gatilho reativo por habilidade ofensiva e Giant Spider Web contém um debuff de dano causado ainda não modelado. Esses geradores não foram liberados por aproximação.
+
+
+## The Spider's Web — marca permanente e Web Stack reativo
+
+- Foi modelada a marca permanente de **The Spider's Web** em todos os inimigos e o gatilho reativo que concede 1 Web Stack quando cada inimigo marcado usa uma habilidade ofensiva.
+- O stack é aplicado ao personagem que efetivamente executou a habilidade ofensiva, não a todos os inimigos marcados. Inimigos que ainda não atacaram permanecem sem stack.
+- A habilidade ignora invulnerabilidade para a aplicação da marca, conforme a interpretação revisada.
+- A substituição por **Sticky Golden Arrow** foi habilitada a partir da nota explícita “vira Sticky Golden Arrow”; a alternativa permanece oculta antes da ativação e fica disponível depois do uso de The Spider's Web.
+- O teste real valida a sequência: marca os inimigos, b1 ataca e recebe 1 Web Stack, Kidoumaru usa Sticky Golden Arrow, causa 25 + 10 de dano e consome apenas o stack do alvo atingido.
+- A validação completa passou no commit `226f3ae`. Cobertura atual: **134/1.031 (aprox. 13,0%)**.
