@@ -119,7 +119,7 @@
         const blocksReduction = /reduzir dano/.test(evidence) &&
           /n[aã]o pode reduzir dano|n[aã]o poder[aá] reduzir dano|impede.{0,35}reduzir dano|incapaz de reduzir dano/.test(notes);
         const blocksInvulnerability = /invulner/.test(evidence) &&
-          /n[aã]o pode (?:ficar|se tornar) invulner[aá]vel|n[aã]o poder[aá] se tornar invulner[aá]vel|impede.{0,45}(?:ficar|se tornar) invulner[aá]vel|incapaz de.{0,25}invulner[aá]vel/.test(notes);
+          /n[aã]o pode (?:ficar|se tornar) invulner[aá]vel|n[aã]o poder[aá] se tornar invulner[aá]vel|nem (?:ficar|se tornar) invulner[aá]vel|impede.{0,45}(?:ficar|se tornar) invulner[aá]vel|incapaz de.{0,25}invulner[aá]vel/.test(notes);
         if (blocksReduction) return { ...effect, suppression: "damage_reduction" };
         if (blocksInvulnerability) return { ...effect, suppression: "invulnerability" };
       }
