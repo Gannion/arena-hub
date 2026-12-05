@@ -29,6 +29,12 @@
     defense_disruption: "Quebra de defesa"
   }[relation] || String(relation || "Interação").replace(/[-_]+/g, " ").replace(/\\b\\w/g, (letter) => letter.toLocaleUpperCase("pt-BR")));
 
+  function relationForRule(rule) {
+    if (rule?.relation === "setup_payoff" && rule.provider_match?.kind === "enemy_stun") return "setup_payoff_stun";
+    if (rule?.relation === "setup_payoff" && rule.provider_match?.kind === "enemy_damage_taken_amplification") return "damage_amplification";
+    return rule?.relation || rule?.id || "reviewed_synergy";
+  }
+
   function explainRelation(relation) {
     const provider = relation.providerAbilityName || "a habilidade de apoio";
     const consumer = (relation.consumerAbilityNames || [relation.consumerAbilityName || "a habilidade principal"]).join(", ");
@@ -478,7 +484,7 @@
           const matches = semanticSynergyMatches([profiles.get(consumer.id), profiles.get(provider.id)]);
           matches.filter((match) => match.rule.id === task.rule.id).forEach((match) => {
             match.providerHits.forEach((hit) => addRelation(pairMap, consumer.id, provider.id, {
-              relation: task.rule.relation || task.rule.id || "reviewed_synergy",
+              relation: relationForRule(task.rule),
               relationTitle: task.rule.title,
               providerAbilityId: hit.ability.id,
               consumerAbilityId: match.consumerAbility.id,
