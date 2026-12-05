@@ -6,7 +6,10 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 
 - `index.html`: página e navegação principal.
 - `assets/css/style.css`: identidade visual e layout responsivo.
-- `assets/js/app.js`: carregamento dos conjuntos de dados, busca, filtros e fichas expansíveis.
+- `assets/js/app.js`: carregamento dos conjuntos de dados, busca, filtros, fichas e navegação.
+- `assets/js/synergy-discovery.js`: descoberta e ranking de sinergias do Montador.
+- `assets/js/simulator-engine.js` e `assets/js/simulator-ui.js`: motor e interface experimental de simulação.
+- `scripts/testar-simulador.mjs`: regressões do motor de simulação.
 - `data/personagens.json`: personagens e variantes jogáveis.
 - `data/habilidades.json`: habilidades vinculadas ao ID exato da variante.
 - `data/missoes.json`: missões, requisitos e recompensas de desbloqueio.
@@ -20,6 +23,7 @@ MVP gratuito para organizar informações e ferramentas de Naruto Arena Classic.
 - `docs/roadmap-atualizado.md`: estado e próximos marcos do recomendador e do simulador.
 - `docs/sinergias-curadas.md`: regras semânticas curadas, evidências e limitações.
 - `docs/simulador-prontidao.md`: auditoria de dados e bloqueios para simulação fiel.
+- `docs/auditoria-restante-e-simulador-2026-12-05.md`: estado da auditoria, cobertura e limites do simulador.
 - `data/schemas/`: contratos JSON para validar cada conjunto de dados.
 - `docs/modelo-de-dados.md`: modelo de dados e princípios de evidência.
 - `scripts/coletar-dados-oficiais.mjs`: coleta pública de personagens, habilidades e missões do próprio jogo para staging.
@@ -43,7 +47,11 @@ A enciclopédia já carrega os quatro conjuntos JSON, oferece busca por nome/var
 
 A coleta oficial já foi executada com sucesso pelo GitHub Actions, sem exigir computador local. O catálogo foi importado para a base canônica: 228 personagens/variantes vindos do endpoint oficial, mais Roshi incluído com evidência reportada pelo usuário porque não apareceu nesse endpoint; 1.031 habilidades oficiais vinculadas às variantes; e 239 missões extraídas do bundle público, das quais 206 possuem recompensa de personagem. Os snapshots brutos permanecem em `data/importacao-oficial/`. A base foi verificada quanto a IDs duplicados, habilidades sem personagem, recompensas sem personagem e fontes ausentes: nenhum problema encontrado. Consulte `docs/coleta-dados-oficiais.md` e `docs/comparativo-helper-vs-oficial-2026-12-03.md`. O snapshot histórico do Naruto Helper de 2022 é usado apenas para comparação de nomenclatura e evidências históricas, não como fonte atual de mecânicas.
 
-As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O módulo Missões está ativo e dividido em duas sessões: Missões de personagens (206 registros) e Missões cosméticas (33 registros, incluindo skins, títulos/ranks e outras recompensas visuais). Ambas oferecem busca textual e visualização dos objetivos, pré-requisitos e personagens necessários. Minha coleção está ativa: o usuário marca manualmente os personagens desbloqueados, com persistência local no navegador e backup por exportação/importação JSON. O Montador está ativo para criar, salvar e excluir equipes de três ninjas, usando exclusivamente personagens desbloqueados na coleção. Coleção e equipes compartilham persistência local e backup JSON. Análise de equipes: o Montador classifica cobertura textual de dano, controle, proteção, sustentação, suporte à equipe e pressão em área. Também identifica referências explícitas entre habilidades dentro do kit de uma mesma variante. O motor semântico cruza regras revisadas e evidências literais com parceiros da equipe; relações candidatas são mostradas separadamente, sem status de confirmação. As sugestões usam apenas personagens desbloqueados e priorizam, em ordem lexicográfica, interações revisadas, interações candidatas, cobertura de funções e diversidade. Não são simulações nem previsão de vitória. Roshi está cadastrado com evidência reportada pelo usuário, aguardando reconciliação com o endpoint público.
+As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O módulo Missões está ativo e dividido em duas sessões: Missões de personagens (206 registros) e Missões cosméticas (33 registros, incluindo skins, títulos/ranks e outras recompensas visuais). Ambas oferecem busca textual e visualização dos objetivos, pré-requisitos e personagens necessários. Minha coleção está ativa: o usuário marca manualmente os personagens desbloqueados, com persistência local no navegador e backup por exportação/importação JSON. O Montador está ativo para criar, salvar e excluir equipes de três ninjas, usando exclusivamente personagens desbloqueados na coleção. Coleção e equipes compartilham persistência local e backup JSON. A análise de equipes combina funções táticas, regras curadas e o grafo de relações candidatas. A base atual tem 14 regras curadas e 1.393 relações candidatas; candidatos não são tratados como sinergias confirmadas. O gerador considera o ninja escolhido tanto como consumidor quanto como provedor, avalia pares alternativos e separa conflitos de gatilho de sinergias positivas.
+
+O Simulador experimental está ativo em dois modos: Manual (jogador vs. IA), com seleção de habilidade, alvo e ordem da fila, e Automático (IA vs. IA), com lotes de 10 a 1.000 partidas e estatísticas de vitória, rodadas, dano, chakra, sobreviventes e nocautes. A cobertura atual é de 89 das 1.031 habilidades. Habilidades com efeitos condicionais ou mecânicas ainda não reproduzidas ficam indisponíveis; portanto, o resultado é uma comparação de cenário, não previsão de vitória real nem prova competitiva. O valor inicial de vida padrão de 100 é configurável e não é presumido como regra do jogo.
+
+A auditoria competitiva ainda não está encerrada: os 28 cenários de validação em partidas reais permanecem pendentes. As oito variantes da Major Update 2.1.4 e suas 40 habilidades estão em staging para interpretação manual e não entram no roster canônico até a revisão. Roshi está cadastrado com evidência reportada pelo usuário, aguardando reconciliação com o endpoint público.
 
 ## Fontes iniciais
 
@@ -53,7 +61,7 @@ As habilidades oficiais já estão cadastradas e vinculadas a cada variante. O m
 
 
 ### Sinergias semânticas
-O modelo cobre seis famílias gerais: preparação/aproveitamento, suporte de recurso, suporte reativo, janela de proteção, controle/contrajogo e sequência interna de kit. Há quatro regras curadas, incluindo a interação de classe Mental entre Demonic Illusion: Tree Binding Death (Kurenai) e Tsukuyomi (Itachi). O motor suporta oito tipos de provedor e identifica relações candidatas em outras variantes, sempre rotuladas como não revisadas. Geração para aliado, redução de custo e remoção/roubo de chakra inimigo permanecem conceitos distintos. Evidências e limitações são exibidas; não há previsão de vitória.
+O modelo cobre famílias de preparação/aproveitamento, suporte de recurso, suporte reativo, janela de proteção, limpeza, imunidade, controle e contrajogo. Há 14 regras curadas, incluindo a interação de classe Mental entre Demonic Illusion: Tree Binding Death (Kurenai) e Tsukuyomi (Itachi). O motor suporta oito tipos de provedor e identifica relações candidatas em outras variantes, sempre rotuladas como não revisadas. Geração para aliado, redução de custo e remoção/roubo de chakra inimigo permanecem conceitos distintos. Evidências e limitações são exibidas; não há previsão de vitória.
 
 
 ### Leitura tática das habilidades
