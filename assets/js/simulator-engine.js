@@ -100,10 +100,17 @@
       }
     });
     const markDuration = rawEffects.find((effect) => effect.type === "mark")?.duration;
+    const reactiveCounterDuration = rawEffects.find((effect) =>
+      ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(effect.type) &&
+      duration(effect.duration) !== null)?.duration;
     const ownStateDuration = rawEffects.find((effect) =>
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "reactive_damage" && !duration(effect.duration) && reactiveCounterDuration &&
+          /counterad|countered/i.test(String(effect.trigger || ""))) {
+        return { ...effect, duration: reactiveCounterDuration };
+      }
       if (["ability_unlock", "conditional_damage_bonus"].includes(effect.type) &&
           effect.target === "self_ability" && !duration(effect.duration) && ownStateDuration &&
           /enquanto|while/i.test(String(effect.duration || ""))) return { ...effect, duration: ownStateDuration };
