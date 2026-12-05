@@ -67,6 +67,8 @@
       typeof (effect.affected_ability_name || effect.affected_ability || effect.evidence) === "string" &&
       Boolean(effect.affected_ability_name || effect.affected_ability || effect.evidence) &&
       duration(effect.duration) !== null;
+    if (type === "mechanic_suppression") return target === "enemy" &&
+      duration(effect.duration) !== null && ["damage_reduction", "invulnerability"].includes(effect.suppression);
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -111,6 +113,16 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "mechanic_suppression" && effect.target === "enemy") {
+        const evidence = norm(effect.evidence);
+        const notes = norm(interpretation?.review_notes);
+        const blocksReduction = /reduzir dano/.test(evidence) &&
+          /n[aã]o pode reduzir dano|n[aã]o poder[aá] reduzir dano|impede.{0,35}reduzir dano|incapaz de reduzir dano/.test(notes);
+        const blocksInvulnerability = /invulner/.test(evidence) &&
+          /n[aã]o pode (?:ficar|se tornar) invulner[aá]vel|n[aã]o poder[aá] se tornar invulner[aá]vel|impede.{0,45}(?:ficar|se tornar) invulner[aá]vel|incapaz de.{0,25}invulner[aá]vel/.test(notes);
+        if (blocksReduction) return { ...effect, suppression: "damage_reduction" };
+        if (blocksInvulnerability) return { ...effect, suppression: "invulnerability" };
+      }
       if (effect.type === "reactive_damage" && !duration(effect.duration) && reactiveCounterDuration &&
           /counterad|countered/i.test(String(effect.trigger || ""))) {
         return { ...effect, duration: reactiveCounterDuration };
@@ -164,7 +176,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], suppressedMechanics: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -220,6 +232,7 @@
       unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
+      unit.suppressedMechanics = unit.suppressedMechanics.filter((effect) => effect.until >= state.round);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
     });
     const gain = firstMove ? 1 : team.chakraToDraw;
@@ -293,7 +306,9 @@
         target.shield -= absorbed;
         remaining -= absorbed;
       }
-      if (kind === "damage" && remaining > 0 && target.damageReduction > 0) {
+      const reductionSuppressed = (target.suppressedMechanics || []).some((item) =>
+        item.mechanic === "damage_reduction" && item.until >= state.round);
+      if (kind === "damage" && remaining > 0 && target.damageReduction > 0 && !reductionSuppressed) {
         remaining = Math.max(0, remaining - target.damageReduction);
       }
     }
@@ -336,6 +351,14 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "mechanic_suppression") {
+      const selected = targets.length ? targets : [];
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => targetUnit.suppressedMechanics.push({
+        mechanic: effect.suppression, sourceAbilityId: ability.id, until
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: effect.suppression + " por " + durationRemaining(effect, state.round) + " turno(s)" }));
+    }
     if (type === "ability_replacement") {
       const replacementName = norm(effect.affected_ability_name || effect.affected_ability || effect.evidence);
       const alternate = actor.skills.find((item) => norm(item.ability.name) === replacementName);
@@ -416,8 +439,13 @@
     }
     if (type === "invulnerability") {
       const selected = targets.length ? targets : [actor];
-      selected.forEach((target) => { target.invulnerableUntil = Math.max(target.invulnerableUntil, state.round + durationRemaining(effect, state.round) - 1); });
-      return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
+      selected.forEach((target) => {
+        const suppressed = (target.suppressedMechanics || []).some((item) =>
+          item.mechanic === "invulnerability" && item.until >= state.round);
+        if (!suppressed) target.invulnerableUntil = Math.max(target.invulnerableUntil, state.round + durationRemaining(effect, state.round) - 1);
+      });
+      return selected.map((target) => ({ target: target.name, effect: type,
+        value: (target.suppressedMechanics || []).some((item) => item.mechanic === "invulnerability" && item.until >= state.round) ? "suprimida" : durationRemaining(effect, state.round) });
     }
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
