@@ -505,8 +505,8 @@
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "marcado" }));
     }
     if (type === "reactive_stack_application") {
-      const selected = targets.length ? targets : (abilitySupport(ability, interpretation).effects.some((item) =>
-        item.type === "enemy_mark" && item.target === "all_enemies") ? alive(enemy) : []);
+      const selected = targets.length ? targets : alive(enemy).filter((targetUnit) =>
+        targetUnit.marks.some((mark) => mark.sourceAbilityId === ability.id && mark.sourceSide === side));
       const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
         type: "reactive_stack_application", mode: "marked_actor", sourceId: actor.id,
