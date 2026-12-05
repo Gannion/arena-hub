@@ -104,7 +104,7 @@ As 40 habilidades continuam em staging com status `pending_manual_interpretation
 
 ## Simulador — primeira etapa implementada
 
-O Arena Hub agora tem uma área experimental com dois modos:
+O Arena Hub agora tem uma área experimental com dois modos. A primeira medição automatizada encontrou **89 de 1.031 habilidades elegíveis** sem efeitos fora do escopo; as outras 942 ficam bloqueadas até o motor cobrir todas as suas mecânicas:
 
 - **Manual — você vs. IA:** escolha uma habilidade por ninja, defina o alvo e ordene a fila de resolução.
 - **Automático — IA vs. IA:** execute de 10 a 1.000 partidas com equipes fixas e compare estatísticas agregadas.
