@@ -64,7 +64,8 @@
         !/por [\w' -]{3,}/.test(norm(effect.trigger));
       const namedMarkBonus = target === "enemy_marked" && Array.isArray(effect.scope) && effect.scope.length > 0 &&
         effect.scope.every((id) => typeof id === "string" && /^[a-z0-9-]+$/.test(id)) && duration(effect.duration) !== null;
-      return number(effect.amount) !== null && (genericStun || namedMarkBonus);
+      const namedMarkTrigger = target === "enemy" && /^alvo (?:afetado|marcado) por .+$/i.test(String(effect.trigger || ""));
+      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger);
     }
     return false;
   };
@@ -290,6 +291,19 @@
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " dano preparado" }));
       }
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
+      const namedMark = norm(effect.trigger).match(/^alvo (?:afetado|marcado) por (.+)$/);
+      if (namedMark) {
+        const requiredName = namedMark[1].trim();
+        return selected.filter((targetUnit) => targetUnit.marks.some((mark) =>
+          norm(mark.sourceAbilityName) === requiredName && mark.until >= state.round))
+          .map((targetUnit) => {
+            const configured = targetUnit.markBonuses.some((bonus) => bonus.abilityIds.includes(ability.id) &&
+              targetUnit.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
+            return { target: targetUnit.name, effect: type,
+              value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name),
+              conditionalBonus: !configured };
+          });
+      }
       return selected.filter((targetUnit) => targetUnit.stunned.some((status) => status.until >= state.round))
         .map((targetUnit) => ({ target: targetUnit.name, effect: type, value: applyDamage(state, own, targetUnit, amount, "damage", ability.name) }));
     }
