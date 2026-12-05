@@ -1,0 +1,92 @@
+import fs from "node:fs";
+import vm from "node:vm";
+import assert from "node:assert/strict";
+
+const source = fs.readFileSync(new URL("../assets/js/simulator-engine.js", import.meta.url), "utf8");
+const context = {};
+vm.runInNewContext(source, context);
+const engine = context.ArenaSimulatorEngine;
+assert.ok(engine, "O motor precisa ser exposto para a interface e os testes.");
+
+const characters = ["a1","a2","a3","b1","b2","b3"].map((id) => ({
+  id, base_name: id.toUpperCase(), variant_name: id.toUpperCase(), status: "confirmed"
+}));
+const abilities = [
+  { id:"a1-hit", character_variant_id:"a1", name:"Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] },
+  { id:"a2-guard", character_variant_id:"a2", name:"Guard", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant"] },
+  { id:"a3-control", character_variant_id:"a3", name:"Control Hit", status:"confirmed", cooldown:"1", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] },
+  { id:"b1-hit", character_variant_id:"b1", name:"Enemy Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] },
+  { id:"b2-hit", character_variant_id:"b2", name:"Enemy Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] },
+  { id:"b3-hit", character_variant_id:"b3", name:"Enemy Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] }
+];
+const interpretations = new Map([
+  ["a1-hit",{effects:[{type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}]}],
+  ["a2-guard",{effects:[{type:"damage_reduction",target:"self",amount:10,duration:"2 turns",evidence:"10 reduction for 2 turns",review_status:"manually_reviewed"}]}],
+  ["a3-control",{effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
+    {type:"stun",target:"enemy",duration:"1 turn",evidence:"stun 1 turn",review_status:"manually_reviewed"}
+  ]}],
+  ...["b1","b2","b3"].map((id) => [id+"-hit",{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]}])
+]);
+const data = {characters,abilities,interpretations};
+const teams = {teamA:["a1","a2","a3"],teamB:["b1","b2","b3"]};
+const state = engine.createMatch({...teams,data,maxHealth:100,maxRounds:10,seed:42});
+assert.equal(engine.totalChakra(state.teams[0]),1,"Primeiro jogador recebe um chakra no primeiro turno.");
+assert.equal(engine.totalChakra(state.teams[1]),0,"A equipe adversária ainda não iniciou o turno.");
+const first = engine.commitTurn(state,0,[
+  {characterId:"a1",abilityId:"a1-hit",targetId:"b1"},
+  {characterId:"a1",abilityId:"a1-hit",targetId:"b2"}
+]);
+assert.equal(first.filter((item)=>item.ok).length,1,"Um ninja só pode usar uma habilidade por turno.");
+assert.equal(state.teams[1].members[0].hp,80,"Dano direto deve reduzir a vida do alvo.");
+assert.equal(engine.totalChakra(state.teams[1]),3,"A segunda equipe recebe um chakra por ninja vivo.");
+assert.equal(engine.availableSkills(state,1,state.teams[1].members[0]).length,1,"Habilidade inimiga fica disponível sem status impeditivo.");
+
+const controlState = engine.createMatch({...teams,data,maxHealth:100,maxRounds:10,seed:9});
+engine.commitTurn(controlState,0,[{characterId:"a3",abilityId:"a3-control",targetId:"b1"}]);
+assert.equal(controlState.teams[1].members[0].hp,80,"O golpe de controle aplica seu dano.");
+assert.equal(engine.availableSkills(controlState,1,controlState.teams[1].members[0]).length,0,"Stun de 1 turno bloqueia a habilidade do alvo no turno seguinte.");
+
+const cooldownState = engine.createMatch({...teams,data,maxHealth:100,maxRounds:10,seed:11});
+engine.commitTurn(cooldownState,0,[{characterId:"a3",abilityId:"a3-control",targetId:"b1"}]);
+engine.commitTurn(cooldownState,1,[]);
+assert.equal(engine.availableSkills(cooldownState,0,cooldownState.teams[0].members[2]).some((item)=>item.ability.id==="a3-control"),false,
+  "Cooldown 1 mantém a habilidade indisponível no próximo turno próprio.");
+engine.commitTurn(cooldownState,0,[]);
+engine.commitTurn(cooldownState,1,[]);
+assert.equal(engine.availableSkills(cooldownState,0,cooldownState.teams[0].members[2]).some((item)=>item.ability.id==="a3-control"),true,
+  "A habilidade volta a ficar disponível após cumprir o cooldown.");
+
+const damageTypes = [
+  ["damage",95,0],
+  ["piercing_damage",90,0],
+  ["affliction_damage",80,10]
+];
+for (const [type,expectedHp,expectedShield] of damageTypes) {
+  const id = "a1-"+type;
+  const testAbility = {id,character_variant_id:"a1",name:type,status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+  const localData = {...data,abilities:[testAbility]};
+  const localInterpretations = new Map([[id,{effects:[{type,target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}]}]]);
+  const localState = engine.createMatch({teamA:["a1","a2","a3"],teamB:["b1","b2","b3"],data:{...localData,interpretations:localInterpretations},maxHealth:100,seed:3});
+  localState.teams[1].members[0].shield = 10;
+  localState.teams[1].members[0].shieldUntil = 5;
+  localState.teams[1].members[0].damageReduction = 5;
+  localState.teams[1].members[0].damageReductionUntil = 5;
+  engine.commitTurn(localState,0,[{characterId:"a1",abilityId:id,targetId:"b1"}]);
+  assert.equal(localState.teams[1].members[0].hp,expectedHp,type+" must respect the documented defense interaction.");
+  assert.equal(localState.teams[1].members[0].shield,expectedShield,type+" must respect destructible defense interaction.");
+}
+
+const batch = engine.runBatch({...teams,data,count:10,maxHealth:100,maxRounds:5,seed:123});
+assert.equal(batch.count,10,"O modo automático precisa executar o lote solicitado.");
+assert.ok(batch.averageRounds > 0 && batch.averageRounds <= 5,"O lote deve reportar rodadas médias válidas.");
+assert.equal(batch.winsA+batch.winsB+batch.draws,10,"Todos os resultados do lote precisam ser contabilizados.");
+
+const realAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
+const realInterpretations = new Map(JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records.map((record)=>[record.ability_id,record]));
+const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2");
+assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
+assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,true,
+  "Chidori, com dano perfurante direto e revisado, deve ser elegível para simulação.");
+
+console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
