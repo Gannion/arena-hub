@@ -35,5 +35,7 @@ jobs:
         run: node scripts/testar-montador-equipes.mjs
       - name: Testar descoberta e ranking de sinergias
         run: node scripts/testar-discovery-sinergias.mjs
+      - name: Testar motor de simulação
+        run: node scripts/testar-simulador.mjs
       - name: Testar Major Update 2.1.4 e fila de revisão
         run: node scripts/testar-major-update-2.1.4.mjs
