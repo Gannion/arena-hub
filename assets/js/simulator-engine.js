@@ -67,9 +67,10 @@
       const namedMarkBonus = target === "enemy_marked" && Array.isArray(effect.scope) && effect.scope.length > 0 &&
         effect.scope.every((id) => typeof id === "string" && /^[a-z0-9-]+$/.test(id)) && duration(effect.duration) !== null;
       const namedMarkTrigger = target === "enemy" && /^alvo (?:afetado|marcado) por .+$/i.test(String(effect.trigger || ""));
+      const namedSelfState = target === "enemy" && /^[\w\s:'-]+ ativo$/i.test(String(effect.trigger || ""));
       const ownAbilityBonus = target === "self_ability" && typeof effect.affected_ability_id === "string" &&
         Boolean(effect.affected_ability_id) && duration(effect.duration) !== null;
-      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || ownAbilityBonus);
+      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus);
     }
     return false;
   };
@@ -338,6 +339,13 @@
               value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name),
               conditionalBonus: !configured };
           });
+      }
+      const activeStateName = norm(effect.trigger).replace(/\s+ativo$/i, "").trim();
+      if (activeStateName) {
+        return selected.filter(() => actor.abilityStates.some((status) =>
+          norm(status.sourceAbilityName) === activeStateName && status.until >= state.round))
+          .map((targetUnit) => ({ target: targetUnit.name, effect: type,
+            value: applyDamage(state, own, targetUnit, amount, "damage", ability.name), conditionalBonus: true }));
       }
       return selected.filter((targetUnit) => targetUnit.stunned.some((status) => status.until >= state.round))
         .map((targetUnit) => ({ target: targetUnit.name, effect: type, value: applyDamage(state, own, targetUnit, amount, "damage", ability.name) }));
