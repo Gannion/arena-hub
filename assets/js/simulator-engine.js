@@ -72,6 +72,11 @@
     if (type === "delayed_damage") return number(effect.amount) !== null &&
       ["enemy", "all_enemies"].includes(target) && duration(effect.duration) === 1 &&
       ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
+    if (type === "effect_application") return effect.affected_ability === "Venom Stack" &&
+      ["enemy", "all_other_enemies"].includes(target);
+    if (type === "cost_increase") return target === "self_ability" &&
+      number(effect.amount) !== null && effect.amount > 0 &&
+      /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null;
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -85,7 +90,8 @@
         Boolean(effect.affected_ability_id) && duration(effect.duration) !== null;
       const namedAbilityBonus = target === "enemy" && typeof effect.affected_ability === "string" &&
         Boolean(effect.affected_ability) && duration(effect.duration) !== null;
-      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus);
+      const namedStackBonus = target === "enemy" && /^alvo j[aá] possuir venom stack$/.test(norm(effect.trigger));
+      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus);
     }
     return false;
   };
@@ -127,6 +133,12 @@
           /n[aã]o pode (?:ficar|se tornar) invulner[aá]vel|n[aã]o poder[aá] se tornar invulner[aá]vel|nem (?:ficar|se tornar) invulner[aá]vel|impede.{0,45}(?:ficar|se tornar) invulner[aá]vel|incapaz de.{0,25}invulner[aá]vel/.test(notes);
         if (blocksReduction) return { ...effect, suppression: "damage_reduction" };
         if (blocksInvulnerability) return { ...effect, suppression: "invulnerability" };
+      }
+      if (effect.type === "conditional_damage_bonus" && /^alvo j[aá] possuir venom stack$/.test(norm(effect.trigger)) &&
+          !effect.damage_type) {
+        const baseDamage = rawEffects.find((candidate) => candidate.type === "damage" && candidate.target === "enemy");
+        if (baseDamage?.damage_type) return { ...effect, damage_type: baseDamage.damage_type };
+        if (baseDamage && /affliction/.test(norm(baseDamage.evidence))) return { ...effect, damage_type: "affliction" };
       }
       if (effect.type === "stun" && typeof effect.scope === "string") {
         const scopeText = norm(effect.scope);
@@ -192,7 +204,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], abilityStates: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -258,6 +270,7 @@
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
       unit.suppressedMechanics = unit.suppressedMechanics.filter((effect) => effect.until >= state.round);
+      unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
     });
     team.members.forEach((unit) => {
@@ -280,9 +293,10 @@
     const energy = costOf(ability);
     return energy?.map((item) => item === RANDOM ? RANDOM : item) || null;
   }
-  function payCost(team, ability) {
+  function payCost(team, ability, extraRandom = 0) {
     const cost = normalizedCost(ability);
     if (!cost) return false;
+    for (let index = 0; index < extraRandom; index += 1) cost.push(RANDOM);
     const fixed = cost.filter((item) => item !== RANDOM);
     const randomCount = cost.length - fixed.length;
     const required = { Tai: 0, Blood: 0, Nin: 0, Gen: 0 };
@@ -300,9 +314,14 @@
     }
     return true;
   }
-  function canPay(team, ability) {
+  function extraCostFor(unit, ability, ownTurn) {
+    return (unit.costModifiers || []).filter((item) =>
+      item.abilityId === ability.id && item.untilOwnTurn >= ownTurn)
+      .reduce((sum, item) => sum + item.amount, 0);
+  }
+  function canPay(team, ability, unit) {
     const copy = { chakra: { ...team.chakra } };
-    return payCost(copy, ability);
+    return payCost(copy, ability, unit ? extraCostFor(unit, ability, team.ownTurn) : 0);
   }
 
   function targetOptions(state, side, effect) {
@@ -317,7 +336,8 @@
 
   function parseTarget(unitId, state, side, effect) {
     const options = targetOptions(state, side, effect);
-    if (/all_enemies|all_other_enemies/.test(targetKind(effect))) return options;
+    if (targetKind(effect) === "all_other_enemies") return options.filter((item) => item.id !== unitId);
+    if (targetKind(effect) === "all_enemies") return options;
     if (unitId && options.some((item) => item.id === unitId)) return options.filter((item) => item.id === unitId);
     if (/self/.test(targetKind(effect)) && !/ally/.test(targetKind(effect))) {
       const self = state.teams[side].members.find((item) => item.alive);
@@ -607,7 +627,7 @@
         !unit.usedThisTurn &&
         (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
         !isStunned(unit, item.ability, state.round) &&
-        canPay(team, item.ability);
+        canPay(team, item.ability, unit);
     });
   }
   function reactiveScopeMatches(effect, ability) {
@@ -714,7 +734,7 @@
     if (unit.usedThisTurn) return { ok: false, reason: "Este ninja já usou uma habilidade neste turno." };
     if ((unit.cooldownReady[action.abilityId] || 0) > team.ownTurn) return { ok: false, reason: "Cooldown ativo." };
     if (isStunned(unit, record.ability, state.round)) return { ok: false, reason: "Habilidade bloqueada por stun." };
-    if (!payCost(team, record.ability)) return { ok: false, reason: "Chakra insuficiente." };
+    if (!payCost(team, record.ability, extraCostFor(unit, record.ability, team.ownTurn))) return { ok: false, reason: "Chakra insuficiente." };
     const reactive = interceptReactiveEffects(state, side, unit, record.ability, action.targetId, record.interpretation);
     unit.usedThisTurn = true;
     const cooldown = Number(record.ability.cooldown);
