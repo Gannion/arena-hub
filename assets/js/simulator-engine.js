@@ -78,6 +78,11 @@
       number(effect.amount) !== null && effect.amount > 0;
     if (type === "stack_application") return target === "all_enemies" && effect.affected_ability === "Web Stack" &&
       number(effect.amount) !== null && effect.amount > 0;
+    if (type === "enemy_mark") return target === "all_enemies" && duration(effect.duration) !== null;
+    if (type === "reactive_stack_application") return target === "enemy" &&
+      effect.affected_ability === "Web Stack" && number(effect.amount) !== null &&
+      /habilidade ofensiva|offensive ability/i.test(String(effect.trigger || ""));
+    if (type === "mechanic_piercing") return target === "enemy" && /invulner/i.test(String(effect.evidence || ""));
     if (type === "stack_consumption") return target === "enemy" && effect.resource === "Web Stack";
     if (type === "destructible_defense_destruction") return target === "enemy";
     if (type === "cost_increase") return target === "self_ability" &&
@@ -172,8 +177,13 @@
         if (/n[aã]o chakra|non.?chakra/.test(scopeText)) return { ...effect, scope: ["non_chakra"] };
       }
       if (effect.type === "ability_replacement" && !duration(effect.duration) &&
-          /ap[oó]s uso|after use/i.test(String(effect.trigger || ""))) {
+          (/ap[oó]s uso|after use/i.test(String(effect.trigger || "")) ||
+           (effect.evidence && norm(interpretation?.review_notes).includes("vira " + norm(effect.evidence))))) {
         return { ...effect, duration: "permanente", inferred_duration: true };
+      }
+      if (effect.type === "reactive_stack_application" && !duration(effect.duration)) {
+        const markDuration = rawEffects.find((candidate) => candidate.type === "enemy_mark")?.duration;
+        if (markDuration) return { ...effect, duration: markDuration };
       }
       if (effect.type === "reactive_damage" && !duration(effect.duration) && reactiveCounterDuration &&
           /counterad|countered/i.test(String(effect.trigger || ""))) {
@@ -485,6 +495,27 @@
       selected.forEach((targetUnit) => targetUnit.marks.push({ sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
+    if (type === "enemy_mark") {
+      const selected = targets.length ? targets : [];
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => targetUnit.marks.push({
+        sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "marcado" }));
+    }
+    if (type === "reactive_stack_application") {
+      const selected = targets.length ? targets : (abilitySupport(ability, interpretation).effects.some((item) =>
+        item.type === "enemy_mark" && item.target === "all_enemies") ? alive(enemy) : []);
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
+        type: "reactive_stack_application", mode: "marked_actor", sourceId: actor.id,
+        sourceSide: side, abilityId: ability.id, abilityName: ability.name,
+        affectedAbility: effect.affected_ability, amount, trigger: effect.trigger,
+        scope: ["offensive"], until
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "gatilho reativo armado" }));
+    }
+    if (type === "mechanic_piercing") return [{ target: actor.name, effect: type, value: "ignora invulnerabilidade ao aplicar marca" }];
     if (type === "stack_application") {
       const stackName = String(effect.affected_ability || "");
       const selected = targets.length ? targets : [];
@@ -804,6 +835,15 @@
       if (!reactiveScopeMatches(effect, ability)) continue;
       if (/counter/.test(norm(effect.type)) && cannotBeCountered) continue;
       if (effect.type === "skill_reflection" && cannotBeReflected) continue;
+      if (effect.type === "reactive_stack_application") {
+        const stackName = String(effect.affectedAbility || effect.stackName || "Web Stack");
+        const existing = actor.stacks.find((item) => norm(item.name) === norm(stackName) && item.sourceSide === effect.sourceSide);
+        if (existing) existing.count += effect.amount;
+        else actor.stacks.push({ name: stackName, count: effect.amount, sourceSide: effect.sourceSide, sourceAbilityId: effect.abilityId });
+        state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
+          text: actor.name + " recebeu " + effect.amount + " " + stackName + " de " + effect.abilityName + "." });
+        continue;
+      }
       if (effect.type === "reactive_damage") {
         const dealt = applyDamage(state, state.teams[effect.sourceSide], actor, effect.amount, effect.damageType, effect.abilityName);
         effect.consumed = true;
