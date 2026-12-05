@@ -434,6 +434,7 @@ assert.equal(engine.availableSkills(spiderState,0,spiderUnit).some((item)=>item.
   "The Spider's Web deve ser substituída após o uso.");
 assert.equal(engine.availableSkills(spiderState,0,spiderUnit).some((item)=>item.ability.id===spiderAlt.id),true,
   "Sticky Golden Arrow deve ficar disponível após a substituição.");
+spiderState.teams[0].chakra.Blood=1;
 spiderState.teams[0].chakra.Tai=1;
 engine.commitTurn(spiderState,0,[{characterId:spiderKidoumaruId,abilityId:spiderAlt.id,targetId:"b1"}]);
 assert.equal(spiderState.teams[1].members[0].hp,65,
