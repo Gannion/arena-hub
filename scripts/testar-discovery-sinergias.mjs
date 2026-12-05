@@ -20,16 +20,18 @@ function extractFunction(source, name) {
   throw new Error(`Função não fechada: ${name}`);
 }
 
-// Regras revisadas precisam usar relações reconhecidas pelo ranking do novo Montador.
+const relationForRule = vm.runInNewContext(extractFunction(discoverySource, "relationForRule"));
 const konan = rules.find((rule) => rule.id === "konan-sword-of-paper-stun");
 const kakashi = rules.find((rule) => rule.id === "hatake-kakashi-s-finishing-raikiri-stun");
 const kurenai = rules.find((rule) => rule.id === "kurenai-tree-binding-itachi-tsukuyomi");
-assert.equal(konan?.relation, "setup_payoff_stun", "Konan deve entrar na estratégia de preparação por stun.");
-assert.equal(kakashi?.relation, "setup_payoff_stun", "Kakashi (S) deve entrar na estratégia de preparação por stun.");
-assert.equal(kurenai?.relation, "damage_amplification", "Kurenai + Itachi deve entrar na estratégia de amplificação de dano.");
+assert.equal(konan?.relation, "setup_payoff", "O catálogo mantém a família de dados compatível com o schema.");
+assert.equal(kakashi?.relation, "setup_payoff", "O catálogo mantém a família de dados compatível com o schema.");
+assert.equal(kurenai?.relation, "setup_payoff", "O catálogo mantém a família de dados compatível com o schema.");
+assert.equal(relationForRule(konan), "setup_payoff_stun", "O motor deve mapear setup de stun para a estratégia correspondente.");
+assert.equal(relationForRule(kakashi), "setup_payoff_stun", "Kakashi (S) deve ser reconhecido como preparação por stun.");
+assert.equal(relationForRule(kurenai), "damage_amplification", "Kurenai + Itachi deve ser reconhecido como amplificação de dano.");
 assert.match(discoverySource, /setup_payoff_stun/, "O novo Montador precisa reconhecer setup_payoff_stun nas estratégias.");
 
-// Executa as funções reais de pontuação e construção de sementes com uma pool controlada.
 const strategyDefinitions = [
   { id: "offense", relations: /damage_amplification|defense_disruption|setup_payoff_stun|defense_window_followup|counter_reflection_payoff/ },
   { id: "control", relations: /setup_payoff_stun|enemy_cooldown_setup|cooldown_support/ },
@@ -83,4 +85,4 @@ assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerA)), "A primeira 
 assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerB)), "O motor não pode parar após o primeiro par: deve avaliar alternativas da mesma estratégia.");
 assert.ok(offenseSeeds.length >= 2, "A estratégia deve produzir mais de uma equipe candidata quando há parceiros distintos.");
 
-console.log("Novo motor de descoberta validado: relações curadas classificadas corretamente, regras revisadas pontuadas e múltiplos pares avaliados por estratégia.");
+console.log("Novo motor de descoberta validado: regras curadas normalizadas, pontuação revisada e múltiplos pares avaliados por estratégia.");
