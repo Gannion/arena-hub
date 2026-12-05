@@ -32,12 +32,11 @@ assert.equal(relationForRule(kakashi), "setup_payoff_stun", "Kakashi (S) deve se
 assert.equal(relationForRule(kurenai), "damage_amplification", "Kurenai + Itachi deve ser reconhecido como amplificação de dano.");
 assert.match(discoverySource, /setup_payoff_stun/, "O novo Montador precisa reconhecer setup_payoff_stun nas estratégias.");
 
-const strategyDefinitions = [
-  { id: "offense", relations: /damage_amplification|defense_disruption|setup_payoff_stun|defense_window_followup|counter_reflection_payoff/ },
-  { id: "control", relations: /setup_payoff_stun|enemy_cooldown_setup|cooldown_support/ },
-  { id: "sustain", relations: /resource_support|protection_window|immunity_support|cleanse_support|cooldown_support|defense_window_followup/ },
-  { id: "reactive", relations: /counter_reflection_payoff|defense_window_followup|immunity_support/ }
-];
+const strategyStart = discoverySource.indexOf("const strategyDefinitions = [");
+const strategyEnd = discoverySource.indexOf("\\n  ];", strategyStart) + 5;
+assert.ok(strategyStart >= 0 && strategyEnd > strategyStart, "As estratégias reais do novo motor precisam estar declaradas.");
+const strategyDeclaration = discoverySource.slice(strategyStart, strategyEnd);
+const strategyDefinitions = vm.runInNewContext(strategyDeclaration + "\\nstrategyDefinitions;");
 const extracted = [
   extractFunction(discoverySource, "relationStrength"),
   extractFunction(discoverySource, "teamPairRecords"),
