@@ -419,7 +419,8 @@ const spiderData={characters:[...characters,{id:spiderKidoumaruId,base_name:"Kid
   abilities:[spiderWeb,spiderAlt,abilities.find((item)=>item.id==="b1-hit")],
   interpretations:new Map([[spiderWeb.id,spiderWebRecord],[spiderAlt.id,kidoumaruInterpretations.get(spiderAlt.id)],["b1-hit",interpretations.get("b1-hit")]])};
 assert.equal(engine.abilitySupport(spiderWeb,spiderWebRecord).supported,true,
-  "The Spider's Web deve ser elegível com marca permanente, ganho reativo de stack e substituição.");
+  "The Spider's Web deve ser elegível com marca permanente, ganho reativo de stack e substituição: " +
+  JSON.stringify(engine.abilitySupport(spiderWeb,spiderWebRecord)));
 const spiderState=engine.createMatch({teamA:[spiderKidoumaruId,"a2","a3"],teamB:["b1","b2","b3"],data:spiderData,maxHealth:100,maxRounds:7,seed:790});
 engine.commitTurn(spiderState,0,[{characterId:spiderKidoumaruId,abilityId:spiderWeb.id}]);
 assert.equal(engine.availableSkills(spiderState,0,spiderState.teams[0].members[0]).some((item)=>item.ability.id===spiderAlt.id),false,
