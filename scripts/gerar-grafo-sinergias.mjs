@@ -138,7 +138,7 @@ const add = (consumer, provider, relation, consumerEffect, providerEffect, reaso
     consumer_effect_resource: resolvedConsumerEffect.resource || null,
     consumer_effect_scope: resolvedConsumerEffect.scope || resolvedConsumerEffect.classes || null,
     consumer_effect_limitations: resolvedConsumerEffect.limitations || [],
-    consumer_ability_classes: (consumer.effect_type || []).filter((value) => /physical|chakra|mental|affliction|melee/i.test(norm(value))),
+    consumer_ability_classes: (consumer.effect_type || []).map((value) => norm(value).replace(/[^a-z_]/g, "")).filter((value) => /^(physical|chakra|mental|affliction|melee)$/.test(value)),
     provider_evidence: providerEffect.evidence,
     provider_effect_component: providerEffect.amplification_component || null,
     provider_effect_recipient_options: providerEffect.recipient_options || null,
