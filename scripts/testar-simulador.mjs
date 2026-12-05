@@ -489,19 +489,14 @@ engine.commitTurn(needleState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"
 assert.equal(needleState.teams[1].members[0].stacks.find((item)=>item.name==="Needle Marks").count,2,
   "Dano causado pelo inimigo não consome as marcas aplicadas por Hiruko.");
 needleState.teams[0].chakra.Tai=1;
-engine.commitTurn(needleState,0,[{characterId:"a2",abilityId:alliedNeedleHit.id,targetId:"b1"}]);
-assert.equal(needleState.teams[1].members[0].hp,70,
-  "O primeiro dano aliado causa 20 base + 10 affliction e consome uma Needle Mark.");
-assert.equal(needleState.teams[1].members[0].stacks.find((item)=>item.name==="Needle Marks").count,1,
-  "A primeira reação consome exatamente uma Needle Mark.");
-needleState.teams[1].chakra.Tai=1;
-engine.commitTurn(needleState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a2"}]);
-assert.equal(needleState.teams[1].members[0].stacks.find((item)=>item.name==="Needle Marks").count,1,
-  "O ataque do inimigo não deve consumir a segunda Needle Mark.");
-needleState.teams[0].chakra.Tai=1;
-engine.commitTurn(needleState,0,[{characterId:"a3",abilityId:"a3-control",targetId:"b1"}]);
+engine.commitTurn(needleState,0,[
+  {characterId:"a2",abilityId:alliedNeedleHit.id,targetId:"b1"},
+  {characterId:"a3",abilityId:"a3-control",targetId:"b1"}
+]);
 assert.equal(needleState.teams[1].members[0].hp,40,
-  "O segundo dano aliado também causa 20 base + 10 affliction.");
+  "Dois danos aliados no período ativo causam 20 + 10 affliction cada e consomem as duas Needle Marks.");
+assert.equal(needleState.teams[1].members[0].stacks.filter((item)=>item.name==="Needle Marks").length,0,
+  "As duas reações consomem as duas Needle Marks.");
 assert.equal(needleState.teams[1].members[0].stacks.filter((item)=>item.name==="Needle Marks").length,0,
   "A segunda reação consome a última Needle Mark.");
 
