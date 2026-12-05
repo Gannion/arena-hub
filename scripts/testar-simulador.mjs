@@ -500,6 +500,33 @@ assert.equal(needleState.teams[1].members[0].stacks.filter((item)=>item.name==="
 assert.equal(needleState.teams[1].members[0].stacks.filter((item)=>item.name==="Needle Marks").length,0,
   "A segunda reação consome a última Needle Mark.");
 
+const sandCloneTrap=officialSasoriAbilities.find((item)=>item.id==="hiruko-sasori-s--sand-clone-trap-2");
+const sandCloneRecord=officialSasoriRecords.find((item)=>item.ability_id===sandCloneTrap.id);
+const hirukoTrapId=sandCloneTrap.character_variant_id;
+const b2Hit={id:"b2-hit",character_variant_id:"b2",name:"Second Attacker",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const trapData={characters:[...characters,{id:hirukoTrapId,base_name:"Hiruko Sasori",variant_name:"Hiruko Sasori (S)",status:"confirmed"}],
+  abilities:[sandCloneTrap,abilities.find((item)=>item.id==="b1-hit"),b2Hit],
+  interpretations:new Map([[sandCloneTrap.id,sandCloneRecord],["b1-hit",interpretations.get("b1-hit")],
+    [b2Hit.id,{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]}]])};
+assert.equal(engine.abilitySupport(sandCloneTrap,sandCloneRecord).supported,true,
+  "Sand Clone Trap deve ser elegível com counter global, dano e aplicação reativa de Venom Stack.");
+const trapState=engine.createMatch({teamA:[hirukoTrapId,"a2","a3"],teamB:["b1","b2","b3"],data:trapData,maxHealth:100,maxRounds:6,seed:793});
+trapState.teams[0].chakra.Tai=1;
+engine.commitTurn(trapState,0,[{characterId:hirukoTrapId,abilityId:sandCloneTrap.id}]);
+trapState.teams[1].chakra.Tai=2;
+engine.commitTurn(trapState,1,[
+  {characterId:"b1",abilityId:"b1-hit",targetId:"a2"},
+  {characterId:"b2",abilityId:b2Hit.id,targetId:"a2"}
+]);
+assert.equal(trapState.teams[0].members[1].hp,85,
+  "A primeira habilidade ofensiva é counterada; apenas o segundo atacante causa 15 de dano.");
+assert.equal(trapState.teams[1].members[0].hp,90,
+  "O primeiro atacante recebe 10 de dano affliction após o counter.");
+assert.equal(trapState.teams[1].members[0].stacks.find((item)=>item.name==="Venom Stack").count,1,
+  "O primeiro atacante recebe um Venom Stack após ser counterado.");
+assert.equal(trapState.teams[1].members[1].stacks.length,0,
+  "O segundo atacante não deve receber Venom Stack porque a armadilha já foi consumida.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
