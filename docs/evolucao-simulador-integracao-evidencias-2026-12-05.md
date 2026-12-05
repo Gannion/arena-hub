@@ -110,3 +110,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - O caso real **Sasori (S) — Satetsu Kaiho** passou a ser testado: causa 30 de dano perfurante, impede o alvo de ganhar redução de dano/invulnerabilidade e ignora a redução de dano que esteja ativa durante a janela.
 - A validação completa passou no commit `c1ab4ac`. Cobertura atual: **111/1.031 (aprox. 10,8%)**.
 - Permanecem fora do escopo as supressões de counter/reflexão, cancelamento de efeitos não-danosos, bloqueios de categorias defensivas, condições por habilidade seguinte e supressões globais para todos os inimigos; cada uma exige resolução própria.
+
+
+## Dano atrasado de próximo turno — Karasu Knives
+
+- Foi acrescentado suporte ao dano atrasado de aplicação única, com alvo inimigo definido e execução no próximo turno próprio do alvo. O dano mantém sua natureza declarada (normal, perfurante ou affliction) e usa o fluxo normal de dano/KO do simulador.
+- A janela é calculada pelo turno da equipe que controla o alvo: um efeito lançado no adversário é resolvido quando o adversário inicia seu próximo turno. Não foram liberados stacks, alvos aleatórios ou atrasos de vários turnos.
+- O caso real **Kankuro (S) — Karasu Knives** agora executa a sequência completa: 25 de dano imediato, 10 de dano affliction no próximo turno do alvo e substituição temporária por **Karasu: Finishing Knive**, que executa seu próprio dano perfurante. Ao expirar a janela, Karasu Knives retorna.
+- O teste de regressão cobre a aplicação do dano atrasado, a troca de habilidade, o uso da alternativa e a restauração da habilidade original.
+- A validação completa passou no commit `e4593a6`. Cobertura atual: **112/1.031 (aprox. 10,9%)**.
+- Permanecem excluídos atrasos por múltiplos turnos, efeitos acumuláveis, múltiplos alvos aleatórios e efeitos encadeados como Dark Void, que dependem de término condicional de outro estado.
