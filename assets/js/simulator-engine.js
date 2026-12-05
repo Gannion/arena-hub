@@ -445,7 +445,7 @@
         if (!suppressed) target.invulnerableUntil = Math.max(target.invulnerableUntil, state.round + durationRemaining(effect, state.round) - 1);
       });
       return selected.map((target) => ({ target: target.name, effect: type,
-        value: (target.suppressedMechanics || []).some((item) => item.mechanic === "invulnerability" && item.until >= state.round) ? "suprimida" : durationRemaining(effect, state.round) });
+        value: (target.suppressedMechanics || []).some((item) => item.mechanic === "invulnerability" && item.until >= state.round) ? "suprimida" : durationRemaining(effect, state.round) }));
     }
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
