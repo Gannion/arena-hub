@@ -834,7 +834,7 @@
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "dano reativo por Needle Mark armado" }));
     }
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter", "reactive_damage", "skill_reflection"].includes(type)) {
-      const selected = targets.length ? targets : [];
+      const selected = targets.length ? targets : (target === "attacking_enemy" ? alive(enemy) : []);
       const mode = target.includes("enemy") ? "marked_actor" : "protected_target";
       selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
         type, mode, sourceId: actor.id, sourceSide: side, abilityId: ability.id, abilityName: ability.name,
