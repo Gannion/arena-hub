@@ -234,8 +234,10 @@
       '<div><strong>' + (result.winRateB * 100).toFixed(1) + '%</strong><small>Vitórias da Equipe B</small></div>' +
       '<div><strong>' + (result.drawRate * 100).toFixed(1) + '%</strong><small>Empates</small></div></div>' +
       '<p>Rodadas médias: ' + result.averageRounds.toFixed(1) + ' · Dano médio A/B: ' +
-      result.averageDamageA.toFixed(1) + '/' + result.averageDamageB.toFixed(1) + ' · Habilidades A/B: ' +
-      result.averageSkillsA.toFixed(1) + '/' + result.averageSkillsB.toFixed(1) +
+      result.averageDamageA.toFixed(1) + '/' + result.averageDamageB.toFixed(1) + ' · Dano recebido A/B: ' +
+      result.averageDamageTakenA.toFixed(1) + '/' + result.averageDamageTakenB.toFixed(1) + ' · Habilidades A/B: ' +
+      result.averageSkillsA.toFixed(1) + '/' + result.averageSkillsB.toFixed(1) + ' · Nocautes A/B: ' +
+      result.averageKnockoutsA.toFixed(1) + '/' + result.averageKnockoutsB.toFixed(1) +
       ' · Chakra gasto médio A/B: ' + result.averageChakraSpentA.toFixed(1) + '/' + result.averageChakraSpentB.toFixed(1) +
       ' · Sobreviventes médios A/B: ' + result.averageSurvivorsA.toFixed(1) + '/' + result.averageSurvivorsB.toFixed(1) + '</p>' +
       '<p class="meta">IA heurística: prioriza dano direto, cura e proteção simples. As taxas não representam win rate real e não devem ser usadas como prova competitiva.</p>' +
