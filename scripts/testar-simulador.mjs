@@ -144,7 +144,8 @@ const crystalClone = officialAbilities.find((item)=>item.id==="guren-s--crystal-
 const crystalCloneRecord = officialInterpretations.find((item)=>item.ability_id===crystalClone.id);
 const gurenId = crystalClone.character_variant_id;
 assert.equal(engine.abilitySupport(crystalClone,crystalCloneRecord).supported,true,
-  "Crystal Clone oficial deve ser elegível com counter, dano reativo e encerramento explícitos.");
+  "Crystal Clone oficial deve ser elegível com counter, dano reativo e encerramento explícitos: " +
+  JSON.stringify(engine.abilitySupport(crystalClone,crystalCloneRecord)));
 const crystalCloneData={characters:[...characters,{id:gurenId,base_name:"Guren",variant_name:"Guren",status:"confirmed"}],
   abilities:[crystalClone,{...abilities.find((item)=>item.id==="b1-hit"),character_variant_id:"b1"}],
   interpretations:new Map([[crystalClone.id,crystalCloneRecord],["b1-hit",interpretations.get("b1-hit")]])};
