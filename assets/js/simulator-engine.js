@@ -33,7 +33,7 @@
     if (type === "invulnerability") return duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "stun") {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
-      const knownScopes = new Set(["physical", "chakra", "affliction", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
+      const knownScopes = new Set(["all", "physical", "chakra", "affliction", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
       return duration(effect.duration) !== null &&
         (target === "enemy_abilities" || (target === "enemy" && scopes.length > 0)) &&
         scopes.every((item) => knownScopes.has(item));
@@ -83,7 +83,9 @@
       const namedSelfState = target === "enemy" && /^[\w\s:'-]+ ativo$/i.test(String(effect.trigger || ""));
       const ownAbilityBonus = target === "self_ability" && typeof effect.affected_ability_id === "string" &&
         Boolean(effect.affected_ability_id) && duration(effect.duration) !== null;
-      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus);
+      const namedAbilityBonus = target === "enemy" && typeof effect.affected_ability === "string" &&
+        Boolean(effect.affected_ability) && duration(effect.duration) !== null;
+      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus);
     }
     return false;
   };
@@ -125,6 +127,17 @@
           /n[aã]o pode (?:ficar|se tornar) invulner[aá]vel|n[aã]o poder[aá] se tornar invulner[aá]vel|nem (?:ficar|se tornar) invulner[aá]vel|impede.{0,45}(?:ficar|se tornar) invulner[aá]vel|incapaz de.{0,25}invulner[aá]vel/.test(notes);
         if (blocksReduction) return { ...effect, suppression: "damage_reduction" };
         if (blocksInvulnerability) return { ...effect, suppression: "invulnerability" };
+      }
+      if (effect.type === "stun" && typeof effect.scope === "string") {
+        const scopeText = norm(effect.scope);
+        if (/habilidades do alvo|todas as habilidades|all abilities/.test(scopeText)) return { ...effect, scope: ["all"] };
+        if (/n[aã]o mentais|non.?mental/.test(scopeText)) return { ...effect, scope: ["non_mental"] };
+        if (/n[aã]o f[ií]sicas|non.?physical/.test(scopeText)) return { ...effect, scope: ["non_physical"] };
+        if (/n[aã]o chakra|non.?chakra/.test(scopeText)) return { ...effect, scope: ["non_chakra"] };
+      }
+      if (effect.type === "ability_replacement" && !duration(effect.duration) &&
+          /ap[oó]s uso|after use/i.test(String(effect.trigger || ""))) {
+        return { ...effect, duration: "permanente" };
       }
       if (effect.type === "reactive_damage" && !duration(effect.duration) && reactiveCounterDuration &&
           /counterad|countered/i.test(String(effect.trigger || ""))) {
@@ -179,7 +192,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], abilityStates: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -187,6 +200,15 @@
     };
     unit.skills.forEach((item) => {
       const replacements = (item.support.effects || []).filter((effect) => effect.type === "ability_replacement");
+      const namedBonuses = (item.support.effects || []).filter((effect) =>
+        effect.type === "conditional_damage_bonus" && effect.target === "enemy" && effect.affected_ability);
+      for (const effect of namedBonuses) {
+        const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === norm(effect.affected_ability));
+        if (!alternate || !alternate.support.supported) {
+          item.support = { supported: false, reason: "A habilidade beneficiada pelo bônus não está disponível e validada no catálogo." };
+          break;
+        }
+      }
       for (const effect of replacements) {
         const replacementName = norm(effect.affected_ability_name || effect.affected_ability || effect.evidence);
         const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === replacementName);
@@ -353,8 +375,13 @@
           bonus.abilityIds.includes(ability.id) && target.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
         const ownBonuses = actor.abilityStates.filter((bonus) => bonus.mode === "damage_bonus" &&
           bonus.abilityId === ability.id && bonus.until >= state.round);
+        const preparedBonuses = (target.damageBonuses || []).filter((bonus) =>
+          bonus.abilityId === ability.id && bonus.sourceSide === side &&
+          bonus.untilSourceOwnTurn >= own.ownTurn && !bonus.consumed);
         const extra = markBonuses.reduce((sum, bonus) => sum + bonus.amount, 0) +
-          ownBonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
+          ownBonuses.reduce((sum, bonus) => sum + bonus.amount, 0) +
+          preparedBonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
+        preparedBonuses.forEach((bonus) => { bonus.consumed = true; });
         const bonusDamage = extra ? applyDamage(state, own, target, extra, type, ability.name) : 0;
         return { target: target.name, effect: type, value: base + bonusDamage, baseDamage: base, conditionalBonus: bonusDamage };
       });
@@ -413,6 +440,18 @@
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "conditional_damage_bonus") {
+      if (target === "enemy" && typeof effect.affected_ability === "string" && effect.affected_ability) {
+        const alternate = actor.skills.find((item) => norm(item.ability.name) === norm(effect.affected_ability));
+        if (!alternate) return [];
+        const selected = targets.length ? targets : [];
+        const untilSourceOwnTurn = own.ownTurn + duration(effect.duration);
+        selected.forEach((targetUnit) => targetUnit.damageBonuses.push({
+          abilityId: alternate.ability.id, sourceAbilityId: ability.id, amount,
+          sourceSide: side, untilSourceOwnTurn, consumed: false
+        }));
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: amount + " dano preparado para " + alternate.ability.name }));
+      }
       if (target === "self_ability") {
         actor.abilityStates.push({ abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
           mode: "damage_bonus", amount, until: state.round + durationRemaining(effect, state.round) - 1 });
@@ -537,6 +576,7 @@
     const classes = (ability.effect_type || []).map((value) => norm(value).replace(/[ -]+/g, "_"));
     return unit.stunned.some((effect) => effect.until >= round &&
       (!effect.classes.length || effect.classes.some((scope) => {
+        if (scope === "all") return true;
         if (scope === "non_mental") return !classes.includes("mental");
         if (scope === "non_chakra") return !classes.includes("chakra");
         if (scope === "non_physical") return !classes.includes("physical");
