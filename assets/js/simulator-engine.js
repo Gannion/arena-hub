@@ -562,11 +562,26 @@
     };
   }
 
+  function pickRandomTeam(pool, seed) {
+    const random = seededRandom(seed || 1);
+    const shuffled = [...new Set(pool || [])];
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled.slice(0, 3);
+  }
+  function batchMatchOptions(options, index) {
+    const seed = (Number(options.seed) || 1) + index;
+    const teamB = options.randomOpponent ? pickRandomTeam(options.opponentPool, seed ^ 0x5f3759df) : options.teamB;
+    if (!teamB || teamB.length !== 3) throw new Error("A pool de adversários precisa ter ao menos três personagens distintos.");
+    return { ...options, teamB, nameB: options.randomOpponent ? "Adversários sorteados" : options.nameB, seed };
+  }
   function runBatch(options) {
     const count = Math.max(1, Math.min(1000, Number(options.count) || 100));
     const results = [];
     for (let index = 0; index < count; index += 1) {
-      results.push(runAutomaticMatch({ ...options, seed: (Number(options.seed) || 1) + index }));
+      results.push(runAutomaticMatch(batchMatchOptions(options, index)));
     }
     return summarizeBatch(results);
   }
@@ -576,7 +591,7 @@
     const results = [];
     const chunkSize = 20;
     for (let index = 0; index < count; index += 1) {
-      results.push(runAutomaticMatch({ ...options, seed: (Number(options.seed) || 1) + index }));
+      results.push(runAutomaticMatch(batchMatchOptions(options, index)));
       if ((index + 1) % chunkSize === 0 || index + 1 === count) {
         if (typeof onProgress === "function") onProgress(index + 1, count);
         await new Promise((resolve) => setTimeout(resolve, 0));
@@ -587,6 +602,6 @@
 
   globalThis.ArenaSimulatorEngine = {
     CHAKRA, abilitySupport, createMatch, availableSkills, commitTurn,
-    chooseAiActions, runAutomaticMatch, runBatch, runBatchAsync, alive, totalChakra
+    chooseAiActions, runAutomaticMatch, runBatch, runBatchAsync, pickRandomTeam, alive, totalChakra
   };
 })();
