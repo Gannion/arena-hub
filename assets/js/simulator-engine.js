@@ -12,6 +12,7 @@
   const duration = (value) => {
     const text = norm(value);
     if (/permanent|permanente|pelo resto do jogo/.test(text)) return 99;
+    if (/turno seguinte|pr[oó]ximo turno|next turn/.test(text)) return 1;
     const match = text.match(/(\d+)\s*(?:turno|turn)/);
     return match ? Number(match[1]) : null;
   };
