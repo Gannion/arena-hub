@@ -536,6 +536,16 @@
     team.skillsUsed += 1;
     const outcomes = reactive.countered ? [] :
       record.support.effects.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
+    if (!reactive.countered) {
+      const activeDuration = Math.max(0, ...record.support.effects.map((effect) => duration(effect.duration) || 0));
+      if (activeDuration > 0) {
+        const until = state.round + activeDuration - 1;
+        const existing = unit.abilityStates.find((item) => item.mode === "active" &&
+          item.sourceAbilityName === record.ability.name && item.until === until);
+        if (!existing) unit.abilityStates.push({ mode: "active", abilityId: record.ability.id,
+          sourceAbilityName: record.ability.name, until });
+      }
+    }
     const summary = { ok: true, countered: reactive.countered, actor: unit.name, ability: record.ability.name, outcomes };
     state.log.push({ type: "action", round: state.round, side, ...summary });
     checkWinner(state);
