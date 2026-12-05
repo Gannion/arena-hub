@@ -1,0 +1,396 @@
+(() => {
+  "use strict";
+
+  const CHAKRA = ["Tai", "Blood", "Nin", "Gen"];
+  const RANDOM = "Random";
+  const norm = (value) => String(value ?? "").toLowerCase();
+  const number = (value) => {
+    if (typeof value === "number" && Number.isFinite(value)) return value;
+    if (typeof value === "string" && /^\s*\d+(?:\.\d+)?\s*$/.test(value)) return Number(value);
+    return null;
+  };
+  const duration = (value) => {
+    const text = norm(value);
+    if (/permanent|permanente|pelo resto do jogo/.test(text)) return 99;
+    const match = text.match(/(\d+)\s*(?:turno|turn)/);
+    return match ? Number(match[1]) : null;
+  };
+  const costOf = (ability) => {
+    const energy = ability?.chakra_cost?.energy;
+    return Array.isArray(energy) ? energy.slice() : null;
+  };
+  const targetKind = (effect) => norm(effect.target);
+  const supportedEffect = (effect) => {
+    const type = norm(effect.type);
+    const target = targetKind(effect);
+    if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
+      return number(effect.amount) !== null && /enemy|all_enemies|primary_enemy|all_other_enemies/.test(target);
+    }
+    if (type === "healing") {
+      return number(effect.amount) !== null && /self|ally|team/.test(target);
+    }
+    if (type === "invulnerability") return duration(effect.duration) !== null && /self|ally/.test(target);
+    if (type === "stun") return duration(effect.duration) !== null && /enemy/.test(target);
+    if (type === "damage_reduction") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
+    if (type === "destructible_defense_gain") return number(effect.amount) !== null && /self|ally/.test(target);
+    if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target);
+    if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
+    return false;
+  };
+
+  function abilitySupport(ability, interpretation) {
+    if (!ability || ability.status !== "confirmed") return { supported: false, reason: "Habilidade sem status confirmado." };
+    if ((ability.effect_type || []).some((item) => /passive|delayed|action|control/i.test(item))) {
+      return { supported: false, reason: "Persistência ou passiva ainda não reproduzida pelo motor." };
+    }
+    if (ability.cooldown == null || costOf(ability) == null) {
+      return { supported: false, reason: "Custo ou cooldown não informado." };
+    }
+    const effects = interpretation?.effects || [];
+    if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
+    const unsupported = effects.filter((effect) =>
+      effect.review_status !== "manually_reviewed" || !supportedEffect(effect) ||
+      (effect.trigger && !["damage", "piercing_damage", "affliction_damage", "healing"].includes(norm(effect.type)))
+    );
+    if (unsupported.length) {
+      return { supported: false, reason: "Inclui mecânica ainda não reproduzida: " + unsupported.map((item) => item.type).join(", ") + "." };
+    }
+    return { supported: true, reason: "Todos os efeitos estão dentro do escopo do motor atual.", effects };
+  }
+
+  function seededRandom(seed) {
+    let state = (Number(seed) >>> 0) || 1;
+    return () => {
+      state += 0x6D2B79F5;
+      let value = state;
+      value = Math.imul(value ^ (value >>> 15), value | 1);
+      value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+      return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeUnit(characterId, data, maxHealth) {
+    const character = data.characters.find((item) => item.id === characterId);
+    if (!character) throw new Error("Personagem não encontrado: " + characterId);
+    const skills = data.abilities.filter((item) => item.character_variant_id === characterId);
+    return {
+      id: characterId, name: character.variant_name || character.base_name,
+      hp: maxHealth, maxHp: maxHealth, alive: true, shield: 0, damageReduction: 0,
+      invulnerableUntil: 0, stunned: [], usedThisTurn: false, cooldownReady: {},
+      skills: skills.map((ability) => {
+        const interpretation = data.interpretations.get(ability.id);
+        return { ability, interpretation, support: abilitySupport(ability, interpretation) };
+      })
+    };
+  }
+
+  function createMatch(options) {
+    const data = options.data;
+    const maxHealth = Math.max(1, Number(options.maxHealth) || 100);
+    const random = seededRandom(options.seed || 1);
+    const teams = [options.teamA, options.teamB].map((ids, index) => ({
+      id: index, name: index === 0 ? (options.nameA || "Sua equipe") : (options.nameB || "Adversários"),
+      members: ids.map((id) => makeUnit(id, data, maxHealth)),
+      chakra: { Tai: 0, Blood: 0, Nin: 0, Gen: 0 },
+      ownTurn: 0, damageDealt: 0, skillsUsed: 0
+    }));
+    const state = { teams, round: 1, activeSide: 0, finished: false, winner: null, log: [], random, maxRounds: options.maxRounds || 20 };
+    beginTurn(state, 0, true);
+    return state;
+  }
+
+  function alive(team) { return team.members.filter((unit) => unit.alive); }
+  function totalChakra(team) { return CHAKRA.reduce((sum, key) => sum + team.chakra[key], 0); }
+  function drawChakra(state, team, amount) {
+    for (let index = 0; index < amount; index += 1) {
+      const type = CHAKRA[Math.floor(state.random() * CHAKRA.length)];
+      team.chakra[type] += 1;
+    }
+  }
+  function beginTurn(state, side, firstMove = false) {
+    const team = state.teams[side];
+    state.activeSide = side;
+    team.ownTurn += 1;
+    team.members.forEach((unit) => { unit.usedThisTurn = false; });
+    const gain = firstMove ? 1 : alive(team).length;
+    drawChakra(state, team, gain);
+    state.log.push({ type: "turn", round: state.round, side, text: team.name + " recebe " + gain + " chakra aleatório." });
+  }
+
+  function normalizedCost(ability) {
+    const energy = costOf(ability);
+    return energy?.map((item) => item === RANDOM ? RANDOM : item) || null;
+  }
+  function payCost(team, ability) {
+    const cost = normalizedCost(ability);
+    if (!cost) return false;
+    const fixed = cost.filter((item) => item !== RANDOM);
+    const randomCount = cost.length - fixed.length;
+    const required = { Tai: 0, Blood: 0, Nin: 0, Gen: 0 };
+    fixed.forEach((item) => { if (CHAKRA.includes(item)) required[item] += 1; });
+    if (CHAKRA.some((key) => team.chakra[key] < required[key])) return false;
+    const remaining = Object.fromEntries(CHAKRA.map((key) => [key, team.chakra[key] - required[key]]));
+    if (CHAKRA.reduce((sum, key) => sum + remaining[key], 0) < randomCount) return false;
+    CHAKRA.forEach((key) => { team.chakra[key] = remaining[key]; });
+    let left = randomCount;
+    for (const key of CHAKRA) {
+      const spend = Math.min(team.chakra[key], left);
+      team.chakra[key] -= spend;
+      left -= spend;
+    }
+    return true;
+  }
+  function canPay(team, ability) {
+    const copy = { chakra: { ...team.chakra } };
+    return payCost(copy, ability);
+  }
+
+  function targetOptions(state, side, effect) {
+    const kind = targetKind(effect);
+    const own = state.teams[side], enemy = state.teams[1 - side];
+    if (/all_enemies|all_other_enemies/.test(kind)) return alive(enemy);
+    if (/enemy|attacking_enemy|countered_enemy|primary_enemy/.test(kind)) return alive(enemy);
+    if (/self/.test(kind) && !/ally/.test(kind)) return own.members.filter((unit) => unit.alive);
+    if (/ally|team/.test(kind)) return alive(own);
+    return [];
+  }
+
+  function parseTarget(unitId, state, side, effect) {
+    const options = targetOptions(state, side, effect);
+    if (unitId && options.some((item) => item.id === unitId)) return options.filter((item) => item.id === unitId);
+    if (/all_enemies|all_other_enemies/.test(targetKind(effect))) return options;
+    if (/self/.test(targetKind(effect)) && !/ally/.test(targetKind(effect))) {
+      const self = state.teams[side].members.find((item) => item.alive);
+      return self ? [self] : [];
+    }
+    return [];
+  }
+
+  function durationRemaining(effect, round) {
+    const turns = duration(effect.duration);
+    return turns === 99 ? 99 : Math.max(1, turns || 1);
+  }
+
+  function applyDamage(state, sourceTeam, target, amount, kind) {
+    if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
+    let remaining = amount;
+    if (kind !== "affliction_damage") {
+      if (target.shield > 0) {
+        const absorbed = Math.min(target.shield, remaining);
+        target.shield -= absorbed;
+        remaining -= absorbed;
+      }
+      if (kind === "damage" && remaining > 0 && target.damageReduction > 0) {
+        remaining = Math.max(0, remaining - target.damageReduction);
+      }
+    }
+    const dealt = Math.min(target.hp, remaining);
+    target.hp -= dealt;
+    target.alive = target.hp > 0;
+    sourceTeam.damageDealt += dealt;
+    return dealt;
+  }
+
+  function applyEffect(state, side, actor, ability, effect, targetId) {
+    const own = state.teams[side], enemy = state.teams[1 - side];
+    const targets = parseTarget(targetId, state, side, effect);
+    const type = norm(effect.type);
+    const amount = number(effect.amount);
+    if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
+      const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
+      return selected.map((target) => ({ target: target.name, effect: type, value: applyDamage(state, own, target, amount, type) }));
+    }
+    if (type === "healing") {
+      const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
+      return selected.map((target) => {
+        const before = target.hp;
+        target.hp = Math.min(target.maxHp, target.hp + amount);
+        return { target: target.name, effect: type, value: target.hp - before };
+      });
+    }
+    if (type === "invulnerability") {
+      const selected = targets.length ? targets : [actor];
+      selected.forEach((target) => { target.invulnerableUntil = Math.max(target.invulnerableUntil, state.round + durationRemaining(effect, state.round) - 1); });
+      return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
+    }
+    if (type === "stun") {
+      const selected = targets.length ? targets : alive(enemy);
+      const scope = Array.isArray(effect.scope) ? effect.scope : [];
+      selected.forEach((target) => { target.stunned.push({ classes: scope.map(norm), until: state.round + durationRemaining(effect, state.round) - 1 }); });
+      return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
+    }
+    if (type === "damage_reduction") {
+      const selected = targets.length ? targets : [actor];
+      selected.forEach((target) => { target.damageReduction = Math.max(target.damageReduction, amount); });
+      return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
+    }
+    if (type === "destructible_defense_gain") {
+      const selected = targets.length ? targets : [actor];
+      selected.forEach((target) => { target.shield += amount; });
+      return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
+    }
+    if (type === "chakra_gain") {
+      const selected = targets.length ? targets : [actor];
+      const resource = String(effect.resource || "random_chakra").toLowerCase();
+      const fixed = CHAKRA.find((key) => resource.includes(key.toLowerCase()));
+      for (let i = 0; i < amount; i += 1) {
+        const key = fixed || CHAKRA[Math.floor(state.random() * CHAKRA.length)];
+        own.chakra[key] += 1;
+      }
+      return selected.map((target) => ({ target: target.name, effect: type, value: amount + " chakra" }));
+    }
+    if (type === "cooldown_reduction") {
+      const selected = targets.length ? targets : alive(own).filter((unit) => unit.id !== actor.id);
+      selected.forEach((target) => Object.keys(target.cooldownReady).forEach((id) => {
+        target.cooldownReady[id] = Math.max(target.ownTurn + 1, target.cooldownReady[id] - amount);
+      }));
+      return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
+    }
+    return [];
+  }
+
+  function isStunned(unit, ability, round) {
+    const classes = (ability.effect_type || []).map(norm);
+    return unit.stunned.some((effect) => effect.until >= round &&
+      (!effect.classes.length || classes.some((value) => effect.classes.includes(value))));
+  }
+  function availableSkills(state, side, unit) {
+    const team = state.teams[side];
+    return unit.skills.filter((item) => item.support.supported &&
+      !unit.usedThisTurn &&
+      (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
+      !isStunned(unit, item.ability, state.round) &&
+      canPay(team, item.ability));
+  }
+  function resolveAction(state, side, action) {
+    const team = state.teams[side];
+    const unit = team.members.find((item) => item.id === action.characterId && item.alive);
+    if (!unit) return { ok: false, reason: "Personagem indisponível." };
+    const record = unit.skills.find((item) => item.ability.id === action.abilityId);
+    if (!record || !record.support.supported) return { ok: false, reason: "Habilidade fora do escopo do simulador." };
+    if (unit.usedThisTurn) return { ok: false, reason: "Este ninja já usou uma habilidade neste turno." };
+    if ((unit.cooldownReady[action.abilityId] || 0) > team.ownTurn) return { ok: false, reason: "Cooldown ativo." };
+    if (isStunned(unit, record.ability, state.round)) return { ok: false, reason: "Habilidade bloqueada por stun." };
+    if (!payCost(team, record.ability)) return { ok: false, reason: "Chakra insuficiente." };
+    unit.usedThisTurn = true;
+    const cooldown = Number(record.ability.cooldown);
+    unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
+    team.skillsUsed += 1;
+    const outcomes = record.interpretation.effects.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
+    const summary = { ok: true, actor: unit.name, ability: record.ability.name, outcomes };
+    state.log.push({ type: "action", round: state.round, side, ...summary });
+    checkWinner(state);
+    return summary;
+  }
+  function checkWinner(state) {
+    const aliveA = alive(state.teams[0]).length, aliveB = alive(state.teams[1]).length;
+    if (!aliveA || !aliveB) {
+      state.finished = true;
+      state.winner = aliveA === aliveB ? null : aliveA ? 0 : 1;
+    }
+  }
+
+  function commitTurn(state, side, actions) {
+    if (state.finished || state.activeSide !== side) throw new Error("Não é o turno desta equipe.");
+    const used = new Set();
+    const results = [];
+    for (const action of actions || []) {
+      if (used.has(action.characterId)) continue;
+      used.add(action.characterId);
+      const result = resolveAction(state, side, action);
+      results.push(result);
+    }
+    const team = state.teams[side];
+    if (side === 0) beginTurn(state, 1, false);
+    else {
+      state.round += 1;
+      if (state.round > state.maxRounds) {
+        state.finished = true;
+        state.winner = null;
+      } else beginTurn(state, 0, false);
+    }
+    return results;
+  }
+
+  function actionValue(item) {
+    return item.interpretation.effects.reduce((sum, effect) => {
+      const type = norm(effect.type), amount = number(effect.amount) || 0;
+      if (["damage", "piercing_damage", "affliction_damage"].includes(type)) return sum + amount;
+      if (type === "healing") return sum + amount * 0.65;
+      if (type === "invulnerability" || type === "stun") return sum + 8;
+      if (type === "damage_reduction" || type === "destructible_defense_gain") return sum + amount * 0.5;
+      return sum;
+    }, 0);
+  }
+  function chooseAiActions(state, side) {
+    const team = state.teams[side], enemy = state.teams[1 - side];
+    const actions = [];
+    const plannedChakra = { ...team.chakra };
+    const planned = { ...team, chakra: plannedChakra };
+    for (const unit of alive(team)) {
+      const choices = unit.skills.filter((item) => item.support.supported &&
+        (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
+        !isStunned(unit, item.ability, state.round) &&
+        canPay(planned, item.ability)).sort((a, b) => actionValue(b) - actionValue(a));
+      const choice = choices.find((item) => {
+        const copy = { chakra: { ...planned.chakra } };
+        if (!payCost(copy, item.ability)) return false;
+        planned.chakra = copy.chakra;
+        return true;
+      });
+      if (!choice) continue;
+      const firstEnemy = alive(enemy).sort((a, b) => a.hp - b.hp)[0];
+      const firstAlly = alive(team).filter((a) => a.hp < a.maxHp).sort((a, b) => a.hp - b.hp)[0] || unit;
+      const effect = choice.interpretation.effects.find((entry) => /enemy/.test(targetKind(entry))) ||
+        choice.interpretation.effects.find((entry) => /ally/.test(targetKind(entry))) ||
+        choice.interpretation.effects[0];
+      const target = /enemy/.test(targetKind(effect)) ? firstEnemy : /ally/.test(targetKind(effect)) ? firstAlly : unit;
+      actions.push({ characterId: unit.id, abilityId: choice.ability.id, targetId: target?.id });
+    }
+    return actions;
+  }
+
+  function runAutomaticMatch(options) {
+    const state = createMatch(options);
+    while (!state.finished) {
+      const side = state.activeSide;
+      const actions = chooseAiActions(state, side);
+      commitTurn(state, side, actions);
+    }
+    const a = state.teams[0], b = state.teams[1];
+    return {
+      winner: state.winner,
+      rounds: Math.min(state.round, state.maxRounds),
+      damageA: a.damageDealt, damageB: b.damageDealt,
+      skillsA: a.skillsUsed, skillsB: b.skillsUsed,
+      survivorsA: alive(a).length, survivorsB: alive(b).length,
+      log: state.log
+    };
+  }
+
+  function runBatch(options) {
+    const count = Math.max(1, Math.min(1000, Number(options.count) || 100));
+    const results = [];
+    for (let index = 0; index < count; index += 1) {
+      results.push(runAutomaticMatch({ ...options, seed: (Number(options.seed) || 1) + index }));
+    }
+    const winsA = results.filter((item) => item.winner === 0).length;
+    const winsB = results.filter((item) => item.winner === 1).length;
+    const draws = count - winsA - winsB;
+    return {
+      count, winsA, winsB, draws,
+      winRateA: winsA / count, winRateB: winsB / count, drawRate: draws / count,
+      averageRounds: results.reduce((sum, item) => sum + item.rounds, 0) / count,
+      averageDamageA: results.reduce((sum, item) => sum + item.damageA, 0) / count,
+      averageDamageB: results.reduce((sum, item) => sum + item.damageB, 0) / count,
+      averageSkillsA: results.reduce((sum, item) => sum + item.skillsA, 0) / count,
+      averageSkillsB: results.reduce((sum, item) => sum + item.skillsB, 0) / count,
+      sample: results.slice(0, 5)
+    };
+  }
+
+  globalThis.ArenaSimulatorEngine = {
+    CHAKRA, abilitySupport, createMatch, availableSkills, commitTurn,
+    chooseAiActions, runAutomaticMatch, runBatch, alive, totalChakra
+  };
+})();
