@@ -99,6 +99,12 @@ assert.ok(Number.isFinite(batch.averageChakraSpentA) && Number.isFinite(batch.av
   "O lote precisa registrar consumo de chakra e sobreviventes.");
 assert.ok(batch.eliminationCauses && typeof batch.eliminationCauses === "object",
   "O lote precisa registrar as habilidades associadas aos nocautes.");
+let batchProgress = 0;
+const asyncBatch = await engine.runBatchAsync({...teams,data,count:21,maxHealth:100,maxRounds:3,seed:456},
+  (done) => { batchProgress = done; });
+assert.equal(asyncBatch.count,21,"O lote assíncrono precisa concluir a quantidade solicitada.");
+assert.equal(batchProgress,21,"O lote assíncrono precisa emitir progresso até a conclusão.");
+
 
 const realAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
 const realInterpretations = new Map(JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records.map((record)=>[record.ability_id,record]));
@@ -135,7 +141,7 @@ assert.ok(html.includes('data-tab="simulator"') && html.includes('id="simulator-
 assert.ok(app.includes('arenaHub:data-ready') && app.includes('ArenaHubDataReady') && app.includes('!isSimulator'),
   "A interface deve ser inicializada após o carregamento da base e integrada à navegação.");
 assert.ok(html.includes("Manual · Você vs IA") && html.includes("Automático · IA vs IA") &&
-  ui.includes("runBatch") && ui.includes("confirmTurn"),
+  ui.includes("runBatchAsync") && ui.includes("confirmTurn") && ui.includes("Executando…"),
   "Os dois modos do simulador precisam estar ligados à interface.");
 
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
