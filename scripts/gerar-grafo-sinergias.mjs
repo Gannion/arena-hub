@@ -90,11 +90,35 @@ const counts = {
   enemy_cooldown_setup: 0,
   setup_payoff_mark: 0
 };
+const resolveConsumerEffect = (consumer, relation, supplied) => {
+  const effects = reviewed(consumer.id);
+  const exact = effects.find((effect) =>
+    (supplied?.evidence && effect.evidence === supplied.evidence) ||
+    (supplied?.type && effect.type === supplied.type &&
+      (!supplied.target || effect.target === supplied.target) &&
+      (!supplied.trigger || effect.trigger === supplied.trigger))
+  );
+  if (exact) return exact;
+  const matchers = {
+    damage_amplification: (effect) => /^(damage|piercing_damage|affliction_damage|reactive_damage|damage_over_time)$/.test(norm(effect.type)) && isExplicitEnemy(effect),
+    setup_payoff_stun: (effect) => /conditional_damage_bonus|conditional_effect|damage_amplification/i.test(norm(effect.type)) && /stun|atordo/i.test([effect.trigger, effect.evidence, ...(effect.limitations || [])].join(" ")),
+    setup_payoff_mark: (effect) => /conditional_damage_bonus|conditional_effect|damage_amplification/i.test(norm(effect.type)) && /mark|marcad/i.test([effect.trigger, effect.evidence, ...(effect.limitations || [])].join(" ")),
+    enemy_skill_interference: (effect) => /reactive_damage|reactive_counter|conditional_effect_application|conditional_cost_increase|reactive_stack_application/i.test(norm(effect.type)),
+    enemy_named_skill_termination_interference: (effect) => /reactive_damage|reactive_counter|conditional_effect_application|conditional_cost_increase|reactive_stack_application/i.test(norm(effect.type)),
+    enemy_cooldown_setup: (effect) => /conditional_damage_bonus|conditional_effect/i.test(norm(effect.type)) && /cooldown|recarga/i.test([effect.trigger, effect.evidence, ...(effect.limitations || [])].join(" ")),
+    resource_support: (effect) => /cost_increase|cost_escalation|conditional_cost_increase|resource_consumption/i.test(norm(effect.type)),
+    protection_window: (effect) => /self_affliction|self_damage|self_health_cost|health_cost/i.test(norm(effect.type)),
+    counter_reflection_payoff: (effect) => /counterado|countered|refletido|reflected/i.test([effect.target, effect.trigger, effect.evidence].join(" "))
+  };
+  return effects.find(matchers[relation] || (() => false)) || null;
+};
+
 const add = (consumer, provider, relation, consumerEffect, providerEffect, reason, caveats) => {
   if (consumer.character_variant_id === provider.character_variant_id) return;
   const key = [consumer.id, provider.id, relation].join("|");
   if (seen.has(key)) return;
   seen.add(key);
+  const resolvedConsumerEffect = resolveConsumerEffect(consumer, relation, consumerEffect) || consumerEffect || {};
   candidates.push({
     id: "candidate-" + (candidates.length + 1).toString().padStart(6, "0"),
     consumer_character_variant_id: consumer.character_variant_id,
@@ -104,16 +128,23 @@ const add = (consumer, provider, relation, consumerEffect, providerEffect, reaso
     relation,
     evidence_level: "candidate",
     review_status: "requires_manual_pair_review",
-    consumer_evidence: consumerEffect.evidence,
-    consumer_effect_type: consumerEffect.type || null,
-    consumer_effect_target: consumerEffect.target || null,
-    consumer_effect_trigger: consumerEffect.trigger || null,
-    consumer_effect_duration: consumerEffect.duration || null,
+    consumer_evidence: resolvedConsumerEffect.evidence || null,
+    consumer_effect_type: resolvedConsumerEffect.type || null,
+    consumer_effect_target: resolvedConsumerEffect.target || null,
+    consumer_effect_trigger: resolvedConsumerEffect.trigger || null,
+    consumer_effect_duration: resolvedConsumerEffect.duration || null,
+    consumer_effect_amount: resolvedConsumerEffect.amount ?? null,
+    consumer_effect_resource: resolvedConsumerEffect.resource || null,
+    consumer_effect_scope: resolvedConsumerEffect.scope || resolvedConsumerEffect.classes || null,
+    consumer_effect_limitations: resolvedConsumerEffect.limitations || [],
     provider_evidence: providerEffect.evidence,
     provider_effect_type: providerEffect.type || null,
     provider_effect_target: providerEffect.target || null,
     provider_effect_trigger: providerEffect.trigger || null,
     provider_effect_duration: providerEffect.duration || null,
+    provider_effect_amount: providerEffect.amount ?? null,
+    provider_effect_resource: providerEffect.resource || null,
+    provider_effect_scope: providerEffect.scope || providerEffect.classes || null,
     provider_effect_limitations: providerEffect.limitations || [],
     reason,
     caveats
