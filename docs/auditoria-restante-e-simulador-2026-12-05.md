@@ -1,0 +1,170 @@
+# Auditoria restante e simulador — Arena Hub — 05/12/2026
+
+## Estado real da auditoria
+
+A integridade estrutural da base canônica permanece:
+
+- 228 variantes catalogadas;
+- 1.031 habilidades e 1.031 interpretações individuais;
+- 1.731 efeitos e 5 condições estruturadas;
+- 1.393 relações candidatas no grafo atual;
+- 13 provedores de limpeza/remoção;
+- 28 provedores de disrupção contra inimigos.
+
+**Importante:** as relações do grafo continuam sendo candidatos rastreáveis. A quantidade de registros não equivale à quantidade de sinergias confirmadas em partida.
+
+## Distribuição dos 1.393 candidatos
+
+| Família | Quantidade | Situação |
+|---|---:|---|
+| Amplificação de dano | 734 | Exige revisão de par, alvo, classe, duração e condição |
+| Janela de proteção/cura pós-custo | 237 | Exige confirmar ordem, destinatário e compensação do custo |
+| Follow-up em janela defensiva | 89 | Exige confirmar janela e ordem de resolução |
+| Supressão global de cura — conflito | 56 | Conflito potencial; não pontuar como sinergia positiva |
+| Supressão global de defesa destrutível — conflito | 52 | Conflito potencial; pode atingir aliados |
+| Suporte de chakra | 50 | Exige confirmar recurso, custo e destinatário |
+| Interferência em habilidade inimiga | 36 | Conflito potencial de gatilho |
+| Preparação por stun | 28 | Exige mesmo alvo, escopo de stun e duração |
+| Payoff de counter de Chojuro (S) | 27 | Counters podem disputar a mesma ação |
+| Suporte de imunidade | 20 | Compatibilidade depende do tipo de dano/efeito e duração |
+| Setup por cooldown inimigo | 13 | Aumento, paralisia e cooldown de habilidade específica não são equivalentes |
+| Terminação nomeada de habilidade inimiga | 12 | Interação temporal; não é sinergia positiva automática |
+| Atraso de habilidade inimiga | 12 | Interação temporal; ordem ainda pendente |
+| Substituição de habilidade inimiga | 12 | Interação temporal; não confundir com substituição do kit aliado |
+| Conflito de follow-up defensivo/cura | 4 | Cura condicional do inimigo pode neutralizar parte do ataque |
+| Conflito de gatilho em janela defensiva | 3 | Stun pode impedir a ação que acionaria o counter reativo |
+| Conflito de lockout no follow-up inimigo | 4 | Exige validar o alvo e o gatilho |
+| Punição de efeito benéfico | 2 | Supressão pode impedir o gatilho de punição |
+| Follow-up após remoção de habilidade inimiga | 2 | Exige validar a janela de remoção |
+
+### Correção de rastreabilidade aplicada
+
+O gerador do grafo agora mantém dois campos distintos:
+- `consumer_evidence`: contexto/evidência que originou o candidato;
+- `consumer_effect_evidence`: efeito consumidor específico, vinculado à interpretação revisada.
+
+Também registra tipo, alvo, gatilho, duração, valor, recurso, escopo e limitações do efeito consumidor quando disponíveis. Isso corrige a lacuna em que parte dos candidatos de amplificação carregava somente a descrição geral da habilidade e não apontava para o efeito exato que justificava o cruzamento.
+
+A correção melhora a auditabilidade; não transforma os 734 pares de amplificação em relações manualmente confirmadas.
+
+## Índices táticos complementares
+
+### Limpeza e remoção — 13 provedores
+
+| Operação | Quantidade |
+|---|---:|
+| Remoção de habilidades Affliction de aliado | 4 |
+| Remoção de efeitos ofensivos de aliado | 2 |
+| Remoção de dano Affliction de aliado | 1 |
+| Remoção de habilidades danosas de aliado | 1 |
+| Limpeza de efeito negativo próprio | 1 |
+| Remoção de habilidades Affliction próprias | 3 |
+| Remoção de efeitos ofensivos próprios | 1 |
+
+Essas operações permanecem separadas: remover uma habilidade não desfaz dano já recebido; remover dano Affliction não equivale a remover stun; limpeza self-only não é suporte a aliado.
+
+### Disrupção inimiga — 28 provedores
+
+| Operação | Quantidade |
+|---|---:|
+| Aumento de cooldown inimigo | 7 |
+| Paralisia de cooldown inimigo | 3 |
+| Supressão global de defesa destrutível | 1 |
+| Supressão global de cura | 1 |
+| Supressão de efeitos não-danosos inimigos | 2 |
+| Redução de duração de habilidade inimiga | 1 |
+| Penalidade de cooldown da habilidade counterada | 1 |
+| Supressão de cura inimiga | 1 |
+| Terminação condicional de habilidade inimiga | 1 |
+| Aumento condicional de cooldown inimigo | 1 |
+| Cancelamento de habilidade Delayed inimiga | 2 |
+| Aumento de cooldown e atraso de habilidade | 1 |
+| Remoção condicional de habilidade inimiga | 1 |
+| Remoção de habilidade defensiva inimiga | 1 |
+| Substituição de habilidade inimiga | 1 |
+| Terminação de habilidade Delayed inimiga | 1 |
+| Supressão condicional de efeitos benéficos | 1 |
+| Supressão de efeitos benéficos inimigos | 1 |
+
+A lista é um índice de operações revisadas, não uma prova de que cada provedor interrompe qualquer habilidade inimiga. Alvo, classe, gatilho e duração continuam obrigatórios.
+
+## Major Update 2.1.4 — lacuna do roster
+
+A coleta oficial contém oito variantes novas e 40 habilidades:
+1. Edo Tensei Madara (S)
+2. ET Susanoo Madara (S)
+3. Edo Tensei Utakata (S)
+4. Edo Tensei Han (S)
+5. Edo Tensei Hizashi (S)
+6. Shinobi Alliance Ay (S)
+7. Shinobi Alliance Ohnoki (S)
+8. Mitarashi Anko (S)
+
+As 40 habilidades continuam em staging com status `pending_manual_interpretation`. Elas não entram na coleção canônica, no ranking de sinergias ou no simulador até receberem interpretação individual. A auditoria competitiva do roster 2.1.4 permanece incompleta por essa razão.
+
+## Simulador — primeira etapa implementada
+
+O Arena Hub agora tem uma área experimental com dois modos:
+
+- **Manual — você vs. IA:** escolha uma habilidade por ninja, defina o alvo e ordene a fila de resolução.
+- **Automático — IA vs. IA:** execute de 10 a 1.000 partidas com equipes fixas e compare estatísticas agregadas.
+
+### Mecânicas reproduzidas nesta etapa
+
+- Os quatro tipos de chakra e custos específicos/aleatórios;
+- Primeiro turno do primeiro jogador com 1 chakra;
+- Geração seguinte baseada no número de ninjas vivos ao fim do próprio turno anterior;
+- Uma habilidade por ninja em cada turno;
+- Cooldown com bloqueio pelo número de turnos informado;
+- Ordem configurável da fila no modo manual;
+- Dano direto, perfurante e Affliction com distinção de defesa;
+- Cura;
+- Invulnerabilidade;
+- Stun quando o escopo de classes está explícito;
+- Redução de dano e defesa destrutível quando valor e duração estão estruturados;
+- Geração de chakra com recurso identificado;
+- Redução de cooldown de aliado quando o alvo está estruturado.
+
+O valor inicial de vida padrão (100) é um parâmetro de cenário editável, não uma regra presumida do jogo.
+
+### Mecânicas ainda fora do motor
+
+- Habilidades Action, Control e Delayed;
+- Dano contínuo e efeitos persistentes;
+- Condições e gatilhos reativos;
+- Counters e reflexão, inclusive disputa entre múltiplos counters;
+- Cópia, cancelamento, terminação, substituição e supressão de habilidades;
+- Alterações complexas de custo, roubo/remoção de chakra e recursos condicionais;
+- Efeitos globais mistos, stacks, marcas e sequências internas;
+- Interações que dependem da ordem de resolução não reproduzida.
+
+Uma habilidade que contenha qualquer efeito fora do escopo fica indisponível na simulação. Não se aplica apenas a parte conveniente de um efeito composto.
+
+### IA e estatísticas
+
+A IA atual é heurística e prioriza dano direto, cura e proteção simples. O simulador registra:
+- resultado, rodadas e sobreviventes;
+- dano causado/recebido;
+- habilidades usadas;
+- chakra gasto;
+- nocautes e habilidade associada à eliminação.
+
+Taxas de vitória da IA atual são resultados de cenário simulado, não win rate do jogo nem evidência competitiva. Nenhuma equipe recebe o rótulo “validada em simulação” apenas por aparecer bem em um lote.
+
+## Pendências que exigem partidas reais
+
+O plano `plano-validacao-em-partida-2026-12-03.md` mantém 28 casos pendentes:
+- P0: 10 interações de ordem, counter, stun, defesa e imunidade;
+- P1: 10 interações de cooldown e recursos — incluindo sete casos diretamente ligados a cooldown;
+- P2: 8 interações de marcas, supressão, atraso, cancelamento e substituição.
+
+A simulação só poderá substituir uma verificação de partida quando o motor reproduzir a mecânica, o gatilho, a duração, o destinatário e a ordem envolvidos. Counters concorrentes, janelas temporais e efeitos ainda não implementados continuam exigindo partida real.
+
+## Critério de conclusão
+
+1. CI e publicação aprovados no commit atual.
+2. Conferência manual da interface publicada em desktop e celular.
+3. Expansão do motor por famílias de mecânica, cada uma acompanhada de testes de regressão.
+4. Revisão individual das 40 habilidades novas da 2.1.4.
+5. Execução e registro dos 28 cenários de partida.
+6. Só então promover recomendações para “Validada em simulação” ou “Validada em partidas reais”, conforme a evidência correspondente.
