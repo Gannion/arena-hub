@@ -170,7 +170,7 @@
     const targetFamilies = new Set(effects.map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
-      if (target.includes("enemy")) return "enemy";
+      if (/enemy|enemies/.test(target)) return "enemy";
       if (target.includes("ally") || target === "team") return "ally";
       return "unknown";
     }).filter((family) => family !== "self"));
