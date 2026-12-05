@@ -171,7 +171,7 @@
       })
     };
     unit.skills.forEach((item) => {
-      const replacements = item.support.effects.filter((effect) => effect.type === "ability_replacement");
+      const replacements = (item.support.effects || []).filter((effect) => effect.type === "ability_replacement");
       for (const effect of replacements) {
         const replacementName = norm(effect.affected_ability_name || effect.affected_ability || effect.evidence);
         const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === replacementName);
@@ -494,7 +494,7 @@
   function availableSkills(state, side, unit) {
     const team = state.teams[side];
     const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
-    const replacementTargets = new Set(unit.skills.flatMap((item) => item.support.effects
+    const replacementTargets = new Set(unit.skills.flatMap((item) => (item.support.effects || [])
       .filter((effect) => effect.type === "ability_replacement")
       .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
       .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
