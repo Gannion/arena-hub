@@ -278,7 +278,11 @@ const gurenUnit=gurenState.teams[0].members[0];
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalDragon.id),false,
   "Crystal Dragon deve ser substituída por Crystal Barrage.");
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalBarrage.id),true,
-  "Crystal Barrage deve ficar disponível após a substituição.");
+  "Crystal Barrage deve ficar disponível após a substituição: " + JSON.stringify({
+    replacements:gurenUnit.skillReplacements, ownTurn:gurenState.teams[0].ownTurn,
+    available:engine.availableSkills(gurenState,0,gurenUnit).map((item)=>item.ability.name),
+    chakra:gurenState.teams[0].chakra
+  }));
 engine.commitTurn(gurenState,0,[{characterId:gurenReplacementId,abilityId:crystalBarrage.id,targetId:"b1"}]);
 assert.equal(gurenState.teams[1].members[0].hp,30,
   "Crystal Barrage deve causar 25 base e mais 10 ao alvo preparado por Crystal Dragon.");
