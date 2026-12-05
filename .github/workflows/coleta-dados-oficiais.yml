@@ -23,6 +23,9 @@ on:
       - "scripts/gerar-grafo-sinergias.mjs"
       - "scripts/testar-grafo-sinergias.mjs"
       - "scripts/testar-discovery-sinergias.mjs"
+      - "assets/js/simulator-engine.js"
+      - "assets/js/simulator-ui.js"
+      - "scripts/testar-simulador.mjs"
       - "scripts/testar-montador-equipes.mjs"
       - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
@@ -61,6 +64,9 @@ jobs:
           node scripts/gerar-grafo-sinergias.mjs
           node scripts/testar-grafo-sinergias.mjs
           node scripts/testar-discovery-sinergias.mjs
+          node --check assets/js/simulator-engine.js
+          node --check assets/js/simulator-ui.js
+          node scripts/testar-simulador.mjs
           node scripts/testar-montador-equipes.mjs
           node scripts/testar-major-update-2.1.4.mjs
 
