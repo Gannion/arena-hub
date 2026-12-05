@@ -6,6 +6,15 @@
   let match = null;
   let selectedTeams = null;
   let seedCounter = 101;
+  let lastRecordedMatch = null;
+  const EVIDENCE_KEY = "arenaHub:team-evidence:v1";
+  function saveTeamEvidence(record) {
+    try {
+      const records = JSON.parse(localStorage.getItem(EVIDENCE_KEY) || "[]");
+      records.unshift(record);
+      localStorage.setItem(EVIDENCE_KEY, JSON.stringify(records.slice(0, 200)));
+    } catch (error) { console.warn("Não foi possível salvar evidência local:", error); }
+  }
 
   const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -93,6 +102,7 @@
     const validated = validateTeams();
     if (validated.error) { $("#sim-setup-hint").textContent = validated.error; return; }
     selectedTeams = validated;
+    lastRecordedMatch = null;
     match = ArenaSimulatorEngine.createMatch({
       teamA: validated.a, teamB: validated.b, data, maxHealth: selectedHealth(),
       maxRounds: selectedRounds(), seed: seedCounter++
@@ -209,6 +219,18 @@
   }
 
   function renderOutcome() {
+    if (lastRecordedMatch !== match) {
+      lastRecordedMatch = match;
+      saveTeamEvidence({
+        kind: "simulation", teamIds: match.teams[0].members.map((unit) => unit.id).sort(),
+        opponentIds: match.teams[1].members.map((unit) => unit.id).sort(),
+        outcome: match.winner == null ? "draw" : match.winner === 0 ? "win" : "loss",
+        rounds: Math.min(match.round, match.maxRounds), simulatedAt: new Date().toISOString(),
+        metrics: match.teams.map((team) => ({ damage: team.damageDealt, damageTaken: team.damageTaken,
+          chakraSpent: team.chakraSpent, skillsUsed: team.skillsUsed, knockouts: team.knockouts,
+          survivors: ArenaSimulatorEngine.alive(team).length }))
+      });
+    }
     const winner = match.winner == null ? "Empate" : match.teams[match.winner].name + " venceu";
     return '<div class="card simulator-result"><h3>' + escape(winner) + '</h3>' +
       '<p>Rodadas: ' + Math.min(match.round, match.maxRounds) + '</p>' +
@@ -247,6 +269,14 @@
         maxRounds: selectedRounds(), count, seed: seedCounter++
       }, (done, total) => {
         $("#sim-setup-hint").textContent = "Simulando " + done + "/" + total + " partidas…";
+      });
+      saveTeamEvidence({
+        kind: "simulation_batch", teamIds: validated.a.slice().sort(), opponentIds: validated.b.slice().sort(),
+        count: result.count, wins: result.winsA, losses: result.winsB, draws: result.draws,
+        winRate: result.winRateA, simulatedAt: new Date().toISOString(),
+        metrics: { averageDamage: result.averageDamageA, averageDamageTaken: result.averageDamageTakenA,
+          averageChakraSpent: result.averageChakraSpentA, averageKnockouts: result.averageKnockoutsA,
+          averageSurvivors: result.averageSurvivorsA, averageRounds: result.averageRounds }
       });
       const supportA = supportedCounts(validated.a), supportB = supportedCounts(validated.b);
       $("#sim-summary").innerHTML =
