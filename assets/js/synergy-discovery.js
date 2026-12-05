@@ -376,12 +376,16 @@
             'A estratégia foi selecionada pelas relações registradas entre os integrantes e pela cobertura de funções identificadas nos kits.') +
           '</p></section><h5>Relações encontradas entre os integrantes</h5>' + relationMarkup +
           utilityMarkup + analysisMarkup + analysisError +
-          '<button class="action-button primary-action" type="button" data-use-team>Usar esta equipe no Montador</button>';
+          '<div class="synergy-team-actions"><button class="action-button primary-action" type="button" data-use-team>Usar no Montador</button>' +
+          '<button class="action-button" type="button" data-test-team>Testar no simulador</button></div>';
         detail.querySelector("[data-close-team]")?.addEventListener("click", () => {
           expandedTeam = null;
           detail.hidden = true;
           detail.innerHTML = "";
           button.setAttribute("aria-expanded", "false");
+        });
+        detail.querySelector("[data-test-team]")?.addEventListener("click", () => {
+          document.dispatchEvent(new CustomEvent("arenaHub:simulate-team", { detail: { teamIds: team.ids.slice() } }));
         });
         detail.querySelector("[data-use-team]")?.addEventListener("click", () => {
           team.ids.forEach((id, slot) => { $("#team-slot-" + (slot + 1)).value = id; });
