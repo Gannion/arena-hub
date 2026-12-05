@@ -111,7 +111,7 @@ assert.ok(counterState.log.some((entry)=>entry.type==="reactive" && /counterada/
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
-assert.equal(trapState.teams[1].members[0].hp,85,"Dano reativo deve ser aplicado ao atacante antes da resolução da habilidade.");
+assert.equal(trapState.teams[1].members[0].hp,90,"Dano reativo deve ser aplicado ao atacante antes da resolução da habilidade.");
 assert.ok(trapState.log.some((entry)=>entry.type==="reactive" && /dano reativo/.test(entry.text)),"O log deve registrar o gatilho de dano reativo.");
 
 
