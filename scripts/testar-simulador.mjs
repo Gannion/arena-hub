@@ -372,6 +372,45 @@ assert.equal(kimimaroState.teams[1].members[1].hp,80,
 assert.equal(kimimaroState.teams[1].members[2].hp,80,
   "O bônus por Bone Spikes deve ser aplicado a todos os inimigos atingidos.");
 
+const kidoumaruAbilities=officialSasoriAbilities.filter((item)=>["edo-tensei-kidoumaru-s--sticky-gold-kunai-2","edo-tensei-kidoumaru-s--sticky-golden-arrow-5"].includes(item.id));
+const kidoumaruRecords=officialSasoriRecords.filter((item)=>kidoumaruAbilities.some((ability)=>ability.id===item.ability_id));
+const kidoumaruId=kidoumaruAbilities[0].character_variant_id;
+const kidoumaruInterpretations=new Map(kidoumaruRecords.map((item)=>[item.ability_id,item]));
+const stickyKunai=kidoumaruAbilities.find((item)=>item.id==="edo-tensei-kidoumaru-s--sticky-gold-kunai-2");
+const stickyArrow=kidoumaruAbilities.find((item)=>item.id==="edo-tensei-kidoumaru-s--sticky-golden-arrow-5");
+const webSetup={id:"kidoumaru-web-setup-test",character_variant_id:kidoumaruId,name:"Web Stack Setup",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const webSetupRecord={effects:[{type:"stack_application",target:"all_enemies",amount:2,affected_ability:"Web Stack",evidence:"2 Web Stacks",review_status:"manually_reviewed"}]};
+assert.equal(engine.abilitySupport(stickyKunai,kidoumaruInterpretations.get(stickyKunai.id)).supported,true,
+  "Sticky Gold Kunai deve ser elegível com dano por Web Stack.");
+assert.equal(engine.abilitySupport(stickyArrow,kidoumaruInterpretations.get(stickyArrow.id)).supported,true,
+  "Sticky Golden Arrow deve ser elegível com consumo de Web Stack e bônus por stack.");
+const kidoumaruData={characters:[...characters,{id:kidoumaruId,base_name:"Kidoumaru",variant_name:"Kidoumaru (S)",status:"confirmed"}],
+  abilities:[webSetup,stickyKunai,stickyArrow],
+  interpretations:new Map([[webSetup.id,webSetupRecord],...kidoumaruInterpretations])};
+const webState=engine.createMatch({teamA:[kidoumaruId,"a2","a3"],teamB:["b1","b2","b3"],data:kidoumaruData,maxHealth:100,maxRounds:8,seed:789});
+webState.teams[0].chakra.Tai=1;
+engine.commitTurn(webState,0,[{characterId:kidoumaruId,abilityId:webSetup.id,targetId:"b1"}]);
+assert.equal(webState.teams[1].members[0].stacks.find((item)=>item.name==="Web Stack").count,2,
+  "A aplicação inicial deve conceder dois Web Stacks ao alvo principal.");
+assert.equal(webState.teams[1].members[1].stacks.find((item)=>item.name==="Web Stack").count,2,
+  "A aplicação em área deve conceder dois Web Stacks aos demais inimigos.");
+engine.commitTurn(webState,1,[]);
+webState.teams[0].chakra.Tai=1;
+engine.commitTurn(webState,0,[{characterId:kidoumaruId,abilityId:stickyKunai.id,targetId:"b1"}]);
+assert.equal(webState.teams[1].members[0].hp,70,
+  "Sticky Gold Kunai deve causar 20 base + 10 por dois Web Stacks no alvo principal.");
+assert.equal(webState.teams[1].members[1].hp,90,
+  "O bônus de Sticky Gold Kunai deve atingir os outros inimigos conforme seus próprios stacks.");
+engine.commitTurn(webState,1,[]);
+webState.teams[0].chakra.Tai=1;
+engine.commitTurn(webState,0,[{characterId:kidoumaruId,abilityId:stickyArrow.id,targetId:"b1"}]);
+assert.equal(webState.teams[1].members[0].hp,25,
+  "Sticky Golden Arrow deve causar 25 base + 20 por dois Web Stacks consumidos.");
+assert.equal(webState.teams[1].members[0].stacks.filter((item)=>item.name==="Web Stack").length,0,
+  "Sticky Golden Arrow deve consumir todos os Web Stacks do alvo escolhido.");
+assert.equal(webState.teams[1].members[1].stacks.find((item)=>item.name==="Web Stack").count,2,
+  "Consumir stacks de um inimigo não deve remover os stacks dos outros.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
