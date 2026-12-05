@@ -152,3 +152,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - **Skeleton Splinters** foi testado com três stacks: aplica 1 stack, causa 15 de dano perfurante a todos os inimigos e adiciona 5 a cada alvo. O teste também cobre a resolução de área.
 - A validação completa passou no commit `bb57688`. Cobertura atual: **123/1.031 (aprox. 11,9%)**.
 - O suporte por limiar está restrito a Bone Spikes. Outros recursos acumuláveis (Lightning, Rain, Needle Marks, Web Stack e stacks com consumo) exigem suas próprias regras de ganho, gatilho, duração e consumo.
+
+
+## Web Stack — Kidoumaru (S)
+
+- Foi adicionado suporte a aplicação em área de **Web Stack**, contagem por alvo, dano proporcional aos stacks e consumo seletivo de todos os stacks de um alvo.
+- **Sticky Gold Kunai** causa 20 de dano perfurante no alvo escolhido e aplica o bônus de 5 por Web Stack a cada inimigo conforme sua própria contagem.
+- **Sticky Golden Arrow** remove os Web Stacks apenas do alvo selecionado, causa 25 de dano perfurante e soma 10 por stack consumido. Os stacks dos outros inimigos permanecem intactos.
+- O teste usa uma aplicação controlada de Web Stacks e as duas habilidades reais de Kidoumaru; valida dano, consumo, bônus por alvo e isolamento dos stacks.
+- A validação completa passou no commit `4a5de9f`. Cobertura atual: **126/1.031 (aprox. 12,2%)**.
+- A origem oficial dos Web Stacks ainda não está integralmente simulada: The Spider's Web exige gatilho reativo por habilidade ofensiva e Giant Spider Web contém um debuff de dano causado ainda não modelado. Esses geradores não foram liberados por aproximação.
