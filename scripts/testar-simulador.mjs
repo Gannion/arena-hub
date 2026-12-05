@@ -235,8 +235,8 @@ assert.equal(engine.abilitySupport(sasoriReflection,realInterpretations.get(saso
   "A reflexão ofensiva de alvo único do Sasori deve ser simulável a partir da duração e do gatilho explicitados nas notas revisadas.");
 const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2");
 assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
-assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,false,
-  "Chidori deve ficar fora do escopo enquanto seu bônus condicional e requisito de Sharingan não forem simulados.");
+assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,true,
+  "Chidori deve ser elegível com o requisito de Sharingan e o bônus contra alvo marcado modelados.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
 assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
 const realBatch = engine.runBatch({
