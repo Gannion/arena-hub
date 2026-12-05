@@ -138,12 +138,16 @@ const add = (consumer, provider, relation, consumerEffect, providerEffect, reaso
     consumer_effect_resource: resolvedConsumerEffect.resource || null,
     consumer_effect_scope: resolvedConsumerEffect.scope || resolvedConsumerEffect.classes || null,
     consumer_effect_limitations: resolvedConsumerEffect.limitations || [],
+    consumer_ability_classes: (consumer.effect_type || []).filter((value) => /physical|chakra|mental|affliction|melee/i.test(norm(value))),
     provider_evidence: providerEffect.evidence,
+    provider_effect_component: providerEffect.amplification_component || null,
+    provider_effect_recipient_options: providerEffect.recipient_options || null,
     provider_effect_type: providerEffect.type || null,
     provider_effect_target: providerEffect.target || null,
     provider_effect_trigger: providerEffect.trigger || null,
     provider_effect_duration: providerEffect.duration || null,
     provider_effect_amount: providerEffect.amount ?? null,
+    provider_effect_multiplier: providerEffect.multiplier ?? null,
     provider_effect_resource: providerEffect.resource || null,
     provider_effect_scope: providerEffect.scope || providerEffect.classes || null,
     provider_effect_limitations: providerEffect.limitations || [],
@@ -303,7 +307,10 @@ for (const consumer of abilities) {
         const classMatchOk = nonAfflictionScope
           ? (!consumerClasses.includes("affliction") || ["physical", "chakra", "mental"].some((value) => consumerClasses.includes(value)))
           : classScope.length > 0 && consumerClasses.some((value) => classScope.some((scope) => scope.includes(value) || value.includes(scope)));
-        if ((namedMatch || classMatchOk || explicitlyGeneric) && hasDamage(consumer)) {
+        const matchedConsumerDamage = damageNeed.find((effect) =>
+          !(nonAfflictionScope && /^affliction_damage(?:_|$)/.test(norm(effect.type)))
+        );
+        if ((namedMatch || classMatchOk || explicitlyGeneric) && hasDamage(consumer) && matchedConsumerDamage) {
           const amplificationCaveats = [
             'A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.',
             'Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.'
@@ -331,7 +338,36 @@ for (const consumer of abilities) {
           if (provider.id === "hatake-kakashi--summoning-ninja-dogs-2") {
             amplificationCaveats.push("O stun afeta habilidades não-Mental, mas a amplificação de dano é exclusivamente para habilidades Chakra.");
           }
-          add(consumer, provider, 'damage_amplification', { evidence: damageNeed[0].evidence }, pe,
+          const amplificationScope = nonAfflictionScope ? ["non_affliction"] : classScope;
+          const amplificationProfile = {
+            "shizune--poison-mist-2": {
+              component: "non_affliction_damage_vulnerability", amount: 10, duration: "1 turn",
+              trigger: "Após o inimigo afetado usar uma nova habilidade ofensiva durante a janela de Poison Mist."
+            },
+            "tsuchi-kin--unnerving-bells-3": {
+              component: "melee_non_affliction_damage_vulnerability", amount: 5, duration: "permanent",
+              trigger: "Somente se Unnerving Bells for usada um turno após Illusion Bell Needles."
+            },
+            "hatake-kakashi--summoning-ninja-dogs-2": {
+              component: "chakra_damage_amplification", amount: 5, duration: "1 turn",
+              trigger: "Ativo por 1 turno após Summoning: Ninja Dogs atingir o inimigo."
+            },
+            "yuhi-kurenai--demonic-illusion-tree-binding-death-3": {
+              component: "mental_damage_amplification", multiplier: 2, duration: "2 turns",
+              trigger: "Após counter bem-sucedido da primeira habilidade Physical/Chakra usada em Kurenai ou aliado."
+            }
+          }[provider.id] || {};
+          const providerEffectForGraph = {
+            ...pe,
+            scope: amplificationScope,
+            amplification_component: amplificationProfile.component || null,
+            amount: amplificationProfile.amount ?? pe.amount,
+            multiplier: amplificationProfile.multiplier ?? null,
+            duration: amplificationProfile.duration || pe.duration || null,
+            trigger: amplificationProfile.trigger || pe.trigger || null,
+            recipient_options: pe.recipient_options || ["enemy"]
+          };
+          add(consumer, provider, 'damage_amplification', { evidence: matchedConsumerDamage.evidence }, providerEffectForGraph,
             'A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.',
             amplificationCaveats);
         }
