@@ -54,7 +54,7 @@ O cruzamento agora explicita o componente de dano que cada provedor amplifica, e
 | Provedor | Pares candidatos | Componente | Escopo | Valor | Duração |
 |---|---:|---|---|---:|---|
 | Shizune — Poison Mist | 373 | Vulnerabilidade a dano não-Affliction | Não-Affliction | +10 | 1 turno após o gatilho |
-| Tsuchi Kin — Unnerving Bells | 210 | Vulnerabilidade a dano não-Affliction | Melee | +5 | Permanente |
+| Tsuchi Kin — Unnerving Bells | 206 | Vulnerabilidade a dano não-Affliction | Melee | +5 | Permanente |
 | Kakashi — Summoning: Ninja Dogs | 127 | Amplificação de dano | Chakra | +5 | 1 turno |
 | Kurenai — Demonic Illusion: Tree Binding Death | 28 | Amplificação de dano | Mental | 2× dano | 2 turnos |
 
