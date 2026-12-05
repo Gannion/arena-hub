@@ -59,6 +59,8 @@
         scopes.length > 0 && scopes.every((item) => ["offensive", "new_offensive", "non_mental", "physical", "chakra", "mental"].includes(item));
     }
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
+    if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
+    if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
       const genericStun = target === "enemy" && /alvo (?:estar |est[aá] )?atordoado/.test(norm(effect.trigger)) &&
         !/por [\w' -]{3,}/.test(norm(effect.trigger));
@@ -81,7 +83,11 @@
         !cost.every((item) => item === RANDOM || CHAKRA.includes(item))) {
       return { supported: false, reason: "Custo ou cooldown ausente/não reconhecido." };
     }
-    const effects = (interpretation?.effects || []).map((effect) => {
+    const rawEffects = interpretation?.effects || [];
+    const markDuration = rawEffects.find((effect) => effect.type === "mark")?.duration;
+    const effects = rawEffects.map((effect) => {
+      if (effect.type === "ability_unlock" && !duration(effect.duration) && markDuration &&
+          /enquanto|while/i.test(String(effect.duration || ""))) return { ...effect, duration: markDuration };
       if (effect.type === "invisible_ally_offensive_skill_reflection" &&
           /aliado por 1 turno/.test(norm(interpretation?.review_notes)) &&
           /primeira habilidade ofensiva usada nele/.test(norm(interpretation?.review_notes))) {
@@ -128,7 +134,7 @@
     return {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], reactiveEffects: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], reactiveEffects: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -171,6 +177,7 @@
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
       unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
+      unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
     });
     const gain = firstMove ? 1 : team.chakraToDraw;
     drawChakra(state, team, gain);
@@ -277,6 +284,12 @@
         return { target: target.name, effect: type, value: base + bonusDamage, baseDamage: base, conditionalBonus: bonusDamage };
       });
     }
+    if (type === "ability_unlock") {
+      actor.abilityStates.push({ abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
+        until: state.round + durationRemaining(effect, state.round) - 1 });
+      return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
+    }
+    if (type === "ability_requirement") return [];
     if (type === "mark") {
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
       const until = state.round + durationRemaining(effect, state.round) - 1;
@@ -388,9 +401,13 @@
         return classes.includes(scope);
       })));
   }
+  function requirementsMet(unit, item, round) {
+    return item.support.effects.filter((effect) => effect.type === "ability_requirement").every((requirement) =>
+      unit.abilityStates.some((state) => state.sourceAbilityName === requirement.required_ability && state.until >= round));
+  }
   function availableSkills(state, side, unit) {
     const team = state.teams[side];
-    return unit.skills.filter((item) => item.support.supported &&
+    return unit.skills.filter((item) => item.support.supported && requirementsMet(unit, item, state.round) &&
       !unit.usedThisTurn &&
       (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
       !isStunned(unit, item.ability, state.round) &&
@@ -463,6 +480,7 @@
     if (!unit) return { ok: false, reason: "Personagem indisponível." };
     const record = unit.skills.find((item) => item.ability.id === action.abilityId);
     if (!record || !record.support.supported) return { ok: false, reason: "Habilidade fora do escopo do simulador." };
+    if (!requirementsMet(unit, record, state.round)) return { ok: false, reason: "Pré-requisito de habilidade ainda não está ativo." };
     if (unit.usedThisTurn) return { ok: false, reason: "Este ninja já usou uma habilidade neste turno." };
     if ((unit.cooldownReady[action.abilityId] || 0) > team.ownTurn) return { ok: false, reason: "Cooldown ativo." };
     if (isStunned(unit, record.ability, state.round)) return { ok: false, reason: "Habilidade bloqueada por stun." };
