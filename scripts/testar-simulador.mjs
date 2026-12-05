@@ -110,6 +110,22 @@ const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2")
 assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
 assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,false,
   "Chidori deve ficar fora do escopo enquanto seu bônus condicional e requisito de Sharingan não forem simulados.");
+const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
+assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
+const realBatch = engine.runBatch({
+  teamA: eligibleVariants.slice(0,3),
+  teamB: eligibleVariants.slice(3,6),
+  data: {
+    characters: JSON.parse(fs.readFileSync(new URL("../data/personagens.json", import.meta.url), "utf8")).records,
+    abilities: realAbilities,
+    interpretations: realInterpretations
+  },
+  count: 5, maxHealth: 100, maxRounds: 4, seed: 20261205
+});
+assert.equal(realBatch.count,5,"O lote precisa executar com habilidades reais do catálogo, não apenas fixtures sintéticas.");
+assert.ok(Number.isFinite(realBatch.averageDamageA) && Number.isFinite(realBatch.averageDamageTakenB),
+  "O cenário real precisa retornar métricas válidas sem falhas de resolução.");
+
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const app = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
 const ui = fs.readFileSync(new URL("../assets/js/simulator-ui.js", import.meta.url), "utf8");
