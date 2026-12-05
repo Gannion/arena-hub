@@ -510,21 +510,21 @@ const trapData={characters:[...characters,{id:hirukoTrapId,base_name:"Hiruko Sas
     [b2Hit.id,{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]}]])};
 assert.equal(engine.abilitySupport(sandCloneTrap,sandCloneRecord).supported,true,
   "Sand Clone Trap deve ser elegível com counter global, dano e aplicação reativa de Venom Stack.");
-const trapState=engine.createMatch({teamA:[hirukoTrapId,"a2","a3"],teamB:["b1","b2","b3"],data:trapData,maxHealth:100,maxRounds:6,seed:793});
-trapState.teams[0].chakra.Tai=1;
-engine.commitTurn(trapState,0,[{characterId:hirukoTrapId,abilityId:sandCloneTrap.id}]);
-trapState.teams[1].chakra.Tai=2;
-engine.commitTurn(trapState,1,[
+const sandCloneState=engine.createMatch({teamA:[hirukoTrapId,"a2","a3"],teamB:["b1","b2","b3"],data:trapData,maxHealth:100,maxRounds:6,seed:793});
+sandCloneState.teams[0].chakra.Tai=1;
+engine.commitTurn(sandCloneState,0,[{characterId:hirukoTrapId,abilityId:sandCloneTrap.id}]);
+sandCloneState.teams[1].chakra.Tai=2;
+engine.commitTurn(sandCloneState,1,[
   {characterId:"b1",abilityId:"b1-hit",targetId:"a2"},
   {characterId:"b2",abilityId:b2Hit.id,targetId:"a2"}
 ]);
-assert.equal(trapState.teams[0].members[1].hp,85,
+assert.equal(sandCloneState.teams[0].members[1].hp,85,
   "A primeira habilidade ofensiva é counterada; apenas o segundo atacante causa 15 de dano.");
-assert.equal(trapState.teams[1].members[0].hp,90,
+assert.equal(sandCloneState.teams[1].members[0].hp,90,
   "O primeiro atacante recebe 10 de dano affliction após o counter.");
-assert.equal(trapState.teams[1].members[0].stacks.find((item)=>item.name==="Venom Stack").count,1,
+assert.equal(sandCloneState.teams[1].members[0].stacks.find((item)=>item.name==="Venom Stack").count,1,
   "O primeiro atacante recebe um Venom Stack após ser counterado.");
-assert.equal(trapState.teams[1].members[1].stacks.length,0,
+assert.equal(sandCloneState.teams[1].members[1].stacks.length,0,
   "O segundo atacante não deve receber Venom Stack porque a armadilha já foi consumida.");
 
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
