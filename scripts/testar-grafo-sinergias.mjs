@@ -946,6 +946,25 @@ assert.ok(damageAmplificationCandidates.every((item) =>
 assert.ok(damageAmplificationCandidates.every((item) =>
   abilityById.get(item.consumer_ability_id)?.description_raw?.includes(item.consumer_effect_evidence)),
   "A evidência do consumidor precisa existir literalmente na habilidade de origem.");
+const amplificationScopes = {
+  "shizune--poison-mist-2": { scope: "non_affliction", component: "non_affliction_damage_vulnerability", duration: "1 turn", classes: ["physical","chakra","mental","melee"] },
+  "tsuchi-kin--unnerving-bells-3": { scope: "melee", component: "melee_non_affliction_damage_vulnerability", duration: "permanent", classes: ["melee"] },
+  "hatake-kakashi--summoning-ninja-dogs-2": { scope: "chakra", component: "chakra_damage_amplification", duration: "1 turn", classes: ["chakra"] },
+  "yuhi-kurenai--demonic-illusion-tree-binding-death-3": { scope: "mental", component: "mental_damage_amplification", duration: "2 turns", classes: ["mental"] }
+};
+for (const candidate of damageAmplificationCandidates) {
+  const expected = amplificationScopes[candidate.provider_ability_id];
+  assert.ok(expected, "O candidato precisa apontar para uma fonte de amplificação conhecida.");
+  assert.deepEqual(candidate.provider_effect_scope, [expected.scope],
+    "O escopo de classe do bônus precisa ser preservado no grafo.");
+  assert.equal(candidate.provider_effect_component, expected.component,
+    "O componente de amplificação precisa ser discriminado do restante do efeito composto.");
+  assert.equal(candidate.provider_effect_duration, expected.duration,
+    "A duração específica do bônus precisa ser registrada.");
+  assert.ok(candidate.consumer_ability_classes?.some((value) => expected.classes.includes(String(value).toLowerCase())),
+    "A habilidade consumidora precisa compartilhar a classe de dano amplificada.");
+}
+
 const discoverySource = fs.readFileSync(new URL("../assets/js/synergy-discovery.js", import.meta.url), "utf8");
 assert.ok(discoverySource.includes("GRAPH_CONFLICT_RELATIONS.has(item.relation)"),
   "O testador deve pontuar conflitos pela lista explícita de relações.");
