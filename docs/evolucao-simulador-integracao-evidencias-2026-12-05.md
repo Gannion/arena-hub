@@ -190,3 +190,11 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - A reação é limitada pela duração das marcas e consome uma por evento de dano; o dano affliction gerado pela própria reação não reativa o efeito em cadeia.
 - O caso oficial **Hiruko Sasori (S) — Eight Waves of Needles** passou no teste: o ataque inimigo preserva as duas marcas; dois ataques aliados no período ativo causam cada um 20 base + 10 affliction e consomem uma marca por ataque.
 - A validação completa passou no commit `5b30121`. Cobertura atual: **139/1.031 (aprox. 13,5%)**.
+
+
+## Sand Clone Trap — counter global de primeiro atacante
+
+- O simulador agora consegue armar um counter reativo contra qualquer atacante inimigo, sem exigir a escolha antecipada de um alvo específico.
+- **Sand Clone Trap** foi validada com a sequência real: o primeiro inimigo que tenta uma habilidade ofensiva é counterado, recebe 10 de dano affliction e ganha 1 Venom Stack. O gatilho é removido de todos os possíveis atacantes após o primeiro counter bem-sucedido.
+- O teste executa dois atacantes no mesmo turno: o primeiro é counterado e recebe dano/stack; o segundo consegue agir normalmente e não recebe Venom Stack.
+- A validação completa passou no commit `60969df`. Cobertura atual: **140/1.031 (aprox. 13,6%)**.
