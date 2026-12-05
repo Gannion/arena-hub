@@ -100,3 +100,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - Foi incluído um teste sintético de ponta a ponta: habilidade base causa dano e é substituída temporariamente por outra; o teste verifica bloqueio da original, disponibilidade da alternativa, execução do efeito alternativo e restauração após expiração.
 - A validação completa passou no commit `6581f68`. Cobertura atual: **110/1.031 (aprox. 10,7%)**.
 - Este é suporte inicial, não cobertura geral das 75 interpretações de substituição. Trocas sem duração explícita, substituições de várias habilidades, substituições acionadas por contagem de usos/estados complexos e pares em que a habilidade alternativa ainda não é suportada permanecem bloqueados.
+
+
+## Supressão de redução de dano e ganho de invulnerabilidade
+
+- O motor passou a interpretar apenas supressões defensivas explicitamente confirmadas no texto revisado: impedir que o alvo **ganhe redução de dano** e/ou **se torne invulnerável**.
+- A normalização exige que a evidência do efeito e as notas revisadas sustentem a proibição. Efeitos com texto como “invulnerável a habilidades defensivas” não são confundidos com impedir que o alvo fique invulnerável.
+- O estado de supressão é aplicado ao alvo, expira conforme a duração declarada, bloqueia novos ganhos do mecanismo e faz a redução de dano ativa deixar de mitigar dano enquanto a supressão estiver vigente.
+- O caso real **Sasori (S) — Satetsu Kaiho** passou a ser testado: causa 30 de dano perfurante, impede o alvo de ganhar redução de dano/invulnerabilidade e ignora a redução de dano que esteja ativa durante a janela.
+- A validação completa passou no commit `c1ab4ac`. Cobertura atual: **111/1.031 (aprox. 10,8%)**.
+- Permanecem fora do escopo as supressões de counter/reflexão, cancelamento de efeitos não-danosos, bloqueios de categorias defensivas, condições por habilidade seguinte e supressões globais para todos os inimigos; cada uma exige resolução própria.
