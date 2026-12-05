@@ -151,7 +151,8 @@
         '<select class="field" data-sim-target="' + escape(unit.id) + '">' +
         '<option value="' + escape(defaultTarget(unit, available[0] || { interpretation: { effects: [{ target: "self" }] } })) + '">Alvo automático</option>' +
         uniqueTargets.map((target) => '<option value="' + escape(target.id) + '">' + escape(target.name) + '</option>').join("") +
-        '</select></div>';
+        '</select><select class="field" data-sim-order="' + escape(unit.id) + '" aria-label="Ordem de resolução">' +
+        '<option value="1">Ordem 1</option><option value="2">Ordem 2</option><option value="3">Ordem 3</option></select></div>';
     }).join("");
     const excluded = team.members.flatMap((unit) => unit.skills.filter((item) => !item.support.supported)
       .map((item) => ({ name: unit.name + " — " + item.ability.name, reason: item.support.reason })));
@@ -181,9 +182,11 @@
       if (!select.value) return;
       const id = select.dataset.simSkill;
       const target = $("#sim-action-editor [data-sim-target='" + id + "']");
-      actions.push({ characterId: id, abilityId: select.value, targetId: target?.value || "" });
+      const order = Number($("#sim-action-editor [data-sim-order='" + id + "']")?.value || 1);
+      actions.push({ characterId: id, abilityId: select.value, targetId: target?.value || "", order });
     });
-    const playerResults = ArenaSimulatorEngine.commitTurn(match, 0, actions);
+    actions.sort((a, b) => a.order - b.order);
+    ArenaSimulatorEngine.commitTurn(match, 0, actions);
     if (!match.finished) {
       const aiActions = ArenaSimulatorEngine.chooseAiActions(match, 1);
       ArenaSimulatorEngine.commitTurn(match, 1, aiActions);
@@ -219,8 +222,11 @@
       maxRounds: selectedRounds(), count, seed: seedCounter++
     });
     $("#sim-match").classList.add("hidden");
+    const supportA = supportedCounts(validated.a), supportB = supportedCounts(validated.b);
     $("#sim-summary").innerHTML =
       '<div class="card simulator-result"><h3>Resultado de ' + result.count + ' partidas simuladas</h3>' +
+      '<p class="meta">Habilidades cobertas pelo motor: Equipe A ' + supportA.supported + '/' + supportA.total +
+      ' · Equipe B ' + supportB.supported + '/' + supportB.total + '</p>' +
       '<div class="sim-result-grid"><div><strong>' + (result.winRateA * 100).toFixed(1) + '%</strong><small>Vitórias da Equipe A</small></div>' +
       '<div><strong>' + (result.winRateB * 100).toFixed(1) + '%</strong><small>Vitórias da Equipe B</small></div>' +
       '<div><strong>' + (result.drawRate * 100).toFixed(1) + '%</strong><small>Empates</small></div></div>' +
