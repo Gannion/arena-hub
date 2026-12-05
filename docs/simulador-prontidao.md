@@ -2,6 +2,31 @@
 
 Auditoria de estrutura realizada em 03/12/2026. Este documento mede o que a base permite simular hoje; não define regras de combate que ainda não foram confirmadas.
 
+## Atualização de implementação — 05/12/2026
+
+O motor inicial deixou de ser apenas planejamento: `assets/js/simulator-engine.js` e `assets/js/simulator-ui.js` implementam um simulador experimental, com regressões em `scripts/testar-simulador.mjs`.
+
+- Cobertura medida: **89/1.031 habilidades** passam pelo filtro de suporte integral.
+- Modos: Manual (jogador vs. IA) e Automático (IA vs. IA, de 10 a 1.000 partidas).
+- O motor exige efeitos revisados, custo e cooldown conhecidos, alvo reconhecido e efeitos sem gatilho condicional não implementado.
+- Ações cobertas: dano direto/perfurante/Affliction, cura, invulnerabilidade, stun com escopo explícito, redução de dano, defesa destrutível, geração de chakra e redução de cooldown.
+- Economia de chakra: primeiro jogador recebe um chakra no primeiro turno; nos turnos seguintes, o ganho usa a quantidade de ninjas vivos ao fim do próprio turno anterior.
+- O modo manual permite escolher alvo e ordenar a fila de habilidades. A IA usa heurística simples, não estratégia competitiva.
+- A vida inicial padrão de 100 é apenas um parâmetro de cenário configurável.
+- As outras 942 habilidades ficam indisponíveis enquanto houver efeitos fora do escopo. Não se aplica apenas uma parte conveniente de uma habilidade composta.
+
+O simulador não reproduz ainda Action/Control/Delayed, dano contínuo, condições e gatilhos reativos, counters/reflexão, cópia, cancelamento, terminação, substituição, supressão global, custos condicionais complexos, stacks e marcas. As taxas de vitória da IA não são win rate real e não promovem equipes a “validadas em simulação”.
+
+A suíte de CI testa economia de chakra, uma habilidade por ninja, dano, stun por escopo, cooldown, defesa, exclusão de habilidades condicionais, lote IA vs. IA e a integração da interface. O teste estrutural não substitui partidas reais.
+
+### Pendências M5 atuais
+
+1. Ampliar o motor por família de mecânica, sem inferir dados ausentes.
+2. Resolver os sete cooldowns ainda sem valor estruturado.
+3. Modelar corretamente efeitos persistentes, gatilhos, stacks, counters, reflexão e conflitos de ordem.
+4. Revisar individualmente as 40 habilidades das oito variantes da Major Update 2.1.4 antes de incluí-las no motor.
+5. Executar os 28 cenários P0/P1/P2 em partidas reais e registrar evidência.
+
 ## Cobertura atual
 
 | Dado | Cobertura | Uso no simulador |
