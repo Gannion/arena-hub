@@ -74,7 +74,7 @@
     const skills = data.abilities.filter((item) => item.character_variant_id === characterId);
     return {
       id: characterId, name: character.variant_name || character.base_name,
-      hp: maxHealth, maxHp: maxHealth, alive: true, shield: 0, damageReduction: 0,
+      hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
       invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
@@ -197,6 +197,7 @@
     target.hp -= dealt;
     target.alive = target.hp > 0;
     sourceTeam.damageDealt += dealt;
+    target.damageTaken += dealt;
     if (wasAlive && !target.alive) {
       sourceTeam.knockouts += 1;
       sourceTeam.lastElimination = { target: target.name, ability: abilityName || "Habilidade desconhecida" };
@@ -387,7 +388,8 @@
       winner: state.winner,
       rounds: Math.min(state.round, state.maxRounds),
       damageA: a.damageDealt, damageB: b.damageDealt,
-      damageTakenA: a.damageTaken, damageTakenB: b.damageTaken,
+      damageTakenA: a.members.reduce((sum, unit) => sum + unit.damageTaken, 0),
+      damageTakenB: b.members.reduce((sum, unit) => sum + unit.damageTaken, 0),
       skillsA: a.skillsUsed, skillsB: b.skillsUsed,
       chakraSpentA: a.chakraSpent, chakraSpentB: b.chakraSpent,
       knockoutsA: a.knockouts, knockoutsB: b.knockouts,
