@@ -1,6 +1,6 @@
 # Arena Hub — Roadmap atualizado
 
-**Atualizado em:** 03/12/2026 (auditoria M2/M3/M4, conflitos e regressões do Montador)  
+**Atualizado em:** 05/12/2026 (auditoria do grafo, novo motor de descoberta e primeira etapa do simulador)  
 **Objetivo do MVP:** apoiar a composição de equipes de três ninjas no Naruto Arena Classic com dados rastreáveis, coleção local e análise tática explicável. O MVP permanece gratuito e sem backend obrigatório.
 
 ## Princípios de desenvolvimento
@@ -17,17 +17,16 @@
 
 | Etapa | Estado | Observação |
 |---|---|---|
-| Estruturação e validação dos dados | Avançada | 229 variantes, 1.031 habilidades e 239 missões na base atual |
-| Enciclopédia | Implementada | Busca, fichas, habilidades e missões |
-| Missões e desbloqueios | Implementada | 206 recompensas de personagem e 33 cosméticas |
-| Coleção/pool | Implementada | Persistência local e backup JSON |
-| Montador de equipes | Implementado | Três personagens, somente desbloqueados |
-| Interpretação semântica | Concluída | 1.031/1.031 habilidades revisadas (100%); 1.733 efeitos/condições revisados; zero candidatos pendentes |
-| Banco de sinergias | Em expansão | 14 regras curadas (11 de sustentação de recurso/chakra); 1.393 relações candidatas após correção de falso positivo; seis famílias e oito tipos de provedor |
-| Avaliação de pares e trios | Em validação | Análise pair-first inclui candidatos do grafo, conflitos globais, lockouts, atraso/terminação de habilidades e síntese do trio; faltam partidas controladas para confirmar ordem de resolução |
-| Recomendador inteligente | Em validação | Usa apenas desbloqueados, penaliza conflitos do grafo antes de candidatos heurísticos e garante três trios distintos quando há pelo menos quatro opções; falta validar qualidade em partidas controladas |
-| Simulador | Não iniciado | Depende da consolidação das regras de jogo |
-| Balanceamento/manutenção | Processo parcial | Coleta oficial e snapshots já existem; precisa manter rotina de reconciliação |
+| Estruturação e validação dos dados | Avançada | 228 variantes canônicas, 1.031 habilidades e 239 missões |
+| Enciclopédia, missões e coleção | Implementadas | Busca, fichas, missões e persistência local com backup |
+| Montador de equipes | Implementado | Somente desbloqueados; pares alternativos, regras revisadas, candidatos e conflitos separados |
+| Interpretação semântica | Concluída na base canônica | 1.031/1.031 habilidades; 1.731 efeitos e 5 condições revisados |
+| Grafo de relações | Em auditoria | 14 regras curadas e 1.393 candidatos com evidência do consumidor e provedor |
+| Índices táticos | Em expansão | 13 provedores de limpeza e 28 de disrupção; exigem validação por alvo e timing |
+| Recomendador | Em validação competitiva | Busca ambos os papéis do ninja âncora e compara múltiplos pares; qualidade competitiva ainda depende de partidas reais |
+| Simulador | MVP experimental implementado | Manual jogador vs. IA e lotes IA vs. IA; 89/1.031 habilidades elegíveis |
+| Validação em partidas reais | Pendente | 28 cenários P0/P1/P2 ainda sem evidência de execução |
+| Major Update 2.1.4 | Em revisão | 8 variantes e 40 habilidades em staging; não entram na base canônica até revisão manual |
 
 ## Próximos marcos
 
@@ -61,10 +60,13 @@
 - Pendente: testar se o algoritmo entrega três composições distintas em coleções de diferentes tamanhos e verificar a qualidade dos resultados em partidas controladas.
 - Critério de aceite: pelo menos três composições distintas quando houver opções suficientes, com justificativas e limitações.
 
-### M5 — Simulador
-- Modelar custos, geração e remoção de chakra, ordem de resolução, duração, cooldown, classes, alvo, counters, dano, proteção e condições.
-- Começar por cenários controlados com habilidades verificadas.
-- Critério de aceite: resultados reproduzíveis e separados de partidas reais; nenhuma mecânica desconhecida é presumida.
+### M5 — Simulador (primeira etapa implementada)
+- Implementado motor determinístico para habilidades totalmente cobertas: custos específicos/aleatórios, geração de chakra, uma habilidade por ninja, cooldown, fila manual, dano direto/perfurante/Affliction, cura, stun com escopo explícito, invulnerabilidade, redução de dano, defesa destrutível, chakra e redução de cooldown.
+- Implementados os modos Manual (jogador vs. IA) e Automático (IA vs. IA), com lotes de 10 a 1.000 partidas e estatísticas agregadas.
+- Cobertura medida: 89/1.031 habilidades. Habilidades compostas ou com mecânicas fora do motor ficam indisponíveis, não parcialmente simuladas.
+- Próxima etapa: adicionar uma família por vez — dano persistente, condições, custos variáveis, counters/reflexão, cancelamento, substituição, supressão e sequências — sempre com testes de regressão e evidência de regra.
+- Os 28 cenários do plano de partidas reais continuam pendentes. A simulação não substitui evidência de partida quando a mecânica/ordem ainda não está reproduzida.
+- Critério de aceite: resultados reproduzíveis, limites exibidos e separados de partidas reais; nenhuma mecânica desconhecida é presumida.
 
 ### M6 — Balanceamento e manutenção
 - Comparar snapshots oficiais, identificar mudanças e revalidar interpretações afetadas.
