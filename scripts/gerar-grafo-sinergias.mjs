@@ -299,7 +299,10 @@ for (const consumer of abilities) {
         const namedSkill = [...scopeText.matchAll(/<SkillName>(.*?)<SkillName>/gi)].map((match) => norm(match[1]).replace(/['’]/g, '').trim());
         const classTags = [...scopeText.matchAll(/<Classes>([^<]+)<Classes>/gi)].map((match) => match[1].trim());
         const classScopeText = classTags[classTags.length - 1] || "";
-        const classScope = classScopeText ? classScopeText.split(/,| e | ou /i).map(norm).filter(Boolean) : [];
+        const classScope = classScopeText
+          ? classScopeText.replace(/habilidades?|skills?/gi, "").replace(/não[-\\s]?affliction/gi, "non_affliction")
+            .split(/,| e | ou /i).map((value) => norm(value).trim()).filter(Boolean)
+          : [];
         const explicitlyGeneric = /todas as habilidades|qualquer habilidade|all (?:of the )?abilities|all skills/i.test(scopeText);
         const namedMatch = namedSkill.some((name) => norm(consumer.name).replace(/['’]/g, '').trim() === name);
         const consumerClasses = [...abilityClasses(consumer)].map(norm);
