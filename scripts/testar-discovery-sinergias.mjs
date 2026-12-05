@@ -85,3 +85,19 @@ assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerB)), "O motor nã
 assert.ok(offenseSeeds.length >= 2, "A estratégia deve produzir mais de uma equipe candidata quando há parceiros distintos.");
 
 console.log("Novo motor de descoberta validado: regras curadas normalizadas, pontuação revisada e múltiplos pares avaliados por estratégia.");
+
+const simulatorUI = fs.readFileSync(new URL("../assets/js/simulator-ui.js", import.meta.url), "utf8");
+assert.ok(discoverySource.includes('data-test-team') &&
+  discoverySource.includes('arenaHub:simulate-team'),
+  "Cada equipe sugerida precisa oferecer ação direta para abrir a composição no simulador.");
+assert.ok(simulatorUI.includes('arenaHub:simulate-team') &&
+  simulatorUI.includes('Equipe sugerida carregada na Equipe A'),
+  "O simulador precisa receber a equipe selecionada sem exigir redigitação dos três ninjas.");
+assert.ok(discoverySource.includes("Candidata") &&
+  discoverySource.includes("Partida real documentada") &&
+  discoverySource.includes("evidenceReference") &&
+  discoverySource.includes("TEAM_EVIDENCE_KEY"),
+  "O detalhe da equipe deve separar candidatas, simulações e registros de partidas reais com referência.");
+assert.ok(simulatorUI.includes('kind: "simulation_batch"') &&
+  simulatorUI.includes('kind: "simulation"'),
+  "As simulações manuais e em lote precisam ser registradas localmente como evidência simulada.");
