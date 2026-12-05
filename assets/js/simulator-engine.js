@@ -53,6 +53,16 @@
     }
     const effects = interpretation?.effects || [];
     if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
+    const targetFamilies = new Set(effects.map((effect) => {
+      const target = targetKind(effect);
+      if (target === "self") return "self";
+      if (target.includes("enemy")) return "enemy";
+      if (target.includes("ally") || target === "team") return "ally";
+      return "unknown";
+    }).filter((family) => family !== "self"));
+    if (targetFamilies.size > 1) {
+      return { supported: false, reason: "Efeitos exigem alvos diferentes na mesma habilidade." };
+    }
     const unsupported = effects.filter((effect) =>
       effect.review_status !== "manually_reviewed" || !supportedEffect(effect) || Boolean(effect.trigger)
     );
