@@ -49,7 +49,7 @@
       const trigger = norm(effect.trigger);
       const scopeIsExplicit = scopes.length > 0 || /offensiv|physical|chakra|mental/.test(trigger);
       return duration(effect.duration) !== null && Boolean(effect.trigger) && scopeIsExplicit &&
-        (target === "enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
+        (target === "enemy" || target === "attacking_enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
     if (type === "reactive_damage") return number(effect.amount) !== null &&
       duration(effect.duration) !== null && Boolean(effect.trigger) && ["enemy", "attacking_enemy"].includes(target);
@@ -315,8 +315,11 @@
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
       if (/counter bem-sucedido|ap[oó]s counterar o primeiro atacante/.test(trigger)) {
-        actor.reactiveEffects.forEach((reactive) => {
-          if (reactive.abilityId === ability.id) reactive.terminateOnCounter = true;
+        state.teams.flatMap((team) => team.members).forEach((unit) => {
+          unit.reactiveEffects.forEach((reactive) => {
+            if (reactive.abilityId === ability.id && reactive.sourceId === actor.id &&
+                reactive.sourceSide === side) reactive.terminateOnCounter = true;
+          });
         });
       }
       return [];
