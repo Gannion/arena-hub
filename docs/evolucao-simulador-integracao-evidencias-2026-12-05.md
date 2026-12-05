@@ -80,3 +80,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - Foi adicionado um teste de regressão com uma forma temporária defensiva e um golpe que recebe bônus enquanto essa forma estiver ativa. O teste confirma a aplicação do bônus dentro da janela.
 - A cobertura elegível permaneceu em **106/1.031**; esta etapa corrigiu a execução de condições já contabilizadas, sem inflar o número de habilidades suportadas.
 - A validação completa passou no commit `1bd9839`, incluindo o teste do estado temporário nomeado.
+
+
+## Encerramento de counters reativos — Crystal Clone
+
+- Foi modelado o encerramento de uma armadilha de counter após um counter bem-sucedido, limitado aos gatilhos explicitamente revisados `counter bem-sucedido` e `após counterar o primeiro atacante`.
+- A janela do dano reativo pode herdar a duração do counter que o aciona quando a interpretação declara que o dano ocorre após a habilidade ser counterada. Não é atribuída duração por inferência a danos reativos sem esse vínculo.
+- O caso oficial de **Guren (S) — Crystal Clone** passou a ser reproduzido como uma sequência única: arma counter contra o atacante, anula a primeira habilidade ofensiva, aplica 20 de dano perfurante ao atacante e encerra o efeito depois do counter bem-sucedido.
+- A implementação trata o efeito reativo armazenado no atacante marcado, remove a armadilha após o acionamento e impede que ela countere um segundo ataque. Os testes cobrem tanto a sequência sintética quanto a interpretação oficial de Crystal Clone.
+- A validação completa passou no commit `2d69d45`: sintaxe, interpretações, auditoria de cobertura, regras de sinergia, grafo, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
+- A cobertura do simulador agora é **108/1.031 (aprox. 10,5%)**. O avanço é restrito a este comportamento de counter reativo com término; outras condições de término por morte, habilidade seguinte, contagem de usos, remoção de efeitos e encerramento de efeitos em alvos continuam fora do escopo.
