@@ -101,6 +101,10 @@ reactiveInterpretations.set("a1-trap",{effects:[{type:"reactive_damage",target:"
 const reactiveData={characters,abilities:reactiveAbilities,interpretations:reactiveInterpretations};
 assert.equal(engine.abilitySupport(reactiveAbilities.find((item)=>item.id==="a1-counter"),reactiveInterpretations.get("a1-counter")).supported,true,
   "Counter reativo com alvo, escopo, duração e gatilho explícitos deve ser elegível.");
+const ambiguousCounter={id:"a1-ambiguous-counter",character_variant_id:"a1",name:"Ambiguous Counter",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const ambiguousCounterInterpretation={effects:[{type:"counter",target:"ally",duration:"1 turno",trigger:"uma habilidade usada no aliado",evidence:"counter",review_status:"manually_reviewed"}]};
+assert.equal(engine.abilitySupport(ambiguousCounter,ambiguousCounterInterpretation).supported,false,
+  "Counter sem classe/gatilho operacional explícito deve permanecer fora do simulador.");
 assert.equal(engine.abilitySupport(reactiveAbilities.find((item)=>item.id==="a1-trap"),reactiveInterpretations.get("a1-trap")).supported,true,
   "Dano reativo com alvo, duração, valor e gatilho explícitos deve ser elegível.");
 const counterState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:77});
