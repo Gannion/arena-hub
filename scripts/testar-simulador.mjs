@@ -220,6 +220,26 @@ for(let turn=0;turn<5;turn+=1){engine.commitTurn(narutoExpired,1,[]);engine.comm
 assert.equal(narutoExpired.teams[0].members[0].abilityStates.some((item)=>item.mode==="damage_bonus"&&item.abilityId===narutoCombo.id),false,
   "O bônus do Shadow Clones deve expirar ao fim dos cinco turnos.");
 
+const activeForm={id:"a1-active-form",character_variant_id:"a1",name:"Active Form",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const activeFormHit={id:"a1-active-form-hit",character_variant_id:"a1",name:"Form Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const activeFormRecords=new Map(interpretations);
+activeFormRecords.set(activeForm.id,{effects:[{type:"damage_reduction",target:"self",amount:5,duration:"2 turnos",evidence:"5 reduction for 2 turns",review_status:"manually_reviewed"}]});
+activeFormRecords.set(activeFormHit.id,{effects:[
+  {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
+  {type:"conditional_damage_bonus",target:"enemy",amount:10,trigger:"Active Form ativo",evidence:"10 extra damage while Active Form is active",review_status:"manually_reviewed"}
+]});
+const activeFormData={characters,abilities:[activeForm,activeFormHit],interpretations:activeFormRecords};
+assert.equal(engine.abilitySupport(activeForm,activeFormRecords.get(activeForm.id)).supported,true,
+  "Uma habilidade com estado defensivo temporário explícito deve ser elegível.");
+assert.equal(engine.abilitySupport(activeFormHit,activeFormRecords.get(activeFormHit.id)).supported,true,
+  "Um bônus condicionado ao estado nomeado deve ser elegível.");
+const activeFormState=engine.createMatch({...teams,data:activeFormData,maxHealth:100,maxRounds:5,seed:93});
+engine.commitTurn(activeFormState,0,[{characterId:"a1",abilityId:activeForm.id}]);
+engine.commitTurn(activeFormState,1,[]);
+engine.commitTurn(activeFormState,0,[{characterId:"a1",abilityId:activeFormHit.id,targetId:"b1"}]);
+assert.equal(activeFormState.teams[1].members[0].hp,70,
+  "Bônus nomeado deve ser aplicado enquanto o estado temporário da habilidade estiver ativo.");
+
 const sasukeRealRecords = JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records;
 const sasukeRealAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
 const sasukeSharingan = sasukeRealAbilities.find((item)=>item.id==="uchiha-sasuke--sharingan-3");
