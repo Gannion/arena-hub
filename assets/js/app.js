@@ -115,6 +115,7 @@ async function loadData() {
     renderCharacters();
     renderCollection();
     renderBuilder();
+    window.ArenaHubDataReady = true;
     window.dispatchEvent(new CustomEvent("arenaHub:data-ready"));
   } catch (error) {
     status.textContent = "Não foi possível carregar a base de dados";
