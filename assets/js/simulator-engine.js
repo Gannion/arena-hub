@@ -59,6 +59,8 @@
         scopes.length > 0 && scopes.every((item) => ["offensive", "new_offensive", "non_mental", "physical", "chakra", "mental"].includes(item));
     }
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
+    if (type === "counter_reflect_immunity") return target === "self_ability" &&
+      /counter|reflet|reflect/i.test(String(effect.evidence || ""));
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -476,8 +478,15 @@
       ...actor.reactiveEffects.filter((item) => item.mode === "marked_actor"),
       ...(protectedTarget ? protectedTarget.reactiveEffects.filter((item) => item.mode === "protected_target") : [])
     ].filter((item) => !item.consumed && item.until >= state.round);
+    const immunityEvidence = (interpretation?.effects || [])
+      .filter((item) => item.type === "counter_reflect_immunity")
+      .map((item) => norm(item.evidence || ""));
+    const cannotBeCountered = immunityEvidence.some((value) => /counter/.test(value));
+    const cannotBeReflected = immunityEvidence.some((value) => /reflet|reflect/.test(value));
     for (const effect of effects) {
       if (!reactiveScopeMatches(effect, ability)) continue;
+      if (effect.type === "counter" && cannotBeCountered) continue;
+      if (effect.type === "skill_reflection" && cannotBeReflected) continue;
       if (effect.type === "reactive_damage") {
         const dealt = applyDamage(state, state.teams[effect.sourceSide], actor, effect.amount, effect.damageType, effect.abilityName);
         effect.consumed = true;
