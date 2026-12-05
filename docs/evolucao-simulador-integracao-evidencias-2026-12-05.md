@@ -72,3 +72,11 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - Foram adicionados testes positivos para uma habilidade que não pode ser counterada nem refletida, além dos testes anteriores que confirmam que counter e reflexão funcionam contra habilidades sem imunidade.
 - A cobertura validada subiu para **106/1.031 (aprox. 10,3%)**. Isso não significa que toda a família defensiva esteja coberta: ignorar invulnerabilidade, remoção de defesas, término de efeitos e supressões continuam sendo mecânicas separadas.
 - A validação completa passou no commit `30674a6`; o motor passou pelos casos de Naruto/Shadow Clones, Sasuke/Sharingan, stun condicional, counter, reflexão e imunidade a ambos.
+
+
+## Estados temporários nomeados
+
+- O simulador passou a registrar estados temporários de habilidades que tenham duração explícita em efeitos revisados. Isso permite que bônus condicionais consultem o estado real da habilidade preparatória, em vez de depender apenas do texto do gatilho.
+- Foi adicionado um teste de regressão com uma forma temporária defensiva e um golpe que recebe bônus enquanto essa forma estiver ativa. O teste confirma a aplicação do bônus dentro da janela.
+- A cobertura elegível permaneceu em **106/1.031**; esta etapa corrigiu a execução de condições já contabilizadas, sem inflar o número de habilidades suportadas.
+- A validação completa passou no commit `1bd9839`, incluindo o teste do estado temporário nomeado.
