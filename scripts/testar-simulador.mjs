@@ -149,7 +149,7 @@ assert.equal(engine.abilitySupport(crystalClone,crystalCloneRecord).supported,tr
 const crystalCloneData={characters:[...characters,{id:gurenId,base_name:"Guren",variant_name:"Guren",status:"confirmed"}],
   abilities:[crystalClone,{...abilities.find((item)=>item.id==="b1-hit"),character_variant_id:"b1"}],
   interpretations:new Map([[crystalClone.id,crystalCloneRecord],["b1-hit",interpretations.get("b1-hit")]])};
-const crystalCloneState=engine.createMatch({teamA:[gurenId,"a2","a3"],teamB:["b1","b2","b3"],data:crystalCloneData,maxHealth:100,maxRounds:6,seed:782});
+const crystalCloneState=engine.createMatch({teamA:[gurenReplacementId,"a2","a3"],teamB:["b1","b2","b3"],data:crystalCloneData,maxHealth:100,maxRounds:6,seed:782});
 crystalCloneState.teams[0].chakra.Blood = 1;
 engine.commitTurn(crystalCloneState,0,[{characterId:gurenId,abilityId:crystalClone.id,targetId:"b1"}]);
 engine.commitTurn(crystalCloneState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:gurenId}]);
@@ -259,18 +259,18 @@ const gurenAbilities=officialSasoriAbilities.filter((item)=>["guren-s--crystal-d
 const gurenRecords=officialSasoriRecords.filter((item)=>gurenAbilities.some((ability)=>ability.id===item.ability_id));
 const crystalDragon=gurenAbilities.find((item)=>item.id==="guren-s--crystal-dragon-1");
 const crystalBarrage=gurenAbilities.find((item)=>item.id==="guren-s--crystal-barrage-5");
-const gurenId=crystalDragon.character_variant_id;
+const gurenReplacementId=crystalDragon.character_variant_id;
 const gurenInterpretations=new Map(gurenRecords.map((item)=>[item.ability_id,item]));
 assert.equal(engine.abilitySupport(crystalDragon,gurenInterpretations.get(crystalDragon.id)).supported,true,
   "Crystal Dragon deve ser elegível com stun total, bônus nomeado e substituição explícita.");
 assert.equal(engine.abilitySupport(crystalBarrage,gurenInterpretations.get(crystalBarrage.id)).supported,true,
   "Crystal Barrage deve ser elegível com substituição após uso.");
-const gurenData={characters:[...characters,{id:gurenId,base_name:"Guren",variant_name:"Guren (S)",status:"confirmed"}],
+const gurenData={characters:[...characters,{id:gurenReplacementId,base_name:"Guren",variant_name:"Guren (S)",status:"confirmed"}],
   abilities:gurenAbilities,interpretations:gurenInterpretations};
 const gurenState=engine.createMatch({teamA:[gurenId,"a2","a3"],teamB:["b1","b2","b3"],data:gurenData,maxHealth:100,maxRounds:7,seed:786});
 gurenState.teams[0].chakra.Blood=1;
 gurenState.teams[0].chakra.Tai=1;
-engine.commitTurn(gurenState,0,[{characterId:gurenId,abilityId:crystalDragon.id,targetId:"b1"}]);
+engine.commitTurn(gurenState,0,[{characterId:gurenReplacementId,abilityId:crystalDragon.id,targetId:"b1"}]);
 assert.equal(gurenState.teams[1].members[0].hp,65,
   "Crystal Dragon deve causar 35 de dano no alvo.");
 engine.commitTurn(gurenState,1,[]);
@@ -279,7 +279,7 @@ assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ab
   "Crystal Dragon deve ser substituída por Crystal Barrage.");
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalBarrage.id),true,
   "Crystal Barrage deve ficar disponível após a substituição.");
-engine.commitTurn(gurenState,0,[{characterId:gurenId,abilityId:crystalBarrage.id,targetId:"b1"}]);
+engine.commitTurn(gurenState,0,[{characterId:gurenReplacementId,abilityId:crystalBarrage.id,targetId:"b1"}]);
 assert.equal(gurenState.teams[1].members[0].hp,30,
   "Crystal Barrage deve causar 25 base e mais 10 ao alvo preparado por Crystal Dragon.");
 assert.equal(gurenState.teams[1].members[1].hp,75,
