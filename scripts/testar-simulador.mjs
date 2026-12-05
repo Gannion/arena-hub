@@ -225,6 +225,36 @@ engine.commitTurn(suppressionState,0,[{characterId:"a2",abilityId:suppressionAtt
 assert.equal(suppressionState.teams[1].members[0].hp,50,
   "A supressão deve impedir que a redução de dano existente diminua o dano recebido.");
 
+const kankuroAbilities=officialSasoriAbilities.filter((item)=>["kankuro-s--karasu-knives-2","kankuro-s--karasu-finishing-knive-5"].includes(item.id));
+const kankuroRecords=officialSasoriRecords.filter((item)=>kankuroAbilities.some((ability)=>ability.id===item.ability_id));
+const kankuroId=kankuroAbilities[0].character_variant_id;
+const kankuroInterpretations=new Map(kankuroRecords.map((item)=>[item.ability_id,item]));
+const karasuKnives=kankuroAbilities.find((item)=>item.id==="kankuro-s--karasu-knives-2");
+const karasuFinishing=kankuroAbilities.find((item)=>item.id==="kankuro-s--karasu-finishing-knive-5");
+assert.equal(engine.abilitySupport(karasuKnives,kankuroInterpretations.get(karasuKnives.id)).supported,true,
+  "Karasu Knives deve ser elegível com dano atrasado e substituição de habilidade explícitos.");
+const kankuroData={characters:[...characters,{id:kankuroId,base_name:"Kankuro",variant_name:"Kankuro (S)",status:"confirmed"}],
+  abilities:kankuroAbilities,interpretations:kankuroInterpretations};
+const kankuroState=engine.createMatch({teamA:[kankuroId,"a2","a3"],teamB:["b1","b2","b3"],data:kankuroData,maxHealth:100,maxRounds:6,seed:785});
+kankuroState.teams[0].chakra.Tai=2;
+engine.commitTurn(kankuroState,0,[{characterId:kankuroId,abilityId:karasuKnives.id,targetId:"b1"}]);
+assert.equal(kankuroState.teams[1].members[0].hp,65,
+  "Karasu Knives deve aplicar 25 de dano imediato e 10 affliction no próximo turno do alvo.");
+engine.commitTurn(kankuroState,1,[]);
+const kankuroUnit=kankuroState.teams[0].members[0];
+assert.equal(engine.availableSkills(kankuroState,0,kankuroUnit).some((item)=>item.ability.id===karasuKnives.id),false,
+  "Karasu Knives deve ficar substituída durante a janela.");
+assert.equal(engine.availableSkills(kankuroState,0,kankuroUnit).some((item)=>item.ability.id===karasuFinishing.id),true,
+  "Karasu: Finishing Knive deve ser liberada durante a substituição.");
+engine.commitTurn(kankuroState,0,[{characterId:kankuroId,abilityId:karasuFinishing.id,targetId:"b1"}]);
+assert.equal(kankuroState.teams[1].members[0].hp,45,
+  "Karasu: Finishing Knive deve executar seu dano perfurante de 20.");
+engine.commitTurn(kankuroState,1,[]);
+assert.equal(engine.availableSkills(kankuroState,0,kankuroUnit).some((item)=>item.ability.id===karasuKnives.id),true,
+  "Karasu Knives deve retornar após a expiração da substituição.");
+assert.equal(engine.availableSkills(kankuroState,0,kankuroUnit).some((item)=>item.ability.id===karasuFinishing.id),false,
+  "Karasu: Finishing Knive deve voltar a ficar indisponível após a janela.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
