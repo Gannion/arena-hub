@@ -457,8 +457,8 @@ assert.equal(giantState.teams[1].members[0].stacks.find((item)=>item.name==="Web
   "Giant Spider Web concede um Web Stack a cada inimigo.");
 assert.equal(giantState.teams[1].members[0].damageDealtReduction,10,
   "Giant Spider Web reduz o dano não-affliction causado por cada inimigo.");
-engine.commitTurn(giantState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
-assert.equal(giantState.teams[0].members[0].hp,95,
+engine.commitTurn(giantState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a2"}]);
+assert.equal(giantState.teams[0].members[1].hp,95,
   "O inimigo afetado deve causar 10 a menos de dano não-affliction (15 vira 5).");
 engine.commitTurn(giantState,0,[]);
 giantState.teams[0].chakra.Blood=1;
