@@ -274,6 +274,7 @@ const crystalDragonResult=engine.commitTurn(gurenState,0,[{characterId:gurenRepl
 assert.equal(gurenState.teams[1].members[0].hp,65,
   "Crystal Dragon deve causar 35 de dano no alvo: " + JSON.stringify({result:crystalDragonResult,chakra:gurenState.teams[0].chakra,skills:gurenState.teams[0].members[0].skills.map((item)=>({id:item.ability.id,supported:item.support.supported,reason:item.support.reason}))}));
 engine.commitTurn(gurenState,1,[]);
+gurenState.teams[0].chakra.Blood=1;
 const gurenUnit=gurenState.teams[0].members[0];
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalDragon.id),false,
   "Crystal Dragon deve ser substituída por Crystal Barrage.");
@@ -289,6 +290,7 @@ assert.equal(gurenState.teams[1].members[0].hp,30,
 assert.equal(gurenState.teams[1].members[1].hp,75,
   "O bônus de Crystal Dragon não deve atingir inimigos não preparados.");
 engine.commitTurn(gurenState,1,[]);
+gurenState.teams[0].chakra.Blood=1;
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalDragon.id),true,
   "Crystal Dragon deve retornar após Crystal Barrage.");
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalBarrage.id),false,
