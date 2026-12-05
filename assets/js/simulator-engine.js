@@ -63,6 +63,10 @@
       /counter|reflet|reflect/i.test(String(effect.evidence || ""));
     if (type === "effect_termination") return target === "self_ability" &&
       /counter bem-sucedido|ap[oó]s counterar o primeiro atacante/i.test(String(effect.trigger || ""));
+    if (type === "ability_replacement") return target === "self_ability" &&
+      typeof (effect.affected_ability_name || effect.affected_ability || effect.evidence) === "string" &&
+      Boolean(effect.affected_ability_name || effect.affected_ability || effect.evidence) &&
+      duration(effect.duration) !== null;
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -157,15 +161,27 @@
     const character = data.characters.find((item) => item.id === characterId);
     if (!character) throw new Error("Personagem não encontrado: " + characterId);
     const skills = data.abilities.filter((item) => item.character_variant_id === characterId);
-    return {
+    const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], reactiveEffects: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], abilityStates: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
       })
     };
+    unit.skills.forEach((item) => {
+      const replacements = item.support.effects.filter((effect) => effect.type === "ability_replacement");
+      for (const effect of replacements) {
+        const replacementName = norm(effect.affected_ability_name || effect.affected_ability || effect.evidence);
+        const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === replacementName);
+        if (!alternate || !alternate.support.supported) {
+          item.support = { supported: false, reason: "A habilidade substituta não está disponível e validada no catálogo." };
+          break;
+        }
+      }
+    });
+    return unit;
   }
 
   function createMatch(options) {
@@ -204,6 +220,7 @@
       unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
+      unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
     });
     const gain = firstMove ? 1 : team.chakraToDraw;
     drawChakra(state, team, gain);
@@ -319,6 +336,17 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "ability_replacement") {
+      const replacementName = norm(effect.affected_ability_name || effect.affected_ability || effect.evidence);
+      const alternate = actor.skills.find((item) => norm(item.ability.name) === replacementName);
+      if (!alternate) return [];
+      const team = state.teams[side];
+      const turns = duration(effect.duration);
+      actor.skillReplacements = actor.skillReplacements.filter((item) => item.fromAbilityId !== ability.id);
+      actor.skillReplacements.push({ fromAbilityId: ability.id, toAbilityId: alternate.ability.id,
+        untilOwnTurn: team.ownTurn + turns });
+      return [{ target: actor.name, effect: type, value: ability.name + " substituída por " + alternate.ability.name }];
+    }
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
       if (/counter bem-sucedido|ap[oó]s counterar o primeiro atacante/.test(trigger)) {
@@ -465,11 +493,23 @@
   }
   function availableSkills(state, side, unit) {
     const team = state.teams[side];
-    return unit.skills.filter((item) => item.support.supported && requirementsMet(unit, item, state.round) &&
-      !unit.usedThisTurn &&
-      (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
-      !isStunned(unit, item.ability, state.round) &&
-      canPay(team, item.ability));
+    const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
+    const replacementTargets = new Set(unit.skills.flatMap((item) => item.support.effects
+      .filter((effect) => effect.type === "ability_replacement")
+      .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
+      .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
+      .filter(Boolean)));
+    return unit.skills.filter((item) => {
+      const active = activeReplacements.find((replacement) => replacement.fromAbilityId === item.ability.id);
+      const activeTarget = activeReplacements.some((replacement) => replacement.toAbilityId === item.ability.id);
+      if (active || (replacementTargets.has(item.ability.id) && !activeTarget)) return false;
+      if (replacementTargets.has(item.ability.id) && !activeTarget) return false;
+      return item.support.supported && requirementsMet(unit, item, state.round) &&
+        !unit.usedThisTurn &&
+        (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
+        !isStunned(unit, item.ability, state.round) &&
+        canPay(team, item.ability);
+    });
   }
   function reactiveScopeMatches(effect, ability) {
     const classes = (ability.effect_type || []).map((value) => norm(value).replace(/[ -]+/g, "_"));
