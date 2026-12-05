@@ -32,7 +32,7 @@
     if (type === "invulnerability") return duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "stun") return duration(effect.duration) !== null && /enemy/.test(target);
     if (type === "damage_reduction") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
-    if (type === "destructible_defense_gain") return number(effect.amount) !== null && /self|ally/.test(target);
+    if (type === "destructible_defense_gain") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target);
     if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
     return false;
@@ -76,7 +76,7 @@
     return {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, stunned: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -111,7 +111,12 @@
     const team = state.teams[side];
     state.activeSide = side;
     team.ownTurn += 1;
-    team.members.forEach((unit) => { unit.usedThisTurn = false; });
+    team.members.forEach((unit) => {
+      unit.usedThisTurn = false;
+      if (unit.damageReductionUntil < state.round) unit.damageReduction = 0;
+      if (unit.shieldUntil < state.round) unit.shield = 0;
+      unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
+    });
     const gain = firstMove ? 1 : alive(team).length;
     drawChakra(state, team, gain);
     state.log.push({ type: "turn", round: state.round, side, text: team.name + " recebe " + gain + " chakra aleatório." });
@@ -173,6 +178,8 @@
 
   function applyDamage(state, sourceTeam, target, amount, kind) {
     if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
+    if (target.shieldUntil < state.round) target.shield = 0;
+    if (target.damageReductionUntil < state.round) target.damageReduction = 0;
     let remaining = amount;
     if (kind !== "affliction_damage") {
       if (target.shield > 0) {
@@ -221,12 +228,18 @@
     }
     if (type === "damage_reduction") {
       const selected = targets.length ? targets : [actor];
-      selected.forEach((target) => { target.damageReduction = Math.max(target.damageReduction, amount); });
+      selected.forEach((target) => {
+        target.damageReduction = Math.max(target.damageReduction, amount);
+        target.damageReductionUntil = Math.max(target.damageReductionUntil, state.round + durationRemaining(effect, state.round) - 1);
+      });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
     if (type === "destructible_defense_gain") {
       const selected = targets.length ? targets : [actor];
-      selected.forEach((target) => { target.shield += amount; });
+      selected.forEach((target) => {
+        target.shield += amount;
+        target.shieldUntil = Math.max(target.shieldUntil, state.round + durationRemaining(effect, state.round) - 1);
+      });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
     if (type === "chakra_gain") {
@@ -242,7 +255,10 @@
     if (type === "cooldown_reduction") {
       const selected = targets.length ? targets : alive(own).filter((unit) => unit.id !== actor.id);
       selected.forEach((target) => Object.keys(target.cooldownReady).forEach((id) => {
-        target.cooldownReady[id] = Math.max(target.ownTurn + 1, target.cooldownReady[id] - amount);
+        const readyAt = target.cooldownReady[id];
+        if (Number.isFinite(readyAt) && readyAt > target.ownTurn) {
+          target.cooldownReady[id] = Math.max(target.ownTurn + 1, readyAt - amount);
+        }
       }));
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
@@ -301,13 +317,15 @@
       results.push(result);
     }
     const team = state.teams[side];
-    if (side === 0) beginTurn(state, 1, false);
-    else {
-      state.round += 1;
-      if (state.round > state.maxRounds) {
-        state.finished = true;
-        state.winner = null;
-      } else beginTurn(state, 0, false);
+    if (!state.finished) {
+      if (side === 0) beginTurn(state, 1, false);
+      else {
+        state.round += 1;
+        if (state.round > state.maxRounds) {
+          state.finished = true;
+          state.winner = null;
+        } else beginTurn(state, 0, false);
+      }
     }
     return results;
   }
