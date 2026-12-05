@@ -45,7 +45,7 @@
     if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(type)) {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
-      const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical"]);
+      const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
       const trigger = norm(effect.trigger);
       const scopeIsExplicit = scopes.length > 0 || /offensiv|physical|chakra|mental/.test(trigger);
       return duration(effect.duration) !== null && Boolean(effect.trigger) && scopeIsExplicit &&
@@ -367,6 +367,11 @@
     }
     if (effect.scope.includes("non_mental") || /não.?mental|non.?mental/.test(trigger)) {
       if (classes.includes("mental")) return false;
+    }
+    if (effect.scope.includes("non_chakra") && classes.includes("chakra")) return false;
+    if (effect.scope.includes("non_physical") && classes.includes("physical")) return false;
+    if (effect.scope.includes("non_affliction") || /não.?affliction|non.?affliction/.test(trigger)) {
+      if (classes.includes("affliction")) return false;
     }
     if (effect.scope.includes("physical") && !classes.includes("physical")) return false;
     if (effect.scope.includes("chakra") && !classes.includes("chakra")) return false;
