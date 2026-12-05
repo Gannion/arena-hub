@@ -3,7 +3,7 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 
 const source = fs.readFileSync(new URL("../assets/js/simulator-engine.js", import.meta.url), "utf8");
-const context = {};
+const context = { setTimeout };
 vm.runInNewContext(source, context);
 const engine = context.ArenaSimulatorEngine;
 assert.ok(engine, "O motor precisa ser exposto para a interface e os testes.");
