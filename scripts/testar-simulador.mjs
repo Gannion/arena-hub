@@ -204,6 +204,9 @@ assert.ok(html.includes('data-tab="simulator"') && html.includes('id="simulator-
   "A aba do simulador precisa carregar o motor antes da interface.");
 assert.ok(app.includes('arenaHub:data-ready') && app.includes('ArenaHubDataReady') && app.includes('!isSimulator'),
   "A interface deve ser inicializada após o carregamento da base e integrada à navegação.");
+assert.ok(ui.includes("renderSimulationComparison") &&
+  ui.includes("Comparação das equipes contra os mesmos adversários"),
+  "O simulador deve comparar lotes de equipes diferentes contra a mesma composição adversária.");
 assert.ok(html.includes("Manual · Você vs IA") && html.includes("Automático · IA vs IA") &&
   ui.includes("runBatchAsync") && ui.includes("confirmTurn") && ui.includes("Executando…"),
   "Os dois modos do simulador precisam estar ligados à interface.");
