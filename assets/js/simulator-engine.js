@@ -30,8 +30,13 @@
       return number(effect.amount) !== null && /self|ally|team/.test(target);
     }
     if (type === "invulnerability") return duration(effect.duration) !== null && /self|ally/.test(target);
-    if (type === "stun") return duration(effect.duration) !== null &&
-      (target === "enemy_abilities" || (target === "enemy" && Array.isArray(effect.scope) && effect.scope.length > 0));
+    if (type === "stun") {
+      const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
+      const knownScopes = new Set(["physical", "chakra", "affliction", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
+      return duration(effect.duration) !== null &&
+        (target === "enemy_abilities" || (target === "enemy" && scopes.length > 0)) &&
+        scopes.every((item) => knownScopes.has(item));
+    }
     if (type === "damage_reduction") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "destructible_defense_gain") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target) &&
@@ -289,9 +294,15 @@
   }
 
   function isStunned(unit, ability, round) {
-    const classes = (ability.effect_type || []).map(norm);
+    const classes = (ability.effect_type || []).map((value) => norm(value).replace(/[ -]+/g, "_"));
     return unit.stunned.some((effect) => effect.until >= round &&
-      (!effect.classes.length || classes.some((value) => effect.classes.includes(value))));
+      (!effect.classes.length || effect.classes.some((scope) => {
+        if (scope === "non_mental") return !classes.includes("mental");
+        if (scope === "non_chakra") return !classes.includes("chakra");
+        if (scope === "non_physical") return !classes.includes("physical");
+        if (scope === "non_affliction") return !classes.includes("affliction");
+        return classes.includes(scope);
+      })));
   }
   function availableSkills(state, side, unit) {
     const team = state.teams[side];
