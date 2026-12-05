@@ -181,3 +181,12 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - **Giant Spider Web** agora aplica 1 Web Stack a todos os inimigos, reduz em 10 o dano não-affliction que cada inimigo causa por 1 turno e não pode ser counterada.
 - O teste real confirmou que um ataque de 15 do inimigo afetado causa apenas 5; depois, Sticky Golden Arrow consome o Web Stack e causa 25 + 10 de dano.
 - A validação completa passou no commit `61371d0`. Cobertura atual: **138/1.031 (aprox. 13,4%)**.
+
+
+## Needle Marks — Eight Waves of Needles
+
+- Foi modelada a aplicação de **2 Needle Marks** a cada inimigo, com duração de 2 turnos.
+- Quando um inimigo marcado recebe dano de Hiruko ou de um aliado, uma Needle Mark é consumida e o alvo recebe 10 de dano affliction adicional. Dano causado pelo próprio time inimigo não consome as marcas.
+- A reação é limitada pela duração das marcas e consome uma por evento de dano; o dano affliction gerado pela própria reação não reativa o efeito em cadeia.
+- O caso oficial **Hiruko Sasori (S) — Eight Waves of Needles** passou no teste: o ataque inimigo preserva as duas marcas; dois ataques aliados no período ativo causam cada um 20 base + 10 affliction e consomem uma marca por ataque.
+- A validação completa passou no commit `5b30121`. Cobertura atual: **139/1.031 (aprox. 13,5%)**.
