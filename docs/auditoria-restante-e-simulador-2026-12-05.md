@@ -66,7 +66,7 @@ Os gatilhos também são preservados:
 
 O grafo registra escopo, componente, valor/multiplicador, duração, gatilho e destinatários possíveis. Também guarda as classes da habilidade consumidora. Habilidades com classes mistas Affliction e não-Affliction continuam com ressalva: o candidato representa somente o componente compatível, não um bônus indiscriminado sobre todo o dano da habilidade.
 
-Foi corrigido um falso positivo importante: a menção a Illusion Bell Needles em Unnerving Bells é um pré-requisito temporal para ativar o bônus, não a habilidade que recebe o bônus Melee. O gerador agora reconhece esse contexto e não cria par de amplificação com a habilidade pré-requisito apenas por ela aparecer em uma tag de nome. Quatro cruzamentos indevidos foram removidos; a contagem de Unnerving Bells voltou a 206 e a matriz total a 738 candidatos de amplificação.
+O gerador distingue a menção a Illusion Bell Needles como pré-requisito temporal de Unnerving Bells, não como a habilidade que recebe o bônus Melee. A correspondência por nome não substitui a verificação da classe de dano. As ocorrências de classe `Melee*` são normalizadas para `Melee` antes do cruzamento; quatro candidatos adicionais passam a ser reconhecidos como compatíveis com o escopo. Por isso, a contagem correta de Unnerving Bells é 210, e a matriz total de amplificação é 738 candidatos.
 
 
 ## Índices táticos complementares
