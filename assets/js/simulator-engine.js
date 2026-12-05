@@ -74,6 +74,8 @@
       ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
     if (type === "effect_application") return effect.affected_ability === "Venom Stack" &&
       ["enemy", "all_other_enemies"].includes(target);
+    if (type === "stack_gain") return target === "self" && effect.resource === "Bone Spikes" &&
+      number(effect.amount) !== null && effect.amount > 0;
     if (type === "cost_increase") return target === "self_ability" &&
       number(effect.amount) !== null && effect.amount > 0 &&
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null;
@@ -91,7 +93,8 @@
       const namedAbilityBonus = target === "enemy" && typeof effect.affected_ability === "string" &&
         Boolean(effect.affected_ability) && duration(effect.duration) !== null;
       const namedStackBonus = target === "enemy" && /^alvo j[aá] possuir venom stack$/.test(norm(effect.trigger));
-      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus);
+      const boneStackBonus = ["enemy", "all_enemies"].includes(target) && /^cada 3 stacks bone spikes$/.test(norm(effect.trigger));
+      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus);
     }
     return false;
   };
@@ -134,11 +137,13 @@
         if (blocksReduction) return { ...effect, suppression: "damage_reduction" };
         if (blocksInvulnerability) return { ...effect, suppression: "invulnerability" };
       }
-      if (effect.type === "conditional_damage_bonus" && /^alvo j[aá] possuir venom stack$/.test(norm(effect.trigger)) &&
-          !effect.damage_type) {
-        const baseDamage = rawEffects.find((candidate) => candidate.type === "damage" && candidate.target === "enemy");
+      if (effect.type === "conditional_damage_bonus" &&
+          (/^alvo j[aá] possuir venom stack$/.test(norm(effect.trigger)) ||
+           /^cada 3 stacks bone spikes$/.test(norm(effect.trigger))) && !effect.damage_type) {
+        const baseDamage = rawEffects.find((candidate) => ["damage", "piercing_damage", "affliction_damage"].includes(candidate.type));
         if (baseDamage?.damage_type) return { ...effect, damage_type: baseDamage.damage_type };
-        if (baseDamage && /affliction/.test(norm(baseDamage.evidence))) return { ...effect, damage_type: "affliction" };
+        if (baseDamage?.type === "piercing_damage") return { ...effect, damage_type: "piercing" };
+        if (baseDamage?.type === "affliction_damage" || /affliction/.test(norm(baseDamage?.evidence))) return { ...effect, damage_type: "affliction" };
       }
       if (effect.type === "stun" && typeof effect.scope === "string") {
         const scopeText = norm(effect.scope);
@@ -461,6 +466,13 @@
       selected.forEach((targetUnit) => targetUnit.marks.push({ sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
+    if (type === "stack_gain") {
+      const stackName = String(effect.resource || "");
+      const existing = actor.stacks.find((item) => norm(item.name) === norm(stackName) && item.sourceSide === side);
+      if (existing) existing.count += amount;
+      else actor.stacks.push({ name: stackName, count: amount, sourceSide: side, sourceAbilityId: ability.id });
+      return [{ target: actor.name, effect: type, value: "+" + amount + " " + stackName }];
+    }
     if (type === "effect_application") {
       const stackName = String(effect.affected_ability || "");
       if (stackName !== "Venom Stack") return [];
@@ -488,6 +500,18 @@
       return [{ target: actor.name, effect: type, value: "+" + amount + " chakra aleatório por " + turns + " turno(s)" }];
     }
     if (type === "conditional_damage_bonus") {
+      if (/^cada 3 stacks bone spikes$/.test(norm(effect.trigger))) {
+        const stacks = (actor.stacks || []).filter((item) => norm(item.name) === "bone spikes")
+          .reduce((sum, item) => sum + item.count, 0);
+        const bonus = Math.floor(stacks / 3) * amount;
+        const selected = targets.length ? targets : [];
+        return selected.map((targetUnit) => {
+          const kind = effect.damage_type === "piercing" ? "piercing_damage" :
+            effect.damage_type === "affliction" ? "affliction_damage" : "damage";
+          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name) : 0;
+          return { target: targetUnit.name, effect: type, value: dealt, stacks };
+        });
+      }
       const stackMatch = norm(effect.trigger).match(/^alvo j[aá] possuir (.+)$/);
       if (stackMatch) {
         const stackName = stackMatch[1].trim();
