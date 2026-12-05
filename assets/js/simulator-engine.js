@@ -617,7 +617,7 @@
           const bonus = amount * count;
           const kind = effect.damage_type === "piercing" ? "piercing_damage" :
             effect.damage_type === "affliction" ? "affliction_damage" : "damage";
-          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name) : 0;
+          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name, actor) : 0;
           return { target: targetUnit.name, effect: type, value: dealt, stacksConsumed: count };
         });
       }
@@ -629,7 +629,7 @@
         return selected.map((targetUnit) => {
           const kind = effect.damage_type === "piercing" ? "piercing_damage" :
             effect.damage_type === "affliction" ? "affliction_damage" : "damage";
-          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name) : 0;
+          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name, actor) : 0;
           return { target: targetUnit.name, effect: type, value: dealt, stacks };
         });
       }
@@ -644,7 +644,7 @@
           const bonus = amount * count;
           const kind = effect.damage_type === "affliction" ? "affliction_damage" :
             effect.damage_type === "piercing" ? "piercing_damage" : "damage";
-          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name) : 0;
+          const dealt = bonus ? applyDamage(state, own, targetUnit, bonus, kind, ability.name, actor) : 0;
           return { target: targetUnit.name, effect: type, value: dealt, stacks: count };
         });
       }
@@ -694,11 +694,11 @@
         const configured = actor.abilityStates.some((status) => status.mode === "damage_bonus" &&
           status.abilityId === ability.id && status.until >= state.round);
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
-          value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name),
+          value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name, actor),
           conditionalBonus: true, bonusConfiguredOnSource: configured }));
       }
       return selected.filter((targetUnit) => targetUnit.stunned.some((status) => status.until >= state.round))
-        .map((targetUnit) => ({ target: targetUnit.name, effect: type, value: applyDamage(state, own, targetUnit, amount, "damage", ability.name) }));
+        .map((targetUnit) => ({ target: targetUnit.name, effect: type, value: applyDamage(state, own, targetUnit, amount, "damage", ability.name, actor) }));
     }
     if (type === "healing") {
       const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
