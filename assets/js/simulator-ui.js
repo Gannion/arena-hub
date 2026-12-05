@@ -208,6 +208,7 @@
   function renderLog() {
     $("#sim-log").innerHTML = match.log.slice(-35).map((entry) => {
       if (entry.type === "turn") return '<li><strong>' + escape(entry.text) + '</strong></li>';
+      if (entry.type === "warning") return '<li class="sim-warning">' + escape(entry.text) + '</li>';
       const outcomes = (entry.outcomes || []).map((outcome) =>
         escape(outcome.target) + ": " + escape(outcome.effect) + " (" + escape(outcome.value) + ")").join("; ");
       return '<li>' + escape(entry.actor) + " usou " + escape(entry.ability) +
