@@ -104,5 +104,19 @@ const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2")
 assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
 assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,true,
   "Chidori, com dano perfurante direto e revisado, deve ser elegível para simulação.");
+const supportedRealAbilities = realAbilities.filter((ability) =>
+  engine.abilitySupport(ability,realInterpretations.get(ability.id)).supported);
+const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const app = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
+const ui = fs.readFileSync(new URL("../assets/js/simulator-ui.js", import.meta.url), "utf8");
+assert.ok(html.includes('data-tab="simulator"') && html.includes('id="simulator-panel"') &&
+  html.indexOf("simulator-engine.js") < html.indexOf("simulator-ui.js"),
+  "A aba do simulador precisa carregar o motor antes da interface.");
+assert.ok(app.includes('arenaHub:data-ready') && app.includes('!isSimulator'),
+  "A interface deve ser inicializada após o carregamento da base e integrada à navegação.");
+assert.ok(ui.includes("Manual · Você vs IA") && ui.includes("Automático · IA vs IA") &&
+  ui.includes("runBatch") && ui.includes("confirmTurn"),
+  "Os dois modos do simulador precisam estar ligados à interface.");
 
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
+console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
