@@ -137,7 +137,7 @@
       }
       if (effect.type === "ability_replacement" && !duration(effect.duration) &&
           /ap[oó]s uso|after use/i.test(String(effect.trigger || ""))) {
-        return { ...effect, duration: "permanente" };
+        return { ...effect, duration: "permanente", inferred_duration: true };
       }
       if (effect.type === "reactive_damage" && !duration(effect.duration) && reactiveCounterDuration &&
           /counterad|countered/i.test(String(effect.trigger || ""))) {
@@ -594,7 +594,7 @@
     const team = state.teams[side];
     const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
     const replacementTargets = new Set(unit.skills.flatMap((item) => (item.support.effects || [])
-      .filter((effect) => effect.type === "ability_replacement")
+      .filter((effect) => effect.type === "ability_replacement" && !effect.inferred_duration)
       .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
       .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
       .filter(Boolean)));
