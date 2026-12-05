@@ -179,7 +179,8 @@
       if (effect.type === "ability_replacement" && !duration(effect.duration) &&
           (/ap[oó]s uso|after use/i.test(String(effect.trigger || "")) ||
            (effect.evidence && norm(interpretation?.review_notes).includes("vira " + norm(effect.evidence))))) {
-        return { ...effect, duration: "permanente", inferred_duration: true };
+        const noteBased = !/ap[oó]s uso|after use/i.test(String(effect.trigger || ""));
+        return { ...effect, duration: "permanente", inferred_duration: true, initial_target: noteBased };
       }
       if (effect.type === "reactive_stack_application" && !duration(effect.duration)) {
         const markDuration = rawEffects.find((candidate) => candidate.type === "enemy_mark")?.duration;
@@ -782,7 +783,7 @@
     const team = state.teams[side];
     const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
     const replacementTargets = new Set(unit.skills.flatMap((item) => (item.support.effects || [])
-      .filter((effect) => effect.type === "ability_replacement" && !effect.inferred_duration)
+      .filter((effect) => effect.type === "ability_replacement" && (!effect.inferred_duration || effect.initial_target))
       .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
       .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
       .filter(Boolean)));
