@@ -255,6 +255,41 @@ assert.equal(engine.availableSkills(kankuroState,0,kankuroUnit).some((item)=>ite
 assert.equal(engine.availableSkills(kankuroState,0,kankuroUnit).some((item)=>item.ability.id===karasuFinishing.id),false,
   "Karasu: Finishing Knive deve voltar a ficar indisponível após a janela.");
 
+const gurenAbilities=officialSasoriAbilities.filter((item)=>["guren-s--crystal-dragon-1","guren-s--crystal-barrage-5"].includes(item.id));
+const gurenRecords=officialSasoriRecords.filter((item)=>gurenAbilities.some((ability)=>ability.id===item.ability_id));
+const crystalDragon=gurenAbilities.find((item)=>item.id==="guren-s--crystal-dragon-1");
+const crystalBarrage=gurenAbilities.find((item)=>item.id==="guren-s--crystal-barrage-5");
+const gurenId=crystalDragon.character_variant_id;
+const gurenInterpretations=new Map(gurenRecords.map((item)=>[item.ability_id,item]));
+assert.equal(engine.abilitySupport(crystalDragon,gurenInterpretations.get(crystalDragon.id)).supported,true,
+  "Crystal Dragon deve ser elegível com stun total, bônus nomeado e substituição explícita.");
+assert.equal(engine.abilitySupport(crystalBarrage,gurenInterpretations.get(crystalBarrage.id)).supported,true,
+  "Crystal Barrage deve ser elegível com substituição após uso.");
+const gurenData={characters:[...characters,{id:gurenId,base_name:"Guren",variant_name:"Guren (S)",status:"confirmed"}],
+  abilities:gurenAbilities,interpretations:gurenInterpretations};
+const gurenState=engine.createMatch({teamA:[gurenId,"a2","a3"],teamB:["b1","b2","b3"],data:gurenData,maxHealth:100,maxRounds:7,seed:786});
+gurenState.teams[0].chakra.Blood=1;
+gurenState.teams[0].chakra.Tai=1;
+engine.commitTurn(gurenState,0,[{characterId:gurenId,abilityId:crystalDragon.id,targetId:"b1"}]);
+assert.equal(gurenState.teams[1].members[0].hp,65,
+  "Crystal Dragon deve causar 35 de dano no alvo.");
+engine.commitTurn(gurenState,1,[]);
+const gurenUnit=gurenState.teams[0].members[0];
+assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalDragon.id),false,
+  "Crystal Dragon deve ser substituída por Crystal Barrage.");
+assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalBarrage.id),true,
+  "Crystal Barrage deve ficar disponível após a substituição.");
+engine.commitTurn(gurenState,0,[{characterId:gurenId,abilityId:crystalBarrage.id,targetId:"b1"}]);
+assert.equal(gurenState.teams[1].members[0].hp,30,
+  "Crystal Barrage deve causar 25 base e mais 10 ao alvo preparado por Crystal Dragon.");
+assert.equal(gurenState.teams[1].members[1].hp,75,
+  "O bônus de Crystal Dragon não deve atingir inimigos não preparados.");
+engine.commitTurn(gurenState,1,[]);
+assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalDragon.id),true,
+  "Crystal Dragon deve retornar após Crystal Barrage.");
+assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalBarrage.id),false,
+  "Crystal Barrage deve ficar indisponível após a troca de volta.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
