@@ -142,3 +142,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - O caso oficial **Poisonous Tail Stab** passou por regressão de três usos: primeiro golpe sem bônus, segundo com +5, terceiro com +10; stacks se acumulam no alvo e são espalhados aos outros inimigos a partir do segundo uso.
 - A validação completa passou no commit `ba19ba3`. Cobertura atual: **121/1.031 (aprox. 11,7%)**.
 - Este suporte é específico para Venom Stack. Web Stacks, Bone Spikes, Venom acumulado com dano por turno, consumo de múltiplos stacks e stacks com limite/decadência ainda não foram liberados.
+
+
+## Stacks por limiar — Kimimaro (S), Bone Spikes
+
+- O motor agora registra ganhos de **Bone Spikes** no próprio Kimimaro e calcula bônus de dano em blocos de três stacks.
+- A ordem dos efeitos é respeitada: quando a habilidade concede um stack antes do bônus, esse stack recém-concedido já conta para o limiar do mesmo golpe; quando a descrição exige stack pré-existente (como Venom Stack), continua sendo usada a contagem anterior à aplicação.
+- **Bone Rush** foi testado em três usos: os dois primeiros causam 25; o terceiro alcança três stacks e causa 35.
+- **Skeleton Splinters** foi testado com três stacks: aplica 1 stack, causa 15 de dano perfurante a todos os inimigos e adiciona 5 a cada alvo. O teste também cobre a resolução de área.
+- A validação completa passou no commit `bb57688`. Cobertura atual: **123/1.031 (aprox. 11,9%)**.
+- O suporte por limiar está restrito a Bone Spikes. Outros recursos acumuláveis (Lightning, Rain, Needle Marks, Web Stack e stacks com consumo) exigem suas próprias regras de ganho, gatilho, duração e consumo.
