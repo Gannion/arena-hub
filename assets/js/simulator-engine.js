@@ -58,9 +58,13 @@
       return duration(effect.duration) !== null && Boolean(effect.trigger) && /ally|self/.test(target) &&
         scopes.length > 0 && scopes.every((item) => ["offensive", "new_offensive", "non_mental", "physical", "chakra", "mental"].includes(item));
     }
+    if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
     if (type === "conditional_damage_bonus") {
-      return number(effect.amount) !== null && target === "enemy" && /alvo (?:estar |est[aá] )?atordoado/.test(norm(effect.trigger)) &&
+      const genericStun = target === "enemy" && /alvo (?:estar |est[aá] )?atordoado/.test(norm(effect.trigger)) &&
         !/por [\w' -]{3,}/.test(norm(effect.trigger));
+      const namedMarkBonus = target === "enemy_marked" && Array.isArray(effect.scope) && effect.scope.length > 0 &&
+        effect.scope.every((id) => typeof id === "string" && /^[a-z0-9-]+$/.test(id)) && duration(effect.duration) !== null;
+      return number(effect.amount) !== null && (genericStun || namedMarkBonus);
     }
     return false;
   };
@@ -123,7 +127,7 @@
     return {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], reactiveEffects: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, stunned: [], marks: [], markBonuses: [], reactiveEffects: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -164,6 +168,8 @@
       if (unit.damageReductionUntil < state.round) unit.damageReduction = 0;
       if (unit.shieldUntil < state.round) unit.shield = 0;
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
+      unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
+      unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
     });
     const gain = firstMove ? 1 : team.chakraToDraw;
     drawChakra(state, team, gain);
@@ -261,12 +267,31 @@
     const amount = number(effect.amount);
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
-      return selected.map((target) => ({ target: target.name, effect: type, value: applyDamage(state, own, target, amount, type, ability.name) }));
+      return selected.map((target) => {
+        const base = applyDamage(state, own, target, amount, type, ability.name);
+        const bonuses = (target.markBonuses || []).filter((bonus) => bonus.until >= state.round &&
+          bonus.abilityIds.includes(ability.id) && target.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
+        const extra = bonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
+        const bonusDamage = extra ? applyDamage(state, own, target, extra, type, ability.name) : 0;
+        return { target: target.name, effect: type, value: base + bonusDamage, baseDamage: base, conditionalBonus: bonusDamage };
+      });
+    }
+    if (type === "mark") {
+      const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => targetUnit.marks.push({ sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "conditional_damage_bonus") {
+      if (target === "enemy_marked") {
+        const abilityIds = effect.scope.slice();
+        const selected = state.teams[1 - side].members.filter((unit) => unit.alive && unit.marks.some((mark) => mark.sourceAbilityId === ability.id && mark.until >= state.round));
+        selected.forEach((targetUnit) => targetUnit.markBonuses.push({ sourceAbilityId: ability.id, abilityIds, amount, until: state.round + durationRemaining(effect, state.round) - 1 }));
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " dano preparado" }));
+      }
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
-      return selected.filter((target) => target.stunned.some((status) => status.until >= state.round))
-        .map((target) => ({ target: target.name, effect: type, value: applyDamage(state, own, target, amount, "damage", ability.name) }));
+      return selected.filter((targetUnit) => targetUnit.stunned.some((status) => status.until >= state.round))
+        .map((targetUnit) => ({ target: targetUnit.name, effect: type, value: applyDamage(state, own, targetUnit, amount, "damage", ability.name) }));
     }
     if (type === "healing") {
       const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
