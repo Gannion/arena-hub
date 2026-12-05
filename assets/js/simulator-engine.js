@@ -601,6 +601,16 @@
     if (!unit) return { ok: false, reason: "Personagem indisponível." };
     const record = unit.skills.find((item) => item.ability.id === action.abilityId);
     if (!record || !record.support.supported) return { ok: false, reason: "Habilidade fora do escopo do simulador." };
+    const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
+    const replacementTargets = new Set(unit.skills.flatMap((item) => item.support.effects
+      .filter((effect) => effect.type === "ability_replacement")
+      .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
+      .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
+      .filter(Boolean)));
+    if (activeReplacements.some((item) => item.fromAbilityId === action.abilityId) ||
+        (replacementTargets.has(action.abilityId) && !activeReplacements.some((item) => item.toAbilityId === action.abilityId))) {
+      return { ok: false, reason: "Esta habilidade está substituída ou ainda não foi liberada." };
+    }
     if (!requirementsMet(unit, record, state.round)) return { ok: false, reason: "Pré-requisito de habilidade ainda não está ativo." };
     if (unit.usedThisTurn) return { ok: false, reason: "Este ninja já usou uma habilidade neste turno." };
     if ((unit.cooldownReady[action.abilityId] || 0) > team.ownTurn) return { ok: false, reason: "Cooldown ativo." };
