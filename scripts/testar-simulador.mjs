@@ -136,6 +136,20 @@ assert.equal(reflectionState.teams[1].members[0].hp,85,"A habilidade ofensiva re
 assert.ok(reflectionState.log.some((entry)=>entry.type==="reactive" && /refletida/.test(entry.text)),
   "O log deve registrar a reflexão.");
 
+const conditionalAbility={id:"a1-conditional",character_variant_id:"a1",name:"Punish Stunned",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const conditionalInterpretation={effects:[
+  {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
+  {type:"conditional_damage_bonus",target:"enemy",amount:10,trigger:"alvo atordoado",evidence:"10 extra damage",review_status:"manually_reviewed"}
+]};
+assert.equal(engine.abilitySupport(conditionalAbility,conditionalInterpretation).supported,true,
+  "Bônus condicional genérico por alvo atordoado deve ser elegível.");
+const conditionalData={characters,abilities:[conditionalAbility],interpretations:new Map([[conditionalAbility.id,conditionalInterpretation]])};
+const conditionalState=engine.createMatch({...teams,data:conditionalData,maxHealth:100,maxRounds:5,seed:80});
+conditionalState.teams[1].members[0].stunned.push({classes:[],until:1});
+engine.commitTurn(conditionalState,0,[{characterId:"a1",abilityId:"a1-conditional",targetId:"b1"}]);
+assert.equal(conditionalState.teams[1].members[0].hp,70,
+  "O bônus condicional só deve ser aplicado quando o alvo está efetivamente atordoado.");
+
 const batch = engine.runBatch({...teams,data,count:10,maxHealth:100,maxRounds:5,seed:123});
 assert.equal(batch.count,10,"O modo automático precisa executar o lote solicitado.");
 assert.ok(batch.averageRounds > 0 && batch.averageRounds <= 5,"O lote deve reportar rodadas médias válidas.");
