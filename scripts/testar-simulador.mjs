@@ -150,6 +150,27 @@ engine.commitTurn(conditionalState,0,[{characterId:"a1",abilityId:"a1-conditiona
 assert.equal(conditionalState.teams[1].members[0].hp,70,
   "O bônus condicional só deve ser aplicado quando o alvo está efetivamente atordoado.");
 
+const sasukeMarkAbility={id:"uchiha-sasuke--sharingan-3",character_variant_id:"a1",name:"Sharingan",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const sasukeBonusAbility={id:"uchiha-sasuke--lion-combo-1",character_variant_id:"a1",name:"Lion Combo",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const sasukeMarkInterpretation={effects:[
+  {type:"mark",target:"enemy",duration:"4 turnos",evidence:"marks target",review_status:"manually_reviewed"},
+  {type:"conditional_damage_bonus",target:"enemy_marked",amount:15,scope:["uchiha-sasuke--lion-combo-1"],duration:"4 turnos",evidence:"marked target receives bonus",review_status:"manually_reviewed"}
+]};
+const sasukeBonusInterpretation={effects:[{type:"damage",target:"enemy",amount:30,evidence:"30 damage",review_status:"manually_reviewed"}]};
+assert.equal(engine.abilitySupport(sasukeMarkAbility,sasukeMarkInterpretation).supported,true,
+  "Marca com bônus de habilidade nomeada e duração explícita deve ser elegível.");
+const sasukeAbilities=[sasukeMarkAbility,sasukeBonusAbility];
+const sasukeData={characters,abilities:sasukeAbilities,interpretations:new Map([[sasukeMarkAbility.id,sasukeMarkInterpretation],[sasukeBonusAbility.id,sasukeBonusInterpretation]])};
+const sasukeState=engine.createMatch({...teams,data:sasukeData,maxHealth:100,maxRounds:5,seed:88});
+engine.commitTurn(sasukeState,0,[{characterId:"a1",abilityId:sasukeMarkAbility.id,targetId:"b1"}]);
+assert.equal(sasukeState.teams[1].members[0].marks.length,1,"Sharingan deve deixar uma marca ativa no alvo escolhido.");
+engine.commitTurn(sasukeState,1,[]);
+engine.commitTurn(sasukeState,0,[{characterId:"a1",abilityId:sasukeBonusAbility.id,targetId:"b1"}]);
+assert.equal(sasukeState.teams[1].members[0].hp,55,"Lion Combo deve aplicar 30 de dano base e 15 adicionais ao alvo marcado pelo Sharingan.");
+const unmarkedState=engine.createMatch({...teams,data:sasukeData,maxHealth:100,maxRounds:5,seed:89});
+engine.commitTurn(unmarkedState,0,[{characterId:"a1",abilityId:sasukeBonusAbility.id,targetId:"b1"}]);
+assert.equal(unmarkedState.teams[1].members[0].hp,70,"O bônus de Sharingan não pode ser aplicado a um alvo sem a marca correspondente.");
+
 const batch = engine.runBatch({...teams,data,count:10,maxHealth:100,maxRounds:5,seed:123});
 assert.equal(batch.count,10,"O modo automático precisa executar o lote solicitado.");
 assert.ok(batch.averageRounds > 0 && batch.averageRounds <= 5,"O lote deve reportar rodadas médias válidas.");
