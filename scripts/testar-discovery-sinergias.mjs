@@ -33,10 +33,10 @@ assert.equal(relationForRule(kurenai), "damage_amplification", "Kurenai + Itachi
 assert.match(discoverySource, /setup_payoff_stun/, "O novo Montador precisa reconhecer setup_payoff_stun nas estratégias.");
 
 const strategyStart = discoverySource.indexOf("const strategyDefinitions = [");
-const strategyEnd = discoverySource.indexOf("\\n  ];", strategyStart) + 5;
+const strategyEnd = discoverySource.indexOf("\n  ];", strategyStart) + 5;
 assert.ok(strategyStart >= 0 && strategyEnd > strategyStart, "As estratégias reais do novo motor precisam estar declaradas.");
 const strategyDeclaration = discoverySource.slice(strategyStart, strategyEnd);
-const strategyDefinitions = vm.runInNewContext(strategyDeclaration + "\\nstrategyDefinitions;");
+const strategyDefinitions = vm.runInNewContext(strategyDeclaration + "\nstrategyDefinitions;");
 const extracted = [
   extractFunction(discoverySource, "relationStrength"),
   extractFunction(discoverySource, "teamPairRecords"),
