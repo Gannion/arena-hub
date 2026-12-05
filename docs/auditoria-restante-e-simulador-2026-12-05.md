@@ -47,6 +47,26 @@ Também registra tipo, alvo, gatilho, duração, valor, recurso, escopo e limita
 
 A correção melhora a auditabilidade; não transforma os 738 pares de amplificação em relações manualmente confirmadas.
 
+### Refinamento das quatro fontes de amplificação
+
+O cruzamento agora explicita o componente de dano que cada provedor amplifica, em vez de tratar as quatro habilidades como um bônus genérico:
+
+| Provedor | Pares candidatos | Componente | Escopo | Valor | Duração |
+|---|---:|---|---|---:|---|
+| Shizune — Poison Mist | 373 | Vulnerabilidade a dano não-Affliction | Não-Affliction | +10 | 1 turno após o gatilho |
+| Tsuchi Kin — Unnerving Bells | 210 | Vulnerabilidade a dano não-Affliction | Melee | +5 | Permanente |
+| Kakashi — Summoning: Ninja Dogs | 127 | Amplificação de dano | Chakra | +5 | 1 turno |
+| Kurenai — Demonic Illusion: Tree Binding Death | 28 | Amplificação de dano | Mental | 2× dano | 2 turnos |
+
+Os gatilhos também são preservados:
+- Poison Mist: o inimigo afetado precisa usar uma nova habilidade ofensiva durante a janela do veneno; o bônus não-Affliction passa a valer por 1 turno.
+- Unnerving Bells: precisa ser usada um turno após Illusion Bell Needles.
+- Summoning: Ninja Dogs: bônus Chakra durante 1 turno, junto do stun não-Mental.
+- Tree Binding Death: depende do counter bem-sucedido da primeira habilidade Physical/Chakra usada em Kurenai ou aliado; o alvo counterado recebe o bônus Mental.
+
+O grafo registra escopo, componente, valor/multiplicador, duração, gatilho e destinatários possíveis. Também guarda as classes da habilidade consumidora. Habilidades com classes mistas Affliction e não-Affliction continuam com ressalva: o candidato representa somente o componente compatível, não um bônus indiscriminado sobre todo o dano da habilidade.
+
+
 ## Índices táticos complementares
 
 ### Limpeza e remoção — 13 provedores
