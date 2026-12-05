@@ -1,0 +1,235 @@
+(() => {
+  "use strict";
+  const $ = (selector) => document.querySelector(selector);
+  let initialized = false;
+  let data = null;
+  let match = null;
+  let selectedTeams = null;
+  let seedCounter = 101;
+
+  const escape = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  const characterName = (id) => data?.characters.find((item) => item.id === id)?.variant_name ||
+    data?.characters.find((item) => item.id === id)?.base_name || id;
+  const teamIds = (prefix) => [1, 2, 3].map((n) => $("#sim-" + prefix + "-" + n)?.value).filter(Boolean);
+  const selectedHealth = () => Math.max(1, Math.min(500, Number($("#sim-health").value) || 100));
+  const selectedRounds = () => Math.max(1, Math.min(50, Number($("#sim-round-limit").value) || 20));
+
+  function initialize() {
+    if (initialized || !window.ArenaSimulatorEngine) return;
+    initialized = true;
+    data = {
+      characters,
+      abilities,
+      interpretations: new Map(abilityInterpretations.map((record) => [record.ability_id, record]))
+    };
+    populateTeams();
+    $("#sim-mode").addEventListener("change", updateMode);
+    $("#sim-start").addEventListener("click", startManual);
+    $("#sim-run-batch").addEventListener("click", runBatch);
+    $("#sim-confirm-turn").addEventListener("click", confirmTurn);
+    $("#sim-setup-hint").textContent = "O simulador só habilita habilidades cujos efeitos revisados podem ser reproduzidos pelo motor atual.";
+    updateMode();
+  }
+
+  function populateTeams() {
+    const all = characters.filter((item) => item.status === "confirmed");
+    const owned = all.filter((item) => unlockedCharacterIds.has(item.id));
+    ["a", "b"].forEach((side) => [1, 2, 3].forEach((slot) => {
+      const select = $("#sim-" + side + "-" + slot);
+      const options = side === "a" ? owned : all;
+      select.innerHTML = '<option value="">Selecione um ninja</option>' + options
+        .map((item) => '<option value="' + escape(item.id) + '">' +
+          escape(item.variant_name || item.base_name) + '</option>').join("");
+    }));
+    $("#sim-setup-hint").textContent = owned.length
+      ? "Equipe A: " + owned.length + " personagem(ns) desbloqueado(s) disponíveis. Equipe B: catálogo confirmado."
+      : "Marque seus ninjas em Minha coleção para montar a Equipe A. A simulação não altera sua coleção.";
+  }
+
+  function updateMode() {
+    const automatic = $("#sim-mode").value === "auto";
+    $("#sim-start").hidden = automatic;
+    $("#sim-batch-wrap").hidden = !automatic;
+    $("#sim-run-batch").hidden = !automatic;
+    $("#sim-team-a-label").textContent = automatic ? "Pool selecionada" : "Sua equipe";
+    $("#sim-match").classList.add("hidden");
+    $("#sim-summary").innerHTML = "";
+    match = null;
+  }
+
+  function validateTeams() {
+    const a = teamIds("a"), b = teamIds("b");
+    if (a.length !== 3 || b.length !== 3) return { error: "Selecione os três ninjas de cada equipe." };
+    if (new Set(a).size !== 3 || new Set(b).size !== 3) return { error: "Não repita o mesmo ninja dentro de uma equipe." };
+    if (a.some((id) => !unlockedCharacterIds.has(id))) return { error: "A Equipe A deve conter somente personagens marcados como obtidos em Minha coleção." };
+    return { a, b };
+  }
+
+  function supportedCounts(ids) {
+    let total = 0, supported = 0;
+    ids.forEach((id) => abilities.filter((item) => item.character_variant_id === id).forEach((ability) => {
+      total += 1;
+      const result = ArenaSimulatorEngine.abilitySupport(ability, data.interpretations.get(ability.id));
+      if (result.supported) supported += 1;
+    }));
+    return { total, supported, excluded: total - supported };
+  }
+
+  function startManual() {
+    const validated = validateTeams();
+    if (validated.error) { $("#sim-setup-hint").textContent = validated.error; return; }
+    selectedTeams = validated;
+    match = ArenaSimulatorEngine.createMatch({
+      teamA: validated.a, teamB: validated.b, data, maxHealth: selectedHealth(),
+      maxRounds: selectedRounds(), seed: seedCounter++
+    });
+    $("#sim-summary").innerHTML = "";
+    $("#sim-match").classList.remove("hidden");
+    renderMatch();
+  }
+
+  function targetChoices(unit, skill) {
+    const effect = skill.interpretation.effects[0];
+    const target = String(effect.target || "").toLowerCase();
+    if (/all_enemies|all_other_enemies/.test(target)) return [];
+    if (/enemy/.test(target)) return match.teams[1].members.filter((item) => item.alive);
+    if (/ally|team/.test(target)) return match.teams[0].members.filter((item) => item.alive);
+    return [unit];
+  }
+
+  function defaultTarget(unit, skill) {
+    const target = String(skill.interpretation.effects[0].target || "").toLowerCase();
+    if (/enemy/.test(target)) return match.teams[1].members.find((item) => item.alive)?.id || "";
+    if (/ally/.test(target)) return match.teams[0].members.filter((item) => item.alive).sort((a, b) => a.hp - b.hp)[0]?.id || unit.id;
+    return unit.id;
+  }
+
+  function renderMatch() {
+    if (!match) return;
+    const engine = ArenaSimulatorEngine;
+    const side = match.activeSide;
+    const team = match.teams[side];
+    const chakra = engine.CHAKRA.map((key) => key + " " + team.chakra[key]).join(" · ");
+    $("#sim-turn-label").textContent = "Rodada " + match.round + " · " + team.name;
+    $("#sim-chakra-label").textContent = "Chakra: " + chakra + " · Total " + engine.totalChakra(team);
+    $("#sim-team-board").innerHTML = match.teams.map((entry) =>
+      '<div class="sim-side"><strong>' + escape(entry.name) + '</strong>' +
+      entry.members.map((unit) => '<div class="sim-unit ' + (unit.alive ? "" : "is-defeated") + '">' +
+        '<span>' + escape(unit.name) + '</span><span>' + unit.hp + '/' + unit.maxHp + ' HP</span>' +
+        (unit.shield ? '<small>Escudo ' + unit.shield + '</small>' : '') +
+        (unit.damageReduction ? '<small>Redução ' + unit.damageReduction + '</small>' : '') +
+        (unit.stunned.some((effect) => effect.until >= match.round) ? '<small>Atordoado</small>' : '') +
+        '</div>').join("") + '</div>'
+    ).join("");
+    if (match.finished) {
+      $("#sim-action-editor").innerHTML = "";
+      $("#sim-confirm-turn").hidden = true;
+      $("#sim-summary").innerHTML = renderOutcome();
+    } else {
+      $("#sim-confirm-turn").hidden = false;
+      renderActionEditor();
+    }
+    renderLog();
+  }
+
+  function renderActionEditor() {
+    const team = match.teams[0];
+    const html = team.members.filter((unit) => unit.alive).map((unit) => {
+      const available = ArenaSimulatorEngine.availableSkills(match, 0, unit);
+      const supported = unit.skills.filter((item) => item.support.supported).length;
+      const options = '<option value="">Não usar habilidade</option>' + available.map((item) =>
+        '<option value="' + escape(item.ability.id) + '">' + escape(item.ability.name) +
+        ' · custo ' + escape((item.ability.chakra_cost.energy || []).join(" + ") || "zero") +
+        ' · recarga ' + escape(item.ability.cooldown) + '</option>').join("");
+      const targets = available.flatMap((item) => targetChoices(unit, item));
+      const uniqueTargets = [...new Map(targets.map((target) => [target.id, target])).values()];
+      return '<div class="sim-action-row"><div><strong>' + escape(unit.name) + '</strong>' +
+        '<small>' + available.length + ' habilidade(s) disponível(is) · ' + supported + ' reproduzida(s) no motor</small></div>' +
+        '<select class="field" data-sim-skill="' + escape(unit.id) + '">' + options + '</select>' +
+        '<select class="field" data-sim-target="' + escape(unit.id) + '">' +
+        '<option value="' + escape(defaultTarget(unit, available[0] || { interpretation: { effects: [{ target: "self" }] } })) + '">Alvo automático</option>' +
+        uniqueTargets.map((target) => '<option value="' + escape(target.id) + '">' + escape(target.name) + '</option>').join("") +
+        '</select></div>';
+    }).join("");
+    const excluded = team.members.flatMap((unit) => unit.skills.filter((item) => !item.support.supported)
+      .map((item) => ({ name: unit.name + " — " + item.ability.name, reason: item.support.reason })));
+    $("#sim-action-editor").innerHTML = '<h3>Escolha até uma habilidade por ninja</h3>' +
+      (html || '<p class="meta">Nenhum ninja disponível.</p>') +
+      '<details class="sim-unsupported"><summary>' + excluded.length + ' habilidade(s) fora do escopo atual</summary><ul>' +
+      excluded.slice(0, 40).map((item) => '<li><strong>' + escape(item.name) + '</strong><small>' + escape(item.reason) + '</small></li>').join("") +
+      '</ul></details>';
+    $("#sim-action-editor").querySelectorAll("[data-sim-skill]").forEach((select) => {
+      select.addEventListener("change", () => {
+        const unitId = select.dataset.simSkill;
+        const rowTarget = $("#sim-action-editor [data-sim-target='" + unitId + "']");
+        const unit = team.members.find((item) => item.id === unitId);
+        const selected = unit.skills.find((item) => item.ability.id === select.value);
+        if (!selected) return;
+        const choices = targetChoices(unit, selected);
+        rowTarget.innerHTML = '<option value="' + escape(defaultTarget(unit, selected)) + '">Alvo automático</option>' +
+          choices.map((target) => '<option value="' + escape(target.id) + '">' + escape(target.name) + '</option>').join("");
+      });
+    });
+  }
+
+  function confirmTurn() {
+    if (!match || match.finished || match.activeSide !== 0) return;
+    const actions = [];
+    $("#sim-action-editor").querySelectorAll("[data-sim-skill]").forEach((select) => {
+      if (!select.value) return;
+      const id = select.dataset.simSkill;
+      const target = $("#sim-action-editor [data-sim-target='" + id + "']");
+      actions.push({ characterId: id, abilityId: select.value, targetId: target?.value || "" });
+    });
+    const playerResults = ArenaSimulatorEngine.commitTurn(match, 0, actions);
+    if (!match.finished) {
+      const aiActions = ArenaSimulatorEngine.chooseAiActions(match, 1);
+      ArenaSimulatorEngine.commitTurn(match, 1, aiActions);
+    }
+    renderMatch();
+  }
+
+  function renderOutcome() {
+    const winner = match.winner == null ? "Empate" : match.teams[match.winner].name + " venceu";
+    return '<div class="card simulator-result"><h3>' + escape(winner) + '</h3>' +
+      '<p>Rodadas: ' + Math.min(match.round, match.maxRounds) + '</p>' +
+      match.teams.map((team) => '<p>' + escape(team.name) + ': ' + team.skillsUsed + ' habilidade(s), ' +
+        team.damageDealt + ' dano causado, ' + ArenaSimulatorEngine.alive(team).length + ' sobrevivente(s).</p>').join("") +
+      '<p class="meta">Resultado simulado no escopo atual. Não é uma vitória registrada no Naruto Arena.</p></div>';
+  }
+
+  function renderLog() {
+    $("#sim-log").innerHTML = match.log.slice(-35).map((entry) => {
+      if (entry.type === "turn") return '<li><strong>' + escape(entry.text) + '</strong></li>';
+      const outcomes = (entry.outcomes || []).map((outcome) =>
+        escape(outcome.target) + ": " + escape(outcome.effect) + " (" + escape(outcome.value) + ")").join("; ");
+      return '<li>' + escape(entry.actor) + " usou " + escape(entry.ability) +
+        (outcomes ? " — " + outcomes : "") + '</li>';
+    }).join("");
+  }
+
+  function runBatch() {
+    const validated = validateTeams();
+    if (validated.error) { $("#sim-setup-hint").textContent = validated.error; return; }
+    const count = Math.max(10, Math.min(1000, Number($("#sim-batch-count").value) || 100));
+    const result = ArenaSimulatorEngine.runBatch({
+      teamA: validated.a, teamB: validated.b, data, maxHealth: selectedHealth(),
+      maxRounds: selectedRounds(), count, seed: seedCounter++
+    });
+    $("#sim-match").classList.add("hidden");
+    $("#sim-summary").innerHTML =
+      '<div class="card simulator-result"><h3>Resultado de ' + result.count + ' partidas simuladas</h3>' +
+      '<div class="sim-result-grid"><div><strong>' + (result.winRateA * 100).toFixed(1) + '%</strong><small>Vitórias da Equipe A</small></div>' +
+      '<div><strong>' + (result.winRateB * 100).toFixed(1) + '%</strong><small>Vitórias da Equipe B</small></div>' +
+      '<div><strong>' + (result.drawRate * 100).toFixed(1) + '%</strong><small>Empates</small></div></div>' +
+      '<p>Rodadas médias: ' + result.averageRounds.toFixed(1) + ' · Dano médio A/B: ' +
+      result.averageDamageA.toFixed(1) + '/' + result.averageDamageB.toFixed(1) + ' · Habilidades A/B: ' +
+      result.averageSkillsA.toFixed(1) + '/' + result.averageSkillsB.toFixed(1) + '</p>' +
+      '<p class="meta">IA heurística: prioriza dano direto, cura e proteção simples. As taxas não representam win rate real e não devem ser usadas como prova competitiva.</p></div>';
+  }
+
+  window.addEventListener("arenaHub:data-ready", initialize);
+  if (document.readyState === "complete" || document.readyState === "interactive") initialize();
+})();
