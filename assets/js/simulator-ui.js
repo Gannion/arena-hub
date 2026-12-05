@@ -252,6 +252,25 @@
     }).join("");
   }
 
+  function renderSimulationComparison(opponentIds) {
+    let records = [];
+    try { records = JSON.parse(localStorage.getItem(EVIDENCE_KEY) || "[]"); } catch (_) {}
+    const opponentKey = opponentIds.slice().sort().join("|");
+    const comparable = records.filter((item) => item.kind === "simulation_batch" &&
+      (item.opponentIds || []).slice().sort().join("|") === opponentKey).slice(0, 12);
+    if (!comparable.length) return "";
+    return '<section class="card simulator-comparison"><h3>Comparação das equipes contra os mesmos adversários</h3>' +
+      '<p class="meta">Execute lotes para as outras sugestões mantendo a Equipe B igual. Cada linha representa um lote independente; resultados simulados não são taxa de vitória real.</p>' +
+      '<div class="table-scroll"><table><thead><tr><th>Equipe</th><th>Vitórias</th><th>Dano médio</th><th>Dano recebido</th><th>Chakra gasto</th><th>Sobreviventes</th></tr></thead><tbody>' +
+      comparable.map((item) => '<tr><td>' + escape((item.teamIds || []).map(characterName).join(" · ")) + '</td>' +
+        '<td>' + Number(item.winRate * 100).toFixed(1) + '% (' + item.wins + '/' + item.count + ')</td>' +
+        '<td>' + Number(item.metrics?.averageDamage || 0).toFixed(1) + '</td>' +
+        '<td>' + Number(item.metrics?.averageDamageTaken || 0).toFixed(1) + '</td>' +
+        '<td>' + Number(item.metrics?.averageChakraSpent || 0).toFixed(1) + '</td>' +
+        '<td>' + Number(item.metrics?.averageSurvivors || 0).toFixed(1) + '</td></tr>').join("") +
+      '</tbody></table></div></section>';
+  }
+
   async function runBatch() {
     const validated = validateTeams();
     if (validated.error) { $("#sim-setup-hint").textContent = validated.error; return; }
@@ -297,8 +316,8 @@
         '<details><summary>Causas de nocaute observadas no lote</summary><ul>' +
         Object.entries(result.eliminationCauses).sort((a,b)=>b[1]-a[1]).slice(0,8)
           .map(([cause,count])=>'<li>'+escape(cause)+': '+count+'</li>').join("") +
-        '</ul></details></div>';
-      $("#sim-setup-hint").textContent = "Lote concluído: " + result.count + " partidas processadas.";
+        '</ul></details></div>' + renderSimulationComparison(validated.b);
+      $("#sim-setup-hint").textContent = "Lote concluído: " + result.count + " partidas processadas. Para comparar as três sugestões, repita o lote mantendo a Equipe B igual.";
     } catch (error) {
       $("#sim-setup-hint").textContent = "Falha ao executar o lote: " + (error?.message || "erro inesperado");
     } finally {
