@@ -47,6 +47,18 @@ engine.commitTurn(controlState,0,[{characterId:"a3",abilityId:"a3-control",targe
 assert.equal(controlState.teams[1].members[0].hp,80,"O golpe de controle aplica seu dano.");
 assert.equal(engine.availableSkills(controlState,1,controlState.teams[1].members[0]).length,0,"Stun de 1 turno bloqueia a habilidade do alvo no turno seguinte.");
 
+const killAbility = { id:"b1-nuke", character_variant_id:"b1", name:"Knockout", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] };
+const killInterpretations = new Map(interpretations);
+killInterpretations.set("b1-nuke",{effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]});
+const killAbilities = abilities.filter((item)=>item.id!=="b1-hit").concat(killAbility);
+const killData = {characters,abilities:killAbilities,interpretations:killInterpretations};
+const chakraTiming = engine.createMatch({...teams,data:killData,maxHealth:100,maxRounds:10,seed:19});
+engine.commitTurn(chakraTiming,0,[]);
+engine.commitTurn(chakraTiming,1,[{characterId:"b1",abilityId:"b1-nuke",targetId:"a1"}]);
+assert.equal(chakraTiming.teams[0].members.filter((unit)=>unit.alive).length,2,"O adversário pode eliminar um ninja antes do próximo turno próprio.");
+assert.equal(engine.totalChakra(chakraTiming.teams[0]),4,
+  "O chakra do turno deve usar a quantidade de ninjas vivos ao fim do próprio turno anterior, não após a ação adversária.");
+
 const cooldownState = engine.createMatch({...teams,data,maxHealth:100,maxRounds:10,seed:11});
 engine.commitTurn(cooldownState,0,[{characterId:"a3",abilityId:"a3-control",targetId:"b1"}]);
 engine.commitTurn(cooldownState,1,[]);
