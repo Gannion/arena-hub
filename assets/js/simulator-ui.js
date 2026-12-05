@@ -199,7 +199,8 @@
     return '<div class="card simulator-result"><h3>' + escape(winner) + '</h3>' +
       '<p>Rodadas: ' + Math.min(match.round, match.maxRounds) + '</p>' +
       match.teams.map((team) => '<p>' + escape(team.name) + ': ' + team.skillsUsed + ' habilidade(s), ' +
-        team.damageDealt + ' dano causado, ' + ArenaSimulatorEngine.alive(team).length + ' sobrevivente(s).</p>').join("") +
+        team.damageDealt + ' dano causado, ' + team.chakraSpent + ' chakra gasto, ' +
+        team.knockouts + ' nocaute(s), ' + ArenaSimulatorEngine.alive(team).length + ' sobrevivente(s).</p>').join("") +
       '<p class="meta">Resultado simulado no escopo atual. Não é uma vitória registrada no Naruto Arena.</p></div>';
   }
 
@@ -232,8 +233,14 @@
       '<div><strong>' + (result.drawRate * 100).toFixed(1) + '%</strong><small>Empates</small></div></div>' +
       '<p>Rodadas médias: ' + result.averageRounds.toFixed(1) + ' · Dano médio A/B: ' +
       result.averageDamageA.toFixed(1) + '/' + result.averageDamageB.toFixed(1) + ' · Habilidades A/B: ' +
-      result.averageSkillsA.toFixed(1) + '/' + result.averageSkillsB.toFixed(1) + '</p>' +
-      '<p class="meta">IA heurística: prioriza dano direto, cura e proteção simples. As taxas não representam win rate real e não devem ser usadas como prova competitiva.</p></div>';
+      result.averageSkillsA.toFixed(1) + '/' + result.averageSkillsB.toFixed(1) +
+      ' · Chakra gasto médio A/B: ' + result.averageChakraSpentA.toFixed(1) + '/' + result.averageChakraSpentB.toFixed(1) +
+      ' · Sobreviventes médios A/B: ' + result.averageSurvivorsA.toFixed(1) + '/' + result.averageSurvivorsB.toFixed(1) + '</p>' +
+      '<p class="meta">IA heurística: prioriza dano direto, cura e proteção simples. As taxas não representam win rate real e não devem ser usadas como prova competitiva.</p>' +
+      '<details><summary>Causas de nocaute observadas no lote</summary><ul>' +
+      Object.entries(result.eliminationCauses).sort((a,b)=>b[1]-a[1]).slice(0,8)
+        .map(([cause,count])=>'<li>'+escape(cause)+': '+count+'</li>').join("") +
+      '</ul></details></div>';
   }
 
   window.addEventListener("arenaHub:data-ready", initialize);
