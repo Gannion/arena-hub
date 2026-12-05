@@ -100,12 +100,14 @@ assert.ok(batch.eliminationCauses && typeof batch.eliminationCauses === "object"
 
 const realAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
 const realInterpretations = new Map(JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records.map((record)=>[record.ability_id,record]));
-const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2");
-assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
-assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,true,
-  "Chidori, com dano perfurante direto e revisado, deve ser elegível para simulação.");
 const supportedRealAbilities = realAbilities.filter((ability) =>
   engine.abilitySupport(ability,realInterpretations.get(ability.id)).supported);
+assert.ok(supportedRealAbilities.length > 0,
+  "A base oficial precisa conter habilidades simples e totalmente cobertas para iniciar partidas simuladas.");
+const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2");
+assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
+assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,false,
+  "Chidori deve ficar fora do escopo enquanto seu bônus condicional e requisito de Sharingan não forem simulados.");
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 const app = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
 const ui = fs.readFileSync(new URL("../assets/js/simulator-ui.js", import.meta.url), "utf8");
