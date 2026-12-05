@@ -181,10 +181,19 @@ assert.equal(engine.abilitySupport(sasukeSharingan,sasukeSharinganRecord).suppor
   "Sharingan deve ser elegível com marca e bônus condicionado a habilidades nomeadas.");
 assert.equal(engine.abilitySupport(sasukeLion,sasukeLionRecord).supported,true,
   "Lion Combo deve ser elegível quando o alvo estiver marcado pelo Sharingan.");
+const sasukeChidori = sasukeRealAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2");
+const sasukeChidoriRecord = sasukeRealRecords.find((item)=>item.ability_id===sasukeChidori.id);
+assert.equal(engine.abilitySupport(sasukeChidori,sasukeChidoriRecord).supported,true,
+  "Chidori deve ser elegível quando o requisito Sharingan e a marca forem modelados.");
+
 const sasukeRealData={characters:[...characters,{id:"uchiha-sasuke",base_name:"Sasuke",variant_name:"Sasuke",status:"confirmed"}],
-  abilities:[sasukeSharingan,sasukeLion],interpretations:new Map([[sasukeSharingan.id,sasukeSharinganRecord],[sasukeLion.id,sasukeLionRecord]])};
+  abilities:[sasukeSharingan,sasukeLion,sasukeChidori],interpretations:new Map([[sasukeSharingan.id,sasukeSharinganRecord],[sasukeLion.id,sasukeLionRecord],[sasukeChidori.id,sasukeChidoriRecord]])};
 const sasukeRealState=engine.createMatch({teamA:["uchiha-sasuke","a2","a3"],teamB:["b1","b2","b3"],data:sasukeRealData,maxHealth:100,maxRounds:5,seed:90});
+assert.equal(engine.availableSkills(sasukeRealState,0,sasukeRealState.teams[0].members[0]).some((item)=>item.ability.id===sasukeChidori.id),false,
+  "Chidori deve permanecer bloqueado antes da ativação de Sharingan.");
 engine.commitTurn(sasukeRealState,0,[{characterId:"uchiha-sasuke",abilityId:sasukeSharingan.id,targetId:"b1"}]);
+assert.equal(engine.availableSkills(sasukeRealState,0,sasukeRealState.teams[0].members[0]).some((item)=>item.ability.id===sasukeChidori.id),true,
+  "Sharingan deve habilitar Chidori durante a janela de quatro turnos.");
 engine.commitTurn(sasukeRealState,1,[]);
 engine.commitTurn(sasukeRealState,0,[{characterId:"uchiha-sasuke",abilityId:sasukeLion.id,targetId:"b1"}]);
 assert.equal(sasukeRealState.teams[1].members[0].hp,55,
