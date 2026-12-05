@@ -318,6 +318,8 @@
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
       unit.suppressedMechanics = unit.suppressedMechanics.filter((effect) => effect.until >= state.round);
+      unit.stacks = unit.stacks.filter((effect) => effect.until === undefined || effect.until >= state.round);
+      unit.reactiveEffects = unit.reactiveEffects.filter((effect) => effect.until === undefined || effect.until >= state.round);
       unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
     });
