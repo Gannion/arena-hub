@@ -65,11 +65,11 @@
 <div class="saved-teams-head"><h3>Minhas equipes salvas</h3><span id="saved-team-count" class="meta">0 equipes</span></div>
 <div id="saved-teams" aria-live="polite"></div>
 </section><section id="simulator-panel" class="hidden">
-<div class="notice"><strong>Simulador experimental</strong> · Executa apenas habilidades cujos efeitos revisados estão cobertos pelo motor. Habilidades com mecânicas não implementadas ficam indisponíveis, sem inventar resultados.</div>
+<div class="notice"><strong>Simulador experimental</strong> · Executa apenas habilidades cujos efeitos revisados estão cobertos pelo motor. Habilidades com mecânicas não implementadas ficam indisponíveis. A vida inicial padrão de 100 é um valor de cenário ajustável, não uma regra presumida do jogo.</div>
 <div class="card simulator-setup">
 <div class="filters simulator-settings">
 <div><label class="form-label" for="sim-mode">Modo</label><select class="field" id="sim-mode"><option value="manual">Manual · Você vs IA</option><option value="auto">Automático · IA vs IA</option></select></div>
-<div><label class="form-label" for="sim-health">Vida inicial por ninja</label><input class="field" id="sim-health" type="number" min="1" max="500" value="100"></div>
+<div><label class="form-label" for="sim-health">Vida inicial por ninja (cenário)</label><input class="field" id="sim-health" type="number" min="1" max="500" value="100"></div>
 <div><label class="form-label" for="sim-round-limit">Limite de rodadas</label><input class="field" id="sim-round-limit" type="number" min="1" max="50" value="20"></div>
 </div>
 <div class="simulator-teams">
