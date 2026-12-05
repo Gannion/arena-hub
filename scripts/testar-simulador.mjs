@@ -160,6 +160,35 @@ assert.equal(crystalCloneState.teams[0].members[0].reactiveEffects.length,0,
 assert.ok(crystalCloneState.log.some((entry)=>entry.type==="reactive" && /dano reativo/.test(entry.text)),
   "O log deve registrar o dano reativo aplicado após o counter.");
 
+const replaceSource={id:"a1-replace-source",character_variant_id:"a1",name:"Base Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const replaceAlternate={id:"a1-replace-alt",character_variant_id:"a1",name:"Enhanced Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const replaceInterpretations=new Map([
+  [replaceSource.id,{effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
+    {type:"ability_replacement",target:"self_ability",evidence:"Enhanced Strike",duration:"1 turno",review_status:"manually_reviewed"}
+  ]}],
+  [replaceAlternate.id,{effects:[{type:"damage",target:"enemy",amount:25,evidence:"25 damage",review_status:"manually_reviewed"}]}]
+]);
+const replaceData={characters,abilities:[replaceSource,replaceAlternate],interpretations:replaceInterpretations};
+assert.equal(engine.abilitySupport(replaceSource,replaceInterpretations.get(replaceSource.id)).supported,true,
+  "Substituição temporária com nome e duração explícitos deve ser elegível.");
+const replaceState=engine.createMatch({...teams,data:replaceData,maxHealth:100,maxRounds:6,seed:783});
+engine.commitTurn(replaceState,0,[{characterId:"a1",abilityId:replaceSource.id,targetId:"b1"}]);
+engine.commitTurn(replaceState,1,[]);
+const replaceUnit=replaceState.teams[0].members[0];
+assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>item.ability.id===replaceSource.id),false,
+  "A habilidade original deve ficar indisponível enquanto a substituição estiver ativa.");
+assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>item.ability.id===replaceAlternate.id),true,
+  "A habilidade substituta deve ficar disponível durante a janela.");
+engine.commitTurn(replaceState,0,[{characterId:"a1",abilityId:replaceAlternate.id,targetId:"b1"}]);
+assert.equal(replaceState.teams[1].members[0].hp,55,
+  "A habilidade substituta deve executar seu próprio efeito, causando 25 de dano.");
+engine.commitTurn(replaceState,1,[]);
+assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>item.ability.id===replaceSource.id),true,
+  "A habilidade original deve retornar depois de expirar a substituição.");
+assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>item.ability.id===replaceAlternate.id),false,
+  "A habilidade substituta deve voltar a ficar indisponível após a janela.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
