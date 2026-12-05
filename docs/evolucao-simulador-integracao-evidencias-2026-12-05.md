@@ -90,3 +90,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - A implementação trata o efeito reativo armazenado no atacante marcado, remove a armadilha após o acionamento e impede que ela countere um segundo ataque. Os testes cobrem tanto a sequência sintética quanto a interpretação oficial de Crystal Clone.
 - A validação completa passou no commit `2d69d45`: sintaxe, interpretações, auditoria de cobertura, regras de sinergia, grafo, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
 - A cobertura do simulador agora é **108/1.031 (aprox. 10,5%)**. O avanço é restrito a este comportamento de counter reativo com término; outras condições de término por morte, habilidade seguinte, contagem de usos, remoção de efeitos e encerramento de efeitos em alvos continuam fora do escopo.
+
+
+## Substituição temporária de habilidades
+
+- Foi adicionado suporte inicial a substituições com **nome exato da habilidade substituta e duração explícita**.
+- O motor só aceita a troca quando a habilidade alternativa existe no catálogo do mesmo personagem e também tem interpretação suportada. Caso contrário, a habilidade de origem permanece fora do simulador; não é criada uma habilidade fictícia.
+- Enquanto a substituição estiver ativa, a habilidade original fica indisponível e a alternativa pode ser usada com seu próprio custo, cooldown e efeitos. A habilidade original retorna após a janela medida em turnos próprios do personagem.
+- Foi incluído um teste sintético de ponta a ponta: habilidade base causa dano e é substituída temporariamente por outra; o teste verifica bloqueio da original, disponibilidade da alternativa, execução do efeito alternativo e restauração após expiração.
+- A validação completa passou no commit `6581f68`. Cobertura atual: **110/1.031 (aprox. 10,7%)**.
+- Este é suporte inicial, não cobertura geral das 75 interpretações de substituição. Trocas sem duração explícita, substituições de várias habilidades, substituições acionadas por contagem de usos/estados complexos e pares em que a habilidade alternativa ainda não é suportada permanecem bloqueados.
