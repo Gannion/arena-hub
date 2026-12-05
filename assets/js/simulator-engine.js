@@ -317,8 +317,8 @@
 
   function parseTarget(unitId, state, side, effect) {
     const options = targetOptions(state, side, effect);
-    if (unitId && options.some((item) => item.id === unitId)) return options.filter((item) => item.id === unitId);
     if (/all_enemies|all_other_enemies/.test(targetKind(effect))) return options;
+    if (unitId && options.some((item) => item.id === unitId)) return options.filter((item) => item.id === unitId);
     if (/self/.test(targetKind(effect)) && !/ally/.test(targetKind(effect))) {
       const self = state.teams[side].members.find((item) => item.alive);
       return self ? [self] : [];
