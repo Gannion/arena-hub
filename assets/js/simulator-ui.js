@@ -29,6 +29,18 @@
     $("#sim-start").addEventListener("click", startManual);
     $("#sim-run-batch").addEventListener("click", runBatch);
     $("#sim-confirm-turn").addEventListener("click", confirmTurn);
+    document.addEventListener("arenaHub:simulate-team", (event) => {
+      const ids = event.detail?.teamIds || [];
+      if (ids.length !== 3 || new Set(ids).size !== 3) return;
+      [1, 2, 3].forEach((slot) => { $("#sim-a-" + slot).value = ids[slot - 1]; });
+      $("#sim-mode").value = "manual";
+      updateMode();
+      $("#sim-setup-hint").textContent = "Equipe sugerida carregada na Equipe A. Escolha os três adversários e inicie a simulação.";
+      $("#sim-summary").innerHTML = "";
+      $("#sim-match").classList.add("hidden");
+      document.querySelector('[data-tab="simulator"]')?.click();
+      $("#sim-b-1")?.focus();
+    });
     $("#sim-setup-hint").textContent = "O simulador só habilita habilidades cujos efeitos revisados podem ser reproduzidos pelo motor atual.";
     updateMode();
   }
