@@ -52,7 +52,10 @@
         (target === "enemy" || target === "attacking_enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
     if (type === "reactive_damage") return number(effect.amount) !== null &&
-      duration(effect.duration) !== null && Boolean(effect.trigger) && ["enemy", "attacking_enemy"].includes(target);
+      duration(effect.duration) !== null && Boolean(effect.trigger) &&
+      (["enemy", "attacking_enemy"].includes(target) ||
+       (target === "marked_enemy" && /recebe dano/.test(norm(effect.trigger)) &&
+        /remove 1 needle mark/.test(norm(effect.resource_cost || ""))));
     if (type === "skill_reflection") {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
       return duration(effect.duration) !== null && Boolean(effect.trigger) && /ally|self/.test(target) &&
@@ -72,8 +75,10 @@
     if (type === "delayed_damage") return number(effect.amount) !== null &&
       ["enemy", "all_enemies"].includes(target) && duration(effect.duration) === 1 &&
       ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
-    if (type === "effect_application") return effect.affected_ability === "Venom Stack" &&
-      ["enemy", "all_other_enemies"].includes(target);
+    if (type === "effect_application") return (effect.affected_ability === "Venom Stack" &&
+      ["enemy", "all_other_enemies"].includes(target)) ||
+      (effect.affected_ability === "Needle Marks" && target === "all_enemies" &&
+        number(effect.amount) !== null && duration(effect.duration) !== null);
     if (type === "stack_gain") return target === "self" && effect.resource === "Bone Spikes" &&
       number(effect.amount) !== null && effect.amount > 0;
     if (type === "stack_application") return target === "all_enemies" && effect.affected_ability === "Web Stack" &&
@@ -138,6 +143,9 @@
     const reactiveCounterDuration = rawEffects.find((effect) =>
       ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
+    const needleMarkDuration = rawEffects.find((effect) =>
+      effect.type === "effect_application" && effect.affected_ability === "Needle Marks" &&
+      duration(effect.duration) !== null)?.duration;
     const ownStateDuration = rawEffects.find((effect) =>
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
@@ -193,6 +201,8 @@
           /counterad|countered/i.test(String(effect.trigger || ""))) {
         return { ...effect, duration: reactiveCounterDuration };
       }
+      if (effect.type === "reactive_damage" && effect.target === "marked_enemy" &&
+          !duration(effect.duration) && needleMarkDuration) return { ...effect, duration: needleMarkDuration };
       if (["ability_unlock", "conditional_damage_bonus"].includes(effect.type) &&
           effect.target === "self_ability" && !duration(effect.duration) && ownStateDuration &&
           /enquanto|while/i.test(String(effect.duration || ""))) return { ...effect, duration: ownStateDuration };
@@ -390,7 +400,7 @@
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
 
-  function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null) {
+  function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false) {
     if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
     if (target.damageReductionUntil < state.round) target.damageReduction = 0;
@@ -419,6 +429,27 @@
     if (wasAlive && !target.alive) {
       sourceTeam.knockouts += 1;
       sourceTeam.lastElimination = { target: target.name, ability: abilityName || "Habilidade desconhecida" };
+    }
+    if (dealt > 0 && !skipReactions) {
+      const sourceSide = sourceUnit ? state.teams.findIndex((team) => team.members.some((unit) => unit.id === sourceUnit.id)) : -1;
+      const reactions = (target.reactiveEffects || []).filter((item) =>
+        item.mode === "marked_target" && item.sourceSide === sourceSide && item.until >= state.round);
+      reactions.forEach((item) => {
+        const stack = (target.stacks || []).find((entry) => norm(entry.name) === norm(item.stackName) &&
+          entry.sourceSide === item.sourceSide && entry.until >= state.round);
+        if (!stack || stack.count <= 0) return;
+        stack.count -= 1;
+        if (stack.count <= 0) target.stacks = target.stacks.filter((entry) => entry !== stack);
+        const reactiveDealt = applyDamage(state, sourceTeam, target, item.amount, item.damageType,
+          item.abilityName, sourceUnit, true);
+        state.log.push({ type: "reactive", round: state.round, side: item.sourceSide,
+          text: target.name + " consumiu 1 " + item.stackName + " e recebeu " + reactiveDealt +
+            " de dano reativo de " + item.abilityName + "." });
+        if (!(target.stacks || []).some((entry) => norm(entry.name) === norm(item.stackName) &&
+            entry.sourceSide === item.sourceSide && entry.count > 0)) {
+          target.reactiveEffects = target.reactiveEffects.filter((entry) => entry !== item);
+        }
+      });
     }
     return dealt;
   }
@@ -567,6 +598,16 @@
       if (existing) existing.count += amount;
       else actor.stacks.push({ name: stackName, count: amount, sourceSide: side, sourceAbilityId: ability.id });
       return [{ target: actor.name, effect: type, value: "+" + amount + " " + stackName }];
+    }
+    if (type === "effect_application" && effect.affected_ability === "Needle Marks") {
+      const selected = targets.length ? targets : [];
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => {
+        const existing = targetUnit.stacks.find((item) => norm(item.name) === "needle marks" && item.sourceSide === side);
+        if (existing) { existing.count += amount; existing.until = Math.max(existing.until || 0, until); }
+        else targetUnit.stacks.push({ name: "Needle Marks", count: amount, sourceSide: side, sourceAbilityId: ability.id, until });
+      });
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "+" + amount + " Needle Marks" }));
     }
     if (type === "effect_application") {
       const stackName = String(effect.affected_ability || "");
