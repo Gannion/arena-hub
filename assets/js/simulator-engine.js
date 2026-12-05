@@ -83,7 +83,15 @@
         !cost.every((item) => item === RANDOM || CHAKRA.includes(item))) {
       return { supported: false, reason: "Custo ou cooldown ausente/não reconhecido." };
     }
-    const rawEffects = interpretation?.effects || [];
+    const rawEffects = [...(interpretation?.effects || [])];
+    (interpretation?.conditions || []).forEach((condition) => {
+      if (condition.type === "required_ability_state" && condition.review_status === "manually_reviewed" &&
+          condition.state && /ativo|active/i.test(condition.state) && condition.ability_name) {
+        rawEffects.push({ type: "ability_requirement", target: "self_ability",
+          required_ability: condition.ability_name, review_status: condition.review_status,
+          evidence: condition.evidence });
+      }
+    });
     const markDuration = rawEffects.find((effect) => effect.type === "mark")?.duration;
     const effects = rawEffects.map((effect) => {
       if (effect.type === "ability_unlock" && !duration(effect.duration) && markDuration &&
