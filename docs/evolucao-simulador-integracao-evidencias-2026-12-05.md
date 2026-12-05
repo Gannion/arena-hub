@@ -172,3 +172,12 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - A substituição por **Sticky Golden Arrow** foi habilitada a partir da nota explícita “vira Sticky Golden Arrow”; a alternativa permanece oculta antes da ativação e fica disponível depois do uso de The Spider's Web.
 - O teste real valida a sequência: marca os inimigos, b1 ataca e recebe 1 Web Stack, Kidoumaru usa Sticky Golden Arrow, causa 25 + 10 de dano e consome apenas o stack do alvo atingido.
 - A validação completa passou no commit `226f3ae`. Cobertura atual: **134/1.031 (aprox. 13,0%)**.
+
+
+## Giant Spider Web — stacks em área e redução de dano causado
+
+- Foi adicionado o debuff de **dano causado reduzido**, aplicado à unidade que ataca. Ele reduz dano não-affliction conforme a duração declarada, sem confundir redução de dano causado com redução de dano recebido.
+- O motor também reconhece `counter_immunity` como imunidade explícita a counter, além da família combinada de imunidade a counter/reflexão já suportada.
+- **Giant Spider Web** agora aplica 1 Web Stack a todos os inimigos, reduz em 10 o dano não-affliction que cada inimigo causa por 1 turno e não pode ser counterada.
+- O teste real confirmou que um ataque de 15 do inimigo afetado causa apenas 5; depois, Sticky Golden Arrow consome o Web Stack e causa 25 + 10 de dano.
+- A validação completa passou no commit `61371d0`. Cobertura atual: **138/1.031 (aprox. 13,4%)**.
