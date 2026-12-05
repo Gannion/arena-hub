@@ -67,7 +67,9 @@
       const namedMarkBonus = target === "enemy_marked" && Array.isArray(effect.scope) && effect.scope.length > 0 &&
         effect.scope.every((id) => typeof id === "string" && /^[a-z0-9-]+$/.test(id)) && duration(effect.duration) !== null;
       const namedMarkTrigger = target === "enemy" && /^alvo (?:afetado|marcado) por .+$/i.test(String(effect.trigger || ""));
-      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger);
+      const ownAbilityBonus = target === "self_ability" && typeof effect.affected_ability_id === "string" &&
+        Boolean(effect.affected_ability_id) && duration(effect.duration) !== null;
+      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || ownAbilityBonus);
     }
     return false;
   };
@@ -93,9 +95,13 @@
       }
     });
     const markDuration = rawEffects.find((effect) => effect.type === "mark")?.duration;
+    const ownStateDuration = rawEffects.find((effect) =>
+      ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
+      duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
-      if (effect.type === "ability_unlock" && !duration(effect.duration) && markDuration &&
-          /enquanto|while/i.test(String(effect.duration || ""))) return { ...effect, duration: markDuration };
+      if (["ability_unlock", "conditional_damage_bonus"].includes(effect.type) &&
+          effect.target === "self_ability" && !duration(effect.duration) && ownStateDuration &&
+          /enquanto|while/i.test(String(effect.duration || ""))) return { ...effect, duration: ownStateDuration };
       if (effect.type === "invisible_ally_offensive_skill_reflection" &&
           /aliado por 1 turno/.test(norm(interpretation?.review_notes)) &&
           /primeira habilidade ofensiva usada nele/.test(norm(interpretation?.review_notes))) {
@@ -285,9 +291,12 @@
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
       return selected.map((target) => {
         const base = applyDamage(state, own, target, amount, type, ability.name);
-        const bonuses = (target.markBonuses || []).filter((bonus) => bonus.until >= state.round &&
+        const markBonuses = (target.markBonuses || []).filter((bonus) => bonus.until >= state.round &&
           bonus.abilityIds.includes(ability.id) && target.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
-        const extra = bonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
+        const ownBonuses = actor.abilityStates.filter((bonus) => bonus.mode === "damage_bonus" &&
+          bonus.abilityId === ability.id && bonus.until >= state.round);
+        const extra = markBonuses.reduce((sum, bonus) => sum + bonus.amount, 0) +
+          ownBonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
         const bonusDamage = extra ? applyDamage(state, own, target, extra, type, ability.name) : 0;
         return { target: target.name, effect: type, value: base + bonusDamage, baseDamage: base, conditionalBonus: bonusDamage };
       });
@@ -305,6 +314,11 @@
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "conditional_damage_bonus") {
+      if (target === "self_ability") {
+        actor.abilityStates.push({ abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
+          mode: "damage_bonus", amount, until: state.round + durationRemaining(effect, state.round) - 1 });
+        return [{ target: actor.name, effect: type, value: amount + " dano preparado para " + effect.affected_ability_id }];
+      }
       if (target === "enemy_marked") {
         const abilityIds = effect.scope.slice();
         const selected = state.teams[1 - side].members.filter((unit) => unit.alive && unit.marks.some((mark) => mark.sourceAbilityId === ability.id && mark.until >= state.round));
