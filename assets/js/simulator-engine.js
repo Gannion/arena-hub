@@ -91,7 +91,7 @@
       id: index, name: index === 0 ? (options.nameA || "Sua equipe") : (options.nameB || "Adversários"),
       members: ids.map((id) => makeUnit(id, data, maxHealth)),
       chakra: { Tai: 0, Blood: 0, Nin: 0, Gen: 0 },
-      ownTurn: 0, damageDealt: 0, damageTaken: 0, skillsUsed: 0,
+      ownTurn: 0, chakraToDraw: ids.length, damageDealt: 0, damageTaken: 0, skillsUsed: 0,
       chakraSpent: 0, knockouts: 0, lastElimination: null
     }));
     const state = { teams, round: 1, activeSide: 0, finished: false, winner: null, log: [], random, maxRounds: options.maxRounds || 20 };
@@ -117,7 +117,7 @@
       if (unit.shieldUntil < state.round) unit.shield = 0;
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
     });
-    const gain = firstMove ? 1 : alive(team).length;
+    const gain = firstMove ? 1 : team.chakraToDraw;
     drawChakra(state, team, gain);
     state.log.push({ type: "turn", round: state.round, side, text: team.name + " recebe " + gain + " chakra aleatório." });
   }
@@ -325,6 +325,7 @@
       results.push(result);
     }
     const team = state.teams[side];
+    team.chakraToDraw = alive(team).length;
     if (!state.finished) {
       if (side === 0) beginTurn(state, 1, false);
       else {
