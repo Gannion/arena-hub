@@ -47,7 +47,7 @@
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
       const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
       const trigger = norm(effect.trigger);
-      const scopeIsExplicit = scopes.length > 0 || /offensiv|physical|chakra|mental/.test(trigger);
+      const scopeIsExplicit = scopes.length > 0 || /offensiv|ofensiv[oa]|physical|fisic|chakra|mental/.test(trigger);
       return duration(effect.duration) !== null && Boolean(effect.trigger) && scopeIsExplicit &&
         (target === "enemy" || target === "attacking_enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
@@ -469,7 +469,7 @@
     const trigger = effect.trigger || "";
     const offensive = classes.some((item) => ["physical", "chakra", "mental", "affliction", "offensive"].includes(item)) &&
       !classes.some((item) => ["passive", "delayed", "control"].includes(item));
-    if (effect.scope.includes("offensive") || effect.scope.includes("new_offensive") || /offensiv/.test(trigger)) {
+    if (effect.scope.includes("offensive") || effect.scope.includes("new_offensive") || /offensiv|ofensiv[oa]/.test(trigger)) {
       if (!offensive) return false;
     }
     if (effect.scope.includes("non_mental") || /não.?mental|non.?mental/.test(trigger)) {
