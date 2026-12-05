@@ -90,6 +90,30 @@ for (const [type,expectedHp,expectedShield] of damageTypes) {
   assert.equal(localState.teams[1].members[0].shield,expectedShield,type+" must respect destructible defense interaction.");
 }
 
+
+const reactiveAbilities = abilities.concat([
+  {id:"a1-counter",character_variant_id:"a1",name:"Protective Counter",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"a1-trap",character_variant_id:"a1",name:"Reactive Trap",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
+]);
+const reactiveInterpretations = new Map(interpretations);
+reactiveInterpretations.set("a1-counter",{effects:[{type:"counter",target:"ally",scope:["offensive"],duration:"1 turno",trigger:"primeira habilidade ofensiva usada no aliado",evidence:"counter first offensive skill",review_status:"manually_reviewed"}]});
+reactiveInterpretations.set("a1-trap",{effects:[{type:"reactive_damage",target:"enemy",amount:10,duration:"1 turno",trigger:"inimigo usar nova habilidade ofensiva",evidence:"10 reactive damage",review_status:"manually_reviewed"}]});
+const reactiveData={characters,abilities:reactiveAbilities,interpretations:reactiveInterpretations};
+assert.equal(engine.abilitySupport(reactiveAbilities.find((item)=>item.id==="a1-counter"),reactiveInterpretations.get("a1-counter")).supported,true,
+  "Counter reativo com alvo, escopo, duração e gatilho explícitos deve ser elegível.");
+assert.equal(engine.abilitySupport(reactiveAbilities.find((item)=>item.id==="a1-trap"),reactiveInterpretations.get("a1-trap")).supported,true,
+  "Dano reativo com alvo, duração, valor e gatilho explícitos deve ser elegível.");
+const counterState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:77});
+engine.commitTurn(counterState,0,[{characterId:"a1",abilityId:"a1-counter",targetId:"a2"}]);
+engine.commitTurn(counterState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a2"}]);
+assert.equal(counterState.teams[0].members[1].hp,100,"Counter deve anular a habilidade ofensiva usada contra o aliado protegido.");
+assert.ok(counterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),"O log deve registrar o acionamento do counter.");
+const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
+engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
+engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
+assert.equal(trapState.teams[1].members[0].hp,85,"Dano reativo deve ser aplicado ao atacante antes da resolução da habilidade.");
+assert.ok(trapState.log.some((entry)=>entry.type==="reactive" && /dano reativo/.test(entry.text)),"O log deve registrar o gatilho de dano reativo.");
+
 const batch = engine.runBatch({...teams,data,count:10,maxHealth:100,maxRounds:5,seed:123});
 assert.equal(batch.count,10,"O modo automático precisa executar o lote solicitado.");
 assert.ok(batch.averageRounds > 0 && batch.averageRounds <= 5,"O lote deve reportar rodadas médias válidas.");
