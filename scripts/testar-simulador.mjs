@@ -94,7 +94,8 @@ const batch = engine.runBatch({...teams,data,count:10,maxHealth:100,maxRounds:5,
 assert.equal(batch.count,10,"O modo automático precisa executar o lote solicitado.");
 assert.ok(batch.averageRounds > 0 && batch.averageRounds <= 5,"O lote deve reportar rodadas médias válidas.");
 assert.equal(batch.winsA+batch.winsB+batch.draws,10,"Todos os resultados do lote precisam ser contabilizados.");
-assert.ok(Number.isFinite(batch.averageChakraSpentA) && Number.isFinite(batch.averageSurvivorsB),
+assert.ok(Number.isFinite(batch.averageChakraSpentA) && Number.isFinite(batch.averageSurvivorsB) &&
+  Number.isFinite(batch.averageDamageTakenA) && Number.isFinite(batch.averageKnockoutsB),
   "O lote precisa registrar consumo de chakra e sobreviventes.");
 assert.ok(batch.eliminationCauses && typeof batch.eliminationCauses === "object",
   "O lote precisa registrar as habilidades associadas aos nocautes.");
