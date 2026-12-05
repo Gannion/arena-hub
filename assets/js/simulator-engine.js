@@ -107,7 +107,7 @@
     if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
     const targetFamilies = new Set(effects.map((effect) => {
       const target = targetKind(effect);
-      if (target === "self") return "self";
+      if (target === "self" || target === "self_ability") return "self";
       if (target.includes("enemy")) return "enemy";
       if (target.includes("ally") || target === "team") return "ally";
       return "unknown";
