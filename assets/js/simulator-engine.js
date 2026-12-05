@@ -50,6 +50,11 @@
     }
     if (type === "reactive_damage") return number(effect.amount) !== null &&
       duration(effect.duration) !== null && Boolean(effect.trigger) && ["enemy", "attacking_enemy"].includes(target);
+    if (type === "skill_reflection") {
+      const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
+      return duration(effect.duration) !== null && Boolean(effect.trigger) && /ally|self/.test(target) &&
+        scopes.length > 0 && scopes.every((item) => ["offensive", "new_offensive", "non_mental", "physical", "chakra", "mental"].includes(item));
+    }
     return false;
   };
 
@@ -298,7 +303,7 @@
       }));
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
-    if (["counter", "counter_grant", "conditional_counter", "reactive_counter", "reactive_damage"].includes(type)) {
+    if (["counter", "counter_grant", "conditional_counter", "reactive_counter", "reactive_damage", "skill_reflection"].includes(type)) {
       const selected = targets.length ? targets : [];
       const mode = target.includes("enemy") ? "marked_actor" : "protected_target";
       selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
@@ -349,7 +354,7 @@
     return true;
   }
 
-  function interceptReactiveEffects(state, side, actor, ability, targetId) {
+  function interceptReactiveEffects(state, side, actor, ability, targetId, interpretation) {
     const protectedTarget = state.teams[1 - side].members.find((unit) => unit.id === targetId && unit.alive);
     const effects = [
       ...actor.reactiveEffects.filter((item) => item.mode === "marked_actor"),
@@ -363,6 +368,20 @@
         state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
           text: actor.name + " acionou " + effect.abilityName + " e recebeu " + dealt + " de dano reativo." });
         continue;
+      }
+      if (effect.type === "skill_reflection") {
+        const protector = state.teams[effect.sourceSide].members.find((unit) => unit.id === effect.sourceId && unit.alive);
+        if (protector) {
+          (interpretation?.effects || []).forEach((originalEffect) => {
+            const reflectedEffect = { ...originalEffect };
+            if (["all_enemies", "all_other_enemies", "primary_enemy"].includes(targetKind(reflectedEffect))) reflectedEffect.target = "enemy";
+            applyEffect(state, effect.sourceSide, protector, ability, reflectedEffect, actor.id);
+          });
+        }
+        effect.consumed = true;
+        state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
+          text: actor.name + " teve " + ability.name + " refletida por " + effect.abilityName + "." });
+        return { countered: true, reflected: true };
       }
       effect.consumed = true;
       state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
@@ -384,7 +403,7 @@
     if ((unit.cooldownReady[action.abilityId] || 0) > team.ownTurn) return { ok: false, reason: "Cooldown ativo." };
     if (isStunned(unit, record.ability, state.round)) return { ok: false, reason: "Habilidade bloqueada por stun." };
     if (!payCost(team, record.ability)) return { ok: false, reason: "Chakra insuficiente." };
-    const reactive = interceptReactiveEffects(state, side, unit, record.ability, action.targetId);
+    const reactive = interceptReactiveEffects(state, side, unit, record.ability, action.targetId, record.interpretation);
     unit.usedThisTurn = true;
     const cooldown = Number(record.ability.cooldown);
     unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
