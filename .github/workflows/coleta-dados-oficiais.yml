@@ -22,6 +22,7 @@ on:
       - "scripts/auditar-cobertura-sinergias.mjs"
       - "scripts/gerar-grafo-sinergias.mjs"
       - "scripts/testar-grafo-sinergias.mjs"
+      - "scripts/testar-discovery-sinergias.mjs"
       - "scripts/testar-montador-equipes.mjs"
       - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
@@ -59,6 +60,7 @@ jobs:
           node scripts/auditar-cobertura-sinergias.mjs
           node scripts/gerar-grafo-sinergias.mjs
           node scripts/testar-grafo-sinergias.mjs
+          node scripts/testar-discovery-sinergias.mjs
           node scripts/testar-montador-equipes.mjs
           node scripts/testar-major-update-2.1.4.mjs
 
