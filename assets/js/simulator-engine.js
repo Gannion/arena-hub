@@ -91,7 +91,8 @@
       id: index, name: index === 0 ? (options.nameA || "Sua equipe") : (options.nameB || "Adversários"),
       members: ids.map((id) => makeUnit(id, data, maxHealth)),
       chakra: { Tai: 0, Blood: 0, Nin: 0, Gen: 0 },
-      ownTurn: 0, damageDealt: 0, skillsUsed: 0
+      ownTurn: 0, damageDealt: 0, damageTaken: 0, skillsUsed: 0,
+      chakraSpent: 0, knockouts: 0, lastElimination: null
     }));
     const state = { teams, round: 1, activeSide: 0, finished: false, winner: null, log: [], random, maxRounds: options.maxRounds || 20 };
     beginTurn(state, 0, true);
@@ -136,6 +137,7 @@
     const remaining = Object.fromEntries(CHAKRA.map((key) => [key, team.chakra[key] - required[key]]));
     if (CHAKRA.reduce((sum, key) => sum + remaining[key], 0) < randomCount) return false;
     CHAKRA.forEach((key) => { team.chakra[key] = remaining[key]; });
+    if (Number.isFinite(team.chakraSpent)) team.chakraSpent += cost.length;
     let left = randomCount;
     for (const key of CHAKRA) {
       const spend = Math.min(team.chakra[key], left);
@@ -175,7 +177,7 @@
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
 
-  function applyDamage(state, sourceTeam, target, amount, kind) {
+  function applyDamage(state, sourceTeam, target, amount, kind, abilityName) {
     if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
     if (target.damageReductionUntil < state.round) target.damageReduction = 0;
@@ -191,9 +193,14 @@
       }
     }
     const dealt = Math.min(target.hp, remaining);
+    const wasAlive = target.hp > 0;
     target.hp -= dealt;
     target.alive = target.hp > 0;
     sourceTeam.damageDealt += dealt;
+    if (wasAlive && !target.alive) {
+      sourceTeam.knockouts += 1;
+      sourceTeam.lastElimination = { target: target.name, ability: abilityName || "Habilidade desconhecida" };
+    }
     return dealt;
   }
 
@@ -205,7 +212,7 @@
     const amount = number(effect.amount);
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
-      return selected.map((target) => ({ target: target.name, effect: type, value: applyDamage(state, own, target, amount, type) }));
+      return selected.map((target) => ({ target: target.name, effect: type, value: applyDamage(state, own, target, amount, type, ability.name) }));
     }
     if (type === "healing") {
       const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
@@ -380,7 +387,11 @@
       winner: state.winner,
       rounds: Math.min(state.round, state.maxRounds),
       damageA: a.damageDealt, damageB: b.damageDealt,
+      damageTakenA: a.damageTaken, damageTakenB: b.damageTaken,
       skillsA: a.skillsUsed, skillsB: b.skillsUsed,
+      chakraSpentA: a.chakraSpent, chakraSpentB: b.chakraSpent,
+      knockoutsA: a.knockouts, knockoutsB: b.knockouts,
+      lastEliminationA: a.lastElimination, lastEliminationB: b.lastElimination,
       survivorsA: alive(a).length, survivorsB: alive(b).length,
       log: state.log
     };
@@ -403,6 +414,12 @@
       averageDamageB: results.reduce((sum, item) => sum + item.damageB, 0) / count,
       averageSkillsA: results.reduce((sum, item) => sum + item.skillsA, 0) / count,
       averageSkillsB: results.reduce((sum, item) => sum + item.skillsB, 0) / count,
+      averageChakraSpentA: results.reduce((sum, item) => sum + item.chakraSpentA, 0) / count,
+      averageChakraSpentB: results.reduce((sum, item) => sum + item.chakraSpentB, 0) / count,
+      averageSurvivorsA: results.reduce((sum, item) => sum + item.survivorsA, 0) / count,
+      averageSurvivorsB: results.reduce((sum, item) => sum + item.survivorsB, 0) / count,
+      eliminationCauses: results.flatMap((item) => [item.lastEliminationA, item.lastEliminationB].filter(Boolean))
+        .reduce((counts, item) => { const key = item.ability + " → " + item.target; counts[key] = (counts[key] || 0) + 1; return counts; }, {}),
       sample: results.slice(0, 5)
     };
   }
