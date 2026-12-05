@@ -149,7 +149,7 @@ assert.equal(engine.abilitySupport(crystalClone,crystalCloneRecord).supported,tr
 const crystalCloneData={characters:[...characters,{id:gurenId,base_name:"Guren",variant_name:"Guren",status:"confirmed"}],
   abilities:[crystalClone,{...abilities.find((item)=>item.id==="b1-hit"),character_variant_id:"b1"}],
   interpretations:new Map([[crystalClone.id,crystalCloneRecord],["b1-hit",interpretations.get("b1-hit")]])};
-const crystalCloneState=engine.createMatch({teamA:[gurenReplacementId,"a2","a3"],teamB:["b1","b2","b3"],data:crystalCloneData,maxHealth:100,maxRounds:6,seed:782});
+const crystalCloneState=engine.createMatch({teamA:[gurenId,"a2","a3"],teamB:["b1","b2","b3"],data:crystalCloneData,maxHealth:100,maxRounds:6,seed:782});
 crystalCloneState.teams[0].chakra.Blood = 1;
 engine.commitTurn(crystalCloneState,0,[{characterId:gurenId,abilityId:crystalClone.id,targetId:"b1"}]);
 engine.commitTurn(crystalCloneState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:gurenId}]);
