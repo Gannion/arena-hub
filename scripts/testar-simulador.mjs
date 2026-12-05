@@ -16,7 +16,7 @@ const abilities = [
   { id:"a2-guard", character_variant_id:"a2", name:"Guard", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant"] },
   { id:"a3-control", character_variant_id:"a3", name:"Control Hit", status:"confirmed", cooldown:"1", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] },
   { id:"b1-hit", character_variant_id:"b1", name:"Enemy Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] },
-  { id:"b2-hit", character_variant_id:"b2", name:"Enemy Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] },
+  { id:"b2-hit", character_variant_id:"b2", name:"Mental Enemy Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Mental","Instant","Ranged"] },
   { id:"b3-hit", character_variant_id:"b3", name:"Enemy Hit", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] }
 ];
 const interpretations = new Map([
@@ -24,7 +24,7 @@ const interpretations = new Map([
   ["a2-guard",{effects:[{type:"damage_reduction",target:"self",amount:10,duration:"2 turns",evidence:"10 reduction for 2 turns",review_status:"manually_reviewed"}]}],
   ["a3-control",{effects:[
     {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
-    {type:"stun",target:"enemy",scope:["physical"],duration:"1 turn",evidence:"stun 1 turn",review_status:"manually_reviewed"}
+    {type:"stun",target:"enemy",scope:["non_mental"],duration:"1 turn",evidence:"stun 1 turn",review_status:"manually_reviewed"}
   ]}],
   ...["b1","b2","b3"].map((id) => [id+"-hit",{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]}])
 ]);
@@ -45,7 +45,8 @@ assert.equal(engine.availableSkills(state,1,state.teams[1].members[0]).length,1,
 const controlState = engine.createMatch({...teams,data,maxHealth:100,maxRounds:10,seed:9});
 engine.commitTurn(controlState,0,[{characterId:"a3",abilityId:"a3-control",targetId:"b1"}]);
 assert.equal(controlState.teams[1].members[0].hp,80,"O golpe de controle aplica seu dano.");
-assert.equal(engine.availableSkills(controlState,1,controlState.teams[1].members[0]).length,0,"Stun de 1 turno bloqueia a habilidade do alvo no turno seguinte.");
+assert.equal(engine.availableSkills(controlState,1,controlState.teams[1].members[0]).length,0,"Stun não-Mental bloqueia habilidade Physical do alvo.");
+assert.equal(engine.availableSkills(controlState,1,controlState.teams[1].members[1]).length,1,"Stun não-Mental preserva habilidade Mental do alvo.");
 
 const killAbility = { id:"b1-nuke", character_variant_id:"b1", name:"Knockout", status:"confirmed", cooldown:"0", chakra_cost:{energy:["Random"]}, effect_type:["Physical","Instant","Melee"] };
 const killInterpretations = new Map(interpretations);
