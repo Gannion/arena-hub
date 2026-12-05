@@ -671,3 +671,19 @@ body.detail-modal-open { overflow: hidden; }
 @media(min-width:721px){.sim-action-row{grid-template-columns:minmax(110px,.7fr) minmax(170px,1.2fr) minmax(130px,.8fr) 100px}}
 
 .sim-log .sim-warning{color:var(--danger,#d97757);font-weight:600}
+
+/* Integração Montador ↔ Simulador e registro de evidências */
+.synergy-team-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.real-evidence-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.real-evidence-form label{display:grid;gap:5px;color:var(--muted);font-size:11px}
+.real-evidence-form label:nth-last-of-type(2),.real-evidence-form label:last-of-type{grid-column:1/-1}
+.real-evidence-form textarea{min-height:76px;resize:vertical}
+.real-evidence-form button{justify-self:start}
+.simulator-comparison{margin-top:14px;overflow:hidden}
+.simulator-comparison h3{margin-top:0}
+.simulator-comparison .table-scroll{overflow-x:auto}
+.simulator-comparison table{width:100%;min-width:650px;border-collapse:collapse;font-size:11px}
+.simulator-comparison th,.simulator-comparison td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.simulator-comparison th{color:var(--gold);font-weight:700}
+.sim-reactive{color:var(--purple);font-weight:600}
+@media(max-width:600px){.real-evidence-form{grid-template-columns:1fr}.real-evidence-form label{grid-column:1/-1}.synergy-team-actions>*{flex:1 1 100%}}
