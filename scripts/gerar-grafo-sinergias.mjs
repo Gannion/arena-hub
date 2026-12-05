@@ -304,7 +304,9 @@ for (const consumer of abilities) {
             .split(/,| e | ou /i).map((value) => norm(value).trim()).filter(Boolean)
           : [];
         const explicitlyGeneric = /todas as habilidades|qualquer habilidade|all (?:of the )?abilities|all skills/i.test(scopeText);
-        const namedMatch = namedSkill.some((name) => norm(consumer.name).replace(/['’]/g, '').trim() === name);
+        const namedSkillIsPrerequisite = /se usado.{0,35}após|if used.{0,35}after|one turn after|um turno após/i.test(scopeText);
+        const namedMatch = !namedSkillIsPrerequisite &&
+          namedSkill.some((name) => norm(consumer.name).replace(/['’]/g, '').trim() === name);
         const consumerClasses = [...abilityClasses(consumer)].map(norm);
         const nonAfflictionScope = /não[-\s]?affliction|non[-\s]?affliction/i.test(classScopeText);
         const classMatchOk = nonAfflictionScope
