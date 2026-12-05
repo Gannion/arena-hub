@@ -806,6 +806,18 @@
       }));
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
+    if (type === "reactive_damage" && target === "marked_enemy") {
+      const selected = targets.length ? targets : alive(enemy).filter((targetUnit) =>
+        (targetUnit.stacks || []).some((item) => norm(item.name) === "needle marks" && item.until >= state.round));
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
+        type: "reactive_damage", mode: "marked_target", sourceId: actor.id, sourceSide: side,
+        abilityId: ability.id, abilityName: ability.name, amount,
+        damageType: effect.damage_type === "affliction" ? "affliction_damage" : "damage",
+        stackName: "Needle Marks", until
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "dano reativo por Needle Mark armado" }));
+    }
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter", "reactive_damage", "skill_reflection"].includes(type)) {
       const selected = targets.length ? targets : [];
       const mode = target.includes("enemy") ? "marked_actor" : "protected_target";
