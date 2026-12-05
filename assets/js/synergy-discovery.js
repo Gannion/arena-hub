@@ -310,7 +310,7 @@
       (simulated.length ? '<p class="meta">Simulada · ' + simulated.length + ' registro(s) de simulação local. Resultados não equivalem a partidas reais.</p>' :
         '<p class="meta">Simulada · ainda sem registro de execução para este trio.</p>') +
       (real.length ? '<p class="meta">Partida real documentada · ' + real.length + ' registro(s) informado(s) pelo jogador. Referências fornecidas não são verificadas automaticamente.</p>' :
-        '<p class="meta">Comprovada em partida real · sem evidência registrada até o momento.</p>') +
+        '<p class="meta">Partida real documentada · ainda sem registro de partida com evidência.</p>') +
       '</section>';
   }
   function recordRealMatch(detail, ids) {
