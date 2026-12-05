@@ -58,6 +58,10 @@
       return duration(effect.duration) !== null && Boolean(effect.trigger) && /ally|self/.test(target) &&
         scopes.length > 0 && scopes.every((item) => ["offensive", "new_offensive", "non_mental", "physical", "chakra", "mental"].includes(item));
     }
+    if (type === "conditional_damage_bonus") {
+      return number(effect.amount) !== null && target === "enemy" && /alvo (?:estar |est[aá] )?atordoado/.test(norm(effect.trigger)) &&
+        !/por [\w' -]{3,}/.test(norm(effect.trigger));
+    }
     return false;
   };
 
@@ -259,6 +263,11 @@
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
       return selected.map((target) => ({ target: target.name, effect: type, value: applyDamage(state, own, target, amount, type, ability.name) }));
     }
+    if (type === "conditional_damage_bonus") {
+      const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
+      return selected.filter((target) => target.stunned.some((status) => status.until >= state.round))
+        .map((target) => ({ target: target.name, effect: type, value: applyDamage(state, own, target, amount, "damage", ability.name) }));
+    }
     if (type === "healing") {
       const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
       return selected.map((target) => {
@@ -275,7 +284,7 @@
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
       const scope = Array.isArray(effect.scope) ? effect.scope : [];
-      selected.forEach((target) => { target.stunned.push({ classes: scope.map(norm), until: state.round + durationRemaining(effect, state.round) - 1 }); });
+      selected.forEach((target) => { target.stunned.push({ classes: scope.map(norm), sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
       return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
     }
     if (type === "damage_reduction") {
