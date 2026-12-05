@@ -29,6 +29,8 @@ jobs:
         run: node scripts/auditar-cobertura-sinergias.mjs
       - name: Validar regras de sinergia
         run: node scripts/validar-sinergias.mjs
+      - name: Regenerar grafo semântico
+        run: node scripts/gerar-grafo-sinergias.mjs
       - name: Testar grafo de relações candidatas
         run: node scripts/testar-grafo-sinergias.mjs
       - name: Testar Montador de Equipes
