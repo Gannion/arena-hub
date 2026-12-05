@@ -947,10 +947,10 @@ assert.ok(damageAmplificationCandidates.every((item) =>
   abilityById.get(item.consumer_ability_id)?.description_raw?.includes(item.consumer_effect_evidence)),
   "A evidência do consumidor precisa existir literalmente na habilidade de origem.");
 const amplificationScopes = {
-  "shizune--poison-mist-2": { scope: "non_affliction", component: "non_affliction_damage_vulnerability", duration: "1 turn", classes: ["physical","chakra","mental","melee"] },
-  "tsuchi-kin--unnerving-bells-3": { scope: "melee", component: "melee_non_affliction_damage_vulnerability", duration: "permanent", classes: ["melee"] },
-  "hatake-kakashi--summoning-ninja-dogs-2": { scope: "chakra", component: "chakra_damage_amplification", duration: "1 turn", classes: ["chakra"] },
-  "yuhi-kurenai--demonic-illusion-tree-binding-death-3": { scope: "mental", component: "mental_damage_amplification", duration: "2 turns", classes: ["mental"] }
+  "shizune--poison-mist-2": { scope: "non_affliction", component: "non_affliction_damage_vulnerability", duration: "1 turn", amount: 10, classes: ["physical","chakra","mental","melee"] },
+  "tsuchi-kin--unnerving-bells-3": { scope: "melee", component: "melee_non_affliction_damage_vulnerability", duration: "permanent", amount: 5, classes: ["melee"] },
+  "hatake-kakashi--summoning-ninja-dogs-2": { scope: "chakra", component: "chakra_damage_amplification", duration: "1 turn", amount: 5, classes: ["chakra"] },
+  "yuhi-kurenai--demonic-illusion-tree-binding-death-3": { scope: "mental", component: "mental_damage_amplification", duration: "2 turns", multiplier: 2, classes: ["mental"] }
 };
 for (const candidate of damageAmplificationCandidates) {
   const expected = amplificationScopes[candidate.provider_ability_id];
@@ -961,6 +961,12 @@ for (const candidate of damageAmplificationCandidates) {
     "O componente de amplificação precisa ser discriminado do restante do efeito composto.");
   assert.equal(candidate.provider_effect_duration, expected.duration,
     "A duração específica do bônus precisa ser registrada.");
+  if (expected.amount != null) assert.equal(candidate.provider_effect_amount, expected.amount,
+    "O valor fixo do bônus precisa ser registrado.");
+  if (expected.multiplier != null) assert.equal(candidate.provider_effect_multiplier, expected.multiplier,
+    "O multiplicador do bônus precisa ser registrado.");
+  assert.ok(candidate.provider_effect_trigger && candidate.provider_effect_recipient_options?.includes("enemy"),
+    "O gatilho e os destinatários possíveis precisam ser preservados.");
   assert.ok(candidate.consumer_ability_classes?.some((value) => expected.classes.includes(String(value).toLowerCase())),
     "A habilidade consumidora precisa compartilhar a classe de dano amplificada.");
 }
