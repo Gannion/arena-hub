@@ -91,7 +91,7 @@
   }
 
   function targetChoices(unit, skill) {
-    const effect = skill.interpretation.effects[0];
+    const effect = skill.interpretation.effects.find((entry) => /enemy|ally|team/.test(String(entry.target || "").toLowerCase())) || skill.interpretation.effects[0];
     const target = String(effect.target || "").toLowerCase();
     if (/all_enemies|all_other_enemies/.test(target)) return [];
     if (/enemy/.test(target)) return match.teams[1].members.filter((item) => item.alive);
@@ -100,7 +100,8 @@
   }
 
   function defaultTarget(unit, skill) {
-    const target = String(skill.interpretation.effects[0].target || "").toLowerCase();
+    const effect = skill.interpretation.effects.find((entry) => /enemy|ally|team/.test(String(entry.target || "").toLowerCase())) || skill.interpretation.effects[0];
+    const target = String(effect.target || "").toLowerCase();
     if (/enemy/.test(target)) return match.teams[1].members.find((item) => item.alive)?.id || "";
     if (/ally/.test(target)) return match.teams[0].members.filter((item) => item.alive).sort((a, b) => a.hp - b.hp)[0]?.id || unit.id;
     return unit.id;
