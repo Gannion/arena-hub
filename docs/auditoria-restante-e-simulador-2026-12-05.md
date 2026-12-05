@@ -7,17 +7,17 @@ A integridade estrutural da base canônica permanece:
 - 228 variantes catalogadas;
 - 1.031 habilidades e 1.031 interpretações individuais;
 - 1.731 efeitos e 5 condições estruturadas;
-- 1.393 relações candidatas no grafo atual;
+- 1.397 relações candidatas no grafo atual;
 - 13 provedores de limpeza/remoção;
 - 28 provedores de disrupção contra inimigos.
 
 **Importante:** as relações do grafo continuam sendo candidatos rastreáveis. A quantidade de registros não equivale à quantidade de sinergias confirmadas em partida.
 
-## Distribuição dos 1.393 candidatos
+## Distribuição dos 1.397 candidatos
 
 | Família | Quantidade | Situação |
 |---|---:|---|
-| Amplificação de dano | 734 | Exige revisão de par, alvo, classe, duração e condição |
+| Amplificação de dano | 738 | Exige revisão de par, alvo, classe, duração e condição |
 | Janela de proteção/cura pós-custo | 237 | Exige confirmar ordem, destinatário e compensação do custo |
 | Follow-up em janela defensiva | 89 | Exige confirmar janela e ordem de resolução |
 | Supressão global de cura — conflito | 56 | Conflito potencial; não pontuar como sinergia positiva |
@@ -45,7 +45,7 @@ O gerador do grafo agora mantém dois campos distintos:
 
 Também registra tipo, alvo, gatilho, duração, valor, recurso, escopo e limitações do efeito consumidor quando disponíveis. Isso corrige a lacuna em que parte dos candidatos de amplificação carregava somente a descrição geral da habilidade e não apontava para o efeito exato que justificava o cruzamento.
 
-A correção melhora a auditabilidade; não transforma os 734 pares de amplificação em relações manualmente confirmadas.
+A correção melhora a auditabilidade; não transforma os 738 pares de amplificação em relações manualmente confirmadas.
 
 ## Índices táticos complementares
 
