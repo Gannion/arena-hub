@@ -416,7 +416,9 @@
       if (!alternate) return [];
       const team = state.teams[side];
       const turns = duration(effect.duration);
-      actor.skillReplacements = actor.skillReplacements.filter((item) => item.fromAbilityId !== ability.id);
+      actor.skillReplacements = actor.skillReplacements.filter((item) =>
+        item.fromAbilityId !== ability.id && item.toAbilityId !== ability.id &&
+        item.fromAbilityId !== alternate.ability.id && item.toAbilityId !== alternate.ability.id);
       actor.skillReplacements.push({ fromAbilityId: ability.id, toAbilityId: alternate.ability.id,
         untilOwnTurn: team.ownTurn + turns });
       return [{ target: actor.name, effect: type, value: ability.name + " substituída por " + alternate.ability.name }];
