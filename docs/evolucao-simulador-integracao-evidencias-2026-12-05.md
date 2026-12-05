@@ -63,3 +63,12 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - Foi corrigida uma regressão detectada nos testes: condições de bônus por alvo atordoado continuam sendo avaliadas pelo stun do alvo; não são confundidas com estados ativos do próprio ninja. Também foi evitada a contagem duplicada do bônus quando a preparação e o golpe descrevem a mesma melhoria.
 - A validação completa do GitHub Actions passou no commit `cc8ccdf`: sintaxe, interpretações, cobertura, regras de sinergia, grafo candidato, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
 - A cobertura permanece experimental e limitada: **104/1.031 (aprox. 10,1%)**. Os demais efeitos condicionais não foram liberados por aproximação. Bônus por stack, progressão por turnos acumulados, transformações/substituições, alvos múltiplos e condições compostas continuam exigindo modelagem própria.
+
+
+## Continuação da auditoria — imunidade a counter e reflexão
+
+- O motor agora reconhece a imunidade explícita da própria habilidade a **counter** e/ou **reflection** quando a interpretação revisada identifica essas restrições.
+- Durante a resolução, counters e reflexões reativas modelados são ignorados somente para a habilidade que declara a imunidade. Outros efeitos reativos, como dano reativo, continuam sendo avaliados normalmente.
+- Foram adicionados testes positivos para uma habilidade que não pode ser counterada nem refletida, além dos testes anteriores que confirmam que counter e reflexão funcionam contra habilidades sem imunidade.
+- A cobertura validada subiu para **106/1.031 (aprox. 10,3%)**. Isso não significa que toda a família defensiva esteja coberta: ignorar invulnerabilidade, remoção de defesas, término de efeitos e supressões continuam sendo mecânicas separadas.
+- A validação completa passou no commit `30674a6`; o motor passou pelos casos de Naruto/Shadow Clones, Sasuke/Sharingan, stun condicional, counter, reflexão e imunidade a ambos.
