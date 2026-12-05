@@ -163,6 +163,14 @@ let batchProgress = 0;
 const asyncBatch = await engine.runBatchAsync({...teams,data,count:21,maxHealth:100,maxRounds:3,seed:456},
   (done) => { batchProgress = done; });
 assert.equal(asyncBatch.count,21,"O lote assíncrono precisa concluir a quantidade solicitada.");
+const randomBatch = engine.runBatch({...teams,data,count:30,maxHealth:100,maxRounds:3,seed:789,
+  randomOpponent:true,opponentPool:["b1","b2","b3","a1","a2","a3"]});
+assert.equal(randomBatch.count,30,"O modo de adversário aleatório precisa concluir todas as partidas.");
+const sampledA = engine.pickRandomTeam(["x","y","z","w"],123);
+assert.equal(sampledA.length,3,"O sorteio precisa selecionar três personagens.");
+assert.equal(new Set(sampledA).size,3,"O sorteio não pode repetir personagens.");
+assert.deepEqual(sampledA,engine.pickRandomTeam(["x","y","z","w"],123),
+  "O sorteio do motor precisa ser reproduzível para testes e comparação.");
 assert.equal(batchProgress,21,"O lote assíncrono precisa emitir progresso até a conclusão.");
 
 
@@ -208,7 +216,8 @@ assert.ok(ui.includes("renderSimulationComparison") &&
   ui.includes("Comparação das equipes contra os mesmos adversários"),
   "O simulador deve comparar lotes de equipes diferentes contra a mesma composição adversária.");
 assert.ok(html.includes("Manual · Você vs IA") && html.includes("Automático · IA vs IA") &&
-  ui.includes("runBatchAsync") && ui.includes("confirmTurn") && ui.includes("Executando…"),
+  html.includes("Aleatório · uma equipe nova por partida") && html.includes("Escolher equipe específica / meta") &&
+  ui.includes("runBatchAsync") && ui.includes("randomOpponentTeam") && ui.includes("confirmTurn") && ui.includes("Executando…"),
   "Os dois modos do simulador precisam estar ligados à interface.");
 
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
