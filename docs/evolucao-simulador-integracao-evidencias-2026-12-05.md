@@ -37,3 +37,18 @@ O histórico de evidências é salvo no armazenamento local do navegador. Não �
 3. Registrar testes de cada habilidade real promovida ao escopo.
 4. Executar os 28 cenários de validação em partidas reais e anexar referências.
 5. Revisar as 40 habilidades da Major Update 2.1.4 antes de incluí-las no simulador ou no ranking.
+
+
+## Atualização seguinte — adversário variável e condições de marca
+
+- O Simulador oferece adversário aleatório e composição manual. No modo aleatório, cada partida de um lote sorteia três personagens distintos do catálogo confirmado, excluindo os três integrantes da Equipe A. O modo manual continua disponível para confrontos direcionados contra times meta.
+- A comparação estatística entre lotes permanece restrita a adversários manuais idênticos. Lotes aleatórios representam amostras diferentes e não são apresentados como comparação controlada.
+- O motor passou a registrar marcas com origem e validade por rodada.
+- Bônus associados a uma marca só são aplicados ao alvo que recebeu a marca da habilidade indicada e à habilidade consumidora explicitamente identificada.
+- Foram estruturados desbloqueios e pré-requisitos de habilidades revisados. O exemplo Sasuke foi usado como regressão: Sharingan marca o inimigo, habilita Chidori durante a janela declarada e prepara o bônus contra o alvo marcado para Lion Combo/Chidori.
+- Condições de pré-requisito revisadas são convertidas em requisitos de estado; condições não reconhecidas continuam bloqueando a habilidade.
+- A família de marcas compostas, Venom Beetle, marcas com gatilho de ação e stacks genéricos ainda não está integralmente coberta. Não se deve extrapolar a regra simples de Sharingan para essas famílias.
+
+## Validação desta atualização
+
+A validação automatizada está sendo executada no GitHub Actions para o commit mais recente. A cobertura elegível deve ser reportada somente após a conclusão do teste do motor com o catálogo real. O modo aleatório e a escolha manual também têm testes regressivos de sorteio sem repetição e reprodutibilidade por seed.
