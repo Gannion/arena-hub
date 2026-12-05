@@ -349,6 +349,7 @@
       used.add(action.characterId);
       const result = resolveAction(state, side, action);
       results.push(result);
+      if (!result.ok) state.log.push({ type: "warning", round: state.round, side, text: (action.characterId || "Ninja") + ": " + result.reason });
     }
     const team = state.teams[side];
     team.chakraToDraw = alive(team).length;
