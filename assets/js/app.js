@@ -341,6 +341,7 @@ function toggleCollectionCharacter(id) {
   renderCollection();
   if (!$("#encyclopedia-panel").classList.contains("hidden")) renderCharacters();
   renderBuilder();
+  window.dispatchEvent(new CustomEvent("arenaHub:collection-updated"));
   if (!saved) window.alert("O navegador não permitiu salvar a coleção. Verifique as permissões de armazenamento.");
 }
 
