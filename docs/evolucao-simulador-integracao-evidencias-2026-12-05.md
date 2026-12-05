@@ -2,6 +2,7 @@
 
 ## Implementado nesta etapa
 
+- A cobertura medida subiu de 89 para **96 de 1.031 habilidades** (7 novas habilidades elegíveis). Isso ainda representa uma cobertura experimental limitada; 935 habilidades continuam fora do escopo integral.
 - O motor aceita counters reativos quando alvo, escopo, gatilho e duração estão explícitos e revisados.
 - O motor aplica dano reativo quando o tipo, valor, alvo, gatilho e duração estão estruturados.
 - O motor simula reflexão de habilidade ofensiva de alvo único quando a regra está explicitamente normalizada.
@@ -10,6 +11,7 @@
 - Habilidades com condição ambígua ou efeito composto parcialmente modelado continuam bloqueadas.
 - As equipes sugeridas agora têm ação direta para carregar a composição na Equipe A do Simulador; o usuário escolhe os adversários e inicia a partida.
 - Resultados de partidas manuais e lotes automáticos são registrados localmente no navegador como simulações.
+- Lotes de equipes diferentes podem ser comparados lado a lado quando enfrentam a mesma equipe adversária, incluindo vitórias simuladas, dano, dano recebido, chakra gasto e sobreviventes.
 - A ficha expandida da equipe separa candidata, simulada e partida real documentada. O registro real exige data, descrição e referência fornecida pelo jogador.
 
 ## Regras de evidência
