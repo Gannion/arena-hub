@@ -456,10 +456,15 @@
     if (type === "damage_reduction") {
       const selected = targets.length ? targets : [actor];
       selected.forEach((target) => {
-        target.damageReduction = Math.max(target.damageReduction, amount);
-        target.damageReductionUntil = Math.max(target.damageReductionUntil, state.round + durationRemaining(effect, state.round) - 1);
+        const suppressed = (target.suppressedMechanics || []).some((item) =>
+          item.mechanic === "damage_reduction" && item.until >= state.round);
+        if (!suppressed) {
+          target.damageReduction = Math.max(target.damageReduction, amount);
+          target.damageReductionUntil = Math.max(target.damageReductionUntil, state.round + durationRemaining(effect, state.round) - 1);
+        }
       });
-      return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
+      return selected.map((target) => ({ target: target.name, effect: type,
+        value: (target.suppressedMechanics || []).some((item) => item.mechanic === "damage_reduction" && item.until >= state.round) ? "suprimida" : amount }));
     }
     if (type === "destructible_defense_gain") {
       const selected = targets.length ? targets : [actor];
