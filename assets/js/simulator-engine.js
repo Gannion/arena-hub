@@ -533,8 +533,11 @@
           text: actor.name + " recebeu " + dealt + " de dano reativo de " + item.abilityName + " após o counter." });
       });
       if (effect.terminateOnCounter) {
-        const source = state.teams[effect.sourceSide].members.find((unit) => unit.id === effect.sourceId);
-        if (source) source.reactiveEffects = source.reactiveEffects.filter((item) => item.abilityId !== effect.abilityId);
+        state.teams.flatMap((team) => team.members).forEach((unit) => {
+          unit.reactiveEffects = unit.reactiveEffects.filter((item) =>
+            !(item.abilityId === effect.abilityId && item.sourceId === effect.sourceId &&
+              item.sourceSide === effect.sourceSide));
+        });
       }
       state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
         text: actor.name + " teve " + ability.name + " counterada por " + effect.abilityName + "." });
