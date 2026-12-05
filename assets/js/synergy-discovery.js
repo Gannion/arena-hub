@@ -293,6 +293,56 @@
     return selected.slice(0, 3);
   }
 
+  const TEAM_EVIDENCE_KEY = "arenaHub:team-evidence:v1";
+  function teamEvidenceFor(ids) {
+    try {
+      const key = ids.slice().sort().join("|");
+      return JSON.parse(localStorage.getItem(TEAM_EVIDENCE_KEY) || "[]")
+        .filter((item) => (item.teamIds || []).slice().sort().join("|") === key);
+    } catch (_) { return []; }
+  }
+  function evidenceStatusMarkup(ids) {
+    const records = teamEvidenceFor(ids);
+    const simulated = records.filter((item) => item.kind === "simulation" || item.kind === "simulation_batch");
+    const real = records.filter((item) => item.kind === "real_match" && item.evidenceReference);
+    return '<section class="analysis-evidence" data-evidence-status><strong>Estado das evidências desta composição</strong>' +
+      '<p class="meta">Candidata · recomendação gerada por relações textuais e semânticas; ainda não prova eficácia.</p>' +
+      (simulated.length ? '<p class="meta">Simulada · ' + simulated.length + ' registro(s) de simulação local. Resultados não equivalem a partidas reais.</p>' :
+        '<p class="meta">Simulada · ainda sem registro de execução para este trio.</p>') +
+      (real.length ? '<p class="meta">Partida real documentada · ' + real.length + ' registro(s) informado(s) pelo jogador. Referências fornecidas não são verificadas automaticamente.</p>' :
+        '<p class="meta">Comprovada em partida real · sem evidência registrada até o momento.</p>') +
+      '</section>';
+  }
+  function recordRealMatch(detail, ids) {
+    const form = detail.querySelector("[data-real-evidence-form]");
+    if (!form) return;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const values = new FormData(form);
+      const record = {
+        kind: "real_match", teamIds: ids.slice().sort(), date: String(values.get("date") || ""),
+        outcome: String(values.get("outcome") || ""), opponent: String(values.get("opponent") || "").trim(),
+        notes: String(values.get("notes") || "").trim(),
+        evidenceReference: String(values.get("evidenceReference") || "").trim(),
+        recordedAt: new Date().toISOString(), source: "player_report"
+      };
+      if (!record.date || !record.notes || !record.evidenceReference) return;
+      try {
+        const records = JSON.parse(localStorage.getItem(TEAM_EVIDENCE_KEY) || "[]");
+        records.unshift(record);
+        localStorage.setItem(TEAM_EVIDENCE_KEY, JSON.stringify(records.slice(0, 200)));
+        const status = detail.querySelector("[data-evidence-status]");
+        if (status) status.outerHTML = evidenceStatusMarkup(ids);
+        form.reset();
+        const notice = detail.querySelector("[data-evidence-notice]");
+        if (notice) notice.textContent = "Registro salvo neste navegador. A referência foi registrada, mas não verificada automaticamente.";
+      } catch (error) {
+        const notice = detail.querySelector("[data-evidence-notice]");
+        if (notice) notice.textContent = "Não foi possível salvar o registro local.";
+      }
+    });
+  }
+
   function renderTeams(teams, pairMap, profiles, anchorId, fullPool) {
     const target = $("#recommendations");
     latestTeams = teams;
@@ -375,9 +425,19 @@
           (team.fallback ? 'Esta composição foi montada por cobertura dos kits; não foi encontrada evidência suficiente para classificá-la como sinergia confirmada.' :
             'A estratégia foi selecionada pelas relações registradas entre os integrantes e pela cobertura de funções identificadas nos kits.') +
           '</p></section><h5>Relações encontradas entre os integrantes</h5>' + relationMarkup +
-          utilityMarkup + analysisMarkup + analysisError +
+          evidenceStatusMarkup(team.ids) +
+          '<details class="analysis-evidence"><summary>Registrar evidência de partida real</summary>' +
+          '<form data-real-evidence-form class="real-evidence-form">' +
+          '<label>Data da partida<input class="field" type="date" name="date" required value="' + new Date().toISOString().slice(0,10) + '"></label>' +
+          '<label>Resultado<select class="field" name="outcome"><option value="win">Vitória</option><option value="loss">Derrota</option><option value="draw">Empate</option></select></label>' +
+          '<label>Equipe adversária (opcional)<input class="field" name="opponent" maxlength="120" placeholder="Nomes dos três ninjas"></label>' +
+          '<label>O que aconteceu?<textarea class="field" name="notes" required minlength="8" placeholder="Descreva a interação observada e o resultado."></textarea></label>' +
+          '<label>Referência da evidência<input class="field" name="evidenceReference" required placeholder="URL, nome do print ou identificador"></label>' +
+          '<button class="action-button" type="submit">Salvar registro real</button><p class="meta" data-evidence-notice>O registro fica neste navegador e é informado pelo jogador; não há verificação automática.</p>' +
+          '</form></details>' + utilityMarkup + analysisMarkup + analysisError +
           '<div class="synergy-team-actions"><button class="action-button primary-action" type="button" data-use-team>Usar no Montador</button>' +
           '<button class="action-button" type="button" data-test-team>Testar no simulador</button></div>';
+        recordRealMatch(detail, team.ids);
         detail.querySelector("[data-close-team]")?.addEventListener("click", () => {
           expandedTeam = null;
           detail.hidden = true;
