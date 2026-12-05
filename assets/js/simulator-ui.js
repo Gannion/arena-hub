@@ -247,4 +247,5 @@
 
   window.addEventListener("arenaHub:data-ready", initialize);
   window.addEventListener("arenaHub:collection-updated", () => { if (initialized) populateTeams(); });
+  if (window.ArenaHubDataReady) initialize();
 })();
