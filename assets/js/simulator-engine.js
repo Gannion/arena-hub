@@ -72,7 +72,15 @@
         !cost.every((item) => item === RANDOM || CHAKRA.includes(item))) {
       return { supported: false, reason: "Custo ou cooldown ausente/não reconhecido." };
     }
-    const effects = interpretation?.effects || [];
+    const effects = (interpretation?.effects || []).map((effect) => {
+      if (effect.type === "invisible_ally_offensive_skill_reflection" &&
+          /aliado por 1 turno/.test(norm(interpretation?.review_notes)) &&
+          /primeira habilidade ofensiva usada nele/.test(norm(interpretation?.review_notes))) {
+        return { ...effect, type: "skill_reflection", target: "ally", scope: ["offensive"],
+          duration: "1 turno", trigger: "primeira habilidade ofensiva usada no aliado" };
+      }
+      return effect;
+    });
     if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
     const targetFamilies = new Set(effects.map((effect) => {
       const target = targetKind(effect);
@@ -412,7 +420,7 @@
     unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
     team.skillsUsed += 1;
     const outcomes = reactive.countered ? [] :
-      record.interpretation.effects.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
+      record.support.effects.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
     const summary = { ok: true, countered: reactive.countered, actor: unit.name, ability: record.ability.name, outcomes };
     state.log.push({ type: "action", round: state.round, side, ...summary });
     checkWinner(state);
@@ -453,7 +461,7 @@
   }
 
   function actionValue(item) {
-    return item.interpretation.effects.reduce((sum, effect) => {
+    return item.support.effects.reduce((sum, effect) => {
       const type = norm(effect.type), amount = number(effect.amount) || 0;
       if (["damage", "piercing_damage", "affliction_damage"].includes(type)) return sum + amount;
       if (type === "healing") return sum + amount * 0.65;
@@ -481,9 +489,9 @@
       if (!choice) continue;
       const firstEnemy = alive(enemy).sort((a, b) => a.hp - b.hp)[0];
       const firstAlly = alive(team).filter((a) => a.hp < a.maxHp).sort((a, b) => a.hp - b.hp)[0] || unit;
-      const effect = choice.interpretation.effects.find((entry) => /enemy/.test(targetKind(entry))) ||
-        choice.interpretation.effects.find((entry) => /ally/.test(targetKind(entry))) ||
-        choice.interpretation.effects[0];
+      const effect = choice.support.effects.find((entry) => /enemy/.test(targetKind(entry))) ||
+        choice.support.effects.find((entry) => /ally/.test(targetKind(entry))) ||
+        choice.support.effects[0];
       const target = /enemy/.test(targetKind(effect)) ? firstEnemy : /ally/.test(targetKind(effect)) ? firstAlly : unit;
       actions.push({ characterId: unit.id, abilityId: choice.ability.id, targetId: target?.id });
     }
