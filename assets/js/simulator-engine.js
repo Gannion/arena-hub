@@ -523,6 +523,15 @@
         return { countered: true, reflected: true };
       }
       effect.consumed = true;
+      const pairedDamage = actor.reactiveEffects.filter((item) => item.type === "reactive_damage" &&
+        item.sourceId === effect.sourceId && item.sourceSide === effect.sourceSide &&
+        item.abilityId === effect.abilityId && !item.consumed && item.until >= state.round);
+      pairedDamage.forEach((item) => {
+        const dealt = applyDamage(state, state.teams[item.sourceSide], actor, item.amount, item.damageType, item.abilityName);
+        item.consumed = true;
+        state.log.push({ type: "reactive", round: state.round, side: item.sourceSide,
+          text: actor.name + " recebeu " + dealt + " de dano reativo de " + item.abilityName + " após o counter." });
+      });
       if (effect.terminateOnCounter) {
         const source = state.teams[effect.sourceSide].members.find((unit) => unit.id === effect.sourceId);
         if (source) source.reactiveEffects = source.reactiveEffects.filter((item) => item.abilityId !== effect.abilityId);
