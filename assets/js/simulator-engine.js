@@ -78,7 +78,9 @@
     if (type === "effect_application") return (effect.affected_ability === "Venom Stack" &&
       ["enemy", "all_other_enemies"].includes(target)) ||
       (effect.affected_ability === "Needle Marks" && target === "all_enemies" &&
-        number(effect.amount) !== null && duration(effect.duration) !== null);
+        number(effect.amount) !== null && duration(effect.duration) !== null) ||
+      (effect.affected_ability === "Venom Stack" && target === "attacking_enemy" &&
+        /counterad|countered|counterada/i.test(String(effect.trigger || "")));
     if (type === "stack_gain") return target === "self" && effect.resource === "Bone Spikes" &&
       number(effect.amount) !== null && effect.amount > 0;
     if (type === "stack_application") return target === "all_enemies" && effect.affected_ability === "Web Stack" &&
@@ -601,6 +603,17 @@
       else actor.stacks.push({ name: stackName, count: amount, sourceSide: side, sourceAbilityId: ability.id });
       return [{ target: actor.name, effect: type, value: "+" + amount + " " + stackName }];
     }
+    if (type === "effect_application" && effect.affected_ability === "Venom Stack" && target === "attacking_enemy") {
+      const selected = targets.length ? targets : alive(enemy);
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
+        type: "reactive_stack_application", mode: "marked_actor", sourceId: actor.id,
+        sourceSide: side, abilityId: ability.id, abilityName: ability.name,
+        affectedAbility: "Venom Stack", amount: 1, trigger: effect.trigger,
+        scope: [], until, consumed: false
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "Venom Stack reativo armado" }));
+    }
     if (type === "effect_application" && effect.affected_ability === "Needle Marks") {
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
@@ -828,7 +841,8 @@
         scope: (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_")),
         trigger: String(effect.trigger || "").toLowerCase(), amount: number(effect.amount) || 0,
         damageType: effect.damage_type === "piercing" ? "piercing_damage" : effect.damage_type === "affliction" ? "affliction_damage" : "damage",
-        until: state.round + durationRemaining(effect, state.round) - 1, consumed: false
+        until: state.round + durationRemaining(effect, state.round) - 1, consumed: false,
+        terminateOnCounter: type === "reactive_counter" && /primeira|first/i.test(String(effect.trigger || ""))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
@@ -940,6 +954,18 @@
         return { countered: true, reflected: true };
       }
       effect.consumed = true;
+      const pairedStacks = actor.reactiveEffects.filter((item) => item.type === "reactive_stack_application" &&
+        item.sourceId === effect.sourceId && item.sourceSide === effect.sourceSide &&
+        item.abilityId === effect.abilityId && !item.consumed && item.until >= state.round);
+      pairedStacks.forEach((item) => {
+        const stackName = String(item.affectedAbility || "Venom Stack");
+        const existing = actor.stacks.find((entry) => norm(entry.name) === norm(stackName) && entry.sourceSide === item.sourceSide);
+        if (existing) existing.count += item.amount;
+        else actor.stacks.push({ name: stackName, count: item.amount, sourceSide: item.sourceSide, sourceAbilityId: item.abilityId });
+        item.consumed = true;
+        state.log.push({ type: "reactive", round: state.round, side: item.sourceSide,
+          text: actor.name + " recebeu " + item.amount + " " + stackName + " após ser counterado por " + item.abilityName + "." });
+      });
       const pairedDamage = actor.reactiveEffects.filter((item) => item.type === "reactive_damage" &&
         item.sourceId === effect.sourceId && item.sourceSide === effect.sourceSide &&
         item.abilityId === effect.abilityId && !item.consumed && item.until >= state.round);
