@@ -126,12 +126,12 @@ assert.equal(engine.abilitySupport(oneShotCounter,oneShotInterpretation).support
   "Counter reativo com encerramento após sucesso deve ser elegível.");
 const oneShotState=engine.createMatch({...teams,data:oneShotData,maxHealth:100,maxRounds:6,seed:781});
 engine.commitTurn(oneShotState,0,[{characterId:"a1",abilityId:oneShotCounter.id,targetId:"b1"}]);
-assert.equal(oneShotState.teams[0].members[0].reactiveEffects.length,1,
-  "Crystal Clone deve manter um counter armado antes do gatilho.");
+assert.equal(oneShotState.teams[1].members[0].reactiveEffects.length,1,
+  "Crystal Clone deve manter um counter armado no atacante marcado antes do gatilho.");
 engine.commitTurn(oneShotState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
 assert.equal(oneShotState.teams[0].members[0].hp,100,
   "O primeiro ataque deve ser counterado.");
-assert.equal(oneShotState.teams[0].members[0].reactiveEffects.length,0,
+assert.equal(oneShotState.teams[1].members[0].reactiveEffects.length,0,
   "O efeito reativo deve terminar depois do counter bem-sucedido.");
 engine.commitTurn(oneShotState,0,[]);
 engine.commitTurn(oneShotState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
