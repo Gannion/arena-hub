@@ -296,6 +296,47 @@ assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ab
 assert.equal(engine.availableSkills(gurenState,0,gurenUnit).some((item)=>item.ability.id===crystalBarrage.id),false,
   "Crystal Barrage deve ficar indisponível após a troca de volta.");
 
+const venomAbility=officialSasoriAbilities.find((item)=>item.id==="hiruko-sasori-s--poisonous-tail-stab-1");
+const venomRecord=officialSasoriRecords.find((item)=>item.ability_id===venomAbility.id);
+const hirukoId=venomAbility.character_variant_id;
+assert.equal(engine.abilitySupport(venomAbility,venomRecord).supported,true,
+  "Poisonous Tail Stab deve ser elegível com stacks, bônus por stack e custo temporário.");
+const venomData={characters:[...characters,{id:hirukoId,base_name:"Hiruko Sasori",variant_name:"Hiruko Sasori (S)",status:"confirmed"}],
+  abilities:[venomAbility],interpretations:new Map([[venomAbility.id,venomRecord]])};
+const venomState=engine.createMatch({teamA:[hirukoId,"a2","a3"],teamB:["b1","b2","b3"],data:venomData,maxHealth:100,maxRounds:8,seed:787});
+venomState.teams[0].chakra.Tai=1;
+engine.commitTurn(venomState,0,[{characterId:hirukoId,abilityId:venomAbility.id,targetId:"b1"}]);
+assert.equal(venomState.teams[1].members[0].hp,85,
+  "O primeiro uso causa somente 15 de dano affliction, sem bônus por stack inexistente.");
+assert.equal(venomState.teams[1].members[0].stacks.reduce((sum,item)=>sum+item.count,0),1,
+  "O primeiro uso aplica um Venom Stack ao alvo principal.");
+assert.equal(venomState.teams[1].members[1].stacks.length,0,
+  "O primeiro uso não espalha Venom Stack quando o alvo não tinha stacks antes.");
+engine.commitTurn(venomState,1,[]);
+venomState.teams[0].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+const venomUnit=venomState.teams[0].members[0];
+assert.equal(engine.availableSkills(venomState,0,venomUnit).some((item)=>item.ability.id===venomAbility.id),false,
+  "O custo temporário deve exigir um chakra aleatório adicional no turno seguinte.");
+venomState.teams[0].chakra.Gen=1;
+assert.equal(engine.availableSkills(venomState,0,venomUnit).some((item)=>item.ability.id===venomAbility.id),true,
+  "A habilidade volta a ficar disponível quando há chakra para o custo adicional.");
+engine.commitTurn(venomState,0,[{characterId:hirukoId,abilityId:venomAbility.id,targetId:"b1"}]);
+assert.equal(venomState.teams[1].members[0].hp,65,
+  "Com um stack prévio, o segundo uso causa 15 base + 5 de dano affliction adicional.");
+assert.equal(venomState.teams[1].members[0].stacks.reduce((sum,item)=>sum+item.count,0),2,
+  "O segundo uso acumula um segundo Venom Stack no alvo principal.");
+assert.equal(venomState.teams[1].members[1].stacks.reduce((sum,item)=>sum+item.count,0),1,
+  "Com stack prévio, um Venom Stack é aplicado aos outros inimigos.");
+engine.commitTurn(venomState,1,[]);
+venomState.teams[0].chakra={Tai:1,Blood:0,Nin:0,Gen:1};
+assert.equal(engine.availableSkills(venomState,0,venomUnit).some((item)=>item.ability.id===venomAbility.id),true,
+  "O custo adicional continua ativo após um novo uso da habilidade.");
+engine.commitTurn(venomState,0,[{characterId:hirukoId,abilityId:venomAbility.id,targetId:"b1"}]);
+assert.equal(venomState.teams[1].members[0].hp,40,
+  "Com dois stacks prévios, o terceiro uso causa 15 base + 10 de bônus affliction.");
+assert.equal(venomState.teams[1].members[1].stacks.reduce((sum,item)=>sum+item.count,0),2,
+  "O terceiro uso acumula Venom Stack novamente nos outros inimigos.");
+
 const trapState=engine.createMatch({...teams,data:reactiveData,maxHealth:100,maxRounds:5,seed:78});
 engine.commitTurn(trapState,0,[{characterId:"a1",abilityId:"a1-trap",targetId:"b1"}]);
 engine.commitTurn(trapState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:"a1"}]);
