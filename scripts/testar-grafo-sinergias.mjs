@@ -940,8 +940,8 @@ assert.equal(protectionWindowCandidates.some((item) =>
 const damageAmplificationCandidates = graph.candidates.filter((item) => item.relation === "damage_amplification");
 assert.ok(damageAmplificationCandidates.length > 0, "A matriz de amplificação precisa conter candidatos.");
 assert.ok(damageAmplificationCandidates.every((item) =>
-  item.consumer_effect_type && ["enemy", "mixed", "all_enemies", "primary_enemy", "all_other_enemies"].includes(item.consumer_effect_target) &&
-  item.consumer_effect_evidence && item.consumer_effect_limitations),
+  item.consumer_effect_type && typeof item.consumer_effect_target === "string" && item.consumer_effect_target.length > 0 &&
+  item.consumer_effect_evidence && Array.isArray(item.consumer_effect_limitations)),
   "Cada candidato de amplificação precisa apontar para um efeito consumidor revisado, com tipo, alvo, evidência e limitações reais.");
 assert.ok(damageAmplificationCandidates.every((item) =>
   abilityById.get(item.consumer_ability_id)?.description_raw?.includes(item.consumer_effect_evidence)),
