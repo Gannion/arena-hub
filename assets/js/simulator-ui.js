@@ -45,7 +45,7 @@
       [1, 2, 3].forEach((slot) => { $("#sim-a-" + slot).value = ids[slot - 1]; });
       $("#sim-mode").value = "manual";
       updateMode();
-      $("#sim-setup-hint").textContent = "Equipe sugerida carregada na Equipe A. Escolha os três adversários e inicie a simulação.";
+      $("#sim-setup-hint").textContent = "Equipe sugerida carregada na Equipe A. Você pode sortear adversários ou escolher uma composição específica/meta.";
       $("#sim-summary").innerHTML = "";
       $("#sim-match").classList.add("hidden");
       document.querySelector('[data-tab="simulator"]')?.click();
@@ -247,6 +247,7 @@
       lastRecordedMatch = match;
       saveTeamEvidence({
         kind: "simulation", teamIds: match.teams[0].members.map((unit) => unit.id).sort(),
+        opponentMode: $("#sim-opponent-mode").value,
         opponentIds: match.teams[1].members.map((unit) => unit.id).sort(),
         outcome: match.winner == null ? "draw" : match.winner === 0 ? "win" : "loss",
         rounds: Math.min(match.round, match.maxRounds), simulatedAt: new Date().toISOString(),
