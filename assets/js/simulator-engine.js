@@ -33,7 +33,7 @@
   const normalizeStunScopes = (scope) => {
     const values = Array.isArray(scope) ? scope : scope ? [scope] : [];
     return values.flatMap((value) => {
-      const text = String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[ -]+/g, "_");
+      const text = String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[ -]+/g, "_");
       if (/nao_mentais?/.test(text)) return ["non_mental"];
       if (/physical.*chakra|chakra.*physical/.test(text)) return ["physical", "chakra"];
       if (/physical.*mental|mental.*physical/.test(text)) return ["physical", "mental"];
