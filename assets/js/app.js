@@ -772,7 +772,7 @@ function renderSynergyDiscoveryResults(results, anchorId) {
       (item.notes ? '<p class="meta">' + escapeHtml(item.notes) + '</p>' : '') +
       '<button class="action-button add-synergy-pair" type="button" data-provider="' + escapeHtml(item.providerId) +
       '" data-consumer="' + escapeHtml(item.consumerId) + '">Usar esta dupla</button></article>';
-  }).join("") + '</div>' + (results.length > 80 ? '<p class="meta">Exibindo as primeiras 80 relações encontradas. Refine a busca escolhendo um ninja principal.</p>' : '');
+  }).join("") + '</div>' + (results.length > 80 ? '<p class="meta">Mostrando as primeiras 80 relações encontradas. Refine a busca escolhendo um ninja principal.</p>' : '');
   target.querySelectorAll("[data-provider][data-consumer]").forEach((button) => {
     button.addEventListener("click", () => {
       const ids = [button.dataset.provider, button.dataset.consumer];
@@ -866,7 +866,7 @@ function startSynergyDiscovery() {
             providerEvidence: item.provider_evidence,
             consumerEvidence: item.consumer_evidence,
             caveats: item.caveats || [],
-            notes: "Relação candidata; ainda depende de conferir alvo, classe, duração, custos e sequência."
+            notes: "Possível combinação ainda não confirmada. É preciso conferir alvo, tipo de habilidade, duração, custos e ordem de uso."
           });
         }
       } else {
@@ -952,7 +952,7 @@ function renderSuggestions() {
     const pairRisks = teamPairRiskSummary(suggestion.profiles);
     const interactionSummary = [
       suggestion.score.reviewedSynergies ? suggestion.score.reviewedSynergies + " interação(ões) identificada(s)" : "",
-      suggestion.score.candidateSynergies ? suggestion.score.candidateSynergies + " possível(is) possível(is) interação(ões)" : "",
+      suggestion.score.candidateSynergies ? suggestion.score.candidateSynergies + " possível(is) combinação(ões)" : "",
       suggestion.score.kitSequences ? suggestion.score.kitSequences + " combinação(ões) entre habilidades do mesmo personagem" : ""
     ].filter(Boolean).join(" · ") || (suggestion.score.analysisLimited
         ? "sinergias detalhadas não avaliadas nesta etapa" : "nenhuma interação entre personagens identificada");
@@ -1117,7 +1117,7 @@ function isStunEffect(effect) {
 }
 
 function isDefenseDisruptionEffect(effect) {
-  return effectTypeIncludes(effect, ["defense_lock", "defense_suppression", "destroy_defense", "defense_destruction", "disable_defense", "bypass_invulnerability", "damage_reduction_removal", "defensive_effect_bypass", "defense_lockout"]) ||
+  return effectTypeIncludes(effect, ["defense_lock", "defense_suppression", "destroy_defense", "defense_destruction", "disable_defense", "bypass_invulnerability", "damage_reduction_removal", "defensive_effect_bypass", "defense_impedimento de uso"]) ||
     /(?:não poderá|não pode|incapaz de).{0,60}(?:reduzir dano|se tornar invulnerável)|(?:ignora|ignorar|remove|destrói).{0,50}(?:invulnerabilidade|defesa destrutível|redução de dano)/i.test(effect?.evidence || "");
 }
 
@@ -1390,14 +1390,14 @@ const graphRelationLabels = {
   defense_window_followup: "Janela de disrupção defensiva",
   cleanse_support: "Limpeza de efeitos",
   immunity_support: "Suporte de imunidade",
-  counter_reflection_payoff: "Payoff de counter/reflexão",
+  counter_reflection_payoff: "Aproveita contra-ataque ou reflexão",
   cooldown_support: "Suporte de cooldown",
   enemy_cooldown_setup: "Preparação por cooldown inimigo",
   enemy_skill_interference: "Interferência em habilidade inimiga",
   enemy_skill_delay_timing_interaction: "Atraso de habilidade inimiga e janela reativa",
   enemy_ability_replacement_timing_interaction: "Substituição de habilidade inimiga e janela reativa",
-  enemy_followup_lockout_conflict: "Conflito de invulnerabilidade no follow-up",
-  enemy_ability_removal_followup: "Follow-up após remoção de efeitos aliados",
+  enemy_followup_impedimento de uso_conflict: "Conflito de invulnerabilidade no ação seguinte",
+  enemy_ability_removal_followup: "Ação seguinte após remover efeitos de um aliado",
   global_healing_suppression_conflict: "Conflito com supressão global de cura",
   global_destructible_defense_suppression_conflict: "Conflito com supressão global de defesa destrutível",
   setup_payoff_stun: "Preparação por stun",
@@ -1420,7 +1420,7 @@ const GRAPH_CONFLICT_RELATIONS = new Set([
   "enemy_named_skill_termination_interference",
   "enemy_skill_delay_timing_interaction",
   "enemy_ability_replacement_timing_interaction",
-  "enemy_followup_lockout_conflict",
+  "enemy_followup_impedimento de uso_conflict",
   "global_healing_suppression_conflict",
   "global_destructible_defense_suppression_conflict"
 ]);
@@ -1432,7 +1432,7 @@ function graphConflictCandidatesForPair(profiles) {
 function graphCandidateEvidenceMarkup(items) {
   if (!items.length) return '<p class="meta">Não encontramos outra combinação registrada para esta dupla. Isso não significa que os personagens sejam incompatíveis.</p>';
   const visible = items.slice(0, 8);
-  return '<details class="graph-candidate-details"><summary>Ver evidências do grafo (' + items.length + ')</summary><ul>' +
+  return '<details class="graph-candidate-details"><summary>Ver detalhes das possíveis combinações (' + items.length + ')</summary><ul>' +
     visible.map((item) => {
       const consumer = abilitiesById.get(item.consumer_ability_id);
       const provider = abilitiesById.get(item.provider_ability_id);
@@ -1457,7 +1457,7 @@ function graphCandidateEvidenceMarkup(items) {
         (item.caveats?.length ? '<p class="meta">Ressalvas: ' + escapeHtml(item.caveats.join("; ")) + '</p>' : '') +
         '</li>';
     }).join("") + '</ul>' +
-    (items.length > visible.length ? '<p class="meta">Exibindo ' + visible.length + ' de ' + items.length + ' possíveis combinações desta dupla.</p>' : '') +
+    (items.length > visible.length ? '<p class="meta">Mostrando ' + visible.length + ' de ' + items.length + ' possíveis combinações desta dupla.</p>' : '') +
     '</details>';
 }
 
@@ -1487,9 +1487,9 @@ function pairAnalysisMarkup(profiles) {
       });
     }
   }
-  return '<section class="analysis-evidence"><strong>Como cada dupla pode funcionar</strong><p class="meta">Cada dupla é avaliada separadamente antes da leitura do trio. Menções nominais são pistas para conferir, não prova automática de sinergia. A ausência de uma relação detectada não prova incompatibilidade.</p>' +
+  return '<section class="analysis-evidence"><strong>Como cada dupla pode funcionar</strong><p class="meta">Cada dupla é avaliada separadamente antes da leitura do trio. Quando uma habilidade cita outra pelo nome, isso é uma pista para investigar, não uma confirmação de combo. Não encontrar uma combinação registrada não significa que os personagens sejam incompatíveis.</p>' +
     pairs.map((pair) => '<div class="pair-analysis"><b>' + escapeHtml(pair.names.join(" + ")) + '</b><p class="meta">Regras conferidas: ' + pair.reviewedRuleCount + ' · Habilidades que podem interagir: ' +
-      pair.reviewedCount + ' · Possíveis combinações: ' + pair.candidates.length + ' · Funções cobertas: ' +
+      pair.reviewedCount + ' · Possíveis combinações: ' + pair.candidates.length + ' · Papéis que a equipe consegue desempenhar: ' +
       (pair.roles.length ? pair.roles.map((role) => escapeHtml(role.label) + ' (' + role.count + '/2)').join(", ") : "nenhuma identificada") + '</p>' +
       (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
       '<p class="meta">Comparação adicional das habilidades ' + escapeHtml(synergyGraphSummary?.balance_version || balanceUpdate?.version || "sem versão") + ': ' + pair.graphCandidates.length + ' possível(is) combinação(ões) ainda não confirmada(s).</p>' +
@@ -1503,7 +1503,7 @@ function pairAnalysisMarkup(profiles) {
         pair.resourceConflicts.map((conflict) => '<li>' + escapeHtml(conflict.sourceCharacter) + ' — ' +
           escapeHtml(conflict.sourceAbility.name) + ' pode aumentar custos do aliado ' +
           escapeHtml(conflict.targetCharacter) + '; esse aliado tem ' + conflict.targetCostSkills.length +
-          ' habilidade(s) com custo de chakra no kit; conferir quais estão no escopo afetado. <span class="meta">Base da análise: ' + escapeHtml(conflict.effect.evidence) +
+          ' habilidade(s) com custo de chakra no kit; verificar quais habilidades são afetadas. <span class="meta">Base da análise: ' + escapeHtml(conflict.effect.evidence) +
           (conflict.effect.duration ? ' · Tempo de duração: ' + escapeHtml(conflict.effect.duration) : '') +
           (conflict.effect.trigger ? ' · Condição para ativar: ' + escapeHtml(conflict.effect.trigger) : '') +
           (conflict.effect.limitations?.length ? ' · Limitações: ' + escapeHtml(conflict.effect.limitations.join("; ")) : '') +
@@ -1527,19 +1527,19 @@ function trioSynthesisMarkup(profiles) {
       explicitInterferences.push(...explicitCrossCharacterReferences(pair).filter((item) => item.isTermination));
     }
   }
-  return '<section class="analysis-evidence"><strong>Visão geral da equipe</strong><p class="meta">Combinações identificadas: ' +
-    reviewed.length + ' · Habilidades parceiras compatíveis: ' + reviewedProviders +
+  return '<section class="analysis-evidence"><strong>Visão geral da equipe</strong><p class="meta">Combinações conferidas: ' +
+    reviewed.length + ' · Habilidades que podem interagir: ' + reviewedProviders +
     ' · Possíveis combinações: ' + candidates.length + ' · Papéis identificados: ' +
     coverage.filter((role) => role.count > 0).length + '/' + coverage.length + '</p>' +
     (missingRoles.length ? '<p class="meta"><b>Lacunas de função:</b> ' +
       missingRoles.map((role) => escapeHtml(role.label)).join(", ") + '</p>' :
       '<p class="meta">Há indícios textuais de todas as funções consideradas; isso não garante eficácia em partida.</p>') +
     (pairConflicts.length ? '<p class="meta"><b>Pressões de custo identificadas:</b> ' + pairConflicts.length +
-      ' relação(ões) em que uma habilidade pode aumentar custos de aliados. Conferir escopo, classe e duração.</p>' : '') +
+      ' relação(ões) em que uma habilidade pode aumentar custos de aliados. Verificar quais habilidades são afetadas, o tipo de habilidade e por quanto tempo.</p>' : '') +
     (explicitInterferences.length ? '<p class="meta"><b>Possíveis interferências explícitas:</b> ' + explicitInterferences.length +
       ' menção(ões) de encerramento/remoção de habilidade de outro kit; revisar o contexto antes de concluir conflito.</p>' : '') +
     (graphConflicts.length ? '<p class="meta"><b>Possíveis conflitos entre efeitos:</b> ' + graphConflicts.length +
-      ' par(es) com supressão global, lockout ou interferência; conferir as evidências e ressalvas na análise de cada dupla.</p>' : '') +
+      ' par(es) com bloqueio geral, impedimento de uso ou interferência entre habilidades; conferir as evidências e ressalvas na análise de cada dupla.</p>' : '') +
     '<p class="analysis-disclaimer">Esta análise reúne interações possíveis e pontos que merecem atenção. Não é uma nota de força, uma simulação ou uma previsão de vitória.</p></section>';
 }
 
@@ -1556,7 +1556,7 @@ function renderTeamAnalysis(team) {
     to: combo.to.name
   })));
   
-  return '<div class="team-analysis"><h4>Análise de cobertura</h4><div class="semantic-synergies"><h4>Sinergias interpretadas</h4>' + semanticSynergies + '</div>' + candidateInteractions + pairAnalysis + trioSynthesis + '<div class="coverage-grid">' +
+  return '<div class="team-analysis"><h4>Recursos disponíveis na equipe</h4><div class="semantic-synergies"><h4>Combinações conferidas nas descrições</h4>' + semanticSynergies + '</div>' + candidateInteractions + pairAnalysis + trioSynthesis + '<div class="coverage-grid">' +
     coverage.map((role) => '<div class="coverage-item"><span>' + escapeHtml(role.label) + '</span><strong>' +
       role.count + '/3</strong><div class="coverage-track"><i style="width:' + (role.count / 3 * 100) + '%"></i></div></div>').join("") +
     '</div><div class="analysis-evidence"><strong>O que sustenta a leitura</strong>' +
