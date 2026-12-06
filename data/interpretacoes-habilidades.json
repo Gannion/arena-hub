@@ -8951,7 +8951,8 @@
           "evidence": "25 ou menos",
           "confidence": "high",
           "review_status": "manually_reviewed",
-          "trigger": "vida do inimigo igual ou inferior a 25"
+          "trigger": "vida do inimigo igual ou inferior a 25",
+          "threshold": 25
         },
         {
           "type": "mechanic_piercing",
@@ -12205,7 +12206,8 @@
           "evidence": "5 ou menos",
           "confidence": "high",
           "review_status": "manually_reviewed",
-          "trigger": "vida do inimigo cair para 5 ou menos"
+          "trigger": "vida do inimigo cair para 5 ou menos",
+          "threshold": 5
         },
         {
           "type": "mechanic_piercing",
