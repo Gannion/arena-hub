@@ -3650,6 +3650,134 @@
       "eras": [
         "shippuden"
       ]
+    },
+    {
+      "id": "edo-tensei-madara-s",
+      "base_name": "Edo Tensei Madara",
+      "variant_name": "Edo Tensei Madara (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "edo-tensei"
+      ]
+    },
+    {
+      "id": "et-susanoo-madara-s",
+      "base_name": "ET Susanoo Madara",
+      "variant_name": "ET Susanoo Madara (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "edo-tensei"
+      ]
+    },
+    {
+      "id": "edo-tensei-utakata-s",
+      "base_name": "Edo Tensei Utakata",
+      "variant_name": "Edo Tensei Utakata (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "edo-tensei"
+      ]
+    },
+    {
+      "id": "edo-tensei-han-s",
+      "base_name": "Edo Tensei Han",
+      "variant_name": "Edo Tensei Han (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "edo-tensei"
+      ]
+    },
+    {
+      "id": "edo-tensei-hizashi-s",
+      "base_name": "Edo Tensei Hizashi",
+      "variant_name": "Edo Tensei Hizashi (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "edo-tensei"
+      ]
+    },
+    {
+      "id": "shinobi-alliance-ay-s",
+      "base_name": "Shinobi Alliance Ay",
+      "variant_name": "Shinobi Alliance Ay (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "shinobi-alliance"
+      ]
+    },
+    {
+      "id": "shinobi-alliance-ohnoki-s",
+      "base_name": "Shinobi Alliance Ohnoki",
+      "variant_name": "Shinobi Alliance Ohnoki (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "shinobi-alliance"
+      ]
+    },
+    {
+      "id": "mitarashi-anko-s",
+      "base_name": "Mitarashi Anko",
+      "variant_name": "Mitarashi Anko (S)",
+      "variant_code": "S",
+      "village": null,
+      "status": "pending",
+      "evidence": "official",
+      "sources": [
+        "major-update-2.1.4"
+      ],
+      "last_verified_at": "2026-12-06T15:38:00-03:00",
+      "eras": [
+        "shippuden"
+      ]
     }
   ]
 }
