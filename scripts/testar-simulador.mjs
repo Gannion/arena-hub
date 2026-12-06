@@ -775,6 +775,70 @@ for (const id of scopedStunIds) {
     ability.name + " deve aceitar o escopo de stun explicitamente revisado.");
 }
 const naturalEnergyAssault = realAbilities.find((item) => item.id === "sennin-naruto-s--natural-energy-assault-3");
+const scopedStunAbility = {
+  id:"audit-test--non-mental-stun",character_variant_id:"audit-test-suppressor",name:"Non-Mental Stun",
+  description_raw:"Atordoa habilidades não-mentais do inimigo por 1 turno.",
+  chakra_cost:{energy:["Tai"]},effect_type:["Mental","Instant"],cooldown:"0",status:"confirmed"
+};
+const physicalStunTargetSkill = {
+  id:"audit-test--physical-skill",character_variant_id:"audit-test-target",name:"Physical Skill",
+  description_raw:"Causa 10 de dano.",chakra_cost:{energy:["Tai"]},
+  effect_type:["Physical","Instant","Melee"],cooldown:"0",status:"confirmed"
+};
+const mentalStunTargetSkill = {
+  id:"audit-test--mental-skill",character_variant_id:"audit-test-target",name:"Mental Skill",
+  description_raw:"Causa 10 de dano.",chakra_cost:{energy:["Gen"]},
+  effect_type:["Mental","Instant","Ranged"],cooldown:"0",status:"confirmed"
+};
+const scopedStunInterpretation = {
+  ability_id:scopedStunAbility.id,review_status:"manually_reviewed",
+  effects:[{type:"stun",target:"enemy",duration:"1 turno",scope:"habilidades não-mentais",evidence:"atordoa habilidades não-mentais",review_status:"manually_reviewed"}]
+};
+const physicalStunInterpretation = {
+  ability_id:physicalStunTargetSkill.id,review_status:"manually_reviewed",
+  effects:[{type:"damage",target:"enemy",amount:10,evidence:"10 de dano",review_status:"manually_reviewed"}]
+};
+const mentalStunInterpretation = {
+  ability_id:mentalStunTargetSkill.id,review_status:"manually_reviewed",
+  effects:[{type:"damage",target:"enemy",amount:10,evidence:"10 de dano",review_status:"manually_reviewed"}]
+};
+const scopedStunData = {
+  ...auditSuppressionData,
+  abilities:[...auditSuppressionData.abilities,scopedStunAbility,physicalStunTargetSkill,mentalStunTargetSkill],
+  interpretations:new Map([...auditSuppressionData.interpretations,
+    [scopedStunAbility.id,scopedStunInterpretation],
+    [physicalStunTargetSkill.id,physicalStunInterpretation],
+    [mentalStunTargetSkill.id,mentalStunInterpretation]])
+};
+assert.equal(engine.abilitySupport(scopedStunAbility,scopedStunInterpretation).supported,true,
+  "Stun de habilidades não-mentais deve ser elegível com escopo normalizado.");
+const physicalStunState = engine.createMatch({
+  teamA:["audit-test-suppressor","baki","haruno-sakura"],
+  teamB:["audit-test-target","rock-lee","gaara-of-the-desert"],
+  data:scopedStunData,maxHealth:100,maxRounds:6,seed:790
+});
+const physicalStunTarget = physicalStunState.teams[1].members[0];
+const physicalStunVictim = physicalStunState.teams[0].members[1];
+physicalStunState.teams[0].chakra.Tai = 1;
+engine.commitTurn(physicalStunState,0,[{characterId:"audit-test-suppressor",abilityId:scopedStunAbility.id,targetId:physicalStunTarget.id}]);
+assert.deepEqual(physicalStunTarget.stunned[0].classes,["non_mental"],
+  "O escopo não-mental deve ser guardado como classe, não como atordoamento universal.");
+physicalStunState.teams[1].chakra.Tai = 1;
+engine.commitTurn(physicalStunState,1,[{characterId:"audit-test-target",abilityId:physicalStunTargetSkill.id,targetId:physicalStunVictim.id}]);
+assert.equal(physicalStunVictim.hp,100,"Habilidade Physical deve ser bloqueada pelo stun não-mental.");
+
+const mentalStunState = engine.createMatch({
+  teamA:["audit-test-suppressor","baki","haruno-sakura"],
+  teamB:["audit-test-target","rock-lee","gaara-of-the-desert"],
+  data:scopedStunData,maxHealth:100,maxRounds:6,seed:791
+});
+const mentalStunTarget = mentalStunState.teams[1].members[0];
+const mentalStunVictim = mentalStunState.teams[0].members[1];
+mentalStunState.teams[0].chakra.Tai = 1;
+engine.commitTurn(mentalStunState,0,[{characterId:"audit-test-suppressor",abilityId:scopedStunAbility.id,targetId:mentalStunTarget.id}]);
+mentalStunState.teams[1].chakra.Gen = 1;
+engine.commitTurn(mentalStunState,1,[{characterId:"audit-test-target",abilityId:mentalStunTargetSkill.id,targetId:mentalStunVictim.id}]);
+assert.equal(mentalStunVictim.hp,90,"Habilidade Mental deve continuar utilizável durante stun não-mental.");
 assert.equal(engine.abilitySupport(naturalEnergyAssault,realInterpretations.get(naturalEnergyAssault.id)).supported,false,
   "Natural Energy Assault permanece bloqueada porque seu escopo especial combina atordoamento com remoção/roubo de chakra.");
 assert.equal(engine.abilitySupport(finalKenjutsu, realInterpretations.get(finalKenjutsu.id)).supported, false,
