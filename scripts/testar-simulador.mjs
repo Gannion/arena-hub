@@ -922,6 +922,32 @@ auditSuppressionState.teams[1].chakra.Tai = 1;
 engine.commitTurn(auditSuppressionState,1,[{characterId:"audit-test-target",abilityId:grantDefenseAbility.id}]);
 assert.equal(suppressedTarget.invulnerableUntil,0,"Durante a supressão, o alvo não pode receber nova invulnerabilidade.");
 assert.equal(suppressedTarget.damageReduction,0,"Durante a supressão, o alvo não pode receber nova redução de dano.");
+
+const teamBuffAbility = {
+  id:"audit-test--team-protection",character_variant_id:"audit-test-suppressor",name:"Team Protection",
+  description_raw:"Concede 10 de redução de dano a si mesmo e a todos os aliados por 1 turno.",
+  chakra_cost:{energy:["Tai"]},effect_type:["Chakra","Instant"],cooldown:"0",status:"confirmed"
+};
+const teamBuffInterpretation = {
+  ability_id:teamBuffAbility.id,review_status:"manually_reviewed",
+  effects:[{type:"damage_reduction",target:"self_and_allies",duration:"1 turno",amount:10,evidence:"si mesmo e todos os aliados",review_status:"manually_reviewed"}]
+};
+const teamBuffData = {
+  ...auditSuppressionData,
+  abilities:[...auditSuppressionData.abilities,teamBuffAbility],
+  interpretations:new Map([...auditSuppressionData.interpretations,[teamBuffAbility.id,teamBuffInterpretation]])
+};
+assert.equal(engine.abilitySupport(teamBuffAbility,teamBuffInterpretation).supported,true,
+  "Efeito self_and_allies deve ser elegível quando o alvo coletivo está explícito.");
+const teamBuffState = engine.createMatch({
+  teamA:["audit-test-suppressor","baki","haruno-sakura"],
+  teamB:["audit-test-target","rock-lee","gaara-of-the-desert"],
+  data:teamBuffData,maxHealth:100,maxRounds:6,seed:788
+});
+teamBuffState.teams[0].chakra.Tai = 1;
+engine.commitTurn(teamBuffState,0,[{characterId:"audit-test-suppressor",abilityId:teamBuffAbility.id}]);
+assert.ok(teamBuffState.teams[0].members.every((unit)=>unit.damageReduction===10),
+  "Efeito self_and_allies deve alcançar o usuário e os dois aliados sem exigir três seleções individuais.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
 assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
 const realBatch = engine.runBatch({
