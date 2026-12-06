@@ -868,6 +868,60 @@ const enemyInvulnerabilityInterpretation = {
 };
 assert.equal(engine.abilitySupport(enemyInvulnerability,enemyInvulnerabilityInterpretation).supported,false,
   "Invulnerabilidade aplicada ao inimigo permanece bloqueada até a resolução de efeitos sobre o alvo ser modelada.");
+
+// Supressão é diferente de remoção: impede a aplicação de novos efeitos da mecânica durante a janela.
+const suppressionAbility = {
+  id:"audit-test--suppress-defenses",character_variant_id:"audit-test-suppressor",name:"Suppress Defenses",
+  description_raw:"Por 2 turnos, inimigos não podem reduzir dano e não podem se tornar invulneráveis.",
+  chakra_cost:{energy:["Tai"]},effect_type:["Mental","Instant"],cooldown:"0",status:"confirmed"
+};
+const grantDefenseAbility = {
+  id:"audit-test--grant-defenses",character_variant_id:"audit-test-target",name:"Grant Defenses",
+  description_raw:"Concede invulnerabilidade e 15 de redução de dano por 1 turno.",
+  chakra_cost:{energy:["Tai"]},effect_type:["Chakra","Instant"],cooldown:"0",status:"confirmed"
+};
+const suppressionInterpretation = {
+  ability_id:suppressionAbility.id,review_status:"manually_reviewed",
+  review_notes:"Por 2 turnos, os inimigos não podem reduzir dano e não podem se tornar invulneráveis.",
+  effects:[
+    {type:"mechanic_suppression",target:"enemies",duration:"2 turnos",scope:"inimigos não podem reduzir dano",evidence:"reduzir dano",review_status:"manually_reviewed"},
+    {type:"mechanic_suppression",target:"enemies",duration:"2 turnos",scope:"inimigos não podem se tornar invulneráveis",evidence:"invulneráveis",review_status:"manually_reviewed"}
+  ]
+};
+const grantDefenseInterpretation = {
+  ability_id:grantDefenseAbility.id,review_status:"manually_reviewed",
+  effects:[
+    {type:"invulnerability",target:"self",duration:"1 turno",evidence:"invulnerabilidade",review_status:"manually_reviewed"},
+    {type:"damage_reduction",target:"self",duration:"1 turno",amount:15,evidence:"15 de redução de dano",review_status:"manually_reviewed"}
+  ]
+};
+const suppressionData = {
+  characters:[...realCharacters,
+    {id:"audit-test-suppressor",base_name:"Audit Test Suppressor",variant_name:"Audit Test Suppressor",status:"confirmed"},
+    {id:"audit-test-target",base_name:"Audit Test Target",variant_name:"Audit Test Target",status:"confirmed"}],
+  abilities:[...realAbilities,suppressionAbility,grantDefenseAbility],
+  interpretations:new Map([...realInterpretations,
+    [suppressionAbility.id,suppressionInterpretation],
+    [grantDefenseAbility.id,grantDefenseInterpretation]])
+};
+assert.equal(engine.abilitySupport(suppressionAbility,suppressionInterpretation).supported,true,
+  "Supressão global de redução de dano e invulnerabilidade deve aceitar o alvo plural explícito.");
+const suppressionState = engine.createMatch({
+  teamA:["audit-test-suppressor","baki","haruno-sakura"],
+  teamB:["audit-test-target","rock-lee","gaara-of-the-desert"],
+  data:suppressionData,maxHealth:100,maxRounds:6,seed:787
+});
+const suppressedTarget = suppressionState.teams[1].members[0];
+suppressionState.teams[0].chakra.Tai = 1;
+engine.commitTurn(suppressionState,0,[{characterId:"audit-test-suppressor",abilityId:suppressionAbility.id}]);
+assert.ok(suppressedTarget.suppressedMechanics.some((item)=>item.mechanic==="invulnerability"&&item.until>=suppressionState.round),
+  "A supressão de invulnerabilidade deve ser aplicada ao grupo de inimigos.");
+assert.ok(suppressedTarget.suppressedMechanics.some((item)=>item.mechanic==="damage_reduction"&&item.until>=suppressionState.round),
+  "A supressão de redução de dano deve ser aplicada ao grupo de inimigos.");
+suppressionState.teams[1].chakra.Tai = 1;
+engine.commitTurn(suppressionState,1,[{characterId:"audit-test-target",abilityId:grantDefenseAbility.id}]);
+assert.equal(suppressedTarget.invulnerableUntil,0,"Durante a supressão, o alvo não pode receber nova invulnerabilidade.");
+assert.equal(suppressedTarget.damageReduction,0,"Durante a supressão, o alvo não pode receber nova redução de dano.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
 assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
 const realBatch = engine.runBatch({
