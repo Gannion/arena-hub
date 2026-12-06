@@ -101,6 +101,10 @@
     if (type === "delayed_damage") return number(effect.amount) !== null &&
       ["enemy", "all_enemies"].includes(target) && duration(effect.duration) === 1 &&
       ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
+    if (type === "execute" || type === "instant_kill") {
+      return number(effect.threshold) !== null && effect.threshold >= 0 && target === "enemy" &&
+        /vida|life|hp/i.test(String(effect.trigger || ""));
+    }
     if (type === "effect_application") return (effect.affected_ability === "Venom Stack" &&
       ["enemy", "all_other_enemies"].includes(target)) ||
       (effect.affected_ability === "Needle Marks" && target === "all_enemies" &&
@@ -454,6 +458,7 @@
     const wasAlive = target.hp > 0;
     target.hp -= dealt;
     target.alive = target.hp > 0;
+    if (wasAlive && !target.alive) target.deathRound = state.round;
     sourceTeam.damageDealt += dealt;
     target.damageTaken += dealt;
     if (wasAlive && !target.alive) {
@@ -507,6 +512,23 @@
         preparedBonuses.forEach((bonus) => { bonus.consumed = true; });
         const bonusDamage = extra ? applyDamage(state, own, target, extra, type, ability.name, actor) : 0;
         return { target: target.name, effect: type, value: base + bonusDamage, baseDamage: base, conditionalBonus: bonusDamage };
+      });
+    }
+    if (type === "execute" || type === "instant_kill") {
+      const selected = targets.length ? targets : [];
+      const threshold = number(effect.threshold);
+      const bypassInvulnerability = (actor.skills.find((item) => item.ability.id === ability.id)?.support.effects || [])
+        .some((item) => item.type === "mechanic_piercing" && /invulner/i.test(String(item.evidence || "")));
+      return selected.map((targetUnit) => {
+        if (targetUnit.hp > threshold || (targetUnit.invulnerableUntil >= state.round && !bypassInvulnerability)) {
+          return { target: targetUnit.name, effect: type, value: "não executado" };
+        }
+        targetUnit.hp = 0;
+        targetUnit.alive = false;
+        targetUnit.deathRound = state.round;
+        own.knockouts += 1;
+        own.lastElimination = { target: targetUnit.name, ability: ability.name };
+        return { target: targetUnit.name, effect: type, value: "KO instantâneo" };
       });
     }
     if (type === "ability_unlock") {
