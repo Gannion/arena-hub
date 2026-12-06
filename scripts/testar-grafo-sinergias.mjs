@@ -151,9 +151,19 @@ const falseDamageAmp = graph.candidates.some((item) =>
   item.relation === "damage_amplification");
 assert.equal(falseDamageAmp, false, "Caso negativo: habilidade de marcação sem dano direto não pode consumir amplificação de dano.");
 assert.ok(graph.summary.relation_counts.damage_amplification < 800, "Escopo de amplificação deve evitar cruzamento indiscriminado com qualquer habilidade que causa dano.");
+assert.equal(graph.candidates.some((item) =>
+  item.provider_ability_id === "shizune--poison-mist-2" &&
+  item.consumer_ability_id === "hiruko-sasori-s--sand-clone-trap-2" &&
+  item.relation === "damage_amplification"), false,
+  "Caso negativo: Sand Clone Trap só registra dano Affliction reativo, que não recebe a amplificação não-Affliction de Poison Mist.");
+assert.equal(graph.candidates.some((item) =>
+  item.provider_ability_id === "shizune--poison-mist-2" &&
+  item.consumer_ability_id === "edo-tensei-itachi-s--edo-tensei-mangekyou-sharingan-5" &&
+  item.relation === "damage_amplification"), false,
+  "Caso negativo: dano explicitamente Affliction não pode consumir a amplificação não-Affliction de Poison Mist.");
 const damageAmplificationByProvider = new Map([
   ["tsuchi-kin--unnerving-bells-3", 210],
-  ["shizune--poison-mist-2", 373],
+  ["shizune--poison-mist-2", 371],
   ["hatake-kakashi--summoning-ninja-dogs-2", 127],
   ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 28]
 ]);
