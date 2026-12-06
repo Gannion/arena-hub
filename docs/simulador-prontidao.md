@@ -97,3 +97,13 @@ Principais motivos de bloqueio registrados pela auditoria:
 - Outras pendências incluem bônus condicionais, stun com escopos especiais, dano contínuo, custos e remoções/supressões específicas.
 
 A execução por limiar e morte instantânea foi acrescentada com regressões para Baki e Asuma (S). A morte condicional de Life Link, a imunidade à morte e os efeitos que encerram quando o usuário morre continuam não simuláveis. A suíte completa passou no commit `82403a3`; mudanças posteriores de limpeza do gerador e sincronização do grafo ainda precisam de uma nova execução final de CI.
+
+
+## Atualização da cobertura — 06/12/2026 (checkpoint mais recente)
+
+A normalização de duração explícita para invulnerabilidade simples liberou mais 137 habilidades sem ampliar o escopo mecânico:
+- alvo somente self/ally;
+- nenhum escopo restrito a classes;
+- duração em turnos presente literalmente na evidência ou nas notas revisadas.
+
+A cobertura atual é **281/1.031 (27,26%)**, com **750 bloqueadas**. O teste mantém bloqueadas invulnerabilidades de inimigos e invulnerabilidades restritas a classes enquanto o motor não reproduzir essas diferenças. A suíte completa de CI passou no commit `090057d5`.
