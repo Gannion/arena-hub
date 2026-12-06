@@ -106,7 +106,7 @@ A normalização de duração explícita para invulnerabilidade simples liberou 
 - nenhum escopo restrito a classes;
 - duração em turnos presente literalmente na evidência ou nas notas revisadas.
 
-A cobertura atual é **285/1.031 (27,64%)**, com **746 bloqueadas**. O teste mantém bloqueadas invulnerabilidades de inimigos e invulnerabilidades restritas a classes enquanto o motor não reproduzir essas diferenças. A suíte completa de CI passou no commit `090057d5`.
+A cobertura atual é **290/1.031 (28,13%)**, com **741 bloqueadas**. O teste mantém bloqueadas invulnerabilidades de inimigos e invulnerabilidades restritas a classes enquanto o motor não reproduzir essas diferenças. A suíte completa de CI passou no commit `090057d5`.
 
 
 ## Atualização da cobertura — redução do dano causado (06/12/2026)
@@ -114,3 +114,10 @@ A cobertura atual é **285/1.031 (27,64%)**, com **746 bloqueadas**. O teste man
 Foram liberadas mais quatro habilidades com redução plana do dano não-Affliction causado pelo alvo. O motor agora aceita esse efeito em alvo único e em todos os inimigos, sem confundir valores fixos com percentuais. Também respeita o tipo de dano explícito na interpretação.
 
 Cobertura mais recente: **285/1.031 (27,64%)**, com **746 bloqueadas**. A suíte completa passou no commit `8f5e03cb`.
+
+
+## Atualização da cobertura — escopos de stun (06/12/2026)
+
+Cinco habilidades com stun por classe/escopo foram liberadas. O motor agora distingue habilidades não-Mental, Physical/Chakra, Physical/Mental e ofensivas, e os testes confirmam que o atordoamento não bloqueia habilidades fora do escopo.
+
+Cobertura mais recente: **290/1.031 (28,13%)**, com **741 bloqueadas**. Natural Energy Assault e Mind Body Disturbance permanecem bloqueadas por mecânicas adicionais ainda não suportadas. CI completa aprovada no commit `f0184f07`.
