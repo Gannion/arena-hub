@@ -191,7 +191,7 @@
           ["self", "ally"].includes(targetKind(effect)) && !effect.scope) {
         const durationText = [effect.evidence, interpretation?.review_notes].filter(Boolean).join(" ");
         const explicitTurns = durationText.match(/(?:por|durante|nos próximos|pelos próximos)\s+(\d+)\s+turnos?/i);
-        if (explicitTurns) return { ...effect, duration: explicitTurns[1] + " turno(s)" };
+        if (explicitTurns) return { ...effect, duration: Number(explicitTurns[1]) === 1 ? "1 turno" : explicitTurns[1] + " turnos" };
       }
       if (effect.type === "mechanic_suppression" && effect.target === "enemy") {
         const evidence = norm(effect.evidence);
