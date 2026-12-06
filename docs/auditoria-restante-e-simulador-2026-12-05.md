@@ -7,17 +7,17 @@ A integridade estrutural da base canônica permanece:
 - 228 variantes catalogadas;
 - 1.031 habilidades e 1.031 interpretações individuais;
 - 1.731 efeitos e 5 condições estruturadas;
-- 1.397 relações candidatas no grafo atual;
+- 1.395 relações candidatas no grafo atual;
 - 13 provedores de limpeza/remoção;
 - 28 provedores de disrupção contra inimigos.
 
 **Importante:** as relações do grafo continuam sendo candidatos rastreáveis. A quantidade de registros não equivale à quantidade de sinergias confirmadas em partida.
 
-## Distribuição dos 1.397 candidatos
+## Distribuição dos 1.395 candidatos
 
 | Família | Quantidade | Situação |
 |---|---:|---|
-| Amplificação de dano | 738 | Exige revisão de par, alvo, classe, duração e condição |
+| Amplificação de dano | 736 | Exige revisão de par, alvo, classe, duração e condição |
 | Janela de proteção/cura pós-custo | 237 | Exige confirmar ordem, destinatário e compensação do custo |
 | Follow-up em janela defensiva | 89 | Exige confirmar janela e ordem de resolução |
 | Supressão global de cura — conflito | 56 | Conflito potencial; não pontuar como sinergia positiva |
@@ -45,7 +45,7 @@ O gerador do grafo agora mantém dois campos distintos:
 
 Também registra tipo, alvo, gatilho, duração, valor, recurso, escopo e limitações do efeito consumidor quando disponíveis. Isso corrige a lacuna em que parte dos candidatos de amplificação carregava somente a descrição geral da habilidade e não apontava para o efeito exato que justificava o cruzamento.
 
-A correção melhora a auditabilidade; não transforma os 738 pares de amplificação em relações manualmente confirmadas.
+A correção melhora a auditabilidade; não transforma os 736 pares de amplificação em relações manualmente confirmadas.
 
 ### Refinamento das quatro fontes de amplificação
 
@@ -53,7 +53,7 @@ O cruzamento agora explicita o componente de dano que cada provedor amplifica, e
 
 | Provedor | Pares candidatos | Componente | Escopo | Valor | Duração |
 |---|---:|---|---|---:|---|
-| Shizune — Poison Mist | 373 | Vulnerabilidade a dano não-Affliction | Não-Affliction | +10 | 1 turno após o gatilho |
+| Shizune — Poison Mist | 371 | Vulnerabilidade a dano não-Affliction | Não-Affliction | +10 | 1 turno após o gatilho |
 | Tsuchi Kin — Unnerving Bells | 210 | Vulnerabilidade a dano não-Affliction | Melee | +5 | Permanente |
 | Kakashi — Summoning: Ninja Dogs | 127 | Amplificação de dano | Chakra | +5 | 1 turno |
 | Kurenai — Demonic Illusion: Tree Binding Death | 28 | Amplificação de dano | Mental | 2× dano | 2 turnos |
@@ -66,7 +66,7 @@ Os gatilhos também são preservados:
 
 O grafo registra escopo, componente, valor/multiplicador, duração, gatilho e destinatários possíveis. Também guarda as classes da habilidade consumidora. Habilidades com classes mistas Affliction e não-Affliction continuam com ressalva: o candidato representa somente o componente compatível, não um bônus indiscriminado sobre todo o dano da habilidade.
 
-O gerador distingue a menção a Illusion Bell Needles como pré-requisito temporal de Unnerving Bells, não como a habilidade que recebe o bônus Melee. A correspondência por nome não substitui a verificação da classe de dano. As ocorrências de classe `Melee*` são normalizadas para `Melee` antes do cruzamento; quatro candidatos adicionais passam a ser reconhecidos como compatíveis com o escopo. Por isso, a contagem correta de Unnerving Bells é 210, e a matriz total de amplificação é 738 candidatos.
+O gerador distingue a menção a Illusion Bell Needles como pré-requisito temporal de Unnerving Bells, não como a habilidade que recebe o bônus Melee. A correspondência por nome não substitui a verificação da classe de dano. As ocorrências de classe `Melee*` são normalizadas para `Melee` antes do cruzamento; quatro candidatos adicionais passam a ser reconhecidos como compatíveis com o escopo. Por isso, a contagem correta de Unnerving Bells é 210, e a matriz total de amplificação é 736 candidatos.
 
 
 ## Índices táticos complementares
@@ -190,3 +190,12 @@ A simulação só poderá substituir uma verificação de partida quando o motor
 4. Revisão individual das 40 habilidades novas da 2.1.4.
 5. Execução e registro dos 28 cenários de partida.
 6. Só então promover recomendações para “Validada em simulação” ou “Validada em partidas reais”, conforme a evidência correspondente.
+
+
+## Atualização de auditoria — 06/12/2026
+
+- O gerador de grafo foi corrigido para distinguir dano normal de dano Affliction mesmo quando ambos aparecem no mesmo trecho ou em efeitos compostos. A regra exclui apenas dano exclusivamente Affliction; não descarta a parcela normal de habilidades mistas.
+- Contagem regenerada e validada: **1.395 relações candidatas**, das quais **736 amplificações de dano**. Poison Mist tem **371 pares**, preservando os componentes não-Affliction e excluindo os casos exclusivamente Affliction.
+- A suíte completa do commit `82403a3` passou: grafo, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
+- O simulador passou de 140 para **143/1.031 habilidades (13,87%)** após suporte inicial a execução por limite de vida e morte instantânea explicitamente documentadas. Permanecem bloqueadas a morte condicional vinculada, imunidade à morte e efeitos que terminam quando o usuário morre.
+- As 40 habilidades da Major Update 2.1.4 continuam em revisão individual; os 28 cenários de validação em partidas reais continuam pendentes.
