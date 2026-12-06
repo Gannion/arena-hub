@@ -297,6 +297,12 @@
       actions.push({ characterId: id, abilityId: select.value, targetId: target?.value || "", order });
     });
     actions.sort((a, b) => a.order - b.order);
+    const hasAvailableAction = match.teams[0].members.some((unit) =>
+      ArenaSimulatorEngine.availableSkills(match, 0, unit).length > 0);
+    if (!actions.length && hasAvailableAction) {
+      $("#sim-setup-hint").textContent = "Nenhuma habilidade foi selecionada. Escolha ao menos uma ação ou use “Simular partida automaticamente” para deixar a IA controlar sua equipe.";
+      return;
+    }
     ArenaSimulatorEngine.commitTurn(match, 0, actions);
     if (!match.finished) {
       const aiActions = ArenaSimulatorEngine.chooseAiActions(match, 1);
