@@ -657,6 +657,7 @@ for (const consumer of abilities) {
           "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
           "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
         ];
+        // Preservar gatilhos e limitações literais: geração de chakra pode ser tardia ou depender de sacrifício/defesa destruída.
         if (pe.trigger) resourceSupportCaveats.push(`O suporte só fica disponível quando esta condição ocorrer: ${pe.trigger}.`);
         if (pe.limitations?.length) resourceSupportCaveats.push(...pe.limitations);
         if (provider.id === "uchiha-obito--obito-sharingan-3") {
