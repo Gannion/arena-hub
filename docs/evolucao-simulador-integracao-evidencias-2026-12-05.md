@@ -217,3 +217,16 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - O motor agora normaliza a duração somente quando o alvo é self/ally, não há escopo de classe e o número de turnos está explícito. A implementação não converte invulnerabilidade ofensiva/mental/affliction em invulnerabilidade universal.
 - Regressões confirmam a liberação de Smoke Bomb e mantêm bloqueados escopos específicos e invulnerabilidade aplicada ao inimigo.
 - Cobertura atual validada pela CI: **281/1.031 (27,26%)**, com 750 habilidades ainda bloqueadas. A suíte completa de validação passou no commit `090057d5`.
+
+
+## Redução plana do dano causado — 06/12/2026
+
+O motor passou a aceitar `damage_reduction_debuff` contra um inimigo ou todos os inimigos quando o valor é fixo, a duração está estruturada e a evidência não indica percentual. Também passou a respeitar `damage_type` explícito em efeitos genéricos de dano.
+
+Habilidades liberadas após os testes:
+- Cursed Seal Sasuke — Corrupt Chidori
+- Jiraiya (S) — Jiraya's Rasengan
+- Masked Man — Chain Assault
+- Shinobi Alliance Kiba (S) — Tornado Fang
+
+A regressão de Corrupt Chidori valida 45 de dano perfurante, aplicação de redução de 20 no dano não-Affliction causado pelo alvo e redução posterior de 30 para 10 no ataque desse alvo. Reduções percentuais seguem bloqueadas. Cobertura atual: **285/1.031 (27,64%)**. CI completa aprovada no commit `8f5e03cb`.
