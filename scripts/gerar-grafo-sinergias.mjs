@@ -657,6 +657,8 @@ for (const consumer of abilities) {
           "Não considerar roubo/remoção de chakra inimigo como geração para aliado.",
           "Conferir tipo de chakra, destinatário, quantidade, duração e custo da provedora."
         ];
+        if (pe.trigger) resourceSupportCaveats.push(`O suporte só fica disponível quando esta condição ocorrer: ${pe.trigger}.`);
+        if (pe.limitations?.length) resourceSupportCaveats.push(...pe.limitations);
         if (provider.id === "uchiha-obito--obito-sharingan-3") {
           resourceSupportCaveats.push("Obito só reduz o custo das habilidades ofensivas do aliado por 1 turno após esse aliado usar nova habilidade durante a janela de Sharingan; não reduz habilidades defensivas.");
           resourceSupportCaveats.push("A habilidade termina se Obito morrer e não pode ser ativada duas vezes seguidas no mesmo aliado.");
@@ -690,6 +692,8 @@ for (const consumer of abilities) {
           "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
           "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."
         ];
+        if (pe.trigger) protectionWindowCaveats.push(`A cura é condicional: só ocorre quando ${pe.trigger}; não conte com recuperação imediata antes desse gatilho.`);
+        if (pe.limitations?.length) protectionWindowCaveats.push(...pe.limitations);
         if (norm(pe.target) === "mixed" && Array.isArray(pe.recipient_options) && pe.recipient_options.some((recipient) => /ally|aliad/i.test(norm(recipient)))) {
           protectionWindowCaveats.push("O efeito tem destinatários mistos; usar o modo aliado e selecionar o personagem que sofreu o custo, não o modo inimigo.");
         }
