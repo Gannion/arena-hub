@@ -159,11 +159,16 @@
 
   function relationStrength(record, category) {
     if (!record) return 0;
-    return record.relations.reduce((sum, item) => {
-      if (GRAPH_CONFLICT_RELATIONS.has(item.relation) || /conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) return sum;
+    const strongestByRelation = new Map();
+    record.relations.forEach((item) => {
+      if (GRAPH_CONFLICT_RELATIONS.has(item.relation) || /conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) return;
       const match = category ? Boolean(strategyDefinitions.find((strategy) => strategy.id === category)?.relations.test(item.relation || "")) : true;
-      return sum + (match ? (item.reviewed ? 5 : 1) : 0);
-    }, 0);
+      if (!match) return;
+      const strength = item.reviewed ? 5 : 1;
+      strongestByRelation.set(item.relation, Math.max(strongestByRelation.get(item.relation) || 0, strength));
+    });
+    // Várias habilidades gerando candidatos da mesma família não devem inflar a nota do par.
+    return [...strongestByRelation.values()].reduce((sum, strength) => sum + strength, 0);
   }
 
   function teamPairRecords(ids, pairMap) {
