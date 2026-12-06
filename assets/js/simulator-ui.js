@@ -37,6 +37,7 @@
     $("#sim-mode").addEventListener("change", updateMode);
     $("#sim-opponent-mode").addEventListener("change", updateOpponentMode);
     $("#sim-start").addEventListener("click", startManual);
+    $("#sim-auto-match").addEventListener("click", startAutomatic);
     $("#sim-run-batch").addEventListener("click", runBatch);
     $("#sim-confirm-turn").addEventListener("click", confirmTurn);
     document.addEventListener("arenaHub:simulate-team", (event) => {
@@ -133,6 +134,53 @@
     });
     $("#sim-summary").innerHTML = "";
     $("#sim-match").classList.remove("hidden");
+    renderMatch();
+  }
+
+  function offensiveCoverage(ids) {
+    let total = 0, supported = 0;
+    ids.forEach((id) => abilities.filter((ability) => ability.character_variant_id === id).forEach((ability) => {
+      const result = ArenaSimulatorEngine.abilitySupport(ability, data.interpretations.get(ability.id));
+      const hasDamage = result.supported && (result.effects || []).some((effect) =>
+        ["damage", "piercing_damage", "affliction_damage", "delayed_damage", "conditional_damage"].includes(effect.type));
+      if (hasDamage) supported += 1;
+      total += 1;
+    }));
+    return { total, supported };
+  }
+
+  function startAutomatic() {
+    const validated = validateTeams();
+    if (validated.error) { $("#sim-setup-hint").textContent = validated.error; return; }
+    const coverageA = offensiveCoverage(validated.a);
+    const coverageB = offensiveCoverage(validated.b);
+    if (!coverageA.supported || !coverageB.supported) {
+      $("#sim-setup-hint").textContent =
+        "Simulação automática bloqueada: não há cobertura ofensiva suficiente para um confronto útil. " +
+        "Equipe A: " + coverageA.supported + "/" + coverageA.total +
+        " habilidades ofensivas reproduzidas; Equipe B: " + coverageB.supported + "/" + coverageB.total +
+        ". O motor ainda não interpreta parte das habilidades dessas equipes. Consulte a lista de habilidades fora do escopo antes de comparar resultados.";
+      return;
+    }
+    lastRecordedMatch = null;
+    match = ArenaSimulatorEngine.createMatch({
+      teamA: validated.a, teamB: validated.b,
+      nameB: validated.randomOpponent ? "Adversários sorteados" : "Adversários escolhidos",
+      data, maxHealth: selectedHealth(), maxRounds: selectedRounds(), seed: seedCounter++
+    });
+    $("#sim-summary").innerHTML = "";
+    $("#sim-match").classList.remove("hidden");
+    let safety = match.maxRounds * 2 + 2;
+    while (!match.finished && safety-- > 0) {
+      const side = match.activeSide;
+      const actions = ArenaSimulatorEngine.chooseAiActions(match, side);
+      ArenaSimulatorEngine.commitTurn(match, side, actions);
+    }
+    if (!match.finished) {
+      match.finished = true;
+      match.winner = null;
+      match.finishReason = "Limite de segurança da simulação";
+    }
     renderMatch();
   }
 
