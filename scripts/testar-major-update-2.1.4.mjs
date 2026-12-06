@@ -16,12 +16,9 @@ assert.equal(stagingReview.variants.reduce((total, item) => total + item.skills.
 assert.ok(stagingReview.variants.every((item) => item.skills.every((skill) =>
   skill.review_status === "pending_manual_interpretation")),
   "Nenhuma habilidade nova pode ser promovida automaticamente a interpretação revisada.");
-const stagedIds = stagingReview.variants.map((item) =>
-  item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
-);
-assert.ok(stagingReview.variants.every((item, index) => {
-  const character = characters.find((entry) => entry.id === stagedIds[index]);
-  return character && character.status === "pending";
+assert.ok(stagingReview.variants.every((item) => {
+  const character = characters.find((entry) => entry.variant_name === item.name);
+  return character && character.status === "pending" && character.evidence === "official";
 }), "Os oito nomes oficiais devem aparecer na enciclopédia como pendentes, sem promoção a confirmados.");
 assert.ok(abilities.every((ability) => !stagedIds.includes(ability.character_variant_id)),
   "As 40 habilidades ainda não interpretadas não podem entrar na base ativa.");
