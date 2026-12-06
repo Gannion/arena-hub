@@ -61,6 +61,16 @@ const hasPiercing = (ability) => /piercing|perfurante|dano perfurante/i.test([..
 const isSlowClass = (ability) => (ability.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)) &&
   !(ability.effect_type || []).some((value) => /instant/i.test(value));
 const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ...(effect.limitations || [])].filter(Boolean).join(" ");
+const hasNonAfflictionDamageEvidence = (effect) => {
+  const evidence = String(effect?.evidence || "");
+  const taggedDamage = [...evidence.matchAll(/<Damage>([\\s\\S]*?)<Damage>/gi)].map((match) => match[1]);
+  if (taggedDamage.length) {
+    return taggedDamage.some((part) =>
+      /(?:dano|damage)/i.test(part) && !/dano\\s+affliction|affliction\\s+damage/i.test(part)
+    );
+  }
+  return !/(?:dano|damage)\\s+affliction|affliction\\s+damage/i.test(evidence);
+};
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
 const candidates = [];
 const seen = new Set();
@@ -313,7 +323,10 @@ for (const consumer of abilities) {
           ? (!consumerClasses.includes("affliction") || ["physical", "chakra", "mental"].some((value) => consumerClasses.includes(value)))
           : classScope.length > 0 && consumerClasses.some((value) => classScope.some((scope) => scope.includes(value) || value.includes(scope)));
         const matchedConsumerDamage = damageNeed.find((effect) =>
-          !(nonAfflictionScope && /^affliction_damage(?:_|$)/.test(norm(effect.type)))
+          !(nonAfflictionScope && (
+            /^affliction_damage(?:_|$)/.test(norm(effect.type)) ||
+            !hasNonAfflictionDamageEvidence(effect)
+          ))
         );
         if ((namedMatch || classMatchOk || explicitlyGeneric) && hasDamage(consumer) && matchedConsumerDamage) {
           const amplificationCaveats = [
