@@ -139,7 +139,7 @@
     return '<section class="analysis-evidence"><strong>Utilidades táticas revisadas</strong>' +
       (utilities.removal.length ? '<h5>Remoção de efeitos negativos (' + utilities.removal.length + ')</h5><ul>' + renderEntries(utilities.removal, "removal") + '</ul>' : '') +
       (utilities.disruption.length ? '<h5>Disrupção contra inimigos (' + utilities.disruption.length + ')</h5><ul>' + renderEntries(utilities.disruption, "disruption") + '</ul>' : '') +
-      '<p class="meta">Esses utilitários são exibidos separadamente das sinergias entre pares. Remover uma habilidade, remover dano Affliction, impedir efeitos benéficos, atrasar, encerrar e alterar cooldown são operações diferentes.</p></section>';
+      '<p class="meta">Esses utilitários são exibidos separadamente das sinergias entre pares. Remover uma habilidade, remover dano Affliction, impedir efeitos benéficos, atrasar, encerrar e alterar a recarga são operações diferentes.</p></section>';
   }
 
   function addRelation(map, a, b, item) {
