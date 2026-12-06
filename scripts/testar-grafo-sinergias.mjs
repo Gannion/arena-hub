@@ -951,8 +951,10 @@ const conditionalItachiHeal = protectionWindowCandidates.find((item) =>
 assert.ok(conditionalItachiHeal?.caveats.some((item) =>
   /cura é condicional/i.test(item) && /marcado/i.test(item) && /5 ou menos/i.test(item)),
   "A cura condicional de Kotoamatsukami precisa expor o gatilho de vida do aliado marcado.");
-assert.ok(conditionalItachiHeal?.caveats.some((item) => /Efeito composto/i.test(item)),
-  "As limitações revisadas da cura condicional precisam acompanhar o candidato.");
+assert.equal(conditionalItachiHeal?.provider_effect_target, "marked_ally",
+  "Kotoamatsukami só pode curar o aliado previamente marcado.");
+assert.match(conditionalItachiHeal?.provider_effect_trigger || "", /vida do alvo marcado cair para 5 ou menos/i,
+  "O gatilho literal de vida da cura condicional precisa acompanhar o candidato.");
 const immunityCandidates = graph.candidates.filter((item) => item.relation === "immunity_support");
 assert.equal(immunityCandidates.length, 20,
   "A imunidade específica a dano Affliction deve manter 20 cruzamentos candidatos.");
