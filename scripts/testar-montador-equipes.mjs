@@ -111,3 +111,10 @@ assert.ok(appSource.includes('pairRisks.graphConflicts') && appSource.includes('
   "Os cartões e a síntese do trio devem expor conflitos semânticos do grafo.");
 
 console.log("Montador validado: somente desbloqueados, três sugestões distintas quando há quatro opções, importação/salvamento protegidos e conflitos do grafo visíveis no ranking.");
+
+assert.ok(fs.readFileSync(new URL("../index.html", import.meta.url), "utf8").includes('id="synergy-required-second"'),
+  "O montador deve oferecer dois campos de personagens obrigatórios para missões.");
+assert.ok(fs.readFileSync(new URL("../assets/js/synergy-discovery.js", import.meta.url), "utf8").includes("selectThreeTeams(available, pinnedIds.length ?"),
+  "A descoberta deve encaminhar a dupla fixa ao seletor de equipes.");
+assert.ok(fs.readFileSync(new URL("../assets/js/synergy-discovery.js", import.meta.url), "utf8").includes("if (pinnedIds.length === 1)"),
+  "Uma seleção parcial não pode ser interpretada como dupla obrigatória.");
