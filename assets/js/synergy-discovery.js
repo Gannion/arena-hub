@@ -401,10 +401,13 @@
     latestTeams = teams;
     expandedTeam = null;
     if (!teams.length) {
-      target.innerHTML = '<p class="meta">Não foi possível montar três equipes com os personagens desbloqueados. Confira sua coleção.</p>';
+      target.innerHTML = '<p class="meta">Não foi possível completar a equipe com os personagens desbloqueados. Confira sua coleção.</p>';
       return;
     }
-    target.innerHTML = '<div class="synergy-team-grid">' + teams.map((team, index) => {
+    target.innerHTML = '<p class="meta">' + (teams.length === 1
+      ? 'Encontramos 1 opção para completar a dupla.'
+      : 'Encontramos ' + teams.length + ' opções para comparar; cada uma mantém os dois personagens obrigatórios.') +
+      '</p><div class="synergy-team-grid">' + teams.map((team, index) => {
       const members = team.ids.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
       return '<button class="synergy-team-card" type="button" data-team-index="' + index + '" aria-expanded="false">' +
         '<div class="synergy-team-card-head"><strong>Equipe ' + (index + 1) + '</strong><span>' + escapeHtml(team.strategy.label) + '</span></div>' +
@@ -532,8 +535,10 @@
       target.innerHTML = '<p class="meta">Os dois personagens obrigatórios precisam estar desbloqueados na coleção.</p>';
       return;
     }
-    if (available.length < 4) {
-      target.innerHTML = '<p class="meta">Para apresentar três equipes diferentes, marque pelo menos quatro ninjas como desbloqueados na Minha coleção.</p>';
+    if (pinnedIds.length === 2 ? available.length < 3 : available.length < 4) {
+      target.innerHTML = pinnedIds.length === 2
+        ? '<p class="meta">A dupla está definida, mas falta pelo menos um terceiro personagem desbloqueado para completar a equipe.</p>'
+        : '<p class="meta">Marque pelo menos quatro ninjas como desbloqueados para comparar até três equipes diferentes.</p>';
       return;
     }
     if (!fullPool && !anchorId && pinnedIds.length !== 2) {
