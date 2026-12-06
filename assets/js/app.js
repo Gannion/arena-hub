@@ -952,7 +952,7 @@ function renderSuggestions() {
     const pairRisks = teamPairRiskSummary(suggestion.profiles);
     const interactionSummary = [
       suggestion.score.reviewedSynergies ? suggestion.score.reviewedSynergies + " interação(ões) identificada(s)" : "",
-      suggestion.score.candidateSynergies ? suggestion.score.candidateSynergies + " possível(is) combinação(ões)" : "",
+      suggestion.score.candidateSynergies ? suggestion.score.candidateSynergies + " possível(is) combinação(ões), ainda não confirmada(s)" : "",
       suggestion.score.kitSequences ? suggestion.score.kitSequences + " combinação(ões) entre habilidades do mesmo personagem" : ""
     ].filter(Boolean).join(" · ") || (suggestion.score.analysisLimited
         ? "sinergias detalhadas não avaliadas nesta etapa" : "nenhuma interação entre personagens identificada");
@@ -1212,7 +1212,7 @@ function candidateInteractionMatches(profiles) {
               if (resourceCompatible) add("sustentação de recurso", "O parceiro concede recurso a um aliado ou reduz custo de habilidade aliada. Confirmar destinatário exato, tipo de chakra, custo, gatilho e duração; remoção de chakra inimigo não conta como geração.", "resource_support");
             }
             if (hasSelfCost && allyHealing) {
-              add("cura para custo próprio", "A consumidora sofre dano/perda de vida própria e o parceiro pode curar o mesmo aliado após o custo. Confirmar alvo, ordem, quantidade e se a cura pode ser recebida.", "protection_window");
+              add("cura para custo próprio", "Uma habilidade causa perda de vida no próprio usuário, e a outra pode curá-lo depois. É preciso conferir o alvo, a ordem, a quantidade e se a cura realmente pode ser aplicada.", "protection_window");
             }
             if ((hasAllyTarget || hasSelfCost) && reactiveSupport) {
               add("contrajogo reativo", "O parceiro possui counter/reflexão ou efeito reativo direcionado a aliado, enquanto a outra habilidade envolve aliado ou custo próprio. Confirmar o alvo protegido, a classe que aciona o gatilho e a janela de duração.", "reactive_support");
@@ -1487,9 +1487,9 @@ function pairAnalysisMarkup(profiles) {
       });
     }
   }
-  return '<section class="analysis-evidence"><strong>Como cada dupla pode funcionar</strong><p class="meta">Cada dupla é avaliada separadamente antes da leitura do trio. Quando uma habilidade cita outra pelo nome, isso é uma pista para investigar, não uma confirmação de combo. Não encontrar uma combinação registrada não significa que os personagens sejam incompatíveis.</p>' +
+  return '<section class="analysis-evidence"><strong>Como cada dupla pode funcionar</strong><p class="meta">Cada dupla é avaliada separadamente antes da análise da equipe completa. Quando uma habilidade cita outra pelo nome, isso é uma pista para investigar, não uma confirmação de combo. Não encontrar uma combinação registrada não significa que os personagens sejam incompatíveis.</p>' +
     pairs.map((pair) => '<div class="pair-analysis"><b>' + escapeHtml(pair.names.join(" + ")) + '</b><p class="meta">Regras conferidas: ' + pair.reviewedRuleCount + ' · Habilidades que podem interagir: ' +
-      pair.reviewedCount + ' · Possíveis combinações: ' + pair.candidates.length + ' · Papéis que a equipe consegue desempenhar: ' +
+      pair.reviewedCount + ' · Possíveis combinações: ' + pair.candidates.length + ' · Tipos de recurso identificados: ' +
       (pair.roles.length ? pair.roles.map((role) => escapeHtml(role.label) + ' (' + role.count + '/2)').join(", ") : "nenhuma identificada") + '</p>' +
       (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
       '<p class="meta">Comparação adicional das habilidades ' + escapeHtml(synergyGraphSummary?.balance_version || balanceUpdate?.version || "sem versão") + ': ' + pair.graphCandidates.length + ' possível(is) combinação(ões) ainda não confirmada(s).</p>' +
@@ -1529,17 +1529,17 @@ function trioSynthesisMarkup(profiles) {
   }
   return '<section class="analysis-evidence"><strong>Visão geral da equipe</strong><p class="meta">Combinações conferidas: ' +
     reviewed.length + ' · Habilidades que podem interagir: ' + reviewedProviders +
-    ' · Possíveis combinações: ' + candidates.length + ' · Papéis identificados: ' +
+    ' · Possíveis combinações: ' + candidates.length + ' · Tipos de recurso identificados: ' +
     coverage.filter((role) => role.count > 0).length + '/' + coverage.length + '</p>' +
     (missingRoles.length ? '<p class="meta"><b>Lacunas de função:</b> ' +
       missingRoles.map((role) => escapeHtml(role.label)).join(", ") + '</p>' :
       '<p class="meta">Há indícios textuais de todas as funções consideradas; isso não garante eficácia em partida.</p>') +
     (pairConflicts.length ? '<p class="meta"><b>Pressões de custo identificadas:</b> ' + pairConflicts.length +
-      ' relação(ões) em que uma habilidade pode aumentar custos de aliados. Verificar quais habilidades são afetadas, o tipo de habilidade e por quanto tempo.</p>' : '') +
+      ' situação(ões) em que uma habilidade pode encarecer as técnicas de um aliado. Verifique quais técnicas são afetadas e por quanto tempo.</p>' : '') +
     (explicitInterferences.length ? '<p class="meta"><b>Possíveis interferências explícitas:</b> ' + explicitInterferences.length +
       ' menção(ões) de encerramento/remoção de habilidade de outro kit; revisar o contexto antes de concluir conflito.</p>' : '') +
     (graphConflicts.length ? '<p class="meta"><b>Possíveis conflitos entre efeitos:</b> ' + graphConflicts.length +
-      ' par(es) com bloqueio geral, impedimento de uso ou interferência entre habilidades; conferir as evidências e ressalvas na análise de cada dupla.</p>' : '') +
+      ' dupla(s) com efeitos que podem bloquear ou atrapalhar outras habilidades. Confira os detalhes e as ressalvas de cada dupla.</p>' : '') +
     '<p class="analysis-disclaimer">Esta análise reúne interações possíveis e pontos que merecem atenção. Não é uma nota de força, uma simulação ou uma previsão de vitória.</p></section>';
 }
 
