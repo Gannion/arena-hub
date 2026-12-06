@@ -845,7 +845,7 @@ assert.equal(protectedAlly.damageTaken,9,"A unidade protegida ainda recebe dano 
 const smokeBomb = realAbilities.find((item) => item.id === "inuzuka-kiba--smoke-bomb-4");
 const smokeBombSupport = engine.abilitySupport(smokeBomb, realInterpretations.get(smokeBomb.id));
 assert.equal(smokeBombSupport.supported,true,"Smoke Bomb deve ser liberada porque a duração de 1 turno está explícita na descrição revisada.");
-assert.equal(smokeBombSupport.effects.find((item) => item.type === "invulnerability")?.duration,"1 turno(s)",
+assert.equal(smokeBombSupport.effects.find((item) => item.type === "invulnerability")?.duration,"1 turno",
   "A normalização deve transportar a duração explícita sem presumir valor.");
 
 const scopedInvulnerability = {
