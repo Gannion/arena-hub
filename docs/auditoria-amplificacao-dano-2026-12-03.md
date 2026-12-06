@@ -2,12 +2,12 @@
 
 ## Escopo atual
 
-A família `damage_amplification` contém **734 pares candidatos**, distribuídos entre quatro provedores com condições de classe distintas:
+A família `damage_amplification` contém **736 pares candidatos**, distribuídos entre quatro provedores com condições de classe distintas:
 
 | Provedora | Pares | Escopo do bônus |
 |---|---:|---|
-| Tsuchi Kin — Unnerving Bells | 206 | Dano adicional de habilidades Melee |
-| Shizune — Poison Mist | 373 | Dano adicional de habilidades não-Affliction |
+| Tsuchi Kin — Unnerving Bells | 210 | Dano adicional de habilidades Melee |
+| Shizune — Poison Mist | 371 | Dano adicional de habilidades não-Affliction |
 | Hatake Kakashi — Summoning: Ninja Dogs | 127 | Dano adicional de habilidades Chakra |
 | Yuhi Kurenai — Demonic Illusion: Tree Binding Death | 28 | Dano dobrado de habilidades Mental |
 
@@ -29,7 +29,7 @@ O grafo agora registra caveat explícito para não atribuir o bônus ao componen
 
 ## Limites
 
-Os 734 pares não são sinergias confirmadas. A correspondência de classe não garante identidade do alvo, coincidência temporal nem que o dano extra seja aplicado à parcela correta de uma habilidade híbrida. A validação estrutural foi adicionada à suíte; a ordem real e a divisão de dano precisam ser confirmadas em partidas.
+Os 736 pares não são sinergias confirmadas. A correspondência de classe não garante identidade do alvo, coincidência temporal nem que o dano extra seja aplicado à parcela correta de uma habilidade híbrida. A validação estrutural foi adicionada à suíte; a ordem real e a divisão de dano precisam ser confirmadas em partidas.
 
 
-**Validação:** workflow GitHub Actions **#371** concluiu com sucesso a regressão de escopo de classe dos 734 pares, incluindo ressalvas para habilidades híbridas com Affliction.
+**Validação:** workflow GitHub Actions **#371** concluiu com sucesso a regressão de escopo de classe dos 736 pares, incluindo ressalvas para habilidades híbridas com Affliction.
