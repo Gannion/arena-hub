@@ -516,8 +516,10 @@
     const amount = number(effect.amount);
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
+      const damageKind = effect.damage_type === "piercing" ? "piercing_damage" :
+        effect.damage_type === "affliction" ? "affliction_damage" : type;
       return selected.map((target) => {
-        const base = applyDamage(state, own, target, amount, type, ability.name, actor);
+        const base = applyDamage(state, own, target, amount, damageKind, ability.name, actor);
         const markBonuses = (target.markBonuses || []).filter((bonus) => bonus.until >= state.round &&
           bonus.abilityIds.includes(ability.id) && target.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
         const ownBonuses = actor.abilityStates.filter((bonus) => bonus.mode === "damage_bonus" &&
@@ -529,7 +531,7 @@
           ownBonuses.reduce((sum, bonus) => sum + bonus.amount, 0) +
           preparedBonuses.reduce((sum, bonus) => sum + bonus.amount, 0);
         preparedBonuses.forEach((bonus) => { bonus.consumed = true; });
-        const bonusDamage = extra ? applyDamage(state, own, target, extra, type, ability.name, actor) : 0;
+        const bonusDamage = extra ? applyDamage(state, own, target, extra, damageKind, ability.name, actor) : 0;
         return { target: target.name, effect: type, value: base + bonusDamage, baseDamage: base, conditionalBonus: bonusDamage };
       });
     }
