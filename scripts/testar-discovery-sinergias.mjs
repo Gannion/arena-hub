@@ -76,6 +76,27 @@ addPair(anchor, partnerB, "setup_payoff_stun");
 addPair(partnerA, thirdA, "damage_amplification");
 addPair(partnerB, thirdB, "damage_amplification");
 
+
+const repeatedCandidateStrength = sandbox.relationStrength({
+  relations: Array.from({ length: 40 }, () => ({ relation: "damage_amplification", reviewed: false }))
+}, "offense");
+assert.equal(repeatedCandidateStrength, 1,
+  "Quarenta habilidades candidatas da mesma família não podem valer mais que uma única família de interação.");
+const distinctFamilyStrength = sandbox.relationStrength({
+  relations: [
+    { relation: "damage_amplification", reviewed: false },
+    { relation: "setup_payoff_stun", reviewed: false }
+  ]
+}, "offense");
+assert.equal(distinctFamilyStrength, 2,
+  "Famílias distintas continuam contribuindo separadamente para a diversidade de interações.");
+const pinnedSeeds = sandbox.buildTeamSeeds(available, "", pairMap, profiles, [anchor, partnerA]);
+assert.ok(pinnedSeeds.length >= 3, "A dupla fixa deve gerar opções para completar o trio.");
+assert.ok(pinnedSeeds.every((seed) => seed.ids.includes(anchor) && seed.ids.includes(partnerA) && seed.ids.length === 3),
+  "O modo de missão nunca pode substituir nenhum dos dois personagens obrigatórios.");
+assert.ok(pinnedSeeds.every((seed) => new Set(seed.ids).size === 3),
+  "O terceiro personagem precisa ser diferente dos dois obrigatórios.");
+
 const reviewedStrength = sandbox.relationStrength(pairMap.get([anchor, partnerA].sort().join("|")), "offense");
 assert.equal(reviewedStrength, 5, "Uma regra revisada compatível deve valer mais que uma relação candidata.");
 const seeds = sandbox.buildTeamSeeds(available, anchor, pairMap, profiles);
