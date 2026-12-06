@@ -44,10 +44,10 @@
     "character_variants": 228,
     "abilities": 1031,
     "reviewed_interpretations": 1031,
-    "candidate_relations": 1397,
+    "candidate_relations": 1395,
     "consumer_variants_with_candidates": 215,
     "relation_counts": {
-      "damage_amplification": 738,
+      "damage_amplification": 736,
       "protection_window": 237,
       "resource_support": 50,
       "immunity_support": 20,
@@ -39833,55 +39833,6 @@
       ]
     },
     {
-      "id": "candidate-000848",
-      "consumer_character_variant_id": "hiruko-sasori-s",
-      "consumer_ability_id": "hiruko-sasori-s--sand-clone-trap-2",
-      "provider_character_variant_id": "shizune",
-      "provider_ability_id": "shizune--poison-mist-2",
-      "relation": "damage_amplification",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "10 de dano affliction",
-      "consumer_effect_evidence": "10 de dano affliction",
-      "consumer_effect_type": "reactive_damage",
-      "consumer_effect_target": "attacking_enemy",
-      "consumer_effect_trigger": "habilidade counterada",
-      "consumer_effect_duration": null,
-      "consumer_effect_amount": 10,
-      "consumer_effect_resource": null,
-      "consumer_effect_scope": null,
-      "consumer_effect_limitations": [],
-      "consumer_ability_classes": [
-        "physical",
-        "affliction"
-      ],
-      "provider_evidence": "Shizune exala uma nuvem de veneno em um inimigo, que irá <Damage>receber 10 de dano affliction<Damage> por 3 turnos. Durante esse tempo, se esse inimigo <Invisible>usar uma nova habilidade ofensiva<Invisible>, ele irá <Improvements>receber 10 de dano adicional<Improvements> de <Classes>habilidades não-Affliction<Classes> por 1 turn.",
-      "provider_effect_component": "non_affliction_damage_vulnerability",
-      "provider_effect_recipient_options": [
-        "enemy"
-      ],
-      "provider_effect_type": "affliction_damage_over_time_and_conditional_non_affliction_damage_vulnerability",
-      "provider_effect_target": "enemy",
-      "provider_effect_trigger": "Após o inimigo afetado usar uma nova habilidade ofensiva durante a janela de Poison Mist.",
-      "provider_effect_duration": "1 turn",
-      "provider_effect_amount": 10,
-      "provider_effect_multiplier": null,
-      "provider_effect_resource": null,
-      "provider_effect_scope": [
-        "non_affliction"
-      ],
-      "provider_effect_limitations": [
-        "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
-      ],
-      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
-      "caveats": [
-        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
-        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
-        "A consumidora tem classes Affliction e não-Affliction; Poison Mist só amplifica a parcela não-Affliction. Não atribuir bônus ao componente Affliction sem confirmação da resolução de classes em partida.",
-        "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
-      ]
-    },
-    {
       "id": "candidate-000849",
       "consumer_character_variant_id": "kisame-body-double-s",
       "consumer_ability_id": "kisame-body-double-s--water-prison-technique-2",
@@ -55517,53 +55468,6 @@
         "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
         "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
         "O bônus só começa após Kurenai counterar com sucesso a primeira habilidade Physical/Chakra usada nela ou em aliado; confirmar que o inimigo consumidor é o counterado."
-      ]
-    },
-    {
-      "id": "candidate-001180",
-      "consumer_character_variant_id": "edo-tensei-itachi-s",
-      "consumer_ability_id": "edo-tensei-itachi-s--edo-tensei-mangekyou-sharingan-5",
-      "provider_character_variant_id": "shizune",
-      "provider_ability_id": "shizune--poison-mist-2",
-      "relation": "damage_amplification",
-      "evidence_level": "candidate",
-      "review_status": "requires_manual_pair_review",
-      "consumer_evidence": "20 de dano affliction instantaneamente",
-      "consumer_effect_evidence": "20 de dano affliction instantaneamente",
-      "consumer_effect_type": "damage",
-      "consumer_effect_target": "enemy",
-      "consumer_effect_trigger": null,
-      "consumer_effect_duration": null,
-      "consumer_effect_amount": 20,
-      "consumer_effect_resource": null,
-      "consumer_effect_scope": null,
-      "consumer_effect_limitations": [],
-      "consumer_ability_classes": [
-        "mental"
-      ],
-      "provider_evidence": "Shizune exala uma nuvem de veneno em um inimigo, que irá <Damage>receber 10 de dano affliction<Damage> por 3 turnos. Durante esse tempo, se esse inimigo <Invisible>usar uma nova habilidade ofensiva<Invisible>, ele irá <Improvements>receber 10 de dano adicional<Improvements> de <Classes>habilidades não-Affliction<Classes> por 1 turn.",
-      "provider_effect_component": "non_affliction_damage_vulnerability",
-      "provider_effect_recipient_options": [
-        "enemy"
-      ],
-      "provider_effect_type": "affliction_damage_over_time_and_conditional_non_affliction_damage_vulnerability",
-      "provider_effect_target": "enemy",
-      "provider_effect_trigger": "Após o inimigo afetado usar uma nova habilidade ofensiva durante a janela de Poison Mist.",
-      "provider_effect_duration": "1 turn",
-      "provider_effect_amount": 10,
-      "provider_effect_multiplier": null,
-      "provider_effect_resource": null,
-      "provider_effect_scope": [
-        "non_affliction"
-      ],
-      "provider_effect_limitations": [
-        "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
-      ],
-      "reason": "A habilidade consumidora causa dano e corresponde ao escopo explícito de habilidade/classe amplificado pela provedora.",
-      "caveats": [
-        "A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.",
-        "Conferir duração, gatilho e se o bônus se aplica à classe específica de dano.",
-        "O inimigo precisa usar nova habilidade ofensiva durante os 3 turnos de Poison Mist; depois disso, a vulnerabilidade não-Affliction dura apenas 1 turno."
       ]
     },
     {
