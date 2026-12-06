@@ -190,7 +190,7 @@
       if (effect.type === "invulnerability" && !duration(effect.duration) &&
           ["self", "ally"].includes(targetKind(effect)) && !effect.scope) {
         const durationText = [effect.evidence, interpretation?.review_notes].filter(Boolean).join(" ");
-        const explicitTurns = durationText.match(/(?:por|durante|nos próximos|pelos próximos)\\s+(\\d+)\\s+turnos?/i);
+        const explicitTurns = durationText.match(/(?:por|durante|nos próximos|pelos próximos)\s+(\d+)\s+turnos?/i);
         if (explicitTurns) return { ...effect, duration: explicitTurns[1] + " turno(s)" };
       }
       if (effect.type === "mechanic_suppression" && effect.target === "enemy") {
