@@ -161,6 +161,16 @@ assert.equal(graph.candidates.some((item) =>
   item.consumer_ability_id === "edo-tensei-itachi-s--edo-tensei-mangekyou-sharingan-5" &&
   item.relation === "damage_amplification"), false,
   "Caso negativo: dano explicitamente Affliction não pode consumir a amplificação não-Affliction de Poison Mist.");
+assert.ok(graph.candidates.some((item) =>
+  item.provider_ability_id === "shizune--poison-mist-2" &&
+  item.consumer_ability_id === "shinobi-alliance-tenten-s--bashousen-coil-of-fire-1" &&
+  item.relation === "damage_amplification"),
+  "Caso positivo: dano normal e Affliction na mesma parcela devem preservar o componente não-Affliction.");
+assert.ok(graph.candidates.some((item) =>
+  item.provider_ability_id === "shizune--poison-mist-2" &&
+  item.consumer_ability_id === "hachibi-bee-s--hachibi-tailed-beast-bomb-3" &&
+  item.relation === "damage_amplification"),
+  "Caso positivo: dano normal em condições/estágios separados deve continuar elegível mesmo quando outro estágio causa Affliction.");
 const damageAmplificationByProvider = new Map([
   ["tsuchi-kin--unnerving-bells-3", 210],
   ["shizune--poison-mist-2", 371],
