@@ -793,6 +793,45 @@ decapitateState.teams[0].chakra.Tai = 1;
 engine.commitTurn(decapitateState,0,[{characterId:"sarutobi-asuma-s",abilityId:decapitate.id,targetId:decapitateTarget.id}]);
 assert.equal(decapitateTarget.alive,false,"Decapitate deve matar alvo com 25 ou menos de vida mesmo sob invulnerabilidade, conforme bypass explícito.");
 assert.equal(decapitateState.teams[0].knockouts,1,"Morte instantânea sem dano deve registrar KO sem inventar dano causado.");
+
+// Imunidade à morte: a unidade continua recebendo dano, mas não pode ser eliminada na janela.
+const temariAbility = realAbilities.find((item) => item.id === "temari-s--fan-interception-5");
+const fierceBite = realAbilities.find((item) => item.id === "inuzuka-tsume-s--fierce-bite-5");
+assert.equal(engine.abilitySupport(temariAbility, realInterpretations.get(temariAbility.id)).supported, true,
+  "Fan Interception deve ser elegível com redução de dano e imunidade à morte explícitas.");
+assert.equal(engine.abilitySupport(fierceBite, realInterpretations.get(fierceBite.id)).supported, false,
+  "Fierce Bite permanece bloqueada porque seu gatilho condicional de morte e os bônus associados ainda não estão implementados.");
+
+const lethalTestAbility = {
+  id: "audit-test--lethal-strike", character_variant_id: "audit-test-enemy", name: "Lethal Strike",
+  description_raw: "Causa 200 de dano a um inimigo.", chakra_cost: { energy: ["Tai"] },
+  effect_type: ["Physical", "Instant", "Melee"], cooldown: "0", status: "confirmed"
+};
+const lethalTestInterpretation = {
+  ability_id: lethalTestAbility.id, review_status: "manually_reviewed",
+  effects: [{ type: "damage", target: "enemy", amount: 200, evidence: "200 de dano", review_status: "manually_reviewed" }]
+};
+const deathProtectionData = {
+  characters: [...realCharacters, { id: "audit-test-enemy", base_name: "Audit Test Enemy", variant_name: "Audit Test Enemy", status: "confirmed" }],
+  abilities: [...realAbilities, lethalTestAbility],
+  interpretations: new Map([...realInterpretations, [lethalTestAbility.id, lethalTestInterpretation]])
+};
+const protectedTeams = {
+  teamA: ["temari-s", "baki", "haruno-sakura"],
+  teamB: ["audit-test-enemy", "rock-lee", "gaara-of-the-desert"]
+};
+const protectedState = engine.createMatch({...protectedTeams, data:deathProtectionData, maxHealth:100, maxRounds:6, seed:785});
+const protectedAlly = protectedState.teams[0].members.find((item) => item.id === "baki");
+protectedAlly.hp = 10;
+protectedState.teams[0].chakra.Tai = 1;
+engine.commitTurn(protectedState,0,[{characterId:"temari-s",abilityId:temariAbility.id,targetId:protectedAlly.id}]);
+assert.equal(protectedAlly.deathImmunities.length,1,"Fan Interception deve registrar a janela de imunidade à morte no aliado selecionado.");
+protectedState.teams[1].chakra.Tai = 1;
+engine.commitTurn(protectedState,1,[{characterId:"audit-test-enemy",abilityId:lethalTestAbility.id,targetId:protectedAlly.id}]);
+assert.equal(protectedAlly.alive,true,"Imunidade à morte deve impedir o KO durante sua janela.");
+assert.equal(protectedAlly.hp,1,"A imunidade à morte preserva 1 ponto de vida e não transforma o efeito em invulnerabilidade.");
+assert.equal(protectedState.teams[1].knockouts,0,"Dano letal bloqueado por imunidade não pode ser contado como KO.");
+assert.equal(protectedAlly.damageTaken,9,"A unidade protegida ainda recebe dano até o limite de 1 vida.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
 assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
 const realBatch = engine.runBatch({
