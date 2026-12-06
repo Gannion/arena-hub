@@ -746,6 +746,53 @@ const chidori = realAbilities.find((item)=>item.id==="uchiha-sasuke--chidori-2")
 assert.ok(chidori,"Chidori precisa existir no catálogo oficial.");
 assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).supported,true,
   "Chidori deve ser elegível com o requisito de Sharingan e o bônus contra alvo marcado modelados.");
+
+// Execução por limiar: o dano é resolvido antes da checagem de execute.
+const realCharacters = JSON.parse(fs.readFileSync(new URL("../data/personagens.json", import.meta.url), "utf8")).records;
+const realCombatData = { characters: realCharacters, abilities: realAbilities, interpretations: realInterpretations };
+const deathTeams = { teamA: ["baki", "sarutobi-asuma-s", "haruno-sakura"], teamB: ["uchiha-sasuke", "rock-lee", "gaara-of-the-desert"] };
+const suddenStrike = realAbilities.find((item) => item.id === "baki--sudden-strike-1");
+const decapitate = realAbilities.find((item) => item.id === "sarutobi-asuma-s--decapitate-3");
+const finalKenjutsu = realAbilities.find((item) => item.id === "killer-bee-s--final-kenjutsu-5");
+assert.equal(engine.abilitySupport(suddenStrike, realInterpretations.get(suddenStrike.id)).supported, true,
+  "Sudden Strike deve ser elegível com dano perfurante seguido de execute por limite.");
+assert.equal(engine.abilitySupport(decapitate, realInterpretations.get(decapitate.id)).supported, true,
+  "Decapitate deve ser elegível com morte instantânea por limite e bypass de invulnerabilidade.");
+assert.equal(engine.abilitySupport(finalKenjutsu, realInterpretations.get(finalKenjutsu.id)).supported, false,
+  "Final Kenjutsu permanece bloqueada até reproduzir o requisito de dano causado pelo próprio Bee no turno anterior.");
+
+const executeState = engine.createMatch({...deathTeams, data:realCombatData, maxHealth:100, maxRounds:6, seed:781});
+const executeTarget = executeState.teams[1].members[0];
+executeTarget.hp = 24;
+executeState.teams[0].chakra.Gen = 1;
+engine.commitTurn(executeState,0,[{characterId:"baki",abilityId:suddenStrike.id,targetId:executeTarget.id}]);
+assert.equal(executeTarget.alive,false,"Sudden Strike deve executar após o dano deixar o alvo com 5 ou menos de vida.");
+assert.equal(executeState.teams[0].knockouts,1,"Execute deve registrar o KO na equipe que usou a habilidade.");
+
+const executeAboveThreshold = engine.createMatch({...deathTeams, data:realCombatData, maxHealth:100, maxRounds:6, seed:782});
+const aboveTarget = executeAboveThreshold.teams[1].members[0];
+aboveTarget.hp = 26;
+executeAboveThreshold.teams[0].chakra.Gen = 1;
+engine.commitTurn(executeAboveThreshold,0,[{characterId:"baki",abilityId:suddenStrike.id,targetId:aboveTarget.id}]);
+assert.equal(aboveTarget.alive,true,"Sudden Strike não deve executar se o alvo terminar com 6 ou mais de vida.");
+assert.equal(aboveTarget.hp,6,"O dano perfurante deve ser aplicado antes da condição de execute.");
+
+const invulnerableExecute = engine.createMatch({...deathTeams, data:realCombatData, maxHealth:100, maxRounds:6, seed:783});
+const protectedTarget = invulnerableExecute.teams[1].members[0];
+protectedTarget.hp = 24;
+protectedTarget.invulnerableUntil = invulnerableExecute.round;
+invulnerableExecute.teams[0].chakra.Gen = 1;
+engine.commitTurn(invulnerableExecute,0,[{characterId:"baki",abilityId:suddenStrike.id,targetId:protectedTarget.id}]);
+assert.equal(protectedTarget.alive,true,"Sudden Strike não ignora invulnerabilidade e não pode executar o alvo protegido.");
+
+const decapitateState = engine.createMatch({...deathTeams, data:realCombatData, maxHealth:100, maxRounds:6, seed:784});
+const decapitateTarget = decapitateState.teams[1].members[0];
+decapitateTarget.hp = 25;
+decapitateTarget.invulnerableUntil = decapitateState.round;
+decapitateState.teams[0].chakra.Tai = 1;
+engine.commitTurn(decapitateState,0,[{characterId:"sarutobi-asuma-s",abilityId:decapitate.id,targetId:decapitateTarget.id}]);
+assert.equal(decapitateTarget.alive,false,"Decapitate deve matar alvo com 25 ou menos de vida mesmo sob invulnerabilidade, conforme bypass explícito.");
+assert.equal(decapitateState.teams[0].knockouts,1,"Morte instantânea sem dano deve registrar KO sem inventar dano causado.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
 assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
 const realBatch = engine.runBatch({
