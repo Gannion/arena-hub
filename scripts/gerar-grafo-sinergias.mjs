@@ -883,6 +883,12 @@ for (const [consumerId, effectType] of delayedSkillConsumers) {
   }
 }
 
+const previousGraph = read("../data/relacoes-sinergias-candidatas.json");
+const existingPairKeys = new Set((previousGraph.candidates || []).map((item) =>
+  [item.provider_ability_id,item.consumer_ability_id,item.relation].join("|")));
+console.log("NEW_GENERATED_PAIRS", JSON.stringify(candidates.filter((item) =>
+  item.relation === "damage_amplification" && item.provider_ability_id === "shizune--poison-mist-2" &&
+  !existingPairKeys.has([item.provider_ability_id,item.consumer_ability_id,item.relation].join("|")))));
 const byConsumer = {};
 for (const item of candidates) {
   byConsumer[item.consumer_character_variant_id] = (byConsumer[item.consumer_character_variant_id] || 0) + 1;
