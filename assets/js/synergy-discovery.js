@@ -316,11 +316,11 @@
         (item.opponent ? " · adversários: " + item.opponent : "") + " · " + item.notes + " · referência: " + item.evidenceReference) + '</li>'
     ).join("");
     return '<section class="analysis-evidence" data-evidence-status><strong>Estado das evidências desta composição</strong>' +
-      '<p class="meta">Candidata · recomendação gerada por relações textuais e semânticas; ainda não prova eficácia.</p>' +
-      (simulated.length ? '<p class="meta">Simulada · ' + simulated.length + ' registro(s) de simulação local. Resultados não equivalem a partidas reais.</p><ul>' + simulationDetails + '</ul>' :
-        '<p class="meta">Simulada · ainda sem registro de execução para este trio.</p>') +
-      (real.length ? '<p class="meta">Partida real documentada · ' + real.length + ' registro(s) informado(s) pelo jogador. Referências fornecidas não são verificadas automaticamente.</p><ul>' + realDetails + '</ul>' :
-        '<p class="meta">Partida real documentada · ainda sem registro de partida com evidência.</p>') +
+      '<p class="meta">Sugestão inicial · montada pela comparação das habilidades; ainda não foi comprovada em partidas.</p>' +
+      (simulated.length ? '<p class="meta">Simulações · ' + simulated.length + ' registro(s) de simulação local. Resultados não equivalem a partidas reais.</p><ul>' + simulationDetails + '</ul>' :
+        '<p class="meta">Simulações · ainda não há partidas simuladas registradas para esta equipe.</p>') +
+      (real.length ? '<p class="meta">Partidas reais documentadas · ' + real.length + ' registro(s) informado(s) pelo jogador. Referências fornecidas não são verificadas automaticamente.</p><ul>' + realDetails + '</ul>' :
+        '<p class="meta">Partidas reais · ainda não há registro documentado de uma partida desta equipe.</p>') +
       '</section>';
   }
   function recordRealMatch(detail, ids) {
@@ -372,7 +372,7 @@
           '<span>' + escapeHtml(nameOf(character)) + '</span></div>'
         ).join("") + '</div><span class="synergy-team-open">Ver estratégia e análise ↗</span></button>';
     }).join("") + '</div><div id="synergy-team-detail" class="synergy-team-detail" hidden></div>' +
-      '<p class="analysis-disclaimer">As três equipes usam somente personagens desbloqueados. A ordem prioriza evidências de interação e diversidade de estratégia; compatibilidade textual não comprova desempenho em partida.</p>';
+      '<p class="analysis-disclaimer">As três equipes usam somente personagens desbloqueados. A ordem considera interações descritas nas habilidades e variedade de estratégias; uma combinação possível ainda precisa ser testada em partida.</p>';
 
     target.querySelectorAll("[data-team-index]").forEach((button) => {
       button.addEventListener("click", () => {
@@ -406,7 +406,7 @@
             (relation.caveats || []).forEach((caveat) => { if (!item.caveats.includes(caveat)) item.caveats.push(caveat); });
           });
           const summaries = [...grouped.values()].slice(0, 5).map((relation) => {
-            const status = relation.reviewed ? "Interação revisada" : "Possível interação";
+            const status = relation.reviewed ? "Interação conferida nas descrições" : "Possível combinação";
             const abilities = relation.consumerAbilityNames.length
               ? " Pode ajudar nas habilidades " + relation.consumerAbilityNames.join(", ") + "."
               : "";
@@ -416,7 +416,7 @@
           });
           return '<div class="synergy-team-link"><strong>' + escapeHtml(names.join(" ↔ ")) +
             '</strong><p class="meta">' + escapeHtml(summaries.join(" ")) + '</p></div>';
-        }).join("") : '<p class="meta">Não há relação entre personagens registrada para este trio. A composição foi formada pela cobertura de funções dos kits, sem afirmar sinergia confirmada.</p>';
+        }).join("") : '<p class="meta">Não encontramos uma interação específica entre estes três personagens. A equipe foi montada porque seus personagens oferecem recursos diferentes; isso não significa que tenham um combo comprovado.</p>';
         let analysisMarkup = '';
         let analysisError = '';
         try {
@@ -433,8 +433,8 @@
           '<section class="analysis-evidence"><strong>Plano estratégico da equipe</strong><p class="meta">' +
           escapeHtml(team.strategy.description) + '</p><p class="meta">' +
           (team.fallback ? 'Esta composição foi montada por cobertura dos kits; não foi encontrada evidência suficiente para classificá-la como sinergia confirmada.' :
-            'A estratégia foi selecionada pelas relações registradas entre os integrantes e pela cobertura de funções identificadas nos kits.') +
-          '</p></section><h5>Relações encontradas entre os integrantes</h5>' + relationMarkup +
+            'A estratégia foi selecionada pelas relações registradas entre os integrantes e pela variedade de recursos encontrados nas habilidades.') +
+          '</p></section><h5>Como as habilidades dos integrantes podem interagir</h5>' + relationMarkup +
           evidenceStatusMarkup(team.ids) +
           '<details class="analysis-evidence"><summary>Registrar evidência de partida real</summary>' +
           '<form data-real-evidence-form class="real-evidence-form">' +
