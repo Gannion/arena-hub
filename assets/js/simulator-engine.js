@@ -57,6 +57,7 @@
       return number(effect.amount) !== null && /self|ally|team/.test(target);
     }
     if (type === "invulnerability") return duration(effect.duration) !== null && /self|ally/.test(target);
+    if (type === "death_immunity") return duration(effect.duration) !== null && ["self", "ally"].includes(target) && !effect.trigger;
     if (type === "stun") {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
       const knownScopes = new Set(["all", "physical", "chakra", "affliction", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
@@ -284,7 +285,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], deathImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -352,6 +353,7 @@
       unit.suppressedMechanics = unit.suppressedMechanics.filter((effect) => effect.until >= state.round);
       unit.stacks = unit.stacks.filter((effect) => effect.until === undefined || effect.until >= state.round);
       unit.reactiveEffects = unit.reactiveEffects.filter((effect) => effect.until === undefined || effect.until >= state.round);
+      unit.deathImmunities = (unit.deathImmunities || []).filter((effect) => effect.until >= state.round);
       unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
     });
@@ -454,7 +456,8 @@
         remaining = Math.max(0, remaining - target.damageReduction);
       }
     }
-    const dealt = Math.min(target.hp, remaining);
+    const deathProtected = (target.deathImmunities || []).some((effect) => effect.until >= state.round);
+    const dealt = Math.min(Math.max(0, target.hp - (deathProtected ? 1 : 0)), remaining);
     const wasAlive = target.hp > 0;
     target.hp -= dealt;
     target.alive = target.hp > 0;
@@ -811,6 +814,15 @@
         target.hp = Math.min(target.maxHp, target.hp + amount);
         return { target: target.name, effect: type, value: target.hp - before };
       });
+    }
+    if (type === "death_immunity") {
+      const selected = targets.length ? targets : [];
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      selected.forEach((targetUnit) => targetUnit.deathImmunities.push({
+        sourceAbilityId: ability.id, sourceSide: side, until
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: "não pode ser eliminado por " + durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "invulnerability") {
       const selected = targets.length ? targets : [actor];
