@@ -881,6 +881,15 @@ for (const [consumerId, effectType] of delayedSkillConsumers) {
   }
 }
 
+const previousGraph = read("../data/relacoes-sinergias-candidatas.json");
+const expectedPoisonPairs = (previousGraph.candidates || []).filter((item) =>
+  item.relation === "damage_amplification" && item.provider_ability_id === "shizune--poison-mist-2");
+const generatedPoisonIds = new Set(candidates.filter((item) =>
+  item.relation === "damage_amplification" && item.provider_ability_id === "shizune--poison-mist-2")
+  .map((item) => item.consumer_ability_id));
+console.log("POISON_DIFF", JSON.stringify(expectedPoisonPairs
+  .filter((item) => !generatedPoisonIds.has(item.consumer_ability_id))
+  .map((item) => ({id:item.consumer_ability_id,evidence:item.consumer_effect_evidence}))));
 const byConsumer = {};
 for (const item of candidates) {
   byConsumer[item.consumer_character_variant_id] = (byConsumer[item.consumer_character_variant_id] || 0) + 1;
