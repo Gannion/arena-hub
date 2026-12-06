@@ -751,6 +751,10 @@ assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).
 const realCharacters = JSON.parse(fs.readFileSync(new URL("../data/personagens.json", import.meta.url), "utf8")).records;
 const realCombatData = { characters: realCharacters, abilities: realAbilities, interpretations: realInterpretations };
 const deathTeams = { teamA: ["baki", "sarutobi-asuma-s", "haruno-sakura"], teamB: ["uchiha-sasuke", "rock-lee", "gaara-of-the-desert"] };
+const concealedAttack = realAbilities.find((item) => item.id === "umino-iruka--concealed-attack-5");
+assert.equal(concealedAttack?.cooldown,"0","Concealed Attack deve registrar cooldown None como zero, conforme BU 2.1.3 oficial.");
+assert.notEqual(engine.abilitySupport(concealedAttack,realInterpretations.get(concealedAttack.id)).reason,
+  "Custo ou cooldown ausente/não reconhecido.","Cooldown de Concealed Attack não pode continuar como campo ausente.");
 const suddenStrike = realAbilities.find((item) => item.id === "baki--sudden-strike-1");
 const decapitate = realAbilities.find((item) => item.id === "sarutobi-asuma-s--decapitate-3");
 const finalKenjutsu = realAbilities.find((item) => item.id === "killer-bee-s--final-kenjutsu-5");
