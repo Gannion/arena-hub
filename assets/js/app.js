@@ -957,15 +957,15 @@ function renderSuggestions() {
     ].filter(Boolean).join(" · ") || (suggestion.score.analysisLimited
         ? "sinergias detalhadas não avaliadas nesta etapa" : "nenhuma interação entre personagens identificada");
     return '<article class="suggestion-item"><div class="card-topline"><strong>Composição ' + (index + 1) +
-      '</strong><span class="meta">' + roles.length + '/6 funções cobertas</span></div><ol>' +
+      '</strong><span class="meta">' + roles.length + '/6 papéis que a equipe consegue desempenhar</span></div><ol>' +
       names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") + '</ol><p class="meta">' +
-      escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><p class="meta">Funções não identificadas: ' +
+      escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><p class="meta">Papéis que a equipe talvez não consiga desempenhar: ' +
       escapeHtml(missingRoles.length ? missingRoles.join(" · ") : "nenhuma função identificada") +
       '</p><p class="meta">Pontos de atenção: ' + pairRisks.resourcePressure + ' pressão(ões) de custo sobre aliado · ' +
-      pairRisks.explicitInterference + ' possível(is) interferência(s) explícita(s) · ' +
-      pairRisks.graphConflicts + ' conflito(s) semântico(s) condicional(is) no grafo</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
+      pairRisks.explicitInterference + ' efeito(s) que pode(m) atrapalhar habilidade(s) de aliado(s) · ' +
+      pairRisks.graphConflicts + ' possível(is) conflito(s) entre efeitos, dependendo das condições</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
       index + '">Usar no montador</button></article>';
-  }).join("") + '</div><p class="analysis-disclaimer">Sugestões por cobertura textual das habilidades, não por taxa de vitória. Não são simulações nem comprovam sinergia competitiva.</p>';
+  }).join("") + '</div><p class="analysis-disclaimer">Sugestões feitas pela comparação das descrições das habilidades. Ainda não foram testadas em partidas e não garantem vantagem ou vitória.</p>';
   $("#recommendations").querySelectorAll("[data-suggestion-index]").forEach((button) => {
     button.addEventListener("click", () => {
       const suggestion = generatedSuggestions[Number(button.dataset.suggestionIndex)];
@@ -1246,17 +1246,17 @@ function candidateInteractionMarkup(profiles) {
     control_counterplay: "Controle e contrajogo",
     kit_sequence: "Sequência interna de kit"
   };
-  return '<section class="analysis-evidence"><strong>Possíveis combinações entre personagens</strong><p class="meta">Estas combinações foram sugeridas pela descrição das habilidades, mas não garantem um combo em partida. Confira se alvo, duração, custo e condições permitem usar os efeitos em conjunto.</p><ul>' +
+  return '<section class="analysis-evidence"><strong>Possíveis combinações entre personagens</strong><p class="meta">Estas combinações parecem possíveis pelas descrições, mas ainda precisam ser conferidas em partida. Verifique se os alvos, custos, condições e duração permitem que as habilidades funcionem juntas.</p><ul>' +
     matches.map((match) => '<li><b>' + escapeHtml(match.provider.variant_name || match.provider.base_name) + ' — ' +
       escapeHtml(match.providerAbility.name) + '</b> → <b>' +
       escapeHtml(match.consumer.variant_name || match.consumer.base_name) + ' — ' +
-      escapeHtml(match.consumerAbility.name) + '</b><p class="meta">Tipo de interação: ' +
-      escapeHtml(familyLabels[match.family] || match.family || "não classificada") + '. Possível combinação: ' +
+      escapeHtml(match.consumerAbility.name) + '</b><p class="meta">Como as habilidades podem se relacionar: ' +
+      escapeHtml(familyLabels[match.family] || match.family || "não classificada") + '. Relação identificada: ' +
       escapeHtml(match.relation) + '. ' + escapeHtml(match.reason) + '</p><p class="meta">Evidência do parceiro: ' +
       escapeHtml(match.effect.evidence) + '</p>' +
-      (match.effect.trigger ? '<p class="meta">Gatilho: ' + escapeHtml(match.effect.trigger) + '</p>' : '') +
-      (match.effect.scope ? '<p class="meta">Escopo: ' + escapeHtml(match.effect.scope) + '</p>' : '') +
-      (match.effect.duration ? '<p class="meta">Duração: ' + escapeHtml(match.effect.duration) + '</p>' : '') +
+      (match.effect.trigger ? '<p class="meta">Condição para ativar: ' + escapeHtml(match.effect.trigger) + '</p>' : '') +
+      (match.effect.scope ? '<p class="meta">Habilidades afetadas: ' + escapeHtml(match.effect.scope) + '</p>' : '') +
+      (match.effect.duration ? '<p class="meta">Tempo de duração: ' + escapeHtml(match.effect.duration) + '</p>' : '') +
       (match.effect.limitations?.length ? '<p class="meta">Limitações: ' + escapeHtml(match.effect.limitations.join("; ")) + '</p>' : '') +
       '<p class="meta">Descrição da habilidade beneficiada: ' +
       formatGameDescription(match.consumerAbility.description_raw || "") + '</p></li>').join("") +
@@ -1284,9 +1284,9 @@ function semanticSynergyMarkup(profiles) {
         '</p><p class="meta"><b>Trecho da habilidade:</b> ' + escapeHtml(hit.effect.evidence || "Trecho não disponível.") +
         '</p><p class="meta">Alvo: ' + escapeHtml(hit.effect.target) +
         (hit.effect.recipient_options?.length ? ' · Pode atingir: ' + escapeHtml(hit.effect.recipient_options.join(" ou ")) : '') +
-        (hit.effect.scope ? ' · Escopo: ' + escapeHtml(hit.effect.scope) : '') +
-        (hit.effect.duration ? ' · Duração: ' + escapeHtml(hit.effect.duration) : '') +
-        (hit.effect.trigger ? ' · Gatilho: ' + escapeHtml(hit.effect.trigger) : '') +
+        (hit.effect.scope ? ' · Habilidades afetadas: ' + escapeHtml(hit.effect.scope) : '') +
+        (hit.effect.duration ? ' · Tempo de duração: ' + escapeHtml(hit.effect.duration) : '') +
+        (hit.effect.trigger ? ' · Condição para ativar: ' + escapeHtml(hit.effect.trigger) : '') +
         (hit.effect.limitations?.length ? ' · Limitações: ' + escapeHtml(hit.effect.limitations.join("; ")) : '') +
         '</p></li>').join("") + '</ul>'
       : '<p class="meta">Nenhum efeito de outro personagem foi identificado como parceiro desta habilidade. A habilidade do próprio personagem pode oferecer suporte interno.</p>';
@@ -1313,7 +1313,7 @@ function semanticSynergyMarkup(profiles) {
         '</ul><p class="meta">Remover ou roubar chakra do adversário não reabastece Minato automaticamente. Só conte como geração se a descrição transferir chakra para um aliado.</p></div>'
       : "";
     return '<section class="semantic-synergy"><h5>' + escapeHtml(rule.title) + '</h5><p><b>Personagem que aproveita:</b> ' +
-      escapeHtml(consumerName) + ' — ' + escapeHtml(consumerAbility.name) + '</p><p class="meta">Tipo de interação: ' +
+      escapeHtml(consumerName) + ' — ' + escapeHtml(consumerAbility.name) + '</p><p class="meta">Como as habilidades podem se relacionar: ' +
       escapeHtml(familyLabels[rule.relation] || rule.relation) + '</p><p class="meta">' +
       escapeHtml(rule.consumer_condition.description) + '</p><p><b>Efeitos de outros personagens que podem ajudar:</b></p>' +
       providerMarkup + internalNote + disruptionMarkup + '<p class="analysis-disclaimer">' +
@@ -1430,7 +1430,7 @@ function graphConflictCandidatesForPair(profiles) {
 }
 
 function graphCandidateEvidenceMarkup(items) {
-  if (!items.length) return '<p class="meta">Nenhum candidato global do grafo encontrado para esta dupla. Isso não prova incompatibilidade.</p>';
+  if (!items.length) return '<p class="meta">Não encontramos outra combinação registrada para esta dupla. Isso não significa que os personagens sejam incompatíveis.</p>';
   const visible = items.slice(0, 8);
   return '<details class="graph-candidate-details"><summary>Ver evidências do grafo (' + items.length + ')</summary><ul>' +
     visible.map((item) => {
@@ -1443,21 +1443,21 @@ function graphCandidateEvidenceMarkup(items) {
         ' — ' + escapeHtml(consumer?.name || item.consumer_ability_id) + ' ← ' +
         escapeHtml(providerCharacter?.variant_name || providerCharacter?.base_name || item.provider_character_variant_id) +
         ' — ' + escapeHtml(provider?.name || item.provider_ability_id) +
-        '<p class="meta">Consumidora: ' + escapeHtml(item.consumer_evidence || "Evidência não disponível") +
-        '</p><p class="meta">Provedora: ' + escapeHtml(item.provider_evidence || "Evidência não disponível") +
+        '<p class="meta">Habilidade que aproveita: ' + escapeHtml(item.consumer_evidence || "Evidência não disponível") +
+        '</p><p class="meta">Habilidade que prepara: ' + escapeHtml(item.provider_evidence || "Evidência não disponível") +
         '</p><p class="meta">' + escapeHtml(item.reason || "") + '</p>' +
         ((item.provider_effect_duration || item.provider_effect_trigger || item.consumer_effect_duration || item.consumer_effect_trigger) ?
-          '<p class="meta">Janela/gatilhos: ' +
-          (item.provider_effect_duration ? 'Provedora: ' + escapeHtml(item.provider_effect_duration) : '') +
-          (item.provider_effect_trigger ? ' · Gatilho provedor: ' + escapeHtml(item.provider_effect_trigger) : '') +
-          (item.consumer_effect_duration ? ' · Consumidora: ' + escapeHtml(item.consumer_effect_duration) : '') +
-          (item.consumer_effect_trigger ? ' · Gatilho consumidor: ' + escapeHtml(item.consumer_effect_trigger) : '') +
+          '<p class="meta">Quando e por quanto tempo a interação pode acontecer: ' +
+          (item.provider_effect_duration ? 'Habilidade que prepara: ' + escapeHtml(item.provider_effect_duration) : '') +
+          (item.provider_effect_trigger ? ' · Condição da habilidade que prepara: ' + escapeHtml(item.provider_effect_trigger) : '') +
+          (item.consumer_effect_duration ? ' · Habilidade que aproveita: ' + escapeHtml(item.consumer_effect_duration) : '') +
+          (item.consumer_effect_trigger ? ' · Condição da habilidade que aproveita: ' + escapeHtml(item.consumer_effect_trigger) : '') +
           '</p>' : '') +
-        (item.provider_effect_limitations?.length ? '<p class="meta">Limitações do provedor: ' + escapeHtml(item.provider_effect_limitations.join("; ")) + '</p>' : '') +
+        (item.provider_effect_limitations?.length ? '<p class="meta">Limitações da habilidade que prepara: ' + escapeHtml(item.provider_effect_limitations.join("; ")) + '</p>' : '') +
         (item.caveats?.length ? '<p class="meta">Ressalvas: ' + escapeHtml(item.caveats.join("; ")) + '</p>' : '') +
         '</li>';
     }).join("") + '</ul>' +
-    (items.length > visible.length ? '<p class="meta">Exibindo ' + visible.length + ' de ' + items.length + ' candidatos desta dupla.</p>' : '') +
+    (items.length > visible.length ? '<p class="meta">Exibindo ' + visible.length + ' de ' + items.length + ' possíveis combinações desta dupla.</p>' : '') +
     '</details>';
 }
 
@@ -1487,12 +1487,12 @@ function pairAnalysisMarkup(profiles) {
       });
     }
   }
-  return '<section class="analysis-evidence"><strong>Análise dos pares</strong><p class="meta">Cada dupla é avaliada separadamente antes da leitura do trio. Menções nominais são pistas para conferir, não prova automática de sinergia. A ausência de uma relação detectada não prova incompatibilidade.</p>' +
-    pairs.map((pair) => '<div class="pair-analysis"><b>' + escapeHtml(pair.names.join(" + ")) + '</b><p class="meta">Combinações analisadas: ' + pair.reviewedRuleCount + ' · Habilidades parceiras: ' +
-      pair.reviewedCount + ' · Possíveis interações: ' + pair.candidates.length + ' · Funções cobertas: ' +
+  return '<section class="analysis-evidence"><strong>Como cada dupla pode funcionar</strong><p class="meta">Cada dupla é avaliada separadamente antes da leitura do trio. Menções nominais são pistas para conferir, não prova automática de sinergia. A ausência de uma relação detectada não prova incompatibilidade.</p>' +
+    pairs.map((pair) => '<div class="pair-analysis"><b>' + escapeHtml(pair.names.join(" + ")) + '</b><p class="meta">Regras conferidas: ' + pair.reviewedRuleCount + ' · Habilidades que podem interagir: ' +
+      pair.reviewedCount + ' · Possíveis combinações: ' + pair.candidates.length + ' · Funções cobertas: ' +
       (pair.roles.length ? pair.roles.map((role) => escapeHtml(role.label) + ' (' + role.count + '/2)').join(", ") : "nenhuma identificada") + '</p>' +
       (pair.reviewed.length ? '<p class="meta">Regras: ' + pair.reviewed.map((match) => escapeHtml(match.rule.title)).join("; ") + '</p>' : '') +
-      '<p class="meta">Análise adicional ' + escapeHtml(synergyGraphSummary?.balance_version || balanceUpdate?.version || "sem versão") + ': ' + pair.graphCandidates.length + ' possível(is) combinação(ões) ainda não confirmada(s).</p>' +
+      '<p class="meta">Comparação adicional das habilidades ' + escapeHtml(synergyGraphSummary?.balance_version || balanceUpdate?.version || "sem versão") + ': ' + pair.graphCandidates.length + ' possível(is) combinação(ões) ainda não confirmada(s).</p>' +
       graphCandidateEvidenceMarkup(pair.graphCandidates) +
       (pair.references.length ? '<ul>' + pair.references.map((reference) => '<li>' +
         (reference.isTermination ? '<b>Possível encerramento/interferência:</b> ' : '<b>Menção nominal:</b> ') +
@@ -1504,8 +1504,8 @@ function pairAnalysisMarkup(profiles) {
           escapeHtml(conflict.sourceAbility.name) + ' pode aumentar custos do aliado ' +
           escapeHtml(conflict.targetCharacter) + '; esse aliado tem ' + conflict.targetCostSkills.length +
           ' habilidade(s) com custo de chakra no kit; conferir quais estão no escopo afetado. <span class="meta">Base da análise: ' + escapeHtml(conflict.effect.evidence) +
-          (conflict.effect.duration ? ' · Duração: ' + escapeHtml(conflict.effect.duration) : '') +
-          (conflict.effect.trigger ? ' · Gatilho: ' + escapeHtml(conflict.effect.trigger) : '') +
+          (conflict.effect.duration ? ' · Tempo de duração: ' + escapeHtml(conflict.effect.duration) : '') +
+          (conflict.effect.trigger ? ' · Condição para ativar: ' + escapeHtml(conflict.effect.trigger) : '') +
           (conflict.effect.limitations?.length ? ' · Limitações: ' + escapeHtml(conflict.effect.limitations.join("; ")) : '') +
           '</span></li>').join("") + '</ul>' : '') +
       '</div>').join("") + '</section>';
@@ -1527,9 +1527,9 @@ function trioSynthesisMarkup(profiles) {
       explicitInterferences.push(...explicitCrossCharacterReferences(pair).filter((item) => item.isTermination));
     }
   }
-  return '<section class="analysis-evidence"><strong>Síntese do trio</strong><p class="meta">Combinações identificadas: ' +
+  return '<section class="analysis-evidence"><strong>Visão geral da equipe</strong><p class="meta">Combinações identificadas: ' +
     reviewed.length + ' · Habilidades parceiras compatíveis: ' + reviewedProviders +
-    ' · Possíveis interações: ' + candidates.length + ' · Funções identificadas: ' +
+    ' · Possíveis combinações: ' + candidates.length + ' · Papéis identificados: ' +
     coverage.filter((role) => role.count > 0).length + '/' + coverage.length + '</p>' +
     (missingRoles.length ? '<p class="meta"><b>Lacunas de função:</b> ' +
       missingRoles.map((role) => escapeHtml(role.label)).join(", ") + '</p>' :
@@ -1540,7 +1540,7 @@ function trioSynthesisMarkup(profiles) {
       ' menção(ões) de encerramento/remoção de habilidade de outro kit; revisar o contexto antes de concluir conflito.</p>' : '') +
     (graphConflicts.length ? '<p class="meta"><b>Possíveis conflitos entre efeitos:</b> ' + graphConflicts.length +
       ' par(es) com supressão global, lockout ou interferência; conferir as evidências e ressalvas na análise de cada dupla.</p>' : '') +
-    '<p class="analysis-disclaimer">A síntese organiza evidências e lacunas. Não é nota de força, simulação nem previsão de vitória.</p></section>';
+    '<p class="analysis-disclaimer">Esta análise reúne interações possíveis e pontos que merecem atenção. Não é uma nota de força, uma simulação ou uma previsão de vitória.</p></section>';
 }
 
 function renderTeamAnalysis(team) {
