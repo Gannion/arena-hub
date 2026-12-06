@@ -895,7 +895,7 @@ const grantDefenseInterpretation = {
     {type:"damage_reduction",target:"self",duration:"1 turno",amount:15,evidence:"15 de redução de dano",review_status:"manually_reviewed"}
   ]
 };
-const suppressionData = {
+const auditSuppressionData = {
   characters:[...realCharacters,
     {id:"audit-test-suppressor",base_name:"Audit Test Suppressor",variant_name:"Audit Test Suppressor",status:"confirmed"},
     {id:"audit-test-target",base_name:"Audit Test Target",variant_name:"Audit Test Target",status:"confirmed"}],
@@ -906,20 +906,20 @@ const suppressionData = {
 };
 assert.equal(engine.abilitySupport(suppressionAbility,suppressionInterpretation).supported,true,
   "Supressão global de redução de dano e invulnerabilidade deve aceitar o alvo plural explícito.");
-const suppressionState = engine.createMatch({
+const auditSuppressionState = engine.createMatch({
   teamA:["audit-test-suppressor","baki","haruno-sakura"],
   teamB:["audit-test-target","rock-lee","gaara-of-the-desert"],
-  data:suppressionData,maxHealth:100,maxRounds:6,seed:787
+  data:auditSuppressionData,maxHealth:100,maxRounds:6,seed:787
 });
-const suppressedTarget = suppressionState.teams[1].members[0];
-suppressionState.teams[0].chakra.Tai = 1;
-engine.commitTurn(suppressionState,0,[{characterId:"audit-test-suppressor",abilityId:suppressionAbility.id}]);
-assert.ok(suppressedTarget.suppressedMechanics.some((item)=>item.mechanic==="invulnerability"&&item.until>=suppressionState.round),
+const suppressedTarget = auditSuppressionState.teams[1].members[0];
+auditSuppressionState.teams[0].chakra.Tai = 1;
+engine.commitTurn(auditSuppressionState,0,[{characterId:"audit-test-suppressor",abilityId:suppressionAbility.id}]);
+assert.ok(suppressedTarget.suppressedMechanics.some((item)=>item.mechanic==="invulnerability"&&item.until>=auditSuppressionState.round),
   "A supressão de invulnerabilidade deve ser aplicada ao grupo de inimigos.");
-assert.ok(suppressedTarget.suppressedMechanics.some((item)=>item.mechanic==="damage_reduction"&&item.until>=suppressionState.round),
+assert.ok(suppressedTarget.suppressedMechanics.some((item)=>item.mechanic==="damage_reduction"&&item.until>=auditSuppressionState.round),
   "A supressão de redução de dano deve ser aplicada ao grupo de inimigos.");
-suppressionState.teams[1].chakra.Tai = 1;
-engine.commitTurn(suppressionState,1,[{characterId:"audit-test-target",abilityId:grantDefenseAbility.id}]);
+auditSuppressionState.teams[1].chakra.Tai = 1;
+engine.commitTurn(auditSuppressionState,1,[{characterId:"audit-test-target",abilityId:grantDefenseAbility.id}]);
 assert.equal(suppressedTarget.invulnerableUntil,0,"Durante a supressão, o alvo não pode receber nova invulnerabilidade.");
 assert.equal(suppressedTarget.damageReduction,0,"Durante a supressão, o alvo não pode receber nova redução de dano.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
