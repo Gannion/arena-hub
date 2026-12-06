@@ -28,8 +28,19 @@
   function renderOptions(control) {
     const term = normalize(control.input.value);
     const excluded = control.select.matches(".team-select") ? selectedIds(control.selector) : [];
-    const options = [...control.select.options].filter((option) => option.value &&
-      !excluded.includes(option.value) && (!term || normalize(option.textContent).includes(term)));
+    const rank = (label) => {
+      const name = normalize(label);
+      if (!term) return 0;
+      if (name === term) return 0;
+      if (name.startsWith(term)) return 1;
+      const tokens = name.split(/[^a-z0-9]+/).filter(Boolean);
+      if (tokens.some((token) => token.startsWith(term))) return 2;
+      return 99;
+    };
+    const options = [...control.select.options]
+      .filter((option) => option.value && !excluded.includes(option.value) && rank(option.textContent) < 99)
+      .sort((a, b) => rank(a.textContent) - rank(b.textContent) ||
+        normalize(a.textContent).localeCompare(normalize(b.textContent), "pt-BR"));
     control.list.innerHTML = options.length
       ? options.slice(0, 30).map((option) =>
         '<button class="character-search-option" type="button" role="option" data-character-id="' +
