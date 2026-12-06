@@ -126,3 +126,10 @@ assert.ok(discoverySource.includes('!fullPool && !pinnedIds.length && provider.i
   "A busca por dupla obrigatória deve incluir sinergias revisadas, mesmo sem ninja âncora.");
 assert.ok(discoverySource.includes('pinnedIds.length === 2'),
   "O modo de missão deve manter exatamente dois personagens fixos.");
+
+assert.ok(discoverySource.includes('pinnedIds.length === 2 ? available.length < 3 : available.length < 4'),
+  "Com uma dupla obrigatória, basta haver um terceiro personagem desbloqueado; a busca normal mantém o mínimo para comparar equipes.");
+assert.ok(discoverySource.includes("Encontramos 1 opção para completar a dupla."),
+  "O resultado deve aceitar e explicar uma única opção válida para completar a dupla.");
+assert.ok(discoverySource.includes("Encontramos ' + teams.length + ' opções para comparar"),
+  "O montador deve informar quantas opções de terceiro personagem realmente encontrou.");
