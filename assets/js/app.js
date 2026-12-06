@@ -822,7 +822,7 @@ function startSynergyDiscovery() {
   synergyRules.forEach((rule) => {
     if (!unlockedIds.has(rule.consumer_character_variant_id)) return;
     if (anchorId && rule.consumer_character_variant_id !== anchorId) {
-      // O ninja escolhido também pode ser o parceiro de uma habilidade consumidora.
+      // O ninja escolhido também pode ser o parceiro de uma habilidade que aproveita o efeito.
       if (rule.provider_match.required_character_variant_id &&
           rule.provider_match.required_character_variant_id !== anchorId) return;
     }
@@ -961,7 +961,7 @@ function renderSuggestions() {
       names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") + '</ol><p class="meta">' +
       escapeHtml(roles.join(" · ")) + '</p><p class="meta">' + escapeHtml(interactionSummary) + '</p><p class="meta">Papéis que a equipe talvez não consiga desempenhar: ' +
       escapeHtml(missingRoles.length ? missingRoles.join(" · ") : "nenhuma função identificada") +
-      '</p><p class="meta">Pontos de atenção: ' + pairRisks.resourcePressure + ' pressão(ões) de custo sobre aliado · ' +
+      '</p><p class="meta">Pontos de atenção: ' + pairRisks.resourcePressure + ' habilidade(s) que podem encarecer técnicas de aliados · ' +
       pairRisks.explicitInterference + ' efeito(s) que pode(m) atrapalhar habilidade(s) de aliado(s) · ' +
       pairRisks.graphConflicts + ' possível(is) conflito(s) entre efeitos, dependendo das condições</p><button class="action-button use-suggestion" type="button" data-suggestion-index="' +
       index + '">Usar no montador</button></article>';
@@ -1117,7 +1117,7 @@ function isStunEffect(effect) {
 }
 
 function isDefenseDisruptionEffect(effect) {
-  return effectTypeIncludes(effect, ["defense_lock", "defense_suppression", "destroy_defense", "defense_destruction", "disable_defense", "bypass_invulnerability", "damage_reduction_removal", "defensive_effect_bypass", "defense_impedimento de uso"]) ||
+  return effectTypeIncludes(effect, ["defense_lock", "defense_suppression", "destroy_defense", "defense_destruction", "disable_defense", "bypass_invulnerability", "damage_reduction_removal", "defensive_effect_bypass", "defense_lockout"]) ||
     /(?:não poderá|não pode|incapaz de).{0,60}(?:reduzir dano|se tornar invulnerável)|(?:ignora|ignorar|remove|destrói).{0,50}(?:invulnerabilidade|defesa destrutível|redução de dano)/i.test(effect?.evidence || "");
 }
 
@@ -1420,7 +1420,7 @@ const GRAPH_CONFLICT_RELATIONS = new Set([
   "enemy_named_skill_termination_interference",
   "enemy_skill_delay_timing_interaction",
   "enemy_ability_replacement_timing_interaction",
-  "enemy_followup_impedimento de uso_conflict",
+  "enemy_followup_lockout_conflict",
   "global_healing_suppression_conflict",
   "global_destructible_defense_suppression_conflict"
 ]);
