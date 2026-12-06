@@ -545,7 +545,7 @@
     start.disabled = true;
     cancel.hidden = false;
     progress.hidden = false;
-    progress.textContent = fullPool ? "Preparando análise completa da pool…" : "Preparando análise do ninja escolhido…";
+    progress.textContent = pinnedIds.length ? "Preparando sugestões para a dupla obrigatória…" : (fullPool ? "Preparando análise completa da pool…" : "Preparando análise do ninja escolhido…");
     target.innerHTML = '<p class="meta">Vamos analisar as relações em pequenos lotes. Você pode navegar pelo Arena Hub enquanto o processamento continua.</p>';
 
     const unlockedIds = new Set(available.map((character) => character.id));
@@ -565,7 +565,7 @@
         if (provider.id === rule.consumer_character_variant_id) return;
         if (rule.provider_match.required_character_variant_id &&
             provider.id !== rule.provider_match.required_character_variant_id) return;
-        if (!fullPool && provider.id !== anchorId && rule.consumer_character_variant_id !== anchorId) return;
+        if (!fullPool && !pinnedIds.length && provider.id !== anchorId && rule.consumer_character_variant_id !== anchorId) return;
         ruleTasks.push({ rule, provider });
       });
     });
