@@ -93,11 +93,12 @@ assert.ok(discoverySource.includes('data-test-team') &&
 assert.ok(simulatorUI.includes('arenaHub:simulate-team') &&
   simulatorUI.includes('Equipe sugerida carregada na Equipe A'),
   "O simulador precisa receber a equipe selecionada sem exigir redigitação dos três ninjas.");
-assert.ok(discoverySource.includes("Candidata") &&
-  discoverySource.includes("Partida real documentada") &&
+assert.ok(discoverySource.includes("Sugestão inicial") &&
+  discoverySource.includes("Simulações") &&
+  discoverySource.includes("Partidas reais documentadas") &&
   discoverySource.includes("evidenceReference") &&
   discoverySource.includes("TEAM_EVIDENCE_KEY"),
-  "O detalhe da equipe deve separar candidatas, simulações e registros de partidas reais com referência.");
+  "O detalhe da equipe deve separar sugestões ainda não comprovadas, simulações e registros de partidas reais com referência.");
 assert.ok(simulatorUI.includes('kind: "simulation_batch"') &&
   simulatorUI.includes('kind: "simulation"'),
   "As simulações manuais e em lote precisam ser registradas localmente como evidência simulada.");
