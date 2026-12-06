@@ -1139,6 +1139,41 @@
           "limitations": [
             "O efeito atordoa as habilidades do alvo; não significa necessariamente impedir todas as ações do personagem."
           ]
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "duration": "1 turno",
+          "suppression": "damage_reduction",
+          "evidence": "reduzir dano",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "duration": "1 turno",
+          "suppression": "invulnerability",
+          "evidence": "se tornar invulnerável",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "damage",
+          "target": "random_enemy",
+          "exclude_selected_target": true,
+          "amount": 20,
+          "damage_type": "normal",
+          "evidence": "receber 20 de dano",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "mechanic_piercing",
+          "target": "random_enemy",
+          "evidence": "ignora invulnerabilidade",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
         }
       ],
       "review_status": "manually_reviewed",
