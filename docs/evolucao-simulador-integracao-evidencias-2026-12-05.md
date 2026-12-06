@@ -198,3 +198,14 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - **Sand Clone Trap** foi validada com a sequência real: o primeiro inimigo que tenta uma habilidade ofensiva é counterado, recebe 10 de dano affliction e ganha 1 Venom Stack. O gatilho é removido de todos os possíveis atacantes após o primeiro counter bem-sucedido.
 - O teste executa dois atacantes no mesmo turno: o primeiro é counterado e recebe dano/stack; o segundo consegue agir normalmente e não recebe Venom Stack.
 - A validação completa passou no commit `60969df`. Cobertura atual: **140/1.031 (aprox. 13,6%)**.
+
+
+## Continuação da auditoria — execução e morte instantânea (06/12/2026)
+
+- O motor passou a reconhecer `execute` e `instant_kill` quando o limite de vida e o gatilho estão estruturados e revisados.
+- **Baki — Sudden Strike** e **Wind Blade** aplicam primeiro o dano perfurante e só então verificam o limiar de execução. O alvo não é executado se terminar acima do limite.
+- **Asuma (S) — Decapitate** mata o alvo com 25 ou menos de vida e respeita o bypass de invulnerabilidade explicitamente declarado na habilidade.
+- Regressões negativas confirmam que Sudden Strike não executa um alvo protegido por invulnerabilidade, pois não declara ignorá-la.
+- **Killer Bee (S) — Final Kenjutsu** continua fora do motor: o requisito de ter causado dano ao alvo no turno anterior ainda não está modelado. Não foi liberado apenas por reconhecer o limiar de 5 de vida.
+- Cobertura validada: **143/1.031 (13,87%)**. Permanecem fora do escopo `conditional_death`, `death_immunity`, interações com ressurreição e terminação de efeitos por morte do usuário.
+- A suíte completa passou no commit `82403a3`, incluindo os testes de execução e os testes anteriores do simulador.
