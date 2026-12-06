@@ -84,3 +84,16 @@ Não substituir valor ausente por cooldown zero. Cooldown 0 explícito é um val
 ## Regra de segurança do modelo
 
 O simulador não pode interpretar ausência de informação como ausência de efeito. Quando uma regra não estiver comprovada, a execução deve retornar **não simulável/indeterminado** e explicar o dado faltante, em vez de inventar uma resolução.
+
+
+## Atualização da cobertura — 06/12/2026
+
+A medição automatizada mais recente, executada com o catálogo completo de 1.031 habilidades, registra **143 suportadas (13,87%) e 888 bloqueadas**. O valor de 89/1.031 acima é o marco histórico da primeira implementação, não a cobertura atual.
+
+Principais motivos de bloqueio registrados pela auditoria:
+- 137 habilidades incluem invulnerabilidade ainda não reproduzida no escopo necessário.
+- 81 dependem de persistência ou passivas ainda não reproduzidas.
+- 31 combinam efeitos que exigem alvos/destinatários diferentes na mesma habilidade.
+- Outras pendências incluem bônus condicionais, stun com escopos especiais, dano contínuo, custos e remoções/supressões específicas.
+
+A execução por limiar e morte instantânea foi acrescentada com regressões para Baki e Asuma (S). A morte condicional de Life Link, a imunidade à morte e os efeitos que encerram quando o usuário morre continuam não simuláveis. A suíte completa passou no commit `82403a3`; mudanças posteriores de limpeza do gerador e sincronização do grafo ainda precisam de uma nova execução final de CI.
