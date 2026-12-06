@@ -651,8 +651,8 @@
     });
   };
   refreshRequiredCharacters();
-  document.addEventListener("arenaHub:data-ready", refreshRequiredCharacters);
-  document.addEventListener("arenaHub:collection-updated", refreshRequiredCharacters);
+  window.addEventListener("arenaHub:data-ready", refreshRequiredCharacters);
+  window.addEventListener("arenaHub:collection-updated", refreshRequiredCharacters);
   start.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
