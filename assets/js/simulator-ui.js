@@ -146,7 +146,7 @@
       const rawEffects = interpretation?.effects || [];
       const potentialOffense = rawEffects.some((effect) =>
         /damage|dano|piercing|affliction/i.test(String(effect.type || "")) ||
-        /<Damage>|causando \\d+ de dano|\\d+ de dano perfurante/i.test(String(effect.evidence || "")));
+        /<Damage>|causando \d+ de dano|\d+ de dano perfurante/i.test(String(effect.evidence || "")));
       if (!potentialOffense) return;
       const result = ArenaSimulatorEngine.abilitySupport(ability, interpretation);
       const executableDamage = result.supported && (result.effects || []).some((effect) =>
