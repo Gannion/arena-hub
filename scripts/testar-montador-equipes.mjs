@@ -19,6 +19,14 @@ function extractFunction(name) {
   throw new Error(`Função não fechada: ${name}`);
 }
 
+const builderSearchSource = fs.readFileSync(new URL("../assets/js/builder-search.js", import.meta.url), "utf8");
+assert.ok(builderSearchSource.includes("if (name.startsWith(term))"),
+  "A busca deve priorizar nomes que começam pelo termo digitado.");
+assert.ok(builderSearchSource.includes("tokens.some((token) => token.startsWith(term))"),
+  "A busca deve aceitar prefixos no início de cada palavra do nome.");
+assert.ok(!builderSearchSource.includes("normalize(option.textContent).includes(term)"),
+  "A busca não pode retornar qualquer ocorrência interna das letras digitadas.");
+
 const internalComboFunction = extractFunction("explicitInternalCombos");
 const abilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records || [];
 const abilitiesByCharacterId = new Map();
