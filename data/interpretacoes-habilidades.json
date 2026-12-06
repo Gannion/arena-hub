@@ -1,7 +1,7 @@
 {
   "version": 2,
   "generated_at": "2026-12-03",
-  "method": "Revisão manual individual concluída para todas as 1.031 habilidades. Cada efeito/condição revisado mantém evidência literal vinculada à descrição original, destinatário/alvo, limitações e status. Os alvos genéricos foram normalizados a partir da descrição literal e review_notes; efeitos compostos permanecem compostos quando a decomposição automática poderia perder condições ou escopos.",
+  "method": "Revisão manual individual concluída para todas as 1.031 habilidades. Cada efeito/condição revisado mantém evidência literal vinculada à descrição original, destinatário/alvo, limitações e status. Os alvos genéricos foram normalizados a partir da descrição literal e review_notes; efeitos compostos são decompostos quando cada componente e sua condição podem ser representados sem perder escopo ou gatilho, mantendo pendentes os componentes ainda não suportados pelo motor.",
   "records": [
     {
       "ability_id": "uzumaki-naruto--uzumaki-naruto-combo-1",
@@ -28778,9 +28778,9 @@
     ],
     "reviewed_count": 1031,
     "reviewed_at": "2026-12-03",
-    "reviewed_effects_count": 1731,
+    "reviewed_effects_count": 1735,
     "reviewed_conditions_count": 5,
-    "reviewed_effects_and_conditions_count": 1736,
+    "reviewed_effects_and_conditions_count": 1740,
     "normalized_target_scopes": 589,
     "generic_targets_remaining": 0,
     "mixed_recipient_effects": 87
