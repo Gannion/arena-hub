@@ -762,6 +762,21 @@ assert.equal(engine.abilitySupport(suddenStrike, realInterpretations.get(suddenS
   "Sudden Strike deve ser elegível com dano perfurante seguido de execute por limite.");
 assert.equal(engine.abilitySupport(decapitate, realInterpretations.get(decapitate.id)).supported, true,
   "Decapitate deve ser elegível com morte instantânea por limite e bypass de invulnerabilidade.");
+const scopedStunIds = [
+  "inuzuka-kiba-s--enhanced-garouga-5",
+  "nara-shikaku-s--master-shadow-imitation-1",
+  "sennin-naruto-s--frog-kata-kick-1",
+  "human-path-pein-s--mind-invasion-1",
+  "edo-tensei-kakuzu-s--jiongu-deadly-embrace-1"
+];
+for (const id of scopedStunIds) {
+  const ability = realAbilities.find((item) => item.id === id);
+  assert.equal(engine.abilitySupport(ability,realInterpretations.get(id)).supported,true,
+    ability.name + " deve aceitar o escopo de stun explicitamente revisado.");
+}
+const naturalEnergyAssault = realAbilities.find((item) => item.id === "sennin-naruto-s--natural-energy-assault-3");
+assert.equal(engine.abilitySupport(naturalEnergyAssault,realInterpretations.get(naturalEnergyAssault.id)).supported,false,
+  "Natural Energy Assault permanece bloqueada porque seu escopo especial combina atordoamento com remoção/roubo de chakra.");
 assert.equal(engine.abilitySupport(finalKenjutsu, realInterpretations.get(finalKenjutsu.id)).supported, false,
   "Final Kenjutsu permanece bloqueada até reproduzir o requisito de dano causado pelo próprio Bee no turno anterior.");
 
