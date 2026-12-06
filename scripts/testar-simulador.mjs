@@ -948,6 +948,51 @@ teamBuffState.teams[0].chakra.Tai = 1;
 engine.commitTurn(teamBuffState,0,[{characterId:"audit-test-suppressor",abilityId:teamBuffAbility.id}]);
 assert.ok(teamBuffState.teams[0].members.every((unit)=>unit.damageReduction===10),
   "Efeito self_and_allies deve alcançar o usuário e os dois aliados sem exigir três seleções individuais.");
+
+// Redução do dano causado pelo inimigo: efeito plano, não percentual.
+const corruptChidori = realAbilities.find((item) => item.id === "cursed-seal-sasuke--corrupt-chidori-1");
+const corruptChidoriInterpretation = realInterpretations.get(corruptChidori.id);
+assert.equal(engine.abilitySupport(corruptChidori,corruptChidoriInterpretation).supported,true,
+  "Corrupt Chidori deve ser elegível com redução plana do dano causado pelo inimigo.");
+const weakAttack = {
+  id:"audit-test--weak-attack",character_variant_id:"audit-test-enemy",name:"Weak Attack",
+  description_raw:"Causa 30 de dano a um inimigo.",chakra_cost:{energy:["Tai"]},
+  effect_type:["Physical","Instant","Melee"],cooldown:"0",status:"confirmed"
+};
+const weakAttackInterpretation = {
+  ability_id:weakAttack.id,review_status:"manually_reviewed",
+  effects:[{type:"damage",target:"enemy",amount:30,evidence:"30 de dano",review_status:"manually_reviewed"}]
+};
+const damageDebuffData = {
+  ...deathProtectionData,
+  abilities:[...deathProtectionData.abilities,weakAttack],
+  interpretations:new Map([...deathProtectionData.interpretations,[weakAttack.id,weakAttackInterpretation]])
+};
+const damageDebuffState = engine.createMatch({
+  teamA:["cursed-seal-sasuke","baki","haruno-sakura"],
+  teamB:["audit-test-enemy","rock-lee","gaara-of-the-desert"],
+  data:damageDebuffData,maxHealth:100,maxRounds:6,seed:789
+});
+const debuffedEnemy = damageDebuffState.teams[1].members[0];
+const damageDebuffVictim = damageDebuffState.teams[0].members[1];
+damageDebuffState.teams[0].chakra = Object.fromEntries(Object.keys(damageDebuffState.teams[0].chakra).map((key)=>[key,5]));
+engine.commitTurn(damageDebuffState,0,[{characterId:"cursed-seal-sasuke",abilityId:corruptChidori.id,targetId:debuffedEnemy.id}]);
+assert.equal(debuffedEnemy.damageDealtReduction,20,"Corrupt Chidori deve aplicar 20 de redução no dano não-Affliction causado pelo alvo.");
+damageDebuffState.teams[1].chakra.Tai = 1;
+engine.commitTurn(damageDebuffState,1,[{characterId:"audit-test-enemy",abilityId:weakAttack.id,targetId:damageDebuffVictim.id}]);
+assert.equal(damageDebuffVictim.hp,90,"A redução deve diminuir o dano causado pelo inimigo de 30 para 10.");
+
+const percentageDebuffAbility = {
+  id:"audit-test--percentage-debuff",character_variant_id:"audit-test-enemy",name:"Percentage Debuff",
+  description_raw:"Reduz em 50% o dano causado pelo inimigo.",chakra_cost:{energy:["Tai"]},
+  effect_type:["Mental","Instant"],cooldown:"0",status:"confirmed"
+};
+const percentageDebuffInterpretation = {
+  ability_id:percentageDebuffAbility.id,review_status:"manually_reviewed",
+  effects:[{type:"damage_reduction_debuff",target:"enemy",amount:50,duration:"2 turnos",evidence:"50% a menos de dano",review_status:"manually_reviewed"}]
+};
+assert.equal(engine.abilitySupport(percentageDebuffAbility,percentageDebuffInterpretation).supported,false,
+  "Redução percentual permanece bloqueada até o motor reproduzir percentuais, sem confundi-los com redução plana.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
 assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
 const realBatch = engine.runBatch({
