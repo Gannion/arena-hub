@@ -64,12 +64,17 @@ const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ..
 const hasNonAfflictionDamageEvidence = (effect) => {
   const evidence = String(effect?.evidence || "");
   const taggedDamage = [...evidence.matchAll(/<Damage>([\s\S]*?)<Damage>/gi)].map((match) => match[1]);
-  if (taggedDamage.length) {
-    return taggedDamage.some((part) =>
-      /(?:dano|damage)/i.test(part) && !/dano\s+affliction|affliction\s+damage/i.test(part)
-    );
-  }
-  return !/(?:dano|damage)\s+affliction|affliction\s+damage/i.test(evidence);
+  const damageParts = taggedDamage.length ? taggedDamage : [evidence];
+  return damageParts.some((part) => {
+    // Remove apenas parcelas explicitamente Affliction. Uma mesma descrição pode
+    // conter dano normal e Affliction; a presença do segundo não invalida o primeiro.
+    const withoutAffliction = part
+      .replace(/\b\d+(?:[.,]\d+)?\s*(?:de\s+)?dano\s+affliction\*?/gi, "")
+      .replace(/\b\d+(?:[.,]\d+)?\s+affliction\s+damage\*?/gi, "")
+      .replace(/\baffliction\s+damage\b/gi, "")
+      .replace(/\bdano\s+affliction\*?/gi, "");
+    return /(?:\d+(?:[.,]\d+)?\s*(?:de\s+)?dano|damage)/i.test(withoutAffliction);
+  });
 };
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
 const candidates = [];
