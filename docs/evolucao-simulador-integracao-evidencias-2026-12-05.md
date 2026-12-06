@@ -207,5 +207,13 @@ A validação automatizada está sendo executada no GitHub Actions para o commit
 - **Asuma (S) — Decapitate** mata o alvo com 25 ou menos de vida e respeita o bypass de invulnerabilidade explicitamente declarado na habilidade.
 - Regressões negativas confirmam que Sudden Strike não executa um alvo protegido por invulnerabilidade, pois não declara ignorá-la.
 - **Killer Bee (S) — Final Kenjutsu** continua fora do motor: o requisito de ter causado dano ao alvo no turno anterior ainda não está modelado. Não foi liberado apenas por reconhecer o limiar de 5 de vida.
-- Cobertura validada: **143/1.031 (13,87%)**. Permanecem fora do escopo `conditional_death`, `death_immunity`, interações com ressurreição e terminação de efeitos por morte do usuário.
+- Cobertura validada no checkpoint anterior: **143/1.031 (13,87%)**. Permanecem fora do escopo `conditional_death`, `death_immunity`, interações com ressurreição e terminação de efeitos por morte do usuário.
 - A suíte completa passou no commit `82403a3`, incluindo os testes de execução e os testes anteriores do simulador.
+
+
+## Atualização de cobertura — invulnerabilidade simples (06/12/2026)
+
+- A auditoria identificou 137 habilidades bloqueadas somente porque a duração da invulnerabilidade estava ausente no campo estruturado, apesar de estar escrita literalmente na descrição ou nas notas revisadas.
+- O motor agora normaliza a duração somente quando o alvo é self/ally, não há escopo de classe e o número de turnos está explícito. A implementação não converte invulnerabilidade ofensiva/mental/affliction em invulnerabilidade universal.
+- Regressões confirmam a liberação de Smoke Bomb e mantêm bloqueados escopos específicos e invulnerabilidade aplicada ao inimigo.
+- Cobertura atual validada pela CI: **281/1.031 (27,26%)**, com 750 habilidades ainda bloqueadas. A suíte completa de validação passou no commit `090057d5`.
