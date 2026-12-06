@@ -23,7 +23,6 @@
   const targetKind = (effect) => {
     const target = norm(effect.target);
     if (target === "enemies") return "all_enemies";
-    if (target === "allies") return "all_allies";
     return target;
   };
 
@@ -438,6 +437,7 @@
     const options = targetOptions(state, side, effect);
     if (targetKind(effect) === "all_other_enemies") return options.filter((item) => item.id !== unitId);
     if (targetKind(effect) === "all_enemies") return options;
+    if (["self_and_allies", "team", "all_allies"].includes(targetKind(effect))) return options;
     if (unitId && options.some((item) => item.id === unitId)) return options.filter((item) => item.id === unitId);
     if (/self/.test(targetKind(effect)) && !/ally/.test(targetKind(effect))) {
       const self = state.teams[side].members.find((item) => item.alive);
