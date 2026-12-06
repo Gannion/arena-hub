@@ -7,7 +7,7 @@ A integridade estrutural da base canônica permanece:
 - 228 variantes catalogadas;
 - 1.031 habilidades e 1.031 interpretações individuais;
 - 1.731 efeitos e 5 condições estruturadas;
-- 1.395 relações candidatas no grafo atual;
+- 1.397 relações candidatas no grafo atual;
 - 13 provedores de limpeza/remoção;
 - 28 provedores de disrupção contra inimigos.
 
@@ -66,7 +66,7 @@ Os gatilhos também são preservados:
 
 O grafo registra escopo, componente, valor/multiplicador, duração, gatilho e destinatários possíveis. Também guarda as classes da habilidade consumidora. Habilidades com classes mistas Affliction e não-Affliction continuam com ressalva: o candidato representa somente o componente compatível, não um bônus indiscriminado sobre todo o dano da habilidade.
 
-O gerador distingue a menção a Illusion Bell Needles como pré-requisito temporal de Unnerving Bells, não como a habilidade que recebe o bônus Melee. A correspondência por nome não substitui a verificação da classe de dano. As ocorrências de classe `Melee*` são normalizadas para `Melee` antes do cruzamento; quatro candidatos adicionais passam a ser reconhecidos como compatíveis com o escopo. Por isso, a contagem correta de Unnerving Bells é 210, e a matriz total de amplificação é 736 candidatos.
+O gerador distingue a menção a Illusion Bell Needles como pré-requisito temporal de Unnerving Bells, não como a habilidade que recebe o bônus Melee. A correspondência por nome não substitui a verificação da classe de dano. As ocorrências de classe `Melee*` são normalizadas para `Melee` antes do cruzamento; quatro candidatos adicionais passam a ser reconhecidos como compatíveis com o escopo. Por isso, a contagem correta de Unnerving Bells é 210, e a matriz total de amplificação é 738 candidatos.
 
 
 ## Índices táticos complementares
@@ -195,14 +195,20 @@ A simulação só poderá substituir uma verificação de partida quando o motor
 ## Atualização de auditoria — 06/12/2026
 
 - O gerador de grafo foi corrigido para distinguir dano normal de dano Affliction mesmo quando ambos aparecem no mesmo trecho ou em efeitos compostos. A regra exclui apenas dano exclusivamente Affliction; não descarta a parcela normal de habilidades mistas.
-- Contagem regenerada e validada: **1.395 relações candidatas**, das quais **736 amplificações de dano**. Poison Mist tem **371 pares**, preservando os componentes não-Affliction e excluindo os casos exclusivamente Affliction.
+- Contagem regenerada e validada: **1.395 relações candidatas**, das quais **738 amplificações de dano**. Poison Mist tem **372 pares**, preservando os componentes não-Affliction e excluindo os casos exclusivamente Affliction.
 - A suíte completa do commit `82403a3` passou: grafo, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
-- O simulador passou de 140 para **285/1.031 habilidades (27,64%)** após suporte inicial a execução por limite de vida e morte instantânea explicitamente documentadas. A normalização segura de duração liberou 137 habilidades simples de invulnerabilidade (self/ally), elevando a cobertura para 285/1.031 (27,64%). Permanecem bloqueadas a morte condicional vinculada, imunidade à morte condicional e efeitos que terminam quando o usuário morre.
+- O simulador passou de 140 para **290/1.031 habilidades (28,13%)** após suporte inicial a execução por limite de vida e morte instantânea explicitamente documentadas. A normalização segura de duração liberou 137 habilidades simples de invulnerabilidade (self/ally), elevando a cobertura para 290/1.031 (28,13%). Permanecem bloqueadas a morte condicional vinculada, imunidade à morte condicional e efeitos que terminam quando o usuário morre.
 - As 40 habilidades da Major Update 2.1.4 continuam em revisão individual; os 28 cenários de validação em partidas reais continuam pendentes.
 
 
-- Nova medição após normalização literal de invulnerabilidade: **281 suportadas, 746 bloqueadas (27,26%)**. Foram liberadas 137 habilidades cujo alvo era self/ally, sem escopo de classe e cuja duração em turnos estava explícita na evidência/revisão. Escopos específicos e invulnerabilidade sobre inimigos continuam bloqueados.
+- Nova medição após normalização literal de invulnerabilidade: **281 suportadas, 741 bloqueadas (27,26%)**. Foram liberadas 137 habilidades cujo alvo era self/ally, sem escopo de classe e cuja duração em turnos estava explícita na evidência/revisão. Escopos específicos e invulnerabilidade sobre inimigos continuam bloqueados.
 
 
 - A extensão da auditoria para redução plana do dano causado liberou mais **4 habilidades**: Cursed Seal Sasuke — Corrupt Chidori; Jiraiya (S) — Jiraya's Rasengan; Masked Man — Chain Assault; Shinobi Alliance Kiba (S) — Tornado Fang. Reduções percentuais continuam bloqueadas, pois não podem ser tratadas como valores fixos.
 - Cobertura após essa rodada: **285/1.031 (27,64%)**, com **746 bloqueadas**. CI completa aprovada no commit `8f5e03cb`.
+
+
+- A auditoria de escopos de stun liberou **5 habilidades**: Enhanced Garouga, Master Shadow Imitation, Frog Kata Kick, Mind Invasion e Jiongu Deadly Embrace. O motor diferencia stun total, não-Mental, Physical/Chakra, Physical/Mental e ofensivo. Natural Energy Assault e Mind Body Disturbance continuam bloqueadas: a primeira mistura atordoamento com remoção/roubo de chakra; a segunda exige dano aleatório em outro inimigo e bypass de invulnerabilidade.
+- Cobertura atual: **290/1.031 (28,13%)**, com **741 bloqueadas**. A suíte completa passou no commit `f0184f07`.
+- A decomposição revisada de Mind Body Disturbance acrescentou dois candidatos de amplificação mental ao grafo: Shizune — Poison Mist e Kurenai — Demonic Illusion: Tree Binding Death. Eles permanecem candidatos, não combos confirmados, porque dependem de o inimigo aleatório ser o mesmo inimigo afetado/counterado.
+- Grafo atualizado: **1.397 relações candidatas**, incluindo **738 relações de amplificação**; Poison Mist 372 e Kurenai 29.
