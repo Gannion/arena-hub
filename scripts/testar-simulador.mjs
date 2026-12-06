@@ -975,8 +975,11 @@ const damageDebuffState = engine.createMatch({
 });
 const debuffedEnemy = damageDebuffState.teams[1].members[0];
 const damageDebuffVictim = damageDebuffState.teams[0].members[1];
+debuffedEnemy.damageReduction = 20;
+debuffedEnemy.damageReductionUntil = damageDebuffState.round + 1;
 damageDebuffState.teams[0].chakra = Object.fromEntries(Object.keys(damageDebuffState.teams[0].chakra).map((key)=>[key,5]));
 engine.commitTurn(damageDebuffState,0,[{characterId:"cursed-seal-sasuke",abilityId:corruptChidori.id,targetId:debuffedEnemy.id}]);
+assert.equal(debuffedEnemy.hp,55,"Corrupt Chidori deve aplicar 45 de dano perfurante sem ser reduzido pela redução de dano normal.");
 assert.equal(debuffedEnemy.damageDealtReduction,20,"Corrupt Chidori deve aplicar 20 de redução no dano não-Affliction causado pelo alvo.");
 damageDebuffState.teams[1].chakra.Tai = 1;
 engine.commitTurn(damageDebuffState,1,[{characterId:"audit-test-enemy",abilityId:weakAttack.id,targetId:damageDebuffVictim.id}]);
