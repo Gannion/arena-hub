@@ -118,3 +118,11 @@ assert.ok(fs.readFileSync(new URL("../assets/js/synergy-discovery.js", import.me
   "A descoberta deve encaminhar a dupla fixa ao seletor de equipes.");
 assert.ok(fs.readFileSync(new URL("../assets/js/synergy-discovery.js", import.meta.url), "utf8").includes("if (pinnedIds.length === 1)"),
   "Uma seleção parcial não pode ser interpretada como dupla obrigatória.");
+
+const discoverySource = fs.readFileSync(new URL("../assets/js/synergy-discovery.js", import.meta.url), "utf8");
+assert.ok(discoverySource.includes('window.addEventListener("arenaHub:data-ready", refreshRequiredCharacters)'),
+  "Os seletores da dupla obrigatória devem ser preenchidos quando a base terminar de carregar.");
+assert.ok(discoverySource.includes('!fullPool && !pinnedIds.length && provider.id !== anchorId'),
+  "A busca por dupla obrigatória deve incluir sinergias revisadas, mesmo sem ninja âncora.");
+assert.ok(discoverySource.includes('pinnedIds.length === 2'),
+  "O modo de missão deve manter exatamente dois personagens fixos.");
