@@ -8,6 +8,27 @@ vm.runInNewContext(source, context);
 const engine = context.ArenaSimulatorEngine;
 assert.ok(engine, "O motor precisa ser exposto para a interface e os testes.");
 
+assert.ok(engine.abilityClassProfile && engine.abilityMatchesClassScope,
+  "O motor deve expor a camada central de interpretação das classes.");
+const physicalMelee = { effect_type: ["Physical", "Instant", "Melee"] };
+const mentalRanged = { effect_type: ["Mental", "Action", "Ranged"] };
+const affliction = { effect_type: ["Affliction", "Instant", "Ranged"] };
+const passive = { effect_type: ["Passive"] };
+assert.deepEqual(Array.from(engine.abilityClassProfile(physicalMelee).families), ["physical"]);
+assert.equal(engine.abilityMatchesClassScope(physicalMelee, "physical"), true);
+assert.equal(engine.abilityMatchesClassScope(physicalMelee, "melee"), true,
+  "Características como Melee devem continuar distintas das famílias de efeito.");
+assert.equal(engine.abilityMatchesClassScope(physicalMelee, "non_mental"), true);
+assert.equal(engine.abilityMatchesClassScope(physicalMelee, "non_physical"), false);
+assert.equal(engine.abilityMatchesClassScope(mentalRanged, "mental"), true);
+assert.equal(engine.abilityMatchesClassScope(mentalRanged, "non_mental"), false);
+assert.equal(engine.abilityMatchesClassScope(affliction, "affliction"), true);
+assert.equal(engine.abilityMatchesClassScope(affliction, "non_affliction"), false);
+assert.equal(engine.abilityClassProfile(passive).offensive, false,
+  "Habilidades Passive não devem ser classificadas como ofensivas apenas por possuírem classe.");
+assert.equal(engine.abilityMatchesClassScope({effect_type:["Physical","CustomTag"]}, "customtag"), true,
+  "Classes desconhecidas devem ser preservadas, não descartadas.");
+
 const characters = ["a1","a2","a3","b1","b2","b3"].map((id) => ({
   id, base_name: id.toUpperCase(), variant_name: id.toUpperCase(), status: "confirmed"
 }));
