@@ -39,5 +39,7 @@ jobs:
         run: node scripts/testar-discovery-sinergias.mjs
       - name: Testar motor de simulação
         run: node scripts/testar-simulador.mjs
+      - name: Auditar cobertura do simulador em lote
+        run: node scripts/auditar-cobertura-simulador.mjs
       - name: Testar Major Update 2.1.4 e fila de revisão
         run: node scripts/testar-major-update-2.1.4.mjs
