@@ -1,0 +1,10 @@
+
+/* Busca incremental de personagens no Montador */
+.character-search-control{position:relative;min-width:0}
+.character-search-control>.field{width:100%}
+.character-search-options{position:absolute;z-index:30;top:calc(100% + 4px);left:0;right:0;max-height:260px;overflow:auto;padding:5px;border:1px solid var(--line);border-radius:10px;background:var(--surface,#17121f);box-shadow:0 12px 28px #0005}
+.character-search-options[hidden]{display:none}
+.character-search-option{display:flex;width:100%;align-items:center;gap:9px;padding:9px 10px;border:0;border-radius:7px;background:transparent;color:var(--text);text-align:left;cursor:pointer}
+.character-search-option:hover,.character-search-option:focus{background:var(--surface2);outline:2px solid var(--purple);outline-offset:-2px}
+.character-search-empty{padding:10px;color:var(--muted);font-size:12px}
+.team-select-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
