@@ -523,7 +523,9 @@
       const bypassInvulnerability = (actor.skills.find((item) => item.ability.id === ability.id)?.support.effects || [])
         .some((item) => item.type === "mechanic_piercing" && /invulner/i.test(String(item.evidence || "")));
       return selected.map((targetUnit) => {
-        if (targetUnit.hp > threshold || (targetUnit.invulnerableUntil >= state.round && !bypassInvulnerability)) {
+        const deathProtected = (targetUnit.deathImmunities || []).some((item) => item.until >= state.round);
+        if (targetUnit.hp > threshold || deathProtected ||
+            (targetUnit.invulnerableUntil >= state.round && !bypassInvulnerability)) {
           return { target: targetUnit.name, effect: type, value: "não executado" };
         }
         targetUnit.hp = 0;
