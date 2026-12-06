@@ -56,7 +56,11 @@
     if (type === "healing") {
       return number(effect.amount) !== null && /self|ally|team/.test(target);
     }
-    if (type === "invulnerability") return duration(effect.duration) !== null && /self|ally/.test(target);
+    if (type === "invulnerability") {
+      const scope = Array.isArray(effect.scope) ? effect.scope.map(norm) : effect.scope ? [norm(effect.scope)] : [];
+      const universalScope = scope.length === 0 || scope.every((item) => ["all", "todas as habilidades", "todas habilidades", "all abilities"].includes(item));
+      return duration(effect.duration) !== null && /self|ally/.test(target) && universalScope;
+    }
     if (type === "death_immunity") return duration(effect.duration) !== null && ["self", "ally"].includes(target) && !effect.trigger;
     if (type === "stun") {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
@@ -183,6 +187,12 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "invulnerability" && !duration(effect.duration) &&
+          ["self", "ally"].includes(targetKind(effect)) && !effect.scope) {
+        const durationText = [effect.evidence, interpretation?.review_notes].filter(Boolean).join(" ");
+        const explicitTurns = durationText.match(/(?:por|durante|nos próximos|pelos próximos)\\s+(\\d+)\\s+turnos?/i);
+        if (explicitTurns) return { ...effect, duration: explicitTurns[1] + " turno(s)" };
+      }
       if (effect.type === "mechanic_suppression" && effect.target === "enemy") {
         const evidence = norm(effect.evidence);
         const notes = norm(interpretation?.review_notes);
