@@ -21,6 +21,32 @@
     return Array.isArray(energy) ? energy.slice() : null;
   };
   const targetKind = (effect) => norm(effect.target);
+
+  // Classes are kept as separate dimensions: effect family (Physical/Chakra/
+  // Mental/Affliction), timing (Instant/Action/Passive), reach (Melee/Ranged)
+  // and behavior tags (Control/Helpful/Harmful). Unknown tags are preserved.
+  const normalizeAbilityClass = (value) => norm(value).trim().replace(/[ -]+/g, "_");
+  function abilityClassProfile(ability) {
+    const classes = [...new Set((Array.isArray(ability?.effect_type) ? ability.effect_type : [])
+      .map(normalizeAbilityClass).filter(Boolean))];
+    const families = ["physical", "chakra", "mental", "affliction"].filter((item) => classes.includes(item));
+    const traits = classes.filter((item) => !families.includes(item));
+    return {
+      classes,
+      families,
+      traits,
+      offensive: families.length > 0 && !classes.includes("passive") && !classes.includes("control")
+    };
+  }
+  function abilityMatchesClassScope(ability, scope) {
+    const profile = abilityClassProfile(ability);
+    const token = normalizeAbilityClass(scope);
+    if (!token) return false;
+    if (token === "all") return true;
+    if (token === "offensive" || token === "new_offensive") return profile.offensive;
+    if (token.startsWith("non_")) return !profile.classes.includes(token.slice(4));
+    return profile.classes.includes(token);
+  }
   const supportedEffect = (effect) => {
     const type = norm(effect.type);
     const target = targetKind(effect);
@@ -850,16 +876,8 @@
   }
 
   function isStunned(unit, ability, round) {
-    const classes = (ability.effect_type || []).map((value) => norm(value).replace(/[ -]+/g, "_"));
     return unit.stunned.some((effect) => effect.until >= round &&
-      (!effect.classes.length || effect.classes.some((scope) => {
-        if (scope === "all") return true;
-        if (scope === "non_mental") return !classes.includes("mental");
-        if (scope === "non_chakra") return !classes.includes("chakra");
-        if (scope === "non_physical") return !classes.includes("physical");
-        if (scope === "non_affliction") return !classes.includes("affliction");
-        return classes.includes(scope);
-      })));
+      (!effect.classes.length || effect.classes.some((scope) => abilityMatchesClassScope(ability, scope))));
   }
   function requirementsMet(unit, item, round) {
     return item.support.effects.filter((effect) => effect.type === "ability_requirement").every((requirement) =>
@@ -886,24 +904,12 @@
     });
   }
   function reactiveScopeMatches(effect, ability) {
-    const classes = (ability.effect_type || []).map((value) => norm(value).replace(/[ -]+/g, "_"));
     const trigger = effect.trigger || "";
-    const offensive = classes.some((item) => ["physical", "chakra", "mental", "affliction", "offensive"].includes(item)) &&
-      !classes.some((item) => ["passive", "delayed", "control"].includes(item));
-    if (effect.scope.includes("offensive") || effect.scope.includes("new_offensive") || /offensiv|ofensiv[oa]/.test(trigger)) {
-      if (!offensive) return false;
-    }
-    if (effect.scope.includes("non_mental") || /não.?mental|non.?mental/.test(trigger)) {
-      if (classes.includes("mental")) return false;
-    }
-    if (effect.scope.includes("non_chakra") && classes.includes("chakra")) return false;
-    if (effect.scope.includes("non_physical") && classes.includes("physical")) return false;
-    if (effect.scope.includes("non_affliction") || /não.?affliction|non.?affliction/.test(trigger)) {
-      if (classes.includes("affliction")) return false;
-    }
-    if (effect.scope.includes("physical") && !classes.includes("physical")) return false;
-    if (effect.scope.includes("chakra") && !classes.includes("chakra")) return false;
-    if (effect.scope.includes("mental") && !classes.includes("mental")) return false;
+    const scopes = Array.isArray(effect.scope) ? effect.scope : [];
+    if (!scopes.every((scope) => abilityMatchesClassScope(ability, scope))) return false;
+    if (/não.?mental|non.?mental/.test(trigger) && abilityClassProfile(ability).classes.includes("mental")) return false;
+    if (/não.?affliction|non.?affliction/.test(trigger) && abilityClassProfile(ability).classes.includes("affliction")) return false;
+    if (/offensiv|ofensiv[oa]/.test(trigger) && !abilityClassProfile(ability).offensive) return false;
     return true;
   }
 
@@ -1196,7 +1202,7 @@
   }
 
   globalThis.ArenaSimulatorEngine = {
-    CHAKRA, abilitySupport, createMatch, availableSkills, commitTurn,
+    CHAKRA, abilitySupport, abilityClassProfile, abilityMatchesClassScope, createMatch, availableSkills, commitTurn,
     chooseAiActions, runAutomaticMatch, runBatch, runBatchAsync, pickRandomTeam, alive, totalChakra
   };
 })();
