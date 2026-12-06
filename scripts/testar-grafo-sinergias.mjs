@@ -171,11 +171,23 @@ assert.ok(graph.candidates.some((item) =>
   item.consumer_ability_id === "hachibi-bee-s--hachibi-tailed-beast-bomb-3" &&
   item.relation === "damage_amplification"),
   "Caso positivo: dano normal em condições/estágios separados deve continuar elegível mesmo quando outro estágio causa Affliction.");
+assert.ok(graph.candidates.some((item) =>
+  item.provider_ability_id === "shizune--poison-mist-2" &&
+  item.consumer_ability_id === "yamanaka-ino--mind-body-disturbance-1" &&
+  item.relation === "damage_amplification" &&
+  item.caveats.some((caveat) => /mesmo inimigo/.test(caveat))),
+  "Caso candidato: dano aleatório de Ino só combina com Poison Mist se o alvo aleatório for o inimigo afetado.");
+assert.ok(graph.candidates.some((item) =>
+  item.provider_ability_id === "yuhi-kurenai--demonic-illusion-tree-binding-death-3" &&
+  item.consumer_ability_id === "yamanaka-ino--mind-body-disturbance-1" &&
+  item.relation === "damage_amplification" &&
+  item.caveats.some((caveat) => /counterado/.test(caveat))),
+  "Caso candidato: dano aleatório de Ino só aproveita o bônus de Kurenai se o inimigo aleatório for o inimigo counterado.");
 const damageAmplificationByProvider = new Map([
   ["tsuchi-kin--unnerving-bells-3", 210],
-  ["shizune--poison-mist-2", 371],
+  ["shizune--poison-mist-2", 372],
   ["hatake-kakashi--summoning-ninja-dogs-2", 127],
-  ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 28]
+  ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 29]
 ]);
 for (const [providerId, expectedCount] of damageAmplificationByProvider) {
   const pairs = graph.candidates.filter((item) =>
