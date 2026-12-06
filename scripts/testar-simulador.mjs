@@ -775,6 +775,9 @@ for (const id of scopedStunIds) {
     ability.name + " deve aceitar o escopo de stun explicitamente revisado.");
 }
 const naturalEnergyAssault = realAbilities.find((item) => item.id === "sennin-naruto-s--natural-energy-assault-3");
+const mindBodyDisturbance = realAbilities.find((item) => item.id === "yamanaka-ino--mind-body-disturbance-1");
+assert.equal(engine.abilitySupport(mindBodyDisturbance,realInterpretations.get(mindBodyDisturbance.id)).supported,false,
+  "Mind Body Disturbance permanece bloqueada até o motor resolver dano aleatório em inimigo diferente e bypass de invulnerabilidade.");
 
 assert.equal(engine.abilitySupport(naturalEnergyAssault,realInterpretations.get(naturalEnergyAssault.id)).supported,false,
   "Natural Energy Assault permanece bloqueada porque seu escopo especial combina atordoamento com remoção/roubo de chakra.");
