@@ -840,6 +840,34 @@ assert.equal(protectedAlly.alive,true,"Imunidade à morte deve impedir o KO dura
 assert.equal(protectedAlly.hp,1,"A imunidade à morte preserva 1 ponto de vida e não transforma o efeito em invulnerabilidade.");
 assert.equal(protectedState.teams[1].knockouts,0,"Dano letal bloqueado por imunidade não pode ser contado como KO.");
 assert.equal(protectedAlly.damageTaken,9,"A unidade protegida ainda recebe dano até o limite de 1 vida.");
+
+// Invulnerabilidade simples: recuperar apenas a duração literal da própria evidência/revisão.
+const smokeBomb = realAbilities.find((item) => item.id === "inuzuka-kiba--smoke-bomb-4");
+const smokeBombSupport = engine.abilitySupport(smokeBomb, realInterpretations.get(smokeBomb.id));
+assert.equal(smokeBombSupport.supported,true,"Smoke Bomb deve ser liberada porque a duração de 1 turno está explícita na descrição revisada.");
+assert.equal(smokeBombSupport.effects.find((item) => item.type === "invulnerability")?.duration,"1 turno(s)",
+  "A normalização deve transportar a duração explícita sem presumir valor.");
+
+const scopedInvulnerability = {
+  id:"audit-test--scoped-invulnerability",character_variant_id:"audit-test-enemy",name:"Scoped Invulnerability",
+  description_raw:"Fica invulnerável a habilidades ofensivas por 2 turnos.",chakra_cost:{energy:["Tai"]},
+  effect_type:["Physical","Instant","Melee"],cooldown:"0",status:"confirmed"
+};
+const scopedInterpretation = {
+  ability_id:scopedInvulnerability.id,review_status:"manually_reviewed",
+  effects:[{type:"invulnerability",target:"self",duration:"2 turnos",scope:["offensive"],evidence:"invulnerável a habilidades ofensivas",review_status:"manually_reviewed"}]
+};
+assert.equal(engine.abilitySupport(scopedInvulnerability,scopedInterpretation).supported,false,
+  "Invulnerabilidade restrita a classes não pode ser simulada como proteção universal.");
+const enemyInvulnerability = {
+  ...scopedInvulnerability,id:"audit-test--enemy-invulnerability",name:"Enemy Invulnerability"
+};
+const enemyInvulnerabilityInterpretation = {
+  ability_id:enemyInvulnerability.id,review_status:"manually_reviewed",
+  effects:[{type:"invulnerability",target:"enemy",duration:"1 turno",evidence:"inimigo fica invulnerável",review_status:"manually_reviewed"}]
+};
+assert.equal(engine.abilitySupport(enemyInvulnerability,enemyInvulnerabilityInterpretation).supported,false,
+  "Invulnerabilidade aplicada ao inimigo permanece bloqueada até a resolução de efeitos sobre o alvo ser modelada.");
 const eligibleVariants = [...new Set(supportedRealAbilities.map((ability)=>ability.character_variant_id))];
 assert.ok(eligibleVariants.length >= 6,"A cobertura inicial deve permitir testar seis variantes distintas em um cenário real do catálogo.");
 const realBatch = engine.runBatch({
