@@ -16,10 +16,15 @@ assert.equal(stagingReview.variants.reduce((total, item) => total + item.skills.
 assert.ok(stagingReview.variants.every((item) => item.skills.every((skill) =>
   skill.review_status === "pending_manual_interpretation")),
   "Nenhuma habilidade nova pode ser promovida automaticamente a interpretação revisada.");
-assert.ok(stagingReview.variants.every((item) => !characterIds.has(
-  item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/-s$/, "-s")
-)),
-  "A fila de staging não deve ser confundida com o catálogo canônico.");
+const stagedIds = stagingReview.variants.map((item) =>
+  item.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")
+);
+assert.ok(stagingReview.variants.every((item, index) => {
+  const character = characters.find((entry) => entry.id === stagedIds[index]);
+  return character && character.status === "pending";
+}), "Os oito nomes oficiais devem aparecer na enciclopédia como pendentes, sem promoção a confirmados.");
+assert.ok(abilities.every((ability) => !stagedIds.includes(ability.character_variant_id)),
+  "As 40 habilidades ainda não interpretadas não podem entrar na base ativa.");
 
 assert.equal(update.version, "2.1.4");
 assert.equal(update.published_at, "2026-12-02T18:00:00");
