@@ -197,8 +197,12 @@ A simulação só poderá substituir uma verificação de partida quando o motor
 - O gerador de grafo foi corrigido para distinguir dano normal de dano Affliction mesmo quando ambos aparecem no mesmo trecho ou em efeitos compostos. A regra exclui apenas dano exclusivamente Affliction; não descarta a parcela normal de habilidades mistas.
 - Contagem regenerada e validada: **1.395 relações candidatas**, das quais **736 amplificações de dano**. Poison Mist tem **371 pares**, preservando os componentes não-Affliction e excluindo os casos exclusivamente Affliction.
 - A suíte completa do commit `82403a3` passou: grafo, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
-- O simulador passou de 140 para **281/1.031 habilidades (27,26%)** após suporte inicial a execução por limite de vida e morte instantânea explicitamente documentadas. A normalização segura de duração liberou 137 habilidades simples de invulnerabilidade (self/ally), elevando a cobertura para 281/1.031 (27,26%). Permanecem bloqueadas a morte condicional vinculada, imunidade à morte condicional e efeitos que terminam quando o usuário morre.
+- O simulador passou de 140 para **285/1.031 habilidades (27,64%)** após suporte inicial a execução por limite de vida e morte instantânea explicitamente documentadas. A normalização segura de duração liberou 137 habilidades simples de invulnerabilidade (self/ally), elevando a cobertura para 285/1.031 (27,64%). Permanecem bloqueadas a morte condicional vinculada, imunidade à morte condicional e efeitos que terminam quando o usuário morre.
 - As 40 habilidades da Major Update 2.1.4 continuam em revisão individual; os 28 cenários de validação em partidas reais continuam pendentes.
 
 
-- Nova medição após normalização literal de invulnerabilidade: **281 suportadas, 750 bloqueadas (27,26%)**. Foram liberadas 137 habilidades cujo alvo era self/ally, sem escopo de classe e cuja duração em turnos estava explícita na evidência/revisão. Escopos específicos e invulnerabilidade sobre inimigos continuam bloqueados.
+- Nova medição após normalização literal de invulnerabilidade: **281 suportadas, 746 bloqueadas (27,26%)**. Foram liberadas 137 habilidades cujo alvo era self/ally, sem escopo de classe e cuja duração em turnos estava explícita na evidência/revisão. Escopos específicos e invulnerabilidade sobre inimigos continuam bloqueados.
+
+
+- A extensão da auditoria para redução plana do dano causado liberou mais **4 habilidades**: Cursed Seal Sasuke — Corrupt Chidori; Jiraiya (S) — Jiraya's Rasengan; Masked Man — Chain Assault; Shinobi Alliance Kiba (S) — Tornado Fang. Reduções percentuais continuam bloqueadas, pois não podem ser tratadas como valores fixos.
+- Cobertura após essa rodada: **285/1.031 (27,64%)**, com **746 bloqueadas**. CI completa aprovada no commit `8f5e03cb`.
