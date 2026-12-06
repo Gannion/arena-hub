@@ -30,6 +30,21 @@
   // Mental/Affliction), timing (Instant/Action/Passive), reach (Melee/Ranged)
   // and behavior tags (Control/Helpful/Harmful). Unknown tags are preserved.
   const normalizeAbilityClass = (value) => norm(value).trim().replace(/[ -]+/g, "_");
+  const normalizeStunScopes = (scope) => {
+    const values = Array.isArray(scope) ? scope : scope ? [scope] : [];
+    return values.flatMap((value) => {
+      const text = String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[ -]+/g, "_");
+      if (/nao_mentais?/.test(text)) return ["non_mental"];
+      if (/physical.*chakra|chakra.*physical/.test(text)) return ["physical", "chakra"];
+      if (/physical.*mental|mental.*physical/.test(text)) return ["physical", "mental"];
+      if (/harmful|ofensiv/.test(text)) return ["offensive"];
+      if (/nao_chakra|non_chakra/.test(text)) return ["non_chakra"];
+      if (/nao_physical|non_physical/.test(text)) return ["non_physical"];
+      if (/nao_affliction|non_affliction/.test(text)) return ["non_affliction"];
+      if (/todas_as_habilidades|all_abilities|^all$/.test(text)) return ["all"];
+      return [normalizeAbilityClass(text)];
+    });
+  };
   function abilityClassProfile(ability) {
     const classes = [...new Set((Array.isArray(ability?.effect_type) ? ability.effect_type : [])
       .map(normalizeAbilityClass).filter(Boolean))];
@@ -67,10 +82,11 @@
     }
     if (type === "death_immunity") return duration(effect.duration) !== null && ["self", "ally"].includes(target) && !effect.trigger;
     if (type === "stun") {
-      const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
-      const knownScopes = new Set(["all", "physical", "chakra", "affliction", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
+      const scopes = normalizeStunScopes(effect.scope);
+      const knownScopes = new Set(["all", "physical", "chakra", "affliction", "mental", "non_mental",
+        "non_chakra", "non_physical", "non_affliction", "offensive", "new_offensive"]);
       return duration(effect.duration) !== null &&
-        (target === "enemy_abilities" || (target === "enemy" && scopes.length > 0)) &&
+        ["enemy", "all_enemies", "all_other_enemies", "enemy_abilities"].includes(target) &&
         scopes.every((item) => knownScopes.has(item));
     }
     if (type === "damage_reduction") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
@@ -856,8 +872,8 @@
     }
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
-      const scope = Array.isArray(effect.scope) ? effect.scope : [];
-      selected.forEach((target) => { target.stunned.push({ classes: scope.map(norm), sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
+      const scope = normalizeStunScopes(effect.scope);
+      selected.forEach((target) => { target.stunned.push({ classes: scope, sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
       return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
     }
     if (type === "damage_reduction") {
