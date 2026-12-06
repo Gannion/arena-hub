@@ -86,7 +86,7 @@
     list.addEventListener("keydown", (event) => {
       if (event.key === "Escape") { close(control); input.focus(); }
       if (event.key === "ArrowDown") { event.preventDefault(); event.target.nextElementSibling?.focus(); }
-      if (event.key === "ArrowUp") { event.preventDefault(); event.target.previousElementSibling?.focus() || input.focus(); }
+      if (event.key === "ArrowUp") { event.preventDefault(); const previous = event.target.previousElementSibling; if (previous) previous.focus(); else input.focus(); }
     });
     select.addEventListener("change", () => sync(control));
     new MutationObserver(() => {
@@ -111,7 +111,7 @@
   }
 
   function initialize() { SELECTORS.forEach(attach); }
-  document.addEventListener("arenaHub:data-ready", initialize);
+  window.addEventListener("arenaHub:data-ready", initialize);
   document.addEventListener("DOMContentLoaded", initialize);
   initialize();
 })();
