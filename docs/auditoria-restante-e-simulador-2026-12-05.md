@@ -197,5 +197,8 @@ A simulação só poderá substituir uma verificação de partida quando o motor
 - O gerador de grafo foi corrigido para distinguir dano normal de dano Affliction mesmo quando ambos aparecem no mesmo trecho ou em efeitos compostos. A regra exclui apenas dano exclusivamente Affliction; não descarta a parcela normal de habilidades mistas.
 - Contagem regenerada e validada: **1.395 relações candidatas**, das quais **736 amplificações de dano**. Poison Mist tem **371 pares**, preservando os componentes não-Affliction e excluindo os casos exclusivamente Affliction.
 - A suíte completa do commit `82403a3` passou: grafo, Montador, descoberta/ranking, simulador e fila da Major Update 2.1.4.
-- O simulador passou de 140 para **143/1.031 habilidades (13,87%)** após suporte inicial a execução por limite de vida e morte instantânea explicitamente documentadas. Permanecem bloqueadas a morte condicional vinculada, imunidade à morte e efeitos que terminam quando o usuário morre.
+- O simulador passou de 140 para **281/1.031 habilidades (27,26%)** após suporte inicial a execução por limite de vida e morte instantânea explicitamente documentadas. A normalização segura de duração liberou 137 habilidades simples de invulnerabilidade (self/ally), elevando a cobertura para 281/1.031 (27,26%). Permanecem bloqueadas a morte condicional vinculada, imunidade à morte condicional e efeitos que terminam quando o usuário morre.
 - As 40 habilidades da Major Update 2.1.4 continuam em revisão individual; os 28 cenários de validação em partidas reais continuam pendentes.
+
+
+- Nova medição após normalização literal de invulnerabilidade: **281 suportadas, 750 bloqueadas (27,26%)**. Foram liberadas 137 habilidades cujo alvo era self/ally, sem escopo de classe e cuja duração em turnos estava explícita na evidência/revisão. Escopos específicos e invulnerabilidade sobre inimigos continuam bloqueados.
