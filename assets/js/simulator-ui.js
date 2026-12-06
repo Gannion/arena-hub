@@ -126,6 +126,8 @@
   function startManual() {
     const validated = validateTeams();
     if (validated.error) { $("#sim-setup-hint").textContent = validated.error; return; }
+    const readiness = combatReadiness(validated.a, validated.b);
+    if (readiness) { $("#sim-setup-hint").textContent = readiness; return; }
     selectedTeams = validated;
     lastRecordedMatch = null;
     match = ArenaSimulatorEngine.createMatch({
@@ -138,30 +140,42 @@
   }
 
   function offensiveCoverage(ids) {
-    let total = 0, supported = 0;
+    const candidates = [], supported = [];
     ids.forEach((id) => abilities.filter((ability) => ability.character_variant_id === id).forEach((ability) => {
-      const result = ArenaSimulatorEngine.abilitySupport(ability, data.interpretations.get(ability.id));
-      const hasDamage = result.supported && (result.effects || []).some((effect) =>
+      const interpretation = data.interpretations.get(ability.id);
+      const rawEffects = interpretation?.effects || [];
+      const potentialOffense = rawEffects.some((effect) =>
+        /damage|dano|piercing|affliction/i.test(String(effect.type || "")) ||
+        /<Damage>|causando \\d+ de dano|\\d+ de dano perfurante/i.test(String(effect.evidence || "")));
+      if (!potentialOffense) return;
+      const result = ArenaSimulatorEngine.abilitySupport(ability, interpretation);
+      const executableDamage = result.supported && (result.effects || []).some((effect) =>
         ["damage", "piercing_damage", "affliction_damage", "delayed_damage", "conditional_damage"].includes(effect.type));
-      if (hasDamage) supported += 1;
-      total += 1;
+      const item = { name: ability.name, reason: result.reason };
+      candidates.push(item);
+      if (executableDamage) supported.push(item);
     }));
-    return { total, supported };
+    return { total: candidates.length, supported: supported.length,
+      blocked: candidates.filter((item) => !supported.some((entry) => entry.name === item.name)) };
+  }
+
+  function combatReadiness(a, b) {
+    const coverageA = offensiveCoverage(a), coverageB = offensiveCoverage(b);
+    if (coverageA.supported && coverageB.supported) return null;
+    const explain = (label, coverage) => label + ": " + coverage.supported + "/" + coverage.total +
+      " habilidades ofensivas reproduzidas" +
+      (coverage.blocked.length ? " (exemplos fora do motor: " +
+        coverage.blocked.slice(0, 4).map((item) => item.name + " — " + item.reason).join("; ") + ")" : "");
+    return "Confronto bloqueado para evitar um resultado enganoso. " + explain("Equipe A", coverageA) +
+      ". " + explain("Equipe B", coverageB) +
+      ". Parte das habilidades ofensivas dessas equipes ainda não foi implementada no simulador.";
   }
 
   function startAutomatic() {
     const validated = validateTeams();
     if (validated.error) { $("#sim-setup-hint").textContent = validated.error; return; }
-    const coverageA = offensiveCoverage(validated.a);
-    const coverageB = offensiveCoverage(validated.b);
-    if (!coverageA.supported || !coverageB.supported) {
-      $("#sim-setup-hint").textContent =
-        "Simulação automática bloqueada: não há cobertura ofensiva suficiente para um confronto útil. " +
-        "Equipe A: " + coverageA.supported + "/" + coverageA.total +
-        " habilidades ofensivas reproduzidas; Equipe B: " + coverageB.supported + "/" + coverageB.total +
-        ". O motor ainda não interpreta parte das habilidades dessas equipes. Consulte a lista de habilidades fora do escopo antes de comparar resultados.";
-      return;
-    }
+    const readiness = combatReadiness(validated.a, validated.b);
+    if (readiness) { $("#sim-setup-hint").textContent = readiness; return; }
     lastRecordedMatch = null;
     match = ArenaSimulatorEngine.createMatch({
       teamA: validated.a, teamB: validated.b,
@@ -253,6 +267,7 @@
     const excluded = team.members.flatMap((unit) => unit.skills.filter((item) => !item.support.supported)
       .map((item) => ({ name: unit.name + " — " + item.ability.name, reason: item.support.reason })));
     $("#sim-action-editor").innerHTML = '<h3>Escolha até uma habilidade por ninja</h3>' +
+      '<p class="meta">Se confirmar sem selecionar uma habilidade, o ninja não age neste turno. Use “Simular partida automaticamente” para deixar as duas equipes sob controle da IA.</p>' +
       (html || '<p class="meta">Nenhum ninja disponível.</p>') +
       '<details class="sim-unsupported"><summary>' + excluded.length + ' habilidade(s) fora do escopo atual</summary><ul>' +
       excluded.slice(0, 40).map((item) => '<li><strong>' + escape(item.name) + '</strong><small>' + escape(item.reason) + '</small></li>').join("") +
