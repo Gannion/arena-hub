@@ -20,7 +20,12 @@
     const energy = ability?.chakra_cost?.energy;
     return Array.isArray(energy) ? energy.slice() : null;
   };
-  const targetKind = (effect) => norm(effect.target);
+  const targetKind = (effect) => {
+    const target = norm(effect.target);
+    if (target === "enemies") return "all_enemies";
+    if (target === "allies") return "all_allies";
+    return target;
+  };
 
   // Classes are kept as separate dimensions: effect family (Physical/Chakra/
   // Mental/Affliction), timing (Instant/Action/Passive), reach (Melee/Ranged)
@@ -101,7 +106,7 @@
       typeof (effect.affected_ability_name || effect.affected_ability || effect.evidence) === "string" &&
       Boolean(effect.affected_ability_name || effect.affected_ability || effect.evidence) &&
       duration(effect.duration) !== null;
-    if (type === "mechanic_suppression") return target === "enemy" &&
+    if (type === "mechanic_suppression") return ["enemy", "all_enemies"].includes(target) &&
       duration(effect.duration) !== null && ["damage_reduction", "invulnerability"].includes(effect.suppression);
     if (type === "delayed_damage") return number(effect.amount) !== null &&
       ["enemy", "all_enemies"].includes(target) && duration(effect.duration) === 1 &&
@@ -193,7 +198,7 @@
         const explicitTurns = durationText.match(/(?:por|durante|nos próximos|pelos próximos)\s+(\d+)\s+turnos?/i);
         if (explicitTurns) return { ...effect, duration: Number(explicitTurns[1]) === 1 ? "1 turno" : explicitTurns[1] + " turnos" };
       }
-      if (effect.type === "mechanic_suppression" && effect.target === "enemy") {
+      if (effect.type === "mechanic_suppression" && ["enemy", "enemies", "all_enemies"].includes(norm(effect.target))) {
         const evidence = norm(effect.evidence);
         const notes = norm(interpretation?.review_notes);
         const blocksReduction = /reduzir dano/.test(evidence) &&
