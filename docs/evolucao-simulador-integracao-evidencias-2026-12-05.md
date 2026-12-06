@@ -230,3 +230,13 @@ Habilidades liberadas após os testes:
 - Shinobi Alliance Kiba (S) — Tornado Fang
 
 A regressão de Corrupt Chidori valida 45 de dano perfurante, aplicação de redução de 20 no dano não-Affliction causado pelo alvo e redução posterior de 30 para 10 no ataque desse alvo. Reduções percentuais seguem bloqueadas. Cobertura atual: **285/1.031 (27,64%)**. CI completa aprovada no commit `8f5e03cb`.
+
+
+## Escopos de stun e novos candidatos — 06/12/2026
+
+- O motor agora normaliza escopos literais de stun: habilidades não-Mental, Physical/Chakra, Physical/Mental e ofensivas. A aplicação do atordoamento consulta as classes da habilidade usada; não bloqueia habilidades fora do escopo.
+- Cinco habilidades reais passaram a ser suportadas: Enhanced Garouga, Master Shadow Imitation, Frog Kata Kick, Mind Invasion e Jiongu Deadly Embrace. Testes confirmam que stun não-Mental bloqueia Physical e mantém Mental utilizável.
+- Natural Energy Assault continua bloqueada porque mistura stun com remoção/roubo de chakra. Mind Body Disturbance também permanece bloqueada: seu dano é aplicado a um inimigo aleatório diferente do alvo selecionado e ignora invulnerabilidade; o motor ainda não reproduz esse direcionamento e bypass.
+- A interpretação de Mind Body Disturbance foi decomposta em efeitos separados, sem liberar a habilidade no simulador. O grafo ganhou dois candidatos de amplificação: Poison Mist e Tree Binding Death; ambos dependem de coincidência de alvo e permanecem em revisão manual.
+- Grafo: **1.397 candidatos**, **738 amplificações** (Poison Mist 372; Tree Binding Death 29). Cobertura do simulador: **290/1.031 (28,13%)**.
+- CI completa aprovada no commit `f0184f07`.
