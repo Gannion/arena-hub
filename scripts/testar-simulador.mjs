@@ -821,7 +821,7 @@ const physicalStunTarget = physicalStunState.teams[1].members[0];
 const physicalStunVictim = physicalStunState.teams[0].members[1];
 physicalStunState.teams[0].chakra.Tai = 1;
 engine.commitTurn(physicalStunState,0,[{characterId:"audit-test-suppressor",abilityId:scopedStunAbility.id,targetId:physicalStunTarget.id}]);
-assert.deepEqual(physicalStunTarget.stunned[0].classes,["non_mental"],
+assert.equal(physicalStunTarget.stunned[0].classes.join(","),"non_mental",
   "O escopo não-mental deve ser guardado como classe, não como atordoamento universal.");
 physicalStunState.teams[1].chakra.Tai = 1;
 engine.commitTurn(physicalStunState,1,[{characterId:"audit-test-target",abilityId:physicalStunTargetSkill.id,targetId:physicalStunVictim.id}]);
