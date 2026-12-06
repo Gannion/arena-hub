@@ -66,14 +66,13 @@ const hasNonAfflictionDamageEvidence = (effect) => {
   const taggedDamage = [...evidence.matchAll(/<Damage>([\s\S]*?)<Damage>/gi)].map((match) => match[1]);
   const damageParts = taggedDamage.length ? taggedDamage : [evidence];
   return damageParts.some((part) => {
-    // Remove apenas parcelas explicitamente Affliction. Uma mesma descrição pode
-    // conter dano normal e Affliction; a presença do segundo não invalida o primeiro.
+    // Remove somente as expressões Affliction. Se o mesmo trecho também disser
+    // que causa dano normal, essa parcela continua elegível para Poison Mist.
     const withoutAffliction = part
-      .replace(/\b\d+(?:[.,]\d+)?\s*(?:de\s+)?dano\s+affliction\*?/gi, "")
-      .replace(/\b\d+(?:[.,]\d+)?\s+affliction\s+damage\*?/gi, "")
-      .replace(/\baffliction\s+damage\b/gi, "")
-      .replace(/\bdano\s+affliction\*?/gi, "");
-    return /(?:\d+(?:[.,]\d+)?\s*(?:de\s+)?dano|damage)/i.test(withoutAffliction);
+      .replace(/\bdano\s+affliction\*?/gi, "")
+      .replace(/\baffliction\s+damage\*?/gi, "")
+      .replace(/\bdamage\s+affliction\*?/gi, "");
+    return /\b(?:dano|damage)\b/i.test(withoutAffliction);
   });
 };
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
