@@ -639,15 +639,7 @@
 
   const requiredFirst = $("#synergy-required-first");
   const requiredSecond = $("#synergy-required-second");
-  [requiredFirst, requiredSecond].forEach((select) => {
-    if (!select) return;
-    const previous = select.value;
-    select.innerHTML = '<option value="">Não definido</option>' + characters
-      .filter((character) => unlockedCharacterIds.has(character.id))
-      .map((character) => '<option value="' + escapeHtml(character.id) + '">' + escapeHtml(nameOf(character)) + '</option>').join("");
-    if ([...select.options].some((option) => option.value === previous)) select.value = previous;
-  });
-  document.addEventListener("arenaHub:collection-updated", () => {
+  const refreshRequiredCharacters = () => {
     [requiredFirst, requiredSecond].forEach((select) => {
       if (!select) return;
       const previous = select.value;
@@ -657,7 +649,10 @@
       if ([...select.options].some((option) => option.value === previous)) select.value = previous;
       else select.value = "";
     });
-  });
+  };
+  refreshRequiredCharacters();
+  document.addEventListener("arenaHub:data-ready", refreshRequiredCharacters);
+  document.addEventListener("arenaHub:collection-updated", refreshRequiredCharacters);
   start.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
