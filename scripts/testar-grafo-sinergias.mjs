@@ -918,6 +918,14 @@ assert.ok(protectionWindowCandidates.every((item) =>
   /ally|aliad|self|mixed/i.test(String(item.provider_effect_target || "")) &&
   item.caveats.some((caveat) => /mesmo personagem|mesmo aliado|destinatário/i.test(caveat))),
   "Cura deve preservar escopo de destinatário e a exigência de atingir quem pagou o custo.");
+const resourceCandidates = graph.candidates.filter((item) => item.relation === "resource_support");
+const conditionalResource = resourceCandidates.find((item) =>
+  item.provider_ability_id === "chiyo-s--one-s-own-life-reincarnation-5");
+assert.ok(conditionalResource?.caveats.some((item) =>
+  /suporte só fica disponível/i.test(item) && /transferir sua vida restante e morrer/i.test(item)),
+  "Geração de chakra após sacrifício de Chiyo precisa expor o gatilho real.");
+assert.ok(conditionalResource?.caveats.some((item) => /Chiyo morre instantaneamente/i.test(item)),
+  "O custo/limitação de Chiyo precisa permanecer visível no candidato.");
 
 assert.equal(protectionWindowCandidates.some((item) =>
   item.consumer_ability_id === "momochi-zabuza--hidden-mist-technique-3" ||
@@ -927,6 +935,14 @@ assert.ok(protectionWindowCandidates.some((item) =>
   item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
   item.provider_ability_id === "haruno-sakura--cure-2"),
   "Cura explícita de aliado pode compensar parcialmente o dano Affliction de Akimichi Pills.");
+const conditionalItachiHeal = protectionWindowCandidates.find((item) =>
+  item.consumer_ability_id === "akimichi-chouji--akimichi-pills-3" &&
+  item.provider_ability_id === "edo-tensei-itachi-s--edo-tensei-kotoamatsukami-6");
+assert.ok(conditionalItachiHeal?.caveats.some((item) =>
+  /cura é condicional/i.test(item) && /marcado/i.test(item) && /5 ou menos/i.test(item)),
+  "A cura condicional de Kotoamatsukami precisa expor o gatilho de vida do aliado marcado.");
+assert.ok(conditionalItachiHeal?.caveats.some((item) => /Efeito composto/i.test(item)),
+  "As limitações revisadas da cura condicional precisam acompanhar o candidato.");
 const immunityCandidates = graph.candidates.filter((item) => item.relation === "immunity_support");
 assert.equal(immunityCandidates.length, 20,
   "A imunidade específica a dano Affliction deve manter 20 cruzamentos candidatos.");
