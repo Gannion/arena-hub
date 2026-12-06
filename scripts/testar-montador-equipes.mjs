@@ -91,6 +91,10 @@ assert.ok(appSource.includes('team.character_ids.every((id) => validIds.has(id) 
 assert.ok(appSource.includes('const graphConflicts = graphConflictCandidatesForPair(profiles).length;') &&
   appSource.includes('return b.graphConflicts - a.graphConflicts;'),
   "O ranking deve contabilizar conflitos semânticos do grafo e preferir menos conflitos quando as sinergias revisadas empatam.");
+assert.ok(appSource.includes("if (providerStun && hasStunnedTargetCondition && hasDamagePayoff)"),
+  "Stun só pode ser sugerido como preparação quando a habilidade beneficiada exige explicitamente um alvo atordoado.");
+assert.ok(appSource.includes("stunned|(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}atordoado"),
+  "A detecção de condição de stun não pode tratar alvo marcado como alvo atordoado.");
 assert.ok(appSource.includes('const allyHealing = allyTarget && effectTypeIncludes(effect, ["healing", "ally_heal", "conditional_heal"]);'),
   "O matcher de custo próprio deve aceitar cura de aliado, não qualquer defesa genérica.");
 assert.ok(appSource.includes("const explicitSelfCost = /self_affliction_damage|self_affliction_cost|self_affliction_increase|self_health_cost|life_cost|health_cost/"),
