@@ -18,6 +18,10 @@ assert.deepEqual(Array.from(engine.abilityClassProfile(physicalMelee).families),
 assert.equal(engine.abilityMatchesClassScope(physicalMelee, "physical"), true);
 assert.equal(engine.abilityMatchesClassScope(physicalMelee, "melee"), true,
   "Características como Melee devem continuar distintas das famílias de efeito.");
+assert.equal(engine.abilityMatchesClassScope(physicalMelee, "chakra"), false,
+  "Physical não pode ser tratado como Chakra.");
+assert.equal(engine.abilityMatchesClassScope(physicalMelee, "ranged"), false,
+  "Melee não pode ser tratado como Ranged.");
 assert.equal(engine.abilityMatchesClassScope(physicalMelee, "non_mental"), true);
 assert.equal(engine.abilityMatchesClassScope(physicalMelee, "non_physical"), false);
 assert.equal(engine.abilityMatchesClassScope(mentalRanged, "mental"), true);
