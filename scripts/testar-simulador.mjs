@@ -794,6 +794,14 @@ engine.commitTurn(decapitateState,0,[{characterId:"sarutobi-asuma-s",abilityId:d
 assert.equal(decapitateTarget.alive,false,"Decapitate deve matar alvo com 25 ou menos de vida mesmo sob invulnerabilidade, conforme bypass explícito.");
 assert.equal(decapitateState.teams[0].knockouts,1,"Morte instantânea sem dano deve registrar KO sem inventar dano causado.");
 
+const protectedDecapitateState = engine.createMatch({...deathTeams, data:realCombatData, maxHealth:100, maxRounds:6, seed:786});
+const protectedDecapitateTarget = protectedDecapitateState.teams[1].members[0];
+protectedDecapitateTarget.hp = 25;
+protectedDecapitateTarget.deathImmunities = [{until:protectedDecapitateState.round}];
+protectedDecapitateState.teams[0].chakra.Tai = 1;
+engine.commitTurn(protectedDecapitateState,0,[{characterId:"sarutobi-asuma-s",abilityId:decapitate.id,targetId:protectedDecapitateTarget.id}]);
+assert.equal(protectedDecapitateTarget.alive,true,"Imunidade à morte também deve impedir execução instantânea, mesmo quando a habilidade ignora invulnerabilidade.");
+
 // Imunidade à morte: a unidade continua recebendo dano, mas não pode ser eliminada na janela.
 const temariAbility = realAbilities.find((item) => item.id === "temari-s--fan-interception-5");
 const fierceBite = realAbilities.find((item) => item.id === "inuzuka-tsume-s--fierce-bite-5");
