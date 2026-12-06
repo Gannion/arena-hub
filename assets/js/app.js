@@ -1396,7 +1396,7 @@ const graphRelationLabels = {
   enemy_skill_interference: "Interferência em habilidade inimiga",
   enemy_skill_delay_timing_interaction: "Atraso de habilidade inimiga e janela reativa",
   enemy_ability_replacement_timing_interaction: "Substituição de habilidade inimiga e janela reativa",
-  enemy_followup_impedimento de uso_conflict: "Conflito de invulnerabilidade no ação seguinte",
+  enemy_followup_lockout_conflict: "Conflito de invulnerabilidade na ação seguinte",
   enemy_ability_removal_followup: "Ação seguinte após remover efeitos de um aliado",
   global_healing_suppression_conflict: "Conflito com supressão global de cura",
   global_destructible_defense_suppression_conflict: "Conflito com supressão global de defesa destrutível",
