@@ -51,6 +51,8 @@
     input.type = "search";
     input.autocomplete = "off";
     input.spellcheck = false;
+    input.required = select.required;
+    select.required = false;
     input.placeholder = "Digite para buscar um personagem…";
     input.setAttribute("role", "combobox");
     input.setAttribute("aria-autocomplete", "list");
@@ -89,6 +91,9 @@
       if (event.key === "ArrowUp") { event.preventDefault(); const previous = event.target.previousElementSibling; if (previous) previous.focus(); else input.focus(); }
     });
     select.addEventListener("change", () => sync(control));
+    document.addEventListener("pointerdown", (event) => {
+      if (!wrapper.contains(event.target)) close(control);
+    });
     new MutationObserver(() => {
       const current = select.selectedOptions[0];
       if (current?.value && ![...select.options].some((option) => option.value === current.value)) select.value = "";
