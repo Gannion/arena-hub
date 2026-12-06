@@ -332,6 +332,10 @@ for (const consumer of abilities) {
             !hasNonAfflictionDamageEvidence(effect)
           ))
         );
+        if (provider.id === "shizune--poison-mist-2" &&
+            ["hachibi-bee-s--hachibi-tailed-beast-bomb-3","shinobi-alliance-tenten-s--bashousen-coil-of-fire-1"].includes(consumer.id)) {
+          console.log("DEBUG_POISON", JSON.stringify({consumer:consumer.id,status:consumer.status,needsDamageAmp,providerType:pe.type,providerTarget:pe.target,nonAfflictionScope,classScopeText,classMatchOk,hasDamage:hasDamage(consumer),damageNeed:damageNeed.map((effect)=>({type:effect.type,target:effect.target,evidence:effect.evidence})),matched:matchedConsumerDamage?.evidence,namedMatch,explicitlyGeneric}));
+        }
         if ((namedMatch || classMatchOk || explicitlyGeneric) && hasDamage(consumer) && matchedConsumerDamage) {
           const amplificationCaveats = [
             'A correspondência de classe/nome não prova identidade do alvo: confirmar se ambas atingem o mesmo inimigo.',
