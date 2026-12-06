@@ -3797,7 +3797,7 @@
         "Melee"
       ],
       "duration": null,
-      "cooldown": null,
+      "cooldown": "0",
       "conditions": null,
       "timing": null,
       "status": "confirmed",
