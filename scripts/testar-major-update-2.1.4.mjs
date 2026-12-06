@@ -20,6 +20,11 @@ assert.ok(stagingReview.variants.every((item) => {
   const character = characters.find((entry) => entry.variant_name === item.name);
   return character && character.status === "pending" && character.evidence === "official";
 }), "Os oito nomes oficiais devem aparecer na enciclopédia como pendentes, sem promoção a confirmados.");
+const stagedIds = new Set(stagingReview.variants.map((item) => {
+  const character = characters.find((entry) => entry.variant_name === item.name);
+  return character?.id;
+}).filter(Boolean));
+assert.equal(stagedIds.size, 8, "Cada personagem em staging deve corresponder a uma variante identificável.");
 assert.ok(abilities.every((ability) => !stagedIds.includes(ability.character_variant_id)),
   "As 40 habilidades ainda não interpretadas não podem entrar na base ativa.");
 
