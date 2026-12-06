@@ -133,7 +133,7 @@
     if (type === "destructible_defense_destruction") return target === "enemy";
     if (type === "damage_reduction_debuff") return ["enemy", "all_enemies"].includes(target) &&
       number(effect.amount) !== null && duration(effect.duration) !== null &&
-      !/\\d+\\s*%/.test(String(effect.evidence || ""));
+      !/\d+\s*%/.test(String(effect.evidence || ""));
     if (type === "counter_immunity") return target === "self_ability" && /counter/i.test(String(effect.evidence || ""));
     if (type === "cost_increase") return target === "self_ability" &&
       number(effect.amount) !== null && effect.amount > 0 &&
