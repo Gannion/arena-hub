@@ -1135,7 +1135,7 @@ function candidateInteractionMatches(profiles) {
       const needsEnemyCooldownIncrease = /(?:dano adicional|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:aumentad|increased)/i.test(description);
       const needsEnemyCooldownFreeze = /(?:dano adicional|additional damage).{0,100}(?:cooldowns?|tempos? de recarga|tempo de recarga).{0,55}(?:paralisad|frozen|freeze)/i.test(description);
       const hasStunnedTargetCondition =
-        /(?:if|when|while).{0,55}(?:enemy|target).{0,35}(?:stunned|marked)|(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}(?:atordoado|marcado)|(?:alvo|inimigo).{0,35}(?:atordoado|marcado)/i.test(consumerText);
+        /(?:if|when|while).{0,55}(?:enemy|target).{0,35}stunned|(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}atordoado|(?:alvo|inimigo).{0,35}atordoado/i.test(consumerText);
       const hasMarkedTargetCondition = /(?:se|quando|enquanto).{0,70}(?:inimigo|alvo).{0,45}marcad|(?:if|when|while).{0,55}(?:enemy|target).{0,35}marked/i.test(consumerText);
       const hasDamageTakenCondition = consumerEffects.some((effect) =>
         effectTypeIncludes(effect, ["damage_taken_increase", "damage_vulnerability", "damage_amplification", "target_damage_amplification"]) &&
@@ -1190,10 +1190,8 @@ function candidateInteractionMatches(profiles) {
               matches.push({ relation, family, consumer: consumerProfile.character, consumerAbility, provider: providerProfile.character, providerAbility, effect, reason, evidenceLevel: "candidate" });
             };
 
-            if (providerStun && hasDamagePayoff) {
-              add("preparação de alvo por atordoamento", hasStunnedTargetCondition
-                ? "A habilidade beneficiada declara uma condição ou bônus ligado a alvo atordoado; o parceiro pode aplicar stun. É necessário atingir o mesmo inimigo e manter a duração compatível."
-                : "O parceiro pode atordoar um inimigo antes do ataque. A janela pode facilitar a sequência ofensiva, mas a habilidade beneficiada não declara bônus específico por stun.", "setup_payoff");
+            if (providerStun && hasStunnedTargetCondition && hasDamagePayoff) {
+              add("preparação de alvo por atordoamento", "A habilidade beneficiada declara que o alvo precisa estar atordoado, e o parceiro pode aplicar stun. É necessário atingir o mesmo inimigo e manter a duração compatível.", "setup_payoff");
             }
             if (providerDefenseLock && hasDamagePayoff) {
               add("abertura de defesa", "O parceiro pode impedir defesa/redução de dano ou atravessar uma proteção no alvo; a outra habilidade causa dano. Confirmar mesmo alvo, classe, ordem e duração.", "control_counterplay");
