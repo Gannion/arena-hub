@@ -1216,10 +1216,10 @@ function candidateInteractionMatches(profiles) {
               add("contrajogo reativo", "O parceiro possui counter/reflexão ou efeito reativo direcionado a aliado, enquanto a outra habilidade envolve aliado ou custo próprio. Confirmar o alvo protegido, a classe que aciona o gatilho e a janela de duração.", "reactive_support");
             }
             if (hasDamagePayoff && ((needsEnemyCooldownIncrease && providerCooldownIncrease) || (needsEnemyCooldownFreeze && providerCooldownFreeze))) {
-              add("preparação por cooldown inimigo", "A habilidade beneficiada exige cooldown aumentado ou paralisado no inimigo; o parceiro aplica a operação correspondente. Confirmar mesmo alvo, janela e se a operação altera cooldown da habilidade ou cooldown ativo.", "control_counterplay");
+              add("preparação por recarga inimiga", "A habilidade beneficiada exige que a recarga do inimigo esteja aumentada ou bloqueada; o parceiro aplica a operação correspondente. Confirme o mesmo alvo, a janela e se a operação altera a recarga da técnica ou uma recarga já ativa.", "control_counterplay");
             }
             if (hasCooldownNeed && cooldownSupport) {
-              add("suporte de recarga", "Uma habilidade do parceiro reduz ou reinicia recarga, enquanto o kit beneficiado apresenta dependência de cooldown. Confirmar se a habilidade afetada é a mesma e se o efeito pode alcançar outro personagem.", "resource_support");
+              add("suporte de recarga", "Uma habilidade do parceiro reduz ou reinicia a recarga, enquanto o outro personagem depende desse recurso. Confirme se a técnica afetada é a mesma e se o efeito alcança outro personagem.", "resource_support");
             }
           });
         });
@@ -1684,7 +1684,7 @@ function renderAbility(ability) {
   const updateDetails = update ? [
     update.duration_turns != null ? "Duração atual: " + update.duration_turns + " turno(s)" : null,
     update.damage != null ? "Dano atual: " + update.damage : null,
-    update.cooldown != null ? "Cooldown atual: " + update.cooldown : null,
+    update.cooldown != null ? "Recarga atual: " + update.cooldown : null,
     update.target_scope === "any_ally_on_chojuro_team" ? "Alvo: qualquer integrante da equipe" : null,
     update.conditional_class ? "Classe Instant somente após " + String(update.condition || "").replace("used_after:", "") : null,
     update.damage_reduction_type === "normal" ? "Redução de dano normal (não impenetrável)" : null,
