@@ -61,19 +61,25 @@ const hasPiercing = (ability) => /piercing|perfurante|dano perfurante/i.test([..
 const isSlowClass = (ability) => (ability.effect_type || []).some((value) => /^(action|delayed)$/i.test(value)) &&
   !(ability.effect_type || []).some((value) => /instant/i.test(value));
 const effectText = (effect) => [effect.type, effect.evidence, effect.trigger, ...(effect.limitations || [])].filter(Boolean).join(" ");
-const hasNonAfflictionDamageEvidence = (effect) => {
+const hasNonAfflictionDamageEvidence = (effect, ability) => {
   const evidence = String(effect?.evidence || "");
   const taggedDamage = [...evidence.matchAll(/<Damage>([\s\S]*?)<Damage>/gi)].map((match) => match[1]);
   const damageParts = taggedDamage.length ? taggedDamage : [evidence];
-  return damageParts.some((part) => {
-    // Remove somente as expressões Affliction. Se o mesmo trecho também disser
-    // que causa dano normal, essa parcela continua elegível para Poison Mist.
+  const explicitNonAffliction = damageParts.some((part) => {
     const withoutAffliction = part
       .replace(/\bdano\s+affliction\*?/gi, "")
       .replace(/\baffliction\s+damage\*?/gi, "")
       .replace(/\bdamage\s+affliction\*?/gi, "");
     return /\b(?:dano|damage)\b/i.test(withoutAffliction);
   });
+  if (explicitNonAffliction) return true;
+  if (/dano\s+affliction|affliction\s+damage/i.test(evidence)) return false;
+  if (effect?.damage_type) return norm(effect.damage_type) !== "affliction";
+  const type = norm(effect?.type);
+  if (["damage", "piercing_damage"].includes(type)) return true;
+  const classes = (ability?.effect_type || []).map(norm);
+  return ["damage_over_time", "reactive_damage"].includes(type) &&
+    !classes.some((value) => /affliction/.test(value));
 };
 const typeIs = (effect, pattern) => pattern.test(norm(effect.type));
 const candidates = [];
@@ -329,7 +335,7 @@ for (const consumer of abilities) {
         const matchedConsumerDamage = damageNeed.find((effect) =>
           !(nonAfflictionScope && (
             /^affliction_damage(?:_|$)/.test(norm(effect.type)) ||
-            !hasNonAfflictionDamageEvidence(effect)
+            !hasNonAfflictionDamageEvidence(effect, consumer)
           ))
         );
         if (provider.id === "shizune--poison-mist-2" &&
