@@ -702,3 +702,35 @@ body.detail-modal-open { overflow: hidden; }
 .ability-meta-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
 .ability-meta-filters .form-label{display:block;margin:0 0 6px}
 @media(max-width:520px){.ability-meta-filters{grid-template-columns:1fr}}
+
+/* Enciclopedia: filtros de habilidade em linhas próprias, sem compressão */
+#encyclopedia-panel > .filters > .effect-filter-panel {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+#encyclopedia-panel > .filters > .ability-meta-filters {
+  grid-column: 1 / -1;
+  width: min(100%, 560px);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 4px;
+  align-items: end;
+}
+#encyclopedia-panel .ability-meta-filters > div {
+  min-width: 0;
+}
+#encyclopedia-panel .ability-meta-filters .field {
+  min-width: 0;
+  min-height: 44px;
+}
+#encyclopedia-panel .ability-meta-filters .form-label {
+  margin: 0 0 7px;
+  line-height: 1.35;
+}
+@media (max-width: 520px) {
+  #encyclopedia-panel > .filters > .ability-meta-filters {
+    grid-template-columns: 1fr;
+    width: 100%;
+    gap: 10px;
+  }
+}
