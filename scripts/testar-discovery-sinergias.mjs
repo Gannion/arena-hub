@@ -150,12 +150,25 @@ const diversePairs = new Map();
 ].forEach(([a, b, relation]) => diversePairs.set([a, b].sort().join("|"), {
   ids: [a, b], relations: [{ relation, reviewed: true }], reviewed: 1, conflicts: 0
 }));
+// Simula o viés observado: a mesma dupla-base tem evidências em várias estratégias,
+// o que antes permitia que ela ocupasse as três primeiras posições mudando só o terceiro ninja.
+const repeatedCore = diversePairs.get(["kakashi-s", "ino-s"].sort().join("|"));
+repeatedCore.relations.push(
+  { relation: "damage_amplification", reviewed: true },
+  { relation: "counter_reflection_payoff", reviewed: true }
+);
 const selectedTeams = selectionSandbox.selectThreeTeams(diversePool, "", diversePairs, diverseProfiles);
 assert.ok(selectedTeams.length >= 3, "O seletor final deve retornar equipes quando há candidatos válidos.");
 assert.equal(new Set(selectedTeams.map((team) => team.ids.slice().sort().join("|"))).size, selectedTeams.length,
   "O conjunto final não pode repetir composições.");
 assert.ok(selectedTeams.slice(0, 3).every((team) => team.ids.length === 3),
   "As três principais precisam ser trios completos.");
+for (let i = 0; i < Math.min(3, selectedTeams.length); i += 1) {
+  for (let j = i + 1; j < Math.min(3, selectedTeams.length); j += 1) {
+    assert.ok(selectionSandbox.teamOverlapCount(selectedTeams[i], selectedTeams[j]) <= 1,
+      "Sem dupla obrigatória, as três sugestões principais não podem repetir dois personagens; variar só o terceiro não conta como nova composição principal.");
+  }
+}
 assert.ok(selectedTeams.slice(3).every((team) => team.fallback !== true || /Não foi encontrada evidência suficiente/.test(team.strategy.description)),
   "Fallbacks devem permanecer explicitamente identificados como não comprovados.");
 const pinnedSelection = selectionSandbox.selectThreeTeams(diversePool, "", diversePairs, diverseProfiles, ["kakashi-s", "ino-s"]);
