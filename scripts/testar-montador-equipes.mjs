@@ -45,6 +45,23 @@ assert.ok(izumoCombos.some(([from, to]) =>
   from === "izumo-and-kotetsu-s--starch-syrup-capturing-field-2" && to === "izumo-and-kotetsu-s--mace-crush-1"),
   "Mace Crush deve ser reconhecida como sequência interna após Starch Syrup Capturing Field.");
 
+const compareFunction = extractFunction("compareTeamScores");
+const compareSandbox = {};
+vm.runInNewContext(`${compareFunction}
+globalThis.compare = compareTeamScores;`, compareSandbox);
+assert.ok(compareSandbox.compare(
+  { reviewedSynergies: 1, graphConflicts: 0, candidateSynergies: 0, kitSequences: 0, coveredRoles: 0, multiRoleDepth: 0 },
+  { reviewedSynergies: 0, graphConflicts: 0, candidateSynergies: 5, kitSequences: 0, coveredRoles: 0, multiRoleDepth: 0 }
+) > 0, "Uma sinergia revisada deve valer mais que qualquer volume de relações ainda candidatas.");
+assert.ok(compareSandbox.compare(
+  { reviewedSynergies: 1, graphConflicts: 0, candidateSynergies: 0, kitSequences: 0, coveredRoles: 0, multiRoleDepth: 0 },
+  { reviewedSynergies: 1, graphConflicts: 1, candidateSynergies: 0, kitSequences: 0, coveredRoles: 0, multiRoleDepth: 0 }
+) > 0, "Quando a evidência revisada empata, o trio sem conflito deve ser priorizado.");
+assert.ok(compareSandbox.compare(
+  { reviewedSynergies: 1, graphConflicts: 0, candidateSynergies: 0, kitSequences: 0, coveredRoles: 0, multiRoleDepth: 0 },
+  { reviewedSynergies: 1, graphConflicts: 0, candidateSynergies: 1, kitSequences: 0, coveredRoles: 0, multiRoleDepth: 0 }
+) < 0, "Uma relação candidata não pode superar uma composição com mais evidência revisada.");
+
 const generatedFunction = extractFunction("generateTeamSuggestions");
 function runSuggestions(total, unlockedIndexes) {
   const characters = Array.from({ length: total }, (_, index) => ({ id: `ninja-${index + 1}` }));
