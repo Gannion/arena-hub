@@ -209,15 +209,16 @@ const lifecycleInterpretations = officialInterpretations.filter((record) =>
 for (const record of lifecycleInterpretations) {
   const ability = officialAbilities.find((item) => item.id === record.ability_id);
   assert.ok(ability, "Toda interpretação de ciclo de vida deve apontar para uma habilidade existente: " + record.ability_id);
+  const isolatedAbility = {...ability,effect_type:["Physical","Instant"]};
   const deathEffects = (record.effects || []).filter((effect) =>
     ["effect_termination", "death_persistence"].includes(effect.type) &&
     /morte|morrer|morto|dies|death/i.test(String(effect.trigger || "") + " " + String(effect.evidence || "")));
   for (const effect of deathEffects) {
     if (effect.type === "death_persistence") {
-      assert.equal(engine.abilitySupport(ability, {...record,effects:[effect]}).supported,false,
+      assert.equal(engine.abilitySupport(isolatedAbility, {...record,effects:[effect]}).supported,false,
         "Persistência após morte não pode ser confundida com encerramento: " + record.ability_id);
     } else {
-      assert.equal(engine.abilitySupport(ability, {...record,effects:[effect]}).supported,true,
+      assert.equal(engine.abilitySupport(isolatedAbility, {...record,effects:[effect]}).supported,true,
         "Regra isolada de encerramento por morte com alvo explícito deve ser reconhecida: " + record.ability_id);
     }
   }
