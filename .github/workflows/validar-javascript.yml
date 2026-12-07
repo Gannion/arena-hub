@@ -7,12 +7,14 @@ on:
       - "scripts/**"
       - "data/**"
       - ".github/workflows/validar-javascript.yml"
+      - ".github/workflows/auditoria-autonoma.yml"
   pull_request:
     paths:
       - "assets/js/**"
       - "scripts/**"
       - "data/**"
       - ".github/workflows/validar-javascript.yml"
+      - ".github/workflows/auditoria-autonoma.yml"
   workflow_dispatch:
 permissions:
   contents: read
@@ -23,29 +25,19 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - name: Validar sintaxe JavaScript
         run: |
           for file in assets/js/*.js scripts/*.mjs; do
             node --check "$file"
           done
-      - name: Validar interpretações das habilidades
-        run: node scripts/validar-interpretacoes.mjs
-      - name: Auditar cobertura semântica
-        run: node scripts/auditar-cobertura-sinergias.mjs
-      - name: Validar regras de sinergia
-        run: node scripts/validar-sinergias.mjs
-      - name: Regenerar grafo semântico
-        run: node scripts/gerar-grafo-sinergias.mjs
-      - name: Testar grafo de relações candidatas
-        run: node scripts/testar-grafo-sinergias.mjs
-      - name: Testar Montador de Equipes
-        run: node scripts/testar-montador-equipes.mjs
-      - name: Testar descoberta e ranking de sinergias
-        run: node scripts/testar-discovery-sinergias.mjs
-      - name: Testar motor de simulação
-        run: node scripts/testar-simulador.mjs
-      - name: Auditar cobertura do simulador em lote
-        run: node scripts/auditar-cobertura-simulador.mjs
-      - name: Testar Major Update 2.1.4 e fila de revisão
-        run: node scripts/testar-major-update-2.1.4.mjs
+      - name: Executar auditor autônomo
+        run: node scripts/auditor-autonomo.mjs
+      - name: Publicar relatório e logs da auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arena-hub-auditoria-ci-${{ github.run_number }}
+          path: artifacts/auditoria/
+          if-no-files-found: error
+          retention-days: 30
