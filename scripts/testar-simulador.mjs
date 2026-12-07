@@ -1396,5 +1396,69 @@ assert.equal(unlockDeathState.teams[0].members[0].alive,false,"A origem do desbl
 assert.equal(unlockDeathState.teams[0].members[0].abilityStates.length,0,
   "O desbloqueio ligado à habilidade que terminou deve ser removido.");
 
+
+// Regressão: dano contínuo com ticks no início do turno do alvo, duração finita e expiração.
+const dotAbility={id:"a1-dot",character_variant_id:"a1",name:"Periodic Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const dotInterpretation={effects:[{type:"damage_over_time",target:"enemy",amount:10,duration:"2 turns",evidence:"10 damage each turn",review_status:"manually_reviewed"}]};
+const dotData={characters,abilities:[dotAbility],interpretations:new Map([[dotAbility.id,dotInterpretation]])};
+assert.equal(engine.abilitySupport(dotAbility,dotInterpretation).supported,true,
+  "Dano contínuo numérico com alvo e duração explícitos deve ser elegível.");
+const dotState=engine.createMatch({...teams,data:dotData,maxHealth:100,maxRounds:8,seed:901});
+dotState.teams[0].chakra.Tai=1;
+const dotResult=engine.commitTurn(dotState,0,[{characterId:"a1",abilityId:dotAbility.id,targetId:"b1"}]);
+assert.equal(dotResult[0]?.ok,true,"Dano contínuo deve ser aplicado sem erro.");
+assert.equal(dotState.teams[1].members[0].hp,90,"Primeiro tick ocorre no início do primeiro turno do alvo.");
+assert.equal(dotState.teams[1].members[0].damageOverTime.length,1,"O efeito deve permanecer após o primeiro tick.");
+assert.equal(dotState.teams[1].members[0].damageOverTime[0].remainingTicks,1,"A duração deve decrementar por turno do alvo.");
+engine.commitTurn(dotState,1,[]);
+engine.commitTurn(dotState,0,[]);
+assert.equal(dotState.teams[1].members[0].hp,80,"Segundo tick ocorre no próximo turno do alvo.");
+assert.equal(dotState.teams[1].members[0].damageOverTime.length,0,"O efeito finito termina após o último tick.");
+
+// Regressão: dano contínuo em área aplica um registro independente a cada inimigo vivo.
+const areaDotAbility={...dotAbility,id:"a1-area-dot",name:"Area Periodic Strike"};
+const areaDotInterpretation={effects:[{type:"damage_over_time",target:"all_enemies",amount:5,duration:"2 turns",damage_type:"affliction",evidence:"5 affliction damage each turn",review_status:"manually_reviewed"}]};
+const areaDotData={characters,abilities:[areaDotAbility],interpretations:new Map([[areaDotAbility.id,areaDotInterpretation]])};
+assert.equal(engine.abilitySupport(areaDotAbility,areaDotInterpretation).supported,true,
+  "Dano contínuo em área com tipo explícito deve ser elegível.");
+const areaDotState=engine.createMatch({...teams,data:areaDotData,maxHealth:100,maxRounds:8,seed:902});
+areaDotState.teams[0].chakra.Tai=1;
+areaDotState.teams[1].members.forEach((unit)=>{unit.shield=20;unit.shieldUntil=8;});
+engine.commitTurn(areaDotState,0,[{characterId:"a1",abilityId:areaDotAbility.id}]);
+assert.deepEqual(areaDotState.teams[1].members.map((unit)=>unit.hp),[95,95,95],
+  "Affliction contínua deve atingir todos os inimigos e não ser absorvida por defesa destrutível.");
+assert.deepEqual(areaDotState.teams[1].members.map((unit)=>unit.shield),[20,20,20],
+  "Affliction contínua não deve consumir escudos quando a regra de dano affliction os ignora.");
+
+// Regressão: efeito permanente vinculado à fonte termina quando ela morre.
+const dotDeathAbility={...dotAbility,id:"a1-dot-death",name:"Permanent Venom"};
+const dotDeathKiller={...abilities.find((item)=>item.id==="b1-hit"),id:"b1-dot-killer",name:"Source Killer"};
+const dotDeathInterpretation={effects:[
+  {type:"damage_over_time",target:"enemy",amount:4,duration:"permanente",damage_type:"affliction",evidence:"4 permanent affliction damage",review_status:"manually_reviewed"},
+  {type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"ends when source dies",review_status:"manually_reviewed"}
+]};
+const dotDeathKillerInterpretation={effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]};
+const dotDeathData={characters,abilities:[dotDeathAbility,dotDeathKiller],interpretations:new Map([
+  [dotDeathAbility.id,dotDeathInterpretation],[dotDeathKiller.id,dotDeathKillerInterpretation]
+])};
+assert.equal(engine.abilitySupport(dotDeathAbility,dotDeathInterpretation).supported,true,
+  "Dano contínuo permanente com encerramento explícito por morte deve ser elegível.");
+const dotDeathState=engine.createMatch({...teams,data:dotDeathData,maxHealth:100,maxRounds:8,seed:903});
+dotDeathState.teams[0].chakra.Tai=1;
+engine.commitTurn(dotDeathState,0,[{characterId:"a1",abilityId:dotDeathAbility.id,targetId:"b1"}]);
+assert.equal(dotDeathState.teams[1].members[0].damageOverTime.length,1,"O efeito permanente deve ser registrado.");
+dotDeathState.teams[1].chakra.Tai=3;
+engine.commitTurn(dotDeathState,1,[{characterId:"b1",abilityId:dotDeathKiller.id,targetId:"a1"}]);
+assert.equal(dotDeathState.teams[0].members[0].alive,false,"A fonte do efeito deve morrer no teste.");
+assert.equal(dotDeathState.teams[1].members[0].damageOverTime.length,0,
+  "A morte da fonte deve remover somente o dano contínuo ligado à habilidade encerrada.");
+
+// Regressão: duração e valor ambíguos continuam bloqueados.
+const ambiguousDot={...dotAbility,id:"a1-ambiguous-dot",name:"Ambiguous Periodic"};
+assert.equal(engine.abilitySupport(ambiguousDot,{effects:[{type:"damage_over_time",target:"enemy",amount:10,duration:"por turno",evidence:"10 damage",review_status:"manually_reviewed"}]}).supported,false,
+  "Dano contínuo sem duração operacional explícita permanece bloqueado.");
+assert.equal(engine.abilitySupport(ambiguousDot,{effects:[{type:"damage_over_time",target:"enemy",amount:"10 / 2 turns",duration:"2 turns",evidence:"10 damage",review_status:"manually_reviewed"}]}).supported,false,
+  "Valores compostos não normalizados permanecem bloqueados.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
