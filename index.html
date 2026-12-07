@@ -42,6 +42,8 @@
 <div class="filters synergy-pinned-pair"><div><label class="form-label" for="synergy-required-first">Personagem obrigatório 1 (missão)</label><select class="field" id="synergy-required-first"><option value="">Não definido</option></select></div><div><label class="form-label" for="synergy-required-second">Personagem obrigatório 2 (missão)</label><select class="field" id="synergy-required-second"><option value="">Não definido</option></select></div></div>
 <p class="meta">Preencha os dois campos para manter a dupla fixa. O Arena Hub compara até três personagens desbloqueados para ocupar a terceira vaga; se houver apenas uma opção válida, ela também será exibida. Os dois personagens obrigatórios precisam estar desbloqueados.</p>
 <label class="synergy-full-pool-toggle"><input type="checkbox" id="synergy-full-pool"><span>Analisar todas as sinergias da pool</span><span class="synergy-help" tabindex="0" role="img" aria-label="A análise completa pode demorar mais porque verifica relações entre todos os ninjas desbloqueados." title="A análise completa pode demorar mais: ela verifica relações entre todos os ninjas desbloqueados, não apenas as combinações do ninja principal.">?</span></label>
+<label class="synergy-full-pool-toggle"><input type="checkbox" id="synergy-ban-mode"><span>Modo banimento · excluir personagens escolhidos da análise</span></label>
+<div id="synergy-ban-controls" class="hidden"><label class="form-label" for="synergy-banned">Personagens banidos (selecione vários)</label><select class="field" id="synergy-banned" multiple size="5" aria-describedby="synergy-ban-help"></select><p class="meta" id="synergy-ban-help">Os personagens selecionados serão removidos da pool de recomendações. A seleção não altera sua coleção.</p></div>
 <div class="synergy-search-actions">
 <button class="action-button primary-action" id="start-synergy-search" type="button">Encontrar sinergias</button>
 <button class="action-button" id="cancel-synergy-search" type="button" hidden>Cancelar busca</button>
@@ -66,6 +68,8 @@
 </div>
 <div class="saved-teams-head"><h3>Minhas equipes salvas</h3><span id="saved-team-count" class="meta">0 equipes</span></div>
 <div id="saved-teams" aria-live="polite"></div>
+<div class="saved-teams-head"><h3>Histórico de recomendações</h3><span id="discovery-history-count" class="meta">0 registros</span></div>
+<div id="discovery-history" aria-live="polite"></div>
 </section><section id="simulator-panel" class="hidden">
 <div class="notice"><strong>Simulador experimental</strong> · Executa apenas habilidades cujos efeitos revisados estão cobertos pelo motor. Habilidades com mecânicas não implementadas ficam indisponíveis. A vida inicial padrão de 100 é um valor de cenário ajustável, não uma regra presumida do jogo.</div>
 <div class="card simulator-setup">
