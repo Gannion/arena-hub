@@ -794,7 +794,12 @@
     }
     if (type === "destructible_defense_destruction") {
       const selected = targets.length ? targets : [];
-      selected.forEach((targetUnit) => { targetUnit.shield = 0; targetUnit.shieldUntil = 0; });
+      selected.forEach((targetUnit) => {
+        targetUnit.shield = 0;
+        targetUnit.shieldUntil = 0;
+        targetUnit.sourceBoundStates = (targetUnit.sourceBoundStates || []).filter((item) => item.kind !== "shield");
+        if (targetUnit.sourceBoundBase?.shield) targetUnit.sourceBoundBase.shield = { value: 0, until: 0 };
+      });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "defesa destrutível removida" }));
     }
     if (type === "damage_reduction_debuff") {
