@@ -32,6 +32,21 @@ for (const [name, file] of checks) {
   });
   const stdout = result.stdout || "";
   const stderr = result.stderr || "";
+  let metrics = null;
+  if (name === "cobertura-simulador") {
+    const marker = "AUDITORIA EM LOTE DO SIMULADOR";
+    const position = stdout.indexOf(marker);
+    if (position >= 0) {
+      try { metrics = JSON.parse(stdout.slice(position + marker.length).trim()).totals || null; } catch {}
+    }
+  }
+  if (name === "gerar-grafo") {
+    const marker = "Grafo candidato gerado: ";
+    const position = stdout.indexOf(marker);
+    if (position >= 0) {
+      try { metrics = JSON.parse(stdout.slice(position + marker.length).trim()); } catch {}
+    }
+  }
   const logPath = path.join(logsDir, name + ".log");
   fs.writeFileSync(logPath, [
     "$ node " + file,
@@ -47,6 +62,7 @@ for (const [name, file] of checks) {
     signal: result.signal || null,
     duration_ms: Date.now() - started,
     log: "logs/" + name + ".log",
+    metrics,
     stdout_tail: stdout.slice(-5000),
     stderr_tail: stderr.slice(-3000)
   });
@@ -60,18 +76,8 @@ const interpretationsData = readJson("data/interpretacoes-habilidades.json");
 const interpretations = interpretationsData.records || [];
 const graph = readJson("data/relacoes-sinergias-candidatas.json");
 const staging = readJson("data/importacao-oficial/revisao-major-update-2.1.4.json");
-const simulatorCheck = results.find((item) => item.name === "cobertura-simulador");
-let simulator = null;
-if (simulatorCheck) {
-  const marker = "AUDITORIA EM LOTE DO SIMULADOR";
-  const position = simulatorCheck.stdout_tail.indexOf(marker);
-  if (position >= 0) {
-    try {
-      const raw = simulatorCheck.stdout_tail.slice(position + marker.length).trim();
-      simulator = JSON.parse(raw);
-    } catch {}
-  }
-}
+const simulator = results.find((item) => item.name === "cobertura-simulador")?.metrics || null;
+const graphMetrics = results.find((item) => item.name === "gerar-grafo")?.metrics || graph.summary || null;
 const failed = results.filter((item) => item.status !== "passed");
 const report = {
   generated_at: new Date().toISOString(),
@@ -88,7 +94,7 @@ const report = {
     effects: interpretations.reduce((sum, item) => sum + (item.effects || []).length, 0),
     conditions: interpretations.reduce((sum, item) => sum + (item.conditions || []).length, 0)
   },
-  candidate_graph: graph.summary || null,
+  candidate_graph: graphMetrics,
   simulator_coverage: simulator?.totals || null,
   major_update_2_1_4_queue: {
     status: staging.status,
