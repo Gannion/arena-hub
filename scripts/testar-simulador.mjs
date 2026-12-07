@@ -186,6 +186,19 @@ for (const interpretation of deathTerminationInterpretations) {
 
 const officialAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
 const officialInterpretations = JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records;
+const lifecycleInterpretations = officialInterpretations.filter((record) =>
+  (record.effects || []).some((effect) =>
+    ["effect_termination", "death_persistence"].includes(effect.type) &&
+    /morte|morrer|morto|dies|death/i.test(String(effect.trigger || "") + " " + String(effect.evidence || ""))));
+for (const record of lifecycleInterpretations) {
+  const ability = officialAbilities.find((item) => item.id === record.ability_id);
+  assert.ok(ability, "Toda interpretação de ciclo de vida deve apontar para uma habilidade existente: " + record.ability_id);
+  assert.equal(engine.abilitySupport(ability, record).supported, false,
+    "Efeitos vinculados à morte ainda não podem entrar na simulação sem rastreamento de fonte: " + record.ability_id);
+}
+assert.ok(lifecycleInterpretations.length >= 8,
+  "A auditoria precisa continuar encontrando os casos reais de encerramento/persistência por morte.");
+
 const crystalClone = officialAbilities.find((item)=>item.id==="guren-s--crystal-clone-3");
 const crystalCloneRecord = officialInterpretations.find((item)=>item.ability_id===crystalClone.id);
 const gurenId = crystalClone.character_variant_id;
