@@ -39,6 +39,8 @@ const strategyDeclaration = discoverySource.slice(strategyStart, strategyEnd);
 const strategyDefinitions = vm.runInNewContext(strategyDeclaration + "\nstrategyDefinitions;");
 const extracted = [
   extractFunction(discoverySource, "relationStrength"),
+  extractFunction(discoverySource, "pairEvidenceScore"),
+  extractFunction(discoverySource, "selectDiversePairSeeds"),
   extractFunction(discoverySource, "teamPairRecords"),
   extractFunction(discoverySource, "teamCategoryScore"),
   extractFunction(discoverySource, "buildTeamSeeds"),
@@ -93,6 +95,17 @@ const distinctFamilyStrength = sandbox.relationStrength({
 }, "offense");
 assert.equal(distinctFamilyStrength, 2,
   "Famílias distintas continuam contribuindo separadamente para a diversidade de interações.");
+assert.equal(sandbox.pairEvidenceScore({
+  relations: Array.from({ length: 40 }, () => ({ relation: "damage_amplification", reviewed: false }))
+}), 1, "A pontuação adicional do par também não pode reintroduzir inflação por habilidades repetidas.");
+const diversePairRecords = Array.from({ length: 18 }, (_, index) => ({
+  ids: ["anchor", "partner-" + index], relations: [{ relation: "damage_amplification", reviewed: true }],
+  reviewed: 1, conflicts: 0
+}));
+const diversePairSelection = sandbox.selectDiversePairSeeds(diversePairRecords, "damage", "anchor", 12);
+assert.equal(diversePairSelection.length, 12, "O seletor deve preencher o limite quando há pares suficientes.");
+assert.equal(new Set(diversePairSelection.map((record) => record.ids[1])).size, 12,
+  "A seleção de pares deve evitar favorecer sempre os primeiros personagens da ordem do catálogo.");
 const pinnedSeeds = sandbox.buildTeamSeeds(available, "", pairMap, profiles, [anchor, partnerA]);
 assert.ok(pinnedSeeds.length >= 3, "A dupla fixa deve gerar opções para completar o trio.");
 assert.ok(pinnedSeeds.every((seed) => seed.ids.includes(anchor) && seed.ids.includes(partnerA) && seed.ids.length === 3),
