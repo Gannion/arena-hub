@@ -1628,3 +1628,26 @@ thresholdState.teams[0].chakra.Tai=1;
 engine.commitTurn(thresholdState,0,[{characterId:"a1",abilityId:kunaiGrenade.id}]);
 assert.deepEqual(thresholdState.teams[1].members.map(x=>x.hp),[30,36,15],
   "O dano condicional deve atingir os inimigos com 35 ou menos, sem atingir o que tem 36.");
+
+
+// Regressão: aumento temporário de custo nas habilidades do inimigo.
+const chakraTax={id:"a1-chakra-tax",character_variant_id:"a1",name:"Chakra Tax",status:"confirmed",cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const costIncreaseData={characters,abilities:[chakraTax,...abilities],interpretations:new Map([
+  [chakraTax.id,{effects:[{type:"cost_increase",target:"enemy_abilities",amount:1,resource:"random chakra",duration:"2 turns",evidence:"enemy abilities cost 1 additional random chakra for 2 turns",review_status:"manually_reviewed"}]},
+  ...Array.from(interpretations.entries())
+])};
+assert.equal(engine.abilitySupport(chakraTax,costIncreaseData.interpretations.get(chakraTax.id)).supported,true,
+  "Aumento temporário de custo das habilidades inimigas deve ser elegível.");
+const costIncreaseState=engine.createMatch({...teams,data:costIncreaseData,maxHealth:100,maxRounds:8,seed:911});
+costIncreaseState.teams[0].chakra.Tai=1;
+engine.commitTurn(costIncreaseState,0,[{characterId:"a1",abilityId:chakraTax.id}]);
+assert.deepEqual(
+  costIncreaseState.teams[1].members[0].costModifiers.map(x=>x.abilityId).sort(),
+  ["b1-hit"],
+  "O aumento de custo deve ser aplicado às habilidades do alvo inimigo."
+);
+assert.deepEqual(
+  costIncreaseState.teams[1].members[1].costModifiers.map(x=>x.abilityId).sort(),
+  ["b2-hit"],
+  "O aumento de custo deve incluir também habilidades dos demais inimigos."
+);
