@@ -74,13 +74,14 @@ function runSuggestions(total, unlockedIndexes) {
     GRAPH_CONFLICT_RELATIONS: new Set(),
     semanticSynergyMatches: (profiles) => {
       const ids = new Set(profiles.map((profile) => profile.character.id));
-      if (ids.has("ninja-1") && ids.has("ninja-2")) return [{
+      const matches = [];
+      if (ids.has("ninja-1") && ids.has("ninja-2")) matches.push({
         consumer: { character: { id: "ninja-1" } }, providerHits: [{ characterId: "ninja-2" }]
-      }];
-      if (ids.has("ninja-25") && ids.has("ninja-26")) return [{
+      });
+      if (ids.has("ninja-25") && ids.has("ninja-26")) matches.push({
         consumer: { character: { id: "ninja-25" } }, providerHits: [{ characterId: "ninja-26" }]
-      }];
-      return [];
+      });
+      return matches;
     },
     candidateInteractionMatches: () => [],
     graphCandidatesForPair: () => [],
