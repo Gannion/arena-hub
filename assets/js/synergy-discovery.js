@@ -572,11 +572,19 @@
     const anchorId = $("#synergy-anchor")?.value || "";
     const pinnedIds = [$("#synergy-required-first")?.value || "", $("#synergy-required-second")?.value || ""].filter(Boolean);
     const fullPool = Boolean($("#synergy-full-pool")?.checked);
-    const available = characters.filter((character) => unlockedCharacterIds.has(character.id));
+    const banMode = Boolean($("#synergy-ban-mode")?.checked);
+    const bannedIds = banMode && typeof window.ArenaHubGetBannedCharacterIds === "function"
+      ? window.ArenaHubGetBannedCharacterIds() : new Set();
+    const available = characters.filter((character) =>
+      unlockedCharacterIds.has(character.id) && !bannedIds.has(character.id));
     const target = $("#recommendations");
     const progress = $("#synergy-progress");
     const cancel = $("#cancel-synergy-search");
 
+    if (banMode && (pinnedIds.some((id) => bannedIds.has(id)) || (anchorId && bannedIds.has(anchorId)))) {
+      target.innerHTML = '<p class="meta">Um personagem obrigatório ou principal está marcado como banido. Retire-o da lista de banimentos ou escolha outro.</p>';
+      return;
+    }
     if (pinnedIds.length === 1) {
       target.innerHTML = '<p class="meta">Escolha os dois personagens obrigatórios ou limpe a seleção para usar a busca normal.</p>';
       return;
@@ -644,6 +652,9 @@
       if (runId !== activeRun || cancelled) return;
       const teams = selectThreeTeams(available, pinnedIds.length ? "" : (fullPool ? "" : anchorId), pairMap, profiles, pinnedIds);
       renderTeams(teams, pairMap, profiles, pinnedIds.length ? "" : anchorId, fullPool);
+      if (typeof window.ArenaHubRecordDiscovery === "function") {
+        window.ArenaHubRecordDiscovery(teams.slice(0, 3), { source: banMode ? "Modo banimento" : "Busca de sinergias" });
+      }
       start.disabled = false;
       cancel.hidden = true;
       progress.textContent = (pinnedIds.length ? "Busca da dupla concluída" : (fullPool ? "Análise completa concluída" : "Análise focada concluída")) +
