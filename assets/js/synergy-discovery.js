@@ -197,7 +197,7 @@
             links.reduce((sum, record) => sum + record.reviewed * 3 + record.relations.length, 0) +
             roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
         }).sort((a, b) => b.score - a.score || a.ids[2].localeCompare(b.ids[2]));
-        if (ranked.length) seeds.push({ ...ranked[0], strategy });
+        ranked.slice(0, 12).forEach((option) => seeds.push({ ...option, strategy }));
       });
       return seeds;
     }
@@ -226,114 +226,108 @@
             links.reduce((sum, record) => sum + record.reviewed * 3 + record.relations.length, 0) +
             roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
         }).sort((x, y) => y.score - x.score);
-        if (thirdOptions.length) {
-          seeds.push({ ids: [a, b, thirdOptions[0].character.id], strategy, score: thirdOptions[0].score });
-        }
+        thirdOptions.slice(0, 5).forEach((option) => {
+          seeds.push({ ids: option.ids, strategy, score: option.score });
+        });
       }
     });
     return seeds;
   }
 
   function makeFallbackTeams(available, anchorId, profiles, usedKeys, pinnedIds = []) {
-    const teams = [];
-    if (pinnedIds.length === 2) {
-      const ranked = available.filter((item) => !pinnedIds.includes(item.id)).map((character) => ({
-        character, roles: Object.keys(profiles.get(character.id).roles).length,
-        sequences: explicitInternalCombos(character.id).length,
-        utilities: teamUtilityScore([...pinnedIds, character.id])
-      })).sort((a, b) => b.utilities - a.utilities || b.roles - a.roles || b.sequences - a.sequences);
-      const bases = [
-        { label: "Melhor complemento", description: "Dupla obrigatória preservada; terceiro escolhido pelas relações identificadas e pelos recursos dos três kits." },
-        { label: "Alternativa de cobertura", description: "Dupla obrigatória preservada; terceiro priorizado pela variedade de recursos." },
-        { label: "Outra opção", description: "Dupla obrigatória preservada; terceiro diferente para permitir comparação." }
-      ];
-      bases.forEach((strategy, index) => {
-        const candidate = ranked[index];
-        if (!candidate) return;
-        const ids = [...pinnedIds, candidate.character.id];
-        const key = ids.slice().sort().join("|");
-        if (!usedKeys.has(key)) { usedKeys.add(key); teams.push({ ids, strategy, score: 0, fallback: true }); }
-      });
-      return teams;
-    }
     const ranked = available.map((character) => {
       const profile = profiles.get(character.id);
       return { character, roles: Object.keys(profile.roles).length,
         sequences: explicitInternalCombos(character.id).length,
-        utilities: teamUtilityScore([character.id]),
-        skills: profile.skills.length };
-    }).sort((a, b) => b.roles - a.roles || b.sequences - a.sequences || b.skills - a.skills);
-    const first = anchorId ? available.find((item) => item.id === anchorId) : ranked[0]?.character;
-    const bases = [
-      { label: "Cobertura equilibrada", description: "Composição priorizada pela variedade de funções identificadas nos kits." },
-      { label: "Pressão e versatilidade", description: "Composição priorizada por dano, controle e variedade de respostas identificadas." },
-      { label: "Proteção e sustentação", description: "Composição priorizada por proteção, cura, suporte e continuidade." }
-    ];
-    bases.forEach((strategy, index) => {
-      const chosen = [first];
-      const candidates = ranked.filter((entry) => entry.character.id !== first.id)
-        .sort((a, b) => {
-          const roleA = Object.keys(profiles.get(a.character.id).roles);
-          const roleB = Object.keys(profiles.get(b.character.id).roles);
-          const diversityA = chosen.reduce((sum, item) => sum + roleA.filter((role) => !profiles.get(item.id).roles[role]).length, 0);
-          const diversityB = chosen.reduce((sum, item) => sum + roleB.filter((role) => !profiles.get(item.id).roles[role]).length, 0);
-          return diversityB - diversityA || b.utilities - a.utilities || b.roles - a.roles;
-        });
-      for (const candidate of candidates) {
-        if (chosen.length === 3) break;
-        chosen.push(candidate.character);
+        utilities: teamUtilityScore([character.id]), skills: profile.skills.length };
+    }).sort((a, b) => b.roles - a.roles || b.utilities - a.utilities || b.sequences - a.sequences || b.skills - a.skills);
+    const candidates = [];
+    const addCandidate = (ids) => {
+      if (ids.length !== 3 || new Set(ids).size !== 3) return;
+      const key = ids.slice().sort().join("|");
+      if (usedKeys.has(key) || candidates.some((item) => item.key === key)) return;
+      const teamProfiles = ids.map((id) => profiles.get(id));
+      const roles = teamCoverage(teamProfiles).filter((role) => role.count > 0).length;
+      const utilities = teamUtilityScore(ids);
+      const sequences = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
+      const skills = teamProfiles.reduce((sum, profile) => sum + profile.skills.length, 0);
+      candidates.push({ key, ids, score: roles * 3 + utilities * 2 + Math.min(sequences, 6) + skills * 0.05 });
+    };
+    if (pinnedIds.length === 2) {
+      ranked.filter((entry) => !pinnedIds.includes(entry.character.id)).slice(0, 24)
+        .forEach((entry) => addCandidate([...pinnedIds, entry.character.id]));
+    } else {
+      const anchor = anchorId ? available.find((item) => item.id === anchorId) : null;
+      const options = ranked.filter((entry) => !anchor || entry.character.id !== anchor.id)
+        .slice(0, anchor ? 24 : 20).map((entry) => entry.character);
+      if (anchor) {
+        for (let i = 0; i < options.length; i += 1)
+          for (let j = i + 1; j < options.length; j += 1) addCandidate([anchor.id, options[i].id, options[j].id]);
+      } else {
+        for (let i = 0; i < options.length; i += 1)
+          for (let j = i + 1; j < options.length; j += 1)
+            for (let k = j + 1; k < options.length; k += 1) addCandidate([options[i].id, options[j].id, options[k].id]);
       }
-      if (chosen.length === 3) {
-        const ids = chosen.map((item) => item.id);
-        const key = [...ids].sort().join("|");
-        if (!usedKeys.has(key)) {
-          usedKeys.add(key);
-          teams.push({ ids, strategy, score: 0, fallback: true });
-        }
-      }
-    });
-    return teams;
+    }
+    candidates.sort((a, b) => b.score - a.score);
+    return candidates.slice(0, 15).map((candidate, index) => ({
+      ids: candidate.ids,
+      strategy: { label: index === 0 ? "Cobertura complementar" : "Alternativa de cobertura",
+        description: "Composição alternativa baseada na variedade de funções e recursos dos kits. Não foi encontrada evidência suficiente para classificá-la como sinergia confirmada." },
+      score: candidate.score, fallback: true
+    }));
+  }
+
+  function teamOverlapCount(a, b) {
+    return a.ids.filter((id) => b.ids.includes(id)).length;
   }
 
   function selectThreeTeams(available, anchorId, pairMap, profiles, pinnedIds = []) {
     const seeds = buildTeamSeeds(available, anchorId, pairMap, profiles, pinnedIds);
-    const selected = [];
-    const usedKeys = new Set();
-    const usedStrategies = new Set();
-
-    seeds.sort((a, b) => b.score - a.score);
-    for (const seed of seeds) {
-      const key = [...seed.ids].sort().join("|");
-      if (usedKeys.has(key) || usedStrategies.has(seed.strategy.id)) continue;
-      selected.push(seed);
-      usedKeys.add(key);
-      usedStrategies.add(seed.strategy.id);
-      if (selected.length === 3) break;
+    const unique = new Map();
+    seeds.forEach((seed) => {
+      const key = seed.ids.slice().sort().join("|");
+      if (!unique.has(key) || unique.get(key).score < seed.score) unique.set(key, seed);
+    });
+    const ranked = [...unique.values()].sort((a, b) => b.score - a.score);
+    const selected = [], extras = [], usedKeys = new Set(), usedStrategies = new Set();
+    for (const maxOverlap of [1, 2, 3]) {
+      for (const seed of ranked) {
+        if (selected.length >= 3) break;
+        const key = seed.ids.slice().sort().join("|");
+        if (usedKeys.has(key) || usedStrategies.has(seed.strategy.id)) continue;
+        if (selected.some((item) => teamOverlapCount(item, seed) > maxOverlap)) continue;
+        selected.push(seed); usedKeys.add(key); usedStrategies.add(seed.strategy.id);
+      }
+      if (selected.length >= 3) break;
     }
-
     const fallback = makeFallbackTeams(available, anchorId, profiles, usedKeys, pinnedIds);
     for (const team of fallback) {
-      if (selected.length === 3) break;
-      selected.push(team);
+      if (selected.length >= 3) break;
+      const key = team.ids.slice().sort().join("|");
+      if (usedKeys.has(key)) continue;
+      selected.push(team); usedKeys.add(key);
     }
-
-    // Se os candidatos gerarem trios repetidos, completa com trios distintos da coleção.
-    if (selected.length < 3) {
-      const base = pinnedIds.length === 2 ? pinnedIds.map((id) => available.find((item) => item.id === id)) : (anchorId ? [available.find((item) => item.id === anchorId)] : []);
-      const others = available.filter((item) => !base.some((entry) => entry?.id === item.id));
-      for (let i = 0; i < others.length && selected.length < 3; i++) {
-        for (let j = i + 1; j < others.length && selected.length < 3; j++) {
-          if (pinnedIds.length === 2 && i !== j) { /* terceiro único por composição */ }
-          const ids = pinnedIds.length === 2 ? [...pinnedIds, others[i].id] : [...base.filter(Boolean).map((item) => item.id), others[i].id, others[j].id].slice(0, 3);
-          if (ids.length !== 3) continue;
-          const key = [...ids].sort().join("|");
-          if (usedKeys.has(key)) continue;
-          usedKeys.add(key);
-          selected.push({ ids, strategy: { label: "Composição alternativa", description: "Trio distinto sugerido pela cobertura dos kits disponíveis." }, score: 0, fallback: true });
-        }
+    for (const maxOverlap of [1, 2, 3]) {
+      const remaining = ranked.filter((seed) => !usedKeys.has(seed.ids.slice().sort().join("|")));
+      remaining.sort((a, b) => {
+        const penalty = (team) => selected.concat(extras).reduce((sum, prior) => sum + teamOverlapCount(prior, team) * 8, 0);
+        return (b.score - penalty(b)) - (a.score - penalty(a));
+      });
+      for (const seed of remaining) {
+        if (selected.length + extras.length >= 18) break;
+        if (selected.concat(extras).some((item) => teamOverlapCount(item, seed) > maxOverlap)) continue;
+        extras.push(seed); usedKeys.add(seed.ids.slice().sort().join("|"));
       }
+      if (selected.length + extras.length >= 18) break;
     }
-    return selected.slice(0, 3);
+    for (const team of fallback) {
+      if (selected.length + extras.length >= 18) break;
+      const key = team.ids.slice().sort().join("|");
+      if (usedKeys.has(key)) continue;
+      extras.push(team); usedKeys.add(key);
+    }
+    return selected.concat(extras).slice(0, 18);
   }
 
   const TEAM_EVIDENCE_KEY = "arenaHub:team-evidence:v1";
@@ -404,12 +398,14 @@
       target.innerHTML = '<p class="meta">Não foi possível completar a equipe com os personagens desbloqueados. Confira sua coleção.</p>';
       return;
     }
-    target.innerHTML = '<p class="meta">' + (teams.length === 1
-      ? 'Encontramos 1 opção para completar a dupla.'
-      : 'Encontramos ' + teams.length + ' opções para comparar; cada uma mantém os dois personagens obrigatórios.') +
+    const extraCount = Math.max(0, teams.length - 3);
+    target.innerHTML = '<p class="meta">As três primeiras são as sugestões principais. ' +
+      (extraCount ? 'Há mais ' + extraCount + ' combinações alternativas disponíveis para explorar.' :
+        'Não há outras combinações distintas com evidência ou cobertura suficiente nesta pool.') +
       '</p><div class="synergy-team-grid">' + teams.map((team, index) => {
       const members = team.ids.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
-      return '<button class="synergy-team-card" type="button" data-team-index="' + index + '" aria-expanded="false">' +
+      return '<button class="synergy-team-card" type="button" data-team-index="' + index + '" aria-expanded="false"' +
+        (index >= 3 ? ' hidden' : '') + '>' +
         '<div class="synergy-team-card-head"><strong>Equipe ' + (index + 1) + '</strong><span>' + escapeHtml(team.strategy.label) + '</span></div>' +
         '<div class="synergy-team-portraits">' + members.map((character) =>
           '<div class="synergy-team-member">' +
@@ -417,8 +413,20 @@
             '<span class="synergy-team-placeholder">' + escapeHtml(nameOf(character).slice(0, 1)) + '</span>') +
           '<span>' + escapeHtml(nameOf(character)) + '</span></div>'
         ).join("") + '</div><span class="synergy-team-open">Ver estratégia e análise ↗</span></button>';
-    }).join("") + '</div><div id="synergy-team-detail" class="synergy-team-detail" hidden></div>' +
-      '<p class="analysis-disclaimer">As três equipes usam somente personagens desbloqueados. A ordem considera interações descritas nas habilidades e variedade de estratégias; uma combinação possível ainda precisa ser testada em partida.</p>';
+    }).join("") + '</div>' +
+      (extraCount ? '<button class="action-button" type="button" data-toggle-more-teams aria-expanded="false">Ver mais combinações (' + extraCount + ')</button>' : '') +
+      '<div id="synergy-team-detail" class="synergy-team-detail" hidden></div>' +
+      '<p class="analysis-disclaimer">As equipes usam somente personagens desbloqueados. Alternativas de cobertura não são apresentadas como sinergias confirmadas; todas as combinações ainda precisam ser testadas em partidas.</p>';
+
+    const moreButton = target.querySelector("[data-toggle-more-teams]");
+    moreButton?.addEventListener("click", () => {
+      const expanded = moreButton.getAttribute("aria-expanded") === "true";
+      target.querySelectorAll("[data-team-index]").forEach((card) => {
+        if (Number(card.dataset.teamIndex) >= 3) card.hidden = expanded;
+      });
+      moreButton.setAttribute("aria-expanded", String(!expanded));
+      moreButton.textContent = expanded ? "Ver mais combinações (" + extraCount + ")" : "Mostrar menos combinações";
+    });
 
     target.querySelectorAll("[data-team-index]").forEach((button) => {
       button.addEventListener("click", () => {
