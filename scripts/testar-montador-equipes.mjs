@@ -177,3 +177,16 @@ assert.ok(discoverySource.includes("Encontramos 1 opção para completar a dupla
   "O resultado deve aceitar e explicar uma única opção válida para completar a dupla.");
 assert.ok(discoverySource.includes("Encontramos ' + teams.length + ' opções para comparar"),
   "O montador deve informar quantas opções de terceiro personagem realmente encontrou.");
+
+assert.ok(discoverySource.includes('const banMode = Boolean($("#synergy-ban-mode")?.checked)'),
+  "A descoberta deve reconhecer quando o modo banimento está ativo.");
+assert.ok(discoverySource.includes('!bannedIds.has(character.id)'),
+  "Personagens banidos não podem entrar nas equipes recomendadas.");
+assert.ok(discoverySource.includes('window.ArenaHubRecordDiscovery(teams.slice(0, 3)'),
+  "As três recomendações principais devem ser registradas no histórico local.");
+assert.ok(appSource.includes('localStorage.setItem(DISCOVERY_HISTORY_KEY'),
+  "O histórico de recomendações deve persistir no navegador.");
+assert.ok(appSource.includes('window.ArenaHubGetBannedCharacterIds = () => new Set(bannedCharacterIds)'),
+  "A descoberta deve receber uma cópia isolada da seleção de banimentos.");
+assert.ok(appSource.includes('data-history-use'),
+  "O histórico deve permitir carregar uma composição de volta ao montador.");
