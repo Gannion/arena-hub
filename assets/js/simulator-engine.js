@@ -171,11 +171,13 @@
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null &&
       (!effect.affected_abilities || (Array.isArray(effect.affected_abilities) && effect.affected_abilities.length > 0)) &&
       (!effect.affected_ability || typeof effect.affected_ability === "string");
-    if (type === "conditional_damage") return target === "all_enemies" &&
-      number(effect.amount) !== null && (
+    if (type === "conditional_damage") return (
+      (target === "all_enemies" && number(effect.amount) !== null && (
         /^por cada web stack no inimigo$/.test(norm(effect.trigger)) ||
         /^por cada .+ stack atual de .+$/.test(norm(effect.trigger))
-      );
+      )) ||
+      (target === "enemies" && number(effect.amount) !== null && /^inimigo com \d+ de vida ou menos$/.test(norm(effect.trigger)))
+    );
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -523,7 +525,7 @@
   function targetOptions(state, side, effect) {
     const kind = targetKind(effect);
     const own = state.teams[side], enemy = state.teams[1 - side];
-    if (/all_enemies|all_other_enemies/.test(kind)) return alive(enemy);
+    if (/all_enemies|all_other_enemies|^enemies$/.test(kind)) return alive(enemy);
     if (/enemy|attacking_enemy|countered_enemy|primary_enemy/.test(kind)) return alive(enemy);
     if (/self/.test(kind) && !/ally/.test(kind)) return own.members.filter((unit) => unit.alive);
     if (/ally|team/.test(kind)) return alive(own);
@@ -533,7 +535,7 @@
   function parseTarget(unitId, state, side, effect) {
     const options = targetOptions(state, side, effect);
     if (targetKind(effect) === "all_other_enemies") return options.filter((item) => item.id !== unitId);
-    if (targetKind(effect) === "all_enemies") return options;
+    if (["all_enemies", "enemies"].includes(targetKind(effect))) return options;
     if (["self_and_allies", "team", "all_allies"].includes(targetKind(effect))) return options;
     if (unitId && options.some((item) => item.id === unitId)) return options.filter((item) => item.id === unitId);
     if (/self/.test(targetKind(effect)) && !/ally/.test(targetKind(effect))) {
@@ -962,6 +964,17 @@
           " por " + turns + " turno(s)" }];
     }
     if (type === "conditional_damage") {
+      const healthThreshold = norm(effect.trigger).match(/^inimigo com (\d+) de vida ou menos$/);
+      if (healthThreshold) {
+        const threshold = Number(healthThreshold[1]);
+        const selected = targets.length ? targets : alive(enemy);
+        return selected.filter((targetUnit) => targetUnit.hp <= threshold).map((targetUnit) => ({
+          target: targetUnit.name, effect: type,
+          value: applyDamage(state, own, targetUnit, amount, effect.damage_type === "affliction" ? "affliction_damage" :
+            effect.damage_type === "piercing" ? "piercing_damage" : "damage", ability.name, actor),
+          threshold
+        }));
+      }
       const enemyStackMatch = norm(effect.trigger).match(/^por cada (.+) no inimigo$/);
       const ownStackMatch = norm(effect.trigger).match(/^por cada (.+) atual de .+$/);
       if (enemyStackMatch || ownStackMatch) {
