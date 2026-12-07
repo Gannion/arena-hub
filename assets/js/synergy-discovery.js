@@ -302,11 +302,16 @@
       if (selected.length >= 3) break;
     }
     const fallback = makeFallbackTeams(available, anchorId, profiles, usedKeys, pinnedIds);
-    for (const team of fallback) {
+    // Alternativas sem evidência de sinergia também precisam respeitar diversidade.
+    // Com dupla obrigatória, a sobreposição mínima inevitável é de dois personagens.
+    for (const maxOverlap of (pinnedIds.length === 2 ? [2, 3] : [1, 2, 3])) {
+      for (const team of fallback) {
+        if (selected.length >= 3) break;
+        const key = team.ids.slice().sort().join("|");
+        if (usedKeys.has(key) || selected.some((prior) => teamOverlapCount(prior, team) > maxOverlap)) continue;
+        selected.push(team); usedKeys.add(key);
+      }
       if (selected.length >= 3) break;
-      const key = team.ids.slice().sort().join("|");
-      if (usedKeys.has(key)) continue;
-      selected.push(team); usedKeys.add(key);
     }
     for (const maxOverlap of [1, 2, 3]) {
       const remaining = ranked.filter((seed) => !usedKeys.has(seed.ids.slice().sort().join("|")));
@@ -321,11 +326,14 @@
       }
       if (selected.length + extras.length >= 18) break;
     }
-    for (const team of fallback) {
+    for (const maxOverlap of (pinnedIds.length === 2 ? [2, 3] : [1, 2, 3])) {
+      for (const team of fallback) {
+        if (selected.length + extras.length >= 18) break;
+        const key = team.ids.slice().sort().join("|");
+        if (usedKeys.has(key) || selected.concat(extras).some((prior) => teamOverlapCount(prior, team) > maxOverlap)) continue;
+        extras.push(team); usedKeys.add(key);
+      }
       if (selected.length + extras.length >= 18) break;
-      const key = team.ids.slice().sort().join("|");
-      if (usedKeys.has(key)) continue;
-      extras.push(team); usedKeys.add(key);
     }
     return selected.concat(extras).slice(0, 18);
   }
