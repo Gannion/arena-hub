@@ -1116,5 +1116,40 @@ assert.ok(html.includes("Manual · Você vs IA") && html.includes("Automático �
   ui.includes("runBatchAsync") && ui.includes("randomOpponentTeam") && ui.includes("confirmTurn") && ui.includes("Executando…"),
   "Os dois modos do simulador precisam estar ligados à interface.");
 
+// Regressão: imunidade à morte expira no limite exato e o KO posterior é contabilizado.
+const expiringProtectionState = engine.createMatch({
+  teamA:["temari-s","baki","haruno-sakura"],
+  teamB:["audit-test-enemy","rock-lee","gaara-of-the-desert"],
+  data:deathProtectionData,maxHealth:100,maxRounds:6,seed:792
+});
+const expiringProtectedTarget = expiringProtectionState.teams[0].members[1];
+expiringProtectedTarget.hp = 10;
+expiringProtectedTarget.deathImmunities = [{until:expiringProtectionState.round}];
+engine.commitTurn(expiringProtectionState,0,[]);
+engine.commitTurn(expiringProtectionState,1,[]);
+assert.equal(expiringProtectionState.round,2,"A regressão precisa avançar para o turno seguinte antes do ataque letal.");
+assert.equal(expiringProtectedTarget.deathImmunities.length,0,
+  "Imunidade de 1 turno não pode permanecer ativa depois de sua rodada final.");
+expiringProtectionState.teams[1].chakra.Tai = 1;
+engine.commitTurn(expiringProtectionState,0,[]);
+engine.commitTurn(expiringProtectionState,1,[{characterId:"audit-test-enemy",abilityId:lethalTestAbility.id,targetId:expiringProtectedTarget.id}]);
+assert.equal(expiringProtectedTarget.alive,false,"Depois da expiração, dano letal deve poder eliminar o alvo.");
+assert.equal(expiringProtectedTarget.deathRound,2,"A rodada da eliminação precisa ser registrada no estado da unidade.");
+assert.equal(expiringProtectionState.teams[1].knockouts,1,"KO após expiração deve ser contabilizado uma única vez.");
+
+// Passivas acionadas por dano seguem bloqueadas até existir um modelo de eventos validado.
+const damageTriggeredPassive = {
+  id:"audit-test--damage-triggered-passive",character_variant_id:"audit-test-enemy",name:"Damage Triggered Passive",
+  description_raw:"Sempre que recebe dano de uma nova habilidade inimiga, ganha uma marca.",
+  chakra_cost:{energy:[]},effect_type:["Passive"],cooldown:"0",status:"confirmed"
+};
+const damageTriggeredPassiveInterpretation = {
+  ability_id:damageTriggeredPassive.id,review_status:"manually_reviewed",
+  effects:[{type:"stack_gain",target:"self",amount:1,resource:"Damage Mark",trigger:"sempre que recebe dano de uma nova habilidade inimiga",
+    evidence:"recebe dano de uma nova habilidade inimiga",review_status:"manually_reviewed"}]
+};
+assert.equal(engine.abilitySupport(damageTriggeredPassive,damageTriggeredPassiveInterpretation).supported,false,
+  "Passiva dependente de dano e identidade da habilidade não pode ser simulada sem gatilho/evento específico validado.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
