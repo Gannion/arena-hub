@@ -998,8 +998,10 @@
       selected.forEach((target) => {
         const suppressed = (target.suppressedMechanics || []).some((item) =>
           item.mechanic === "invulnerability" && item.until >= state.round);
-        if (!suppressed) addSourceBoundScalar(target, "invulnerability", actor.id, ability.id, 1,
-          state.round + durationRemaining(effect, state.round) - 1);
+        if (!suppressed) {
+          const until = state.round + durationRemaining(effect, state.round) - 1;
+          addSourceBoundScalar(target, "invulnerability", actor.id, ability.id, until, until, state.round);
+        }
       });
       return selected.map((target) => ({ target: target.name, effect: type,
         value: (target.suppressedMechanics || []).some((item) => item.mechanic === "invulnerability" && item.until >= state.round) ? "suprimida" : durationRemaining(effect, state.round) }));
