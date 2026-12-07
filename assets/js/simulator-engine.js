@@ -1124,6 +1124,7 @@
     const used = new Set();
     const results = [];
     for (const action of actions || []) {
+      if (state.finished) break;
       if (used.has(action.characterId)) continue;
       used.add(action.characterId);
       const result = resolveAction(state, side, action);
