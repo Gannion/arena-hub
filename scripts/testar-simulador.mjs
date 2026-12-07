@@ -1326,7 +1326,10 @@ const delayedDeathData={characters,abilities:[delayedDeathAbility,delayedDeathKi
 ])};
 const delayedDeathState=engine.createMatch({...teams,data:delayedDeathData,maxHealth:100,maxRounds:8,seed:796});
 delayedDeathState.teams[0].chakra.Tai=1;
-engine.commitTurn(delayedDeathState,0,[{characterId:"a1",abilityId:delayedDeathAbility.id,targetId:"b1"}]);
+assert.equal(engine.abilitySupport(delayedDeathAbility,delayedDeathData.interpretations.get(delayedDeathAbility.id)).supported,true,
+  "Dano atrasado com regra de morte deve ser elegível quando sua origem está vinculada: "+JSON.stringify(engine.abilitySupport(delayedDeathAbility,delayedDeathData.interpretations.get(delayedDeathAbility.id))));
+const delayedResults=engine.commitTurn(delayedDeathState,0,[{characterId:"a1",abilityId:delayedDeathAbility.id,targetId:"b1"}]);
+assert.equal(delayedResults[0]?.ok,true,"A habilidade de dano atrasado deve resolver: "+JSON.stringify(delayedResults));
 assert.equal(delayedDeathState.teams[1].members[0].delayedDamage.length,1,
   "O dano atrasado deve ser registrado no alvo antes da morte da fonte.");
 delayedDeathState.teams[1].chakra.Tai=1;
