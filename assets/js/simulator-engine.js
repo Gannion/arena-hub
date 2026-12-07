@@ -194,7 +194,8 @@
       const boneStackBonus = ["enemy", "all_enemies"].includes(target) && /^cada 3 stacks bone spikes$/.test(norm(effect.trigger));
       const consumedWebStackBonus = target === "enemy" && /^por cada web stack consumido$/.test(norm(effect.trigger));
       const lostHealthBonus = target === "enemy" && /^a cada \d+ de vida que .+ tiver perdido$/.test(norm(effect.trigger));
-      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus);
+      const shieldScalingBonus = target === "enemy" && /^cada \d+ pontos? de defesa destrutivel de .+$/.test(norm(effect.trigger));
+      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus);
     }
     return false;
   };
@@ -991,6 +992,15 @@
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
           value: bonus ? applyDamage(state, own, targetUnit, bonus, "damage", ability.name, actor) : 0,
           missingHealth: Math.max(0, actor.maxHp - actor.hp), bonusDamage: bonus }));
+      }
+      const shieldScalingMatch = norm(effect.trigger).match(/^cada (\d+) pontos? de defesa destrutivel de .+$/);
+      if (shieldScalingMatch) {
+        const interval = Number(shieldScalingMatch[1]);
+        const bonus = interval > 0 ? Math.floor(Math.max(0, actor.shield || 0) / interval) * amount : 0;
+        const selected = targets.length ? targets : [];
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: bonus ? applyDamage(state, own, targetUnit, bonus, "damage", ability.name, actor) : 0,
+          destructibleDefense: actor.shield || 0, bonusDamage: bonus }));
       }
       if (/^por cada web stack consumido$/.test(norm(effect.trigger))) {
         const selected = targets.length ? targets : [];
