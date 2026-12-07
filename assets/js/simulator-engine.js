@@ -1139,13 +1139,16 @@
       const lostHealthMatch = norm(effect.trigger).match(/^a cada (\\d+) de vida que .+ tenha perdido$/);
       if (!lostHealthMatch) return [];
       const interval = Number(lostHealthMatch[1]);
-      const bonus = interval > 0 ? Math.floor(Math.max(0, actor.maxHp - actor.hp) / interval) * amount : 0;
+      const baseHealing = (actor.skills.find((skill) => skill.ability.id === ability.id)?.support.effects || [])
+        .filter((entry) => entry.type === "healing" && entry.target === "self")
+        .reduce((sum, entry) => sum + (number(entry.amount) || 0), 0);
+      const missingHealth = Math.max(0, actor.maxHp - actor.hp + baseHealing);
+      const bonus = interval > 0 ? Math.floor(missingHealth / interval) * amount : 0;
       const selected = targets.length ? targets : [actor];
       return selected.map((targetUnit) => {
         const before = targetUnit.hp;
         targetUnit.hp = Math.min(targetUnit.maxHp, targetUnit.hp + bonus);
-        return { target: targetUnit.name, effect: type, value: targetUnit.hp - before, bonusHealing: bonus,
-          missingHealth: Math.max(0, actor.maxHp - actor.hp) };
+        return { target: targetUnit.name, effect: type, value: targetUnit.hp - before, bonusHealing: bonus, missingHealth };
       });
     }
     if (type === "death_immunity") {
