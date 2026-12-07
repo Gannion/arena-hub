@@ -1663,3 +1663,36 @@ lostHealthHealState.teams[0].chakra.Tai=1;
 engine.commitTurn(lostHealthHealState,0,[{characterId:"a1",abilityId:lostHealthHeal.id}]);
 assert.equal(lostHealthHealState.teams[0].members[0].hp,80,
   "Com 50 de vida perdida, a cura deve restaurar 10 base + 20 adicionais.");
+
+
+// Regressão: imunidade total e imunidade específica a dano affliction.
+const totalDamageGuard={id:"a1-total-damage-guard",character_variant_id:"a1",name:"Total Damage Guard",status:"confirmed",cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const afflictionGuard={id:"a3-affliction-guard",character_variant_id:"a3",name:"Affliction Guard",status:"confirmed",cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const afflictionStrike={id:"b2-affliction-strike",character_variant_id:"b2",name:"Affliction Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Affliction","Instant","Ranged"]};
+const immunityData={characters,abilities:[totalDamageGuard,afflictionGuard,afflictionStrike,...abilities],interpretations:new Map([
+  [totalDamageGuard.id,{effects:[{type:"damage_immunity",target:"ally",duration:"1 turn",scope:"todo dano",evidence:"ally ignores all damage",review_status:"manually_reviewed"}]}],
+  [afflictionGuard.id,{effects:[{type:"damage_immunity",target:"self",duration:"1 turn",scope:"dano affliction",evidence:"ignore affliction damage",review_status:"manually_reviewed"}]}],
+  [afflictionStrike.id,{effects:[{type:"damage",target:"enemy",amount:20,damage_type:"affliction",evidence:"20 affliction damage",review_status:"manually_reviewed"}]}],
+  ...Array.from(interpretations.entries())
+])};
+assert.equal(engine.abilitySupport(totalDamageGuard,immunityData.interpretations.get(totalDamageGuard.id)).supported,true,
+  "Imunidade total a dano deve ser elegível.");
+assert.equal(engine.abilitySupport(afflictionGuard,immunityData.interpretations.get(afflictionGuard.id)).supported,true,
+  "Imunidade específica a dano affliction deve ser elegível.");
+const immunityState=engine.createMatch({...teams,data:immunityData,maxHealth:100,maxRounds:8,seed:913});
+immunityState.teams[0].chakra.Tai=2;
+immunityState.teams[0].chakra.Blood=1;
+engine.commitTurn(immunityState,0,[
+  {characterId:"a1",abilityId:totalDamageGuard.id,targetId:"a2"},
+  {characterId:"a3",abilityId:afflictionGuard.id}
+]);
+immunityState.teams[1].chakra.Tai=1;
+immunityState.teams[1].chakra.Blood=1;
+engine.commitTurn(immunityState,1,[
+  {characterId:"b1",abilityId:"b1-hit",targetId:"a2"},
+  {characterId:"b2",abilityId:afflictionStrike.id,targetId:"a3"}
+]);
+assert.equal(immunityState.teams[0].members[1].hp,100,
+  "Imunidade total deve bloquear dano físico no aliado protegido.");
+assert.equal(immunityState.teams[0].members[2].hp,100,
+  "Imunidade affliction deve bloquear apenas o dano desse tipo.");
