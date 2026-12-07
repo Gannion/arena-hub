@@ -148,8 +148,8 @@
         number(effect.amount) !== null && duration(effect.duration) !== null) ||
       (effect.affected_ability === "Venom Stack" && target === "attacking_enemy" &&
         /counterad|countered|counterada/i.test(String(effect.trigger || "")));
-    if (type === "stack_gain") return target === "self" && effect.resource === "Bone Spikes" &&
-      number(effect.amount) !== null && effect.amount > 0;
+    if (type === "stack_gain") return target === "self" && typeof effect.resource === "string" &&
+      Boolean(effect.resource.trim()) && number(effect.amount) !== null && effect.amount > 0;
     if (type === "stack_application") return target === "all_enemies" && effect.affected_ability === "Web Stack" &&
       number(effect.amount) !== null && effect.amount > 0;
     if (type === "enemy_mark") return target === "all_enemies" && duration(effect.duration) !== null;
@@ -172,7 +172,10 @@
       (!effect.affected_abilities || (Array.isArray(effect.affected_abilities) && effect.affected_abilities.length > 0)) &&
       (!effect.affected_ability || typeof effect.affected_ability === "string");
     if (type === "conditional_damage") return target === "all_enemies" &&
-      number(effect.amount) !== null && /^por cada web stack no inimigo$/.test(norm(effect.trigger));
+      number(effect.amount) !== null && (
+        /^por cada web stack no inimigo$/.test(norm(effect.trigger)) ||
+        /^por cada .+ stack atual de .+$/.test(norm(effect.trigger))
+      );
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
     if (type === "conditional_damage_bonus") {
@@ -945,11 +948,18 @@
           " por " + turns + " turno(s)" }];
     }
     if (type === "conditional_damage") {
-      if (/^por cada web stack no inimigo$/.test(norm(effect.trigger))) {
+      const enemyStackMatch = norm(effect.trigger).match(/^por cada (.+) stack no inimigo$/);
+      const ownStackMatch = norm(effect.trigger).match(/^por cada (.+) stack atual de .+$/);
+      if (enemyStackMatch || ownStackMatch) {
+        const stackName = (enemyStackMatch || ownStackMatch)[1].trim();
         const selected = targets.length ? targets : [];
+        const ownStacks = (actor.stacks || []).filter((item) => norm(item.name) === stackName)
+          .reduce((sum, item) => sum + item.count, 0);
         return selected.map((targetUnit) => {
-          const count = (targetUnit.stacks || []).filter((item) => norm(item.name) === "web stack")
-            .reduce((sum, item) => sum + item.count, 0);
+          const count = enemyStackMatch
+            ? (targetUnit.stacks || []).filter((item) => norm(item.name) === stackName)
+                .reduce((sum, item) => sum + item.count, 0)
+            : ownStacks;
           const bonus = amount * count;
           const kind = effect.damage_type === "piercing" ? "piercing_damage" :
             effect.damage_type === "affliction" ? "affliction_damage" : "damage";
