@@ -163,9 +163,10 @@
       number(effect.amount) !== null && duration(effect.duration) !== null &&
       !/\d+\s*%/.test(String(effect.evidence || ""));
     if (type === "counter_immunity") return target === "self_ability" && /counter/i.test(String(effect.evidence || ""));
-    if (type === "cost_increase") return target === "self_ability" &&
+    if (type === "cost_increase") return ["self_ability", "enemy_abilities", "enemy_offensive_abilities"].includes(target) &&
       number(effect.amount) !== null && effect.amount > 0 &&
-      /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null;
+      /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null &&
+      (target === "self_ability" || !effect.trigger);
     if (type === "cost_reduction") return ["self_ability", "self_abilities", "self_all_abilities", "other_self_abilities"].includes(target) &&
       number(effect.amount) !== null && effect.amount > 0 &&
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null &&
@@ -944,9 +945,23 @@
     }
     if (type === "cost_increase") {
       const turns = duration(effect.duration);
-      actor.costModifiers.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: ability.id, amount, resource: effect.resource,
-        untilOwnTurn: own.ownTurn + turns });
-      return [{ target: actor.name, effect: type, value: "+" + amount + " chakra aleatório por " + turns + " turno(s)" }];
+      if (target === "self_ability") {
+        actor.costModifiers.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: ability.id, amount, resource: effect.resource,
+          untilOwnTurn: own.ownTurn + turns });
+        return [{ target: actor.name, effect: type, value: "+" + amount + " chakra aleatório por " + turns + " turno(s)" }];
+      }
+      const affected = targets.flatMap((targetUnit) => (targetUnit.skills || [])
+        .filter((skill) => target === "enemy_abilities" || abilityMatchesClassScope(skill.ability, "offensive"))
+        .map((skill) => ({ targetUnit, ability: skill.ability })));
+      affected.forEach(({ targetUnit, ability: affectedAbility }) => {
+        const targetTeam = state.teams.find((team) => team.members.some((member) => member.id === targetUnit.id));
+        targetUnit.costModifiers.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: affectedAbility.id,
+          amount, resource: effect.resource, untilOwnTurn: targetTeam.ownTurn + turns });
+      });
+      return [...new Set(affected.map((item) => item.targetUnit))].map((targetUnit) => ({
+        target: targetUnit.name, effect: type,
+        value: "+" + amount + " chakra aleatório nas habilidades elegíveis por " + turns + " turno(s)"
+      }));
     }
     if (type === "cost_reduction") {
       const turns = duration(effect.duration);
