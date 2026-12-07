@@ -1512,5 +1512,10 @@ engine.commitTurn(mixedCostState,0,[{characterId:"a1",abilityId:mixedCostAbility
 assert.equal(mixedCostState.teams[0].chakraSpent,2,
   "A redução não pode remover o custo fixo nem criar custo negativo.");
 
+
+const teamWideCostReduction={...costReducer,id:"a1-team-wide-reducer",name:"Team Wide Reducer"};
+assert.equal(engine.abilitySupport(teamWideCostReduction,{effects:[{type:"cost_reduction",target:"self_all_abilities",amount:1,resource:"random_chakra",duration:"2 turns",evidence:"all own abilities cost 1 less random chakra for 2 turns",review_status:"manually_reviewed"}]}).supported,true,
+  "Redução temporária de custo em todas as habilidades próprias deve ser reconhecida.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
