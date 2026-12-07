@@ -80,6 +80,9 @@
       const universalScope = scope.length === 0 || scope.every((item) => ["all", "todas as habilidades", "todas habilidades", "all abilities"].includes(item));
       return duration(effect.duration) !== null && /self|ally/.test(target) && universalScope;
     }
+    if (type === "damage_immunity") return duration(effect.duration) !== null &&
+      ["self", "ally", "self_and_allies"].includes(target) &&
+      /todo dano|all damage|dano affliction|affliction damage/i.test(String(effect.scope || effect.evidence || ""));
     if (type === "death_immunity") return duration(effect.duration) !== null && ["self", "ally"].includes(target) && !effect.trigger;
     if (type === "stun") {
       const scopes = normalizeStunScopes(effect.scope);
@@ -359,7 +362,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -631,7 +634,7 @@
     if (!rules.length) return;
     const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
       "abilityStates", "costModifiers", "suppressedMechanics", "delayedDamage",
-      "reactiveEffects", "deathImmunities", "skillReplacements", "damageOverTime"];
+      "reactiveEffects", "deathImmunities", "damageImmunities", "skillReplacements", "damageOverTime"];
     state.teams.flatMap((team) => team.members).forEach((unit) => {
       pruneSourceBoundScalars(unit, state.round);
       collections.forEach((key) => {
@@ -654,6 +657,8 @@
     if (!target?.alive) return 0;
     pruneSourceBoundScalars(target, state.round);
     if (target.invulnerableUntil >= state.round) return 0;
+    if ((target.damageImmunities || []).some((effect) => effect.until >= state.round &&
+        (effect.scope === "all" || (effect.scope === "affliction" && kind === "affliction_damage")))) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
     if (target.damageReductionUntil < state.round) target.damageReduction = 0;
     let remaining = amount;
@@ -1150,6 +1155,20 @@
         targetUnit.hp = Math.min(targetUnit.maxHp, targetUnit.hp + bonus);
         return { target: targetUnit.name, effect: type, value: targetUnit.hp - before, bonusHealing: bonus, missingHealth };
       });
+    }
+    if (type === "damage_immunity") {
+      const turns = duration(effect.duration);
+      const scopeText = norm(effect.scope || effect.evidence);
+      const scope = /todo dano|all damage/.test(scopeText) ? "all" :
+        /affliction|aflit/.test(scopeText) ? "affliction" : null;
+      if (!scope) return [];
+      const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
+      selected.forEach((targetUnit) => targetUnit.damageImmunities.push({
+        sourceId: actor.id, sourceAbilityId: ability.id, scope,
+        until: state.round + turns - 1
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: (scope === "all" ? "imune a todo dano" : "imune a dano affliction") + " por " + turns + " turno(s)" }));
     }
     if (type === "death_immunity") {
       const selected = targets.length ? targets : [];
