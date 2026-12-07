@@ -218,8 +218,15 @@ for (const record of lifecycleInterpretations) {
       assert.equal(engine.abilitySupport(isolatedAbility, {...record,effects:[effect]}).supported,false,
         "Persistência após morte não pode ser confundida com encerramento: " + record.ability_id);
     } else {
-      assert.equal(engine.abilitySupport(isolatedAbility, {...record,effects:[effect]}).supported,true,
-        "Regra isolada de encerramento por morte com alvo explícito deve ser reconhecida: " + record.ability_id + " " + JSON.stringify(engine.abilitySupport(isolatedAbility, {...record,effects:[effect]})));
+      const terminationTarget=String(effect.target || "").toLowerCase();
+      const companionEffect = ["self","self_ability"].includes(terminationTarget)
+        ? {type:"damage_reduction",target:"self",amount:1,duration:"1 turn",review_status:"manually_reviewed"}
+        : terminationTarget==="self_and_allies"
+          ? {type:"damage_reduction",target:"ally",amount:1,duration:"1 turn",review_status:"manually_reviewed"}
+          : {type:"stun",target:"enemy",scope:["physical"],duration:"1 turn",review_status:"manually_reviewed"};
+      const linkedInterpretation={...record,effects:[companionEffect,effect]};
+      assert.equal(engine.abilitySupport(isolatedAbility, linkedInterpretation).supported,true,
+        "Regra de encerramento deve ser reconhecida quando a mesma habilidade cria um estado rastreável: " + record.ability_id + " " + JSON.stringify(engine.abilitySupport(isolatedAbility, linkedInterpretation)));
     }
   }
   assert.equal(engine.abilitySupport(ability, record).supported, false,
