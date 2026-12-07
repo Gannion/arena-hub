@@ -580,9 +580,9 @@
       const selected = targets.length ? targets : (/all_enemies/.test(target) ? alive(enemy) : []);
       const targetTeam = state.teams[1 - side];
       selected.forEach((targetUnit) => targetUnit.delayedDamage.push({
-        sourceId: actor.id, amount, damageType: effect.damage_type === "piercing" ? "piercing_damage" :
+        amount, damageType: effect.damage_type === "piercing" ? "piercing_damage" :
           effect.damage_type === "affliction" ? "affliction_damage" : "damage",
-        sourceSide: side, sourceId: actor.id, abilityName: ability.name, dueOwnTurn: targetTeam.ownTurn + 1
+        sourceSide: side, abilityName: ability.name, dueOwnTurn: targetTeam.ownTurn + 1
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "próximo turno" }));
     }
@@ -590,7 +590,7 @@
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.suppressedMechanics.push({ sourceId: actor.id, sourceAbilityId: ability.id,
-        mechanic: effect.suppression, sourceAbilityId: ability.id, until
+        mechanic: effect.suppression, until
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: effect.suppression + " por " + durationRemaining(effect, state.round) + " turno(s)" }));
     }
@@ -707,7 +707,7 @@
       selected.forEach((targetUnit) => {
         const existing = targetUnit.stacks.find((item) => norm(item.name) === "needle marks" && item.sourceSide === side);
         if (existing) { existing.count += amount; existing.until = Math.max(existing.until || 0, until); }
-        else targetUnit.stacks.push({ name: "Needle Marks", count: amount, sourceSide: side, sourceAbilityId: ability.id, until });
+        else targetUnit.stacks.push({ name: "Needle Marks", count: amount, sourceSide: side, sourceId: actor.id, sourceAbilityId: ability.id, until });
       });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "+" + amount + " Needle Marks" }));
     }
@@ -727,7 +727,7 @@
         const existing = targetUnit.stacks.find((item) => norm(item.name) === norm(stackName) &&
           item.sourceSide === side);
         if (existing) existing.count += 1;
-        else targetUnit.stacks.push({ name: stackName, count: 1, sourceSide: side, sourceAbilityId: ability.id });
+        else targetUnit.stacks.push({ name: stackName, count: 1, sourceSide: side, sourceId: actor.id, sourceAbilityId: ability.id });
       });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: stackName + " aplicado" }));
     }
@@ -804,7 +804,7 @@
           value: amount + " dano preparado para " + alternate.ability.name }));
       }
       if (target === "self_ability") {
-        actor.abilityStates.push({ abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
+        actor.abilityStates.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
           mode: "damage_bonus", amount, until: state.round + durationRemaining(effect, state.round) - 1 });
         return [{ target: actor.name, effect: type, value: amount + " dano preparado para " + effect.affected_ability_id }];
       }
@@ -1002,7 +1002,7 @@
         const stackName = String(effect.affectedAbility || effect.stackName || "Web Stack");
         const existing = actor.stacks.find((item) => norm(item.name) === norm(stackName) && item.sourceSide === effect.sourceSide);
         if (existing) existing.count += effect.amount;
-        else actor.stacks.push({ name: stackName, count: effect.amount, sourceSide: effect.sourceSide, sourceAbilityId: effect.abilityId });
+        else actor.stacks.push({ name: stackName, count: effect.amount, sourceSide: effect.sourceSide, sourceId: effect.sourceId, sourceAbilityId: effect.abilityId });
         state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
           text: actor.name + " recebeu " + effect.amount + " " + stackName + " de " + effect.abilityName + "." });
         continue;
@@ -1037,7 +1037,7 @@
         const stackName = String(item.affectedAbility || "Venom Stack");
         const existing = actor.stacks.find((entry) => norm(entry.name) === norm(stackName) && entry.sourceSide === item.sourceSide);
         if (existing) existing.count += item.amount;
-        else actor.stacks.push({ name: stackName, count: item.amount, sourceSide: item.sourceSide, sourceAbilityId: item.abilityId });
+        else actor.stacks.push({ name: stackName, count: item.amount, sourceSide: item.sourceSide, sourceId: item.sourceId, sourceAbilityId: item.abilityId });
         item.consumed = true;
         state.log.push({ type: "reactive", round: state.round, side: item.sourceSide,
           text: actor.name + " recebeu " + item.amount + " " + stackName + " após ser counterado por " + item.abilityName + "." });
