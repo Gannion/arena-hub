@@ -1201,7 +1201,7 @@ const damageTriggeredPassiveInterpretation = {
 assert.equal(engine.abilitySupport(damageTriggeredPassive,damageTriggeredPassiveInterpretation).supported,false,
   "Passiva dependente de dano e identidade da habilidade não pode ser simulada sem gatilho/evento específico validado.");
 
-// Regressão: a morte da origem encerra apenas os efeitos persistentes vinculados a ela.
+// Regressão: sem vínculo de encerramento validado, a morte da origem não apaga marcas arbitrariamente.
 const sourceDeathAbilities = [
   {id:"a1-mark-one",character_variant_id:"a1",name:"Mark One",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
   {id:"a2-mark-two",character_variant_id:"a2",name:"Mark Two",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
@@ -1224,8 +1224,9 @@ assert.equal(markedTarget.marks.length,2,"Duas origens devem manter duas marcas 
 sourceDeathState.teams[1].chakra.Tai=1;
 engine.commitTurn(sourceDeathState,1,[{characterId:"b1",abilityId:"b1-source-killer",targetId:"a1"}]);
 assert.equal(sourceDeathState.teams[0].members[0].alive,false,"O ataque de teste deve eliminar a primeira origem.");
-assert.equal(markedTarget.marks.length,1,"A morte da origem deve remover sua marca, sem apagar a marca da outra origem.");
-assert.equal(markedTarget.marks[0].sourceId,"a2","A marca remanescente deve continuar vinculada à segunda origem.");
+assert.equal(markedTarget.marks.length,2,"A morte da origem não deve remover marcas sem regra de encerramento explicitamente validada.");
+assert.deepEqual(Array.from(markedTarget.marks.map((item)=>item.sourceId).sort()),["a1","a2"],
+  "A origem de cada marca deve permanecer rastreável para uma futura regra de encerramento específica.");
 
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
