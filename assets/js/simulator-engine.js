@@ -172,6 +172,8 @@
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null &&
       (!effect.affected_abilities || (Array.isArray(effect.affected_abilities) && effect.affected_abilities.length > 0)) &&
       (!effect.affected_ability || typeof effect.affected_ability === "string");
+    if (type === "conditional_healing_bonus") return target === "self" &&
+      number(effect.amount) !== null && /^a cada \\d+ de vida que .+ tenha perdido$/.test(norm(effect.trigger));
     if (type === "conditional_damage") return (
       (target === "all_enemies" && number(effect.amount) !== null && (
         /^por cada web stack no inimigo$/.test(norm(effect.trigger)) ||
@@ -1131,6 +1133,19 @@
         const before = target.hp;
         target.hp = Math.min(target.maxHp, target.hp + amount);
         return { target: target.name, effect: type, value: target.hp - before };
+      });
+    }
+    if (type === "conditional_healing_bonus") {
+      const lostHealthMatch = norm(effect.trigger).match(/^a cada (\\d+) de vida que .+ tenha perdido$/);
+      if (!lostHealthMatch) return [];
+      const interval = Number(lostHealthMatch[1]);
+      const bonus = interval > 0 ? Math.floor(Math.max(0, actor.maxHp - actor.hp) / interval) * amount : 0;
+      const selected = targets.length ? targets : [actor];
+      return selected.map((targetUnit) => {
+        const before = targetUnit.hp;
+        targetUnit.hp = Math.min(targetUnit.maxHp, targetUnit.hp + bonus);
+        return { target: targetUnit.name, effect: type, value: targetUnit.hp - before, bonusHealing: bonus,
+          missingHealth: Math.max(0, actor.maxHp - actor.hp) };
       });
     }
     if (type === "death_immunity") {
