@@ -1646,4 +1646,3 @@ assert.deepEqual(
   ["b1-hit"],
   "O aumento de custo deve ser aplicado às habilidades do alvo inimigo."
 );
-assert.deepEqual(
