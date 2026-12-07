@@ -1542,3 +1542,24 @@ engine.commitTurn(rainStackState,1,[]);
 engine.commitTurn(rainStackState,0,[{characterId:"a1",abilityId:rainStackBlast.id}]);
 assert.deepEqual(rainStackState.teams[1].members.map(x=>x.hp),[80,80,80],
   "Cada inimigo deve receber 10 de dano affliction por cada um dos 2 Rain Stacks do usuário.");
+
+
+// Regressão: bônus condicional exige que o stun venha da habilidade nomeada, não de qualquer stun.
+const namedStun={id:"a1-starch-syrup",character_variant_id:"a1",name:"Starch Syrup Capturing Field",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const namedStunBonus={id:"a1-mace-crush",character_variant_id:"a1",name:"Mace Crush",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","Melee"]};
+const namedStunData={characters,abilities:[namedStun,namedStunBonus],interpretations:new Map([
+  [namedStun.id,{effects:[{type:"stun",target:"enemy",scope:["offensive"],duration:"2 turns",evidence:"stun target for 2 turns",review_status:"manually_reviewed"}]}],
+  [namedStunBonus.id,{effects:[{type:"conditional_damage_bonus",target:"enemy",amount:10,trigger:"alvo atordoado por Starch Syrup Capturing Field",evidence:"10 extra damage to target stunned by Starch Syrup Capturing Field",review_status:"manually_reviewed"}]}]
+])};
+assert.equal(engine.abilitySupport(namedStunBonus,namedStunData.interpretations.get(namedStunBonus.id)).supported,true,
+  "Bônus condicionado ao stun de habilidade nomeada deve ser elegível quando a habilidade existe e aplica stun.");
+const namedStunState=engine.createMatch({...teams,data:namedStunData,maxHealth:100,maxRounds:8,seed:907});
+namedStunState.teams[0].chakra.Tai=1;
+engine.commitTurn(namedStunState,0,[{characterId:"a1",abilityId:namedStun.id,targetId:"b1"}]);
+assert.equal(namedStunState.teams[1].members[0].stunned[0].sourceAbilityId,namedStun.id,
+  "O estado de stun deve preservar a habilidade que o aplicou.");
+engine.commitTurn(namedStunState,1,[]);
+namedStunState.teams[0].chakra.Nin=1;
+engine.commitTurn(namedStunState,0,[{characterId:"a1",abilityId:namedStunBonus.id,targetId:"b1"}]);
+assert.equal(namedStunState.teams[1].members[0].hp,80,
+  "Mace Crush deve causar 10 de dano quando o alvo está atordoado pela habilidade exigida.");
