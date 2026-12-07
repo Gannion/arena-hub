@@ -7,6 +7,12 @@ on:
       - "scripts/**"
       - "data/**"
       - ".github/workflows/validar-javascript.yml"
+  pull_request:
+    paths:
+      - "assets/js/**"
+      - "scripts/**"
+      - "data/**"
+      - ".github/workflows/validar-javascript.yml"
   workflow_dispatch:
 permissions:
   contents: read

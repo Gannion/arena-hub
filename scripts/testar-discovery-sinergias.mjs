@@ -104,6 +104,10 @@ const offenseSeeds = seeds.filter((seed) => seed.strategy.id === "offense");
 assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerA)), "A primeira dupla válida precisa ser considerada.");
 assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerB)), "O motor não pode parar após o primeiro par: deve avaliar alternativas da mesma estratégia.");
 assert.ok(offenseSeeds.length >= 2, "A estratégia deve produzir mais de uma equipe candidata quando há parceiros distintos.");
+assert.match(discoverySource, /Ver mais combinações/, "A interface deve oferecer acesso às combinações além das três principais.");
+assert.match(discoverySource, /extraCount = Math\.max\(0, teams\.length - 3\)/, "O total de alternativas deve excluir as três principais.");
+assert.match(discoverySource, /slice\(0, 18\)/, "O conjunto de combinações deve ser limitado para preservar desempenho.");
+assert.match(discoverySource, /teamOverlapCount/, "A seleção deve considerar sobreposição de personagens para ampliar a diversidade.");
 
 console.log("Novo motor de descoberta validado: regras curadas normalizadas, pontuação revisada e múltiplos pares avaliados por estratégia.");
 
