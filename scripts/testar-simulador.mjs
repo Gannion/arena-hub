@@ -1292,7 +1292,7 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
     "O teste precisa usar uma habilidade de origem validada: "+JSON.stringify(engine.abilitySupport(localAbilities[0],localInterpretations.get("a1-protect"))));
   const state=engine.createMatch({...teams,data:{characters,abilities:localAbilities,interpretations:localInterpretations},maxHealth:100,maxRounds:8,seed:795});
   state.teams[0].chakra.Tai=2;
-  const targetId=kind==="damage_reduction_debuff"?"b1":"a2";
+  const targetId=kind==="damage_dealt_reduction"?"b1":"a2";
   if(kind==="shield"){const existing=state.teams[0].members.find((unit)=>unit.id==="a2");existing.shield=7;existing.shieldUntil=5;}
   assert.equal(engine.abilitySupport(localAbilities[1],localInterpretations.get("a3-protect")).supported,true,
     "A segunda origem precisa ser elegível: "+JSON.stringify(engine.abilitySupport(localAbilities[1],localInterpretations.get("a3-protect"))));
