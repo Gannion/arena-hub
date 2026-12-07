@@ -112,6 +112,7 @@ function renderDiscoveryHistory() {
 }
 
 window.ArenaHubRecordDiscovery = recordDiscoveryHistory;
+window.ArenaHubGetBannedCharacterIds = () => new Set(bannedCharacterIds);
 
 function loadData() {
   const status = $("#data-status");
