@@ -657,12 +657,25 @@ function generateTeamSuggestions() {
   );
 
   const pool = rankedProfiles.slice(0, 24).map((item) => item.profile);
-  const pairConflicts = new Set();
-  synergyGraphCandidates.forEach((item) => {
-    if (!GRAPH_CONFLICT_RELATIONS.has(item.relation)) return;
-    const ids = [item.consumer_character_variant_id, item.provider_character_variant_id].sort();
-    pairConflicts.add(ids.join("|"));
-  });
+  // Calcula a evidência uma vez por dupla. Antes, o gerador rápido zerava
+  // reviewedSynergies e candidateSynergies: as sugestões eram ordenadas por
+  // cobertura genérica de papéis, não pelas sinergias que o Hub dizia analisar.
+  const pairMetrics = new Map();
+  for (let i = 0; i < pool.length; i += 1) {
+    for (let j = i + 1; j < pool.length; j += 1) {
+      const pair = [pool[i], pool[j]];
+      const key = [pair[0].character.id, pair[1].character.id].sort().join("|");
+      const reviewed = semanticSynergyMatches(pair)
+        .reduce((total, match) => total + match.providerHits.length, 0);
+      const candidatesCount = candidateInteractionMatches(pair).length;
+      const graphItems = graphCandidatesForPair(pair);
+      pairMetrics.set(key, {
+        reviewedSynergies: reviewed,
+        candidateSynergies: candidatesCount,
+        graphConflicts: graphItems.filter((item) => GRAPH_CONFLICT_RELATIONS.has(item.relation)).length
+      });
+    }
+  }
   const profileStats = new Map(rankedProfiles.map((item) => [item.profile.character.id, item]));
   const quickScore = (team) => {
     const coverage = teamCoverage(team);
@@ -674,13 +687,17 @@ function generateTeamSuggestions() {
         teamPairs.push([team[i], team[j]]);
       }
     }
-    const conflicts = teamPairs.filter(([a, b]) =>
-      pairConflicts.has([a.character.id, b.character.id].sort().join("|"))
-    ).length;
+    const pairTotals = teamPairs.reduce((totals, [a, b]) => {
+      const metrics = pairMetrics.get([a.character.id, b.character.id].sort().join("|"));
+      if (!metrics) return totals;
+      totals.reviewedSynergies += metrics.reviewedSynergies;
+      totals.candidateSynergies += metrics.candidateSynergies;
+      totals.graphConflicts += metrics.graphConflicts;
+      return totals;
+    }, { reviewedSynergies: 0, candidateSynergies: 0, graphConflicts: 0 });
     const kitSequences = team.reduce((sum, profile) =>
       sum + (profileStats.get(profile.character.id)?.kitSequences || 0), 0);
-    return { reviewedSynergies: 0, graphConflicts: conflicts, candidateSynergies: 0,
-      kitSequences, coveredRoles, multiRoleDepth, analysisLimited: true };
+    return { ...pairTotals, kitSequences, coveredRoles, multiRoleDepth };
   };
 
   const candidates = new Map();
