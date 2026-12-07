@@ -96,7 +96,7 @@ const report = {
     conditions: interpretations.reduce((sum, item) => sum + (item.conditions || []).length, 0)
   },
   candidate_graph: graphMetrics,
-  simulator_coverage: simulator?.totals || null,
+  simulator_coverage: simulator || null,
   major_update_2_1_4_queue: {
     status: staging.status,
     variants: staging.variants?.length || 0,
