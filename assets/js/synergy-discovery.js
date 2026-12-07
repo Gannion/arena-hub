@@ -322,27 +322,24 @@
     });
     const ranked = [...unique.values()].sort((a, b) => b.score - a.score);
     const selected = [], extras = [], usedKeys = new Set(), usedStrategies = new Set();
-    for (const maxOverlap of [1, 2, 3]) {
-      for (const seed of ranked) {
-        if (selected.length >= 3) break;
-        const key = seed.ids.slice().sort().join("|");
-        if (usedKeys.has(key) || usedStrategies.has(seed.strategy.id)) continue;
-        if (selected.some((item) => teamOverlapCount(item, seed) > maxOverlap)) continue;
-        selected.push(seed); usedKeys.add(key); usedStrategies.add(seed.strategy.id);
-      }
+    // Nas três sugestões principais, não repetimos uma dupla-base.
+    // Sem personagens fixados, equipes principais podem compartilhar no máximo um ninja.
+    // Com dupla obrigatória, a sobreposição de dois é inevitável e só o terceiro varia.
+    const primaryMaxOverlap = pinnedIds.length === 2 ? 2 : 1;
+    for (const seed of ranked) {
       if (selected.length >= 3) break;
+      const key = seed.ids.slice().sort().join("|");
+      if (usedKeys.has(key) || usedStrategies.has(seed.strategy.id)) continue;
+      if (selected.some((item) => teamOverlapCount(item, seed) > primaryMaxOverlap)) continue;
+      selected.push(seed); usedKeys.add(key); usedStrategies.add(seed.strategy.id);
     }
     const fallback = makeFallbackTeams(available, anchorId, profiles, usedKeys, pinnedIds);
-    // Alternativas sem evidência de sinergia também precisam respeitar diversidade.
-    // Com dupla obrigatória, a sobreposição mínima inevitável é de dois personagens.
-    for (const maxOverlap of (pinnedIds.length === 2 ? [2, 3] : [1, 2, 3])) {
-      for (const team of fallback) {
-        if (selected.length >= 3) break;
-        const key = team.ids.slice().sort().join("|");
-        if (usedKeys.has(key) || selected.some((prior) => teamOverlapCount(prior, team) > maxOverlap)) continue;
-        selected.push(team); usedKeys.add(key);
-      }
+    // Fallbacks também não repetem a dupla-base nas sugestões principais.
+    for (const team of fallback) {
       if (selected.length >= 3) break;
+      const key = team.ids.slice().sort().join("|");
+      if (usedKeys.has(key) || selected.some((prior) => teamOverlapCount(prior, team) > primaryMaxOverlap)) continue;
+      selected.push(team); usedKeys.add(key);
     }
     for (const maxOverlap of [1, 2, 3]) {
       const remaining = ranked.filter((seed) => !usedKeys.has(seed.ids.slice().sort().join("|")));
