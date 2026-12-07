@@ -1324,5 +1324,34 @@ assert.equal(delayedDeathState.teams[0].members[0].alive,false,"A fonte do dano 
 assert.equal(delayedDeathState.teams[1].members[0].delayedDamage.length,0,
   "Dano atrasado vinculado à fonte morta deve ser removido antes de sua resolução.");
 
+// Regressão: destruição de escudo elimina a contribuição rastreada e impede que a limpeza por morte a restaure.
+const shieldLifecycleAbilities=[
+  {id:"a1-shield",character_variant_id:"a1",name:"Source Shield",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"b1-shield-break",character_variant_id:"b1",name:"Shield Break",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"b2-source-killer",character_variant_id:"b2",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
+];
+const shieldLifecycleData={characters,abilities:shieldLifecycleAbilities,interpretations:new Map([
+  ["a1-shield",{effects:[
+    {type:"destructible_defense_gain",target:"ally",amount:20,duration:"3 turns",evidence:"20 destructible defense",review_status:"manually_reviewed"},
+    {type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"ends when source dies",review_status:"manually_reviewed"}
+  ]}],
+  ["b1-shield-break",{effects:[{type:"destructible_defense_destruction",target:"enemy",evidence:"destroy destructible defense",review_status:"manually_reviewed"}]}],
+  ["b2-source-killer",{effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]}]
+])};
+const shieldLifecycleState=engine.createMatch({...teams,data:shieldLifecycleData,maxHealth:100,maxRounds:8,seed:797});
+shieldLifecycleState.teams[0].chakra.Tai=1;
+engine.commitTurn(shieldLifecycleState,0,[{characterId:"a1",abilityId:"a1-shield",targetId:"a2"}]);
+const shieldTarget=shieldLifecycleState.teams[0].members.find((unit)=>unit.id==="a2");
+assert.equal(shieldTarget.shield,20,"A habilidade de origem deve aplicar o escudo.");
+shieldLifecycleState.teams[1].chakra.Tai=2;
+engine.commitTurn(shieldLifecycleState,1,[
+  {characterId:"b1",abilityId:"b1-shield-break",targetId:"a2"},
+  {characterId:"b2",abilityId:"b2-source-killer",targetId:"a1"}
+]);
+assert.equal(shieldTarget.shield,0,"A destruição deve remover o escudo imediatamente.");
+assert.equal(shieldTarget.sourceBoundStates.filter((item)=>item.kind==="shield").length,0,
+  "O registro de autoria do escudo destruído também deve ser removido.");
+assert.equal(shieldTarget.shield,0,"A morte da origem não pode restaurar um escudo que já foi destruído.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
