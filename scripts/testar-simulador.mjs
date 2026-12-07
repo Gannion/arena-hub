@@ -1701,3 +1701,40 @@ assert.equal(immunityState.teams[0].members[1].hp,100,
   "Imunidade total deve bloquear dano físico no aliado protegido.");
 assert.equal(immunityState.teams[0].members[2].hp,100,
   "Imunidade affliction deve bloquear apenas o dano desse tipo.");
+
+
+// Regressão: dano próprio letal e não letal como custo explícito da habilidade.
+const lifeTransfer={id:"a1-life-transfer",character_variant_id:"a1",name:"Life Transfer",status:"confirmed",cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const selfDamageData={characters,abilities:[lifeTransfer,...abilities],interpretations:new Map([
+  [lifeTransfer.id,{effects:[
+    {type:"healing",target:"ally",amount:25,evidence:"heal ally 25",review_status:"manually_reviewed"},
+    {type:"self_damage",target:"self",amount:25,evidence:"25 damage to self",review_status:"manually_reviewed"}
+  ]}],
+  ...Array.from(interpretations.entries())
+])};
+assert.equal(engine.abilitySupport(lifeTransfer,selfDamageData.interpretations.get(lifeTransfer.id)).supported,true,
+  "Dano próprio como custo de habilidade deve ser elegível junto da cura no aliado.");
+const selfDamageState=engine.createMatch({...teams,data:selfDamageData,maxHealth:100,maxRounds:8,seed:914});
+selfDamageState.teams[0].members[0].hp=80;
+selfDamageState.teams[0].members[1].hp=50;
+selfDamageState.teams[0].chakra.Tai=1;
+engine.commitTurn(selfDamageState,0,[{characterId:"a1",abilityId:lifeTransfer.id,targetId:"a2"}]);
+assert.equal(selfDamageState.teams[0].members[0].hp,55,
+  "Life Transfer deve cobrar 25 de vida da própria usuária.");
+assert.equal(selfDamageState.teams[0].members[1].hp,75,
+  "Life Transfer deve curar 25 de vida do aliado selecionado.");
+
+const nonlethalCost={id:"a1-nonlethal-cost",character_variant_id:"a1",name:"Nonlethal Cost",status:"confirmed",cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const nonlethalData={characters,abilities:[nonlethalCost],interpretations:new Map([
+  [nonlethalCost.id,{effects:[{type:"self_damage",target:"self",amount:5,damage_type:"affliction",evidence:"5 affliction damage; cannot kill the user",limitations:["O dano não pode matar o usuário."],review_status:"manually_reviewed"}]}]
+])};
+assert.equal(engine.abilitySupport(nonlethalCost,nonlethalData.interpretations.get(nonlethalCost.id)).supported,true,
+  "Dano próprio explicitamente não letal deve ser elegível.");
+const nonlethalState=engine.createMatch({...teams,data:nonlethalData,maxHealth:100,maxRounds:8,seed:915});
+nonlethalState.teams[0].members[0].hp=3;
+nonlethalState.teams[0].chakra.Tai=1;
+engine.commitTurn(nonlethalState,0,[{characterId:"a1",abilityId:nonlethalCost.id}]);
+assert.equal(nonlethalState.teams[0].members[0].hp,1,
+  "Dano próprio não letal deve deixar o usuário com 1 de vida, nunca eliminá-lo.");
+assert.equal(nonlethalState.teams[0].members[0].alive,true,
+  "O custo não letal não pode eliminar o usuário.");
