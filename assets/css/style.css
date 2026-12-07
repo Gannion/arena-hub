@@ -698,3 +698,7 @@ body.detail-modal-open { overflow: hidden; }
 #discovery-history .saved-team{min-width:0}
 #discovery-history .saved-team ol{padding-left:20px}
 @media(max-width:520px){#synergy-banned{min-height:140px}}
+
+.ability-meta-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 14px}
+.ability-meta-filters .form-label{display:block;margin:0 0 6px}
+@media(max-width:520px){.ability-meta-filters{grid-template-columns:1fr}}
