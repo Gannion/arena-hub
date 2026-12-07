@@ -72,6 +72,8 @@
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       return number(effect.amount) !== null && ["enemy", "all_enemies", "primary_enemy", "all_other_enemies"].includes(target);
     }
+    if (type === "self_damage") return target === "self" && number(effect.amount) !== null && effect.amount > 0 &&
+      ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
     if (type === "healing") {
       return number(effect.amount) !== null && /self|ally|team/.test(target);
     }
@@ -325,7 +327,7 @@
     if (hasDeathTermination && !hasLinkedPersistentState) {
       return { supported: false, reason: "Regra de encerramento por morte sem estado persistente vinculado na mesma habilidade." };
     }
-    const targetFamilies = new Set(effects.map((effect) => {
+    const targetFamilies = new Set(effects.filter((effect) => effect.type !== "self_damage").map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
       if (/enemy|enemies/.test(target)) return "enemy";
@@ -653,7 +655,7 @@
     state.deathTerminations = state.deathTerminations.filter((item) => item.sourceId !== sourceId);
   }
 
-  function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false) {
+  function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false, nonlethal = false) {
     if (!target?.alive) return 0;
     pruneSourceBoundScalars(target, state.round);
     if (target.invulnerableUntil >= state.round) return 0;
@@ -680,7 +682,7 @@
       }
     }
     const deathProtected = (target.deathImmunities || []).some((effect) => effect.until >= state.round);
-    const dealt = Math.min(Math.max(0, target.hp - (deathProtected ? 1 : 0)), remaining);
+    const dealt = Math.min(Math.max(0, target.hp - (deathProtected || nonlethal ? 1 : 0)), remaining);
     const wasAlive = target.hp > 0;
     target.hp -= dealt;
     target.alive = target.hp > 0;
@@ -1155,6 +1157,13 @@
         targetUnit.hp = Math.min(targetUnit.maxHp, targetUnit.hp + bonus);
         return { target: targetUnit.name, effect: type, value: targetUnit.hp - before, bonusHealing: bonus, missingHealth };
       });
+    }
+    if (type === "self_damage") {
+      const nonlethal = /n[aã]o pode matar|cannot kill|nonlethal/i.test(String(effect.evidence || "") + " " + String((effect.limitations || []).join(" ")));
+      const damageKind = effect.damage_type === "affliction" ? "affliction_damage" :
+        effect.damage_type === "piercing" ? "piercing_damage" : "damage";
+      const dealt = applyDamage(state, own, actor, amount, damageKind, ability.name, actor, true, nonlethal);
+      return [{ target: actor.name, effect: type, value: dealt, nonlethal }];
     }
     if (type === "damage_immunity") {
       const turns = duration(effect.duration);
