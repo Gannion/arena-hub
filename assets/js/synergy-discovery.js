@@ -84,11 +84,11 @@
       relations: /counter_reflection_payoff|defense_window_followup/ }
   ];
 
-  function pairEvidenceScore(record) {
+  function pairEvidenceScore(record, category) {
     if (!record) return 0;
-    // Conta cada família uma única vez. Quantidade de habilidades candidatas
-    // semelhantes não pode transformar uma hipótese repetida em sinergia forte.
-    return relationStrength(record);
+    // Só pontua evidências da estratégia avaliada. Uma relação de atordoamento
+    // não pode dar bônus oculto a equipes de dano, sustentação ou resposta reativa.
+    return relationStrength(record, category);
   }
 
   function selectDiversePairSeeds(records, category, anchorId = "", limit = 24) {
@@ -226,7 +226,7 @@
           const roles = teamCoverage(ids.map((id) => profiles.get(id))).filter((role) => role.count > 0).length;
           const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
           return { ids, score: teamCategoryScore(ids, pairMap, strategy.id) * 10 +
-            links.reduce((sum, record) => sum + pairEvidenceScore(record), 0) +
+            links.reduce((sum, record) => sum + pairEvidenceScore(record, strategy.id), 0) +
             roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
         }).sort((a, b) => b.score - a.score || a.ids[2].localeCompare(b.ids[2]));
         ranked.slice(0, 12).forEach((option) => seeds.push({ ...option, strategy }));
@@ -254,7 +254,7 @@
           const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
           return { character, ids, score:
             teamCategoryScore(ids, pairMap, strategy.id) * 10 +
-            links.reduce((sum, record) => sum + pairEvidenceScore(record), 0) +
+            links.reduce((sum, record) => sum + pairEvidenceScore(record, strategy.id), 0) +
             roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
         }).sort((x, y) => y.score - x.score);
         thirdOptions.slice(0, 5).forEach((option) => {
