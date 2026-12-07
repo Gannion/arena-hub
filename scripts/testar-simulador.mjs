@@ -1294,10 +1294,14 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
   state.teams[0].chakra.Tai=2;
   const targetId=kind==="damage_reduction_debuff"?"b1":"a2";
   if(kind==="shield"){const existing=state.teams[0].members.find((unit)=>unit.id==="a2");existing.shield=7;existing.shieldUntil=5;}
-  engine.commitTurn(state,0,[
+  assert.equal(engine.abilitySupport(localAbilities[1],localInterpretations.get("a3-protect")).supported,true,
+    "A segunda origem precisa ser elegível: "+JSON.stringify(engine.abilitySupport(localAbilities[1],localInterpretations.get("a3-protect"))));
+  const scalarResults=engine.commitTurn(state,0,[
     {characterId:"a1",abilityId:"a1-protect",targetId},
     {characterId:"a3",abilityId:"a3-protect",targetId}
   ]);
+  assert.equal(scalarResults.filter((item)=>item.ok).length,2,
+    "As duas origens devem resolver suas habilidades: "+JSON.stringify(scalarResults));
   const protectedUnit=state.teams.find((team)=>team.members.some((unit)=>unit.id===targetId)).members.find((unit)=>unit.id===targetId);
   const field=kind==="damage_reduction"?"damageReduction":kind==="invulnerability"?"invulnerableUntil":kind==="shield"?"shield":"damageDealtReduction";
   assert.ok(protectedUnit[field]>0,"O estado escalar "+kind+" deve ser aplicado antes da morte da origem.");
