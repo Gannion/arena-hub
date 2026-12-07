@@ -67,6 +67,22 @@ assert.equal(state.teams[1].members[0].hp,80,"Dano direto deve reduzir a vida do
 assert.equal(engine.totalChakra(state.teams[1]),3,"A segunda equipe recebe um chakra por ninja vivo.");
 assert.equal(engine.availableSkills(state,1,state.teams[1].members[0]).length,1,"Habilidade inimiga fica disponível sem status impeditivo.");
 
+const stopAfterWinState = engine.createMatch({...teams,data,maxHealth:100,maxRounds:10,seed:8});
+stopAfterWinState.teams[1].members[0].hp = 10;
+stopAfterWinState.teams[1].members[1].alive = false;
+stopAfterWinState.teams[1].members[1].hp = 0;
+stopAfterWinState.teams[1].members[2].alive = false;
+stopAfterWinState.teams[1].members[2].hp = 0;
+stopAfterWinState.teams[0].chakra.Tai = 2;
+const stopAfterWinResults = engine.commitTurn(stopAfterWinState,0,[
+  {characterId:"a1",abilityId:"a1-hit",targetId:"b1"},
+  {characterId:"a2",abilityId:"a2-guard",targetId:"a2"}
+]);
+assert.equal(stopAfterWinState.finished,true,"Eliminar o último adversário deve encerrar imediatamente a partida.");
+assert.equal(stopAfterWinResults.length,1,"Ações posteriores à condição de vitória não podem ser resolvidas.");
+assert.equal(stopAfterWinState.teams[0].skillsUsed,1,"Ações após o fim não podem consumir uso de habilidade.");
+assert.equal(stopAfterWinState.teams[0].members[1].damageReduction,0,"Efeitos de ações posteriores à vitória não podem ser aplicados.");
+
 const controlState = engine.createMatch({...teams,data,maxHealth:100,maxRounds:10,seed:9});
 engine.commitTurn(controlState,0,[{characterId:"a3",abilityId:"a3-control",targetId:"b1"}]);
 assert.equal(controlState.teams[1].members[0].hp,80,"O golpe de controle aplica seu dano.");
