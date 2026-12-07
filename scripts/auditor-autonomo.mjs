@@ -18,6 +18,7 @@ const checks = [
   ["testar-simulador", "scripts/testar-simulador.mjs"],
   ["cobertura-simulador", "scripts/auditar-cobertura-simulador.mjs"],
   ["major-update-2.1.4", "scripts/testar-major-update-2.1.4.mjs"],
+  ["triagem-habilidades-staging", "scripts/revisar-staging-habilidades.mjs"],
   ["fila-revisao-por-personagem", "scripts/relatorio-revisao-semantica.mjs"]
 ];
 
