@@ -166,7 +166,7 @@
     if (type === "cost_increase") return target === "self_ability" &&
       number(effect.amount) !== null && effect.amount > 0 &&
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null;
-    if (type === "cost_reduction") return ["self_ability", "self_abilities", "other_self_abilities"].includes(target) &&
+    if (type === "cost_reduction") return ["self_ability", "self_abilities", "self_all_abilities", "other_self_abilities"].includes(target) &&
       number(effect.amount) !== null && effect.amount > 0 &&
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null &&
       (!effect.affected_abilities || (Array.isArray(effect.affected_abilities) && effect.affected_abilities.length > 0)) &&
