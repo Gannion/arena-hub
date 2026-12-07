@@ -9,6 +9,17 @@ const characterIds = new Set(characters.map((item) => item.id));
 const abilityById = new Map(abilities.map((item) => [item.id, item]));
 const stagingReview = read("../data/importacao-oficial/revisao-major-update-2.1.4.json");
 assert.equal(stagingReview.status, "pending_manual_interpretation");
+
+// Regressão de catálogo: a Anko Classic já existente e a nova variante Shippuden
+// devem coexistir; os oito nomes da 2.1.4 precisam estar representados no catálogo.
+const ankoClassic = characters.find((item) => item.id === "mitarashi-anko");
+const ankoShippuden = characters.find((item) => item.id === "mitarashi-anko-s");
+assert.ok(ankoClassic, "Mitarashi Anko Classic deve permanecer no catálogo.");
+assert.equal(ankoClassic.status, "confirmed", "A Anko Classic já confirmada não pode ser rebaixada.");
+assert.ok(ankoShippuden, "Mitarashi Anko (S) deve estar incluída no catálogo.");
+assert.equal(ankoShippuden.status, "pending", "Anko (S) deve aguardar a revisão de suas habilidades.");
+assert.ok(update.new_characters.every((name) => characters.some((item) => item.variant_name === name)),
+  "Todos os oito personagens da Major Update 2.1.4 devem constar no catálogo.");
 assert.deepEqual(stagingReview.variants.map((item) => item.name).sort(), update.new_characters.slice().sort(),
   "Os oito personagens anunciados devem permanecer na fila de revisão até interpretação manual.");
 assert.equal(stagingReview.variants.reduce((total, item) => total + item.skills.length, 0), 40,
