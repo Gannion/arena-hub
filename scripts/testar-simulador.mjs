@@ -1233,5 +1233,55 @@ assert.equal(markedTarget.marks.length,1,"A morte da origem deve encerrar soment
 assert.equal(markedTarget.marks[0].sourceId,"a2","A marca aplicada pela segunda origem deve permanecer ativa.");
 assert.equal(markedTarget.marks[0].sourceAbilityId,"a2-mark-two","O encerramento não pode apagar efeitos de outra habilidade.");
 
+// Regressão: estados escalares (redução, escudo e invulnerabilidade) mantêm autoria e são removidos seletivamente.
+const scalarDeathAbilities = [
+  {id:"a1-protect",character_variant_id:"a1",name:"Source Protection",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"a3-protect",character_variant_id:"a3",name:"Second Protection",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"b1-source-killer",character_variant_id:"b1",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
+];
+const scalarDeathInterpretations = new Map([
+  ["a1-protect",{effects:[
+    {type:"damage_reduction",target:"ally",amount:20,duration:"3 turns",evidence:"20 damage reduction for 3 turns",review_status:"manually_reviewed"},
+    {type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"effect ends when source dies",review_status:"manually_reviewed"}
+  ]}],
+  ["a3-protect",{effects:[
+    {type:"damage_reduction",target:"ally",amount:10,duration:"3 turns",evidence:"10 damage reduction for 3 turns",review_status:"manually_reviewed"},
+    {type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"effect ends when source dies",review_status:"manually_reviewed"}
+  ]}],
+  ["b1-source-killer",{effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]}]
+]);
+const scalarDeathData={characters,abilities:scalarDeathAbilities,interpretations:scalarDeathInterpretations};
+for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_reduction"]) {
+  const localAbilities=scalarDeathAbilities.map((item)=>({...item}));
+  const effectFor=(amount)=> kind==="damage_reduction"
+    ? {type:kind,target:"ally",amount,duration:"3 turns",evidence:amount+" damage reduction",review_status:"manually_reviewed"}
+    : kind==="invulnerability"
+      ? {type:kind,target:"ally",duration:"3 turns",evidence:"invulnerable for 3 turns",review_status:"manually_reviewed"}
+      : kind==="shield"
+        ? {type:"destructible_defense_gain",target:"ally",amount,duration:"3 turns",evidence:amount+" destructible defense",review_status:"manually_reviewed"}
+        : {type:"damage_reduction_debuff",target:"enemy",amount,duration:"3 turns",evidence:amount+" less damage dealt",review_status:"manually_reviewed"};
+  const localInterpretations=new Map([
+    ["a1-protect",{effects:[effectFor(20),{type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"effect ends when source dies",review_status:"manually_reviewed"}]}],
+    ["a3-protect",{effects:[effectFor(10),{type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"effect ends when source dies",review_status:"manually_reviewed"}]}],
+    ["b1-source-killer",scalarDeathInterpretations.get("b1-source-killer")]
+  ]);
+  const state=engine.createMatch({...teams,data:{characters,abilities:localAbilities,interpretations:localInterpretations},maxHealth:100,maxRounds:8,seed:795});
+  state.teams[0].chakra.Tai=2;
+  const targetId=kind==="damage_reduction_debuff"?"b1":"a2";
+  engine.commitTurn(state,0,[
+    {characterId:"a1",abilityId:"a1-protect",targetId},
+    {characterId:"a3",abilityId:"a3-protect",targetId}
+  ]);
+  const protectedUnit=state.teams.find((team)=>team.members.some((unit)=>unit.id===targetId)).members.find((unit)=>unit.id===targetId);
+  const field=kind==="damage_reduction"?"damageReduction":kind==="invulnerability"?"invulnerableUntil":kind==="shield"?"shield":"damageDealtReduction";
+  assert.ok(protectedUnit[field]>0,"O estado escalar "+kind+" deve ser aplicado antes da morte da origem.");
+  state.teams[1].chakra.Tai=1;
+  engine.commitTurn(state,1,[{characterId:"b1",abilityId:"b1-source-killer",targetId:"a1"}]);
+  assert.equal(state.teams[0].members[0].alive,false,"A primeira origem deve morrer para acionar a terminação.");
+  assert.equal(protectedUnit[field],kind==="damage_reduction"||kind==="damage_dealt_reduction"?10:10,
+    "A terminação deve remover a contribuição da primeira origem e preservar a segunda para "+kind+".");
+  assert.ok(protectedUnit.sourceBoundStates.every((item)=>item.sourceId!=="a1"),
+    "Nenhum estado escalar da origem morta pode permanecer em "+kind+".");
+}
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
