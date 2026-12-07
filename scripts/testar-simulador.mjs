@@ -1201,5 +1201,31 @@ const damageTriggeredPassiveInterpretation = {
 assert.equal(engine.abilitySupport(damageTriggeredPassive,damageTriggeredPassiveInterpretation).supported,false,
   "Passiva dependente de dano e identidade da habilidade não pode ser simulada sem gatilho/evento específico validado.");
 
+// Regressão: a morte da origem encerra apenas os efeitos persistentes vinculados a ela.
+const sourceDeathAbilities = [
+  {id:"a1-mark-one",character_variant_id:"a1",name:"Mark One",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"a2-mark-two",character_variant_id:"a2",name:"Mark Two",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"b1-source-killer",character_variant_id:"b1",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
+];
+const sourceDeathInterpretations = new Map([
+  ["a1-mark-one",{effects:[{type:"mark",target:"enemy",duration:"3 turns",evidence:"mark target for 3 turns",review_status:"manually_reviewed"}]}],
+  ["a2-mark-two",{effects:[{type:"mark",target:"enemy",duration:"3 turns",evidence:"mark target for 3 turns",review_status:"manually_reviewed"}]}],
+  ["b1-source-killer",{effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]}]
+]);
+const sourceDeathData={characters,abilities:sourceDeathAbilities,interpretations:sourceDeathInterpretations};
+const sourceDeathState=engine.createMatch({...teams,data:sourceDeathData,maxHealth:100,maxRounds:8,seed:794});
+sourceDeathState.teams[0].chakra.Tai=2;
+engine.commitTurn(sourceDeathState,0,[
+  {characterId:"a1",abilityId:"a1-mark-one",targetId:"b1"},
+  {characterId:"a2",abilityId:"a2-mark-two",targetId:"b1"}
+]);
+const markedTarget=sourceDeathState.teams[1].members[0];
+assert.equal(markedTarget.marks.length,2,"Duas origens devem manter duas marcas independentes no mesmo alvo.");
+sourceDeathState.teams[1].chakra.Tai=1;
+engine.commitTurn(sourceDeathState,1,[{characterId:"b1",abilityId:"b1-source-killer",targetId:"a1"}]);
+assert.equal(sourceDeathState.teams[0].members[0].alive,false,"O ataque de teste deve eliminar a primeira origem.");
+assert.equal(markedTarget.marks.length,1,"A morte da origem deve remover sua marca, sem apagar a marca da outra origem.");
+assert.equal(markedTarget.marks[0].sourceId,"a2","A marca remanescente deve continuar vinculada à segunda origem.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
