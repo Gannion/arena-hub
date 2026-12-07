@@ -1857,7 +1857,7 @@ function renderCharacters() {
     const effectTypes = ownedAbilities.flatMap((ability) => (interpretationsByAbilityId.get(ability.id)?.effects || []).map((effect) => effect.type || ""));
     const effectMatches = !selectedEffects.length || selectedEffects.some((category) => effectTypes.some((type) => effectCategoryMatches(category, type)));
     const classMatches = !selectedAbilityClass || ownedAbilities.some((ability) =>
-      (ability.effect_type || []).some((value) => String(value).replace(/^\\*+|\\*+$/g, "") === selectedAbilityClass));
+      (ability.effect_type || []).some((value) => String(value).replace(/[*]/g, "") === selectedAbilityClass));
     const chakraMatches = !selectedChakra || ownedAbilities.some((ability) => {
       const energy = ability.chakra_cost?.energy || [];
       return selectedChakra === "none" ? energy.length === 0 : energy.includes(selectedChakra);
