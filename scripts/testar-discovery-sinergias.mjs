@@ -46,6 +46,7 @@ const extracted = [
   extractFunction(discoverySource, "buildTeamSeeds"),
   extractFunction(discoverySource, "makeFallbackTeams"),
   extractFunction(discoverySource, "teamOverlapCount"),
+  extractFunction(discoverySource, "selectionOverlapCount"),
   extractFunction(discoverySource, "selectThreeTeams")
 ].join("\n");
 
@@ -171,6 +172,13 @@ for (let i = 0; i < Math.min(3, selectedTeams.length); i += 1) {
 }
 assert.ok(selectedTeams.slice(3).every((team) => team.fallback !== true || /Não foi encontrada evidência suficiente/.test(team.strategy.description)),
   "Fallbacks devem permanecer explicitamente identificados como não comprovados.");
+const focusedSelection = selectionSandbox.selectThreeTeams(diversePool, "kakashi-s", diversePairs, diverseProfiles);
+for (let i = 0; i < Math.min(3, focusedSelection.length); i += 1) {
+  for (let j = i + 1; j < Math.min(3, focusedSelection.length); j += 1) {
+    assert.equal(selectionSandbox.selectionOverlapCount(focusedSelection[i], focusedSelection[j], "kakashi-s", []), 0,
+      "Na busca focada, a âncora é compartilhada, mas os outros dois integrantes não podem repetir a mesma dupla-base.");
+  }
+}
 const pinnedSelection = selectionSandbox.selectThreeTeams(diversePool, "", diversePairs, diverseProfiles, ["kakashi-s", "ino-s"]);
 assert.ok(pinnedSelection.every((team) => team.ids.includes("kakashi-s") && team.ids.includes("ino-s")),
   "Todas as equipes no modo de dupla obrigatória devem preservar os dois personagens.");
