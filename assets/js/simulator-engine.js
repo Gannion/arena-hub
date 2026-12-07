@@ -291,7 +291,10 @@
       ["mark", "enemy_mark", "stun", "delayed_damage", "reactive_damage",
         "reactive_counter", "counter", "counter_grant", "conditional_counter",
         "mechanic_suppression", "stack_application", "stack_gain", "effect_application",
-        "death_immunity", "ability_replacement", "cost_increase"].includes(effect.type));
+        "death_immunity", "ability_replacement", "cost_increase", "damage_reduction",
+        "invulnerability", "destructible_defense_gain", "damage_reduction_debuff",
+        "conditional_damage_bonus", "ability_unlock", "reactive_stack_application",
+        "skill_reflection"].includes(effect.type));
     if (hasDeathTermination && !hasLinkedPersistentState) {
       return { supported: false, reason: "Regra de encerramento por morte sem estado persistente vinculado na mesma habilidade." };
     }
