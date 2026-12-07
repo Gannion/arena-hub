@@ -399,9 +399,11 @@
       return;
     }
     const extraCount = Math.max(0, teams.length - 3);
-    target.innerHTML = '<p class="meta">As três primeiras são as sugestões principais. ' +
-      (extraCount ? 'Há mais ' + extraCount + ' combinações alternativas disponíveis para explorar.' :
-        'Não há outras combinações distintas com evidência ou cobertura suficiente nesta pool.') +
+    target.innerHTML = '<p class="meta">' + (teams.length === 1
+      ? 'Encontramos 1 opção para completar a dupla.'
+      : 'Encontramos ' + teams.length + ' opções para comparar. As três primeiras são as sugestões principais. ' +
+        (extraCount ? 'Há mais ' + extraCount + ' combinações alternativas disponíveis para explorar.' :
+          'Não há outras combinações distintas com evidência ou cobertura suficiente nesta pool.')) +
       '</p><div class="synergy-team-grid">' + teams.map((team, index) => {
       const members = team.ids.map((id) => characters.find((character) => character.id === id)).filter(Boolean);
       return '<button class="synergy-team-card" type="button" data-team-index="' + index + '" aria-expanded="false"' +
