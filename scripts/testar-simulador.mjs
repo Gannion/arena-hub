@@ -1330,13 +1330,19 @@ assert.equal(engine.abilitySupport(delayedDeathAbility,delayedDeathData.interpre
   "Dano atrasado com regra de morte deve ser elegível quando sua origem está vinculada: "+JSON.stringify(engine.abilitySupport(delayedDeathAbility,delayedDeathData.interpretations.get(delayedDeathAbility.id))));
 const delayedResults=engine.commitTurn(delayedDeathState,0,[{characterId:"a1",abilityId:delayedDeathAbility.id,targetId:"b1"}]);
 assert.equal(delayedResults[0]?.ok,true,"A habilidade de dano atrasado deve resolver: "+JSON.stringify(delayedResults));
-assert.equal(delayedDeathState.teams[1].members[0].delayedDamage.length,1,
-  "O dano atrasado deve ser registrado no alvo antes da morte da fonte.");
+assert.equal(delayedDeathState.teams[1].members[0].hp,70,
+  "O dano atrasado deve ser resolvido no início do próximo turno da equipe-alvo.");
+assert.equal(delayedDeathState.teams[1].members[0].delayedDamage.length,0,
+  "A fila de dano atrasado deve ser consumida na janela correta.");
+delayedDeathState.teams[1].members[0].delayedDamage.push({
+  sourceId:"a1",sourceAbilityId:delayedDeathAbility.id,amount:30,damageType:"damage",
+  sourceSide:0,abilityName:delayedDeathAbility.name,dueOwnTurn:99
+});
 delayedDeathState.teams[1].chakra.Tai=1;
 engine.commitTurn(delayedDeathState,1,[{characterId:"b1",abilityId:delayedDeathKiller.id,targetId:"a1"}]);
 assert.equal(delayedDeathState.teams[0].members[0].alive,false,"A fonte do dano atrasado deve ser eliminada.");
 assert.equal(delayedDeathState.teams[1].members[0].delayedDamage.length,0,
-  "Dano atrasado vinculado à fonte morta deve ser removido antes de sua resolução.");
+  "Dano atrasado pendente e vinculado à fonte morta deve ser removido.");
 
 // Regressão: destruição de escudo elimina a contribuição rastreada e impede que a limpeza por morte a restaure.
 const shieldLifecycleAbilities=[
