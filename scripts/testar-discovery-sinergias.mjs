@@ -41,7 +41,10 @@ const extracted = [
   extractFunction(discoverySource, "relationStrength"),
   extractFunction(discoverySource, "teamPairRecords"),
   extractFunction(discoverySource, "teamCategoryScore"),
-  extractFunction(discoverySource, "buildTeamSeeds")
+  extractFunction(discoverySource, "buildTeamSeeds"),
+  extractFunction(discoverySource, "makeFallbackTeams"),
+  extractFunction(discoverySource, "teamOverlapCount"),
+  extractFunction(discoverySource, "selectThreeTeams")
 ].join("\n");
 
 const sandbox = {
@@ -104,6 +107,43 @@ const offenseSeeds = seeds.filter((seed) => seed.strategy.id === "offense");
 assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerA)), "A primeira dupla válida precisa ser considerada.");
 assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerB)), "O motor não pode parar após o primeiro par: deve avaliar alternativas da mesma estratégia.");
 assert.ok(offenseSeeds.length >= 2, "A estratégia deve produzir mais de uma equipe candidata quando há parceiros distintos.");
+
+const selectionSandbox = {
+  ...sandbox,
+  teamCoverage: () => [{ count: 1 }, { count: 1 }, { count: 1 }],
+  explicitInternalCombos: () => [],
+  teamUtilityScore: () => 0
+};
+vm.createContext(selectionSandbox);
+vm.runInContext(extracted, selectionSandbox);
+const diversePool = ["kakashi-s", "ino-s", "tsuchi-kin", "shizune", "orochimaru", "anko", "hayate"]
+  .map((id) => ({ id }));
+const diverseProfiles = new Map(diversePool.map((character) => [character.id, {
+  character, roles: { offense: true, defense: true }, skills: []
+}]));
+const diversePairs = new Map();
+[
+  ["kakashi-s", "ino-s", "setup_payoff_stun"],
+  ["kakashi-s", "tsuchi-kin", "setup_payoff_stun"],
+  ["ino-s", "shizune", "damage_amplification"],
+  ["tsuchi-kin", "orochimaru", "damage_amplification"],
+  ["anko", "hayate", "counter_reflection_payoff"]
+].forEach(([a, b, relation]) => diversePairs.set([a, b].sort().join("|"), {
+  ids: [a, b], relations: [{ relation, reviewed: true }], reviewed: 1, conflicts: 0
+}));
+const selectedTeams = selectionSandbox.selectThreeTeams(diversePool, "", diversePairs, diverseProfiles);
+assert.ok(selectedTeams.length >= 3, "O seletor final deve retornar equipes quando há candidatos válidos.");
+assert.equal(new Set(selectedTeams.map((team) => team.ids.slice().sort().join("|"))).size, selectedTeams.length,
+  "O conjunto final não pode repetir composições.");
+assert.ok(selectedTeams.slice(0, 3).every((team) => team.ids.length === 3),
+  "As três principais precisam ser trios completos.");
+assert.ok(selectedTeams.slice(3).every((team) => team.fallback !== true || /Não foi encontrada evidência suficiente/.test(team.strategy.description)),
+  "Fallbacks devem permanecer explicitamente identificados como não comprovados.");
+const pinnedSelection = selectionSandbox.selectThreeTeams(diversePool, "", diversePairs, diverseProfiles, ["kakashi-s", "ino-s"]);
+assert.ok(pinnedSelection.every((team) => team.ids.includes("kakashi-s") && team.ids.includes("ino-s")),
+  "Todas as equipes no modo de dupla obrigatória devem preservar os dois personagens.");
+assert.ok(pinnedSelection.every((team) => team.ids.length === 3 && new Set(team.ids).size === 3),
+  "O modo de dupla obrigatória deve variar apenas o terceiro personagem.");
 assert.match(discoverySource, /Ver mais combinações/, "A interface deve oferecer acesso às combinações além das três principais.");
 assert.match(discoverySource, /extraCount = Math\.max\(0, teams\.length - 3\)/, "O total de alternativas deve excluir as três principais.");
 assert.match(discoverySource, /slice\(0, 18\)/, "O conjunto de combinações deve ser limitado para preservar desempenho.");
