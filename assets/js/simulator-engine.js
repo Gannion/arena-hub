@@ -166,6 +166,11 @@
     if (type === "cost_increase") return target === "self_ability" &&
       number(effect.amount) !== null && effect.amount > 0 &&
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null;
+    if (type === "cost_reduction") return ["self_ability", "self_abilities", "other_self_abilities"].includes(target) &&
+      number(effect.amount) !== null && effect.amount > 0 &&
+      /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null &&
+      (!effect.affected_abilities || (Array.isArray(effect.affected_abilities) && effect.affected_abilities.length > 0)) &&
+      (!effect.affected_ability || typeof effect.affected_ability === "string");
     if (type === "conditional_damage") return target === "all_enemies" &&
       number(effect.amount) !== null && /^por cada web stack no inimigo$/.test(norm(effect.trigger));
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
@@ -455,6 +460,10 @@
     const cost = normalizedCost(ability);
     if (!cost) return false;
     for (let index = 0; index < extraRandom; index += 1) cost.push(RANDOM);
+    for (let index = 0; index < Math.min(-extraRandom, cost.filter((item) => item === RANDOM).length); index += 1) {
+      const randomIndex = cost.lastIndexOf(RANDOM);
+      if (randomIndex >= 0) cost.splice(randomIndex, 1);
+    }
     const fixed = cost.filter((item) => item !== RANDOM);
     const randomCount = cost.length - fixed.length;
     const required = { Tai: 0, Blood: 0, Nin: 0, Gen: 0 };
@@ -907,6 +916,21 @@
       actor.costModifiers.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: ability.id, amount, resource: effect.resource,
         untilOwnTurn: own.ownTurn + turns });
       return [{ target: actor.name, effect: type, value: "+" + amount + " chakra aleatório por " + turns + " turno(s)" }];
+    }
+    if (type === "cost_reduction") {
+      const turns = duration(effect.duration);
+      const named = Array.isArray(effect.affected_abilities) ? effect.affected_abilities :
+        effect.affected_ability ? [effect.affected_ability] : [];
+      let affected = named.length
+        ? actor.skills.filter((item) => named.some((name) => norm(name) === norm(item.ability.name)) && item.support.supported)
+        : actor.skills.filter((item) => item.support.supported);
+      if (target === "self_ability" && !named.length) affected = affected.filter((item) => item.ability.id === ability.id);
+      if (target === "other_self_abilities") affected = affected.filter((item) => item.ability.id !== ability.id);
+      affected.forEach((item) => actor.costModifiers.push({ sourceId: actor.id, sourceAbilityId: ability.id,
+        abilityId: item.ability.id, amount: -amount, resource: effect.resource, untilOwnTurn: own.ownTurn + turns }));
+      return [{ target: actor.name, effect: type,
+        value: "-" + amount + " chakra aleatório em " + affected.map((item) => item.ability.name).join(", ") +
+          " por " + turns + " turno(s)" }];
     }
     if (type === "conditional_damage") {
       if (/^por cada web stack no inimigo$/.test(norm(effect.trigger))) {
