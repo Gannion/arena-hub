@@ -1587,3 +1587,27 @@ lostHealthState.teams[0].chakra.Nin=1;
 engine.commitTurn(lostHealthState,0,[{characterId:"a1",abilityId:irukaShuriken.id,targetId:"b1"}]);
 assert.equal(lostHealthState.teams[1].members[0].hp,70,
   "Shuriken Throw deve causar 20 base + 10 por uma faixa de 30 de vida perdida.");
+
+
+// Regressão: bônus proporcional à defesa destrutível atual do usuário.
+const shieldBuilder={id:"a1-susanoo-defense",character_variant_id:"a1",name:"Susanoo Defense",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const shieldScalingAttack={id:"a1-susanoo-arrow",character_variant_id:"a1",name:"Susano'o Arrow",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","Ranged"]};
+const shieldScalingData={characters,abilities:[shieldBuilder,shieldScalingAttack],interpretations:new Map([
+  [shieldBuilder.id,{effects:[{type:"destructible_defense_gain",target:"self",amount:20,duration:"3 turns",evidence:"gain 20 destructible defense for 3 turns",review_status:"manually_reviewed"}]}],
+  [shieldScalingAttack.id,{effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
+    {type:"conditional_damage_bonus",target:"enemy",amount:5,trigger:"cada 10 pontos de defesa destrutível de Sasuke Susano'o",evidence:"5 extra damage for every 10 destructible defense",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(shieldScalingAttack,shieldScalingData.interpretations.get(shieldScalingAttack.id)).supported,true,
+  "Bônus proporcional à defesa destrutível deve ser elegível.");
+const shieldScalingState=engine.createMatch({...teams,data:shieldScalingData,maxHealth:100,maxRounds:8,seed:909});
+shieldScalingState.teams[0].chakra.Tai=1;
+engine.commitTurn(shieldScalingState,0,[{characterId:"a1",abilityId:shieldBuilder.id}]);
+assert.equal(shieldScalingState.teams[0].members[0].shield,20,
+  "A habilidade preparatória deve conceder 20 pontos de defesa destrutível.");
+engine.commitTurn(shieldScalingState,1,[]);
+shieldScalingState.teams[0].chakra.Nin=1;
+engine.commitTurn(shieldScalingState,0,[{characterId:"a1",abilityId:shieldScalingAttack.id,targetId:"b1"}]);
+assert.equal(shieldScalingState.teams[1].members[0].hp,70,
+  "Susano'o Arrow deve causar 20 base + 10 por 20 pontos de defesa destrutível.");
