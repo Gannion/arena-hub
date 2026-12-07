@@ -1633,7 +1633,7 @@ assert.deepEqual(thresholdState.teams[1].members.map(x=>x.hp),[30,36,15],
 // Regressão: aumento temporário de custo nas habilidades do inimigo.
 const chakraTax={id:"a1-chakra-tax",character_variant_id:"a1",name:"Chakra Tax",status:"confirmed",cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
 const costIncreaseData={characters,abilities:[chakraTax,...abilities],interpretations:new Map([
-  [chakraTax.id,{effects:[{type:"cost_increase",target:"enemy_abilities",amount:1,resource:"random chakra",duration:"2 turns",evidence:"enemy abilities cost 1 additional random chakra for 2 turns",review_status:"manually_reviewed"}]},
+  [chakraTax.id,{effects:[{type:"cost_increase",target:"enemy_abilities",amount:1,resource:"random chakra",duration:"2 turns",evidence:"enemy abilities cost 1 additional random chakra for 2 turns",review_status:"manually_reviewed"}]}],
   ...Array.from(interpretations.entries())
 ])};
 assert.equal(engine.abilitySupport(chakraTax,costIncreaseData.interpretations.get(chakraTax.id)).supported,true,
