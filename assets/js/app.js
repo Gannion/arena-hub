@@ -1844,6 +1844,8 @@ function renderCharacters() {
   const filters = [...document.querySelectorAll("[data-progress-filter]:checked")].map((input) => input.value);
   const eraFilters = [...document.querySelectorAll("[data-era-filter]:checked")].map((input) => input.value);
   const selectedEffects = [...document.querySelectorAll("[data-effect-filter]:checked")].map((input) => input.value);
+  const selectedAbilityClass = $("#ability-class-filter")?.value || "";
+  const selectedChakra = $("#ability-chakra-filter")?.value || "";
 
   const filtered = characters.filter((character) => {
     const searchable = [character.base_name, character.variant_name, character.village, character.variant_code]
@@ -1854,8 +1856,14 @@ function renderCharacters() {
     const ownedAbilities = abilities.filter((ability) => ability.character_variant_id === character.id);
     const effectTypes = ownedAbilities.flatMap((ability) => (interpretationsByAbilityId.get(ability.id)?.effects || []).map((effect) => effect.type || ""));
     const effectMatches = !selectedEffects.length || selectedEffects.some((category) => effectTypes.some((type) => effectCategoryMatches(category, type)));
+    const classMatches = !selectedAbilityClass || ownedAbilities.some((ability) =>
+      (ability.effect_type || []).some((value) => String(value).replace(/^\\*+|\\*+$/g, "") === selectedAbilityClass));
+    const chakraMatches = !selectedChakra || ownedAbilities.some((ability) => {
+      const energy = ability.chakra_cost?.energy || [];
+      return selectedChakra === "none" ? energy.length === 0 : energy.includes(selectedChakra);
+    });
     const eraMatches = !eraFilters.length || eraFilters.some((era) => (character.eras || []).includes(era));
-    return searchable.includes(term) && statusMatches && effectMatches && eraMatches;
+    return searchable.includes(term) && statusMatches && effectMatches && classMatches && chakraMatches && eraMatches;
   });
 
   $("#result-count").textContent = filtered.length + " registro(s)";
@@ -2033,6 +2041,8 @@ document.querySelectorAll("[data-tab]").forEach((button) => {
 $("#search").addEventListener("input", renderCharacters);
 $("#source-search").addEventListener("input", renderSources);
 document.querySelectorAll("[data-progress-filter], [data-effect-filter]").forEach((input) => input.addEventListener("change", () => { renderCharacters(); renderCollection(); }));
+$("#ability-class-filter")?.addEventListener("change", renderCharacters);
+$("#ability-chakra-filter")?.addEventListener("change", renderCharacters);
 $("#mission-search").addEventListener("input", renderMissions);
 document.querySelectorAll("[data-mission-section]").forEach((button) => {
   button.addEventListener("click", () => {
