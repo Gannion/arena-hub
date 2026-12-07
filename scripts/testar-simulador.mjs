@@ -1519,3 +1519,26 @@ assert.equal(engine.abilitySupport(teamWideCostReduction,{effects:[{type:"cost_r
 
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
+
+
+// Regressão: stacks nomeados explicitamente funcionam como contadores genéricos, não apenas Bone Spikes/Web Stack.
+const rainStackBuilder={id:"a1-rain-stack",character_variant_id:"a1",name:"Rain Stack Builder",status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Physical","Action"]};
+const rainStackBlast={id:"a1-rain-blast",character_variant_id:"a1",name:"Rain Stack Blast",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const rainStackData={characters,abilities:[rainStackBuilder,rainStackBlast],interpretations:new Map([
+  [rainStackBuilder.id,{effects:[{type:"stack_gain",target:"self",amount:2,resource:"Rain Stack",evidence:"gain 2 Rain Stack",review_status:"manually_reviewed"}]}],
+  [rainStackBlast.id,{effects:[{type:"conditional_damage",target:"all_enemies",amount:10,damage_type:"affliction",trigger:"por cada Rain Stack atual de Yota",evidence:"10 affliction damage per current Rain Stack",review_status:"manually_reviewed"}]}]
+])};
+assert.equal(engine.abilitySupport(rainStackBuilder,rainStackData.interpretations.get(rainStackBuilder.id)).supported,true,
+  "Acúmulo explícito de recurso nomeado deve usar o contador genérico.");
+assert.equal(engine.abilitySupport(rainStackBlast,rainStackData.interpretations.get(rainStackBlast.id)).supported,true,
+  "Dano em área escalado pelo stack atual do próprio usuário deve ser elegível.");
+const rainStackState=engine.createMatch({...teams,data:rainStackData,maxHealth:100,maxRounds:8,seed:906});
+rainStackState.teams[0].chakra.Tai=1;
+engine.commitTurn(rainStackState,0,[{characterId:"a1",abilityId:rainStackBuilder.id}]);
+assert.equal(rainStackState.teams[0].members[0].stacks.find(x=>x.name==="Rain Stack")?.count,2,
+  "O contador deve armazenar a quantidade acumulada do recurso nomeado.");
+rainStackState.teams[0].chakra.Nin=1;
+engine.commitTurn(rainStackState,1,[]);
+engine.commitTurn(rainStackState,0,[{characterId:"a1",abilityId:rainStackBlast.id}]);
+assert.deepEqual(rainStackState.teams[1].members.map(x=>x.hp),[80,80,80],
+  "Cada inimigo deve receber 10 de dano affliction por cada um dos 2 Rain Stacks do usuário.");
