@@ -468,18 +468,6 @@
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
 
-  function terminateSourceBoundEffects(state, sourceId) {
-    if (!sourceId) return;
-    const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
-      "abilityStates", "costModifiers", "suppressedMechanics", "delayedDamage",
-      "reactiveEffects", "deathImmunities", "skillReplacements"];
-    state.teams.flatMap((team) => team.members).forEach((unit) => {
-      collections.forEach((key) => {
-        if (Array.isArray(unit[key])) unit[key] = unit[key].filter((effect) => effect.sourceId !== sourceId);
-      });
-    });
-  }
-
   function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false) {
     if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
@@ -506,7 +494,6 @@
     target.hp -= dealt;
     target.alive = target.hp > 0;
     if (wasAlive && !target.alive) target.deathRound = state.round;
-    if (wasAlive && !target.alive) terminateSourceBoundEffects(state, target.id);
     sourceTeam.damageDealt += dealt;
     target.damageTaken += dealt;
     if (wasAlive && !target.alive) {
@@ -578,7 +565,6 @@
         targetUnit.hp = 0;
         targetUnit.alive = false;
         targetUnit.deathRound = state.round;
-        terminateSourceBoundEffects(state, targetUnit.id);
         own.knockouts += 1;
         own.lastElimination = { target: targetUnit.name, ability: ability.name };
         return { target: targetUnit.name, effect: type, value: "KO instantâneo" };
