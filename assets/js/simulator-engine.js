@@ -488,11 +488,17 @@
   function refreshSourceBoundScalars(unit, kinds) {
     const states = unit.sourceBoundStates || [];
     const selected = new Set(kinds || []);
+    const base = unit.sourceBoundBase || {};
     const refresh = (kind, valueKey, untilKey, combine) => {
       if (!selected.has(kind)) return;
       const entries = states.filter((item) => item.kind === kind && item.value > 0);
-      unit[valueKey] = entries.length ? combine(entries.map((item) => item.value)) : 0;
-      if (untilKey) unit[untilKey] = entries.length ? Math.max(...entries.map((item) => item.until)) : 0;
+      const baseline = base[kind]?.value || 0;
+      const values = [...(baseline > 0 ? [baseline] : []), ...entries.map((item) => item.value)];
+      unit[valueKey] = values.length ? combine(values) : 0;
+      if (untilKey) {
+        const expiries = [...(base[kind]?.until > 0 ? [base[kind].until] : []), ...entries.map((item) => item.until)];
+        unit[untilKey] = expiries.length ? Math.max(...expiries) : 0;
+      }
     };
     refresh("invulnerability", "invulnerableUntil", null, (values) => Math.max(...values));
     refresh("damage_reduction", "damageReduction", "damageReductionUntil", (values) => Math.max(...values));
@@ -502,20 +508,44 @@
 
   function pruneSourceBoundScalars(unit, round) {
     const states = unit.sourceBoundStates || [];
-    const expiredKinds = [...new Set(states.filter((item) => item.until < round).map((item) => item.kind))];
-    if (!expiredKinds.length) return;
+    const expiredKinds = new Set(states.filter((item) => item.until < round).map((item) => item.kind));
+    const base = unit.sourceBoundBase || {};
+    Object.keys(base).forEach((kind) => {
+      if (base[kind].until > 0 && base[kind].until < round) {
+        base[kind] = { value: 0, until: 0 };
+        expiredKinds.add(kind);
+      }
+    });
+    if (!expiredKinds.size) return;
     unit.sourceBoundStates = states.filter((item) => item.until >= round);
-    refreshSourceBoundScalars(unit, expiredKinds);
+    refreshSourceBoundScalars(unit, [...expiredKinds]);
   }
 
   function addSourceBoundScalar(unit, kind, sourceId, abilityId, value, until) {
     if (!Array.isArray(unit.sourceBoundStates)) unit.sourceBoundStates = [];
+    if (!unit.sourceBoundBase) unit.sourceBoundBase = {};
+    if (!Object.prototype.hasOwnProperty.call(unit.sourceBoundBase, kind)) {
+      const values = {
+        invulnerability: ["invulnerableUntil", null],
+        damage_reduction: ["damageReduction", "damageReductionUntil"],
+        shield: ["shield", "shieldUntil"],
+        damage_dealt_reduction: ["damageDealtReduction", "damageDealtReductionUntil"]
+      };
+      const [valueKey, untilKey] = values[kind];
+      unit.sourceBoundBase[kind] = { value: unit[valueKey] || 0, until: untilKey ? (unit[untilKey] || 0) : (unit[valueKey] || 0) };
+    }
     unit.sourceBoundStates.push({ kind, sourceId, sourceAbilityId: abilityId, value, until });
     refreshSourceBoundScalars(unit, [kind]);
   }
 
   function consumeSourceBoundShield(unit, amount) {
     let remaining = amount;
+    const base = unit.sourceBoundBase?.shield;
+    if (base && remaining > 0) {
+      const consumed = Math.min(base.value, remaining);
+      base.value -= consumed;
+      remaining -= consumed;
+    }
     const states = unit.sourceBoundStates || [];
     for (const state of states) {
       if (state.kind !== "shield" || remaining <= 0) continue;
