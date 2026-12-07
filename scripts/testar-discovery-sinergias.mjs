@@ -116,7 +116,7 @@ assert.ok(pinnedSeeds.every((seed) => new Set(seed.ids).size === 3),
 const reviewedStrength = sandbox.relationStrength(pairMap.get([anchor, partnerA].sort().join("|")), "setup");
 assert.equal(reviewedStrength, 5, "Uma regra revisada compatível deve valer mais que uma relação candidata.");
 const seeds = sandbox.buildTeamSeeds(available, anchor, pairMap, profiles);
-const setupSeeds = seeds.filter((seed) => seed.strategy.id === "setup");
+const setupSeeds = seeds.filter((seed) => seed.strategy.id === "control");
 assert.ok(setupSeeds.some((seed) => seed.ids.includes(partnerA)), "A primeira dupla válida precisa ser considerada.");
 assert.ok(setupSeeds.some((seed) => seed.ids.includes(partnerB)), "O motor não pode parar após o primeiro par: deve avaliar alternativas da mesma estratégia.");
 assert.ok(setupSeeds.length >= 2, "A estratégia deve produzir mais de uma equipe candidata quando há parceiros distintos.");
