@@ -468,6 +468,18 @@
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
 
+  function terminateSourceBoundEffects(state, sourceId) {
+    if (!sourceId) return;
+    const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
+      "abilityStates", "costModifiers", "suppressedMechanics", "delayedDamage",
+      "reactiveEffects", "deathImmunities", "skillReplacements"];
+    state.teams.flatMap((team) => team.members).forEach((unit) => {
+      collections.forEach((key) => {
+        if (Array.isArray(unit[key])) unit[key] = unit[key].filter((effect) => effect.sourceId !== sourceId);
+      });
+    });
+  }
+
   function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false) {
     if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
@@ -494,6 +506,7 @@
     target.hp -= dealt;
     target.alive = target.hp > 0;
     if (wasAlive && !target.alive) target.deathRound = state.round;
+    if (wasAlive && !target.alive) terminateSourceBoundEffects(state, target.id);
     sourceTeam.damageDealt += dealt;
     target.damageTaken += dealt;
     if (wasAlive && !target.alive) {
@@ -565,13 +578,14 @@
         targetUnit.hp = 0;
         targetUnit.alive = false;
         targetUnit.deathRound = state.round;
+        terminateSourceBoundEffects(state, targetUnit.id);
         own.knockouts += 1;
         own.lastElimination = { target: targetUnit.name, ability: ability.name };
         return { target: targetUnit.name, effect: type, value: "KO instantâneo" };
       });
     }
     if (type === "ability_unlock") {
-      actor.abilityStates.push({ abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
+      actor.abilityStates.push({ sourceId: actor.id, abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
         until: state.round + durationRemaining(effect, state.round) - 1 });
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
@@ -580,7 +594,7 @@
       const selected = targets.length ? targets : (/all_enemies/.test(target) ? alive(enemy) : []);
       const targetTeam = state.teams[1 - side];
       selected.forEach((targetUnit) => targetUnit.delayedDamage.push({
-        amount, damageType: effect.damage_type === "piercing" ? "piercing_damage" :
+        sourceId: actor.id, amount, damageType: effect.damage_type === "piercing" ? "piercing_damage" :
           effect.damage_type === "affliction" ? "affliction_damage" : "damage",
         sourceSide: side, sourceId: actor.id, abilityName: ability.name, dueOwnTurn: targetTeam.ownTurn + 1
       }));
@@ -589,7 +603,7 @@
     if (type === "mechanic_suppression") {
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
-      selected.forEach((targetUnit) => targetUnit.suppressedMechanics.push({
+      selected.forEach((targetUnit) => targetUnit.suppressedMechanics.push({ sourceId: actor.id, sourceAbilityId: ability.id,
         mechanic: effect.suppression, sourceAbilityId: ability.id, until
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: effect.suppression + " por " + durationRemaining(effect, state.round) + " turno(s)" }));
@@ -603,7 +617,7 @@
       actor.skillReplacements = actor.skillReplacements.filter((item) =>
         item.fromAbilityId !== ability.id && item.toAbilityId !== ability.id &&
         item.fromAbilityId !== alternate.ability.id && item.toAbilityId !== alternate.ability.id);
-      actor.skillReplacements.push({ fromAbilityId: ability.id, toAbilityId: alternate.ability.id,
+      actor.skillReplacements.push({ sourceId: actor.id, fromAbilityId: ability.id, toAbilityId: alternate.ability.id,
         untilOwnTurn: team.ownTurn + turns });
       return [{ target: actor.name, effect: type, value: ability.name + " substituída por " + alternate.ability.name }];
     }
@@ -622,14 +636,14 @@
     if (type === "mark") {
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
       const until = state.round + durationRemaining(effect, state.round) - 1;
-      selected.forEach((targetUnit) => targetUnit.marks.push({ sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until }));
+      selected.forEach((targetUnit) => targetUnit.marks.push({ sourceId: actor.id, sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "enemy_mark") {
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.marks.push({
-        sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until
+        sourceId: actor.id, sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "marcado" }));
     }
@@ -652,7 +666,7 @@
       selected.forEach((targetUnit) => {
         const existing = targetUnit.stacks.find((item) => norm(item.name) === norm(stackName) && item.sourceSide === side);
         if (existing) existing.count += amount;
-        else targetUnit.stacks.push({ name: stackName, count: amount, sourceSide: side, sourceAbilityId: ability.id });
+        else targetUnit.stacks.push({ name: stackName, count: amount, sourceSide: side, sourceId: actor.id, sourceAbilityId: ability.id });
       });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "+" + amount + " " + stackName }));
     }
@@ -687,7 +701,7 @@
       const stackName = String(effect.resource || "");
       const existing = actor.stacks.find((item) => norm(item.name) === norm(stackName) && item.sourceSide === side);
       if (existing) existing.count += amount;
-      else actor.stacks.push({ name: stackName, count: amount, sourceSide: side, sourceAbilityId: ability.id });
+      else actor.stacks.push({ name: stackName, count: amount, sourceSide: side, sourceId: actor.id, sourceAbilityId: ability.id });
       return [{ target: actor.name, effect: type, value: "+" + amount + " " + stackName }];
     }
     if (type === "effect_application" && effect.affected_ability === "Venom Stack" && target === "attacking_enemy") {
@@ -733,7 +747,7 @@
     }
     if (type === "cost_increase") {
       const turns = duration(effect.duration);
-      actor.costModifiers.push({ abilityId: ability.id, amount, resource: effect.resource,
+      actor.costModifiers.push({ sourceId: actor.id, abilityId: ability.id, amount, resource: effect.resource,
         untilOwnTurn: own.ownTurn + turns });
       return [{ target: actor.name, effect: type, value: "+" + amount + " chakra aleatório por " + turns + " turno(s)" }];
     }
@@ -797,7 +811,7 @@
         const selected = targets.length ? targets : [];
         const untilSourceOwnTurn = own.ownTurn + duration(effect.duration);
         selected.forEach((targetUnit) => targetUnit.damageBonuses.push({
-          abilityId: alternate.ability.id, sourceAbilityId: ability.id, amount,
+          sourceId: actor.id, abilityId: alternate.ability.id, sourceAbilityId: ability.id, amount,
           sourceSide: side, untilSourceOwnTurn, consumed: false
         }));
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
@@ -811,7 +825,7 @@
       if (target === "enemy_marked") {
         const abilityIds = effect.scope.slice();
         const selected = state.teams[1 - side].members.filter((unit) => unit.alive && unit.marks.some((mark) => mark.sourceAbilityId === ability.id && mark.until >= state.round));
-        selected.forEach((targetUnit) => targetUnit.markBonuses.push({ sourceAbilityId: ability.id, abilityIds, amount, until: state.round + durationRemaining(effect, state.round) - 1 }));
+        selected.forEach((targetUnit) => targetUnit.markBonuses.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityIds, amount, until: state.round + durationRemaining(effect, state.round) - 1 }));
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " dano preparado" }));
       }
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
@@ -855,7 +869,7 @@
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.deathImmunities.push({
-        sourceAbilityId: ability.id, sourceSide: side, until
+        sourceId: actor.id, sourceAbilityId: ability.id, sourceSide: side, until
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
         value: "não pode ser eliminado por " + durationRemaining(effect, state.round) + " turno(s)" }));
@@ -873,7 +887,7 @@
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
       const scope = normalizeStunScopes(effect.scope);
-      selected.forEach((target) => { target.stunned.push({ classes: scope, sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
+      selected.forEach((target) => { target.stunned.push({ sourceId: actor.id, classes: scope, sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
       return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
     }
     if (type === "damage_reduction") {
