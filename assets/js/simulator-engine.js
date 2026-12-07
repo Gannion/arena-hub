@@ -697,7 +697,8 @@
       const selected = targets.length ? targets : (/all_enemies/.test(target) ? alive(enemy) : []);
       const targetTeam = state.teams[1 - side];
       selected.forEach((targetUnit) => targetUnit.delayedDamage.push({
-        amount, damageType: effect.damage_type === "piercing" ? "piercing_damage" :
+        sourceId: actor.id, sourceAbilityId: ability.id, amount,
+        damageType: effect.damage_type === "piercing" ? "piercing_damage" :
           effect.damage_type === "affliction" ? "affliction_damage" : "damage",
         sourceSide: side, abilityName: ability.name, dueOwnTurn: targetTeam.ownTurn + 1
       }));
@@ -1224,8 +1225,8 @@
         const until = state.round + activeDuration - 1;
         const existing = unit.abilityStates.find((item) => item.mode === "active" &&
           item.sourceAbilityName === record.ability.name && item.until === until);
-        if (!existing) unit.abilityStates.push({ mode: "active", abilityId: record.ability.id,
-          sourceAbilityName: record.ability.name, until });
+        if (!existing) unit.abilityStates.push({ sourceId: unit.id, sourceAbilityId: record.ability.id,
+          mode: "active", abilityId: record.ability.id, sourceAbilityName: record.ability.name, until });
       }
     }
     const summary = { ok: true, countered: reactive.countered, actor: unit.name, ability: record.ability.name, outcomes };
