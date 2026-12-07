@@ -98,6 +98,12 @@ assert.equal(distinctFamilyStrength, 2,
 assert.equal(sandbox.pairEvidenceScore({
   relations: Array.from({ length: 40 }, () => ({ relation: "damage_amplification", reviewed: false }))
 }), 1, "A pontuação adicional do par também não pode reintroduzir inflação por habilidades repetidas.");
+assert.equal(sandbox.pairEvidenceScore({
+  relations: [{ relation: "setup_payoff_stun", reviewed: false }]
+}, "damage"), 0, "Uma interação de atordoamento não pode aumentar a pontuação da estratégia de dano.");
+assert.equal(sandbox.pairEvidenceScore({
+  relations: [{ relation: "setup_payoff_stun", reviewed: false }]
+}, "control"), 1, "A interação de atordoamento só pontua dentro da estratégia de controle.");
 const diversePairRecords = Array.from({ length: 18 }, (_, index) => ({
   ids: ["anchor", "partner-" + index], relations: [{ relation: "damage_amplification", reviewed: true }],
   reviewed: 1, conflicts: 0
