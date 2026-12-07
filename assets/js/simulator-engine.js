@@ -285,6 +285,17 @@
       return effect;
     });
     if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
+    const hasDeathTermination = effects.some((effect) => effect.type === "effect_termination" &&
+      /morte|morrer|morto|dies|death/i.test(norm(effect.trigger)));
+    const hasLinkedPersistentState = effects.some((effect) =>
+      ["mark", "enemy_mark", "stun", "invulnerability", "damage_reduction",
+        "destructible_defense_gain", "delayed_damage", "reactive_damage",
+        "reactive_counter", "counter", "counter_grant", "conditional_counter",
+        "mechanic_suppression", "stack_application", "stack_gain", "effect_application",
+        "death_immunity", "ability_replacement", "cost_increase"].includes(effect.type));
+    if (hasDeathTermination && !hasLinkedPersistentState) {
+      return { supported: false, reason: "Regra de encerramento por morte sem estado persistente vinculado na mesma habilidade." };
+    }
     const targetFamilies = new Set(effects.map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
