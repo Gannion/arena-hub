@@ -113,7 +113,7 @@ assert.ok(pinnedSeeds.every((seed) => seed.ids.includes(anchor) && seed.ids.incl
 assert.ok(pinnedSeeds.every((seed) => new Set(seed.ids).size === 3),
   "O terceiro personagem precisa ser diferente dos dois obrigatórios.");
 
-const reviewedStrength = sandbox.relationStrength(pairMap.get([anchor, partnerA].sort().join("|")), "setup");
+const reviewedStrength = sandbox.relationStrength(pairMap.get([anchor, partnerA].sort().join("|")), "control");
 assert.equal(reviewedStrength, 5, "Uma regra revisada compatível deve valer mais que uma relação candidata.");
 const seeds = sandbox.buildTeamSeeds(available, anchor, pairMap, profiles);
 const setupSeeds = seeds.filter((seed) => seed.strategy.id === "control");
