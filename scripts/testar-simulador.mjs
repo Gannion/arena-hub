@@ -1646,3 +1646,20 @@ assert.deepEqual(
   ["b1-hit"],
   "O aumento de custo deve ser aplicado às habilidades do alvo inimigo."
 );
+
+// Regressão: cura adicional calculada pela vida perdida antes da cura base.
+const lostHealthHeal={id:"a1-lost-health-heal",character_variant_id:"a1",name:"Fiery Spirit",status:"confirmed",cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const lostHealthHealData={characters,abilities:[lostHealthHeal],interpretations:new Map([
+  [lostHealthHeal.id,{effects:[
+    {type:"healing",target:"self",amount:10,evidence:"heal 10 health",review_status:"manually_reviewed"},
+    {type:"conditional_healing_bonus",target:"self",amount:10,trigger:"a cada 25 de vida que Lee tenha perdido",evidence:"heal 10 extra per 25 health lost",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(lostHealthHeal,lostHealthHealData.interpretations.get(lostHealthHeal.id)).supported,true,
+  "Cura adicional por faixas explícitas de vida perdida deve ser elegível.");
+const lostHealthHealState=engine.createMatch({...teams,data:lostHealthHealData,maxHealth:100,maxRounds:8,seed:912});
+lostHealthHealState.teams[0].members[0].hp=50;
+lostHealthHealState.teams[0].chakra.Tai=1;
+engine.commitTurn(lostHealthHealState,0,[{characterId:"a1",abilityId:lostHealthHeal.id}]);
+assert.equal(lostHealthHealState.teams[0].members[0].hp,80,
+  "Com 50 de vida perdida, a cura deve restaurar 10 base + 20 adicionais.");
