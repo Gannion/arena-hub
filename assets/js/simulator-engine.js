@@ -301,7 +301,7 @@
       if (/enemy|enemies/.test(target)) return "enemy";
       if (target.includes("ally") || target === "team") return "ally";
       return "unknown";
-    }).filter((family) => family !== "self"));
+    }).filter((family) => family !== "self" && family !== "unknown"));
     if (targetFamilies.size > 1) {
       return { supported: false, reason: "Efeitos exigem alvos diferentes na mesma habilidade." };
     }
