@@ -1277,6 +1277,8 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
     ["a3-protect",{effects:[effectFor(10),{type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"effect ends when source dies",review_status:"manually_reviewed"}]}],
     ["b1-source-killer",scalarDeathInterpretations.get("b1-source-killer")]
   ]);
+  assert.equal(engine.abilitySupport(localAbilities[0],localInterpretations.get("a1-protect")).supported,true,
+    "O teste precisa usar uma habilidade de origem validada: "+JSON.stringify(engine.abilitySupport(localAbilities[0],localInterpretations.get("a1-protect"))));
   const state=engine.createMatch({...teams,data:{characters,abilities:localAbilities,interpretations:localInterpretations},maxHealth:100,maxRounds:8,seed:795});
   state.teams[0].chakra.Tai=2;
   const targetId=kind==="damage_reduction_debuff"?"b1":"a2";
