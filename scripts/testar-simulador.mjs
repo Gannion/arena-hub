@@ -219,7 +219,7 @@ for (const record of lifecycleInterpretations) {
         "Persistência após morte não pode ser confundida com encerramento: " + record.ability_id);
     } else {
       assert.equal(engine.abilitySupport(isolatedAbility, {...record,effects:[effect]}).supported,true,
-        "Regra isolada de encerramento por morte com alvo explícito deve ser reconhecida: " + record.ability_id);
+        "Regra isolada de encerramento por morte com alvo explícito deve ser reconhecida: " + record.ability_id + " " + JSON.stringify(engine.abilitySupport(isolatedAbility, {...record,effects:[effect]})));
     }
   }
   assert.equal(engine.abilitySupport(ability, record).supported, false,
