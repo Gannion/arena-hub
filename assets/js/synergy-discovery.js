@@ -76,8 +76,8 @@
   const strategyDefinitions = [
     { id: "damage", label: "Amplificação e pressão", description: "Combina dano com vulnerabilidades ou abertura de defesa, sem presumir que todo bônus seja aplicável a qualquer classe.",
       relations: /damage_amplification|defense_disruption/ },
-    { id: "setup", label: "Preparação e controle", description: "Explora atordoamento, marcas, recarga e interferências que alteram a ação inimiga; condições e duração precisam coincidir.",
-      relations: /setup_payoff_stun|setup_payoff_mark|enemy_cooldown_setup|enemy_skill_interference|enemy_named_skill_termination_interference|enemy_skill_delay_timing_interaction|enemy_ability_replacement_timing_interaction|enemy_ability_removal_followup/ },
+    { id: "control", label: "Preparação e controle", description: "Explora atordoamento, marcas, recarga e interferências que alteram a ação inimiga; condições e duração precisam coincidir.",
+      relations: /setup_payoff_stun|setup_payoff_mark|enemy_cooldown_setup|enemy_ability_removal_followup/ },
     { id: "sustain", label: "Sustentação e proteção", description: "Reúne suporte de chakra, proteção, imunidade, limpeza e recarga para manter aliados ativos.",
       relations: /resource_support|protection_window|immunity_support|cleanse_support|cooldown_support/ },
     { id: "reactive", label: "Resposta reativa", description: "Aproveita counters, reflexões e gatilhos defensivos para responder às ações adversárias.",
