@@ -356,6 +356,8 @@
     };
     unit.skills.forEach((item) => {
       const replacements = (item.support.effects || []).filter((effect) => effect.type === "ability_replacement");
+      const costReductions = (item.support.effects || []).filter((effect) => effect.type === "cost_reduction" &&
+        (effect.affected_ability || effect.affected_abilities));
       const namedBonuses = (item.support.effects || []).filter((effect) =>
         effect.type === "conditional_damage_bonus" && effect.target === "enemy" && effect.affected_ability);
       for (const effect of namedBonuses) {
@@ -370,6 +372,16 @@
         const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === replacementName);
         if (!alternate || !alternate.support.supported) {
           item.support = { supported: false, reason: "A habilidade substituta não está disponível e validada no catálogo." };
+          break;
+        }
+      }
+      for (const effect of costReductions) {
+        const names = Array.isArray(effect.affected_abilities) ? effect.affected_abilities :
+          effect.affected_ability ? [effect.affected_ability] : [];
+        const missing = names.filter((name) => !unit.skills.some((candidate) =>
+          norm(candidate.ability.name) === norm(name) && candidate.support.supported));
+        if (missing.length) {
+          item.support = { supported: false, reason: "A redução de custo referencia habilidade ausente ou não simulável: " + missing.join(", ") + "." };
           break;
         }
       }
