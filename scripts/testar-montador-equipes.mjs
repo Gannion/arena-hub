@@ -55,6 +55,11 @@ function runSuggestions(total, unlockedIndexes) {
     generatedSuggestions: [],
     synergyGraphCandidates: [],
     GRAPH_CONFLICT_RELATIONS: new Set(),
+    semanticSynergyMatches: (profiles) => profiles.some((profile) => profile.character.id === "ninja-1") &&
+      profiles.some((profile) => profile.character.id === "ninja-2")
+      ? [{ providerHits: [{}] }] : [],
+    candidateInteractionMatches: () => [],
+    graphCandidatesForPair: () => [],
     explicitInternalCombos: () => [],
     teamCoverage: () => [],
     profileCharacter: (character) => ({ character, skills: [], roles: {} }),
@@ -81,6 +86,8 @@ const four = runSuggestions(4, [0, 1, 2, 3]);
 assert.equal(four.length, 3, "Com quatro desbloqueados o recomendador deve apresentar três trios distintos.");
 assert.equal(new Set(four.map((team) => [...team.ids].sort().join("|"))).size, 3,
   "As três sugestões devem ser composições diferentes.");
+assert.ok(four[0].ids.includes("ninja-1") && four[0].ids.includes("ninja-2"),
+  "O primeiro time deve priorizar uma dupla com sinergia revisada, em vez de zerar a pontuação de sinergias.");
 
 const partial = runSuggestions(8, [1, 3, 5, 7]);
 assert.equal(partial.length, 3, "Quatro personagens desbloqueados dentro de uma coleção maior devem gerar três opções.");
