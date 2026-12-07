@@ -386,6 +386,8 @@ assert.equal(venomState.teams[1].members[0].hp,85,
   "O primeiro uso causa somente 15 de dano affliction, sem bônus por stack inexistente.");
 assert.equal(venomState.teams[1].members[0].stacks.reduce((sum,item)=>sum+item.count,0),1,
   "O primeiro uso aplica um Venom Stack ao alvo principal.");
+assert.equal(venomState.teams[1].members[0].stacks[0].sourceId,hirukoId,
+  "Stacks aplicados precisam preservar o ID da unidade que os originou.");
 assert.equal(venomState.teams[1].members[1].stacks.length,0,
   "O primeiro uso não espalha Venom Stack quando o alvo não tinha stacks antes.");
 engine.commitTurn(venomState,1,[]);
