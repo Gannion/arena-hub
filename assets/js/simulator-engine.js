@@ -287,14 +287,16 @@
     if (!effects.length) return { supported: false, reason: "Sem efeitos estruturados revisados." };
     const hasDeathTermination = effects.some((effect) => effect.type === "effect_termination" &&
       /morte|morrer|morto|dies|death/i.test(norm(effect.trigger)));
-    const hasLinkedPersistentState = effects.some((effect) =>
-      ["mark", "enemy_mark", "stun", "delayed_damage", "reactive_damage",
+    const hasLinkedPersistentState = effects.some((effect) => {
+      if (["mark", "enemy_mark", "stun", "delayed_damage", "reactive_damage",
         "reactive_counter", "counter", "counter_grant", "conditional_counter",
         "mechanic_suppression", "stack_application", "stack_gain", "effect_application",
         "death_immunity", "ability_replacement", "cost_increase", "damage_reduction",
         "invulnerability", "destructible_defense_gain", "damage_reduction_debuff",
-        "conditional_damage_bonus", "ability_unlock", "reactive_stack_application",
-        "skill_reflection"].includes(effect.type));
+        "ability_unlock", "reactive_stack_application", "skill_reflection"].includes(effect.type)) return true;
+      return effect.type === "conditional_damage_bonus" &&
+        (effect.target === "self_ability" || effect.target === "enemy_marked" || Boolean(effect.affected_ability));
+    });
     if (hasDeathTermination && !hasLinkedPersistentState) {
       return { supported: false, reason: "Regra de encerramento por morte sem estado persistente vinculado na mesma habilidade." };
     }
