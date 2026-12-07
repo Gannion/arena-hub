@@ -173,7 +173,7 @@
       (!effect.affected_abilities || (Array.isArray(effect.affected_abilities) && effect.affected_abilities.length > 0)) &&
       (!effect.affected_ability || typeof effect.affected_ability === "string");
     if (type === "conditional_healing_bonus") return target === "self" &&
-      number(effect.amount) !== null && /^a cada \\d+ de vida que .+ tenha perdido$/.test(norm(effect.trigger));
+      number(effect.amount) !== null && /^a cada \d+ de vida que .+ tenha perdido$/.test(norm(effect.trigger));
     if (type === "conditional_damage") return (
       (target === "all_enemies" && number(effect.amount) !== null && (
         /^por cada web stack no inimigo$/.test(norm(effect.trigger)) ||
@@ -1136,7 +1136,7 @@
       });
     }
     if (type === "conditional_healing_bonus") {
-      const lostHealthMatch = norm(effect.trigger).match(/^a cada (\\d+) de vida que .+ tenha perdido$/);
+      const lostHealthMatch = norm(effect.trigger).match(/^a cada (\d+) de vida que .+ tenha perdido$/);
       if (!lostHealthMatch) return [];
       const interval = Number(lostHealthMatch[1]);
       const baseHealing = (actor.skills.find((skill) => skill.ability.id === ability.id)?.support.effects || [])
