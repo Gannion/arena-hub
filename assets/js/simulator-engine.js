@@ -191,7 +191,7 @@
 
   function abilitySupport(ability, interpretation) {
     if (!ability || ability.status !== "confirmed") return { supported: false, reason: "Habilidade sem status confirmado." };
-    if ((ability.effect_type || []).some((item) => /passive|delayed|action/i.test(item))) {
+    if ((ability.effect_type || []).some((item) => /passive|delayed/i.test(item))) {
       return { supported: false, reason: "Persistência ou passiva ainda não reproduzida pelo motor." };
     }
     const cooldown = Number(ability.cooldown);
