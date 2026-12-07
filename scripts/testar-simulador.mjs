@@ -1563,3 +1563,27 @@ namedStunState.teams[0].chakra.Nin=1;
 engine.commitTurn(namedStunState,0,[{characterId:"a1",abilityId:namedStunBonus.id,targetId:"b1"}]);
 assert.equal(namedStunState.teams[1].members[0].hp,90,
   "Mace Crush deve causar 10 de dano quando o alvo está atordoado pela habilidade exigida.");
+
+
+// Regressão: bônus de dano escala em faixas de vida atualmente perdida pelo usuário.
+const lostHealthStrike={id:"b1-lost-health-strike",character_variant_id:"b1",name:"Heavy Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","Melee"]};
+const irukaShuriken={id:"a1-shuriken-throw",character_variant_id:"a1",name:"Shuriken Throw",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","Ranged"]};
+const lostHealthData={characters,abilities:[lostHealthStrike,irukaShuriken],interpretations:new Map([
+  [lostHealthStrike.id,{effects:[{type:"damage",target:"enemy",amount:30,evidence:"30 damage",review_status:"manually_reviewed"}]}],
+  [irukaShuriken.id,{effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"},
+    {type:"conditional_damage_bonus",target:"enemy",amount:10,trigger:"a cada 30 de vida que Iruka tiver perdido",evidence:"10 extra damage per 30 health lost",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(irukaShuriken,lostHealthData.interpretations.get(irukaShuriken.id)).supported,true,
+  "Bônus por faixas explícitas de vida perdida deve ser elegível.");
+const lostHealthState=engine.createMatch({...teams,data:lostHealthData,maxHealth:100,maxRounds:8,seed:908});
+engine.commitTurn(lostHealthState,0,[]);
+lostHealthState.teams[1].chakra.Tai=1;
+engine.commitTurn(lostHealthState,1,[{characterId:"b1",abilityId:lostHealthStrike.id,targetId:"a1"}]);
+assert.equal(lostHealthState.teams[0].members[0].hp,70,
+  "O golpe inimigo deve deixar exatamente 30 de vida perdida para o teste de faixa.");
+lostHealthState.teams[0].chakra.Nin=1;
+engine.commitTurn(lostHealthState,0,[{characterId:"a1",abilityId:irukaShuriken.id,targetId:"b1"}]);
+assert.equal(lostHealthState.teams[1].members[0].hp,50,
+  "Shuriken Throw deve causar 20 base + 10 por uma faixa de 30 de vida perdida.");
