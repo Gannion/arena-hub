@@ -644,12 +644,24 @@ function generateTeamSuggestions() {
   // principal do navegador quando a coleção crescia.
   // A busca agora usa uma amostra limitada e métricas pré-calculadas por personagem.
   const profiles = available.map(profileCharacter);
+  // A amostra de busca não pode excluir justamente quem participa de uma
+  // sinergia revisada só por ter menos papéis genéricos no próprio kit.
+  const relevanceByCharacter = new Map(profiles.map((profile) => [profile.character.id, 0]));
+  semanticSynergyMatches(profiles).forEach((match) => {
+    if (!match.providerHits.length) return;
+    relevanceByCharacter.set(match.consumer.character.id,
+      (relevanceByCharacter.get(match.consumer.character.id) || 0) + match.providerHits.length);
+    match.providerHits.forEach((hit) => relevanceByCharacter.set(hit.characterId,
+      (relevanceByCharacter.get(hit.characterId) || 0) + 1));
+  });
   const rankedProfiles = profiles.map((profile) => ({
     profile,
+    reviewedSynergyLinks: relevanceByCharacter.get(profile.character.id) || 0,
     roleCount: Object.keys(profile.roles).length,
     skillCount: profile.skills.length,
     kitSequences: explicitInternalCombos(profile.character.id).length
   })).sort((a, b) =>
+    b.reviewedSynergyLinks - a.reviewedSynergyLinks ||
     b.roleCount - a.roleCount ||
     b.kitSequences - a.kitSequences ||
     b.skillCount - a.skillCount ||
