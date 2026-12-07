@@ -1219,7 +1219,8 @@ assert.equal(engine.abilitySupport(damageTriggeredPassive,damageTriggeredPassive
 const sourceDeathAbilities = [
   {id:"a1-mark-one",character_variant_id:"a1",name:"Mark One",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
   {id:"a2-mark-two",character_variant_id:"a2",name:"Mark Two",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
-  {id:"b1-source-killer",character_variant_id:"b1",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
+  {id:"b1-source-killer",character_variant_id:"b1",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"b2-source-killer",character_variant_id:"b2",name:"Second Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
 ];
 const sourceDeathInterpretations = new Map([
   ["a1-mark-one",{effects:[
@@ -1275,7 +1276,8 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
   const localInterpretations=new Map([
     ["a1-protect",{effects:[effectFor(20),{type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"effect ends when source dies",review_status:"manually_reviewed"}]}],
     ["a3-protect",{effects:[effectFor(10),{type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"effect ends when source dies",review_status:"manually_reviewed"}]}],
-    ["b1-source-killer",scalarDeathInterpretations.get("b1-source-killer")]
+    ["b1-source-killer",scalarDeathInterpretations.get("b1-source-killer")],
+    ["b2-source-killer",scalarDeathInterpretations.get("b1-source-killer")]
   ]);
   assert.equal(engine.abilitySupport(localAbilities[0],localInterpretations.get("a1-protect")).supported,true,
     "O teste precisa usar uma habilidade de origem validada: "+JSON.stringify(engine.abilitySupport(localAbilities[0],localInterpretations.get("a1-protect"))));
@@ -1290,7 +1292,8 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
   const field=kind==="damage_reduction"?"damageReduction":kind==="invulnerability"?"invulnerableUntil":kind==="shield"?"shield":"damageDealtReduction";
   assert.ok(protectedUnit[field]>0,"O estado escalar "+kind+" deve ser aplicado antes da morte da origem.");
   state.teams[1].chakra.Tai=1;
-  engine.commitTurn(state,1,[{characterId:"b1",abilityId:"b1-source-killer",targetId:"a1"}]);
+  const killerId=kind==="damage_dealt_reduction"?"b2":"b1";
+  engine.commitTurn(state,1,[{characterId:killerId,abilityId:killerId+"-source-killer",targetId:"a1"}]);
   assert.equal(state.teams[0].members[0].alive,false,"A primeira origem deve morrer para acionar a terminação.");
   assert.equal(protectedUnit[field],kind==="invulnerability"?3:10,
     "A terminação deve remover a contribuição da primeira origem e preservar a segunda para "+kind+".");
