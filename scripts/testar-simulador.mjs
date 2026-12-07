@@ -1250,7 +1250,8 @@ assert.equal(markedTarget.marks[0].sourceAbilityId,"a2-mark-two","O encerramento
 const scalarDeathAbilities = [
   {id:"a1-protect",character_variant_id:"a1",name:"Source Protection",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
   {id:"a3-protect",character_variant_id:"a3",name:"Second Protection",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
-  {id:"b1-source-killer",character_variant_id:"b1",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
+  {id:"b1-source-killer",character_variant_id:"b1",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
+  {id:"b2-source-killer",character_variant_id:"b2",name:"Second Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
 ];
 const scalarDeathInterpretations = new Map([
   ["a1-protect",{effects:[
