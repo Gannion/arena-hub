@@ -163,6 +163,27 @@ engine.commitTurn(oneShotState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:
 assert.equal(oneShotState.teams[0].members[0].hp,85,
   "O segundo ataque não deve ser counterado pelo efeito já encerrado.");
 
+// Encerramento por morte é uma mecânica de ciclo de vida, não um encerramento genérico.
+const deathTerminationAbility = {
+  id:"audit-test--death-termination",character_variant_id:"a1",name:"Death Termination",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]
+};
+const deathTerminationInterpretations = [
+  {ability_id:deathTerminationAbility.id,review_status:"manually_reviewed",effects:[
+    {type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"termina quando o usuário morrer",review_status:"manually_reviewed"}
+  ]},
+  {ability_id:deathTerminationAbility.id,review_status:"manually_reviewed",effects:[
+    {type:"effect_termination",target:"enemy",trigger:"morte do usuário",evidence:"efeito vinculado termina quando o usuário morrer",review_status:"manually_reviewed"}
+  ]},
+  {ability_id:deathTerminationAbility.id,review_status:"manually_reviewed",effects:[
+    {type:"death_persistence",target:"self_ability",trigger:"morte do usuário",scope:"o efeito continua após a morte",evidence:"continua mesmo que o usuário morra",review_status:"manually_reviewed"}
+  ]}
+];
+for (const interpretation of deathTerminationInterpretations) {
+  assert.equal(engine.abilitySupport(deathTerminationAbility,interpretation).supported,false,
+    "Encerramento ou persistência por morte exige rastreamento de fonte e vínculo; não pode ser aceito como efeito comum.");
+}
+
 const officialAbilities = JSON.parse(fs.readFileSync(new URL("../data/habilidades.json", import.meta.url), "utf8")).records;
 const officialInterpretations = JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json", import.meta.url), "utf8")).records;
 const crystalClone = officialAbilities.find((item)=>item.id==="guren-s--crystal-clone-3");
