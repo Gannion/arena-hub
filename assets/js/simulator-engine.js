@@ -295,7 +295,7 @@
       /morte|morrer|morto|dies|death/i.test(norm(effect.trigger)));
     const hasLinkedPersistentState = effects.some((effect) => {
       if (["mark", "enemy_mark", "stun", "delayed_damage", "reactive_damage",
-        "reactive_counter", "counter", "counter_grant", "conditional_counter",
+        "reactive_counter", "counter", "counter_grant", "conditional_counter", "damage_over_time",
         "mechanic_suppression", "stack_application", "stack_gain", "effect_application",
         "death_immunity", "ability_replacement", "cost_increase", "damage_reduction",
         "invulnerability", "destructible_defense_gain", "damage_reduction_debuff",
