@@ -1473,5 +1473,44 @@ const delayedClassAbility={...actionClassAbility,id:"a1-delayed-class",name:"Del
 assert.equal(engine.abilitySupport(delayedClassAbility,actionClassInterpretation).supported,false,
   "Habilidades Delayed permanecem bloqueadas até a implementação de seus gatilhos.");
 
+
+// Regressão: redução de chakra aleatório atinge somente as habilidades nomeadas e dura o próximo turno próprio.
+const costReducer={id:"a1-cost-reducer",character_variant_id:"a1",name:"Cost Reducer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Action"]};
+const expensiveSkill={id:"a1-expensive",character_variant_id:"a1",name:"Expensive",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random","Random"]},effect_type:["Physical","Instant"]};
+const costReductionInterpretation={effects:[{type:"cost_reduction",target:"self_abilities",amount:1,resource:"random chakra",affected_abilities:["Expensive"],duration:"next turn",evidence:"Expensive costs 1 less random chakra next turn",review_status:"manually_reviewed"}]};
+const expensiveInterpretation={effects:[{type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}]};
+const costData={characters,abilities:[costReducer,expensiveSkill],interpretations:new Map([
+  [costReducer.id,costReductionInterpretation],[expensiveSkill.id,expensiveInterpretation]
+])};
+assert.equal(engine.abilitySupport(costReducer,costReductionInterpretation).supported,true,
+  "Redução de custo com alvo nomeado, quantidade e janela explícitos deve ser elegível.");
+const costState=engine.createMatch({...teams,data:costData,maxHealth:100,maxRounds:8,seed:904});
+costState.teams[0].chakra={Tai:1,Blood:1,Nin:1,Gen:0};
+engine.commitTurn(costState,0,[{characterId:"a1",abilityId:costReducer.id}]);
+assert.equal(costState.teams[0].members[0].costModifiers.length,1,"O modificador deve ser vinculado à habilidade nomeada.");
+assert.equal(costState.teams[0].members[0].costModifiers[0].abilityId,expensiveSkill.id,
+  "A redução não pode alterar habilidades que não foram nomeadas.");
+engine.commitTurn(costState,1,[]);
+engine.commitTurn(costState,0,[{characterId:"a1",abilityId:expensiveSkill.id,targetId:"b1"}]);
+assert.equal(costState.teams[0].chakraSpent,2,
+  "A habilidade de custo 2 deve consumir apenas 1 chakra aleatório após a redução.");
+assert.equal(costState.teams[0].members[0].costModifiers.length,1,
+  "O modificador continua válido durante o turno próprio em que foi concedido.");
+
+// Regressão: redução não remove custos fixos e nunca reduz custo aleatório abaixo de zero.
+const mixedCostAbility={...expensiveSkill,id:"a1-mixed-cost",name:"Mixed Cost",chakra_cost:{energy:["Tai","Random"]}};
+const mixedCostInterpretation={effects:[{type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}]};
+const mixedCostData={characters,abilities:[costReducer,mixedCostAbility],interpretations:new Map([
+  [costReducer.id,{effects:[{type:"cost_reduction",target:"self_abilities",amount:3,resource:"random chakra",affected_ability:"Mixed Cost",duration:"next turn",evidence:"3 random chakra less",review_status:"manually_reviewed"}]}],
+  [mixedCostAbility.id,mixedCostInterpretation]
+])};
+const mixedCostState=engine.createMatch({...teams,data:mixedCostData,maxHealth:100,maxRounds:8,seed:905});
+mixedCostState.teams[0].chakra={Tai:1,Blood:1,Nin:1,Gen:0};
+engine.commitTurn(mixedCostState,0,[{characterId:"a1",abilityId:costReducer.id}]);
+engine.commitTurn(mixedCostState,1,[]);
+engine.commitTurn(mixedCostState,0,[{characterId:"a1",abilityId:mixedCostAbility.id,targetId:"b1"}]);
+assert.equal(mixedCostState.teams[0].chakraSpent,2,
+  "A redução não pode remover o custo fixo nem criar custo negativo.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
