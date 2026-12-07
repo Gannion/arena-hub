@@ -84,7 +84,7 @@ addPair(partnerB, thirdB, "damage_amplification");
 
 const repeatedCandidateStrength = sandbox.relationStrength({
   relations: Array.from({ length: 40 }, () => ({ relation: "damage_amplification", reviewed: false }))
-}, "offense");
+}, "damage");
 assert.equal(repeatedCandidateStrength, 1,
   "Quarenta habilidades candidatas da mesma família não podem valer mais que uma única família de interação.");
 const distinctFamilyStrength = sandbox.relationStrength({
@@ -92,7 +92,7 @@ const distinctFamilyStrength = sandbox.relationStrength({
     { relation: "damage_amplification", reviewed: false },
     { relation: "setup_payoff_stun", reviewed: false }
   ]
-}, "offense");
+}, "damage");
 assert.equal(distinctFamilyStrength, 2,
   "Famílias distintas continuam contribuindo separadamente para a diversidade de interações.");
 assert.equal(sandbox.pairEvidenceScore({
@@ -113,13 +113,13 @@ assert.ok(pinnedSeeds.every((seed) => seed.ids.includes(anchor) && seed.ids.incl
 assert.ok(pinnedSeeds.every((seed) => new Set(seed.ids).size === 3),
   "O terceiro personagem precisa ser diferente dos dois obrigatórios.");
 
-const reviewedStrength = sandbox.relationStrength(pairMap.get([anchor, partnerA].sort().join("|")), "offense");
+const reviewedStrength = sandbox.relationStrength(pairMap.get([anchor, partnerA].sort().join("|")), "damage");
 assert.equal(reviewedStrength, 5, "Uma regra revisada compatível deve valer mais que uma relação candidata.");
 const seeds = sandbox.buildTeamSeeds(available, anchor, pairMap, profiles);
-const offenseSeeds = seeds.filter((seed) => seed.strategy.id === "offense");
-assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerA)), "A primeira dupla válida precisa ser considerada.");
-assert.ok(offenseSeeds.some((seed) => seed.ids.includes(partnerB)), "O motor não pode parar após o primeiro par: deve avaliar alternativas da mesma estratégia.");
-assert.ok(offenseSeeds.length >= 2, "A estratégia deve produzir mais de uma equipe candidata quando há parceiros distintos.");
+const damageSeeds = seeds.filter((seed) => seed.strategy.id === "damage");
+assert.ok(damageSeeds.some((seed) => seed.ids.includes(partnerA)), "A primeira dupla válida precisa ser considerada.");
+assert.ok(damageSeeds.some((seed) => seed.ids.includes(partnerB)), "O motor não pode parar após o primeiro par: deve avaliar alternativas da mesma estratégia.");
+assert.ok(damageSeeds.length >= 2, "A estratégia deve produzir mais de uma equipe candidata quando há parceiros distintos.");
 
 const selectionSandbox = {
   ...sandbox,
