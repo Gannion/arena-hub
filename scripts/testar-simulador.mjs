@@ -1611,3 +1611,20 @@ shieldScalingState.teams[0].chakra.Nin=1;
 engine.commitTurn(shieldScalingState,0,[{characterId:"a1",abilityId:shieldScalingAttack.id,targetId:"b1"}]);
 assert.equal(shieldScalingState.teams[1].members[0].hp,70,
   "Susano'o Arrow deve causar 20 base + 10 por 20 pontos de defesa destrutível.");
+
+
+// Regressão: dano condicional por limiar de vida atinge apenas inimigos elegíveis.
+const kunaiGrenade={id:"a1-kunai-grenade",character_variant_id:"a1",name:"Kunai Grenade",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const thresholdData={characters,abilities:[kunaiGrenade],interpretations:new Map([
+  [kunaiGrenade.id,{effects:[{type:"conditional_damage",target:"enemies",amount:5,damage_type:"affliction",trigger:"inimigo com 35 de vida ou menos",evidence:"5 affliction damage to enemies with 35 health or less",review_status:"manually_reviewed"}]}]
+])};
+assert.equal(engine.abilitySupport(kunaiGrenade,thresholdData.interpretations.get(kunaiGrenade.id)).supported,true,
+  "Dano affliction com limiar explícito de vida deve ser elegível.");
+const thresholdState=engine.createMatch({...teams,data:thresholdData,maxHealth:100,maxRounds:8,seed:910});
+thresholdState.teams[1].members[0].hp=35;
+thresholdState.teams[1].members[1].hp=36;
+thresholdState.teams[1].members[2].hp=20;
+thresholdState.teams[0].chakra.Tai=1;
+engine.commitTurn(thresholdState,0,[{characterId:"a1",abilityId:kunaiGrenade.id}]);
+assert.deepEqual(thresholdState.teams[1].members.map(x=>x.hp),[30,36,15],
+  "O dano condicional deve atingir os inimigos com 35 ou menos, sem atingir o que tem 36.");
