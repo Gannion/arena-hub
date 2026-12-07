@@ -636,6 +636,7 @@ body.detail-modal-open { overflow: hidden; }
 .synergy-help{display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--muted);border-radius:50%;color:var(--gold);font-size:11px;font-weight:800;cursor:help;position:relative}
 .synergy-help:hover::after,.synergy-help:focus-visible::after{content:attr(title);position:absolute;z-index:20;left:50%;bottom:calc(100% + 9px);transform:translateX(-50%);width:min(270px,75vw);padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:#21192d;color:var(--text);font-size:11px;font-weight:500;line-height:1.45;white-space:normal;box-shadow:0 8px 25px rgba(0,0,0,.35)}
 .synergy-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.synergy-team-card[hidden]{display:none}
 .synergy-team-card{display:block;min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--text);text-align:left;cursor:pointer;transition:border-color .16s,transform .16s}
 .synergy-team-card:hover,.synergy-team-card[aria-expanded=true]{border-color:var(--purple);transform:translateY(-2px)}
 .synergy-team-card:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
@@ -648,6 +649,7 @@ body.detail-modal-open { overflow: hidden; }
 .synergy-team-placeholder{color:var(--gold);font-size:22px;font-weight:800}
 .synergy-team-member>span:last-child{width:100%;color:var(--text);font-size:10px;line-height:1.2;overflow-wrap:anywhere}
 .synergy-team-open{display:block;margin-top:10px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;text-align:center}
+[data-toggle-more-teams]{margin-top:12px}
 .synergy-team-detail{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface)}
 .synergy-team-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
 .synergy-team-detail-head h4{margin:0 0 4px;color:var(--gold)}
