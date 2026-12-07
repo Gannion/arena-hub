@@ -181,6 +181,7 @@
     if (type === "conditional_damage_bonus") {
       const genericStun = target === "enemy" && /alvo (?:estar |est[aá] )?atordoado/.test(norm(effect.trigger)) &&
         !/por [\w' -]{3,}/.test(norm(effect.trigger));
+      const namedStunBonus = target === "enemy" && /^alvo atordoado por .+$/.test(norm(effect.trigger));
       const namedMarkBonus = target === "enemy_marked" && Array.isArray(effect.scope) && effect.scope.length > 0 &&
         effect.scope.every((id) => typeof id === "string" && /^[a-z0-9-]+$/.test(id)) && duration(effect.duration) !== null;
       const namedMarkTrigger = target === "enemy" && /^alvo (?:afetado|marcado) por .+$/i.test(String(effect.trigger || ""));
@@ -192,7 +193,7 @@
       const namedStackBonus = target === "enemy" && /^alvo j[aá] possuir venom stack$/.test(norm(effect.trigger));
       const boneStackBonus = ["enemy", "all_enemies"].includes(target) && /^cada 3 stacks bone spikes$/.test(norm(effect.trigger));
       const consumedWebStackBonus = target === "enemy" && /^por cada web stack consumido$/.test(norm(effect.trigger));
-      return number(effect.amount) !== null && (genericStun || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus);
+      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus);
     }
     return false;
   };
@@ -363,10 +364,21 @@
         (effect.affected_ability || effect.affected_abilities));
       const namedBonuses = (item.support.effects || []).filter((effect) =>
         effect.type === "conditional_damage_bonus" && effect.target === "enemy" && effect.affected_ability);
+      const namedStunBonuses = (item.support.effects || []).filter((effect) =>
+        effect.type === "conditional_damage_bonus" && /^alvo atordoado por .+$/.test(norm(effect.trigger)));
       for (const effect of namedBonuses) {
         const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === norm(effect.affected_ability));
         if (!alternate || !alternate.support.supported) {
           item.support = { supported: false, reason: "A habilidade beneficiada pelo bônus não está disponível e validada no catálogo." };
+          break;
+        }
+      }
+      for (const effect of namedStunBonuses) {
+        const requiredName = norm(effect.trigger).replace(/^alvo atordoado por /, "");
+        const stunSkill = unit.skills.find((candidate) => norm(candidate.ability.name) === requiredName);
+        if (!stunSkill || !stunSkill.support.supported ||
+            !(stunSkill.support.effects || []).some((entry) => entry.type === "stun")) {
+          item.support = { supported: false, reason: "A habilidade de atordoamento exigida pelo bônus não está disponível ou validada." };
           break;
         }
       }
@@ -1057,8 +1069,13 @@
           value: configured ? 0 : applyDamage(state, own, targetUnit, amount, "damage", ability.name, actor),
           conditionalBonus: true, bonusConfiguredOnSource: configured }));
       }
-      return selected.filter((targetUnit) => targetUnit.stunned.some((status) => status.until >= state.round))
-        .map((targetUnit) => ({ target: targetUnit.name, effect: type, value: applyDamage(state, own, targetUnit, amount, "damage", ability.name, actor) }));
+      const namedStun = norm(effect.trigger).match(/^alvo atordoado por (.+)$/);
+      return selected.filter((targetUnit) => targetUnit.stunned.some((status) =>
+        status.until >= state.round && (!namedStun ||
+          actor.skills.some((skill) => skill.ability.id === status.sourceAbilityId &&
+            norm(skill.ability.name) === namedStun[1].trim()))))
+        .map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: applyDamage(state, own, targetUnit, amount, "damage", ability.name, actor) }));
     }
     if (type === "healing") {
       const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
