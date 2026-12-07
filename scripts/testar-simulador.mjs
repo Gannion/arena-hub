@@ -229,8 +229,13 @@ for (const record of lifecycleInterpretations) {
         "Regra de encerramento deve ser reconhecida quando a mesma habilidade cria um estado rastreável: " + record.ability_id + " " + JSON.stringify(engine.abilitySupport(isolatedAbility, linkedInterpretation)));
     }
   }
-  assert.equal(engine.abilitySupport(ability, record).supported, false,
-    "Habilidades com outras mecânicas ainda não reproduzidas não podem ser promovidas só porque a terminação foi implementada: " + record.ability_id);
+  if (record.ability_id === "kankuro-s--sanshouo-shield-3") {
+    assert.equal(engine.abilitySupport(ability, record).supported, true,
+      "Sanshouo Shield pode ser suportada porque redução de dano, imunidade affliction, substituição e encerramento por morte têm execução coberta.");
+  } else {
+    assert.equal(engine.abilitySupport(ability, record).supported, false,
+      "Habilidades com outras mecânicas ainda não reproduzidas não podem ser promovidas só porque a terminação foi implementada: " + record.ability_id);
+  }
 }
 assert.ok(lifecycleInterpretations.length >= 8,
   "A auditoria precisa continuar encontrando os casos reais de encerramento/persistência por morte.");
