@@ -1561,5 +1561,5 @@ assert.equal(namedStunState.teams[1].members[0].stunned[0].sourceAbilityId,named
 engine.commitTurn(namedStunState,1,[]);
 namedStunState.teams[0].chakra.Nin=1;
 engine.commitTurn(namedStunState,0,[{characterId:"a1",abilityId:namedStunBonus.id,targetId:"b1"}]);
-assert.equal(namedStunState.teams[1].members[0].hp,80,
+assert.equal(namedStunState.teams[1].members[0].hp,90,
   "Mace Crush deve causar 10 de dano quando o alvo está atordoado pela habilidade exigida.");
