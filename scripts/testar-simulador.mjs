@@ -209,8 +209,20 @@ const lifecycleInterpretations = officialInterpretations.filter((record) =>
 for (const record of lifecycleInterpretations) {
   const ability = officialAbilities.find((item) => item.id === record.ability_id);
   assert.ok(ability, "Toda interpretação de ciclo de vida deve apontar para uma habilidade existente: " + record.ability_id);
+  const deathEffects = (record.effects || []).filter((effect) =>
+    ["effect_termination", "death_persistence"].includes(effect.type) &&
+    /morte|morrer|morto|dies|death/i.test(String(effect.trigger || "") + " " + String(effect.evidence || "")));
+  for (const effect of deathEffects) {
+    if (effect.type === "death_persistence") {
+      assert.equal(engine.abilitySupport(ability, {...record,effects:[effect]}).supported,false,
+        "Persistência após morte não pode ser confundida com encerramento: " + record.ability_id);
+    } else {
+      assert.equal(engine.abilitySupport(ability, {...record,effects:[effect]}).supported,true,
+        "Regra isolada de encerramento por morte com alvo explícito deve ser reconhecida: " + record.ability_id);
+    }
+  }
   assert.equal(engine.abilitySupport(ability, record).supported, false,
-    "Efeitos vinculados à morte ainda não podem entrar na simulação sem rastreamento de fonte: " + record.ability_id);
+    "Habilidades com outras mecânicas ainda não reproduzidas não podem ser promovidas só porque a terminação foi implementada: " + record.ability_id);
 }
 assert.ok(lifecycleInterpretations.length >= 8,
   "A auditoria precisa continuar encontrando os casos reais de encerramento/persistência por morte.");
