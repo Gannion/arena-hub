@@ -403,6 +403,7 @@
       unit.deathImmunities = (unit.deathImmunities || []).filter((effect) => effect.until >= state.round);
       unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
+      pruneSourceBoundScalars(unit, state.round);
     });
     team.members.forEach((unit) => {
       const due = unit.delayedDamage.filter((effect) => effect.dueOwnTurn <= team.ownTurn);
@@ -499,6 +500,14 @@
     refresh("damage_dealt_reduction", "damageDealtReduction", "damageDealtReductionUntil", (values) => Math.max(...values));
   }
 
+  function pruneSourceBoundScalars(unit, round) {
+    const states = unit.sourceBoundStates || [];
+    const expiredKinds = [...new Set(states.filter((item) => item.until < round).map((item) => item.kind))];
+    if (!expiredKinds.length) return;
+    unit.sourceBoundStates = states.filter((item) => item.until >= round);
+    refreshSourceBoundScalars(unit, expiredKinds);
+  }
+
   function addSourceBoundScalar(unit, kind, sourceId, abilityId, value, until) {
     if (!Array.isArray(unit.sourceBoundStates)) unit.sourceBoundStates = [];
     unit.sourceBoundStates.push({ kind, sourceId, sourceAbilityId: abilityId, value, until });
@@ -542,7 +551,7 @@
   }
 
   function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false) {
-    if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
+    if (!target?.alive) return 0;\n    pruneSourceBoundScalars(target, state.round);\n    if (target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
     if (target.damageReductionUntil < state.round) target.damageReduction = 0;
     let remaining = amount;
