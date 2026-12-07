@@ -570,6 +570,7 @@
       "abilityStates", "costModifiers", "suppressedMechanics", "delayedDamage",
       "reactiveEffects", "deathImmunities", "skillReplacements"];
     state.teams.flatMap((team) => team.members).forEach((unit) => {
+      pruneSourceBoundScalars(unit, state.round);
       collections.forEach((key) => {
         if (Array.isArray(unit[key])) unit[key] = unit[key].filter((effect) =>
           !rules.some((rule) => effect.sourceId === sourceId &&
