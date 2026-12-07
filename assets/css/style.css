@@ -689,3 +689,12 @@ body.detail-modal-open { overflow: hidden; }
 .simulator-comparison th{color:var(--gold);font-weight:700}
 .sim-reactive{color:var(--purple);font-weight:600}
 @media(max-width:600px){.real-evidence-form{grid-template-columns:1fr}.real-evidence-form label{grid-column:1/-1}.synergy-team-actions>*{flex:1 1 100%}}
+
+/* Competitive builder: ban controls and locally persisted discovery history */
+#synergy-ban-controls{margin:10px 0 14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+#synergy-banned{min-height:116px}
+#synergy-banned option{padding:5px}
+#discovery-history{margin:10px 0 22px}
+#discovery-history .saved-team{min-width:0}
+#discovery-history .saved-team ol{padding-left:20px}
+@media(max-width:520px){#synergy-banned{min-height:140px}}
