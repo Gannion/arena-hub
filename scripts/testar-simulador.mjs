@@ -1286,6 +1286,7 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
   const state=engine.createMatch({...teams,data:{characters,abilities:localAbilities,interpretations:localInterpretations},maxHealth:100,maxRounds:8,seed:795});
   state.teams[0].chakra.Tai=2;
   const targetId=kind==="damage_reduction_debuff"?"b1":"a2";
+  if(kind==="shield"){const existing=state.teams[0].members.find((unit)=>unit.id==="a2");existing.shield=7;existing.shieldUntil=5;}
   engine.commitTurn(state,0,[
     {characterId:"a1",abilityId:"a1-protect",targetId},
     {characterId:"a3",abilityId:"a3-protect",targetId}
@@ -1297,10 +1298,31 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
   const killerId=kind==="damage_dealt_reduction"?"b2":"b1";
   engine.commitTurn(state,1,[{characterId:killerId,abilityId:killerId+"-source-killer",targetId:"a1"}]);
   assert.equal(state.teams[0].members[0].alive,false,"A primeira origem deve morrer para acionar a terminação.");
-  assert.equal(protectedUnit[field],kind==="invulnerability"?3:10,
+  assert.equal(protectedUnit[field],kind==="invulnerability"?3:kind==="shield"?17:10,
     "A terminação deve remover a contribuição da primeira origem e preservar a segunda para "+kind+".");
   assert.ok(protectedUnit.sourceBoundStates.every((item)=>item.sourceId!=="a1"),
     "Nenhum estado escalar da origem morta pode permanecer em "+kind+".");
 }
+// Regressão: dano atrasado também pertence à habilidade que o originou e termina com a morte da fonte.
+const delayedDeathAbility={id:"a1-delayed-death",character_variant_id:"a1",name:"Delayed Death Test",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const delayedDeathKiller={id:"b1-delayed-killer",character_variant_id:"b1",name:"Delayed Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const delayedDeathData={characters,abilities:[delayedDeathAbility,delayedDeathKiller],interpretations:new Map([
+  [delayedDeathAbility.id,{effects:[
+    {type:"delayed_damage",target:"enemy",amount:30,duration:"1 turn",evidence:"30 delayed damage",review_status:"manually_reviewed"},
+    {type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"ends when source dies",review_status:"manually_reviewed"}
+  ]}],
+  [delayedDeathKiller.id,{effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]}]
+])};
+const delayedDeathState=engine.createMatch({...teams,data:delayedDeathData,maxHealth:100,maxRounds:8,seed:796});
+delayedDeathState.teams[0].chakra.Tai=1;
+engine.commitTurn(delayedDeathState,0,[{characterId:"a1",abilityId:delayedDeathAbility.id,targetId:"b1"}]);
+assert.equal(delayedDeathState.teams[1].members[0].delayedDamage.length,1,
+  "O dano atrasado deve ser registrado no alvo antes da morte da fonte.");
+delayedDeathState.teams[1].chakra.Tai=1;
+engine.commitTurn(delayedDeathState,1,[{characterId:"b1",abilityId:delayedDeathKiller.id,targetId:"a1"}]);
+assert.equal(delayedDeathState.teams[0].members[0].alive,false,"A fonte do dano atrasado deve ser eliminada.");
+assert.equal(delayedDeathState.teams[1].members[0].delayedDamage.length,0,
+  "Dano atrasado vinculado à fonte morta deve ser removido antes de sua resolução.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
