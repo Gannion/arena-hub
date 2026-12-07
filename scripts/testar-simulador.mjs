@@ -1585,5 +1585,5 @@ assert.equal(lostHealthState.teams[0].members[0].hp,70,
   "O golpe inimigo deve deixar exatamente 30 de vida perdida para o teste de faixa.");
 lostHealthState.teams[0].chakra.Nin=1;
 engine.commitTurn(lostHealthState,0,[{characterId:"a1",abilityId:irukaShuriken.id,targetId:"b1"}]);
-assert.equal(lostHealthState.teams[1].members[0].hp,50,
+assert.equal(lostHealthState.teams[1].members[0].hp,70,
   "Shuriken Throw deve causar 20 base + 10 por uma faixa de 30 de vida perdida.");
