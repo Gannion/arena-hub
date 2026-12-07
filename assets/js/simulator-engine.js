@@ -129,6 +129,12 @@
       duration(effect.duration) !== null;
     if (type === "mechanic_suppression") return ["enemy", "all_enemies"].includes(target) &&
       duration(effect.duration) !== null && ["damage_reduction", "invulnerability"].includes(effect.suppression);
+    if (type === "damage_over_time") return number(effect.amount) !== null &&
+      ["enemy", "all_enemies", "all_other_enemies", "primary_enemy"].includes(target) &&
+      duration(effect.duration) !== null &&
+      ["damage", "piercing", "affliction"].includes(norm(effect.damage_type ||
+        (/affliction|aflitivo|aflitiva/i.test(String(effect.evidence || "")) ? "affliction" :
+          /piercing|perfurante/i.test(String(effect.evidence || "")) ? "piercing" : "damage")));
     if (type === "delayed_damage") return number(effect.amount) !== null &&
       ["enemy", "all_enemies"].includes(target) && duration(effect.duration) === 1 &&
       ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
@@ -337,7 +343,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], reactiveEffects: [], deathImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -411,6 +417,20 @@
       pruneSourceBoundScalars(unit, state.round);
     });
     team.members.forEach((unit) => {
+      const dueOverTime = (unit.damageOverTime || []).filter((effect) => effect.nextOwnTurn <= team.ownTurn);
+      dueOverTime.forEach((effect) => {
+        if (!unit.alive || !unit.damageOverTime.includes(effect)) return;
+        const sourceTeam = state.teams[effect.sourceSide];
+        const sourceUnit = sourceTeam.members.find((source) => source.id === effect.sourceId);
+        const dealt = applyDamage(state, sourceTeam, unit, effect.amount, effect.damageType, effect.abilityName, sourceUnit);
+        state.log.push({ type: "damage_over_time", round: state.round, side: effect.sourceSide,
+          text: unit.name + " recebeu " + dealt + " de dano contínuo de " + effect.abilityName + "." });
+        if (!unit.damageOverTime.includes(effect)) return;
+        if (effect.remainingTicks !== null) effect.remainingTicks -= 1;
+        if (effect.remainingTicks !== null && effect.remainingTicks <= 0) {
+          unit.damageOverTime = unit.damageOverTime.filter((item) => item !== effect);
+        } else effect.nextOwnTurn = team.ownTurn + 1;
+      });
       const due = unit.delayedDamage.filter((effect) => effect.dueOwnTurn <= team.ownTurn);
       unit.delayedDamage = unit.delayedDamage.filter((effect) => effect.dueOwnTurn > team.ownTurn);
       due.forEach((effect) => {
@@ -568,7 +588,7 @@
     if (!rules.length) return;
     const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
       "abilityStates", "costModifiers", "suppressedMechanics", "delayedDamage",
-      "reactiveEffects", "deathImmunities", "skillReplacements"];
+      "reactiveEffects", "deathImmunities", "skillReplacements", "damageOverTime"];
     state.teams.flatMap((team) => team.members).forEach((unit) => {
       pruneSourceBoundScalars(unit, state.round);
       collections.forEach((key) => {
@@ -700,6 +720,23 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "damage_over_time") {
+      const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(target) ? alive(enemy) : []);
+      const turns = duration(effect.duration);
+      const damageType = norm(effect.damage_type ||
+        (/affliction|aflitivo|aflitiva/i.test(String(effect.evidence || "")) ? "affliction" :
+          /piercing|perfurante/i.test(String(effect.evidence || "")) ? "piercing" : "damage"));
+      const targetTeam = state.teams[1 - side];
+      selected.forEach((targetUnit) => targetUnit.damageOverTime.push({
+        sourceId: actor.id, sourceAbilityId: ability.id, sourceSide: side,
+        abilityName: ability.name, amount, damageType: damageType === "piercing" ? "piercing_damage" :
+          damageType === "affliction" ? "affliction_damage" : "damage",
+        remainingTicks: turns === 99 ? null : turns,
+        nextOwnTurn: targetTeam.ownTurn + 1
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: turns === 99 ? "permanente" : turns + " turno(s)" }));
+    }
     if (type === "delayed_damage") {
       const selected = targets.length ? targets : (/all_enemies/.test(target) ? alive(enemy) : []);
       const targetTeam = state.teams[1 - side];
