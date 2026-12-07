@@ -1304,7 +1304,7 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
     "As duas origens devem resolver suas habilidades: "+JSON.stringify(scalarResults));
   const protectedUnit=state.teams.find((team)=>team.members.some((unit)=>unit.id===targetId)).members.find((unit)=>unit.id===targetId);
   const field=kind==="damage_reduction"?"damageReduction":kind==="invulnerability"?"invulnerableUntil":kind==="shield"?"shield":"damageDealtReduction";
-  assert.ok(protectedUnit[field]>0,"O estado escalar "+kind+" deve ser aplicado antes da morte da origem.");
+  assert.ok(protectedUnit[field]>0,"O estado escalar "+kind+" deve ser aplicado antes da morte da origem: "+JSON.stringify({scalarResults,protectedUnit,round:state.round,log:state.log.slice(-5)}));
   state.teams[1].chakra.Tai=1;
   const killerId=kind==="damage_dealt_reduction"?"b2":"b1";
   engine.commitTurn(state,1,[{characterId:killerId,abilityId:killerId+"-source-killer",targetId:"a1"}]);
