@@ -1360,5 +1360,28 @@ assert.equal(shieldTarget.sourceBoundStates.filter((item)=>item.kind==="shield")
   "O registro de autoria do escudo destruído também deve ser removido.");
 assert.equal(shieldTarget.shield,0,"A morte da origem não pode restaurar um escudo que já foi destruído.");
 
+// Regressão: desbloqueios temporários também carregam a habilidade de origem e são encerrados na morte.
+const unlockDeathAbility={id:"a1-unlock-death",character_variant_id:"a1",name:"Unlock Before Death",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const unlockDeathKiller={id:"b1-unlock-killer",character_variant_id:"b1",name:"Unlock Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const unlockDeathData={characters,abilities:[unlockDeathAbility,unlockDeathKiller],interpretations:new Map([
+  [unlockDeathAbility.id,{effects:[
+    {type:"ability_unlock",target:"self_ability",affected_ability_id:"a1-future-skill",evidence:"unlock future skill",review_status:"manually_reviewed"},
+    {type:"effect_termination",target:"all_targets",trigger:"morte do usuário",evidence:"ends when source dies",review_status:"manually_reviewed"}
+  ]}],
+  [unlockDeathKiller.id,{effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]}]
+])};
+const unlockDeathState=engine.createMatch({...teams,data:unlockDeathData,maxHealth:100,maxRounds:8,seed:798});
+unlockDeathState.teams[0].chakra.Tai=1;
+engine.commitTurn(unlockDeathState,0,[{characterId:"a1",abilityId:unlockDeathAbility.id}]);
+assert.equal(unlockDeathState.teams[0].members[0].abilityStates.length,1,
+  "O desbloqueio temporário deve ser registrado com sua origem.");
+assert.equal(unlockDeathState.teams[0].members[0].abilityStates[0].sourceAbilityId,unlockDeathAbility.id,
+  "O estado de desbloqueio precisa guardar o ID da habilidade que o criou.");
+unlockDeathState.teams[1].chakra.Tai=1;
+engine.commitTurn(unlockDeathState,1,[{characterId:"b1",abilityId:unlockDeathKiller.id,targetId:"a1"}]);
+assert.equal(unlockDeathState.teams[0].members[0].alive,false,"A origem do desbloqueio deve morrer.");
+assert.equal(unlockDeathState.teams[0].members[0].abilityStates.length,0,
+  "O desbloqueio ligado à habilidade que terminou deve ser removido.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
