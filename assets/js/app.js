@@ -27,6 +27,10 @@ let generatedSuggestions = [];
 let synergyDiscoveryRun = 0;
 let synergyDiscoveryCancelled = false;
 let collectionStorageAvailable = true;
+const DISCOVERY_HISTORY_KEY = "arenaHub.discoveryHistory.v1";
+const BAN_SELECTION_KEY = "arenaHub.bannedCharacters.v1";
+let discoveryHistory = [];
+let bannedCharacterIds = new Set();
 
 const statusLabels = {
   confirmed: "Confirmado",
@@ -35,7 +39,81 @@ const statusLabels = {
   retired: "Retirado"
 };
 
-async function loadData() {
+async function loadDiscoveryHistory() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(DISCOVERY_HISTORY_KEY) || "[]");
+    discoveryHistory = Array.isArray(parsed) ? parsed.filter((item) =>
+      item && Array.isArray(item.character_ids) && item.character_ids.length === 3
+    ).slice(0, 30) : [];
+  } catch { discoveryHistory = []; }
+  try {
+    const parsedBans = JSON.parse(localStorage.getItem(BAN_SELECTION_KEY) || "[]");
+    bannedCharacterIds = new Set(Array.isArray(parsedBans) ? parsedBans.filter((id) => typeof id === "string") : []);
+  } catch { bannedCharacterIds = new Set(); }
+}
+
+function saveDiscoveryHistory() {
+  try {
+    localStorage.setItem(DISCOVERY_HISTORY_KEY, JSON.stringify(discoveryHistory.slice(0, 30)));
+    localStorage.setItem(BAN_SELECTION_KEY, JSON.stringify([...bannedCharacterIds]));
+    return true;
+  } catch { return false; }
+}
+
+function recordDiscoveryHistory(teams, metadata = {}) {
+  const records = (teams || []).filter((team) => Array.isArray(team.ids) && team.ids.length === 3)
+    .map((team) => ({
+      id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8),
+      created_at: new Date().toISOString(),
+      character_ids: team.ids.slice(),
+      strategy: team.strategy?.label || team.strategy?.id || "Análise geral",
+      source: metadata.source || "Recomendação"
+    }));
+  if (!records.length) return;
+  discoveryHistory = [...records, ...discoveryHistory].slice(0, 30);
+  saveDiscoveryHistory();
+  renderDiscoveryHistory();
+}
+
+function renderDiscoveryHistory() {
+  const target = $("#discovery-history");
+  const count = $("#discovery-history-count");
+  if (!target || !count) return;
+  count.textContent = discoveryHistory.length + (discoveryHistory.length === 1 ? " registro" : " registros");
+  if (!discoveryHistory.length) {
+    target.innerHTML = '<p class="meta">As recomendações geradas aparecerão aqui para consulta posterior neste navegador.</p>';
+    return;
+  }
+  target.innerHTML = '<div class="cards">' + discoveryHistory.map((item) => {
+    const names = item.character_ids.map((id) => {
+      const character = characters.find((entry) => entry.id === id);
+      return character?.variant_name || character?.base_name || "Personagem indisponível";
+    });
+    const date = new Date(item.created_at);
+    const dateLabel = Number.isNaN(date.getTime()) ? "Data não informada" : date.toLocaleString("pt-BR");
+    return '<article class="card saved-team"><div class="card-topline"><span class="tag status-pending">' +
+      escapeHtml(item.strategy || "Análise geral") + '</span></div><p class="meta">' + escapeHtml(dateLabel) +
+      '</p><ol>' + names.map((name) => '<li>' + escapeHtml(name) + '</li>').join("") +
+      '</ol><button class="action-button" type="button" data-history-use="' + escapeHtml(item.id) +
+      '">Carregar no montador</button></article>';
+  }).join("") + '</div>';
+  target.querySelectorAll("[data-history-use]").forEach((button) => button.addEventListener("click", () => {
+    const item = discoveryHistory.find((entry) => entry.id === button.dataset.historyUse);
+    if (!item || !item.character_ids.every((id) => unlockedCharacterIds.has(id))) {
+      window.alert("Essa equipe contém personagem que não está mais desbloqueado na sua coleção.");
+      return;
+    }
+    $("#team-slot-1").value = item.character_ids[0];
+    $("#team-slot-2").value = item.character_ids[1];
+    $("#team-slot-3").value = item.character_ids[2];
+    $("#team-name").value = "Histórico · " + (item.strategy || "Equipe").slice(0, 35);
+    document.querySelector('[data-tab="builder"]')?.click();
+  }));
+}
+
+window.ArenaHubRecordDiscovery = recordDiscoveryHistory;
+
+function loadData() {
   const status = $("#data-status");
   status.textContent = "Carregando base de dados…";
 
@@ -112,6 +190,7 @@ async function loadData() {
       abilities.length + " habilidades · " + missions.length + " missões" + (missingOptional.length ? " · " + missingOptional.length + " complemento(s) indisponível(is)" : "");
     status.classList.add("ok");
     loadCollection();
+    loadDiscoveryHistory();
     renderCharacters();
     renderCollection();
     renderBuilder();
@@ -1615,6 +1694,18 @@ function renderBuilder() {
     if (available.some((character) => character.id === previous)) select.value = previous;
     select.disabled = available.length < 3;
   });
+  const banSelect = $("#synergy-banned");
+  const banMode = $("#synergy-ban-mode");
+  const banControls = $("#synergy-ban-controls");
+  if (banSelect) {
+    const previousBans = new Set([...banSelect.selectedOptions].map((option) => option.value));
+    banSelect.innerHTML = available.map((character) => '<option value="' + escapeHtml(character.id) + '">' +
+      escapeHtml(character.variant_name || character.base_name) + '</option>').join("");
+    [...banSelect.options].forEach((option) => { option.selected = bannedCharacterIds.has(option.value) || previousBans.has(option.value); });
+    if (banMode) banMode.checked = banMode.checked || bannedCharacterIds.size > 0;
+    if (banControls) banControls.classList.toggle("hidden", !banMode?.checked);
+    banSelect.disabled = !banMode?.checked;
+  }
   const anchor = $("#synergy-anchor");
   if (anchor) {
     const previousAnchor = anchor.value;
@@ -1628,6 +1719,7 @@ function renderBuilder() {
     ? "Marque pelo menos três personagens como desbloqueados para montar e salvar uma equipe."
     : available.length + " personagem(ns) disponíveis na sua coleção.";
   $("#saved-team-count").textContent = savedTeams.length + (savedTeams.length === 1 ? " equipe salva" : " equipes salvas");
+  renderDiscoveryHistory();
   if (!savedTeams.length) {
     $("#saved-teams").innerHTML = '<div class="empty"><div class="empty-mark">⚔</div><h3>Nenhuma equipe salva</h3><p>Monte sua primeira equipe usando os personagens desbloqueados.</p></div>';
     return;
@@ -1964,6 +2056,21 @@ $("#import-collection-button").addEventListener("click", () => {
 });
 $("#import-collection-file")?.addEventListener("change", (event) => importCollection(event.target.files[0]));
 
+$("#synergy-ban-mode")?.addEventListener("change", (event) => {
+  const controls = $("#synergy-ban-controls");
+  const select = $("#synergy-banned");
+  if (controls) controls.classList.toggle("hidden", !event.target.checked);
+  if (select) select.disabled = !event.target.checked;
+  if (!event.target.checked) {
+    bannedCharacterIds.clear();
+    if (select) [...select.options].forEach((option) => { option.selected = false; });
+  }
+  saveDiscoveryHistory();
+});
+$("#synergy-banned")?.addEventListener("change", (event) => {
+  bannedCharacterIds = new Set([...event.target.selectedOptions].map((option) => option.value));
+  saveDiscoveryHistory();
+});
 $("#team-form").addEventListener("submit", saveTeam);
 $("#start-synergy-search")?.addEventListener("click", startSynergyDiscovery);
 $("#cancel-synergy-search")?.addEventListener("click", cancelSynergyDiscovery);
