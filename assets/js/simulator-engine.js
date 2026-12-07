@@ -288,8 +288,7 @@
     const hasDeathTermination = effects.some((effect) => effect.type === "effect_termination" &&
       /morte|morrer|morto|dies|death/i.test(norm(effect.trigger)));
     const hasLinkedPersistentState = effects.some((effect) =>
-      ["mark", "enemy_mark", "stun", "invulnerability", "damage_reduction",
-        "destructible_defense_gain", "delayed_damage", "reactive_damage",
+      ["mark", "enemy_mark", "stun", "delayed_damage", "reactive_damage",
         "reactive_counter", "counter", "counter_grant", "conditional_counter",
         "mechanic_suppression", "stack_application", "stack_gain", "effect_application",
         "death_immunity", "ability_replacement", "cost_increase"].includes(effect.type));
@@ -494,7 +493,8 @@
     state.teams.flatMap((team) => team.members).forEach((unit) => {
       collections.forEach((key) => {
         if (Array.isArray(unit[key])) unit[key] = unit[key].filter((effect) =>
-          !rules.some((rule) => effect.sourceId === sourceId && effect.sourceAbilityId === rule.abilityId));
+          !rules.some((rule) => effect.sourceId === sourceId &&
+            (effect.sourceAbilityId || effect.abilityId || effect.fromAbilityId) === rule.abilityId));
       });
     });
     state.deathTerminations = state.deathTerminations.filter((item) => item.sourceId !== sourceId);
@@ -604,7 +604,7 @@
       });
     }
     if (type === "ability_unlock") {
-      actor.abilityStates.push({ sourceId: actor.id, abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
+      actor.abilityStates.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
         until: state.round + durationRemaining(effect, state.round) - 1 });
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
@@ -636,7 +636,7 @@
       actor.skillReplacements = actor.skillReplacements.filter((item) =>
         item.fromAbilityId !== ability.id && item.toAbilityId !== ability.id &&
         item.fromAbilityId !== alternate.ability.id && item.toAbilityId !== alternate.ability.id);
-      actor.skillReplacements.push({ sourceId: actor.id, fromAbilityId: ability.id, toAbilityId: alternate.ability.id,
+      actor.skillReplacements.push({ sourceId: actor.id, sourceAbilityId: ability.id, fromAbilityId: ability.id, toAbilityId: alternate.ability.id,
         untilOwnTurn: team.ownTurn + turns });
       return [{ target: actor.name, effect: type, value: ability.name + " substituída por " + alternate.ability.name }];
     }
@@ -771,7 +771,7 @@
     }
     if (type === "cost_increase") {
       const turns = duration(effect.duration);
-      actor.costModifiers.push({ sourceId: actor.id, abilityId: ability.id, amount, resource: effect.resource,
+      actor.costModifiers.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: ability.id, amount, resource: effect.resource,
         untilOwnTurn: own.ownTurn + turns });
       return [{ target: actor.name, effect: type, value: "+" + amount + " chakra aleatório por " + turns + " turno(s)" }];
     }
