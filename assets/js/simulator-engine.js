@@ -193,7 +193,8 @@
       const namedStackBonus = target === "enemy" && /^alvo j[aá] possuir venom stack$/.test(norm(effect.trigger));
       const boneStackBonus = ["enemy", "all_enemies"].includes(target) && /^cada 3 stacks bone spikes$/.test(norm(effect.trigger));
       const consumedWebStackBonus = target === "enemy" && /^por cada web stack consumido$/.test(norm(effect.trigger));
-      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus);
+      const lostHealthBonus = target === "enemy" && /^a cada \\d+ de vida que .+ tiver perdido$/.test(norm(effect.trigger));
+      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus);
     }
     return false;
   };
@@ -982,6 +983,15 @@
       return [];
     }
     if (type === "conditional_damage_bonus") {
+      const lostHealthMatch = norm(effect.trigger).match(/^a cada (\\d+) de vida que .+ tiver perdido$/);
+      if (lostHealthMatch) {
+        const interval = Number(lostHealthMatch[1]);
+        const bonus = interval > 0 ? Math.floor(Math.max(0, actor.maxHp - actor.hp) / interval) * amount : 0;
+        const selected = targets.length ? targets : [];
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: bonus ? applyDamage(state, own, targetUnit, bonus, "damage", ability.name, actor) : 0,
+          missingHealth: Math.max(0, actor.maxHp - actor.hp), bonusDamage: bonus }));
+      }
       if (/^por cada web stack consumido$/.test(norm(effect.trigger))) {
         const selected = targets.length ? targets : [];
         return selected.map((targetUnit) => {
