@@ -313,6 +313,14 @@
     return a.ids.filter((id) => b.ids.includes(id)).length;
   }
 
+  function selectionOverlapCount(a, b, anchorId, pinnedIds) {
+    if (pinnedIds.length === 2) return teamOverlapCount(a, b);
+    // Em busca focada, a âncora é comum por definição; medimos só a sobreposição
+    // entre os outros dois integrantes para não repetir a mesma dupla com ela.
+    if (anchorId) return a.ids.filter((id) => id !== anchorId && b.ids.includes(id)).length;
+    return teamOverlapCount(a, b);
+  }
+
   function selectThreeTeams(available, anchorId, pairMap, profiles, pinnedIds = []) {
     const seeds = buildTeamSeeds(available, anchorId, pairMap, profiles, pinnedIds);
     const unique = new Map();
@@ -325,12 +333,12 @@
     // Nas três sugestões principais, não repetimos uma dupla-base.
     // Sem personagens fixados, equipes principais podem compartilhar no máximo um ninja.
     // Com dupla obrigatória, a sobreposição de dois é inevitável e só o terceiro varia.
-    const primaryMaxOverlap = pinnedIds.length === 2 ? 2 : 1;
+    const primaryMaxOverlap = pinnedIds.length === 2 ? 2 : (anchorId ? 0 : 1);
     for (const seed of ranked) {
       if (selected.length >= 3) break;
       const key = seed.ids.slice().sort().join("|");
       if (usedKeys.has(key) || usedStrategies.has(seed.strategy.id)) continue;
-      if (selected.some((item) => teamOverlapCount(item, seed) > primaryMaxOverlap)) continue;
+      if (selected.some((item) => selectionOverlapCount(item, seed, anchorId, pinnedIds) > primaryMaxOverlap)) continue;
       selected.push(seed); usedKeys.add(key); usedStrategies.add(seed.strategy.id);
     }
     const fallback = makeFallbackTeams(available, anchorId, profiles, usedKeys, pinnedIds);
@@ -338,7 +346,7 @@
     for (const team of fallback) {
       if (selected.length >= 3) break;
       const key = team.ids.slice().sort().join("|");
-      if (usedKeys.has(key) || selected.some((prior) => teamOverlapCount(prior, team) > primaryMaxOverlap)) continue;
+      if (usedKeys.has(key) || selected.some((prior) => selectionOverlapCount(prior, team, anchorId, pinnedIds) > primaryMaxOverlap)) continue;
       selected.push(team); usedKeys.add(key);
     }
     for (const maxOverlap of [1, 2, 3]) {
