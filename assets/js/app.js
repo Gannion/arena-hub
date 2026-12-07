@@ -114,7 +114,7 @@ function renderDiscoveryHistory() {
 window.ArenaHubRecordDiscovery = recordDiscoveryHistory;
 window.ArenaHubGetBannedCharacterIds = () => new Set(bannedCharacterIds);
 
-function loadData() {
+async function loadData() {
   const status = $("#data-status");
   status.textContent = "Carregando base de dados…";
 
