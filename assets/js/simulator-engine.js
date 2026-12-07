@@ -551,7 +551,8 @@
   }
 
   function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false) {
-    if (!target?.alive) return 0;\n    pruneSourceBoundScalars(target, state.round);\n    if (target.invulnerableUntil >= state.round) return 0;
+    if (!target?.alive) return 0;
+    pruneSourceBoundScalars(target, state.round);\n    if (target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
     if (target.damageReductionUntil < state.round) target.damageReduction = 0;
     let remaining = amount;
