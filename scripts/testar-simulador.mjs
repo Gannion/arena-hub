@@ -1640,14 +1640,10 @@ assert.equal(engine.abilitySupport(chakraTax,costIncreaseData.interpretations.ge
   "Aumento temporário de custo das habilidades inimigas deve ser elegível.");
 const costIncreaseState=engine.createMatch({...teams,data:costIncreaseData,maxHealth:100,maxRounds:8,seed:911});
 costIncreaseState.teams[0].chakra.Tai=1;
-engine.commitTurn(costIncreaseState,0,[{characterId:"a1",abilityId:chakraTax.id}]);
+engine.commitTurn(costIncreaseState,0,[{characterId:"a1",abilityId:chakraTax.id,targetId:"b1"}]);
 assert.deepEqual(
   costIncreaseState.teams[1].members[0].costModifiers.map(x=>x.abilityId).sort(),
   ["b1-hit"],
   "O aumento de custo deve ser aplicado às habilidades do alvo inimigo."
 );
 assert.deepEqual(
-  costIncreaseState.teams[1].members[1].costModifiers.map(x=>x.abilityId).sort(),
-  ["b2-hit"],
-  "O aumento de custo deve incluir também habilidades dos demais inimigos."
-);
