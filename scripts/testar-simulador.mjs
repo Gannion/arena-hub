@@ -1460,5 +1460,18 @@ assert.equal(engine.abilitySupport(ambiguousDot,{effects:[{type:"damage_over_tim
 assert.equal(engine.abilitySupport(ambiguousDot,{effects:[{type:"damage_over_time",target:"enemy",amount:"10 / 2 turns",duration:"2 turns",evidence:"10 damage",review_status:"manually_reviewed"}]}).supported,false,
   "Valores compostos não normalizados permanecem bloqueados.");
 
+
+// Regressão: Action é classe temporal normal da habilidade, não sinônimo de passiva ou delayed.
+const actionClassAbility={...dotAbility,id:"a1-action-class",name:"Action Class Attack",effect_type:["Physical","Action","Melee"]};
+const actionClassInterpretation={effects:[{type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}]};
+assert.equal(engine.abilitySupport(actionClassAbility,actionClassInterpretation).supported,true,
+  "Habilidades da classe Action com efeitos reproduzidos não podem ser bloqueadas por sua classe.");
+const passiveClassAbility={...actionClassAbility,id:"a1-passive-class",name:"Passive Class Attack",effect_type:["Physical","Passive"]};
+assert.equal(engine.abilitySupport(passiveClassAbility,actionClassInterpretation).supported,false,
+  "Habilidades Passive permanecem bloqueadas até a implementação do ciclo passivo.");
+const delayedClassAbility={...actionClassAbility,id:"a1-delayed-class",name:"Delayed Class Attack",effect_type:["Physical","Delayed"]};
+assert.equal(engine.abilitySupport(delayedClassAbility,actionClassInterpretation).supported,false,
+  "Habilidades Delayed permanecem bloqueadas até a implementação de seus gatilhos.");
+
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
