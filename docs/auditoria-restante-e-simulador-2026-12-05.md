@@ -212,3 +212,18 @@ A simulação só poderá substituir uma verificação de partida quando o motor
 - Cobertura atual: **290/1.031 (28,13%)**, com **741 bloqueadas**. A suíte completa passou no commit `f0184f07`.
 - A decomposição revisada de Mind Body Disturbance acrescentou dois candidatos de amplificação mental ao grafo: Shizune — Poison Mist e Kurenai — Demonic Illusion: Tree Binding Death. Eles permanecem candidatos, não combos confirmados, porque dependem de o inimigo aleatório ser o mesmo inimigo afetado/counterado.
 - Grafo atualizado: **1.397 relações candidatas**, incluindo **738 relações de amplificação**; Poison Mist 372 e Kurenai 29.
+
+## Atualização de auditoria — 07/12/2026
+
+### Ciclo de vida e encerramento por morte
+
+- O motor agora registra a origem (\`sourceId\`) e a habilidade criadora (\`sourceAbilityId\`/\`abilityId\`) nos estados persistentes usados pela simulação: marcas, stacks, stuns, bônus preparados, efeitos reativos, imunidade à morte, supressões, substituições, custo adicional, dano atrasado e estados de habilidade.
+- Regras revisadas de \`effect_termination\` por morte só são elegíveis quando a mesma habilidade também cria um estado persistente rastreável. Uma regra de encerramento isolada não é suficiente para liberar a habilidade.
+- Quando a origem morre por dano ou execução instantânea, o motor remove somente estados associados à combinação daquela origem e daquela habilidade. Estados de outras origens no mesmo alvo são preservados.
+- Estados escalares passaram a manter contribuições por origem para invulnerabilidade, redução de dano recebido, escudo e redução do dano causado. Expiração e destruição de escudo atualizam também o registro de origem, evitando que um efeito destruído reapareça durante a limpeza posterior.
+- O dano atrasado e os estados de desbloqueio de habilidade também guardam a origem. A fila de dano atrasado continua resolvendo no início do próximo turno da equipe-alvo; o teste respeita essa janela.
+- A auditoria encontrou **9 registros de ciclo de vida**: 8 regras de encerramento por morte e 1 caso de persistência após morte. A persistência continua inelegível e não é confundida com encerramento.
+- Os 8 kits completos ainda não foram promovidos: suas outras mecânicas (por exemplo, dano ao longo do tempo, remoções, imunidades condicionais e efeitos compostos) ainda precisam de suporte e testes próprios. A validação isolada da regra de morte não autoriza promover a habilidade inteira.
+- Regressões adicionadas: duas origens aplicando marcas ao mesmo alvo; remoção seletiva dos estados escalares; preservação de escudo preexistente; escudo destruído não reaparece; remoção de dano atrasado pendente; e encerramento de desbloqueio temporário na morte da origem.
+- Validação JavaScript/dados semânticos e coleta oficial passaram no commit \`8e7d10b\`. A coleta atualizou depois o snapshot oficial por automação; a implantação Pages correspondente está sendo verificada separadamente.
+- **Cobertura do simulador permanece em 290/1.031 (28,13%)**. Esta rodada melhorou a fidelidade do ciclo de vida, mas não promoveu habilidades completas nem aumentou artificialmente a cobertura.
