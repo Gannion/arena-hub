@@ -190,3 +190,13 @@ assert.ok(appSource.includes('window.ArenaHubGetBannedCharacterIds = () => new S
   "A descoberta deve receber uma cópia isolada da seleção de banimentos.");
 assert.ok(appSource.includes('data-history-use'),
   "O histórico deve permitir carregar uma composição de volta ao montador.");
+assert.ok(appSource.includes('const selectedAbilityClass = $("#ability-class-filter")?.value || "";'),
+  "A enciclopédia deve filtrar personagens por classe das habilidades.");
+assert.ok(appSource.includes('const selectedChakra = $("#ability-chakra-filter")?.value || "";'),
+  "A enciclopédia deve filtrar personagens por custo de chakra.");
+assert.ok(appSource.includes('selectedChakra === "none" ? energy.length === 0 : energy.includes(selectedChakra)'),
+  "O filtro de chakra deve distinguir habilidades sem custo das que exigem um tipo de chakra.");
+assert.ok(fs.readFileSync(new URL("../index.html", import.meta.url), "utf8").includes('id="synergy-ban-mode"'),
+  "O montador deve expor a ativação do modo banimento.");
+assert.ok(fs.readFileSync(new URL("../index.html", import.meta.url), "utf8").includes('id="discovery-history"'),
+  "O montador deve expor o histórico de recomendações.");
