@@ -1203,14 +1203,17 @@ const damageTriggeredPassiveInterpretation = {
 assert.equal(engine.abilitySupport(damageTriggeredPassive,damageTriggeredPassiveInterpretation).supported,false,
   "Passiva dependente de dano e identidade da habilidade não pode ser simulada sem gatilho/evento específico validado.");
 
-// Regressão: sem vínculo de encerramento validado, a morte da origem não apaga marcas arbitrariamente.
+// Regressão: encerramento explícito remove apenas o efeito da habilidade cuja origem morreu.
 const sourceDeathAbilities = [
   {id:"a1-mark-one",character_variant_id:"a1",name:"Mark One",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
   {id:"a2-mark-two",character_variant_id:"a2",name:"Mark Two",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]},
   {id:"b1-source-killer",character_variant_id:"b1",name:"Source Killer",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]}
 ];
 const sourceDeathInterpretations = new Map([
-  ["a1-mark-one",{effects:[{type:"mark",target:"enemy",duration:"3 turns",evidence:"mark target for 3 turns",review_status:"manually_reviewed"}]}],
+  ["a1-mark-one",{effects:[
+    {type:"mark",target:"enemy",duration:"3 turns",evidence:"mark target for 3 turns",review_status:"manually_reviewed"},
+    {type:"effect_termination",target:"enemy",trigger:"morte do usuário",evidence:"mark ends when source dies",review_status:"manually_reviewed"}
+  ]}],
   ["a2-mark-two",{effects:[{type:"mark",target:"enemy",duration:"3 turns",evidence:"mark target for 3 turns",review_status:"manually_reviewed"}]}],
   ["b1-source-killer",{effects:[{type:"damage",target:"enemy",amount:100,evidence:"100 damage",review_status:"manually_reviewed"}]}]
 ]);
@@ -1226,9 +1229,9 @@ assert.equal(markedTarget.marks.length,2,"Duas origens devem manter duas marcas 
 sourceDeathState.teams[1].chakra.Tai=1;
 engine.commitTurn(sourceDeathState,1,[{characterId:"b1",abilityId:"b1-source-killer",targetId:"a1"}]);
 assert.equal(sourceDeathState.teams[0].members[0].alive,false,"O ataque de teste deve eliminar a primeira origem.");
-assert.equal(markedTarget.marks.length,2,"A morte da origem não deve remover marcas sem regra de encerramento explicitamente validada.");
-assert.deepEqual(Array.from(markedTarget.marks.map((item)=>item.sourceId).sort()),["a1","a2"],
-  "A origem de cada marca deve permanecer rastreável para uma futura regra de encerramento específica.");
+assert.equal(markedTarget.marks.length,1,"A morte da origem deve encerrar somente o efeito vinculado à habilidade com essa regra.");
+assert.equal(markedTarget.marks[0].sourceId,"a2","A marca aplicada pela segunda origem deve permanecer ativa.");
+assert.equal(markedTarget.marks[0].sourceAbilityId,"a2-mark-two","O encerramento não pode apagar efeitos de outra habilidade.");
 
 console.log("Simulador validado: economia de chakra, uma habilidade por ninja, dano, stun, cooldown, defesa e lotes IA vs IA.");
 console.log("Cobertura atual do simulador:", supportedRealAbilities.length, "/", realAbilities.length, "habilidades elegíveis sem efeitos fora do escopo.");
