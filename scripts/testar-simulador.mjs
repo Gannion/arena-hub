@@ -1278,7 +1278,7 @@ for (const kind of ["damage_reduction","invulnerability","shield","damage_dealt_
   state.teams[1].chakra.Tai=1;
   engine.commitTurn(state,1,[{characterId:"b1",abilityId:"b1-source-killer",targetId:"a1"}]);
   assert.equal(state.teams[0].members[0].alive,false,"A primeira origem deve morrer para acionar a terminação.");
-  assert.equal(protectedUnit[field],kind==="damage_reduction"||kind==="damage_dealt_reduction"?10:10,
+  assert.equal(protectedUnit[field],kind==="invulnerability"?3:10,
     "A terminação deve remover a contribuição da primeira origem e preservar a segunda para "+kind+".");
   assert.ok(protectedUnit.sourceBoundStates.every((item)=>item.sourceId!=="a1"),
     "Nenhum estado escalar da origem morta pode permanecer em "+kind+".");
