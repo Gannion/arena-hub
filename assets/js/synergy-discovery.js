@@ -74,15 +74,47 @@
   }
 
   const strategyDefinitions = [
-    { id: "offense", label: "Pressão ofensiva", description: "Prioriza amplificação de dano, abertura de defesas e oportunidades para ataques mais fortes.",
-      relations: /damage_amplification|defense_disruption|setup_payoff_stun|defense_window_followup|counter_reflection_payoff/ },
-    { id: "control", label: "Controle e interrupção", description: "Busca limitar respostas inimigas por atordoamento, interferência em habilidades e pressão de recarga.",
-      relations: /setup_payoff_stun|enemy_cooldown_setup|cooldown_support/ },
-    { id: "sustain", label: "Sustentação e proteção", description: "Valoriza proteção, imunidade, suporte de recurso e janelas para manter a equipe ativa.",
-      relations: /resource_support|protection_window|immunity_support|cleanse_support|cooldown_support|defense_window_followup/ },
-    { id: "reactive", label: "Resposta reativa", description: "Procura aproveitar counters, reflexões e gatilhos defensivos para responder às ações adversárias.",
-      relations: /counter_reflection_payoff|defense_window_followup|immunity_support/ }
+    { id: "damage", label: "Amplificação e pressão", description: "Combina dano com vulnerabilidades ou abertura de defesa, sem presumir que todo bônus seja aplicável a qualquer classe.",
+      relations: /damage_amplification|defense_disruption/ },
+    { id: "setup", label: "Preparação e controle", description: "Explora atordoamento, marcas, recarga e interferências que alteram a ação inimiga; condições e duração precisam coincidir.",
+      relations: /setup_payoff_stun|setup_payoff_mark|enemy_cooldown_setup|enemy_skill_interference|enemy_named_skill_termination_interference|enemy_skill_delay_timing_interaction|enemy_ability_replacement_timing_interaction|enemy_ability_removal_followup/ },
+    { id: "sustain", label: "Sustentação e proteção", description: "Reúne suporte de chakra, proteção, imunidade, limpeza e recarga para manter aliados ativos.",
+      relations: /resource_support|protection_window|immunity_support|cleanse_support|cooldown_support/ },
+    { id: "reactive", label: "Resposta reativa", description: "Aproveita counters, reflexões e gatilhos defensivos para responder às ações adversárias.",
+      relations: /counter_reflection_payoff|defense_window_followup/ }
   ];
+
+  function pairEvidenceScore(record) {
+    if (!record) return 0;
+    // Conta cada família uma única vez. Quantidade de habilidades candidatas
+    // semelhantes não pode transformar uma hipótese repetida em sinergia forte.
+    return relationStrength(record);
+  }
+
+  function selectDiversePairSeeds(records, category, anchorId = "", limit = 24) {
+    const ranked = records
+      .filter((record) => relationStrength(record, category) > 0)
+      .sort((a, b) => relationStrength(b, category) - relationStrength(a, category) ||
+        b.reviewed - a.reviewed || a.ids.join("|").localeCompare(b.ids.join("|")));
+    const selected = [];
+    const selectedKeys = new Set();
+    const endpointCounts = new Map();
+    const endpointUse = (record) => record.ids.filter((id) => id !== anchorId);
+    for (const maxUse of [1, 2, 3]) {
+      for (const record of ranked) {
+        if (selected.length >= limit) break;
+        const key = record.ids.slice().sort().join("|");
+        if (selectedKeys.has(key)) continue;
+        const endpoints = endpointUse(record);
+        if (endpoints.some((id) => (endpointCounts.get(id) || 0) >= maxUse)) continue;
+        selected.push(record);
+        selectedKeys.add(key);
+        endpoints.forEach((id) => endpointCounts.set(id, (endpointCounts.get(id) || 0) + 1));
+      }
+      if (selected.length >= limit) break;
+    }
+    return selected;
+  }
 
   function profileCacheFor(available) {
     const map = new Map();
@@ -194,7 +226,7 @@
           const roles = teamCoverage(ids.map((id) => profiles.get(id))).filter((role) => role.count > 0).length;
           const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
           return { ids, score: teamCategoryScore(ids, pairMap, strategy.id) * 10 +
-            links.reduce((sum, record) => sum + record.reviewed * 3 + record.relations.length, 0) +
+            links.reduce((sum, record) => sum + pairEvidenceScore(record), 0) +
             roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
         }).sort((a, b) => b.score - a.score || a.ids[2].localeCompare(b.ids[2]));
         ranked.slice(0, 12).forEach((option) => seeds.push({ ...option, strategy }));
@@ -202,13 +234,12 @@
       return seeds;
     }
     categories.forEach((strategy) => {
-      const candidatePairs = [...pairMap.values()]
-        .filter((record) => record.ids.every((id) => availableIds.has(id)) &&
-          (!anchorId || record.ids.includes(anchorId)) &&
-          relationStrength(record, strategy.id) > 0)
-        .sort((a, b) => relationStrength(b, strategy.id) - relationStrength(a, strategy.id) ||
-          b.reviewed - a.reviewed)
-        .slice(0, 12); // Mantém alternativas reais sem explodir o custo da busca completa.
+      const eligiblePairs = [...pairMap.values()].filter((record) =>
+        record.ids.every((id) => availableIds.has(id)) &&
+        (!anchorId || record.ids.includes(anchorId))
+      );
+      const candidatePairs = selectDiversePairSeeds(eligiblePairs, strategy.id, anchorId,
+        anchorId ? 24 : 36); // Limite por família, com distribuição entre personagens em vez da ordem do JSON.
       if (!candidatePairs.length) return;
       for (const seed of candidatePairs) {
         const [a, b] = seed.ids;
@@ -223,7 +254,7 @@
           const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
           return { character, ids, score:
             teamCategoryScore(ids, pairMap, strategy.id) * 10 +
-            links.reduce((sum, record) => sum + record.reviewed * 3 + record.relations.length, 0) +
+            links.reduce((sum, record) => sum + pairEvidenceScore(record), 0) +
             roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
         }).sort((x, y) => y.score - x.score);
         thirdOptions.slice(0, 5).forEach((option) => {
