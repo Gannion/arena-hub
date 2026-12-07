@@ -1642,7 +1642,7 @@ const costIncreaseState=engine.createMatch({...teams,data:costIncreaseData,maxHe
 costIncreaseState.teams[0].chakra.Tai=1;
 engine.commitTurn(costIncreaseState,0,[{characterId:"a1",abilityId:chakraTax.id,targetId:"b1"}]);
 assert.deepEqual(
-  costIncreaseState.teams[1].members[0].costModifiers.map(x=>x.abilityId).sort(),
+  Array.from(costIncreaseState.teams[1].members[0].costModifiers, x=>x.abilityId).sort(),
   ["b1-hit"],
   "O aumento de custo deve ser aplicado às habilidades do alvo inimigo."
 );
