@@ -176,7 +176,7 @@
         /^por cada web stack no inimigo$/.test(norm(effect.trigger)) ||
         /^por cada .+ stack atual de .+$/.test(norm(effect.trigger))
       )) ||
-      (target === "enemies" && number(effect.amount) !== null && /^inimigo com \d+ de vida ou menos$/.test(norm(effect.trigger)))
+      (target === "all_enemies" && number(effect.amount) !== null && /^inimigo com \d+ de vida ou menos$/.test(norm(effect.trigger)))
     );
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
