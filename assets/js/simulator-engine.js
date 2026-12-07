@@ -484,6 +484,40 @@
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
 
+  function refreshSourceBoundScalars(unit, kinds) {
+    const states = unit.sourceBoundStates || [];
+    const selected = new Set(kinds || []);
+    const refresh = (kind, valueKey, untilKey, combine) => {
+      if (!selected.has(kind)) return;
+      const entries = states.filter((item) => item.kind === kind && item.value > 0);
+      unit[valueKey] = entries.length ? combine(entries.map((item) => item.value)) : 0;
+      if (untilKey) unit[untilKey] = entries.length ? Math.max(...entries.map((item) => item.until)) : 0;
+    };
+    refresh("invulnerability", "invulnerableUntil", null, (values) => Math.max(...values));
+    refresh("damage_reduction", "damageReduction", "damageReductionUntil", (values) => Math.max(...values));
+    refresh("shield", "shield", "shieldUntil", (values) => values.reduce((sum, value) => sum + value, 0));
+    refresh("damage_dealt_reduction", "damageDealtReduction", "damageDealtReductionUntil", (values) => Math.max(...values));
+  }
+
+  function addSourceBoundScalar(unit, kind, sourceId, abilityId, value, until) {
+    if (!Array.isArray(unit.sourceBoundStates)) unit.sourceBoundStates = [];
+    unit.sourceBoundStates.push({ kind, sourceId, sourceAbilityId: abilityId, value, until });
+    refreshSourceBoundScalars(unit, [kind]);
+  }
+
+  function consumeSourceBoundShield(unit, amount) {
+    let remaining = amount;
+    const states = unit.sourceBoundStates || [];
+    for (const state of states) {
+      if (state.kind !== "shield" || remaining <= 0) continue;
+      const consumed = Math.min(state.value, remaining);
+      state.value -= consumed;
+      remaining -= consumed;
+    }
+    unit.sourceBoundStates = states.filter((item) => item.kind !== "shield" || item.value > 0);
+    refreshSourceBoundScalars(unit, ["shield"]);
+  }
+
   function terminateAbilityEffectsOnSourceDeath(state, sourceId) {
     const rules = (state.deathTerminations || []).filter((item) => item.sourceId === sourceId);
     if (!rules.length) return;
@@ -496,6 +530,13 @@
           !rules.some((rule) => effect.sourceId === sourceId &&
             (effect.sourceAbilityId || effect.abilityId || effect.fromAbilityId) === rule.abilityId));
       });
+      const removedScalars = (unit.sourceBoundStates || []).filter((effect) =>
+        effect.sourceId === sourceId && rules.some((rule) => rule.abilityId === effect.sourceAbilityId));
+      if (removedScalars.length) {
+        const kinds = [...new Set(removedScalars.map((effect) => effect.kind))];
+        unit.sourceBoundStates = unit.sourceBoundStates.filter((effect) => !removedScalars.includes(effect));
+        refreshSourceBoundScalars(unit, kinds);
+      }
     });
     state.deathTerminations = state.deathTerminations.filter((item) => item.sourceId !== sourceId);
   }
@@ -511,7 +552,9 @@
     if (kind !== "affliction_damage") {
       if (target.shield > 0) {
         const absorbed = Math.min(target.shield, remaining);
-        target.shield -= absorbed;
+        if ((target.sourceBoundStates || []).some((item) => item.kind === "shield")) {
+          consumeSourceBoundShield(target, absorbed);
+        } else target.shield -= absorbed;
         remaining -= absorbed;
       }
       const reductionSuppressed = (target.suppressedMechanics || []).some((item) =>
@@ -715,8 +758,7 @@
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => {
-        targetUnit.damageDealtReduction = Math.max(targetUnit.damageDealtReduction || 0, amount);
-        targetUnit.damageDealtReductionUntil = Math.max(targetUnit.damageDealtReductionUntil || 0, until);
+        addSourceBoundScalar(targetUnit, "damage_dealt_reduction", actor.id, ability.id, amount, until);
       });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " a menos de dano não-affliction" }));
     }
@@ -903,7 +945,8 @@
       selected.forEach((target) => {
         const suppressed = (target.suppressedMechanics || []).some((item) =>
           item.mechanic === "invulnerability" && item.until >= state.round);
-        if (!suppressed) target.invulnerableUntil = Math.max(target.invulnerableUntil, state.round + durationRemaining(effect, state.round) - 1);
+        if (!suppressed) addSourceBoundScalar(target, "invulnerability", actor.id, ability.id, 1,
+          state.round + durationRemaining(effect, state.round) - 1);
       });
       return selected.map((target) => ({ target: target.name, effect: type,
         value: (target.suppressedMechanics || []).some((item) => item.mechanic === "invulnerability" && item.until >= state.round) ? "suprimida" : durationRemaining(effect, state.round) }));
@@ -920,8 +963,8 @@
         const suppressed = (target.suppressedMechanics || []).some((item) =>
           item.mechanic === "damage_reduction" && item.until >= state.round);
         if (!suppressed) {
-          target.damageReduction = Math.max(target.damageReduction, amount);
-          target.damageReductionUntil = Math.max(target.damageReductionUntil, state.round + durationRemaining(effect, state.round) - 1);
+          addSourceBoundScalar(target, "damage_reduction", actor.id, ability.id, amount,
+            state.round + durationRemaining(effect, state.round) - 1);
         }
       });
       return selected.map((target) => ({ target: target.name, effect: type,
@@ -930,8 +973,8 @@
     if (type === "destructible_defense_gain") {
       const selected = targets.length ? targets : [actor];
       selected.forEach((target) => {
-        target.shield += amount;
-        target.shieldUntil = Math.max(target.shieldUntil, state.round + durationRemaining(effect, state.round) - 1);
+        addSourceBoundScalar(target, "shield", actor.id, ability.id, amount,
+          state.round + durationRemaining(effect, state.round) - 1);
       });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
