@@ -948,8 +948,8 @@
           " por " + turns + " turno(s)" }];
     }
     if (type === "conditional_damage") {
-      const enemyStackMatch = norm(effect.trigger).match(/^por cada (.+) stack no inimigo$/);
-      const ownStackMatch = norm(effect.trigger).match(/^por cada (.+) stack atual de .+$/);
+      const enemyStackMatch = norm(effect.trigger).match(/^por cada (.+) no inimigo$/);
+      const ownStackMatch = norm(effect.trigger).match(/^por cada (.+) atual de .+$/);
       if (enemyStackMatch || ownStackMatch) {
         const stackName = (enemyStackMatch || ownStackMatch)[1].trim();
         const selected = targets.length ? targets : [];
