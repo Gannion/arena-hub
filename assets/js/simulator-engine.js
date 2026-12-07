@@ -521,7 +521,8 @@
     refreshSourceBoundScalars(unit, [...expiredKinds]);
   }
 
-  function addSourceBoundScalar(unit, kind, sourceId, abilityId, value, until) {
+  function addSourceBoundScalar(unit, kind, sourceId, abilityId, value, until, round) {
+    pruneSourceBoundScalars(unit, round);
     if (!Array.isArray(unit.sourceBoundStates)) unit.sourceBoundStates = [];
     if (!unit.sourceBoundBase) unit.sourceBoundBase = {};
     if (!Object.prototype.hasOwnProperty.call(unit.sourceBoundBase, kind)) {
@@ -800,7 +801,7 @@
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => {
-        addSourceBoundScalar(targetUnit, "damage_dealt_reduction", actor.id, ability.id, amount, until);
+        addSourceBoundScalar(targetUnit, "damage_dealt_reduction", actor.id, ability.id, amount, until, state.round);
       });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " a menos de dano não-affliction" }));
     }
@@ -1006,7 +1007,7 @@
           item.mechanic === "damage_reduction" && item.until >= state.round);
         if (!suppressed) {
           addSourceBoundScalar(target, "damage_reduction", actor.id, ability.id, amount,
-            state.round + durationRemaining(effect, state.round) - 1);
+            state.round + durationRemaining(effect, state.round) - 1, state.round);
         }
       });
       return selected.map((target) => ({ target: target.name, effect: type,
@@ -1016,7 +1017,7 @@
       const selected = targets.length ? targets : [actor];
       selected.forEach((target) => {
         addSourceBoundScalar(target, "shield", actor.id, ability.id, amount,
-          state.round + durationRemaining(effect, state.round) - 1);
+          state.round + durationRemaining(effect, state.round) - 1, state.round);
       });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
