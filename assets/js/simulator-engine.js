@@ -115,8 +115,14 @@
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
     if (type === "counter_reflect_immunity") return target === "self_ability" &&
       /counter|reflet|reflect/i.test(String(effect.evidence || ""));
-    if (type === "effect_termination") return target === "self_ability" &&
-      /counter bem-sucedido|ap[oó]s counterar o primeiro atacante/i.test(String(effect.trigger || ""));
+    if (type === "effect_termination") {
+      const trigger = norm(effect.trigger);
+      const counterEnd = target === "self_ability" &&
+        /counter bem-sucedido|ap[oó]s counterar o primeiro atacante/i.test(trigger);
+      const deathEnd = ["self_ability", "enemy", "all_enemies", "all_targets", "self_and_allies"].includes(target) &&
+        /morte|morrer|morto|dies|death/i.test(trigger);
+      return counterEnd || deathEnd;
+    }
     if (type === "ability_replacement") return target === "self_ability" &&
       typeof (effect.affected_ability_name || effect.affected_ability || effect.evidence) === "string" &&
       Boolean(effect.affected_ability_name || effect.affected_ability || effect.evidence) &&
@@ -356,7 +362,7 @@
       ownTurn: 0, chakraToDraw: ids.length, damageDealt: 0, damageTaken: 0, skillsUsed: 0,
       chakraSpent: 0, knockouts: 0, lastElimination: null
     }));
-    const state = { teams, round: 1, activeSide: 0, finished: false, winner: null, log: [], random, maxRounds: options.maxRounds || 20 };
+    const state = { teams, round: 1, activeSide: 0, finished: false, winner: null, log: [], random, maxRounds: options.maxRounds || 20, deathTerminations: [] };
     beginTurn(state, 0, true);
     return state;
   }
@@ -468,6 +474,21 @@
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
 
+  function terminateAbilityEffectsOnSourceDeath(state, sourceId) {
+    const rules = (state.deathTerminations || []).filter((item) => item.sourceId === sourceId);
+    if (!rules.length) return;
+    const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
+      "abilityStates", "costModifiers", "suppressedMechanics", "delayedDamage",
+      "reactiveEffects", "deathImmunities", "skillReplacements"];
+    state.teams.flatMap((team) => team.members).forEach((unit) => {
+      collections.forEach((key) => {
+        if (Array.isArray(unit[key])) unit[key] = unit[key].filter((effect) =>
+          !rules.some((rule) => effect.sourceId === sourceId && effect.sourceAbilityId === rule.abilityId));
+      });
+    });
+    state.deathTerminations = state.deathTerminations.filter((item) => item.sourceId !== sourceId);
+  }
+
   function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false) {
     if (!target?.alive || target.invulnerableUntil >= state.round) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
@@ -493,7 +514,7 @@
     const wasAlive = target.hp > 0;
     target.hp -= dealt;
     target.alive = target.hp > 0;
-    if (wasAlive && !target.alive) target.deathRound = state.round;
+    if (wasAlive && !target.alive) { target.deathRound = state.round; terminateAbilityEffectsOnSourceDeath(state, target.id); }
     sourceTeam.damageDealt += dealt;
     target.damageTaken += dealt;
     if (wasAlive && !target.alive) {
@@ -565,6 +586,7 @@
         targetUnit.hp = 0;
         targetUnit.alive = false;
         targetUnit.deathRound = state.round;
+        terminateAbilityEffectsOnSourceDeath(state, targetUnit.id);
         own.knockouts += 1;
         own.lastElimination = { target: targetUnit.name, ability: ability.name };
         return { target: targetUnit.name, effect: type, value: "KO instantâneo" };
@@ -609,6 +631,11 @@
     }
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
+      if (/morte|morrer|morto|dies|death/.test(trigger)) {
+        if (!state.deathTerminations.some((item) => item.sourceId === actor.id && item.abilityId === ability.id)) {
+          state.deathTerminations.push({ sourceId: actor.id, sourceSide: side, abilityId: ability.id });
+        }
+      }
       if (/counter bem-sucedido|ap[oó]s counterar o primeiro atacante/.test(trigger)) {
         state.teams.flatMap((team) => team.members).forEach((unit) => {
           unit.reactiveEffects.forEach((reactive) => {
