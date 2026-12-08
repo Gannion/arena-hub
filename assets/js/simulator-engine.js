@@ -62,13 +62,13 @@
     const families = ["physical", "chakra", "mental", "affliction"].filter((item) => classes.includes(item));
     const traits = classes.filter((item) => !families.includes(item));
     // Asterisk modifiers remain literal and never equal the unstarred token.
-    const classModifiers = rawClasses.filter((item) => /^\\*|\\*$/.test(item));
+    const classModifiers = rawClasses.filter((item) => /^\*|\*$/.test(item));
     const knownSpecialRules = /CanOnlyBeStunnedByHelpfulStuns|enemyBypass|allyBypass/i;
     const unmodeledRules = rawClasses.filter((item) => knownSpecialRules.test(item));
     const unknownTokens = rawClasses.filter((item) => {
       const token = normalizeAbilityClass(item);
       return !recognized.has(token) &&
-        !/^\\*?(?:physical|chakra|mental|affliction|instant|action|melee|ranged)\\*?$/.test(token) &&
+        !/^\*?(?:physical|chakra|mental|affliction|instant|action|melee|ranged)\*?$/.test(token) &&
         !knownSpecialRules.test(item);
     });
     return {
