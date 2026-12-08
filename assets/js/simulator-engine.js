@@ -599,6 +599,13 @@
     const turns = duration(effect.duration);
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
+  // Team 0 acts after team 1 in the next round. Effects cast by team 1
+  // on team 0 must survive until that next own turn instead of expiring early.
+  function effectUntil(state, sourceSide, targetUnit, turns) {
+    const targetSide = state.teams.findIndex((team) => team.members.some((unit) => unit.id === targetUnit.id));
+    const nextRoundOffset = sourceSide === 1 && targetSide === 0 ? 1 : 0;
+    return state.round + turns - 1 + nextRoundOffset;
+  }
 
   function refreshSourceBoundScalars(unit, kinds) {
     const states = unit.sourceBoundStates || [];
@@ -820,8 +827,8 @@
     if (type === "ability_requirement") return [];
     if (type === "effect_suppression") {
       if (effect.scope !== "non_damage_effects") return [];
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       targets.forEach((targetUnit) => {
+        const until = effectUntil(state, side, targetUnit, durationRemaining(effect, state.round));
         targetUnit.effectSuppressions = (targetUnit.effectSuppressions || []).filter((item) =>
           !(item.sourceId === actor.id && item.sourceAbilityId === ability.id));
         targetUnit.effectSuppressions.push({ sourceId: actor.id, sourceSide: side,
@@ -1307,7 +1314,8 @@
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
       const scope = normalizeStunScopes(effect.scope);
-      selected.forEach((target) => { target.stunned.push({ sourceId: actor.id, sourceSide: side, classes: scope, sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
+      selected.forEach((target) => { target.stunned.push({ sourceId: actor.id, sourceSide: side, classes: scope,
+        sourceAbilityId: ability.id, until: effectUntil(state, side, target, durationRemaining(effect, state.round)) }); });
       return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
     }
     if (type === "damage_reduction") {
