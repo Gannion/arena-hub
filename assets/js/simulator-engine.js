@@ -83,7 +83,7 @@
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       return number(effect.amount) !== null && ["enemy", "all_enemies", "primary_enemy", "all_other_enemies"].includes(target);
     }
-    if (type === "self_damage") return target === "self" && number(effect.amount) !== null && effect.amount > 0 &&
+    if (type === "self_damage") return target === "self" && !effect.trigger && number(effect.amount) !== null && effect.amount > 0 &&
       ["damage", "piercing", "affliction"].includes(norm(effect.damage_type || "damage"));
     if (type === "healing") {
       return number(effect.amount) !== null && /self|ally|team/.test(target);
