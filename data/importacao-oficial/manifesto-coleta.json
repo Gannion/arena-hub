@@ -1,11 +1,12 @@
 {
-  "collected_at": "2026-12-07T19:01:50.964Z",
+  "collected_at": "2026-12-08T03:28:48.970Z",
   "game_site": "https://www.naruto-arena.site",
-  "build_id": "asq_4A_uIpOcgqWk5HANA",
-  "manifest_url": "https://www.naruto-arena.site/_next/static/asq_4A_uIpOcgqWk5HANA/_buildManifest.js",
-  "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=712c45bec73c34cec9261733dfea36dd8ee0cee5",
-  "catalog_version": "712c45bec73c34cec9261733dfea36dd8ee0cee5",
-  "character_chunk": "static/chunks/pages/ingame-1ec06bb589140a9f.js",
-  "mission_chunk": "static/chunks/6876-c7a30fc8370de01f.js",
-  "policy": "Dados públicos sem login; arquivos de staging; nenhum JSON canônico sobrescrito."
+  "build_id": "0k4J8SWurnmkCGK1soE66",
+  "manifest_url": "https://www.naruto-arena.site/_next/static/0k4J8SWurnmkCGK1soE66/_buildManifest.js",
+  "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=73061b2d69f3a01ee37e309d62fb41f695dac63c",
+  "catalog_version": "73061b2d69f3a01ee37e309d62fb41f695dac63c",
+  "character_chunk": "static/chunks/pages/ingame-3b25d6e14c765d2d.js",
+  "mission_chunk": null,
+  "missions_status": "not_found",
+  "policy": "Coleta parcial: catálogo público de personagens salvo; missões permanecem pendentes e não são presumidas. Nenhum JSON canônico é sobrescrito."
 }

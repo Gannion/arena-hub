@@ -1,14 +1,12 @@
 {
-  "collected_at": "2026-12-07T19:01:50.964Z",
-  "source": "https://www.naruto-arena.site/api/selection-catalog?v=712c45bec73c34cec9261733dfea36dd8ee0cee5",
-  "build_id": "asq_4A_uIpOcgqWk5HANA",
-  "catalog_version": "712c45bec73c34cec9261733dfea36dd8ee0cee5",
+  "collected_at": "2026-12-08T03:28:48.970Z",
+  "source": "https://www.naruto-arena.site/api/selection-catalog?v=73061b2d69f3a01ee37e309d62fb41f695dac63c",
+  "build_id": "0k4J8SWurnmkCGK1soE66",
+  "catalog_version": "73061b2d69f3a01ee37e309d62fb41f695dac63c",
   "character_count": 236,
   "characters_without_skills_array": 0,
   "duplicate_names": [],
   "note": "Snapshot bruto de staging; não é validação editorial nem substitui os dados canônicos.",
-  "missions_status": "collected",
-  "missions_count": 253,
-  "mission_groups_count": 35,
-  "missions_chunk": "static/chunks/6876-c7a30fc8370de01f.js"
+  "missions_status": "not_found",
+  "missions_note": "Módulo não localizado no formato esperado; nenhuma missão foi presumida."
 }
