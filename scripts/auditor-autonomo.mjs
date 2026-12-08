@@ -68,6 +68,10 @@ for (const [name, file] of checks) {
     stderr_tail: stderr.slice(-3000)
   });
   process.stdout.write((result.status === 0 ? "PASS " : "FAIL ") + name + " (" + (Date.now() - started) + "ms)\n");
+  if (result.status !== 0) {
+    process.stdout.write("STDOUT " + name + ":\\n" + stdout.slice(-6000) + "\\n");
+    if (stderr) process.stdout.write("STDERR " + name + ":\\n" + stderr.slice(-4000) + "\\n");
+  }
 }
 
 const readJson = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), "utf8"));
