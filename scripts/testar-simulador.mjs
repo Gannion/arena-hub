@@ -142,6 +142,32 @@ engine.commitTurn(cooldownState,1,[]);
 assert.equal(engine.availableSkills(cooldownState,0,cooldownState.teams[0].members[2]).some((item)=>item.ability.id==="a3-control"),true,
   "A habilidade volta a ficar disponível após cumprir o cooldown.");
 
+// Redução de cooldown usa o turno da equipe, não uma propriedade inexistente no ninja.
+const longCooldownAbility={id:"a2-long-cooldown",character_variant_id:"a2",name:"Long Cooldown",status:"confirmed",
+  cooldown:"3",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const cooldownReducer={id:"a1-cooldown-reducer",character_variant_id:"a1",name:"Cooldown Support",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const cooldownReductionInterpretations=new Map(interpretations);
+cooldownReductionInterpretations.set(longCooldownAbility.id,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"enemy",amount:5,evidence:"5 damage",review_status:"manually_reviewed"}
+]});
+cooldownReductionInterpretations.set(cooldownReducer.id,{review_status:"manually_reviewed",effects:[
+  {type:"cooldown_reduction",target:"ally",amount:1,evidence:"reduce an ally's cooldown by 1",review_status:"manually_reviewed"}
+]});
+const cooldownReductionData={characters,abilities:[...abilities,longCooldownAbility,cooldownReducer],
+  interpretations:cooldownReductionInterpretations};
+const cooldownReductionState=engine.createMatch({...teams,data:cooldownReductionData,maxHealth:100,maxRounds:10,seed:12});
+engine.commitTurn(cooldownReductionState,0,[{characterId:"a2",abilityId:longCooldownAbility.id,targetId:"b1"}]);
+engine.commitTurn(cooldownReductionState,1,[]);
+assert.equal(cooldownReductionState.teams[0].members[1].cooldownReady[longCooldownAbility.id],5,
+  "A habilidade com cooldown 3 deve ficar pronta no terceiro turno próprio após o uso.");
+engine.commitTurn(cooldownReductionState,0,[{characterId:"a1",abilityId:cooldownReducer.id,targetId:"a2"}]);
+assert.equal(cooldownReductionState.teams[0].members[1].cooldownReady[longCooldownAbility.id],4,
+  "Reduzir cooldown em 1 deve diminuir exatamente um turno, sem zerar a recarga.");
+assert.equal(engine.availableSkills(cooldownReductionState,0,cooldownReductionState.teams[0].members[1])
+  .some((item)=>item.ability.id===longCooldownAbility.id),false,
+  "A habilidade ainda deve permanecer indisponível enquanto o cooldown reduzido não terminar.");
+
 const damageTypes = [
   ["damage",95,0],
   ["piercing_damage",90,0],
