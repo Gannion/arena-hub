@@ -12,7 +12,9 @@ vm.runInNewContext(
   context
 );
 const engine = context.ArenaSimulatorEngine;
-if (!engine?.abilitySupport) throw new Error("Motor de simulação não expôs abilitySupport.");
+if (!engine?.abilitySupport || !engine?.abilityClassProfile) {
+  throw new Error("Motor de simulação não expôs abilitySupport/abilityClassProfile.");
+}
 
 const characterById = new Map(characters.map((item) => [item.id, item]));
 const interpretationById = new Map(interpretations.map((item) => [item.ability_id, item]));
@@ -21,6 +23,15 @@ const blocked = [];
 const reasonGroups = new Map();
 const effectGroups = new Map();
 const blockedByCharacter = new Map();
+const classTokenGroups = new Map();
+const classDimensionGroups = new Map();
+const exceptionalClassRows = [];
+const abilityRows = [];
+
+const addGroup = (groups, name, row) => {
+  if (!groups.has(name)) groups.set(name, []);
+  groups.get(name).push(row);
+};
 
 for (const ability of abilities) {
   const interpretation = interpretationById.get(ability.id);
@@ -34,6 +45,19 @@ for (const ability of abilities) {
     reason: result.reason
   };
 
+  const rawClasses = Array.isArray(ability.effect_type) ? ability.effect_type : [];
+  const profile = engine.abilityClassProfile(ability);
+  abilityRows.push({ ...row, raw_classes: rawClasses, profile });
+  rawClasses.forEach((token) => addGroup(classTokenGroups, String(token), row));
+  profile.families.forEach((token) => addGroup(classDimensionGroups, `family:${token}`, row));
+  profile.traits.forEach((token) => addGroup(classDimensionGroups, `trait:${token}`, row));
+  profile.classModifiers.forEach((token) => addGroup(classDimensionGroups, `modifier:${token}`, row));
+  profile.unmodeledRules.forEach((token) => addGroup(classDimensionGroups, `unmodeled_rule:${token}`, row));
+
+  if (profile.classModifiers.length || profile.unmodeledRules.length) {
+    exceptionalClassRows.push({ ...row, raw_classes: rawClasses, profile });
+  }
+
   if (result.supported) {
     supported.push(row);
     continue;
@@ -41,8 +65,7 @@ for (const ability of abilities) {
 
   blocked.push(row);
   const reasonKey = result.reason || "Motivo não informado";
-  if (!reasonGroups.has(reasonKey)) reasonGroups.set(reasonKey, []);
-  reasonGroups.get(reasonKey).push(row);
+  addGroup(reasonGroups, reasonKey, row);
 
   const effects = interpretation?.effects || [];
   const unsupportedTypes = effects
@@ -50,13 +73,8 @@ for (const ability of abilities) {
       !engine.abilitySupport({ ...ability, effect_type: ability.effect_type }, { effects: [effect] }).supported)
     .map((effect) => effect.type || "(sem tipo)");
   const uniqueTypes = [...new Set(unsupportedTypes.length ? unsupportedTypes : effects.map((effect) => effect.type || "(sem tipo)"))];
-  uniqueTypes.forEach((type) => {
-    if (!effectGroups.has(type)) effectGroups.set(type, []);
-    effectGroups.get(type).push(row);
-  });
-
-  if (!blockedByCharacter.has(row.character_name)) blockedByCharacter.set(row.character_name, []);
-  blockedByCharacter.get(row.character_name).push(row);
+  uniqueTypes.forEach((type) => addGroup(effectGroups, type, row));
+  addGroup(blockedByCharacter, row.character_name, row);
 }
 
 const sortGroups = (groups) => [...groups.entries()]
@@ -71,6 +89,14 @@ const report = {
     supported: supported.length,
     blocked: blocked.length,
     coverage_percent: abilities.length ? Number((supported.length / abilities.length * 100).toFixed(2)) : 0
+  },
+  class_audit: {
+    note: "Auditoria descritiva. Tokens de classe são preservados literalmente; presença de Action/Instant, Helpful/Harmful, Melee/Ranged ou asterisco não autoriza inferir mecânica ausente.",
+    abilities_with_class_metadata: abilityRows.filter((row) => row.raw_classes.length > 0).length,
+    abilities_without_class_metadata: abilityRows.filter((row) => row.raw_classes.length === 0).map((row) => row.ability_id),
+    raw_class_tokens: sortGroups(classTokenGroups),
+    normalized_dimensions: sortGroups(classDimensionGroups),
+    exceptional_abilities: exceptionalClassRows
   },
   blocked_by_reason: sortGroups(reasonGroups),
   blocked_by_effect_type: sortGroups(effectGroups),
