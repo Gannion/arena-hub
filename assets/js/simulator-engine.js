@@ -50,22 +50,36 @@
   };
   function abilityClassProfile(ability) {
     const rawClasses = Array.isArray(ability?.effect_type) ? ability.effect_type.map((item) => String(item || "").trim()).filter(Boolean) : [];
-    const classes = [...new Set(rawClasses.map(normalizeAbilityClass).filter(Boolean))];
+    const normalized = [...new Set(rawClasses.map(normalizeAbilityClass).filter(Boolean))];
+    const recognized = new Set([
+      "physical", "chakra", "mental", "affliction",
+      "instant", "action", "delayed", "passive",
+      "melee", "ranged", "control", "helpful", "harmful", "unique"
+    ]);
+    // Only known vocabulary participates in class-scope matching. Markup
+    // placeholders and unknown metadata remain auditable but are not classes.
+    const classes = normalized.filter((item) => recognized.has(item));
     const families = ["physical", "chakra", "mental", "affliction"].filter((item) => classes.includes(item));
     const traits = classes.filter((item) => !families.includes(item));
-    // Asteriscos são exceções explícitas do catálogo oficial, não decoração.
-    // Até que cada exceção seja interpretada individualmente, o simulador não
-    // deve presumir que a classe base conserva seu comportamento normal.
-    const classModifiers = rawClasses.filter((item) => /^\*|\*$/.test(item));
-    const unmodeledRules = rawClasses.filter((item) =>
-      /CanOnlyBeStunnedByHelpfulStuns|enemyBypass|allyBypass/i.test(item));
+    // Asterisk modifiers remain literal and never equal the unstarred token.
+    const classModifiers = rawClasses.filter((item) => /^\\*|\\*$/.test(item));
+    const knownSpecialRules = /CanOnlyBeStunnedByHelpfulStuns|enemyBypass|allyBypass/i;
+    const unmodeledRules = rawClasses.filter((item) => knownSpecialRules.test(item));
+    const unknownTokens = rawClasses.filter((item) => {
+      const token = normalizeAbilityClass(item);
+      return !recognized.has(token) &&
+        !/^\\*?(?:physical|chakra|mental|affliction|instant|action|melee|ranged)\\*?$/.test(token) &&
+        !knownSpecialRules.test(item);
+    });
     return {
       classes,
       families,
       traits,
       classModifiers,
       unmodeledRules,
-      offensive: families.length > 0 && !classes.includes("passive") && !classes.includes("control")
+      unknownTokens,
+      offensive: families.length > 0 && !classes.includes("passive") &&
+        !classes.includes("control") && !classes.includes("helpful")
     };
   }
   function abilityMatchesClassScope(ability, scope) {
