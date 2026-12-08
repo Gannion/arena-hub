@@ -408,6 +408,12 @@
     if (targetFamilies.size > 1) {
       return { supported: false, reason: "Efeitos exigem alvos diferentes na mesma habilidade." };
     }
+    const timedCooldownReduction = effects.find((effect) =>
+      effect.type === "cooldown_reduction" && duration(effect.duration) !== null);
+    if (timedCooldownReduction) {
+      return { supported: false,
+        reason: "Redução contínua de cooldown por duração ainda não é reproduzida; o motor só modela reduções pontuais." };
+    }
     const unsupported = effects.filter((effect) =>
       effect.review_status !== "manually_reviewed" || !supportedEffect(effect)
     );
