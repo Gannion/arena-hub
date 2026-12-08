@@ -1902,6 +1902,12 @@ const nonMentalSuppressionInterpretations=new Map([
 const nonMentalSuppressionData={characters,abilities:[nonMentalSuppressionAbility,mentalTargetAbility],interpretations:nonMentalSuppressionInterpretations};
 assert.equal(engine.abilitySupport(nonMentalSuppressionAbility,nonMentalSuppressionInterpretations.get(nonMentalSuppressionAbility.id)).supported,true,
   "Supressão com restrição não-mental e duração explícita deve ser elegível.");
+const nonMentalSuppressionSupport=engine.abilitySupport(nonMentalSuppressionAbility,nonMentalSuppressionInterpretations.get(nonMentalSuppressionAbility.id));
+assert.equal(nonMentalSuppressionSupport.effects[0].ability_scope,"non_mental",
+  "O normalizador precisa preservar a restrição não-mental: " + JSON.stringify(nonMentalSuppressionSupport));
+assert.equal(engine.abilityMatchesClassScope(mentalTargetAbility,nonMentalSuppressionSupport.effects[0].ability_scope),false,
+  "Habilidade Mental não corresponde ao escopo non_mental.");
+
 const nonMentalSuppressionState=engine.createMatch({...teams,data:nonMentalSuppressionData,maxHealth:100,maxRounds:8,seed:919});
 nonMentalSuppressionState.teams[0].chakra.Tai=1;
 engine.commitTurn(nonMentalSuppressionState,0,[{characterId:"a1",abilityId:nonMentalSuppressionAbility.id,targetId:"b1"}]);
