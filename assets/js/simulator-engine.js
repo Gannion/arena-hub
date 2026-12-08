@@ -137,8 +137,8 @@
       /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger));
     if (type === "effect_immunity") return target === "self" &&
       effect.scope === "all_except_damage" && duration(effect.duration) !== null && !effect.trigger;
-    if (type === "effect_removal") return effect.scope === "all_offensive_effects" &&
-      ["self", "ally"].includes(target);
+    if (type === "effect_removal") return ["all_offensive_effects", "offensive_abilities", "defensive_abilities"].includes(effect.scope) &&
+      ["self", "ally", "enemy"].includes(target);
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
       const counterEnd = target === "self_ability" &&
@@ -317,10 +317,12 @@
           /todos os efeitos exceto dano/i.test(String(effect.evidence || ""))) {
         return { ...effect, scope: "all_except_damage" };
       }
-      if (effect.type === "effect_removal" && !effect.scope && !effect.trigger &&
-          /efeitos ofensivos/i.test(String(effect.evidence || "")) &&
-          !/habilidades/i.test(String(effect.evidence || ""))) {
-        return { ...effect, scope: "all_offensive_effects" };
+      if (effect.type === "effect_removal" && !effect.scope && !effect.trigger) {
+        const evidence = norm(effect.evidence);
+        if (/efeitos ofensivos/.test(evidence) && !/habilidades/.test(evidence))
+          return { ...effect, scope: "all_offensive_effects" };
+        if (/habilidades? ofensivas/.test(evidence)) return { ...effect, scope: "offensive_abilities" };
+        if (/habilidades? defensivas/.test(evidence)) return { ...effect, scope: "defensive_abilities" };
       }
       if (effect.type === "stun" && typeof effect.scope === "string") {
         const scopeText = norm(effect.scope);
@@ -409,7 +411,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -859,7 +861,6 @@
       return [{ target: actor.name, effect: type, value: "ignora efeitos exceto dano por " + durationRemaining(effect, state.round) + " turno(s)" }];
     }
     if (type === "effect_removal") {
-      if (effect.scope !== "all_offensive_effects") return [];
       const sideOf = (unit) => state.teams.findIndex((team) => team.members.some((member) => member.id === unit.id));
       const sourceSideOf = (entry) => {
         if (Number.isInteger(entry?.sourceSide)) return entry.sourceSide;
@@ -868,6 +869,20 @@
       };
       const removed = [];
       targets.forEach((targetUnit) => {
+        if (effect.scope === "offensive_abilities" || effect.scope === "defensive_abilities") {
+          const matching = targetUnit.skills.filter((item) => effect.scope === "offensive_abilities"
+            ? abilityClassProfile(item.ability).offensive
+            : abilityClassProfile(item.ability).traits.includes("helpful"));
+          const before = new Set(targetUnit.removedAbilityIds || []);
+          matching.forEach((item) => {
+            if (!before.has(item.ability.id)) targetUnit.removedAbilityIds.push(item.ability.id);
+          });
+          const count = targetUnit.removedAbilityIds.length - before.size;
+          removed.push({ target: targetUnit.name, effect: type,
+            value: count + " habilidade(s) " + (effect.scope === "offensive_abilities" ? "ofensiva(s)" : "defensiva(s)") + " removida(s)" });
+          return;
+        }
+        if (effect.scope !== "all_offensive_effects") return;
         const targetSide = sideOf(targetUnit);
         if (targetSide < 0) return;
         const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
@@ -1539,6 +1554,8 @@
     if (!unit) return { ok: false, reason: "Personagem indisponível." };
     const record = unit.skills.find((item) => item.ability.id === action.abilityId);
     if (!record || !record.support.supported) return { ok: false, reason: "Habilidade fora do escopo do simulador." };
+    if ((unit.removedAbilityIds || []).includes(action.abilityId))
+      return { ok: false, reason: "Esta habilidade foi removida e não pode mais ser usada." };
     const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
     const replacementTargets = new Set(unit.skills.flatMap((item) => (item.support.effects || [])
       .filter((effect) => effect.type === "ability_replacement" && !effect.inferred_duration)
