@@ -1859,3 +1859,54 @@ assert.equal(effectImmunityState.teams[0].members[0].hp,85,
   "Imunidade a efeitos não-danosos não pode bloquear dano direto.");
 assert.equal(effectImmunityState.teams[0].members[0].stunned.length,0,
   "Imunidade a efeitos não-danosos deve impedir stun recebido de inimigo.");
+
+
+// Supressão dos efeitos não-danosos da próxima habilidade ofensiva.
+const nextEffectSuppressionAbility={id:"a1-next-effect-suppression",character_variant_id:"a1",name:"Next Skill Suppression",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const suppressedTargetAbility={id:"b1-suppressed-skill",character_variant_id:"b1",name:"Suppressed Offensive Skill",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const nextSuppressionInterpretations=new Map([
+  [nextEffectSuppressionAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"effect_suppression",target:"enemy",duration:"1 turno",trigger:"próxima habilidade ofensiva do alvo",evidence:"anulando os efeitos não-danosos",review_status:"manually_reviewed"}
+  ]}],
+  [suppressedTargetAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"},
+    {type:"stun",target:"enemy",scope:["all"],duration:"1 turno",evidence:"stun all abilities for 1 turn",review_status:"manually_reviewed"}
+  ]}]
+]);
+const nextSuppressionData={characters,abilities:[nextEffectSuppressionAbility,suppressedTargetAbility],interpretations:nextSuppressionInterpretations};
+assert.equal(engine.abilitySupport(nextEffectSuppressionAbility,nextSuppressionInterpretations.get(nextEffectSuppressionAbility.id)).supported,true,
+  "Supressão explícita dos efeitos não-danosos da próxima habilidade ofensiva deve ser elegível.");
+const nextSuppressionState=engine.createMatch({...teams,data:nextSuppressionData,maxHealth:100,maxRounds:8,seed:918});
+nextSuppressionState.teams[0].chakra.Tai=1;
+engine.commitTurn(nextSuppressionState,0,[{characterId:"a1",abilityId:nextEffectSuppressionAbility.id,targetId:"b1"}]);
+assert.equal(nextSuppressionState.teams[1].members[0].effectSuppressions.length,1,
+  "A marca de supressão deve ficar armada no inimigo selecionado.");
+const suppressedResult=engine.commitTurn(nextSuppressionState,1,[{characterId:"b1",abilityId:suppressedTargetAbility.id,targetId:"a1"}]);
+assert.equal(nextSuppressionState.teams[0].members[0].hp,85,
+  "A habilidade marcada ainda deve causar seu dano direto.");
+assert.equal(nextSuppressionState.teams[0].members[0].stunned.length,0,
+  "O stun, como efeito não-danoso, deve ser suprimido.");
+assert.equal(nextSuppressionState.teams[1].members[0].effectSuppressions.length,0,
+  "A supressão deve ser consumida pela próxima habilidade ofensiva compatível.");
+assert.equal(suppressedResult[0].suppressedNonDamageCount,1,
+  "O resultado da ação deve informar quantos efeitos não-danosos foram suprimidos.");
+
+const nonMentalSuppressionAbility={...nextEffectSuppressionAbility,id:"a1-nonmental-suppression",name:"Non-Mental Suppression"};
+const mentalTargetAbility={...suppressedTargetAbility,id:"b1-mental-skill",name:"Mental Skill",effect_type:["Mental","Instant"]};
+const nonMentalSuppressionInterpretations=new Map([
+  [nonMentalSuppressionAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"effect_suppression",target:"enemy",duration:"1 turno",trigger:"próxima habilidade ofensiva não-mental do alvo durante 1 turno",evidence:"efeitos não-danosos anulados",review_status:"manually_reviewed"}
+  ]}],
+  [mentalTargetAbility.id,nextSuppressionInterpretations.get(suppressedTargetAbility.id)]
+]);
+const nonMentalSuppressionData={characters,abilities:[nonMentalSuppressionAbility,mentalTargetAbility],interpretations:nonMentalSuppressionInterpretations};
+assert.equal(engine.abilitySupport(nonMentalSuppressionAbility,nonMentalSuppressionInterpretations.get(nonMentalSuppressionAbility.id)).supported,true,
+  "Supressão com restrição não-mental e duração explícita deve ser elegível.");
+const nonMentalSuppressionState=engine.createMatch({...teams,data:nonMentalSuppressionData,maxHealth:100,maxRounds:8,seed:919});
+nonMentalSuppressionState.teams[0].chakra.Tai=1;
+engine.commitTurn(nonMentalSuppressionState,0,[{characterId:"a1",abilityId:nonMentalSuppressionAbility.id,targetId:"b1"}]);
+engine.commitTurn(nonMentalSuppressionState,1,[{characterId:"b1",abilityId:mentalTargetAbility.id,targetId:"a1"}]);
+assert.equal(nonMentalSuppressionState.teams[0].members[0].stunned.length,1,
+  "A supressão não-mental não pode bloquear uma habilidade Mental.");
+assert.equal(nonMentalSuppressionState.teams[1].members[0].effectSuppressions.length,1,
+  "A marca não-mental permanece disponível para a próxima habilidade compatível.");
