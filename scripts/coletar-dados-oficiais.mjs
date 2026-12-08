@@ -148,12 +148,16 @@ async function main() {
   console.log("   " + characters.length + " personagens; " + missingSkills + " sem array de habilidades; " + duplicates.length + " nomes duplicados.");
 
   console.log("3/4 · Localizando dados de missões nos bundles públicos…");
-  const chunks = [...new Set(manifest.match(/static\/chunks\/[0-9]+-[a-z0-9]+\.js/g) || [])];
+  // O Next.js também publica bundles de página (pages/missions-*.js),
+  // que não seguem o padrão numérico dos chunks compartilhados.
+  const chunks = [...new Set(manifest.match(/static\/chunks\/[A-Za-z0-9_./-]+\.js/g) || [])];
   let missionSource = null;
   let missionChunk = null;
   for (const chunk of chunks) {
     const source = await getText(SITE + "/_next/" + chunk);
-    if (source.includes("missionGoals:") && source.includes('"All Characters":[')) {
+    const hasMissionGoals = /missionGoals\s*:/.test(source);
+    const hasMissionGroups = /All Characters\s*['"]?\s*:\s*\[/.test(source);
+    if (hasMissionGoals && hasMissionGroups) {
       missionSource = source;
       missionChunk = chunk;
       break;
@@ -179,7 +183,9 @@ async function main() {
     return;
   }
 
-  const groupsStart = missionSource.indexOf('{"All Characters":[');
+  const groupMarker = /All Characters\s*['"]?\s*:\s*\[/.exec(missionSource);
+  if (!groupMarker) throw new Error("Grupos de missões não localizados no bundle identificado.");
+  const groupsStart = missionSource.lastIndexOf("{", groupMarker.index);
   const groups = jsLiteralToJson(extractLiteral(missionSource, groupsStart));
   const firstGoal = missionSource.indexOf("missionGoals:", groupsStart);
   const missionsStart = missionSource.lastIndexOf("=[{", firstGoal) + 1;
