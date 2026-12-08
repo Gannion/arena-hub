@@ -1911,8 +1911,11 @@ assert.equal(engine.abilityMatchesClassScope(mentalTargetAbility,nonMentalSuppre
 const nonMentalSuppressionState=engine.createMatch({...teams,data:nonMentalSuppressionData,maxHealth:100,maxRounds:8,seed:919});
 nonMentalSuppressionState.teams[0].chakra.Tai=1;
 engine.commitTurn(nonMentalSuppressionState,0,[{characterId:"a1",abilityId:nonMentalSuppressionAbility.id,targetId:"b1"}]);
-engine.commitTurn(nonMentalSuppressionState,1,[{characterId:"b1",abilityId:mentalTargetAbility.id,targetId:"a1"}]);
+const mentalAbilitySupport=engine.abilitySupport(mentalTargetAbility,nonMentalSuppressionInterpretations.get(mentalTargetAbility.id));
+assert.equal(mentalAbilitySupport.supported,true,"A habilidade Mental de teste precisa ser simulável: "+JSON.stringify(mentalAbilitySupport));
+assert.equal(engine.abilityMatchesClassScope(mentalTargetAbility,"non_mental"),false,"Mental não corresponde a non_mental.");
+const mentalActionResults=engine.commitTurn(nonMentalSuppressionState,1,[{characterId:"b1",abilityId:mentalTargetAbility.id,targetId:"a1"}]);
 assert.equal(nonMentalSuppressionState.teams[0].members[0].stunned.length,1,
-  "A supressão não-mental não pode bloquear uma habilidade Mental.");
+  "A supressão não-mental não pode bloquear uma habilidade Mental. "+JSON.stringify({mentalActionResults,unit:nonMentalSuppressionState.teams[0].members[0],enemy:nonMentalSuppressionState.teams[1].members[0]}));
 assert.equal(nonMentalSuppressionState.teams[1].members[0].effectSuppressions.length,1,
   "A marca não-mental permanece disponível para a próxima habilidade compatível.");
