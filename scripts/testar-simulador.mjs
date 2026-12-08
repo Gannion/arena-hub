@@ -1919,3 +1919,41 @@ assert.equal(nonMentalSuppressionState.teams[0].members[0].stunned.length,1,
   "A supressão não-mental não pode bloquear uma habilidade Mental. "+JSON.stringify({mentalActionResults,unit:nonMentalSuppressionState.teams[0].members[0],enemy:nonMentalSuppressionState.teams[1].members[0]}));
 assert.equal(nonMentalSuppressionState.teams[1].members[0].effectSuppressions.length,1,
   "A marca não-mental permanece disponível para a próxima habilidade compatível.");
+
+
+// Invulnerabilidade por classe: protege contra habilidades ofensivas,
+// mas não bloqueia uma habilidade marcada como Control.
+const scopedInvulnerabilityAbility={id:"a1-scoped-invulnerability",character_variant_id:"a1",name:"Offensive Invulnerability",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const offensiveIncomingAbility={id:"b1-scoped-offense",character_variant_id:"b1",name:"Offensive Incoming",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const controlIncomingAbility={id:"b2-scoped-control",character_variant_id:"b2",name:"Control Incoming",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Control","Instant"]};
+const scopedInvulnerabilityInterpretations=new Map([
+  [scopedInvulnerabilityAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"invulnerability",target:"self",scope:"habilidades ofensivas",duration:"2 turnos",evidence:"invulnerável a todas as habilidades ofensivas",review_status:"manually_reviewed"}
+  ]}],
+  [offensiveIncomingAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"},
+    {type:"stun",target:"enemy",scope:["all"],duration:"1 turno",evidence:"stun all abilities",review_status:"manually_reviewed"}
+  ]}],
+  [controlIncomingAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+]);
+const scopedInvulnerabilityData={characters,abilities:[scopedInvulnerabilityAbility,offensiveIncomingAbility,controlIncomingAbility],interpretations:scopedInvulnerabilityInterpretations};
+assert.equal(engine.abilitySupport(scopedInvulnerabilityAbility,scopedInvulnerabilityInterpretations.get(scopedInvulnerabilityAbility.id)).supported,true,
+  "Invulnerabilidade explicitamente restrita a habilidades ofensivas deve ser elegível.");
+const scopedInvulnerabilityState=engine.createMatch({...teams,data:scopedInvulnerabilityData,maxHealth:100,maxRounds:8,seed:920});
+scopedInvulnerabilityState.teams[0].chakra.Tai=1;
+engine.commitTurn(scopedInvulnerabilityState,0,[{characterId:"a1",abilityId:scopedInvulnerabilityAbility.id,targetId:"a1"}]);
+assert.equal(scopedInvulnerabilityState.teams[0].members[0].invulnerabilityScopes.length,1,
+  "O escopo ofensivo deve ficar registrado no alvo.");
+engine.commitTurn(scopedInvulnerabilityState,1,[
+  {characterId:"b1",abilityId:offensiveIncomingAbility.id,targetId:"a1"},
+  {characterId:"b2",abilityId:controlIncomingAbility.id,targetId:"a1"}
+]);
+assert.equal(scopedInvulnerabilityState.teams[0].members[0].hp,90,
+  "Habilidade ofensiva deve ser bloqueada, mas a habilidade Control fora do escopo pode causar dano.");
+assert.equal(scopedInvulnerabilityState.teams[0].members[0].stunned.length,0,
+  "Habilidade ofensiva não pode aplicar efeitos quando o alvo é invulnerável a esse escopo.");
