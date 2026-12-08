@@ -1494,18 +1494,22 @@
     return true;
   }
 
-  function interceptReactiveEffects(state, side, actor, ability, targetId, interpretation) {
-    const protectedTarget = state.teams[1 - side].members.find((unit) => unit.id === targetId && unit.alive);
+  function interceptReactiveEffects(state, side, actor, ability, targetIds, interpretation) {
+    const protectedTargets = (targetIds || []).map((id) =>
+      state.teams[1 - side].members.find((unit) => unit.id === id && unit.alive)).filter(Boolean);
     const effects = [
-      ...actor.reactiveEffects.filter((item) => item.mode === "marked_actor"),
-      ...(protectedTarget ? protectedTarget.reactiveEffects.filter((item) => item.mode === "protected_target") : [])
-    ].filter((item) => !item.consumed && item.until >= state.round);
+      ...actor.reactiveEffects.filter((item) => item.mode === "marked_actor").map((effect) => ({ effect, protectedTarget: null })),
+      ...protectedTargets.flatMap((targetUnit) => targetUnit.reactiveEffects
+        .filter((item) => item.mode === "protected_target")
+        .map((effect) => ({ effect, protectedTarget: targetUnit })))
+    ].filter(({ effect }) => !effect.consumed && effect.until >= state.round);
     const immunityEvidence = (interpretation?.effects || [])
       .filter((item) => ["counter_reflect_immunity", "counter_immunity"].includes(item.type))
       .map((item) => norm(item.evidence || ""));
     const cannotBeCountered = immunityEvidence.some((value) => /counter/.test(value));
     const cannotBeReflected = immunityEvidence.some((value) => /reflet|reflect/.test(value));
-    for (const effect of effects) {
+    for (const entry of effects) {
+      const { effect, protectedTarget } = entry;
       if (!reactiveScopeMatches(effect, ability)) continue;
       if (/counter/.test(norm(effect.type)) && cannotBeCountered) continue;
       if (effect.type === "skill_reflection" && cannotBeReflected) continue;
@@ -1575,7 +1579,9 @@
       return { countered: true };
     }
     actor.reactiveEffects = actor.reactiveEffects.filter((item) => !item.consumed && item.until >= state.round);
-    if (protectedTarget) protectedTarget.reactiveEffects = protectedTarget.reactiveEffects.filter((item) => !item.consumed && item.until >= state.round);
+    protectedTargets.forEach((targetUnit) => {
+      targetUnit.reactiveEffects = targetUnit.reactiveEffects.filter((item) => !item.consumed && item.until >= state.round);
+    });
     return { countered: false };
   }
 
@@ -1613,7 +1619,14 @@
     const effectsToApply = pendingSuppression
       ? record.support.effects.filter((effect) => DAMAGE_EFFECT_TYPES.has(norm(effect.type)))
       : record.support.effects;
-    const reactive = interceptReactiveEffects(state, side, unit, record.ability, action.targetId, record.interpretation);
+    const enemyTargets = alive(state.teams[1 - side]);
+    const areaTarget = record.support.effects.find((effect) =>
+      ["all_enemies", "enemies", "all_other_enemies"].includes(targetKind(effect)));
+    const reactiveTargetIds = areaTarget
+      ? enemyTargets.filter((targetUnit) => targetKind(areaTarget) !== "all_other_enemies" || targetUnit.id !== action.targetId)
+        .map((targetUnit) => targetUnit.id)
+      : action.targetId ? [action.targetId] : [];
+    const reactive = interceptReactiveEffects(state, side, unit, record.ability, reactiveTargetIds, record.interpretation);
     unit.usedThisTurn = true;
     const cooldown = Number(record.ability.cooldown);
     unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
