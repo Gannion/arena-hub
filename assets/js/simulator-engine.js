@@ -128,6 +128,8 @@
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
     if (type === "counter_reflect_immunity") return target === "self_ability" &&
       /counter|reflet|reflect/i.test(String(effect.evidence || ""));
+    if (type === "effect_removal") return effect.scope === "all_offensive_effects" &&
+      ["self", "ally"].includes(target);
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
       const counterEnd = target === "self_ability" &&
@@ -288,6 +290,11 @@
         if (baseDamage?.damage_type) return { ...effect, damage_type: baseDamage.damage_type };
         if (baseDamage?.type === "piercing_damage") return { ...effect, damage_type: "piercing" };
         if (baseDamage?.type === "affliction_damage" || /affliction/.test(norm(baseDamage?.evidence))) return { ...effect, damage_type: "affliction" };
+      }
+      if (effect.type === "effect_removal" && !effect.scope && !effect.trigger &&
+          /efeitos ofensivos/i.test(String(effect.evidence || "")) &&
+          !/habilidades/i.test(String(effect.evidence || ""))) {
+        return { ...effect, scope: "all_offensive_effects" };
       }
       if (effect.type === "stun" && typeof effect.scope === "string") {
         const scopeText = norm(effect.scope);
@@ -782,6 +789,40 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "effect_removal") {
+      if (effect.scope !== "all_offensive_effects") return [];
+      const sideOf = (unit) => state.teams.findIndex((team) => team.members.some((member) => member.id === unit.id));
+      const sourceSideOf = (entry) => {
+        if (Number.isInteger(entry?.sourceSide)) return entry.sourceSide;
+        if (!entry?.sourceId) return -1;
+        return state.teams.findIndex((team) => team.members.some((member) => member.id === entry.sourceId));
+      };
+      const removed = [];
+      targets.forEach((targetUnit) => {
+        const targetSide = sideOf(targetUnit);
+        if (targetSide < 0) return;
+        const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
+          "costModifiers", "suppressedMechanics", "delayedDamage", "damageOverTime", "reactiveEffects"];
+        let count = 0;
+        collections.forEach((key) => {
+          const entries = Array.isArray(targetUnit[key]) ? targetUnit[key] : [];
+          const kept = entries.filter((entry) => sourceSideOf(entry) !== 1 - targetSide);
+          count += entries.length - kept.length;
+          targetUnit[key] = kept;
+        });
+        pruneSourceBoundScalars(targetUnit, state.round);
+        const sourceBound = targetUnit.sourceBoundStates || [];
+        const removedBound = sourceBound.filter((entry) =>
+          entry.kind === "damage_dealt_reduction" && sourceSideOf(entry) === 1 - targetSide);
+        if (removedBound.length) {
+          targetUnit.sourceBoundStates = sourceBound.filter((entry) => !removedBound.includes(entry));
+          refreshSourceBoundScalars(targetUnit, ["damage_dealt_reduction"]);
+          count += removedBound.length;
+        }
+        removed.push({ target: targetUnit.name, effect: type, value: count + " efeito(s) ofensivo(s) removido(s)" });
+      });
+      return removed;
+    }
     if (type === "damage_over_time") {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(target) ? alive(enemy) : []);
       const turns = duration(effect.duration);
@@ -813,7 +854,7 @@
     if (type === "mechanic_suppression") {
       const selected = targets.length ? targets : [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
-      selected.forEach((targetUnit) => targetUnit.suppressedMechanics.push({ sourceId: actor.id, sourceAbilityId: ability.id,
+      selected.forEach((targetUnit) => targetUnit.suppressedMechanics.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
         mechanic: effect.suppression, until
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: effect.suppression + " por " + durationRemaining(effect, state.round) + " turno(s)" }));
@@ -1216,7 +1257,7 @@
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
       const scope = normalizeStunScopes(effect.scope);
-      selected.forEach((target) => { target.stunned.push({ sourceId: actor.id, classes: scope, sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
+      selected.forEach((target) => { target.stunned.push({ sourceId: actor.id, sourceSide: side, classes: scope, sourceAbilityId: ability.id, until: state.round + durationRemaining(effect, state.round) - 1 }); });
       return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
     }
     if (type === "damage_reduction") {
