@@ -128,6 +128,8 @@
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
     if (type === "counter_reflect_immunity") return target === "self_ability" &&
       /counter|reflet|reflect/i.test(String(effect.evidence || ""));
+    if (type === "effect_immunity") return target === "self" &&
+      effect.scope === "all_except_damage" && duration(effect.duration) !== null && !effect.trigger;
     if (type === "effect_removal") return effect.scope === "all_offensive_effects" &&
       ["self", "ally"].includes(target);
     if (type === "effect_termination") {
@@ -291,6 +293,10 @@
         if (baseDamage?.type === "piercing_damage") return { ...effect, damage_type: "piercing" };
         if (baseDamage?.type === "affliction_damage" || /affliction/.test(norm(baseDamage?.evidence))) return { ...effect, damage_type: "affliction" };
       }
+      if (effect.type === "effect_immunity" && !effect.scope && !effect.trigger &&
+          /todos os efeitos exceto dano/i.test(String(effect.evidence || ""))) {
+        return { ...effect, scope: "all_except_damage" };
+      }
       if (effect.type === "effect_removal" && !effect.scope && !effect.trigger &&
           /efeitos ofensivos/i.test(String(effect.evidence || "")) &&
           !/habilidades/i.test(String(effect.evidence || ""))) {
@@ -383,7 +389,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -468,6 +474,7 @@
       if (unit.damageReductionUntil < state.round) unit.damageReduction = 0;
       if (unit.shieldUntil < state.round) unit.shield = 0;
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
+      unit.effectImmunities = (unit.effectImmunities || []).filter((effect) => effect.until >= state.round);
       unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
@@ -739,9 +746,17 @@
   function applyEffect(state, side, actor, ability, effect, targetId) {
     const own = state.teams[side], enemy = state.teams[1 - side];
     const target = targetKind(effect);
-    const targets = /^self$/.test(target) ? [actor] : parseTarget(targetId, state, side, effect);
+    let targets = /^self$/.test(target) ? [actor] : parseTarget(targetId, state, side, effect);
     const type = norm(effect.type);
     const amount = number(effect.amount);
+    const damageEffectTypes = new Set(["damage", "piercing_damage", "affliction_damage", "self_damage",
+      "damage_over_time", "delayed_damage", "conditional_damage", "conditional_damage_bonus",
+      "reactive_damage", "execute", "instant_kill"]);
+    if (!damageEffectTypes.has(type)) {
+      targets = targets.filter((targetUnit) => !(targetUnit.effectImmunities || []).some((immunity) =>
+        immunity.until >= state.round && immunity.sourceSide === 1 - side &&
+        immunity.scope === "all_except_damage"));
+    }
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
       const damageKind = effect.damage_type === "piercing" ? "piercing_damage" :
@@ -789,6 +804,15 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "effect_immunity") {
+      if (effect.scope !== "all_except_damage") return [];
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      actor.effectImmunities = (actor.effectImmunities || []).filter((item) =>
+        !(item.sourceAbilityId === ability.id && item.sourceId === actor.id));
+      actor.effectImmunities.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
+        scope: effect.scope, until });
+      return [{ target: actor.name, effect: type, value: "ignora efeitos exceto dano por " + durationRemaining(effect, state.round) + " turno(s)" }];
+    }
     if (type === "effect_removal") {
       if (effect.scope !== "all_offensive_effects") return [];
       const sideOf = (unit) => state.teams.findIndex((team) => team.members.some((member) => member.id === unit.id));
