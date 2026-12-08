@@ -1415,8 +1415,8 @@
       const selected = targets.length ? targets : alive(own).filter((unit) => unit.id !== actor.id);
       selected.forEach((target) => Object.keys(target.cooldownReady).forEach((id) => {
         const readyAt = target.cooldownReady[id];
-        if (Number.isFinite(readyAt) && readyAt > target.ownTurn) {
-          target.cooldownReady[id] = Math.max(target.ownTurn + 1, readyAt - amount);
+        if (Number.isFinite(readyAt) && readyAt > own.ownTurn) {
+          target.cooldownReady[id] = Math.max(own.ownTurn + 1, readyAt - amount);
         }
       }));
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
