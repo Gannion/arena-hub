@@ -1452,6 +1452,7 @@
       const active = activeReplacements.find((replacement) => replacement.fromAbilityId === item.ability.id);
       const activeTarget = activeReplacements.some((replacement) => replacement.toAbilityId === item.ability.id);
       if (active || (replacementTargets.has(item.ability.id) && !activeTarget)) return false;
+      if ((unit.removedAbilityIds || []).includes(item.ability.id)) return false;
       if (replacementTargets.has(item.ability.id) && !activeTarget) return false;
       return item.support.supported && requirementsMet(unit, item, state.round) &&
         !unit.usedThisTurn &&
@@ -1663,6 +1664,7 @@
     const planned = { ...team, chakra: plannedChakra };
     for (const unit of alive(team)) {
       const choices = unit.skills.filter((item) => item.support.supported &&
+        !(unit.removedAbilityIds || []).includes(item.ability.id) &&
         (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
         !isStunned(unit, item.ability, state.round) &&
         canPay(planned, item.ability)).sort((a, b) => actionValue(b) - actionValue(a));
