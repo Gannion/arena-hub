@@ -312,6 +312,15 @@ function cosmeticRewardLabel(rewardId) {
 }
 
 function renderMissions() {
+  // Os totais das abas vêm do catálogo carregado, nunca de números fixos no HTML.
+  const characterMissionTotal = missions.filter((mission) => Boolean(mission.reward_character_variant_id)).length;
+  const cosmeticMissionTotal = missions.filter((mission) =>
+    !mission.reward_character_variant_id && Boolean(mission.reward_border_id)).length;
+  const characterTabCount = document.querySelector('[data-mission-section="character"] span');
+  const cosmeticTabCount = document.querySelector('[data-mission-section="cosmetic"] span');
+  if (characterTabCount) characterTabCount.textContent = String(characterMissionTotal);
+  if (cosmeticTabCount) cosmeticTabCount.textContent = String(cosmeticMissionTotal);
+
   const term = $("#mission-search").value.trim().toLocaleLowerCase("pt-BR");
   const filtered = missions.filter((mission) => {
     const isCharacterMission = Boolean(mission.reward_character_variant_id);
