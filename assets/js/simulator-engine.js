@@ -46,14 +46,22 @@
     });
   };
   function abilityClassProfile(ability) {
-    const classes = [...new Set((Array.isArray(ability?.effect_type) ? ability.effect_type : [])
-      .map(normalizeAbilityClass).filter(Boolean))];
+    const rawClasses = Array.isArray(ability?.effect_type) ? ability.effect_type.map((item) => String(item || "").trim()).filter(Boolean) : [];
+    const classes = [...new Set(rawClasses.map(normalizeAbilityClass).filter(Boolean))];
     const families = ["physical", "chakra", "mental", "affliction"].filter((item) => classes.includes(item));
     const traits = classes.filter((item) => !families.includes(item));
+    // Asteriscos são exceções explícitas do catálogo oficial, não decoração.
+    // Até que cada exceção seja interpretada individualmente, o simulador não
+    // deve presumir que a classe base conserva seu comportamento normal.
+    const classModifiers = rawClasses.filter((item) => /^\\*|\\*$/.test(item));
+    const unmodeledRules = rawClasses.filter((item) =>
+      /CanOnlyBeStunnedByHelpfulStuns|enemyBypass|allyBypass/i.test(item));
     return {
       classes,
       families,
       traits,
+      classModifiers,
+      unmodeledRules,
       offensive: families.length > 0 && !classes.includes("passive") && !classes.includes("control")
     };
   }
@@ -212,6 +220,13 @@
 
   function abilitySupport(ability, interpretation) {
     if (!ability || ability.status !== "confirmed") return { supported: false, reason: "Habilidade sem status confirmado." };
+    const classProfile = abilityClassProfile(ability);
+    if (classProfile.classModifiers.length) {
+      return { supported: false, reason: "Classe contém marcador de exceção (*) ainda não modelado: " + classProfile.classModifiers.join(", ") + "." };
+    }
+    if (classProfile.unmodeledRules.length) {
+      return { supported: false, reason: "Contém regra especial de classe ainda não modelada: " + classProfile.unmodeledRules.join(", ") + "." };
+    }
     if ((ability.effect_type || []).some((item) => /passive|delayed/i.test(item))) {
       return { supported: false, reason: "Persistência ou passiva ainda não reproduzida pelo motor." };
     }
