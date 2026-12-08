@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-08T21:14:16.433Z",
+  "collected_at": "2026-12-08T21:15:50.658Z",
   "source": "https://www.naruto-arena.site/api/selection-catalog?v=f60773dfaab55100e503f458de6d2d987b6cc984",
   "build_id": "0KW_6-UNRBER79OZwP4wz",
   "catalog_version": "f60773dfaab55100e503f458de6d2d987b6cc984",
@@ -7,6 +7,8 @@
   "characters_without_skills_array": 0,
   "duplicate_names": [],
   "note": "Snapshot bruto de staging; não é validação editorial nem substitui os dados canônicos.",
-  "missions_status": "not_found",
-  "missions_note": "Módulo não localizado no formato esperado; nenhuma missão foi presumida."
+  "missions_status": "collected",
+  "missions_count": 253,
+  "mission_groups_count": 35,
+  "missions_chunk": "static/chunks/pages/ninja-missions-2eb570f1f13d85af.js"
 }

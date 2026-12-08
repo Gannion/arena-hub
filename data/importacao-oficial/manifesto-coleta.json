@@ -1,12 +1,11 @@
 {
-  "collected_at": "2026-12-08T21:14:16.433Z",
+  "collected_at": "2026-12-08T21:15:50.658Z",
   "game_site": "https://www.naruto-arena.site",
   "build_id": "0KW_6-UNRBER79OZwP4wz",
   "manifest_url": "https://www.naruto-arena.site/_next/static/0KW_6-UNRBER79OZwP4wz/_buildManifest.js",
   "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=f60773dfaab55100e503f458de6d2d987b6cc984",
   "catalog_version": "f60773dfaab55100e503f458de6d2d987b6cc984",
   "character_chunk": "static/chunks/pages/ingame-d4ec7f20d7ec59df.js",
-  "mission_chunk": null,
-  "missions_status": "not_found",
-  "policy": "Coleta parcial: catálogo público de personagens salvo; missões permanecem pendentes e não são presumidas. Nenhum JSON canônico é sobrescrito."
+  "mission_chunk": "static/chunks/pages/ninja-missions-2eb570f1f13d85af.js",
+  "policy": "Dados públicos sem login; arquivos de staging; nenhum JSON canônico sobrescrito."
 }
