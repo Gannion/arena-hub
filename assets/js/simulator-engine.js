@@ -264,6 +264,13 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "effect_removal") {
+        const scopeText = norm(effect.scope || effect.evidence);
+        if (/habilidades? ofensivas/.test(scopeText)) return { ...effect, scope: "offensive_abilities" };
+        if (/habilidades? defensivas/.test(scopeText)) return { ...effect, scope: "defensive_abilities" };
+        if (/efeitos ofensivos/.test(scopeText) && !/habilidades/.test(scopeText))
+          return { ...effect, scope: "all_offensive_effects" };
+      }
       if (effect.type === "invulnerability" && !duration(effect.duration) &&
           ["self", "ally"].includes(targetKind(effect)) && !effect.scope) {
         const durationText = [effect.evidence, interpretation?.review_notes].filter(Boolean).join(" ");
