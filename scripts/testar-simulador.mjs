@@ -1957,3 +1957,43 @@ assert.equal(scopedInvulnerabilityState.teams[0].members[0].hp,90,
   "Habilidade ofensiva deve ser bloqueada, mas a habilidade Control fora do escopo pode causar dano.");
 assert.equal(scopedInvulnerabilityState.teams[0].members[0].stunned.length,0,
   "Habilidade ofensiva não pode aplicar efeitos quando o alvo é invulnerável a esse escopo.");
+
+
+// Remoção de habilidades é diferente de limpeza de estados: skills ofensivas próprias
+// e skills defensivas da classe Helpful saem do repertório e não podem ser reutilizadas.
+const removeOwnOffense={id:"a1-remove-own-offense",character_variant_id:"a1",name:"Sage Revitalization",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const ownOffensiveSkill={id:"a1-own-offensive",character_variant_id:"a1",name:"Own Offensive Skill",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const removeEnemyDefense={id:"a2-remove-enemy-defense",character_variant_id:"a2",name:"Adamantine Sealing Chains",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Affliction","Instant"]};
+const enemyHelpfulSkill={id:"b1-enemy-helpful",character_variant_id:"b1",name:"Enemy Helpful Skill",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Helpful","Instant"]};
+const enemyOffensiveSkill={id:"b1-enemy-offensive",character_variant_id:"b1",name:"Enemy Offensive Skill",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const abilityRemovalInterpretations=new Map([
+  [removeOwnOffense.id,{review_status:"manually_reviewed",effects:[{type:"effect_removal",target:"self",scope:"habilidades ofensivas próprias",evidence:"remove todas as habilidades ofensivas",review_status:"manually_reviewed"}]}],
+  [ownOffensiveSkill.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}]}],
+  [removeEnemyDefense.id,{review_status:"manually_reviewed",effects:[{type:"effect_removal",target:"enemy",evidence:"remove habilidades defensivas",review_status:"manually_reviewed"}]}],
+  [enemyHelpfulSkill.id,{review_status:"manually_reviewed",effects:[{type:"healing",target:"self",amount:10,evidence:"heal self 10",review_status:"manually_reviewed"}]}],
+  [enemyOffensiveSkill.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}]}]
+]);
+const abilityRemovalData={characters,abilities:[removeOwnOffense,ownOffensiveSkill,removeEnemyDefense,enemyHelpfulSkill,enemyOffensiveSkill],interpretations:abilityRemovalInterpretations};
+const ownRemovalSupport=engine.abilitySupport(removeOwnOffense,abilityRemovalInterpretations.get(removeOwnOffense.id));
+const enemyRemovalSupport=engine.abilitySupport(removeEnemyDefense,abilityRemovalInterpretations.get(removeEnemyDefense.id));
+assert.equal(ownRemovalSupport.supported,true,"Remoção das habilidades ofensivas próprias deve ser elegível: "+JSON.stringify(ownRemovalSupport));
+assert.equal(ownRemovalSupport.effects[0].scope,"offensive_abilities");
+assert.equal(enemyRemovalSupport.supported,true,"Remoção das habilidades defensivas deve ser elegível: "+JSON.stringify(enemyRemovalSupport));
+assert.equal(enemyRemovalSupport.effects[0].scope,"defensive_abilities");
+const ownRemovalState=engine.createMatch({...teams,data:abilityRemovalData,maxHealth:100,maxRounds:8,seed:921});
+ownRemovalState.teams[0].chakra.Tai=2;
+engine.commitTurn(ownRemovalState,0,[{characterId:"a1",abilityId:removeOwnOffense.id,targetId:"a1"}]);
+assert.ok(ownRemovalState.teams[0].members[0].removedAbilityIds.includes(ownOffensiveSkill.id));
+const ownFollowup=engine.commitTurn(ownRemovalState,1,[]);
+const ownRemovalAttempt=engine.commitTurn(ownRemovalState,0,[{characterId:"a1",abilityId:ownOffensiveSkill.id,targetId:"b1"}]);
+assert.equal(ownRemovalAttempt[0].ok,false,"Habilidade ofensiva removida não pode voltar a ser usada.");
+assert.match(ownRemovalAttempt[0].reason,/removida/);
+const enemyRemovalState=engine.createMatch({...teams,data:abilityRemovalData,maxHealth:100,maxRounds:8,seed:922});
+enemyRemovalState.teams[0].chakra.Tai=2;
+engine.commitTurn(enemyRemovalState,0,[{characterId:"a2",abilityId:removeEnemyDefense.id,targetId:"b1"}]);
+assert.ok(enemyRemovalState.teams[1].members[0].removedAbilityIds.includes(enemyHelpfulSkill.id));
+assert.ok(!enemyRemovalState.teams[1].members[0].removedAbilityIds.includes(enemyOffensiveSkill.id),
+  "Remoção defensiva não pode retirar habilidade ofensiva.");
+const enemyAttempt=engine.commitTurn(enemyRemovalState,1,[{characterId:"b1",abilityId:enemyHelpfulSkill.id}]);
+assert.equal(enemyAttempt[0].ok,false,"Habilidade defensiva removida não pode ser usada.");
+assert.match(enemyAttempt[0].reason,/removida/);
