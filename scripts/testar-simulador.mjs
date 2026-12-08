@@ -32,22 +32,30 @@ assert.equal(engine.abilityClassProfile(passive).offensive, false,
   "Habilidades Passive não devem ser classificadas como ofensivas apenas por possuírem classe.");
 assert.equal(engine.abilityMatchesClassScope({effect_type:["Physical","CustomTag"]}, "customtag"), true,
   "Classes desconhecidas devem ser preservadas, não descartadas.");
-const exceptionClassAbilities = [
-  {id:"star-instant",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant*"]},
-  {id:"star-action",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","*Action"]},
+const starredAbility = {id:"starred-affliction",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Affliction*","Instant"]};
+const starredResult = engine.abilitySupport(starredAbility,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"enemy",amount:10,damage_type:"affliction",evidence:"10 affliction damage",review_status:"manually_reviewed"}
+]});
+assert.equal(starredResult.supported,true,
+  "Marcador por asterisco não deve bloquear efeitos estruturados que o motor reproduz; sua semântica continua opaca.");
+assert.equal(engine.abilityMatchesClassScope(starredAbility,"affliction"),false,
+  "Affliction* não pode ser equiparada automaticamente a Affliction.");
+assert.equal(engine.abilityMatchesClassScope(starredAbility,"affliction*"),true,
+  "O token original com asterisco deve permanecer consultável exatamente.");
+assert.equal(engine.abilityClassProfile({effect_type:["Physical","Instant*"]}).classModifiers[0],"Instant*",
+  "O perfil deve preservar o marcador literal para auditoria.");
+const specialClassAbilities = [
   {id:"helpful-stun-exception",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant","CanOnlyBeStunnedByHelpfulStuns"]},
   {id:"enemy-bypass",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","enemyBypass"]},
   {id:"ally-bypass",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","allyBypass"]}
 ];
-for (const ability of exceptionClassAbilities) {
+for (const ability of specialClassAbilities) {
   const result = engine.abilitySupport(ability,{review_status:"manually_reviewed",effects:[
     {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
   ]});
   assert.equal(result.supported,false,
-    ability.id + " não pode ser simulado até que sua exceção/regra especial esteja modelada: " + result.reason);
+    ability.id + " não pode ser simulado até que sua regra especial esteja modelada: " + result.reason);
 }
-assert.equal(engine.abilityClassProfile({effect_type:["Physical","Instant*"]}).classModifiers[0],"Instant*",
-  "O perfil deve preservar o marcador de exceção para auditoria.");
 assert.equal(engine.abilityClassProfile({effect_type:["Mental","Instant","CanOnlyBeStunnedByHelpfulStuns"]}).unmodeledRules[0],
   "CanOnlyBeStunnedByHelpfulStuns","Regras especiais de stun devem ser identificadas sem inferir a mecânica.");
 
