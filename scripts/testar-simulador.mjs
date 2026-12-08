@@ -147,6 +147,11 @@ const longCooldownAbility={id:"a2-long-cooldown",character_variant_id:"a2",name:
   cooldown:"3",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
 const cooldownReducer={id:"a1-cooldown-reducer",character_variant_id:"a1",name:"Cooldown Support",status:"confirmed",
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_reviewed",effects:[
+  {type:"cooldown_reduction",target:"ally_abilities",amount:1,duration:"3 turns",
+    evidence:"reduce cooldowns by 1 for 3 turns",review_status:"manually_reviewed"}
+]}).supported,false,
+  "Redução de cooldown contínua por 3 turnos não pode ser simulada como se fosse uma aplicação pontual.");
 const cooldownReductionInterpretations=new Map(interpretations);
 cooldownReductionInterpretations.set(longCooldownAbility.id,{review_status:"manually_reviewed",effects:[
   {type:"damage",target:"enemy",amount:5,evidence:"5 damage",review_status:"manually_reviewed"}
