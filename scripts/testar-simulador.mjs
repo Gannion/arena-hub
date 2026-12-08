@@ -2000,3 +2000,13 @@ assert.ok(!enemyRemovalState.teams[1].members[0].removedAbilityIds.includes(enem
 const enemyAttempt=engine.commitTurn(enemyRemovalState,1,[{characterId:"b1",abilityId:enemyHelpfulSkill.id}]);
 assert.equal(enemyAttempt[0].ok,false,"Habilidade defensiva removida não pode ser usada.");
 assert.match(enemyAttempt[0].reason,/removida/);
+
+
+// Não simular como custo imediato o dano próprio que depende de cada habilidade futura.
+const triggeredSelfCost={id:"a1-triggered-self-cost",character_variant_id:"a1",name:"Triggered Self Cost",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const triggeredSelfCostInterpretation={review_status:"manually_reviewed",effects:[
+  {type:"self_damage",target:"self",amount:10,trigger:"cada nova habilidade usada",evidence:"lose 10 health each time a new skill is used",review_status:"manually_reviewed"}
+]};
+assert.equal(engine.abilitySupport(triggeredSelfCost,triggeredSelfCostInterpretation).supported,false,
+  "Dano próprio condicionado ao uso futuro de outra habilidade não pode ser aplicado imediatamente.");
