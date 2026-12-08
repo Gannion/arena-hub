@@ -137,7 +137,8 @@
       /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger));
     if (type === "effect_immunity") return target === "self" &&
       effect.scope === "all_except_damage" && duration(effect.duration) !== null && !effect.trigger;
-    if (type === "effect_removal") return ["all_offensive_effects", "offensive_abilities", "defensive_abilities"].includes(effect.scope) &&
+    if (type === "effect_removal") return !effect.trigger &&
+      ["all_offensive_effects", "offensive_abilities", "defensive_abilities"].includes(effect.scope) &&
       ["self", "ally", "enemy"].includes(target);
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
@@ -264,7 +265,7 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
-      if (effect.type === "effect_removal") {
+      if (effect.type === "effect_removal" && !effect.trigger) {
         const scopeText = norm(effect.scope || effect.evidence);
         if (/habilidades? ofensivas/.test(scopeText)) return { ...effect, scope: "offensive_abilities" };
         if (/habilidades? defensivas/.test(scopeText)) return { ...effect, scope: "defensive_abilities" };
