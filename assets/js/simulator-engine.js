@@ -90,8 +90,8 @@
     }
     if (type === "invulnerability") {
       const scope = Array.isArray(effect.scope) ? effect.scope.map(norm) : effect.scope ? [norm(effect.scope)] : [];
-      const universalScope = scope.length === 0 || scope.every((item) => ["all", "todas as habilidades", "todas habilidades", "all abilities"].includes(item));
-      return duration(effect.duration) !== null && /self|ally/.test(target) && universalScope;
+      const validScope = scope.length === 0 || scope.every((item) => ["all", "offensive"].includes(item));
+      return duration(effect.duration) !== null && /self|ally/.test(target) && validScope;
     }
     if (type === "damage_immunity") return duration(effect.duration) !== null &&
       ["self", "ally", "self_and_allies"].includes(target) &&
@@ -300,6 +300,11 @@
         if (baseDamage?.type === "piercing_damage") return { ...effect, damage_type: "piercing" };
         if (baseDamage?.type === "affliction_damage" || /affliction/.test(norm(baseDamage?.evidence))) return { ...effect, damage_type: "affliction" };
       }
+      if (effect.type === "invulnerability" && typeof effect.scope === "string") {
+        const scopeText = norm(effect.scope);
+        if (/habilidades ofensivas|offensive abilities/.test(scopeText)) return { ...effect, scope: ["offensive"] };
+        if (/todas as habilidades|todas habilidades|all abilities/.test(scopeText)) return { ...effect, scope: ["all"] };
+      }
       if (effect.type === "effect_suppression" && !effect.scope &&
           /efeitos n[aã]o-danosos anulados|anulando os efeitos n[aã]o-danosos|efeitos que n[aã]o causam dano/i.test(String(effect.evidence || "")) &&
           /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger || ""))) {
@@ -404,7 +409,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -491,6 +496,7 @@
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
       unit.effectImmunities = (unit.effectImmunities || []).filter((effect) => effect.until >= state.round);
       unit.effectSuppressions = (unit.effectSuppressions || []).filter((effect) => effect.until >= state.round);
+      unit.invulnerabilityScopes = (unit.invulnerabilityScopes || []).filter((effect) => effect.until >= state.round);
       unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
@@ -774,6 +780,9 @@
     const type = norm(effect.type);
     const amount = number(effect.amount);
     // effect_immunity is not invulnerability: only non-damage effects from the opposing side are filtered.
+    targets = targets.filter((targetUnit) => !(targetUnit.invulnerabilityScopes || []).some((immunity) =>
+      immunity.until >= state.round && immunity.sourceSide === 1 - side &&
+      abilityMatchesClassScope(ability, immunity.scope)));
     if (!DAMAGE_EFFECT_TYPES.has(type)) {
       targets = targets.filter((targetUnit) => !(targetUnit.effectImmunities || []).some((immunity) =>
         immunity.until >= state.round && immunity.sourceSide === 1 - side &&
@@ -1303,6 +1312,17 @@
     }
     if (type === "invulnerability") {
       const selected = targets.length ? targets : [actor];
+      const scopes = Array.isArray(effect.scope) ? effect.scope.map(norm) : effect.scope ? [norm(effect.scope)] : [];
+      if (scopes.includes("offensive")) {
+        selected.forEach((target) => {
+          target.invulnerabilityScopes = (target.invulnerabilityScopes || []).filter((item) =>
+            !(item.sourceId === actor.id && item.sourceAbilityId === ability.id));
+          target.invulnerabilityScopes.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
+            scope: "offensive", until: effectUntil(state, side, target, durationRemaining(effect, state.round)) });
+        });
+        return selected.map((target) => ({ target: target.name, effect: type,
+          value: "invulnerável a habilidades ofensivas por " + durationRemaining(effect, state.round) + " turno(s)" }));
+      }
       selected.forEach((target) => {
         const suppressed = (target.suppressedMechanics || []).some((item) =>
           item.mechanic === "invulnerability" && item.until >= state.round);
