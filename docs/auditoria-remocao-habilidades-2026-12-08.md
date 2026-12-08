@@ -38,6 +38,8 @@ A normalização reconhece evidências literais de “habilidades ofensivas” e
 
 ## Validação
 
-Commit validado: `693748f6363c35ba6f26fdf1383a857f42466562` (remoção de habilidades). A proteção adicional contra dano próprio acionado foi incluída depois e aguarda nova execução do CI.
+Commit de validação mais recente: `dc0db7f10ece8a966425b64d25d1cf205d7c65e3`.
+
+GitHub Actions: **12/12 verificações aprovadas**, incluindo o teste que garante que dano próprio condicionado a habilidade futura não seja cobrado imediatamente.
 
 GitHub Actions: **12/12 verificações aprovadas**, incluindo `testar-simulador` e `cobertura-simulador`.
