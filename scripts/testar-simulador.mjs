@@ -1814,3 +1814,48 @@ assert.ok(cleanseState.log.some((entry)=>entry.type==="action" &&
   entry.ability==="Offensive Effect Cleanse" &&
   entry.outcomes.some((outcome)=>/efeito\(s\) ofensivo\(s\) removido\(s\)/.test(outcome.value))),
   "O log deve registrar a quantidade de efeitos ofensivos removidos.");
+
+
+// Imunidade a efeitos não-danosos: não equivale a invulnerabilidade.
+// A proteção deve impedir stun inimigo, mas não pode anular dano direto.
+const effectImmunityAbility={id:"a1-effect-immunity",character_variant_id:"a1",name:"Inner Sakura",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const immunityStunAbility={id:"b1-immunity-stun",character_variant_id:"b1",name:"Incoming Stun",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const immunityDamageAbility={id:"b2-immunity-damage",character_variant_id:"b2",name:"Incoming Damage",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const immunityInterpretations=new Map([
+  [effectImmunityAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"effect_immunity",target:"self",duration:"2 turnos",evidence:"ignorar todos os efeitos exceto dano",review_status:"manually_reviewed"}
+  ]}],
+  [immunityStunAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"stun",target:"enemy",scope:["all"],duration:"1 turno",evidence:"stun all abilities",review_status:"manually_reviewed"}
+  ]}],
+  [immunityDamageAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}
+  ]}]
+]);
+const immunityData={characters,abilities:[effectImmunityAbility,immunityStunAbility,immunityDamageAbility],interpretations:immunityInterpretations};
+assert.equal(engine.abilitySupport(effectImmunityAbility,immunityInterpretations.get(effectImmunityAbility.id)).supported,true,
+  "Imunidade explícita a todos os efeitos exceto dano deve ser elegível.");
+assert.equal(engine.abilitySupport(effectImmunityAbility,{effects:[
+  {type:"effect_immunity",target:"self",duration:"1 turno",trigger:"reuso durante Eternal Mangekyou",evidence:"ignorar",review_status:"manually_reviewed"}
+]}).supported,false,
+  "Imunidade condicionada a reuso/estado não pode ser ativada como proteção imediata.");
+assert.equal(engine.abilitySupport(effectImmunityAbility,{effects:[
+  {type:"effect_immunity",target:"self_abilities",scope:"efeitos não-danosos",duration:"4 turnos",evidence:"não podem ser ignorados",review_status:"manually_reviewed"}
+]}).supported,false,
+  "Proteção para que os próprios efeitos não sejam ignorados é uma mecânica diferente de imunidade recebida.");
+const immunityState=engine.createMatch({...teams,data:immunityData,maxHealth:100,maxRounds:8,seed:917});
+immunityState.teams[0].chakra.Tai=1;
+engine.commitTurn(immunityState,0,[{characterId:"a1",abilityId:effectImmunityAbility.id,targetId:"a1"}]);
+assert.equal(immunityState.teams[0].members[0].effectImmunities.length,1,
+  "Inner Sakura deve registrar a janela de imunidade a efeitos não-danosos.");
+engine.commitTurn(immunityState,1,[
+  {characterId:"b1",abilityId:immunityStunAbility.id,targetId:"a1"},
+  {characterId:"b2",abilityId:immunityDamageAbility.id,targetId:"a1"}
+]);
+assert.equal(immunityState.teams[0].members[0].hp,85,
+  "Imunidade a efeitos não-danosos não pode bloquear dano direto.");
+assert.equal(immunityState.teams[0].members[0].stunned.length,0,
+  "Imunidade a efeitos não-danosos deve impedir stun recebido de inimigo.");
