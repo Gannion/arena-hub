@@ -163,7 +163,20 @@ async function main() {
     summary.missions_status = "not_found";
     summary.missions_note = "Módulo não localizado no formato esperado; nenhuma missão foi presumida.";
     save("resumo-coleta.json", summary);
-    throw new Error("Módulo de missões não encontrado. Catálogo de personagens salvo; missões pendentes.");
+    save("manifesto-coleta.json", {
+      collected_at: collectedAt,
+      game_site: SITE,
+      build_id: buildId,
+      manifest_url: manifestUrl,
+      catalog_url: catalogUrl,
+      catalog_version: summary.catalog_version,
+      character_chunk: ingameChunk,
+      mission_chunk: null,
+      missions_status: "not_found",
+      policy: "Coleta parcial: catálogo público de personagens salvo; missões permanecem pendentes e não são presumidas. Nenhum JSON canônico é sobrescrito."
+    });
+    console.warn("Coleta parcial: " + characters.length + " personagens salvos; módulo de missões não localizado. O snapshot de personagens pode ser revisado sem bloquear a atualização.");
+    return;
   }
 
   const groupsStart = missionSource.indexOf('{"All Characters":[');
