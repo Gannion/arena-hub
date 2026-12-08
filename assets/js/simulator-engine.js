@@ -749,6 +749,7 @@
     let targets = /^self$/.test(target) ? [actor] : parseTarget(targetId, state, side, effect);
     const type = norm(effect.type);
     const amount = number(effect.amount);
+    // effect_immunity is not invulnerability: only non-damage effects from the opposing side are filtered.
     const damageEffectTypes = new Set(["damage", "piercing_damage", "affliction_damage", "self_damage",
       "damage_over_time", "delayed_damage", "conditional_damage", "conditional_damage_bonus",
       "reactive_damage", "execute", "instant_kill"]);
