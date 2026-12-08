@@ -746,6 +746,19 @@ assert.equal(reflectionState.teams[1].members[0].hp,85,"A habilidade ofensiva re
 assert.ok(reflectionState.log.some((entry)=>entry.type==="reactive" && /refletida/.test(entry.text)),
   "O log deve registrar a reflexão.");
 
+const areaReflectionInterpretations=new Map(reflectionInterpretations);
+areaReflectionInterpretations.set(areaAttack.id,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"all_enemies",amount:15,evidence:"15 damage to all enemies",review_status:"manually_reviewed"}
+]});
+const areaReflectionData={characters,abilities:reflectionAbilities.concat(areaAttack),interpretations:areaReflectionInterpretations};
+const areaReflectionState=engine.createMatch({...teams,data:areaReflectionData,maxHealth:100,maxRounds:5,seed:793});
+engine.commitTurn(areaReflectionState,0,[{characterId:"a1",abilityId:"a1-reflect",targetId:"a2"}]);
+engine.commitTurn(areaReflectionState,1,[{characterId:"b1",abilityId:areaAttack.id}]);
+assert.deepEqual(Array.from(areaReflectionState.teams[0].members.map((unit)=>unit.hp)),[100,100,100],
+  "Reflexão instalada em aliado atingido por ataque de área deve impedir que a área o atinja.");
+assert.equal(areaReflectionState.teams[1].members[0].hp,85,
+  "A habilidade de área refletida deve atingir o atacante original.");
+
 const immuneAttack={id:"b1-immune",character_variant_id:"b1",name:"Uncounterable Strike",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
 const immuneInterpretation={effects:[
   {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"},
