@@ -4,6 +4,9 @@
   const CHAKRA = ["Tai", "Blood", "Nin", "Gen"];
   const RANDOM = "Random";
   const norm = (value) => String(value ?? "").toLowerCase();
+  const DAMAGE_EFFECT_TYPES = new Set(["damage", "piercing_damage", "affliction_damage", "self_damage",
+    "damage_over_time", "delayed_damage", "conditional_damage", "conditional_damage_bonus",
+    "reactive_damage", "execute", "instant_kill"]);
   const number = (value) => {
     if (typeof value === "number" && Number.isFinite(value)) return value;
     if (typeof value === "string" && /^\s*\d+(?:\.\d+)?\s*$/.test(value)) return Number(value);
@@ -128,6 +131,10 @@
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
     if (type === "counter_reflect_immunity") return target === "self_ability" &&
       /counter|reflet|reflect/i.test(String(effect.evidence || ""));
+    if (type === "effect_suppression") return target === "enemy" &&
+      effect.scope === "non_damage_effects" && duration(effect.duration) !== null &&
+      ["offensive", "non_mental"].includes(effect.ability_scope) &&
+      /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger));
     if (type === "effect_immunity") return target === "self" &&
       effect.scope === "all_except_damage" && duration(effect.duration) !== null && !effect.trigger;
     if (type === "effect_removal") return effect.scope === "all_offensive_effects" &&
@@ -293,6 +300,14 @@
         if (baseDamage?.type === "piercing_damage") return { ...effect, damage_type: "piercing" };
         if (baseDamage?.type === "affliction_damage" || /affliction/.test(norm(baseDamage?.evidence))) return { ...effect, damage_type: "affliction" };
       }
+      if (effect.type === "effect_suppression" && !effect.scope &&
+          /efeitos n[aã]o-danosos anulados|anulando os efeitos n[aã]o-danosos|efeitos que n[aã]o causam dano/i.test(String(effect.evidence || "")) &&
+          /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger || ""))) {
+        const noteDuration = norm(interpretation?.review_notes).match(/(?:por|durante) (\d+) turno/);
+        const inferredDuration = effect.duration || (noteDuration ? noteDuration[1] + " turno" : null);
+        const abilityScope = /n[aã]o[- ]mental/.test(norm(effect.trigger)) ? "non_mental" : "offensive";
+        if (inferredDuration) return { ...effect, scope: "non_damage_effects", duration: inferredDuration, ability_scope: abilityScope };
+      }
       if (effect.type === "effect_immunity" && !effect.scope && !effect.trigger &&
           /todos os efeitos exceto dano/i.test(String(effect.evidence || ""))) {
         return { ...effect, scope: "all_except_damage" };
@@ -389,7 +404,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -475,6 +490,7 @@
       if (unit.shieldUntil < state.round) unit.shield = 0;
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
       unit.effectImmunities = (unit.effectImmunities || []).filter((effect) => effect.until >= state.round);
+      unit.effectSuppressions = (unit.effectSuppressions || []).filter((effect) => effect.until >= state.round);
       unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
@@ -750,10 +766,7 @@
     const type = norm(effect.type);
     const amount = number(effect.amount);
     // effect_immunity is not invulnerability: only non-damage effects from the opposing side are filtered.
-    const damageEffectTypes = new Set(["damage", "piercing_damage", "affliction_damage", "self_damage",
-      "damage_over_time", "delayed_damage", "conditional_damage", "conditional_damage_bonus",
-      "reactive_damage", "execute", "instant_kill"]);
-    if (!damageEffectTypes.has(type)) {
+    if (!DAMAGE_EFFECT_TYPES.has(type)) {
       targets = targets.filter((targetUnit) => !(targetUnit.effectImmunities || []).some((immunity) =>
         immunity.until >= state.round && immunity.sourceSide === 1 - side &&
         immunity.scope === "all_except_damage"));
@@ -805,6 +818,18 @@
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
+    if (type === "effect_suppression") {
+      if (effect.scope !== "non_damage_effects") return [];
+      const until = state.round + durationRemaining(effect, state.round) - 1;
+      targets.forEach((targetUnit) => {
+        targetUnit.effectSuppressions = (targetUnit.effectSuppressions || []).filter((item) =>
+          !(item.sourceId === actor.id && item.sourceAbilityId === ability.id));
+        targetUnit.effectSuppressions.push({ sourceId: actor.id, sourceSide: side,
+          sourceAbilityId: ability.id, scope: effect.scope, abilityScope: effect.ability_scope, until });
+      });
+      return targets.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: "efeitos não-danosos da próxima habilidade " + (effect.ability_scope === "non_mental" ? "não-mental " : "") + "suprimidos" }));
+    }
     if (type === "effect_immunity") {
       if (effect.scope !== "all_except_damage") return [];
       const until = state.round + durationRemaining(effect, state.round) - 1;
@@ -1498,13 +1523,24 @@
     if ((unit.cooldownReady[action.abilityId] || 0) > team.ownTurn) return { ok: false, reason: "Cooldown ativo." };
     if (isStunned(unit, record.ability, state.round)) return { ok: false, reason: "Habilidade bloqueada por stun." };
     if (!payCost(team, record.ability, extraCostFor(unit, record.ability, team.ownTurn))) return { ok: false, reason: "Chakra insuficiente." };
+    const pendingSuppression = (unit.effectSuppressions || []).find((item) =>
+      item.sourceSide !== side && item.until >= state.round &&
+      abilityMatchesClassScope(record.ability, item.abilityScope));
+    if (pendingSuppression) {
+      unit.effectSuppressions = unit.effectSuppressions.filter((item) => item !== pendingSuppression);
+    }
+    const suppressedNonDamageCount = pendingSuppression
+      ? record.support.effects.filter((effect) => !DAMAGE_EFFECT_TYPES.has(norm(effect.type))).length : 0;
+    const effectsToApply = pendingSuppression
+      ? record.support.effects.filter((effect) => DAMAGE_EFFECT_TYPES.has(norm(effect.type)))
+      : record.support.effects;
     const reactive = interceptReactiveEffects(state, side, unit, record.ability, action.targetId, record.interpretation);
     unit.usedThisTurn = true;
     const cooldown = Number(record.ability.cooldown);
     unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
     team.skillsUsed += 1;
     const outcomes = reactive.countered ? [] :
-      record.support.effects.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
+      effectsToApply.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
     if (!reactive.countered) {
       const activeDuration = Math.max(0, ...record.support.effects.map((effect) => duration(effect.duration) || 0));
       if (activeDuration > 0) {
@@ -1515,7 +1551,7 @@
           mode: "active", abilityId: record.ability.id, sourceAbilityName: record.ability.name, until });
       }
     }
-    const summary = { ok: true, countered: reactive.countered, actor: unit.name, ability: record.ability.name, outcomes };
+    const summary = { ok: true, countered: reactive.countered, suppressedNonDamageCount, actor: unit.name, ability: record.ability.name, outcomes };
     state.log.push({ type: "action", round: state.round, side, ...summary });
     checkWinner(state);
     return summary;
