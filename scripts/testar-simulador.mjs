@@ -984,8 +984,8 @@ const scopedInterpretation = {
   ability_id:scopedInvulnerability.id,review_status:"manually_reviewed",
   effects:[{type:"invulnerability",target:"self",duration:"2 turnos",scope:["offensive"],evidence:"invulnerável a habilidades ofensivas",review_status:"manually_reviewed"}]
 };
-assert.equal(engine.abilitySupport(scopedInvulnerability,scopedInterpretation).supported,false,
-  "Invulnerabilidade restrita a classes não pode ser simulada como proteção universal.");
+assert.equal(engine.abilitySupport(scopedInvulnerability,scopedInterpretation).supported,true,
+  "Invulnerabilidade restrita a habilidades ofensivas deve ser elegível sem virar proteção universal.");
 const enemyInvulnerability = {
   ...scopedInvulnerability,id:"audit-test--enemy-invulnerability",name:"Enemy Invulnerability"
 };
