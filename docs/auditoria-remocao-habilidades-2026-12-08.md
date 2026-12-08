@@ -35,4 +35,8 @@ A normalização reconhece evidências literais de “habilidades ofensivas” e
 - Remoção de habilidade Helpful inimiga sem remover habilidade ofensiva.
 - Bloqueio de tentativa de reutilização de habilidade removida.
 
-A validação automatizada do commit desta alteração deve ser consultada no GitHub Actions antes de considerar os testes aprovados.
+## Validação
+
+Commit validado: `693748f6363c35ba6f26fdf1383a857f42466562`.
+
+GitHub Actions: **12/12 verificações aprovadas**, incluindo `testar-simulador` e `cobertura-simulador`.
