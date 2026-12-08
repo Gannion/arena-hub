@@ -25,6 +25,7 @@ const effectGroups = new Map();
 const blockedByCharacter = new Map();
 const classTokenGroups = new Map();
 const classDimensionGroups = new Map();
+const unknownClassTokenGroups = new Map();
 const exceptionalClassRows = [];
 const abilityRows = [];
 
@@ -53,6 +54,7 @@ for (const ability of abilities) {
   profile.traits.forEach((token) => addGroup(classDimensionGroups, `trait:${token}`, row));
   profile.classModifiers.forEach((token) => addGroup(classDimensionGroups, `modifier:${token}`, row));
   profile.unmodeledRules.forEach((token) => addGroup(classDimensionGroups, `unmodeled_rule:${token}`, row));
+  (profile.unknownTokens || []).forEach((token) => addGroup(unknownClassTokenGroups, token, row));
 
   if (profile.classModifiers.length || profile.unmodeledRules.length) {
     exceptionalClassRows.push({ ...row, raw_classes: rawClasses, profile });
@@ -96,6 +98,7 @@ const report = {
     abilities_without_class_metadata: abilityRows.filter((row) => row.raw_classes.length === 0).map((row) => row.ability_id),
     raw_class_tokens: sortGroups(classTokenGroups),
     normalized_dimensions: sortGroups(classDimensionGroups),
+    unknown_tokens: sortGroups(unknownClassTokenGroups),
     exceptional_abilities: exceptionalClassRows
   },
   blocked_by_reason: sortGroups(reasonGroups),
