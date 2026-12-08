@@ -30,8 +30,12 @@ assert.equal(engine.abilityMatchesClassScope(affliction, "affliction"), true);
 assert.equal(engine.abilityMatchesClassScope(affliction, "non_affliction"), false);
 assert.equal(engine.abilityClassProfile(passive).offensive, false,
   "Habilidades Passive não devem ser classificadas como ofensivas apenas por possuírem classe.");
-assert.equal(engine.abilityMatchesClassScope({effect_type:["Physical","CustomTag"]}, "customtag"), true,
-  "Classes desconhecidas devem ser preservadas, não descartadas.");
+const customTagAbility = {effect_type:["Physical","CustomTag"]};
+const customTagProfile = engine.abilityClassProfile(customTagAbility);
+assert.equal(engine.abilityMatchesClassScope(customTagAbility, "customtag"), false,
+  "Metadados desconhecidos não podem participar de correspondência de classe.");
+assert.deepEqual(Array.from(customTagProfile.unknownTokens), ["CustomTag"],
+  "Tokens desconhecidos devem continuar disponíveis para auditoria, sem serem tratados como classe.");
 const starredAbility = {id:"starred-affliction",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Affliction*","Instant"]};
 const starredResult = engine.abilitySupport(starredAbility,{review_status:"manually_reviewed",effects:[
   {type:"damage",target:"enemy",amount:10,damage_type:"affliction",evidence:"10 affliction damage",review_status:"manually_reviewed"}
@@ -2010,3 +2014,13 @@ const triggeredSelfCostInterpretation={review_status:"manually_reviewed",effects
 ]};
 assert.equal(engine.abilitySupport(triggeredSelfCost,triggeredSelfCostInterpretation).supported,false,
   "Dano próprio condicionado ao uso futuro de outra habilidade não pode ser aplicado imediatamente.");
+
+const placeholderProfile = engine.abilityClassProfile({effect_type:["Physical","Instant","_$1","__$","$_2"]});
+assert.deepEqual(Array.from(placeholderProfile.classes), ["physical","instant"],
+  "Placeholders de markup não podem contaminar as classes funcionais.");
+assert.deepEqual(Array.from(placeholderProfile.unknownTokens), ["_$1","__$","$_2"],
+  "Placeholders precisam permanecer registrados como metadados desconhecidos.");
+assert.equal(engine.abilityMatchesClassScope({effect_type:["Physical","_$1"]},"non_mental"),true,
+  "Placeholder não deve alterar a correspondência de escopo non_mental.");
+assert.equal(engine.abilityClassProfile({effect_type:["Physical","Helpful"]}).offensive,false,
+  "Helpful não pode ser classificado como ofensivo por inferência apenas da família Physical.");
