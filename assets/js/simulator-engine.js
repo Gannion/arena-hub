@@ -89,7 +89,9 @@
     if (token === "all") return true;
     if (token === "offensive" || token === "new_offensive") return profile.offensive;
     if (token.startsWith("non_")) return !profile.classes.includes(token.slice(4));
-    return profile.classes.includes(token);
+    // Starred modifiers are opaque tokens: exact literal match only.
+    return profile.classes.includes(token) ||
+      profile.classModifiers.some((modifier) => normalizeAbilityClass(modifier) === token);
   }
   const supportedEffect = (effect) => {
     const type = norm(effect.type);
