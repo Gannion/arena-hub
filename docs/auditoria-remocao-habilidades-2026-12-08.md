@@ -25,6 +25,7 @@ A normalização reconhece evidências literais de “habilidades ofensivas” e
 - Remoção condicional, temporária, por uso ou por alvo ainda não é simulada por este suporte; o escopo implementado é remoção imediata e permanente.
 - “Defensiva” não é inferida de palavras no nome, cura, ausência de dano ou classe Mental. Só a classe `Helpful` é considerada evidência suficiente neste primeiro recorte.
 - Não se confunde remoção de habilidade com stun, cooldown, substituição ou limpeza de efeitos ativos.
+- Dano próprio condicionado a cada habilidade futura permanece fora do escopo; o motor agora o rejeita em vez de cobrar o dano imediatamente. Isso mantém Fifth Gate Opening fora da lista de habilidades simuláveis até que o gatilho e a proteção não letal sejam modelados em conjunto.
 - O catálogo completo precisa passar pela validação de elegibilidade; esta implementação não autoriza marcar automaticamente todas as habilidades que mencionem remoção como simuláveis.
 
 ## Testes de regressão adicionados
@@ -37,6 +38,6 @@ A normalização reconhece evidências literais de “habilidades ofensivas” e
 
 ## Validação
 
-Commit validado: `693748f6363c35ba6f26fdf1383a857f42466562`.
+Commit validado: `693748f6363c35ba6f26fdf1383a857f42466562` (remoção de habilidades). A proteção adicional contra dano próprio acionado foi incluída depois e aguarda nova execução do CI.
 
 GitHub Actions: **12/12 verificações aprovadas**, incluindo `testar-simulador` e `cobertura-simulador`.
