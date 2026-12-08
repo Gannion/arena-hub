@@ -234,6 +234,19 @@ assert.deepEqual(Array.from(areaCounterState.teams[0].members.map((unit)=>unit.h
 assert.ok(areaCounterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),
   "O counter disparado por ataque de área deve aparecer no log.");
 
+const allOtherAttack={...areaAttack,id:"b1-all-other-hit",name:"Selective Area Strike"};
+const allOtherInterpretations=new Map(areaInterpretations);
+allOtherInterpretations.set(allOtherAttack.id,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"all_other_enemies",amount:15,evidence:"15 damage to all other enemies",review_status:"manually_reviewed"}
+]});
+const allOtherData={characters,abilities:reactiveAbilities.concat(allOtherAttack),interpretations:allOtherInterpretations};
+const allOtherCounterState=engine.createMatch({...teams,data:allOtherData,maxHealth:100,maxRounds:5,seed:772});
+engine.commitTurn(allOtherCounterState,0,[{characterId:"a1",abilityId:"a1-counter",targetId:"a2"}]);
+// a1 is spared; a2 remains in the affected group and its counter must stop the attack.
+engine.commitTurn(allOtherCounterState,1,[{characterId:"b1",abilityId:allOtherAttack.id,targetId:"a1"}]);
+assert.deepEqual(Array.from(allOtherCounterState.teams[0].members.map((unit)=>unit.hp)),[100,100,100],
+  "Counter em aliado atingido por all_other_enemies deve disparar; targetId identifica quem será poupado, não o alvo atingido.");
+
 const oneShotCounter={id:"a1-one-shot-counter",character_variant_id:"a1",name:"Crystal Clone",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
 const oneShotInterpretation={effects:[
   {type:"reactive_counter",target:"attacking_enemy",scope:["offensive"],duration:"1 turno",trigger:"primeira habilidade ofensiva contra Guren",evidence:"counter first offensive skill",review_status:"manually_reviewed"},
