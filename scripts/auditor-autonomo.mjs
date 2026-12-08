@@ -19,7 +19,8 @@ const checks = [
   ["cobertura-simulador", "scripts/auditar-cobertura-simulador.mjs"],
   ["major-update-2.1.4", "scripts/testar-major-update-2.1.4.mjs"],
   ["triagem-habilidades-staging", "scripts/revisar-staging-habilidades.mjs"],
-  ["fila-revisao-por-personagem", "scripts/relatorio-revisao-semantica.mjs"]
+  ["fila-revisao-por-personagem", "scripts/relatorio-revisao-semantica.mjs"],
+  ["integridade-missoes-oficiais", "scripts/validar-missoes-oficiais.mjs"]
 ];
 
 const startedAt = new Date().toISOString();
@@ -81,6 +82,8 @@ const interpretationsData = readJson("data/interpretacoes-habilidades.json");
 const interpretations = interpretationsData.records || [];
 const graph = readJson("data/relacoes-sinergias-candidatas.json");
 const staging = readJson("data/importacao-oficial/revisao-major-update-2.1.4.json");
+const officialMissions = readJson("data/importacao-oficial/missoes-extraidas.json").missions || [];
+const canonicalMissions = readJson("data/missoes.json").records || [];
 const simulator = results.find((item) => item.name === "cobertura-simulador")?.metrics || null;
 const graphMetrics = results.find((item) => item.name === "gerar-grafo")?.metrics || graph.summary || null;
 const failed = results.filter((item) => item.status !== "passed");
@@ -100,6 +103,7 @@ const report = {
     conditions: interpretations.reduce((sum, item) => sum + (item.conditions || []).length, 0)
   },
   candidate_graph: graphMetrics,
+  mission_catalog: { official_snapshot: officialMissions.length, canonical_records: canonicalMissions.length },
   simulator_coverage: simulator || null,
   major_update_2_1_4_queue: {
     status: staging.status,
@@ -128,6 +132,8 @@ const markdown = [
   "| Habilidades revisadas manualmente | " + report.catalog.manually_reviewed_abilities + " |",
   "| Efeitos estruturados | " + report.catalog.effects + " |",
   "| Condições estruturadas | " + report.catalog.conditions + " |",
+  "| Missões no snapshot oficial | " + report.mission_catalog.official_snapshot + " |",
+  "| Missões na base do Hub | " + report.mission_catalog.canonical_records + " |",
   "| Relações candidatas no grafo | " + (report.candidate_graph?.candidate_relations ?? "não disponível") + " |",
   "| Variantes consumidoras com candidatos | " + (report.candidate_graph?.consumer_variants_with_candidates ?? "não disponível") + " |",
   "",
