@@ -770,6 +770,7 @@
     const own = state.teams[side], enemy = state.teams[1 - side];
     const target = targetKind(effect);
     let targets = /^self$/.test(target) ? [actor] : parseTarget(targetId, state, side, effect);
+    const requestedTargetCount = targets.length;
     const type = norm(effect.type);
     const amount = number(effect.amount);
     // effect_immunity is not invulnerability: only non-damage effects from the opposing side are filtered.
@@ -778,6 +779,8 @@
         immunity.until >= state.round && immunity.sourceSide === 1 - side &&
         immunity.scope === "all_except_damage"));
     }
+    // Do not let a fallback target selector re-add units that immunity just excluded.
+    if (requestedTargetCount > 0 && targets.length === 0) return [];
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(targetKind(effect)) ? alive(enemy) : []);
       const damageKind = effect.damage_type === "piercing" ? "piercing_damage" :
