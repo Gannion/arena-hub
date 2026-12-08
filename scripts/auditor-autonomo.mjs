@@ -16,6 +16,7 @@ const checks = [
   ["testar-montador", "scripts/testar-montador-equipes.mjs"],
   ["testar-descoberta-ranking", "scripts/testar-discovery-sinergias.mjs"],
   ["testar-simulador", "scripts/testar-simulador.mjs"],
+  ["testar-interface-simulador", "scripts/testar-interface-simulador.mjs"],
   ["cobertura-simulador", "scripts/auditar-cobertura-simulador.mjs"],
   ["major-update-2.1.4", "scripts/testar-major-update-2.1.4.mjs"],
   ["triagem-habilidades-staging", "scripts/revisar-staging-habilidades.mjs"],
