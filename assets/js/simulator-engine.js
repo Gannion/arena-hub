@@ -53,7 +53,7 @@
     // Asteriscos são exceções explícitas do catálogo oficial, não decoração.
     // Até que cada exceção seja interpretada individualmente, o simulador não
     // deve presumir que a classe base conserva seu comportamento normal.
-    const classModifiers = rawClasses.filter((item) => /^\\*|\\*$/.test(item));
+    const classModifiers = rawClasses.filter((item) => /^\*|\*$/.test(item));
     const unmodeledRules = rawClasses.filter((item) =>
       /CanOnlyBeStunnedByHelpfulStuns|enemyBypass|allyBypass/i.test(item));
     return {
