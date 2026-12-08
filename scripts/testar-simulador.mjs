@@ -1769,15 +1769,15 @@ assert.equal(nonlethalState.teams[0].members[0].alive,true,
 
 // Limpeza de efeitos ofensivos: remover estados rastreados de origem inimiga,
 // sem apagar buffs próprios nem confundir limpeza de efeitos com remoção de skills.
-const cleanseAbility={id:"a1-cleanse",character_variant_id:"a1",name:"Offensive Effect Cleanse",status:"confirmed",
+const cleanseAbility={id:"a2-cleanse",character_variant_id:"a2",name:"Offensive Effect Cleanse",status:"confirmed",
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
-const ownBuffAbility={id:"a2-cleanse-buff",character_variant_id:"a2",name:"Own Guard",status:"confirmed",
+const ownBuffAbility={id:"a3-cleanse-buff",character_variant_id:"a3",name:"Own Guard",status:"confirmed",
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
 const enemyStunAbility={id:"b1-cleanse-stun",character_variant_id:"b1",name:"Enemy Stun",status:"confirmed",
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
 const cleanseInterpretations=new Map([
   [cleanseAbility.id,{review_status:"manually_reviewed",effects:[
-    {type:"effect_removal",target:"self",evidence:"remove todos os efeitos ofensivos",review_status:"manually_reviewed"}
+    {type:"effect_removal",target:"ally",evidence:"remove todos os efeitos ofensivos",review_status:"manually_reviewed"}
   ]}],
   [ownBuffAbility.id,{review_status:"manually_reviewed",effects:[
     {type:"damage_reduction",target:"self",amount:10,duration:"3 turnos",evidence:"10 damage reduction for 3 turns",review_status:"manually_reviewed"}
@@ -1790,7 +1790,7 @@ const cleanseData={characters,abilities:[cleanseAbility,ownBuffAbility,enemyStun
 assert.equal(engine.abilitySupport(cleanseAbility,cleanseInterpretations.get(cleanseAbility.id)).supported,true,
   "Limpeza imediata e explícita de efeitos ofensivos próprios deve ser elegível.");
 assert.equal(engine.abilitySupport(cleanseAbility,{effects:[
-  {type:"effect_removal",target:"self",scope:"habilidades ofensivas próprias",evidence:"remove habilidades ofensivas",review_status:"manually_reviewed"}
+  {type:"effect_removal",target:"ally",scope:"habilidades ofensivas próprias",evidence:"remove habilidades ofensivas",review_status:"manually_reviewed"}
 ]}).supported,false,
   "Remoção de habilidades/skills não pode ser confundida com limpeza de estados ofensivos.");
 assert.equal(engine.abilitySupport(cleanseAbility,{effects:[
@@ -1799,16 +1799,16 @@ assert.equal(engine.abilitySupport(cleanseAbility,{effects:[
   "Limpeza condicionada a outra habilidade não pode ser executada como efeito imediato.");
 const cleanseState=engine.createMatch({...teams,data:cleanseData,maxHealth:100,maxRounds:8,seed:916});
 cleanseState.teams[0].chakra.Tai=1;
-engine.commitTurn(cleanseState,0,[{characterId:"a2",abilityId:ownBuffAbility.id,targetId:"a2"}]);
+engine.commitTurn(cleanseState,0,[{characterId:"a3",abilityId:ownBuffAbility.id,targetId:"a3"}]);
 engine.commitTurn(cleanseState,1,[{characterId:"b1",abilityId:enemyStunAbility.id,targetId:"a1"}]);
 assert.equal(cleanseState.teams[0].members[0].stunned.length,1,
   "O stun aplicado pelo adversário deve ficar registrado no alvo.");
-assert.equal(cleanseState.teams[0].members[1].damageReduction,10,
+assert.equal(cleanseState.teams[0].members[2].damageReduction,10,
   "O buff próprio precisa permanecer ativo antes da limpeza.");
-engine.commitTurn(cleanseState,0,[{characterId:"a1",abilityId:cleanseAbility.id,targetId:"a1"}]);
+engine.commitTurn(cleanseState,0,[{characterId:"a2",abilityId:cleanseAbility.id,targetId:"a1"}]);
 assert.equal(cleanseState.teams[0].members[0].stunned.length,0,
   "A limpeza deve remover o stun ofensivo aplicado pelo adversário.");
-assert.equal(cleanseState.teams[0].members[1].damageReduction,10,
+assert.equal(cleanseState.teams[0].members[2].damageReduction,10,
   "A limpeza não pode apagar buffs próprios nem estados de origem aliada.");
 assert.ok(cleanseState.log.some((entry)=>entry.type==="action" &&
   entry.ability==="Offensive Effect Cleanse" &&
