@@ -5576,6 +5576,323 @@
         "official-missions-bundle-2026-12-03"
       ],
       "reward_border_id": null
+    },
+    {
+      "id": "mission-240-reconnaissance-party",
+      "name": "Reconnaissance Party",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/qN1xny2.png",
+      "requirements": [
+        "Nível mínimo: 26",
+        "Concluir missão: The Survivor of the Seal",
+        "Objetivo win — 4 [personagens/condições: Mitarashi Anko]",
+        "Use \"Hidden Shadow Snake Hand\" de Mitarashi Anko 25 vezes."
+      ],
+      "required_characters": [
+        "Mitarashi Anko",
+        "Hidden Shadow Snake Hand"
+      ],
+      "required_wins": 4,
+      "reward_character_variant_id": "mitarashi-anko-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-241-the-twin-curse",
+      "name": "The Twin Curse",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/tUkjBqt.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: The Master Hyuuga",
+        "Concluir missão: The Dull Genius of the Cloud",
+        "Objetivo win — 4 [personagens/condições: Hyuuga Hiashi (S)]",
+        "Objetivo win — 4 [personagens/condições: Darui (S)]",
+        "Objetivo win — 4 [personagens/condições: Team 10]"
+      ],
+      "required_characters": [
+        "Hyuuga Hiashi (S)",
+        "Darui (S)",
+        "Team 10"
+      ],
+      "required_wins": null,
+      "reward_character_variant_id": "edo-tensei-hizashi-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-242-the-third-tsuchikage-at-war",
+      "name": "The Third Tsuchikage at War",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/u3MbAuK.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: The Third Tsuchikage",
+        "Objetivo win — 30 [personagens/condições: Tsuchikage (S)]",
+        "Objetivo win — 4 [personagens/condições: Tsuchikage (S)]"
+      ],
+      "required_characters": [
+        "Tsuchikage (S)"
+      ],
+      "required_wins": null,
+      "reward_character_variant_id": "shinobi-alliance-ohnoki-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-243-the-fourth-raikage-at-war",
+      "name": "The Fourth Raikage at War",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/dnAnikF.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: The Fourth Raikage",
+        "Objetivo win — 30 [personagens/condições: Raikage (S)]",
+        "Objetivo win — 4 [personagens/condições: Raikage (S)]"
+      ],
+      "required_characters": [
+        "Raikage (S)"
+      ],
+      "required_wins": null,
+      "reward_character_variant_id": "shinobi-alliance-ay-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-244-han-the-path-of-pain",
+      "name": "Han, the Path of Pain",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/HQuTNd2.png",
+      "requirements": [
+        "Nível mínimo: 36",
+        "Concluir missão: Successor of the Snake",
+        "Objetivo win — 35 [personagens/condições: Edo Tensei Roshi (S)]",
+        "Objetivo win — 5 [personagens/condições: Edo Tensei Roshi (S)]"
+      ],
+      "required_characters": [
+        "Edo Tensei Roshi (S)"
+      ],
+      "required_wins": null,
+      "reward_character_variant_id": "edo-tensei-han-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-245-utakata-the-path-of-pain",
+      "name": "Utakata, the Path of Pain",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/6NvwAA5.png",
+      "requirements": [
+        "Nível mínimo: 36",
+        "Concluir missão: Successor of the Snake",
+        "Objetivo win — 35 [personagens/condições: Utakata (S)]",
+        "Objetivo win — 5 [personagens/condições: Utakata (S)]"
+      ],
+      "required_characters": [
+        "Utakata (S)"
+      ],
+      "required_wins": null,
+      "reward_character_variant_id": "edo-tensei-utakata-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-246-calamity",
+      "name": "Calamity",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/MfmKmaM.png",
+      "requirements": [
+        "Nível mínimo: 36",
+        "Concluir missão: The Next Summoning",
+        "Concluir missão: Uchiha Eternity",
+        "Concluir missão: The Null Man",
+        "Concluir missão: Successor of the Snake",
+        "Objetivo win — 6 [personagens/condições: Uchiha Madara]",
+        "Objetivo win — 5 [personagens/condições: Edo Tensei Muu (S)]",
+        "Objetivo win — 5 [personagens/condições: White Snake Kabuto (S)]",
+        "Objetivo win — 50 [personagens/condições: Uchiha Clan]"
+      ],
+      "required_characters": [
+        "Uchiha Madara",
+        "Edo Tensei Muu (S)",
+        "White Snake Kabuto (S)",
+        "Uchiha Clan"
+      ],
+      "required_wins": null,
+      "reward_character_variant_id": "edo-tensei-madara-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-247-transcendence",
+      "name": "Transcendence",
+      "description": "Categoria: Fourth Shinobi World War Pt. 1 Missions · Imagem original da missão: https://i.imgur.com/QESLHSw.png",
+      "requirements": [
+        "Nível mínimo: 36",
+        "Concluir missão: Calamity",
+        "Objetivo win — 6 [personagens/condições: Edo Tensei Madara (S)]",
+        "Win 6 battles in a row with any Kage of the Shinobi Alliance.",
+        "Win 50 battles with any Kage of the Shinobi Alliance."
+      ],
+      "required_characters": [
+        "Edo Tensei Madara (S)",
+        "Kage of the Shinobi Alliance"
+      ],
+      "required_wins": null,
+      "reward_character_variant_id": "et-susanoo-madara-s",
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": null
+    },
+    {
+      "id": "mission-248-the-cat-lover",
+      "name": "The Cat Lover",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/NNY3u4r.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: Boy and His Dog",
+        "Objetivo win — 5 [personagens/condições: Inuzuka Kiba (S)]"
+      ],
+      "required_characters": [
+        "Inuzuka Kiba (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": "[PremiumSkin]:Road to Ninja Kiba"
+    },
+    {
+      "id": "mission-249-the-loudmouth",
+      "name": "The Loudmouth",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/gygEptJ.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: A Lovestruck Girl",
+        "Objetivo win — 5 [personagens/condições: Hyuuga Hinata (S)]"
+      ],
+      "required_characters": [
+        "Hyuuga Hinata (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": "[PremiumSkin]:Road to Ninja Hinata"
+    },
+    {
+      "id": "mission-250-the-shy-one",
+      "name": "The Shy One",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/MKYXKyh.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: Blondes Have All the Fun",
+        "Objetivo win — 5 [personagens/condições: Yamanaka Ino (S)]"
+      ],
+      "required_characters": [
+        "Yamanaka Ino (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": "[PremiumSkin]:Road to Ninja Ino"
+    },
+    {
+      "id": "mission-251-the-ladies-man",
+      "name": "The Ladies' Man",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/UJlA7yv.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: Beginning a Path of Vengeance",
+        "Objetivo win — 5 [personagens/condições: Uchiha Sasuke (S)]"
+      ],
+      "required_characters": [
+        "Uchiha Sasuke (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": "[PremiumSkin]:Road to Ninja Sasuke"
+    },
+    {
+      "id": "mission-252-the-bookworm",
+      "name": "The Bookworm",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/mPR5tkH.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: The Will of the Senju",
+        "Objetivo win — 5 [personagens/condições: Tsunade (S)]"
+      ],
+      "required_characters": [
+        "Tsunade (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": "[PremiumSkin]:Road to Ninja Tsunade"
+    },
+    {
+      "id": "mission-253-inevitable",
+      "name": "Inevitable",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/8j5la2V.png",
+      "requirements": [
+        "Nível mínimo: 36",
+        "Concluir missão: Calamity",
+        "Objetivo win — 7 [personagens/condições: Shinobi Alliance]"
+      ],
+      "required_characters": [
+        "Shinobi Alliance"
+      ],
+      "required_wins": 7,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-08"
+      ],
+      "reward_border_id": "[PremiumSkin]:The Legend"
     }
   ]
 }
