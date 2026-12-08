@@ -54,6 +54,10 @@
     // Até que cada exceção seja interpretada individualmente, o simulador não
     // deve presumir que a classe base conserva seu comportamento normal.
     const classModifiers = rawClasses.filter((item) => /^\*|\*$/.test(item));
+    // Melee* permanece preservada como classe distinta; nunca casa com Melee
+    // por aproximação. A marca não altera a resolução de efeitos reativos
+    // já suportados, como counter e dano ao atacante.
+    const unsupportedClassModifiers = classModifiers.filter((item) => item !== "Melee*");
     const unmodeledRules = rawClasses.filter((item) =>
       /CanOnlyBeStunnedByHelpfulStuns|enemyBypass|allyBypass/i.test(item));
     return {
@@ -61,6 +65,7 @@
       families,
       traits,
       classModifiers,
+      unsupportedClassModifiers,
       unmodeledRules,
       offensive: families.length > 0 && !classes.includes("passive") && !classes.includes("control")
     };
@@ -221,8 +226,8 @@
   function abilitySupport(ability, interpretation) {
     if (!ability || ability.status !== "confirmed") return { supported: false, reason: "Habilidade sem status confirmado." };
     const classProfile = abilityClassProfile(ability);
-    if (classProfile.classModifiers.length) {
-      return { supported: false, reason: "Classe contém marcador de exceção (*) ainda não modelado: " + classProfile.classModifiers.join(", ") + "." };
+    if (classProfile.unsupportedClassModifiers.length) {
+      return { supported: false, reason: "Classe contém marcador de exceção (*) ainda não modelado: " + classProfile.unsupportedClassModifiers.join(", ") + "." };
     }
     if (classProfile.unmodeledRules.length) {
       return { supported: false, reason: "Contém regra especial de classe ainda não modelada: " + classProfile.unmodeledRules.join(", ") + "." };
