@@ -1789,10 +1789,13 @@ const cleanseInterpretations=new Map([
 const cleanseData={characters,abilities:[cleanseAbility,ownBuffAbility,enemyStunAbility],interpretations:cleanseInterpretations};
 assert.equal(engine.abilitySupport(cleanseAbility,cleanseInterpretations.get(cleanseAbility.id)).supported,true,
   "Limpeza imediata e explícita de efeitos ofensivos próprios deve ser elegível.");
-assert.equal(engine.abilitySupport(cleanseAbility,{effects:[
+const ownAbilityRemovalSupport=engine.abilitySupport(cleanseAbility,{effects:[
   {type:"effect_removal",target:"ally",scope:"habilidades ofensivas próprias",evidence:"remove habilidades ofensivas",review_status:"manually_reviewed"}
-]}).supported,false,
-  "Remoção de habilidades/skills não pode ser confundida com limpeza de estados ofensivos.");
+]});
+assert.equal(ownAbilityRemovalSupport.supported,true,
+  "Remoção explícita de habilidades ofensivas deve ser elegível como mecânica própria, distinta da limpeza de estados.");
+assert.equal(ownAbilityRemovalSupport.effects[0].scope,"offensive_abilities",
+  "O escopo de remoção de habilidades não pode ser interpretado como limpeza de efeitos.");
 assert.equal(engine.abilitySupport(cleanseAbility,{effects:[
   {type:"effect_removal",target:"ally",evidence:"remove todos os efeitos ofensivos",trigger:"Kamui usada no aliado durante Tobi Sharingan",review_status:"manually_reviewed"}
 ]}).supported,false,
