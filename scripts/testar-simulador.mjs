@@ -216,6 +216,24 @@ engine.commitTurn(counterState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:
 assert.equal(counterState.teams[0].members[1].hp,100,"Counter deve anular a habilidade ofensiva usada contra o aliado protegido.");
 assert.ok(counterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),"O log deve registrar o acionamento do counter.");
 
+// Uma habilidade de área sem targetId ainda atinge aliados protegidos e deve acionar seu counter.
+const areaAttack={id:"b1-area-hit",character_variant_id:"b1",name:"Area Strike",status:"confirmed",cooldown:"0",
+  chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const areaInterpretations=new Map(reactiveInterpretations);
+areaInterpretations.set(areaAttack.id,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"all_enemies",amount:15,evidence:"15 damage to all enemies",review_status:"manually_reviewed"}
+]});
+const areaData={characters,abilities:reactiveAbilities.concat(areaAttack),interpretations:areaInterpretations};
+assert.equal(engine.abilitySupport(areaAttack,areaInterpretations.get(areaAttack.id)).supported,true,
+  "Ataque de área com dano explícito deve ser elegível.");
+const areaCounterState=engine.createMatch({...teams,data:areaData,maxHealth:100,maxRounds:5,seed:771});
+engine.commitTurn(areaCounterState,0,[{characterId:"a1",abilityId:"a1-counter",targetId:"a2"}]);
+engine.commitTurn(areaCounterState,1,[{characterId:"b1",abilityId:areaAttack.id}]);
+assert.deepEqual(Array.from(areaCounterState.teams[0].members.map((unit)=>unit.hp)),[100,100,100],
+  "Counter instalado em um aliado atingido por ataque de área deve anular a habilidade antes que qualquer aliado receba dano.");
+assert.ok(areaCounterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),
+  "O counter disparado por ataque de área deve aparecer no log.");
+
 const oneShotCounter={id:"a1-one-shot-counter",character_variant_id:"a1",name:"Crystal Clone",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
 const oneShotInterpretation={effects:[
   {type:"reactive_counter",target:"attacking_enemy",scope:["offensive"],duration:"1 turno",trigger:"primeira habilidade ofensiva contra Guren",evidence:"counter first offensive skill",review_status:"manually_reviewed"},
