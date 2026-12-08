@@ -201,7 +201,10 @@
   function targetChoices(unit, skill) {
     const effect = (skill.support.effects || skill.interpretation.effects).find((entry) => /enemy|ally|team/.test(String(entry.target || "").toLowerCase())) || (skill.support.effects || skill.interpretation.effects)[0];
     const target = String(effect.target || "").toLowerCase();
-    if (/all_enemies|all_other_enemies/.test(target)) return [];
+    // all_enemies não exige alvo; all_other_enemies exige escolher qual
+    // inimigo será poupado, pois o motor aplica o efeito aos demais.
+    if (/all_enemies/.test(target)) return [];
+    if (/all_other_enemies/.test(target)) return match.teams[1].members.filter((item) => item.alive);
     if (/enemy/.test(target)) return match.teams[1].members.filter((item) => item.alive);
     if (/ally|team/.test(target)) return match.teams[0].members.filter((item) => item.alive);
     return [unit];
