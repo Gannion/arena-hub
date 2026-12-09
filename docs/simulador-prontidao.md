@@ -22,7 +22,7 @@ A suíte de CI testa economia de chakra, uma habilidade por ninja, dano, stun po
 ### Pendências M5 atuais
 
 1. Ampliar o motor por família de mecânica, sem inferir dados ausentes.
-2. Resolver os sete cooldowns ainda sem valor estruturado.
+2. Resolver os seis cooldowns ainda sem valor estruturado.
 3. Modelar corretamente efeitos persistentes, gatilhos, stacks, counters, reflexão e conflitos de ordem.
 4. Revisar individualmente as 40 habilidades das oito variantes da Major Update 2.1.4 antes de incluí-las no motor.
 5. Executar os 28 cenários P0/P1/P2 em partidas reais e registrar evidência.
@@ -50,9 +50,8 @@ A suíte de CI testa economia de chakra, uma habilidade por ninja, dano, stun po
 
 Os campos de alvo, duração, condições e timing dos registros brutos de habilidade não são a fonte semântica principal; a camada de interpretações é a referência para esses detalhes.
 
-## Sete habilidades sem cooldown estruturado
+## Seis habilidades sem cooldown estruturado
 
-- Umino Iruka — Concealed Attack
 - Tsunade (S) — Network Healing
 - Yahiko (S) — Final Command
 - Shinobi Alliance Bee (S) — Fatal Sting
@@ -74,7 +73,7 @@ Não substituir valor ausente por cooldown zero. Cooldown 0 explícito é um val
 
 ## Próximas tarefas M5
 
-1. Resolver os sete cooldowns ausentes por fonte verificável ou manter unknown explícito.
+1. Resolver os seis cooldowns ausentes por fonte verificável ou manter unknown explícito.
 2. Adicionar campos estruturados para classe(s) afetada(s), duração semântica e gatilho.
 3. Criar uma tabela de ordem de resolução com evidência oficial para cada mecânica.
 4. Definir um motor determinístico de turnos apenas para mecânicas verificadas.
