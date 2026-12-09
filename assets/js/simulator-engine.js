@@ -1486,12 +1486,26 @@
     });
   }
   function reactiveScopeMatches(effect, ability) {
-    const trigger = effect.trigger || "";
+    const trigger = norm(effect.trigger || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     const scopes = Array.isArray(effect.scope) ? effect.scope : [];
-    if (!scopes.every((scope) => abilityMatchesClassScope(ability, scope))) return false;
-    if (/não.?mental|non.?mental/.test(trigger) && abilityClassProfile(ability).classes.includes("mental")) return false;
-    if (/não.?affliction|non.?affliction/.test(trigger) && abilityClassProfile(ability).classes.includes("affliction")) return false;
-    if (/offensiv|ofensiv[oa]/.test(trigger) && !abilityClassProfile(ability).offensive) return false;
+    const positiveScopes = scopes.filter((scope) => !norm(scope).startsWith("non_"));
+    const negativeScopes = scopes.filter((scope) => norm(scope).startsWith("non_"));
+    // Accepted classes form an OR; explicit exclusions remain constraints.
+    if (positiveScopes.length && !positiveScopes.some((scope) => abilityMatchesClassScope(ability, scope))) return false;
+    if (negativeScopes.some((scope) => !abilityMatchesClassScope(ability, scope))) return false;
+    const profile = abilityClassProfile(ability);
+    if (/nao.?mental|non.?mental/.test(trigger) && profile.classes.includes("mental")) return false;
+    if (/nao.?affliction|non.?affliction/.test(trigger) && profile.classes.includes("affliction")) return false;
+    if (/nao.?chakra|non.?chakra/.test(trigger) && profile.classes.includes("chakra")) return false;
+    if (/nao.?physical|non.?physical/.test(trigger) && profile.classes.includes("physical")) return false;
+    const wantsPhysical = /physical|fisic/.test(trigger);
+    const wantsChakra = /chakra/.test(trigger);
+    if (wantsPhysical && wantsChakra) {
+      if (!profile.classes.includes("physical") && !profile.classes.includes("chakra")) return false;
+    } else if (wantsPhysical && !profile.classes.includes("physical")) return false;
+    else if (wantsChakra && !profile.classes.includes("chakra")) return false;
+    if (/mental/.test(trigger) && !/nao.?mental|non.?mental/.test(trigger) && !profile.classes.includes("mental")) return false;
+    if (/offensiv|ofensiv[oa]/.test(trigger) && !profile.offensive) return false;
     return true;
   }
 
