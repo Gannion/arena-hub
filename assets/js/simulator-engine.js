@@ -130,7 +130,7 @@
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
       const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
       const trigger = norm(effect.trigger);
-      const scopeIsExplicit = scopes.length > 0 || /offensiv|ofensiv[oa]|physical|fisic|chakra|mental/.test(trigger);
+      const scopeIsExplicit = scopes.length > 0 || /offensiv|ofensiv[oa]|physical|fisic|chakra|mental/.test(trigger) || /primeira habilidade usada|primeira nova habilidade|proxima nova habilidade|alvo usar nova habilidade|qualquer habilidade/.test(trigger);
       return duration(effect.duration) !== null && Boolean(effect.trigger) && scopeIsExplicit &&
         (target === "enemy" || target === "attacking_enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
