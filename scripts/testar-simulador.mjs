@@ -2729,3 +2729,24 @@ lateDefenseState.teams[0].chakra.Tai=1;
 engine.commitTurn(lateDefenseState,0,[{characterId:"a1",abilityId:lateDefenseAttack.id,targetId:"b1"}]);
 assert.equal(lateDefenseState.teams[1].members[0].hp,100,
   "Defesa destrutível e redução de dano aplicadas pela equipe 1 devem proteger contra o próximo ataque da equipe 0.");
+
+
+// Defesa destrutível sem duração explícita é persistente até ser consumida.
+// A normalização só é permitida quando a evidência nomeia literalmente esse tipo de defesa.
+const permanentDefenseAbility={id:"a2-permanent-defense",character_variant_id:"a2",name:"Permanent Destructible Defense",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const permanentDefenseData={characters,abilities:[permanentDefenseAbility],interpretations:new Map([
+  [permanentDefenseAbility.id,{review_status:"manually_reviewed",review_notes:"Concede 20 pontos de defesa destrutível.",
+    effects:[{type:"destructible_defense_gain",target:"self",amount:20,evidence:"destrutível",review_status:"manually_reviewed"}]}]
+])};
+assert.equal(engine.abilitySupport(permanentDefenseAbility,permanentDefenseData.interpretations.get(permanentDefenseAbility.id)).supported,true,
+  "Defesa destrutível explicitamente descrita sem duração deve ser tratada como persistente, não como duração desconhecida.");
+const permanentDefenseState=engine.createMatch({...teams,data:permanentDefenseData,maxHealth:100,maxRounds:8,seed:937});
+permanentDefenseState.teams[0].chakra.Tai=1;
+engine.commitTurn(permanentDefenseState,0,[{characterId:"a2",abilityId:permanentDefenseAbility.id,targetId:"a2"}]);
+engine.commitTurn(permanentDefenseState,1,[]);
+engine.commitTurn(permanentDefenseState,0,[]);
+engine.commitTurn(permanentDefenseState,1,[]);
+assert.equal(permanentDefenseState.round,3);
+assert.equal(permanentDefenseState.teams[0].members[1].shield,20,
+  "Defesa destrutível sem duração explícita deve persistir entre rodadas até ser consumida.");
