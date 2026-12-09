@@ -2750,3 +2750,27 @@ engine.commitTurn(permanentDefenseState,1,[]);
 assert.equal(permanentDefenseState.round,3);
 assert.equal(permanentDefenseState.teams[0].members[1].shield,20,
   "Defesa destrutível sem duração explícita deve persistir entre rodadas até ser consumida.");
+
+
+// Valores de dano só podem ser extraídos de evidência literal revisada com
+// número e unidade explícitos; texto genérico continua não simulável.
+const explicitEvidenceDamage={id:"a1-explicit-evidence-damage",character_variant_id:"a1",name:"Explicit Evidence Damage",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const explicitPortugueseDamage=engine.abilitySupport(explicitEvidenceDamage,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"enemy",evidence:"causando 40 de dano a um inimigo",review_status:"manually_reviewed"}
+]});
+assert.equal(explicitPortugueseDamage.supported,true,
+  "Dano com quantidade explícita na evidência revisada deve ser normalizado.");
+assert.equal(explicitPortugueseDamage.effects[0].amount,40,
+  "O valor normalizado deve preservar a quantidade literal da evidência.");
+const explicitEnglishDamage=engine.abilitySupport(explicitEvidenceDamage,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"enemy",evidence:"dealing 15 damage to an enemy",review_status:"manually_reviewed"}
+]});
+assert.equal(explicitEnglishDamage.supported,true,
+  "Dano em inglês com quantidade e unidade explícitas também deve ser normalizado.");
+assert.equal(explicitEnglishDamage.effects[0].amount,15);
+const vagueDamage=engine.abilitySupport(explicitEvidenceDamage,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"enemy",evidence:"causes damage to an enemy",review_status:"manually_reviewed"}
+]});
+assert.equal(vagueDamage.supported,false,
+  "Evidência sem valor numérico explícito não pode receber dano presumido.");
