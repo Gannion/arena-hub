@@ -313,7 +313,7 @@ function cosmeticRewardLabel(rewardId) {
 
 function missionMinimumLevel(mission) {
   const requirement = (mission.requirements || []).find((item) => /nível mínimo/i.test(String(item)));
-  const match = String(requirement || "").match(/nível mínimo:\\s*(\\d+)/i);
+  const match = String(requirement || "").match(/nível mínimo:\s*(\d+)/i);
   return match ? Number(match[1]) : null;
 }
 
