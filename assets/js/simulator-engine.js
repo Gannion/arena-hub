@@ -302,6 +302,12 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "destructible_defense_gain" && !duration(effect.duration)) {
+        const evidence = [effect.evidence, interpretation?.review_notes].filter(Boolean).join(" ");
+        if (/defesa destrut[ií]vel|destructible defense/i.test(evidence)) {
+          return { ...effect, duration: "permanente" };
+        }
+      }
       if (effect.type === "effect_removal" && !effect.trigger) {
         const scopeText = norm(effect.scope || effect.evidence);
         if (/habilidades? ofensivas/.test(scopeText)) return { ...effect, scope: "offensive_abilities" };
