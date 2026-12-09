@@ -304,7 +304,7 @@
     const effects = rawEffects.map((effect) => {
       if (effect.type === "reactive_damage") {
         const triggerText = norm(effect.trigger || "");
-        const explicitWindow = triggerText.match(/(?:durante|during|for)\\s+(\\d+)\\s+turnos?/i);
+        const explicitWindow = triggerText.match(/(?:durante|during|for)\s+(\d+)\s+turnos?/i);
         if (!duration(effect.duration) && explicitWindow) {
           effect = { ...effect, duration: Number(explicitWindow[1]) === 1 ? "1 turno" : explicitWindow[1] + " turnos" };
         }
