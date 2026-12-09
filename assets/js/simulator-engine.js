@@ -302,6 +302,16 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "reactive_damage") {
+        const triggerText = norm(effect.trigger || "");
+        const explicitWindow = triggerText.match(/(?:durante|during|for)\\s+(\\d+)\\s+turnos?/i);
+        if (!duration(effect.duration) && explicitWindow) {
+          effect = { ...effect, duration: Number(explicitWindow[1]) === 1 ? "1 turno" : explicitWindow[1] + " turnos" };
+        }
+        if (!effect.damage_type && /affliction|aflit/i.test(String(effect.evidence || ""))) {
+          effect = { ...effect, damage_type: "affliction" };
+        }
+      }
       if (effect.type === "damage" && number(effect.amount) === null && effect.review_status === "manually_reviewed") {
         const evidence = String(effect.evidence || "");
         const explicitDamage = evidence.match(/(?:causando|causa|causar|causing|causes?|dealing|deals?)\s+(\d+)\s+(?:de\s+)?dano|(?:\b)(\d+)\s+damage/i);
