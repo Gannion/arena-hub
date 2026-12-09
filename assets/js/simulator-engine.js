@@ -127,6 +127,9 @@
     if (type === "destructible_defense_gain") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target) &&
       /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
+    if (["chakra_removal", "chakra_steal"].includes(type)) return number(effect.amount) !== null &&
+      effect.amount > 0 && ["enemy", "primary_enemy"].includes(target) &&
+      /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
     if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
     if (type === "cooldown_suppression") return target === "enemy" &&
       duration(effect.duration) !== null && !effect.trigger;
@@ -1581,6 +1584,32 @@
           effectUntil(state, side, target, durationRemaining(effect, state.round)), state.round);
       });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
+    }
+    if (type === "chakra_removal" || type === "chakra_steal") {
+      const selected = targets.length ? targets : [];
+      if (!selected.length) return [];
+      const enemyTeam = state.teams[1 - side];
+      const ownTeam = state.teams[side];
+      const resource = norm(effect.resource || "random_chakra");
+      const fixed = CHAKRA.find((key) => {
+        const token = norm(key);
+        return resource.includes(token) ||
+          (key === "Tai" && /taijutsu/.test(resource)) ||
+          (key === "Nin" && /ninjutsu/.test(resource)) ||
+          (key === "Gen" && /genjutsu/.test(resource)) ||
+          (key === "Blood" && /bloodline/.test(resource));
+      });
+      const changed = [];
+      for (let index = 0; index < amount; index += 1) {
+        const available = CHAKRA.filter((key) => enemyTeam.chakra[key] > 0 && (!fixed || key === fixed));
+        if (!available.length) break;
+        const key = fixed || available[Math.floor(state.random() * available.length)];
+        enemyTeam.chakra[key] -= 1;
+        if (type === "chakra_steal") ownTeam.chakra[key] += 1;
+        changed.push(key);
+      }
+      return [{ target: selected[0].name, effect: type,
+        value: changed.length ? changed.join(", ") : "nenhum chakra disponível" }];
     }
     if (type === "chakra_gain") {
       const selected = targets.length ? targets : [actor];
