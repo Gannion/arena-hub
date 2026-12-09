@@ -186,7 +186,7 @@ assert.ok(graph.candidates.some((item) =>
 const damageAmplificationByProvider = new Map([
   ["tsuchi-kin--unnerving-bells-3", 212],
   ["shizune--poison-mist-2", 375],
-  ["hatake-kakashi--summoning-ninja-dogs-2", 127],
+  ["hatake-kakashi--summoning-ninja-dogs-2", 128],
   ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 29]
 ]);
 assert.ok(graph.candidates.some((item) =>
@@ -209,6 +209,11 @@ assert.ok(graph.candidates.some((item) =>
   item.consumer_ability_id === "edo-tensei-hizashi-s--blasting-palm-chakra-expulsion-2" &&
   item.relation === "damage_amplification"),
   "Blasting Palm Chakra Expulsion deve entrar como consumidor não-Affliction do bônus de Poison Mist.");
+assert.ok(graph.candidates.some((item) =>
+  item.provider_ability_id === "hatake-kakashi--summoning-ninja-dogs-2" &&
+  item.consumer_ability_id === "edo-tensei-hizashi-s--blasting-palm-chakra-expulsion-2" &&
+  item.relation === "damage_amplification"),
+  "Blasting Palm Chakra Expulsion deve entrar como consumidor Chakra do bônus de Summoning Ninja Dogs.");
 for (const [providerId, expectedCount] of damageAmplificationByProvider) {
   const pairs = graph.candidates.filter((item) =>
     item.relation === "damage_amplification" && item.provider_ability_id === providerId);
