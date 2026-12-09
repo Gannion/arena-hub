@@ -93,7 +93,7 @@
     return profile.classes.includes(token) ||
       profile.classModifiers.some((modifier) => normalizeAbilityClass(modifier) === token);
   }
-  const supportedEffect = (effect) => {
+  const supportedEffect = (effect, ability) => {
     const type = norm(effect.type);
     const target = targetKind(effect);
     if (["damage", "piercing_damage", "affliction_damage"].includes(type)) {
@@ -246,7 +246,9 @@
       const shieldScalingBonus = target === "enemy" && /^cada \d+ pontos? de defesa destrut[ií]vel de .+$/.test(norm(effect.trigger));
       const targetDamageBonus = target === "all_enemies" && /^alvos afetados por .+$/.test(norm(effect.trigger)) &&
         duration(effect.duration) !== null;
-      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus || targetDamageBonus);
+      const immediateUseBonus = ["enemy", "all_enemies"].includes(target) &&
+        norm(effect.trigger) === norm("ao usar " + (ability?.name || ""));
+      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus || targetDamageBonus || immediateUseBonus);
     }
     return false;
   };
@@ -420,7 +422,7 @@
         reason: "Redução contínua de cooldown por duração ainda não é reproduzida; o motor só modela reduções pontuais." };
     }
     const unsupported = effects.filter((effect) =>
-      effect.review_status !== "manually_reviewed" || !supportedEffect(effect)
+      effect.review_status !== "manually_reviewed" || !supportedEffect(effect, ability)
     );
     if (unsupported.length) {
       return { supported: false, reason: "Inclui mecânica ainda não reproduzida: " + unsupported.map((item) => item.type).join(", ") + "." };
@@ -1200,6 +1202,14 @@
       return [];
     }
     if (type === "conditional_damage_bonus") {
+      if (["enemy", "all_enemies"].includes(target) &&
+          norm(effect.trigger) === norm("ao usar " + ability.name)) {
+        const selected = targets.length ? targets : (target === "all_enemies" ? alive(enemy) : []);
+        const kind = effect.damage_type === "piercing" ? "piercing_damage" :
+          effect.damage_type === "affliction" ? "affliction_damage" : "damage";
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: applyDamage(state, own, targetUnit, amount, kind, ability.name, actor), immediateBonus: true }));
+      }
       const lostHealthMatch = norm(effect.trigger).match(/^a cada (\d+) de vida que .+ tiver perdido$/);
       if (lostHealthMatch) {
         const interval = Number(lostHealthMatch[1]);
