@@ -233,7 +233,7 @@
     if (type === "ability_upgrade") return target === "self_abilities" && duration(effect.duration) !== null;
     if (type === "ability_upgrade") return target === "self_abilities" && duration(effect.duration) !== null;
     if (type === "conditional_healing_bonus") return number(effect.amount) !== null && (
-      (target === "self" && /^a cada \\d+ de vida que .+ tenha perdido$/.test(norm(effect.trigger))) ||
+      (target === "self" && /^a cada \d+ de vida que .+ tenha perdido$/.test(norm(effect.trigger))) ||
       (target === "self_or_ally" && /^.+ ativo$/.test(norm(effect.trigger)))
     );
     if (type === "conditional_damage") return (
