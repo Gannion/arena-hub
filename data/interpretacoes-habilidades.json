@@ -329,7 +329,7 @@
           "type": "ability_upgrade",
           "target": "self_abilities",
           "duration": "4 turnos",
-          "evidence": "Durante esse tempo, as <SkillText>habilidades<SkillText> de Sakura serão <Improvements>aprimoradas<Improvements>.",
+          "evidence": "Durante esse tempo,",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
