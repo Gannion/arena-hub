@@ -27954,9 +27954,31 @@
       "ability_id": "edo-tensei-hizashi-s--blasting-palm-chakra-expulsion-2",
       "character_variant_id": "edo-tensei-hizashi-s",
       "ability_name": "Blasting Palm Chakra Expulsion",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "amount": 20,
+          "evidence": "<Damage>20 de dano<Damage> a um inimigo",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "chakra_removal",
+          "target": "enemy",
+          "amount": 1,
+          "resource": "Taijutsu",
+          "evidence": "<Effects>removendo 1 taijutsu<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O chakra pertence ao pool compartilhado da equipe adversária."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 20 de dano ao inimigo e remove 1 chakra de Taijutsu da equipe adversária. O recurso é compartilhado pela equipe no simulador.",
       "conditions": []
     },
     {
@@ -28219,9 +28241,34 @@
       "ability_id": "edo-tensei-madara-s--parasitic-blossom-8",
       "character_variant_id": "edo-tensei-madara-s",
       "ability_name": "Parasitic Blossom",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "chakra_removal",
+          "target": "enemy",
+          "amount": 1,
+          "resource": "random_chakra",
+          "evidence": "<Effects>removendo 1 chakra aleatório<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O chakra pertence ao pool compartilhado da equipe adversária."
+          ]
+        },
+        {
+          "type": "chakra_steal",
+          "target": "enemy",
+          "amount": 1,
+          "resource": "random_chakra",
+          "evidence": "<Effects>roubando outro chakra aleatório<Effects> dele",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O chakra roubado é transferido para a equipe de Madara."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Remove um chakra aleatório da equipe inimiga e rouba outro chakra aleatório, transferindo-o para a equipe de Madara.",
       "conditions": []
     },
     {
@@ -29312,13 +29359,15 @@
       "edo-tensei-madara-s--gunbai-deflection-6",
       "edo-tensei-madara-s--battlefield-rampage-7",
       "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
-      "edo-tensei-utakata-s--six-tails-acidic-haze-3"
+      "edo-tensei-utakata-s--six-tails-acidic-haze-3",
+      "edo-tensei-hizashi-s--blasting-palm-chakra-expulsion-2",
+      "edo-tensei-madara-s--parasitic-blossom-8"
     ],
-    "reviewed_count": 1041,
+    "reviewed_count": 1043,
     "reviewed_at": "2026-12-09",
-    "reviewed_effects_count": 1751,
+    "reviewed_effects_count": 1755,
     "reviewed_conditions_count": 5,
-    "reviewed_effects_and_conditions_count": 1756,
+    "reviewed_effects_and_conditions_count": 1760,
     "normalized_target_scopes": 589,
     "generic_targets_remaining": 0,
     "mixed_recipient_effects": 87
