@@ -25,6 +25,8 @@ Foram adicionados cenários que reproduzem a ordem real da partida:
 3. Redução de dano aplicada pela equipe 1 continua ativa contra o próximo ataque.
 4. Marca de 1 turno aplicada pela equipe 1 permanece até a próxima ação da equipe 0.
 5. Estado de habilidade que habilita um pré-requisito permanece disponível no próximo turno próprio da equipe 1.
+6. Stun e marca de um turno aplicados pela equipe 1 permanecem ativos durante a próxima ação da equipe 0.
+7. Defesa destrutível e redução plana de dano aplicadas pela equipe 1 protegem contra o ataque seguinte da equipe 0.
 
 Os testes anteriores de counters reativos continuam cobrindo armadilhas ofensivas e proteção de aliados aplicadas pelo segundo jogador.
 
@@ -33,8 +35,9 @@ Os testes anteriores de counters reativos continuam cobrindo armadilhas ofensiva
 - `testar-simulador` passou com os novos cenários.
 - Auditoria autônoma: 14/14 verificações aprovadas no commit `13e15eb3` para os cenários de imunidade, invulnerabilidade, redução de dano e marca.
 - Os cinco cenários de regressão, incluindo o estado de habilidade com pré-requisito, passaram em `testar-simulador` no commit `da0e63be`.
-- Auditoria autônoma: **14/14 verificações aprovadas** no workflow de validação desse commit.
-- A publicação Pages do snapshot subsequente está em build; o deploy ainda precisa ser confirmado.
+- Auditoria autônoma: **14/14 verificações aprovadas** no commit `1dab6fca`, incluindo os cenários adicionais de stun, marca, defesa destrutível e redução de dano.
+- Coleta oficial: aprovada para o mesmo commit.
+- O snapshot subsequente `17c20676` está em publicação Pages; o deploy ainda precisa ser confirmado.
 
 ## Limite
 
