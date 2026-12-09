@@ -2541,7 +2541,7 @@ const irukaRandomShieldDataFixture={characters,abilities:[irukaRandomShieldAttac
     {type:"ally_protection_application",target:"random_ally",affected_ability:"Shield Ally",evidence:"aplica Shield Ally em um aliado aleatório",review_status:"manually_reviewed"}
   ]}],
   [irukaRandomShieldSkillFixture.id,{review_status:"manually_reviewed",effects:[
-    {type:"damage_immunity",target:"ally",scope:"all",duration:"1 turno",evidence:"ignora todo dano por 1 turno",review_status:"manually_reviewed"}
+    {type:"damage_immunity",target:"ally",scope:"todo dano",duration:"1 turno",evidence:"ignora todo dano por 1 turno",review_status:"manually_reviewed"}
   ]}],
   [irukaRandomIncomingAttackFixture.id,{review_status:"manually_reviewed",effects:[
     {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
