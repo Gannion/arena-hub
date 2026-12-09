@@ -2681,3 +2681,26 @@ assert.equal(cooldownFreezeState.teams[1].ownTurn,5);
 assert.equal(engine.availableSkills(cooldownFreezeState,1,cooldownFreezeState.teams[1].members[0])
   .some((item)=>item.ability.id===cooldownTrackedAbility.id),true,
   "A habilidade deve voltar a ficar disponível no quinto turno próprio.");
+
+
+// Efeitos hostis de duração curta aplicados pela equipe 1 devem sobreviver
+// à transição para a próxima ação da equipe 0 (stun e marca).
+const lateControl={id:"b1-late-control",character_variant_id:"b1",name:"Late Control",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const lateControlData={characters,abilities:[lateControl],interpretations:new Map([
+  [lateControl.id,{review_status:"manually_reviewed",effects:[
+    {type:"stun",target:"enemy",scope:["all"],duration:"1 turno",evidence:"stuns all abilities for 1 turn",review_status:"manually_reviewed"},
+    {type:"mark",target:"enemy",duration:"1 turno",evidence:"marks the enemy for 1 turn",review_status:"manually_reviewed"}
+  ]}]
+])};
+const lateControlState=engine.createMatch({...teams,data:lateControlData,maxHealth:100,maxRounds:8,seed:935});
+engine.commitTurn(lateControlState,0,[]);
+lateControlState.teams[1].chakra.Tai=1;
+engine.commitTurn(lateControlState,1,[{characterId:"b1",abilityId:lateControl.id,targetId:"a1"}]);
+assert.equal(lateControlState.round,2);
+assert.equal(lateControlState.teams[0].members[0].stunned.length,1,
+  "Stun de 1 turno aplicado pela equipe 1 deve permanecer na próxima ação da equipe 0.");
+assert.equal(lateControlState.teams[0].members[0].marks.length,1,
+  "Marca de 1 turno aplicada pela equipe 1 deve permanecer na próxima ação da equipe 0.");
+assert.equal(engine.availableSkills(lateControlState,0,lateControlState.teams[0].members[0]).length,0,
+  "O stun de equipe 1 deve bloquear a habilidade no próximo turno da equipe 0.");
