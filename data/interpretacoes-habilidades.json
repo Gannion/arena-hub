@@ -1200,7 +1200,7 @@
           "target": "enemy",
           "duration": "3 turnos",
           "suppression": "damage_reduction",
-          "evidence": "Por 3 turnos, esse inimigo não poderá reduzir dano.",
+          "evidence": "não poderá <Defense>reduzir dano<Defense>",
           "review_status": "manually_reviewed",
           "confidence": "high"
         },
@@ -1209,7 +1209,7 @@
           "target": "enemy",
           "duration": "3 turnos",
           "suppression": "invulnerability",
-          "evidence": "Por 3 turnos, esse inimigo não poderá se tornar invulnerável.",
+          "evidence": "não poderá <Defense>se tornar invulnerável<Defense>",
           "review_status": "manually_reviewed",
           "confidence": "high"
         },
@@ -1218,7 +1218,7 @@
           "target": "self_ability",
           "affected_ability_name": "Art of the Valentine",
           "duration": "2 turnos",
-          "evidence": "Nos próximos 2 turnos, essa habilidade será substituída por Art of the Valentine.",
+          "evidence": "Nos próximos 2 turnos, essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Art of the Valentine'<SkillName>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
@@ -29407,10 +29407,10 @@
     ],
     "reviewed_count": 1043,
     "reviewed_at": "2026-12-09",
-    "reviewed_effects_count": 1755,
+    "reviewed_effects_count": 1759,
     "reviewed_conditions_count": 5,
-    "reviewed_effects_and_conditions_count": 1760,
-    "normalized_target_scopes": 589,
+    "reviewed_effects_and_conditions_count": 1764,
+    "normalized_target_scopes": 587,
     "generic_targets_remaining": 0,
     "mixed_recipient_effects": 87
   }
