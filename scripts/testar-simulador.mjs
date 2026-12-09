@@ -2273,3 +2273,29 @@ lateInvulnerabilityState.teams[0].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
 engine.commitTurn(lateInvulnerabilityState,0,[{characterId:"a1",abilityId:lateAttack.id,targetId:"b1"}]);
 assert.equal(lateInvulnerabilityState.teams[1].members[0].hp,100,
   "Invulnerabilidade ofensiva aplicada pela equipe 1 ao próprio usuário deve sobreviver até a ação adversária seguinte.");
+
+
+// Redução de dano e marcas também contam a duração a partir da próxima ação
+// adversária quando são aplicadas pelo segundo jogador.
+const lateDamageReduction={id:"b1-late-damage-reduction",character_variant_id:"b1",name:"Late Damage Reduction",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const lateMark={id:"b1-late-mark",character_variant_id:"b1",name:"Late Mark",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const lateTimingData={characters,abilities:[lateDamageReduction,lateMark,lateAttack],interpretations:new Map([
+  [lateDamageReduction.id,{effects:[{type:"damage_reduction",target:"self",amount:10,duration:"1 turno",evidence:"reduz 10 de dano recebido por 1 turno",review_status:"manually_reviewed"}]}],
+  [lateMark.id,{effects:[{type:"mark",target:"enemy",duration:"1 turno",evidence:"marca o inimigo por 1 turno",review_status:"manually_reviewed"}]}],
+  [lateAttack.id,{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]}]
+])};
+const lateReductionState=engine.createMatch({...teams,data:lateTimingData,maxHealth:100,maxRounds:8,seed:935});
+engine.commitTurn(lateReductionState,0,[]);
+lateReductionState.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateReductionState,1,[{characterId:"b1",abilityId:lateDamageReduction.id,targetId:"b1"}]);
+lateReductionState.teams[0].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateReductionState,0,[{characterId:"a1",abilityId:lateAttack.id,targetId:"b1"}]);
+assert.equal(lateReductionState.teams[1].members[0].hp,95,
+  "Redução de dano própria aplicada pela equipe 1 deve continuar ativa contra o próximo ataque da equipe 0.");
+
+const lateMarkState=engine.createMatch({...teams,data:lateTimingData,maxHealth:100,maxRounds:8,seed:936});
+engine.commitTurn(lateMarkState,0,[]);
+lateMarkState.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateMarkState,1,[{characterId:"b1",abilityId:lateMark.id,targetId:"a1"}]);
+assert.equal(lateMarkState.teams[0].members[0].marks.length,1,
+  "Marca de 1 turno aplicada pela equipe 1 deve sobreviver até a próxima ação da equipe 0.");
