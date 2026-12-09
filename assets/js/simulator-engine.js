@@ -1204,7 +1204,7 @@
           until: effectUntil(state, side, targetUnit, turns)
         }));
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
-          value: "65 de dano preparado para " + requiredAbilityName + " por " + turns + " turno(s)" }));
+          value: amount + " de dano preparado para " + requiredAbilityName + " por " + turns + " turno(s)" }));
       }
       const namedMark = norm(effect.trigger).match(/^alvo marcado por (.+)$/);
       if (namedMark) {
