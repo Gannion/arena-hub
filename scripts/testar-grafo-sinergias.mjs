@@ -403,8 +403,17 @@ assert.equal(graph.candidates.some((item) =>
   item.relation === "protection_window" &&
   item.provider_ability_id === "shinobi-alliance-bee-s--hachibi-chakra-cloak-3"), false,
   "Cura própria de Hachibi Chakra Cloak não pode ser usada como cura de um aliado consumidor.");
-assert.equal(graph.summary.relation_counts.protection_window, 237,
-  "A família de cura pós-custo deve excluir os 15 pares baseados em cura própria de Hachibi Chakra Cloak.");
+assert.equal(graph.summary.relation_counts.protection_window, 253,
+  "A família deve excluir a cura própria de Hachibi e incluir o novo custo próprio explícito de Cursed Seal of Heaven: Surge.");
+const ankoSelfCostPairs = graph.candidates.filter((item) =>
+  item.relation === "protection_window" &&
+  item.consumer_ability_id === "mitarashi-anko-s--cursed-seal-of-heaven-surge-2");
+assert.equal(ankoSelfCostPairs.length, 16,
+  "O dano Affliction não letal de Cursed Seal of Heaven: Surge deve cruzar os 16 provedores de cura aliada elegíveis.");
+assert.ok(ankoSelfCostPairs.every((item) =>
+  item.consumer_effect_type === "self_damage" &&
+  item.consumer_effect_target === "self"),
+  "Os candidatos de Anko devem preservar que o custo de vida é recebido pela própria Anko.");
 const karinChakraTransferCandidates = immunitySupportCandidates.filter((item) =>
   item.consumer_ability_id === "karin-s--chakra-transfer-3");
 assert.equal(karinChakraTransferCandidates.length, 2,
