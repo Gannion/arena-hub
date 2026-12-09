@@ -121,7 +121,11 @@ for (const record of analysisData.records || []) {
 const summary = interpretationsData.manual_review_summary || {};
 const manuallyReviewedAbilityCount = interpretations.filter((item) => item.review_status === "manually_reviewed").length;
 if (summary.reviewed_count !== manuallyReviewedAbilityCount) errors.push("Resumo de revisão diverge da quantidade de habilidades revisadas manualmente.");
-if (pendingManualInterpretationCount !== expectedPendingIds.size) errors.push("Fila oficial de interpretação manual incompleta ou divergente.");
+const reviewedQueuedCount = interpretations.filter((item) =>
+  expectedPendingIds.has(item.ability_id) && item.review_status === "manually_reviewed").length;
+if (pendingManualInterpretationCount + reviewedQueuedCount !== expectedPendingIds.size) {
+  errors.push("Fila oficial de interpretação manual incompleta ou divergente.");
+}
 if (expectedPendingIds.size !== 40) errors.push("A fila oficial da Major Update 2.1.4 deve conter 40 habilidades.");
 if (summary.reviewed_effects_count !== effectCount) errors.push("Resumo de revisão diverge da quantidade de efeitos.");
 if (summary.reviewed_conditions_count !== conditionCount) errors.push("Resumo de revisão diverge da quantidade de condições.");
