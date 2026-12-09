@@ -190,6 +190,9 @@
     }
     if (type === "ally_protection_application") return target === "random_ally" &&
       typeof effect.affected_ability === "string" && Boolean(effect.affected_ability.trim());
+    if (type === "skill_application") return target === "enemy_countered" &&
+      typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id) &&
+      /counter bem-sucedido/.test(norm(effect.trigger));
     if (type === "effect_application") return (effect.affected_ability === "Venom Stack" &&
       ["enemy", "all_other_enemies"].includes(target)) ||
       (effect.affected_ability === "Needle Marks" && target === "all_enemies" &&
@@ -418,7 +421,7 @@
       return { supported: false, reason: "Regra de encerramento por morte sem estado persistente vinculado na mesma habilidade." };
     }
     const targetFamilies = new Set(effects.filter((effect) =>
-      effect.type !== "self_damage" && targetKind(effect) !== "random_ally").map((effect) => {
+      effect.type !== "self_damage" && !["random_ally", "enemy_countered"].includes(targetKind(effect))).map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
       if (/enemy|enemies/.test(target)) return "enemy";
@@ -470,6 +473,7 @@
     unit.skills.forEach((item) => {
       const replacements = (item.support.effects || []).filter((effect) => effect.type === "ability_replacement");
       const allyApplications = (item.support.effects || []).filter((effect) => effect.type === "ally_protection_application");
+      const skillApplications = (item.support.effects || []).filter((effect) => effect.type === "skill_application");
       const costReductions = (item.support.effects || []).filter((effect) => effect.type === "cost_reduction" &&
         (effect.affected_ability || effect.affected_abilities));
       const namedBonuses = (item.support.effects || []).filter((effect) =>
@@ -517,6 +521,13 @@
         if (!alternate || !alternate.support.supported ||
             !(alternate.support.effects || []).every((entry) => targetKind(entry) === "ally")) {
           item.support = { supported: false, reason: "A habilidade de proteção aleatória não está disponível, validada ou direcionada a aliado no catálogo." };
+          break;
+        }
+      }
+      for (const effect of skillApplications) {
+        const alternate = unit.skills.find((candidate) => candidate.ability.id === effect.affected_ability_id);
+        if (!alternate || !alternate.support.supported) {
+          item.support = { supported: false, reason: "A habilidade aplicada após o counter não está disponível e validada no catálogo." };
           break;
         }
       }
@@ -1698,6 +1709,17 @@
         state.log.push({ type: "reactive", round: state.round, side: item.sourceSide,
           text: actor.name + " recebeu " + dealt + " de dano reativo de " + item.abilityName + " após o counter." });
       });
+      if (effect.followUpAbilityId) {
+        const protector = state.teams[effect.sourceSide].members.find((unit) => unit.id === effect.sourceId);
+        const followUp = protector?.skills.find((item) => item.ability.id === effect.followUpAbilityId);
+        if (protector && followUp?.support.supported) {
+          const followUpOutcomes = followUp.support.effects.flatMap((entry) =>
+            applyEffect(state, effect.sourceSide, protector, followUp.ability, entry, actor.id));
+          state.log.push({ type: "followup", round: state.round, side: effect.sourceSide,
+            text: followUp.ability.name + " foi aplicada em " + actor.name + " após o counter.",
+            outcomes: followUpOutcomes });
+        }
+      }
       if (effect.terminateOnCounter) {
         state.teams.flatMap((team) => team.members).forEach((unit) => {
           unit.reactiveEffects = unit.reactiveEffects.filter((item) =>
@@ -1768,6 +1790,13 @@
     const outcomes = reactive.countered ? [] :
       effectsToApply.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
     if (!reactive.countered) {
+      effectsToApply.filter((effect) => effect.type === "skill_application").forEach((effect) => {
+        const reactiveEffect = state.teams.flatMap((team) => team.members)
+          .flatMap((member) => member.reactiveEffects || [])
+          .find((entry) => entry.sourceId === unit.id && entry.abilityId === record.ability.id &&
+            !entry.consumed && ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(entry.type));
+        if (reactiveEffect) reactiveEffect.followUpAbilityId = effect.affected_ability_id;
+      });
       const resolvedTargets = reactiveTargetIds.map((id) =>
         state.teams[1 - side].members.find((targetUnit) => targetUnit.id === id && targetUnit.alive)).filter(Boolean);
       resolvedTargets.forEach((targetUnit) => {
