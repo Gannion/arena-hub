@@ -43,12 +43,12 @@
   "summary": {
     "character_variants": 236,
     "abilities": 1071,
-    "reviewed_interpretations": 1039,
-    "candidate_relations": 1401,
-    "consumer_variants_with_candidates": 217,
+    "reviewed_interpretations": 1041,
+    "candidate_relations": 1417,
+    "consumer_variants_with_candidates": 218,
     "relation_counts": {
       "damage_amplification": 741,
-      "protection_window": 237,
+      "protection_window": 253,
       "resource_support": 50,
       "immunity_support": 20,
       "cleanse_support": 0,
@@ -59650,6 +59650,742 @@
     },
     {
       "id": "candidate-001259",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "haruno-sakura",
+      "provider_ability_id": "haruno-sakura--cure-2",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "<Defense>cura<Defense> a si mesma ou um aliado <Defense>em 20 de vida<Defense>.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "healing",
+      "provider_effect_target": "self_or_ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": 20,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": "life",
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."
+      ]
+    },
+    {
+      "id": "candidate-001260",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "nohara-rin",
+      "provider_ability_id": "nohara-rin--medical-kit-3",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Rin entrega seu kit médico a si mesma ou a um aliado, concedendo <Defense>15 pontos de redução de dano<Defense> e <Defense>curando 15 de vida<Defense> por 3 turnos.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": [
+        "self",
+        "ally"
+      ],
+      "provider_effect_type": "three_turn_damage_reduction_and_healing_over_time",
+      "provider_effect_target": "self_and_allies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; condições e ambiguidades estão discriminadas em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001261",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "shizune",
+      "provider_ability_id": "shizune--healing-resuscitation-regeneration-3",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Usando essa técnica avançada de cura, Shizune <Defense>cura<Defense> um aliado <Defense>em 35 de vida<Defense> e <Effects>remove<Effects> todas as <Classes>habilidades Affliction inimigas<Classes> dele.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "ally_healing_and_affliction_skill_removal",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; condições, custos e exceções estão discriminados em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001262",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "uzumaki-kushina",
+      "provider_ability_id": "uzumaki-kushina--life-transfer-5",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "cura",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "healing",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": 25,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."
+      ]
+    },
+    {
+      "id": "candidate-001263",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "yamanaka-ino-s",
+      "provider_ability_id": "yamanaka-ino-s--rudimentary-healing-3",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Usando suas habilidades de cura, Ino <Defense>cura<Defense> um aliado <Defense>em 20 de vida<Defense>. Se Ino tiver <Classes>usado uma de suas outras habilidades<Classes> no turno anterior, esta habilidade <Improvements>curará 10 de vida adicional<Improvements>.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "ally_heal_with_previous_turn_condition",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ]
+    },
+    {
+      "id": "candidate-001264",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "shizune-s",
+      "provider_ability_id": "shizune-s--full-team-recovery-1",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "em 15 de vida",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "healing",
+      "provider_effect_target": "self_and_allies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": 15,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."
+      ]
+    },
+    {
+      "id": "candidate-001265",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "shee-s",
+      "provider_ability_id": "shee-s--ally-heal-2",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Usando Ally Heal, Shee cura a si mesmo ou um aliado em 25 de vida.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": [
+        "self",
+        "ally"
+      ],
+      "provider_effect_type": "healing",
+      "provider_effect_target": "self_and_allies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; gatilhos, duração e pré-requisitos estão discriminados em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001266",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "karin-s",
+      "provider_ability_id": "karin-s--chakra-transfer-3",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Karin permite que um aliado a morda, transferindo seu chakra para ele. Esse aliado será <Defense>curado em 35<Defense> de vida e Karin <Damage>receberá 5 de dano affliction<Damage>*.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": [
+        "self",
+        "ally"
+      ],
+      "provider_effect_type": "ally_healing_and_chakra_transfer_with_self_affliction_cost",
+      "provider_effect_target": "mixed",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; condições, valores não especificados e sinergias estão discriminados em review_notes.",
+        "O efeito tem destinatários mistos; usar o modo aliado e selecionar o personagem que sofreu o custo, não o modo inimigo.",
+        "Chakra Transfer cura o aliado escolhido em 35, mas Karin paga 5 de dano Affliction; o destinatário da cura precisa ser o personagem que sofreu o custo da habilidade consumidora."
+      ]
+    },
+    {
+      "id": "candidate-001267",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "juugo-s",
+      "provider_ability_id": "juugo-s--fusion-3",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Juugo escolhe um aliado, <Defense>recuperando 25 de vida<Defense> e concedendo a ele <Defense>10 pontos de defesa destrutível permanente<Defense>. Cada vez que Juugo usar esta habilidade, o <Classes>cooldown<Classes> das <SkillText>habilidades de Juugo<SkillText> será <Effects>aumentado em 1<Effects>.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": [
+        "self",
+        "ally"
+      ],
+      "provider_effect_type": "ally_heal_permanent_defense_and_self_cooldown_penalty",
+      "provider_effect_target": "self_and_allies",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; condições, sequência e interações estão discriminadas em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001268",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "tsunade-s",
+      "provider_ability_id": "tsunade-s--network-healing-5",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "curando aquele personagem em 20 de vida",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "healing",
+      "provider_effect_target": "self_or_ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": 20,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida."
+      ]
+    },
+    {
+      "id": "candidate-001269",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "nagato-s",
+      "provider_ability_id": "nagato-s--samsara-of-heavenly-life-3",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Nagato (S) usa Samsara of Heavenly Life para <Defense>curar todos os aliados em 40 de vida<Defense>. Qualquer <Classes>aliado morto<Classes> na equipe de Nagato será <Classes>revivido<Classes> com <Defense>30 de vida<Defense> e ficará <Defense>invulnerável<Defense> por 1 turno. Nagato <Damage>perderá 50% de sua vida atual<Damage>* para cada <Classes>aliado revivido<Classes> por esta habilidade.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "team_healing_revival_invulnerability_and_per_revive_self_health_cost",
+      "provider_effect_target": "ally_or_team",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; condições, custos e interações estão discriminados em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001270",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "shinobi-alliance-shino-s",
+      "provider_ability_id": "shinobi-alliance-shino-s--bug-barrier-3",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Shino cria uma barreira massiva de insetos para defender sua equipe. Por 1 turno, Shino e seus aliados se curarão em 15 de vida e ganharão 15 pontos de defesa destrutível. Após isso, eles irão curar 5 de vida permanentemente nos próximos turnos. Essa habilidade termina se Shino morrer, e será re-aplicada se usada enquanto ativa.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "team_healing_destructible_defense_and_recurring_healing",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; gatilhos, condições e interações estão discriminados em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001271",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "shinobi-alliance-tsunade-s",
+      "provider_ability_id": "shinobi-alliance-tsunade-s--enhanced-healing-palm-2",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Tsunade canaliza chakra em um aliado, curando-o em 30 de vida. Além disso, esse personagem curará mais 10 de vida por 2 turnos. Se estiver fortalecida, esta habilidade curará 40 de vida e o efeito secundário durará 1 turno adicional.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "ally_healing_over_time_and_strengthened_heal_upgrade",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; condições, sequência e exceções estão discriminadas em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001272",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "edo-tensei-itachi-s",
+      "provider_ability_id": "edo-tensei-itachi-s--edo-tensei-kotoamatsukami-6",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "curar instantaneamente para 40 de vida",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "conditional_healing",
+      "provider_effect_target": "marked_ally",
+      "provider_effect_trigger": "vida do alvo marcado cair para 5 ou menos",
+      "provider_effect_duration": null,
+      "provider_effect_amount": 40,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "A cura é condicional: só ocorre quando vida do alvo marcado cair para 5 ou menos; não conte com recuperação imediata antes desse gatilho."
+      ]
+    },
+    {
+      "id": "candidate-001273",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "sennin-kabuto-s",
+      "provider_ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Kabuto <Effects>iguala a vida<Effects> dele e a de um aliado. Depois disso, esse aliado <Defense>cura 15 de vida<Defense> e tem seus <Effects>cooldowns ativos reduzidos em 1 turno<Effects>. Por 3 turnos, essa habilidade será <Effects>substituída<Effects> por <SkillName>'White Snake Bite'<SkillName>.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "ally_life_equalization_healing_cooldown_reduction_and_skill_replacement",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; ordem de resolução, custos e ressalvas estão discriminados em review_notes."
+      ]
+    },
+    {
+      "id": "candidate-001274",
+      "consumer_character_variant_id": "mitarashi-anko-s",
+      "consumer_ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "provider_character_variant_id": "young-kushina",
+      "provider_ability_id": "young-kushina--red-hot-habanero-1",
+      "relation": "protection_window",
+      "evidence_level": "candidate",
+      "review_status": "requires_manual_pair_review",
+      "consumer_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+      "consumer_effect_type": "self_damage",
+      "consumer_effect_target": "self",
+      "consumer_effect_trigger": null,
+      "consumer_effect_duration": null,
+      "consumer_effect_amount": 10,
+      "consumer_effect_resource": null,
+      "consumer_effect_scope": null,
+      "consumer_effect_limitations": [
+        "O dano não pode eliminar Anko."
+      ],
+      "consumer_ability_classes": [
+        "affliction"
+      ],
+      "provider_evidence": "Kushina usa sua força para proteger um aliado. Nos próximos 3 turnos, se Kushina usar 'Fierce Punch' ou 'Dropping Kick', o aliado protegido irá curar 15 de vida. Durante esse tempo, ela irá ignorar efeitos atordoantes.",
+      "provider_effect_component": null,
+      "provider_effect_recipient_options": null,
+      "provider_effect_type": "ally_heal_triggered_by_named_skills_and_stun_immunity",
+      "provider_effect_target": "ally",
+      "provider_effect_trigger": null,
+      "provider_effect_duration": null,
+      "provider_effect_amount": null,
+      "provider_effect_multiplier": null,
+      "provider_effect_resource": null,
+      "provider_effect_scope": null,
+      "provider_effect_limitations": [
+        "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ],
+      "reason": "A consumidora sofre dano/perda de vida própria e a provedora pode curar o mesmo aliado, recuperando parte do custo após sua aplicação.",
+      "caveats": [
+        "Cura não impede o custo: precisa resolver depois dele e atingir o mesmo personagem.",
+        "A cura pode compensar apenas parte do custo; comparar quantidade, repetição e duração.",
+        "Confirmar se o destinatário ainda pode receber cura e se a ordem de resolução permite recuperar a vida perdida.",
+        "Efeito composto; detalhes e condições estão discriminados em review_notes. Não extrapolar além da descrição literal."
+      ]
+    },
+    {
+      "id": "candidate-001275",
       "consumer_character_variant_id": "edo-tensei-madara-s",
       "consumer_ability_id": "edo-tensei-madara-s--battlefield-rampage-7",
       "provider_character_variant_id": "tsuchi-kin",
@@ -59697,7 +60433,7 @@
       ]
     },
     {
-      "id": "candidate-001260",
+      "id": "candidate-001276",
       "consumer_character_variant_id": "edo-tensei-madara-s",
       "consumer_ability_id": "edo-tensei-madara-s--battlefield-rampage-7",
       "provider_character_variant_id": "shizune",
@@ -59745,7 +60481,7 @@
       ]
     },
     {
-      "id": "candidate-001261",
+      "id": "candidate-001277",
       "consumer_character_variant_id": "sarutobi-konohamaru-s",
       "consumer_ability_id": "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
       "provider_character_variant_id": "young-konan-s",
@@ -59791,7 +60527,7 @@
       ]
     },
     {
-      "id": "candidate-001262",
+      "id": "candidate-001278",
       "consumer_character_variant_id": "sarutobi-konohamaru-s",
       "consumer_ability_id": "sarutobi-konohamaru-s--shuriken-shadow-clone-barrage-3",
       "provider_character_variant_id": "yamashiro-aoba-s",
@@ -59837,7 +60573,7 @@
       ]
     },
     {
-      "id": "candidate-001263",
+      "id": "candidate-001279",
       "consumer_character_variant_id": "rock-lee",
       "consumer_ability_id": "rock-lee--high-speed-taijutsu-1",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -59881,7 +60617,7 @@
       ]
     },
     {
-      "id": "candidate-001264",
+      "id": "candidate-001280",
       "consumer_character_variant_id": "jiraiya",
       "consumer_ability_id": "jiraiya--toad-oil-flame-bullet-5",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -59924,7 +60660,7 @@
       ]
     },
     {
-      "id": "candidate-001265",
+      "id": "candidate-001281",
       "consumer_character_variant_id": "maito-gai-s",
       "consumer_ability_id": "maito-gai-s--gai-nunchaku-style-1",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -59968,7 +60704,7 @@
       ]
     },
     {
-      "id": "candidate-001266",
+      "id": "candidate-001282",
       "consumer_character_variant_id": "deva-path-pein-s",
       "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
       "provider_character_variant_id": "uzumaki-kushina",
@@ -60011,7 +60747,7 @@
       ]
     },
     {
-      "id": "candidate-001267",
+      "id": "candidate-001283",
       "consumer_character_variant_id": "rock-lee",
       "consumer_ability_id": "rock-lee--high-speed-taijutsu-1",
       "provider_character_variant_id": "tsuchikage-s",
@@ -60054,7 +60790,7 @@
       ]
     },
     {
-      "id": "candidate-001268",
+      "id": "candidate-001284",
       "consumer_character_variant_id": "jiraiya",
       "consumer_ability_id": "jiraiya--toad-oil-flame-bullet-5",
       "provider_character_variant_id": "tsuchikage-s",
@@ -60096,7 +60832,7 @@
       ]
     },
     {
-      "id": "candidate-001269",
+      "id": "candidate-001285",
       "consumer_character_variant_id": "uzumaki-naruto",
       "consumer_ability_id": "uzumaki-naruto--passive-kyuubi-s-chakra-awakening-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60137,7 +60873,7 @@
       ]
     },
     {
-      "id": "candidate-001270",
+      "id": "candidate-001286",
       "consumer_character_variant_id": "haruno-sakura",
       "consumer_ability_id": "haruno-sakura--cure-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60178,7 +60914,7 @@
       ]
     },
     {
-      "id": "candidate-001271",
+      "id": "candidate-001287",
       "consumer_character_variant_id": "haku",
       "consumer_ability_id": "haku--demonic-ice-mirrors-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60221,7 +60957,7 @@
       ]
     },
     {
-      "id": "candidate-001272",
+      "id": "candidate-001288",
       "consumer_character_variant_id": "nohara-rin",
       "consumer_ability_id": "nohara-rin--healing-touch-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60264,7 +61000,7 @@
       ]
     },
     {
-      "id": "candidate-001273",
+      "id": "candidate-001289",
       "consumer_character_variant_id": "nohara-rin",
       "consumer_ability_id": "nohara-rin--medical-kit-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60307,7 +61043,7 @@
       ]
     },
     {
-      "id": "candidate-001274",
+      "id": "candidate-001290",
       "consumer_character_variant_id": "demon-brothers",
       "consumer_ability_id": "demon-brothers--bladed-gauntlet-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60349,7 +61085,7 @@
       ]
     },
     {
-      "id": "candidate-001275",
+      "id": "candidate-001291",
       "consumer_character_variant_id": "demon-brothers",
       "consumer_ability_id": "demon-brothers--puddle-illusion-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60390,7 +61126,7 @@
       ]
     },
     {
-      "id": "candidate-001276",
+      "id": "candidate-001292",
       "consumer_character_variant_id": "oboro",
       "consumer_ability_id": "oboro--haze-clones-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60433,7 +61169,7 @@
       ]
     },
     {
-      "id": "candidate-001277",
+      "id": "candidate-001293",
       "consumer_character_variant_id": "sakon",
       "consumer_ability_id": "sakon--parasite-demon-technique-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60477,7 +61213,7 @@
       ]
     },
     {
-      "id": "candidate-001278",
+      "id": "candidate-001294",
       "consumer_character_variant_id": "sakon",
       "consumer_ability_id": "sakon--rest-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60521,7 +61257,7 @@
       ]
     },
     {
-      "id": "candidate-001279",
+      "id": "candidate-001295",
       "consumer_character_variant_id": "tsurugi-misumi",
       "consumer_ability_id": "tsurugi-misumi--tighten-joints-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60565,7 +61301,7 @@
       ]
     },
     {
-      "id": "candidate-001280",
+      "id": "candidate-001296",
       "consumer_character_variant_id": "mitarashi-anko",
       "consumer_ability_id": "mitarashi-anko--hidden-shadow-snake-hand-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60608,7 +61344,7 @@
       ]
     },
     {
-      "id": "candidate-001281",
+      "id": "candidate-001297",
       "consumer_character_variant_id": "shizune",
       "consumer_ability_id": "shizune--healing-resuscitation-regeneration-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60651,7 +61387,7 @@
       ]
     },
     {
-      "id": "candidate-001282",
+      "id": "candidate-001298",
       "consumer_character_variant_id": "yakushi-kabuto",
       "consumer_ability_id": "yakushi-kabuto--secret-healing-wound-destruction-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60695,7 +61431,7 @@
       ]
     },
     {
-      "id": "candidate-001283",
+      "id": "candidate-001299",
       "consumer_character_variant_id": "uzumaki-kushina",
       "consumer_ability_id": "uzumaki-kushina--life-transfer-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60736,7 +61472,7 @@
       ]
     },
     {
-      "id": "candidate-001284",
+      "id": "candidate-001300",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--revitalizing-heal-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60779,7 +61515,7 @@
       ]
     },
     {
-      "id": "candidate-001285",
+      "id": "candidate-001301",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--major-summoning-katsuyu-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60822,7 +61558,7 @@
       ]
     },
     {
-      "id": "candidate-001286",
+      "id": "candidate-001302",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--creation-rebirth-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60866,7 +61602,7 @@
       ]
     },
     {
-      "id": "candidate-001287",
+      "id": "candidate-001303",
       "consumer_character_variant_id": "tsunade",
       "consumer_ability_id": "tsunade--tongue-tooth-sticky-acid-6",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60909,7 +61645,7 @@
       ]
     },
     {
-      "id": "candidate-001288",
+      "id": "candidate-001304",
       "consumer_character_variant_id": "shodai-hokage",
       "consumer_ability_id": "shodai-hokage--birth-of-the-trees-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60952,7 +61688,7 @@
       ]
     },
     {
-      "id": "candidate-001289",
+      "id": "candidate-001305",
       "consumer_character_variant_id": "gaara-rehabilitated",
       "consumer_ability_id": "gaara-rehabilitated--sand-mastery-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -60996,7 +61732,7 @@
       ]
     },
     {
-      "id": "candidate-001290",
+      "id": "candidate-001306",
       "consumer_character_variant_id": "gaara-rehabilitated",
       "consumer_ability_id": "gaara-rehabilitated--quicksand-waterfall-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61039,7 +61775,7 @@
       ]
     },
     {
-      "id": "candidate-001291",
+      "id": "candidate-001307",
       "consumer_character_variant_id": "gaara-rehabilitated",
       "consumer_ability_id": "gaara-rehabilitated--shield-of-shukaku-4",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61082,7 +61818,7 @@
       ]
     },
     {
-      "id": "candidate-001292",
+      "id": "candidate-001308",
       "consumer_character_variant_id": "drunken-lee",
       "consumer_ability_id": "drunken-lee--unpredictable-assault-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61126,7 +61862,7 @@
       ]
     },
     {
-      "id": "candidate-001293",
+      "id": "candidate-001309",
       "consumer_character_variant_id": "cursed-seal-mizuki",
       "consumer_ability_id": "cursed-seal-mizuki--curse-seal-tiger-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61167,7 +61903,7 @@
       ]
     },
     {
-      "id": "candidate-001294",
+      "id": "candidate-001310",
       "consumer_character_variant_id": "kyuubi-naruto",
       "consumer_ability_id": "kyuubi-naruto--kyuubi-chakra-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61211,7 +61947,7 @@
       ]
     },
     {
-      "id": "candidate-001295",
+      "id": "candidate-001311",
       "consumer_character_variant_id": "shukaku-gaara",
       "consumer_ability_id": "shukaku-gaara--sand-claw-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61253,7 +61989,7 @@
       ]
     },
     {
-      "id": "candidate-001296",
+      "id": "candidate-001312",
       "consumer_character_variant_id": "shukaku-gaara",
       "consumer_ability_id": "shukaku-gaara--sand-transformation-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61294,7 +62030,7 @@
       ]
     },
     {
-      "id": "candidate-001297",
+      "id": "candidate-001313",
       "consumer_character_variant_id": "uzumaki-naruto-s",
       "consumer_ability_id": "uzumaki-naruto-s--kyuubi-boost-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61338,7 +62074,7 @@
       ]
     },
     {
-      "id": "candidate-001298",
+      "id": "candidate-001314",
       "consumer_character_variant_id": "haruno-sakura-s",
       "consumer_ability_id": "haruno-sakura-s--trained-healing-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61381,7 +62117,7 @@
       ]
     },
     {
-      "id": "candidate-001299",
+      "id": "candidate-001315",
       "consumer_character_variant_id": "inuzuka-kiba-s",
       "consumer_ability_id": "inuzuka-kiba-s--man-beast-clone-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61422,7 +62158,7 @@
       ]
     },
     {
-      "id": "candidate-001300",
+      "id": "candidate-001316",
       "consumer_character_variant_id": "yamanaka-ino-s",
       "consumer_ability_id": "yamanaka-ino-s--rudimentary-healing-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61465,7 +62201,7 @@
       ]
     },
     {
-      "id": "candidate-001301",
+      "id": "candidate-001317",
       "consumer_character_variant_id": "tenten-s",
       "consumer_ability_id": "tenten-s--weapon-upgrade-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61506,7 +62242,7 @@
       ]
     },
     {
-      "id": "candidate-001302",
+      "id": "candidate-001318",
       "consumer_character_variant_id": "rock-lee-s",
       "consumer_ability_id": "rock-lee-s--fiery-spirit-6",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61547,7 +62283,7 @@
       ]
     },
     {
-      "id": "candidate-001303",
+      "id": "candidate-001319",
       "consumer_character_variant_id": "sarutobi-asuma-s",
       "consumer_ability_id": "sarutobi-asuma-s--thousand-armed-murder-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61589,7 +62325,7 @@
       ]
     },
     {
-      "id": "candidate-001304",
+      "id": "candidate-001320",
       "consumer_character_variant_id": "nara-shikaku-s",
       "consumer_ability_id": "nara-shikaku-s--problem-analysis-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61630,7 +62366,7 @@
       ]
     },
     {
-      "id": "candidate-001305",
+      "id": "candidate-001321",
       "consumer_character_variant_id": "shizune-s",
       "consumer_ability_id": "shizune-s--full-team-recovery-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61671,7 +62407,7 @@
       ]
     },
     {
-      "id": "candidate-001306",
+      "id": "candidate-001322",
       "consumer_character_variant_id": "aburame-torune-s",
       "consumer_ability_id": "aburame-torune-s--armor-of-venom-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61715,7 +62451,7 @@
       ]
     },
     {
-      "id": "candidate-001307",
+      "id": "candidate-001323",
       "consumer_character_variant_id": "aburame-torune-s",
       "consumer_ability_id": "aburame-torune-s--jar-of-poison-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61759,7 +62495,7 @@
       ]
     },
     {
-      "id": "candidate-001308",
+      "id": "candidate-001324",
       "consumer_character_variant_id": "nii-yugito-s",
       "consumer_ability_id": "nii-yugito-s--nibi-transformation-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61802,7 +62538,7 @@
       ]
     },
     {
-      "id": "candidate-001309",
+      "id": "candidate-001325",
       "consumer_character_variant_id": "hachibi-bee-s",
       "consumer_ability_id": "hachibi-bee-s--hachibi-chakra-bones-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61845,7 +62581,7 @@
       ]
     },
     {
-      "id": "candidate-001310",
+      "id": "candidate-001326",
       "consumer_character_variant_id": "hachibi-bee-s",
       "consumer_ability_id": "hachibi-bee-s--lariat-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61889,7 +62625,7 @@
       ]
     },
     {
-      "id": "candidate-001311",
+      "id": "candidate-001327",
       "consumer_character_variant_id": "hachibi-bee-s",
       "consumer_ability_id": "hachibi-bee-s--hachibi-tailed-beast-bomb-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61933,7 +62669,7 @@
       ]
     },
     {
-      "id": "candidate-001312",
+      "id": "candidate-001328",
       "consumer_character_variant_id": "shee-s",
       "consumer_ability_id": "shee-s--ally-heal-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -61976,7 +62712,7 @@
       ]
     },
     {
-      "id": "candidate-001313",
+      "id": "candidate-001329",
       "consumer_character_variant_id": "four-tail-kyuubi-naruto-s",
       "consumer_ability_id": "four-tail-kyuubi-naruto-s--four-tails-transformation-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62017,7 +62753,7 @@
       ]
     },
     {
-      "id": "candidate-001314",
+      "id": "candidate-001330",
       "consumer_character_variant_id": "four-tail-kyuubi-naruto-s",
       "consumer_ability_id": "four-tail-kyuubi-naruto-s--kyuubi-chakra-gather-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62058,7 +62794,7 @@
       ]
     },
     {
-      "id": "candidate-001315",
+      "id": "candidate-001331",
       "consumer_character_variant_id": "sennin-naruto-s",
       "consumer_ability_id": "sennin-naruto-s--sage-revitalization-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62099,7 +62835,7 @@
       ]
     },
     {
-      "id": "candidate-001316",
+      "id": "candidate-001332",
       "consumer_character_variant_id": "orochimaru-s",
       "consumer_ability_id": "orochimaru-s--triple-rashoumon-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62140,7 +62876,7 @@
       ]
     },
     {
-      "id": "candidate-001317",
+      "id": "candidate-001333",
       "consumer_character_variant_id": "yakushi-kabuto-s",
       "consumer_ability_id": "yakushi-kabuto-s--charged-mystical-palm-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62184,7 +62920,7 @@
       ]
     },
     {
-      "id": "candidate-001318",
+      "id": "candidate-001334",
       "consumer_character_variant_id": "uchiha-sasuke-s",
       "consumer_ability_id": "uchiha-sasuke-s--passive-cursed-seal-protection-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62223,7 +62959,7 @@
       ]
     },
     {
-      "id": "candidate-001319",
+      "id": "candidate-001335",
       "consumer_character_variant_id": "karin-s",
       "consumer_ability_id": "karin-s--chakra-transfer-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62267,7 +63003,7 @@
       ]
     },
     {
-      "id": "candidate-001320",
+      "id": "candidate-001336",
       "consumer_character_variant_id": "juugo-s",
       "consumer_ability_id": "juugo-s--fusion-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62310,7 +63046,7 @@
       ]
     },
     {
-      "id": "candidate-001321",
+      "id": "candidate-001337",
       "consumer_character_variant_id": "mangekyou-sasuke-s",
       "consumer_ability_id": "mangekyou-sasuke-s--enton-amaterasu-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62353,7 +63089,7 @@
       ]
     },
     {
-      "id": "candidate-001322",
+      "id": "candidate-001338",
       "consumer_character_variant_id": "susanoo-sasuke-s",
       "consumer_ability_id": "susanoo-sasuke-s--sasuke-susano-o-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62394,7 +63130,7 @@
       ]
     },
     {
-      "id": "candidate-001323",
+      "id": "candidate-001339",
       "consumer_character_variant_id": "tsuchikage-s",
       "consumer_ability_id": "tsuchikage-s--rock-fist-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62436,7 +63172,7 @@
       ]
     },
     {
-      "id": "candidate-001324",
+      "id": "candidate-001340",
       "consumer_character_variant_id": "tsunade-s",
       "consumer_ability_id": "tsunade-s--katsuyu-s-colossal-form-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62477,7 +63213,7 @@
       ]
     },
     {
-      "id": "candidate-001325",
+      "id": "candidate-001341",
       "consumer_character_variant_id": "tsunade-s",
       "consumer_ability_id": "tsunade-s--medical-chakra-synchronization-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62518,7 +63254,7 @@
       ]
     },
     {
-      "id": "candidate-001326",
+      "id": "candidate-001342",
       "consumer_character_variant_id": "tsunade-s",
       "consumer_ability_id": "tsunade-s--network-healing-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62559,7 +63295,7 @@
       ]
     },
     {
-      "id": "candidate-001327",
+      "id": "candidate-001343",
       "consumer_character_variant_id": "senju-hashirama",
       "consumer_ability_id": "senju-hashirama--wood-release-true-thousand-hands-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62602,7 +63338,7 @@
       ]
     },
     {
-      "id": "candidate-001328",
+      "id": "candidate-001344",
       "consumer_character_variant_id": "uchiha-madara",
       "consumer_ability_id": "uchiha-madara--madara-susanoo-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62643,7 +63379,7 @@
       ]
     },
     {
-      "id": "candidate-001329",
+      "id": "candidate-001345",
       "consumer_character_variant_id": "uchiha-shisui-s",
       "consumer_ability_id": "uchiha-shisui-s--shisui-susanoo-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62684,7 +63420,7 @@
       ]
     },
     {
-      "id": "candidate-001330",
+      "id": "candidate-001346",
       "consumer_character_variant_id": "utakata-s",
       "consumer_ability_id": "utakata-s--rokubi-transformation-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62725,7 +63461,7 @@
       ]
     },
     {
-      "id": "candidate-001331",
+      "id": "candidate-001347",
       "consumer_character_variant_id": "karatachi-yagura",
       "consumer_ability_id": "karatachi-yagura--isobu-tailed-beast-bomb-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62768,7 +63504,7 @@
       ]
     },
     {
-      "id": "candidate-001332",
+      "id": "candidate-001348",
       "consumer_character_variant_id": "deidara-s",
       "consumer_ability_id": "deidara-s--clay-molds-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62811,7 +63547,7 @@
       ]
     },
     {
-      "id": "candidate-001333",
+      "id": "candidate-001349",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--clay-dolls-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62852,7 +63588,7 @@
       ]
     },
     {
-      "id": "candidate-001334",
+      "id": "candidate-001350",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--c2-dragon-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62893,7 +63629,7 @@
       ]
     },
     {
-      "id": "candidate-001335",
+      "id": "candidate-001351",
       "consumer_character_variant_id": "hiruko-sasori-s",
       "consumer_ability_id": "hiruko-sasori-s--puppet-reveal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62934,7 +63670,7 @@
       ]
     },
     {
-      "id": "candidate-001336",
+      "id": "candidate-001352",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--thousand-hands-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -62975,7 +63711,7 @@
       ]
     },
     {
-      "id": "candidate-001337",
+      "id": "candidate-001353",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63016,7 +63752,7 @@
       ]
     },
     {
-      "id": "candidate-001338",
+      "id": "candidate-001354",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63057,7 +63793,7 @@
       ]
     },
     {
-      "id": "candidate-001339",
+      "id": "candidate-001355",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--satetsu-kaiho-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63098,7 +63834,7 @@
       ]
     },
     {
-      "id": "candidate-001340",
+      "id": "candidate-001356",
       "consumer_character_variant_id": "true-form-sasori",
       "consumer_ability_id": "true-form-sasori--red-secret-technique-100-puppets-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63141,7 +63877,7 @@
       ]
     },
     {
-      "id": "candidate-001341",
+      "id": "candidate-001357",
       "consumer_character_variant_id": "kakuzu-s",
       "consumer_ability_id": "kakuzu-s--heart-steal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63185,7 +63921,7 @@
       ]
     },
     {
-      "id": "candidate-001342",
+      "id": "candidate-001358",
       "consumer_character_variant_id": "uchiha-itachi-s",
       "consumer_ability_id": "uchiha-itachi-s--mangekyou-overexertion-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63226,7 +63962,7 @@
       ]
     },
     {
-      "id": "candidate-001343",
+      "id": "candidate-001359",
       "consumer_character_variant_id": "yahiko-s",
       "consumer_ability_id": "yahiko-s--wild-rip-wave-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63269,7 +64005,7 @@
       ]
     },
     {
-      "id": "candidate-001344",
+      "id": "candidate-001360",
       "consumer_character_variant_id": "yahiko-s",
       "consumer_ability_id": "yahiko-s--water-pillar-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63312,7 +64048,7 @@
       ]
     },
     {
-      "id": "candidate-001345",
+      "id": "candidate-001361",
       "consumer_character_variant_id": "nagato-s",
       "consumer_ability_id": "nagato-s--samsara-of-heavenly-life-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63356,7 +64092,7 @@
       ]
     },
     {
-      "id": "candidate-001346",
+      "id": "candidate-001362",
       "consumer_character_variant_id": "naraka-path-pein-s",
       "consumer_ability_id": "naraka-path-pein-s--rejuvenation-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63399,7 +64135,7 @@
       ]
     },
     {
-      "id": "candidate-001347",
+      "id": "candidate-001363",
       "consumer_character_variant_id": "masked-man",
       "consumer_ability_id": "masked-man--summoning-kyuubi-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63440,7 +64176,7 @@
       ]
     },
     {
-      "id": "candidate-001348",
+      "id": "candidate-001364",
       "consumer_character_variant_id": "tobi-s",
       "consumer_ability_id": "tobi-s--hidden-izanagi-5",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63481,7 +64217,7 @@
       ]
     },
     {
-      "id": "candidate-001349",
+      "id": "candidate-001365",
       "consumer_character_variant_id": "shinobi-alliance-sakura-s",
       "consumer_ability_id": "shinobi-alliance-sakura-s--superior-healing-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63524,7 +64260,7 @@
       ]
     },
     {
-      "id": "candidate-001350",
+      "id": "candidate-001366",
       "consumer_character_variant_id": "shinobi-alliance-sakura-s",
       "consumer_ability_id": "shinobi-alliance-sakura-s--strength-of-a-hundred-seal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63567,7 +64303,7 @@
       ]
     },
     {
-      "id": "candidate-001351",
+      "id": "candidate-001367",
       "consumer_character_variant_id": "shinobi-alliance-sai-s",
       "consumer_ability_id": "shinobi-alliance-sai-s--great-beast-painting-ink-warriors-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63610,7 +64346,7 @@
       ]
     },
     {
-      "id": "candidate-001352",
+      "id": "candidate-001368",
       "consumer_character_variant_id": "shinobi-alliance-shino-s",
       "consumer_ability_id": "shinobi-alliance-shino-s--insect-assault-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63653,7 +64389,7 @@
       ]
     },
     {
-      "id": "candidate-001353",
+      "id": "candidate-001369",
       "consumer_character_variant_id": "shinobi-alliance-shino-s",
       "consumer_ability_id": "shinobi-alliance-shino-s--bug-barrier-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63696,7 +64432,7 @@
       ]
     },
     {
-      "id": "candidate-001354",
+      "id": "candidate-001370",
       "consumer_character_variant_id": "shinobi-alliance-shino-s",
       "consumer_ability_id": "shinobi-alliance-shino-s--bug-barrier-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63739,7 +64475,7 @@
       ]
     },
     {
-      "id": "candidate-001355",
+      "id": "candidate-001371",
       "consumer_character_variant_id": "shinobi-alliance-gaara-s",
       "consumer_ability_id": "shinobi-alliance-gaara-s--mother-s-absolute-defense-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63782,7 +64518,7 @@
       ]
     },
     {
-      "id": "candidate-001356",
+      "id": "candidate-001372",
       "consumer_character_variant_id": "shinobi-alliance-kankuro-s",
       "consumer_ability_id": "shinobi-alliance-kankuro-s--puppet-manipulation-father-and-mother-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63825,7 +64561,7 @@
       ]
     },
     {
-      "id": "candidate-001357",
+      "id": "candidate-001373",
       "consumer_character_variant_id": "shinobi-alliance-bee-s",
       "consumer_ability_id": "shinobi-alliance-bee-s--hachibi-chakra-cloak-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63868,7 +64604,7 @@
       ]
     },
     {
-      "id": "candidate-001358",
+      "id": "candidate-001374",
       "consumer_character_variant_id": "shinobi-alliance-bee-s",
       "consumer_ability_id": "shinobi-alliance-bee-s--hachibi-chakra-cloak-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63909,7 +64645,7 @@
       ]
     },
     {
-      "id": "candidate-001359",
+      "id": "candidate-001375",
       "consumer_character_variant_id": "shinobi-alliance-tsunade-s",
       "consumer_ability_id": "shinobi-alliance-tsunade-s--enhanced-healing-palm-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63952,7 +64688,7 @@
       ]
     },
     {
-      "id": "candidate-001360",
+      "id": "candidate-001376",
       "consumer_character_variant_id": "shinobi-alliance-tsunade-s",
       "consumer_ability_id": "shinobi-alliance-tsunade-s--tsunade-strength-of-a-hundred-seal-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -63995,7 +64731,7 @@
       ]
     },
     {
-      "id": "candidate-001361",
+      "id": "candidate-001377",
       "consumer_character_variant_id": "edo-tensei-haku-s",
       "consumer_ability_id": "edo-tensei-haku-s--low-temperature-enhancement-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64038,7 +64774,7 @@
       ]
     },
     {
-      "id": "candidate-001362",
+      "id": "candidate-001378",
       "consumer_character_variant_id": "edo-tensei-mangetsu-s",
       "consumer_ability_id": "edo-tensei-mangetsu-s--impure-world-regeneration-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64081,7 +64817,7 @@
       ]
     },
     {
-      "id": "candidate-001363",
+      "id": "candidate-001379",
       "consumer_character_variant_id": "edo-tensei-fuguki-s",
       "consumer_ability_id": "edo-tensei-fuguki-s--hardened-spikes-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64122,7 +64858,7 @@
       ]
     },
     {
-      "id": "candidate-001364",
+      "id": "candidate-001380",
       "consumer_character_variant_id": "edo-tensei-sasori-s",
       "consumer_ability_id": "edo-tensei-sasori-s--chakra-threads-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64165,7 +64901,7 @@
       ]
     },
     {
-      "id": "candidate-001365",
+      "id": "candidate-001381",
       "consumer_character_variant_id": "edo-tensei-itachi-s",
       "consumer_ability_id": "edo-tensei-itachi-s--edo-tensei-kotoamatsukami-6",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64206,7 +64942,7 @@
       ]
     },
     {
-      "id": "candidate-001366",
+      "id": "candidate-001382",
       "consumer_character_variant_id": "et-nidaime-mizukage-s",
       "consumer_ability_id": "et-nidaime-mizukage-s--major-summoning-giant-clam-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64247,7 +64983,7 @@
       ]
     },
     {
-      "id": "candidate-001367",
+      "id": "candidate-001383",
       "consumer_character_variant_id": "edo-tensei-yota-s",
       "consumer_ability_id": "edo-tensei-yota-s--weather-manipulation-rain-water-spheres-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64288,7 +65024,7 @@
       ]
     },
     {
-      "id": "candidate-001368",
+      "id": "candidate-001384",
       "consumer_character_variant_id": "edo-tensei-jiroubou-s",
       "consumer_ability_id": "edo-tensei-jiroubou-s--boulder-throw-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64329,7 +65065,7 @@
       ]
     },
     {
-      "id": "candidate-001369",
+      "id": "candidate-001385",
       "consumer_character_variant_id": "edo-tensei-kimimaro-s",
       "consumer_ability_id": "edo-tensei-kimimaro-s--shikotsumyaku-guard-4",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64370,7 +65106,7 @@
       ]
     },
     {
-      "id": "candidate-001370",
+      "id": "candidate-001386",
       "consumer_character_variant_id": "white-snake-kabuto-s",
       "consumer_ability_id": "white-snake-kabuto-s--snake-coil-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64414,7 +65150,7 @@
       ]
     },
     {
-      "id": "candidate-001371",
+      "id": "candidate-001387",
       "consumer_character_variant_id": "white-snake-kabuto-s",
       "consumer_ability_id": "white-snake-kabuto-s--edo-tensei-summoning-akatsuki-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64458,7 +65194,7 @@
       ]
     },
     {
-      "id": "candidate-001372",
+      "id": "candidate-001388",
       "consumer_character_variant_id": "sennin-kabuto-s",
       "consumer_ability_id": "sennin-kabuto-s--cursed-seal-life-giving-4",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64502,7 +65238,7 @@
       ]
     },
     {
-      "id": "candidate-001373",
+      "id": "candidate-001389",
       "consumer_character_variant_id": "young-kushina",
       "consumer_ability_id": "young-kushina--red-hot-habanero-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64545,7 +65281,7 @@
       ]
     },
     {
-      "id": "candidate-001374",
+      "id": "candidate-001390",
       "consumer_character_variant_id": "young-nagato-s",
       "consumer_ability_id": "young-nagato-s--rinnegan-dominion-1",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64588,7 +65324,7 @@
       ]
     },
     {
-      "id": "candidate-001375",
+      "id": "candidate-001391",
       "consumer_character_variant_id": "young-nagato-s",
       "consumer_ability_id": "young-nagato-s--amateur-shinra-tensei-3",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64631,7 +65367,7 @@
       ]
     },
     {
-      "id": "candidate-001376",
+      "id": "candidate-001392",
       "consumer_character_variant_id": "hanzo-of-the-salamander-s",
       "consumer_ability_id": "hanzo-of-the-salamander-s--antidote-2",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64674,7 +65410,7 @@
       ]
     },
     {
-      "id": "candidate-001377",
+      "id": "candidate-001393",
       "consumer_character_variant_id": "edo-tensei-madara-s",
       "consumer_ability_id": "edo-tensei-madara-s--gunbai-deflection-6",
       "provider_character_variant_id": "edo-tensei-hanzo-s",
@@ -64715,7 +65451,7 @@
       ]
     },
     {
-      "id": "candidate-001378",
+      "id": "candidate-001394",
       "consumer_character_variant_id": "inuzuka-tsume-s",
       "consumer_ability_id": "inuzuka-tsume-s--summon-kuromaru-1",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -64758,7 +65494,7 @@
       ]
     },
     {
-      "id": "candidate-001379",
+      "id": "candidate-001395",
       "consumer_character_variant_id": "maki-s",
       "consumer_ability_id": "maki-s--weighted-net-scroll-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -64803,7 +65539,7 @@
       ]
     },
     {
-      "id": "candidate-001380",
+      "id": "candidate-001396",
       "consumer_character_variant_id": "orochimaru-s",
       "consumer_ability_id": "orochimaru-s--snake-horde-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -64847,7 +65583,7 @@
       ]
     },
     {
-      "id": "candidate-001381",
+      "id": "candidate-001397",
       "consumer_character_variant_id": "utakata-s",
       "consumer_ability_id": "utakata-s--soap-bubble-1",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -64890,7 +65626,7 @@
       ]
     },
     {
-      "id": "candidate-001382",
+      "id": "candidate-001398",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--c2-dragon-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -64933,7 +65669,7 @@
       ]
     },
     {
-      "id": "candidate-001383",
+      "id": "candidate-001399",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -64976,7 +65712,7 @@
       ]
     },
     {
-      "id": "candidate-001384",
+      "id": "candidate-001400",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -65019,7 +65755,7 @@
       ]
     },
     {
-      "id": "candidate-001385",
+      "id": "candidate-001401",
       "consumer_character_variant_id": "deva-path-pein-s",
       "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -65062,7 +65798,7 @@
       ]
     },
     {
-      "id": "candidate-001386",
+      "id": "candidate-001402",
       "consumer_character_variant_id": "shinobi-alliance-kakashi-s",
       "consumer_ability_id": "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -65108,7 +65844,7 @@
       ]
     },
     {
-      "id": "candidate-001387",
+      "id": "candidate-001403",
       "consumer_character_variant_id": "shinobi-alliance-kiba-s",
       "consumer_ability_id": "shinobi-alliance-kiba-s--three-headed-wolf-2",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -65152,7 +65888,7 @@
       ]
     },
     {
-      "id": "candidate-001388",
+      "id": "candidate-001404",
       "consumer_character_variant_id": "edo-tensei-fuguki-s",
       "consumer_ability_id": "edo-tensei-fuguki-s--ranged-supression-3",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -65195,7 +65931,7 @@
       ]
     },
     {
-      "id": "candidate-001389",
+      "id": "candidate-001405",
       "consumer_character_variant_id": "edo-tensei-hanzo-s",
       "consumer_ability_id": "edo-tensei-hanzo-s--poison-sickle-1",
       "provider_character_variant_id": "sennin-kabuto-s",
@@ -65239,7 +65975,7 @@
       ]
     },
     {
-      "id": "candidate-001390",
+      "id": "candidate-001406",
       "consumer_character_variant_id": "inuzuka-tsume-s",
       "consumer_ability_id": "inuzuka-tsume-s--summon-kuromaru-1",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65281,7 +66017,7 @@
       ]
     },
     {
-      "id": "candidate-001391",
+      "id": "candidate-001407",
       "consumer_character_variant_id": "maki-s",
       "consumer_ability_id": "maki-s--weighted-net-scroll-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65325,7 +66061,7 @@
       ]
     },
     {
-      "id": "candidate-001392",
+      "id": "candidate-001408",
       "consumer_character_variant_id": "orochimaru-s",
       "consumer_ability_id": "orochimaru-s--snake-horde-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65368,7 +66104,7 @@
       ]
     },
     {
-      "id": "candidate-001393",
+      "id": "candidate-001409",
       "consumer_character_variant_id": "utakata-s",
       "consumer_ability_id": "utakata-s--soap-bubble-1",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65410,7 +66146,7 @@
       ]
     },
     {
-      "id": "candidate-001394",
+      "id": "candidate-001410",
       "consumer_character_variant_id": "true-art-deidara-s",
       "consumer_ability_id": "true-art-deidara-s--c2-dragon-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65452,7 +66188,7 @@
       ]
     },
     {
-      "id": "candidate-001395",
+      "id": "candidate-001411",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--poison-gas-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65494,7 +66230,7 @@
       ]
     },
     {
-      "id": "candidate-001396",
+      "id": "candidate-001412",
       "consumer_character_variant_id": "sasori-of-the-red-sand-s",
       "consumer_ability_id": "sasori-of-the-red-sand-s--iron-sand-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65536,7 +66272,7 @@
       ]
     },
     {
-      "id": "candidate-001397",
+      "id": "candidate-001413",
       "consumer_character_variant_id": "deva-path-pein-s",
       "consumer_ability_id": "deva-path-pein-s--universal-pull-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65578,7 +66314,7 @@
       ]
     },
     {
-      "id": "candidate-001398",
+      "id": "candidate-001414",
       "consumer_character_variant_id": "shinobi-alliance-kakashi-s",
       "consumer_ability_id": "shinobi-alliance-kakashi-s--lightning-transmission-cable-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65623,7 +66359,7 @@
       ]
     },
     {
-      "id": "candidate-001399",
+      "id": "candidate-001415",
       "consumer_character_variant_id": "shinobi-alliance-kiba-s",
       "consumer_ability_id": "shinobi-alliance-kiba-s--three-headed-wolf-2",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65666,7 +66402,7 @@
       ]
     },
     {
-      "id": "candidate-001400",
+      "id": "candidate-001416",
       "consumer_character_variant_id": "edo-tensei-fuguki-s",
       "consumer_ability_id": "edo-tensei-fuguki-s--ranged-supression-3",
       "provider_character_variant_id": "yamanaka-fu-s",
@@ -65708,7 +66444,7 @@
       ]
     },
     {
-      "id": "candidate-001401",
+      "id": "candidate-001417",
       "consumer_character_variant_id": "edo-tensei-hanzo-s",
       "consumer_ability_id": "edo-tensei-hanzo-s--poison-sickle-1",
       "provider_character_variant_id": "yamanaka-fu-s",
