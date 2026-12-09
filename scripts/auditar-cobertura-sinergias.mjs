@@ -28,7 +28,7 @@ let normalizedTargetCount = 0;
 let mixedRecipientCount = 0;
 let genericTargetCount = 0;
 const characterByName = new Map(characters.map((item) => [item.variant_name, item]));
-const slug = (value) => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+const slug = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const expectedPendingIds = new Set((stagingData.variants || []).flatMap((variant) => {
   const character = characterByName.get(variant.name);
