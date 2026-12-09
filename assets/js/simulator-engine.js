@@ -282,6 +282,9 @@
         !cost.every((item) => item === RANDOM || CHAKRA.includes(item))) {
       return { supported: false, reason: "Custo ou cooldown ausente/não reconhecido." };
     }
+    if (!interpretation || interpretation.review_status !== "manually_reviewed") {
+      return { supported: false, reason: "Interpretação sem revisão semântica manual; habilidade mantida fora do simulador." };
+    }
     const rawEffects = [...(interpretation?.effects || [])];
     (interpretation?.conditions || []).forEach((condition) => {
       if (condition.type === "required_ability_state" && condition.review_status === "manually_reviewed" &&
