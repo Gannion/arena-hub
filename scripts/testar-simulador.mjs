@@ -2611,3 +2611,32 @@ zakuFollowupState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
 assert.equal(engine.availableSkills(zakuFollowupState,0,zakuFollowupState.teams[0].members[0])
   .some((item)=>item.ability.id===zakuExtremeAirCutterFixture.id),true,
   "Air Cutter deve desbloquear Extreme Air Cutter para o próximo turno de Zaku.");
+
+
+// Habilidades desbloqueadas permanecem disponíveis enquanto o estado da
+// habilidade de origem estiver ativo, mesmo após expirar o marcador pontual.
+const persistentUnlockSource={id:"a1-persistent-unlock-source",character_variant_id:"a1",name:"Persistent Unlock Source",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const persistentUnlockedSkill={id:"a1-persistent-unlocked-skill",character_variant_id:"a1",name:"Persistent Unlocked Skill",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const persistentUnlockData={characters,abilities:[persistentUnlockSource,persistentUnlockedSkill],interpretations:new Map([
+  [persistentUnlockSource.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage_reduction",target:"self",amount:5,duration:"3 turnos",evidence:"reduz 5 de dano por 3 turnos",review_status:"manually_reviewed"},
+    {type:"ability_unlock",target:"self_ability",affected_ability_id:persistentUnlockedSkill.id,
+      duration:"enquanto Persistent Unlock Source estiver ativo",evidence:"desbloqueia Persistent Unlocked Skill enquanto o estado durar",review_status:"manually_reviewed"}
+  ]}],
+  [persistentUnlockedSkill.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+const persistentUnlockState=engine.createMatch({...teams,data:persistentUnlockData,maxHealth:100,maxRounds:8,seed:947});
+assert.equal(engine.availableSkills(persistentUnlockState,0,persistentUnlockState.teams[0].members[0])
+  .some((item)=>item.ability.id===persistentUnlockedSkill.id),false,
+  "A habilidade desbloqueada deve ficar oculta antes da ativação da origem.");
+persistentUnlockState.teams[0].chakra.Tai=1;
+engine.commitTurn(persistentUnlockState,0,[{characterId:"a1",abilityId:persistentUnlockSource.id,targetId:"a1"}]);
+engine.commitTurn(persistentUnlockState,1,[]);
+assert.equal(persistentUnlockState.round,2);
+assert.equal(engine.availableSkills(persistentUnlockState,0,persistentUnlockState.teams[0].members[0])
+  .some((item)=>item.ability.id===persistentUnlockedSkill.id),true,
+  "A habilidade desbloqueada deve continuar disponível enquanto o estado da origem estiver ativo.");
