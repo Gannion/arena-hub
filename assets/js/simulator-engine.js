@@ -1447,7 +1447,8 @@
         scope: (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_")),
         trigger: String(effect.trigger || "").toLowerCase(), amount: number(effect.amount) || 0,
         damageType: effect.damage_type === "piercing" ? "piercing_damage" : effect.damage_type === "affliction" ? "affliction_damage" : "damage",
-        // The opponent has already acted when side 1 arms a reaction, regardless of whether the protected unit is an ally or an enemy.\n        until: state.round + durationRemaining(effect, state.round) - 1 + (side === 1 ? 1 : 0), consumed: false,
+        // The opponent has already acted when side 1 arms a reaction, regardless of whether the protected unit is an ally or an enemy.
+        until: state.round + durationRemaining(effect, state.round) - 1 + (side === 1 ? 1 : 0), consumed: false,
         terminateOnCounter: type === "reactive_counter" && /primeira|first/i.test(String(effect.trigger || ""))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
