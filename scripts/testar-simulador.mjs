@@ -1862,7 +1862,9 @@ const cleanseInterpretations=new Map([
     {type:"damage_reduction",target:"self",amount:10,duration:"3 turnos",evidence:"10 damage reduction for 3 turns",review_status:"manually_reviewed"}
   ]}],
   [enemyStunAbility.id,{review_status:"manually_reviewed",effects:[
-    {type:"stun",target:"enemy",scope:["all"],duration:"2 turnos",evidence:"stun all abilities for 2 turns",review_status:"manually_reviewed"}
+    {type:"stun",target:"enemy",scope:["all"],duration:"2 turnos",evidence:"stun all abilities for 2 turns",review_status:"manually_reviewed"},
+    {type:"effect_suppression",target:"enemy",scope:"non_damage_effects",ability_scope:"offensive",duration:"2 turnos",
+      trigger:"próxima habilidade ofensiva do alvo",evidence:"anula efeitos não-danosos da próxima habilidade ofensiva",review_status:"manually_reviewed"}
   ]}]
 ]);
 const cleanseData={characters,abilities:[cleanseAbility,ownBuffAbility,enemyStunAbility],interpretations:cleanseInterpretations};
@@ -1879,6 +1881,10 @@ assert.equal(engine.abilitySupport(cleanseAbility,{effects:[
   {type:"effect_removal",target:"ally",evidence:"remove todos os efeitos ofensivos",trigger:"Kamui usada no aliado durante Tobi Sharingan",review_status:"manually_reviewed"}
 ]}).supported,false,
   "Limpeza condicionada a outra habilidade não pode ser executada como efeito imediato.");
+assert.equal(engine.abilitySupport(cleanseAbility,{effects:[
+  {type:"effect_removal",target:"enemy",scope:"all_offensive_effects",evidence:"remove todos os efeitos ofensivos",review_status:"manually_reviewed"}
+]}).supported,false,
+  "Limpeza genérica de efeitos ofensivos não pode ser aplicada ao inimigo; esse escopo é reservado ao próprio usuário ou aliado.");
 const cleanseState=engine.createMatch({...teams,data:cleanseData,maxHealth:100,maxRounds:8,seed:916});
 cleanseState.teams[0].chakra.Tai=1;
 engine.commitTurn(cleanseState,0,[{characterId:"a3",abilityId:ownBuffAbility.id,targetId:"a3"}]);
@@ -1890,6 +1896,8 @@ assert.equal(cleanseState.teams[0].members[2].damageReduction,10,
 engine.commitTurn(cleanseState,0,[{characterId:"a2",abilityId:cleanseAbility.id,targetId:"a1"}]);
 assert.equal(cleanseState.teams[0].members[0].stunned.length,0,
   "A limpeza deve remover o stun ofensivo aplicado pelo adversário.");
+assert.equal(cleanseState.teams[0].members[0].effectSuppressions.length,0,
+  "A limpeza de efeitos ofensivos também deve remover a supressão hostil de efeitos não-danosos.");
 assert.equal(cleanseState.teams[0].members[2].damageReduction,10,
   "A limpeza não pode apagar buffs próprios nem estados de origem aliada.");
 assert.ok(cleanseState.log.some((entry)=>entry.type==="action" &&
