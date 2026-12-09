@@ -226,7 +226,8 @@
         /^por cada .+ stack atual de .+$/.test(norm(effect.trigger))
       )) ||
       (target === "all_enemies" && number(effect.amount) !== null && /^inimigo com \d+ de vida ou menos$/.test(norm(effect.trigger))) ||
-      (target === "enemy" && number(effect.amount) !== null && /^alvo marcado por .+$/.test(norm(effect.trigger)))
+      (target === "enemy" && number(effect.amount) !== null && /^alvo marcado por .+$/.test(norm(effect.trigger))) ||
+      (target === "enemy" && number(effect.amount) !== null && /^.+ usado no alvo dentro de \d+ turnos?$/.test(norm(effect.trigger)))
     );
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
@@ -457,7 +458,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -563,6 +564,7 @@
       unit.stacks = unit.stacks.filter((effect) => effect.until === undefined || effect.until >= state.round);
       unit.reactiveEffects = unit.reactiveEffects.filter((effect) => effect.until === undefined || effect.until >= state.round);
       unit.damageTakenBonuses = (unit.damageTakenBonuses || []).filter((effect) => effect.until >= state.round);
+      unit.pendingConditionalDamage = (unit.pendingConditionalDamage || []).filter((effect) => effect.until >= state.round);
       unit.deathImmunities = (unit.deathImmunities || []).filter((effect) => effect.until >= state.round);
       unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
@@ -950,7 +952,7 @@
         const targetSide = sideOf(targetUnit);
         if (targetSide < 0) return;
         const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
-          "costModifiers", "suppressedMechanics", "effectSuppressions", "delayedDamage", "damageOverTime", "reactiveEffects", "damageTakenBonuses"];
+          "costModifiers", "suppressedMechanics", "effectSuppressions", "delayedDamage", "damageOverTime", "reactiveEffects", "damageTakenBonuses", "pendingConditionalDamage"];
         let count = 0;
         collections.forEach((key) => {
           const entries = Array.isArray(targetUnit[key]) ? targetUnit[key] : [];
@@ -1189,6 +1191,21 @@
           " por " + turns + " turno(s)" }];
     }
     if (type === "conditional_damage") {
+      const namedAbilityWindow = norm(effect.trigger).match(/^(.+) usado no alvo dentro de (\d+) turnos?$/);
+      if (namedAbilityWindow) {
+        const requiredAbilityName = namedAbilityWindow[1].trim();
+        const turns = Number(namedAbilityWindow[2]);
+        const selected = targets.length ? targets : [];
+        selected.forEach((targetUnit) => targetUnit.pendingConditionalDamage.push({
+          sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
+          sourceAbilityName: ability.name, requiredAbilityName, amount,
+          damageType: effect.damage_type === "piercing" ? "piercing_damage" :
+            effect.damage_type === "affliction" ? "affliction_damage" : "damage",
+          until: effectUntil(state, side, targetUnit, turns)
+        }));
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: "65 de dano preparado para " + requiredAbilityName + " por " + turns + " turno(s)" }));
+      }
       const namedMark = norm(effect.trigger).match(/^alvo marcado por (.+)$/);
       if (namedMark) {
         const requiredName = namedMark[1].trim();
@@ -1728,6 +1745,23 @@
     const outcomes = reactive.countered ? [] :
       effectsToApply.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
     if (!reactive.countered) {
+      const resolvedTargets = reactiveTargetIds.map((id) =>
+        state.teams[1 - side].members.find((targetUnit) => targetUnit.id === id && targetUnit.alive)).filter(Boolean);
+      resolvedTargets.forEach((targetUnit) => {
+        const triggered = (targetUnit.pendingConditionalDamage || []).filter((pending) =>
+          pending.until >= state.round && norm(pending.requiredAbilityName) === norm(record.ability.name));
+        triggered.forEach((pending) => {
+          const sourceTeam = state.teams[pending.sourceSide];
+          const sourceUnit = sourceTeam.members.find((source) => source.id === pending.sourceId);
+          const dealt = applyDamage(state, sourceTeam, targetUnit, pending.amount, pending.damageType,
+            pending.sourceAbilityName, sourceUnit);
+          state.log.push({ type: "conditional", round: state.round, side: pending.sourceSide,
+            text: targetUnit.name + " recebeu " + dealt + " de dano condicional após " + record.ability.name + "." });
+        });
+        if (triggered.length) {
+          targetUnit.pendingConditionalDamage = targetUnit.pendingConditionalDamage.filter((pending) => !triggered.includes(pending));
+        }
+      });
       const activeDuration = Math.max(0, ...record.support.effects.map((effect) => duration(effect.duration) || 0));
       if (activeDuration > 0) {
         const until = effectUntil(state, side, unit, activeDuration);
