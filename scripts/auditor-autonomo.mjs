@@ -21,7 +21,8 @@ const checks = [
   ["major-update-2.1.4", "scripts/testar-major-update-2.1.4.mjs"],
   ["triagem-habilidades-staging", "scripts/revisar-staging-habilidades.mjs"],
   ["fila-revisao-por-personagem", "scripts/relatorio-revisao-semantica.mjs"],
-  ["integridade-missoes-oficiais", "scripts/validar-missoes-oficiais.mjs"]
+  ["integridade-missoes-oficiais", "scripts/validar-missoes-oficiais.mjs"],
+  ["testar-missoes-por-nivel", "scripts/testar-missoes-por-nivel.mjs"]
 ];
 
 const startedAt = new Date().toISOString();
