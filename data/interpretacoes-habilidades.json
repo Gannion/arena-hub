@@ -1966,9 +1966,27 @@
       "ability_id": "abumi-zaku--air-cutter-1",
       "character_variant_id": "abumi-zaku",
       "ability_name": "Air Cutter",
-      "effects": [],
+      "effects": [
+        {
+          "type": "damage",
+          "target": "enemy",
+          "amount": 25,
+          "evidence": "causando 25 de dano",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
+          "type": "ability_unlock",
+          "target": "self_ability",
+          "affected_ability_id": "abumi-zaku--extreme-air-cutter-3",
+          "duration": "2 turnos",
+          "evidence": "No próximo turno, Zaku poderá usar",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        }
+      ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 20 de dano a um inimigo e habilita Extreme Air Cutter no próximo turno."
+      "review_notes": "Causa 25 de dano a um inimigo e habilita Extreme Air Cutter no próximo turno. Quando aplicada por Wall of Air, o dano atinge o inimigo counterado e o desbloqueio pertence a Zaku."
     },
     {
       "ability_id": "abumi-zaku--wall-of-air-2",
@@ -2032,7 +2050,16 @@
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Causa 45 de dano a todos os inimigos e depois concede 1 chakra aleatório a Zaku."
+      "review_notes": "Causa 45 de dano a todos os inimigos e concede 1 chakra aleatório. Só fica disponível após Air Cutter habilitar o estado no turno anterior.",
+      "conditions": [
+        {
+          "type": "required_ability_state",
+          "ability_name": "Air Cutter",
+          "state": "ativo",
+          "evidence": "No próximo turno, Zaku poderá usar 'Extreme Air Cutter'",
+          "review_status": "manually_reviewed"
+        }
+      ]
     },
     {
       "ability_id": "abumi-zaku--airwave-deflection-4",
