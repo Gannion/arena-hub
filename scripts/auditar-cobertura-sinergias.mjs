@@ -1,12 +1,13 @@
 import { readFile } from "node:fs/promises";
 
 const readJson = async (path) => JSON.parse(await readFile(new URL(path, import.meta.url), "utf8"));
-const [charactersData, abilitiesData, interpretationsData, analysisData, synergyData] = await Promise.all([
+const [charactersData, abilitiesData, interpretationsData, analysisData, synergyData, stagingData] = await Promise.all([
   readJson("../data/personagens.json"),
   readJson("../data/habilidades.json"),
   readJson("../data/interpretacoes-habilidades.json"),
   readJson("../data/analise-habilidades.json"),
-  readJson("../data/sinergias.json")
+  readJson("../data/sinergias.json"),
+  readJson("../data/importacao-oficial/revisao-major-update-2.1.4.json")
 ]);
 
 const errors = [];
@@ -26,6 +27,18 @@ let candidateCount = 0;
 let normalizedTargetCount = 0;
 let mixedRecipientCount = 0;
 let genericTargetCount = 0;
+const characterByName = new Map(characters.map((item) => [item.variant_name, item]));
+const slug = (value) => String(value || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+  .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const expectedPendingIds = new Set((stagingData.variants || []).flatMap((variant) => {
+  const character = characterByName.get(variant.name);
+  if (!character) {
+    errors.push("Variante da fila de revisão ausente no catálogo: " + variant.name);
+    return [];
+  }
+  return (variant.skills || []).map((skill) => character.id + "--" + slug(skill.name) + "-" + skill.slot);
+}));
+let pendingManualInterpretationCount = 0;
 
 if (characterIds.size !== characters.length) errors.push("Há IDs de variantes duplicados.");
 if (abilityById.size !== abilities.length) errors.push("Há IDs de habilidades duplicados.");
@@ -45,7 +58,13 @@ for (const record of interpretations) {
   if (ability.character_variant_id !== record.character_variant_id) {
     errors.push(`Vínculo de variante divergente: ${record.ability_id}`);
   }
-  if (record.review_status !== "manually_reviewed") errors.push(`Habilidade não revisada: ${record.ability_id}`);
+  if (record.review_status !== "manually_reviewed") {
+    const explicitlyQueued = record.review_status === "pending_manual_interpretation" &&
+      expectedPendingIds.has(record.ability_id) &&
+      (record.effects || []).length === 0 && (record.conditions || []).length === 0;
+    if (!explicitlyQueued) errors.push(`Habilidade não revisada fora da fila oficial: ${record.ability_id}`);
+    else pendingManualInterpretationCount += 1;
+  }
 
   for (const effect of record.effects || []) {
     effectCount += 1;
@@ -100,7 +119,10 @@ for (const record of analysisData.records || []) {
 }
 
 const summary = interpretationsData.manual_review_summary || {};
-if (summary.reviewed_count !== abilities.length) errors.push("Resumo de revisão diverge da quantidade de habilidades.");
+const manuallyReviewedAbilityCount = interpretations.filter((item) => item.review_status === "manually_reviewed").length;
+if (summary.reviewed_count !== manuallyReviewedAbilityCount) errors.push("Resumo de revisão diverge da quantidade de habilidades revisadas manualmente.");
+if (pendingManualInterpretationCount !== expectedPendingIds.size) errors.push("Fila oficial de interpretação manual incompleta ou divergente.");
+if (expectedPendingIds.size !== 40) errors.push("A fila oficial da Major Update 2.1.4 deve conter 40 habilidades.");
 if (summary.reviewed_effects_count !== effectCount) errors.push("Resumo de revisão diverge da quantidade de efeitos.");
 if (summary.reviewed_conditions_count !== conditionCount) errors.push("Resumo de revisão diverge da quantidade de condições.");
 if (summary.reviewed_effects_and_conditions_count !== reviewedEffectCount + reviewedConditionCount) {
@@ -117,7 +139,8 @@ const signalCount = Object.values(signalCategories).reduce((sum, count) => sum +
 const report = {
   variants: characters.length,
   abilities: abilities.length,
-  manually_reviewed_abilities: interpretations.filter((item) => item.review_status === "manually_reviewed").length,
+  manually_reviewed_abilities: manuallyReviewedAbilityCount,
+  pending_manual_interpretation_abilities: pendingManualInterpretationCount,
   effects: effectCount,
   conditions: conditionCount,
   manually_reviewed_effects_and_conditions: reviewedEffectCount + reviewedConditionCount,
