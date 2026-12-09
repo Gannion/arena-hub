@@ -1498,8 +1498,8 @@
     if (/nao.?affliction|non.?affliction/.test(trigger) && profile.classes.includes("affliction")) return false;
     if (/nao.?chakra|non.?chakra/.test(trigger) && profile.classes.includes("chakra")) return false;
     if (/nao.?physical|non.?physical/.test(trigger) && profile.classes.includes("physical")) return false;
-    const wantsPhysical = /physical|fisic/.test(trigger);
-    const wantsChakra = /chakra/.test(trigger);
+    const wantsPhysical = /physical|fisic/.test(trigger) && !/nao.?physical|non.?physical/.test(trigger);
+    const wantsChakra = /chakra/.test(trigger) && !/nao.?chakra|non.?chakra/.test(trigger);
     if (wantsPhysical && wantsChakra) {
       if (!profile.classes.includes("physical") && !profile.classes.includes("chakra")) return false;
     } else if (wantsPhysical && !profile.classes.includes("physical")) return false;
