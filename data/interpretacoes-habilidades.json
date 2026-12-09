@@ -2050,16 +2050,8 @@
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Causa 45 de dano a todos os inimigos e concede 1 chakra aleatório. Só fica disponível após Air Cutter habilitar o estado no turno anterior.",
-      "conditions": [
-        {
-          "type": "required_ability_state",
-          "ability_name": "Air Cutter",
-          "state": "ativo",
-          "evidence": "No próximo turno, Zaku poderá usar 'Extreme Air Cutter'",
-          "review_status": "manually_reviewed"
-        }
-      ]
+      "review_notes": "Causa 45 de dano a todos os inimigos e concede 1 chakra aleatório. O jogo libera esta habilidade por meio de Air Cutter no turno seguinte.",
+      "conditions": []
     },
     {
       "ability_id": "abumi-zaku--airwave-deflection-4",
