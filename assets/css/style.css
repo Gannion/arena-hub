@@ -818,16 +818,19 @@ body.detail-modal-open { overflow: hidden; }
   text-align: left;
 }
 .mission-level-toggle {
-  display: grid;
-  flex: 0 0 27px;
-  width: 27px;
-  height: 27px;
-  place-items: center;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--muted);
-  font-size: 14px;
-  transition: transform .2s ease, background .2s ease, color .2s ease;
+  display: block;
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  margin: 0 5px 4px 8px;
+  border: 0;
+  border-right: 1.5px solid var(--muted);
+  border-bottom: 1.5px solid var(--muted);
+  border-radius: 0;
+  color: transparent;
+  font-size: 0;
+  transform: rotate(45deg);
+  transition: transform .2s ease, border-color .2s ease;
 }
 .mission-level-group[open] {
   grid-column: 1 / -1;
@@ -835,9 +838,8 @@ body.detail-modal-open { overflow: hidden; }
   box-shadow: 0 8px 24px rgba(0,0,0,.16);
 }
 .mission-level-group[open] .mission-level-toggle {
-  transform: rotate(180deg);
-  background: var(--surface2);
-  color: var(--text);
+  transform: translateY(3px) rotate(225deg);
+  border-color: var(--text);
 }
 .mission-level-group.is-next-level {
   border-color: color-mix(in srgb, var(--gold) 68%, var(--line));
