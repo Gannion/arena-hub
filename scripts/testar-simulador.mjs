@@ -2324,3 +2324,40 @@ engine.commitTurn(lateStateMatch,1,[{characterId:"b1",abilityId:lateStateSetup.i
 engine.commitTurn(lateStateMatch,0,[]);
 assert.equal(engine.availableSkills(lateStateMatch,1,lateStateMatch.teams[1].members[0]).some((item)=>item.ability.id===lateStateFollow.id),true,
   "Estado ativo criado pelo segundo jogador deve permanecer disponível no próximo turno próprio.");
+
+
+// Bônus de dano temporário em inimigos afetados: somente o personagem que criou
+// a janela recebe o bônus, e ele expira ao fim da duração explícita.
+const fangOverFang={id:"a1-fang-over-fang",character_variant_id:"a1",name:"Fang Over Fang",status:"confirmed",
+  cooldown:"1",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","Melee"]};
+const kibaFollowUp={id:"a1-kiba-follow-up",character_variant_id:"a1",name:"Kiba Follow-up",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant","Melee"]};
+const fangOverFangData={characters,abilities:[fangOverFang,kibaFollowUp],interpretations:new Map([
+  [fangOverFang.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"all_enemies",amount:20,evidence:"causa 20 de dano a todos os inimigos",review_status:"manually_reviewed"},
+    {type:"conditional_damage_bonus",target:"all_enemies",amount:5,duration:"2 turnos",
+      trigger:"alvos afetados por Fang Over Fang",evidence:"Kiba causa 5 de dano adicional aos alvos afetados por 2 turnos",review_status:"manually_reviewed"}
+  ]}],
+  [kibaFollowUp.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(fangOverFang,fangOverFangData.interpretations.get(fangOverFang.id)).supported,true,
+  "Fang Over Fang deve reconhecer o bônus temporário explícito nos alvos afetados.");
+const fangState=engine.createMatch({...teams,data:fangOverFangData,maxHealth:100,maxRounds:8,seed:938});
+fangState.teams[0].chakra={Tai:5,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(fangState,0,[{characterId:"a1",abilityId:fangOverFang.id,targetId:"b1"}]);
+assert.equal(fangState.teams[1].members[0].hp,80,
+  "O dano inicial de Fang Over Fang não deve receber retroativamente o bônus de 2 turnos.");
+assert.equal(fangState.teams[1].members[0].damageTakenBonuses.length,1,
+  "O bônus temporário deve ficar registrado nos inimigos atingidos.");
+engine.commitTurn(fangState,1,[]);
+fangState.teams[0].chakra={Tai:5,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(fangState,0,[{characterId:"a1",abilityId:kibaFollowUp.id,targetId:"b1"}]);
+assert.equal(fangState.teams[1].members[0].hp,65,
+  "A próxima habilidade de Kiba deve causar 5 de dano adicional ao alvo marcado.");
+engine.commitTurn(fangState,1,[]);
+fangState.teams[0].chakra={Tai:5,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(fangState,0,[{characterId:"a1",abilityId:kibaFollowUp.id,targetId:"b1"}]);
+assert.equal(fangState.teams[1].members[0].hp,55,
+  "O bônus de Fang Over Fang deve expirar após os 2 turnos declarados.");
