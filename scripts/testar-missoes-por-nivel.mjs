@@ -6,6 +6,7 @@ const official = read("data/importacao-oficial/missoes-extraidas.json").missions
 const characters = read("data/personagens.json").records || [];
 const app = fs.readFileSync(new URL("../assets/js/app.js", import.meta.url), "utf8");
 const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const css = fs.readFileSync(new URL("../assets/css/style.css", import.meta.url), "utf8");
 const fail = (message) => { console.error("Falha na organização das missões: " + message); process.exitCode = 1; };
 
 const minLevel = (mission) => {
@@ -57,6 +58,13 @@ if (!app.includes('querySelectorAll(".mission-level-group[open]")') ||
 }
 if (!html.includes('id="mission-current-level"') || !html.includes('id="mission-level-hint"')) {
   fail("controle de nível atual não encontrado no HTML.");
+}
+if (!css.includes(".mission-level-heading .mission-level-title {") ||
+    !css.includes("align-items: flex-start;") ||
+    !css.includes("text-align: left;") ||
+    !css.includes(".mission-level-group.is-next-level .mission-level-badge") ||
+    !css.includes(".mission-level-cards {")) {
+  fail("estilo dos níveis precisa manter hierarquia alinhada à esquerda, destaque discreto do próximo nível e espaçamento consistente dos cards.");
 }
 if (newCharacterMissions.length !== newCharacterMissionIds.length) {
   fail("missões de desbloqueio de personagens recentes ausentes: " +
