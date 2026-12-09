@@ -2299,3 +2299,20 @@ lateMarkState.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
 engine.commitTurn(lateMarkState,1,[{characterId:"b1",abilityId:lateMark.id,targetId:"a1"}]);
 assert.equal(lateMarkState.teams[0].members[0].marks.length,1,
   "Marca de 1 turno aplicada pela equipe 1 deve sobreviver até a próxima ação da equipe 0.");
+
+
+// Estados de habilidade com pré-requisito também precisam atravessar a janela
+// entre a ação do segundo jogador e o próximo turno próprio.
+const lateStateSetup={id:"b1-late-state-setup",character_variant_id:"b1",name:"Late State Setup",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const lateStateFollow={id:"b1-late-state-follow",character_variant_id:"b1",name:"Late State Follow",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const lateStateData={characters,abilities:[lateStateSetup,lateStateFollow],interpretations:new Map([
+  [lateStateSetup.id,{effects:[{type:"damage_reduction",target:"self",amount:10,duration:"1 turno",evidence:"reduz 10 de dano por 1 turno",review_status:"manually_reviewed"}]}],
+  [lateStateFollow.id,{effects:[{type:"ability_requirement",target:"self_ability",required_ability:"Late State Setup",evidence:"requires Late State Setup to be active",review_status:"manually_reviewed"}]}]
+])};
+const lateStateMatch=engine.createMatch({...teams,data:lateStateData,maxHealth:100,maxRounds:8,seed:937});
+engine.commitTurn(lateStateMatch,0,[]);
+lateStateMatch.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateStateMatch,1,[{characterId:"b1",abilityId:lateStateSetup.id,targetId:"b1"}]);
+engine.commitTurn(lateStateMatch,0,[]);
+assert.equal(engine.availableSkills(lateStateMatch,1,lateStateMatch.teams[1].members[0]).some((item)=>item.ability.id===lateStateFollow.id),true,
+  "Estado ativo criado pelo segundo jogador deve permanecer disponível no próximo turno próprio.");
