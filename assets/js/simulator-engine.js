@@ -234,6 +234,7 @@
       const namedMarkBonus = target === "enemy_marked" && Array.isArray(effect.scope) && effect.scope.length > 0 &&
         effect.scope.every((id) => typeof id === "string" && /^[a-z0-9-]+$/.test(id)) && duration(effect.duration) !== null;
       const namedMarkTrigger = target === "enemy" && /^alvo (?:afetado|marcado) por .+$/i.test(String(effect.trigger || ""));
+      const namedCounterBonus = target === "enemy" && /^alvo counterado por .+$/.test(norm(effect.trigger));
       const namedSelfState = target === "enemy" && /^[\w\s:'-]+ ativo$/i.test(String(effect.trigger || ""));
       const ownAbilityBonus = target === "self_ability" && typeof effect.affected_ability_id === "string" &&
         Boolean(effect.affected_ability_id) && duration(effect.duration) !== null;
@@ -248,7 +249,7 @@
         duration(effect.duration) !== null;
       const immediateUseBonus = ["enemy", "all_enemies"].includes(target) &&
         norm(effect.trigger) === norm("ao usar " + (ability?.name || ""));
-      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus || targetDamageBonus || immediateUseBonus);
+      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedCounterBonus || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus || targetDamageBonus || immediateUseBonus);
     }
     return false;
   };
@@ -448,7 +449,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -1315,6 +1316,15 @@
               conditionalBonus: !configured };
           });
       }
+      const namedCounter = norm(effect.trigger).match(/^alvo counterado por (.+)$/);
+      if (namedCounter) {
+        const requiredName = namedCounter[1].trim();
+        return selected.filter((targetUnit) => (targetUnit.counterHistory || []).some((entry) =>
+          norm(entry.sourceAbilityName) === requiredName))
+          .map((targetUnit) => ({ target: targetUnit.name, effect: type,
+            value: applyDamage(state, own, targetUnit, amount, effect.damage_type === "piercing" ? "piercing_damage" : "damage", ability.name, actor),
+            conditionalBonus: true }));
+      }
       const activeStateMatch = norm(effect.trigger).match(/^(.+)\s+ativo$/i);
       if (activeStateMatch) {
         const activeStateName = activeStateMatch[1].trim();
@@ -1622,6 +1632,9 @@
               item.sourceSide === effect.sourceSide));
         });
       }
+      if (!Array.isArray(actor.counterHistory)) actor.counterHistory = [];
+      actor.counterHistory.push({ sourceId: effect.sourceId, sourceSide: effect.sourceSide,
+        sourceAbilityId: effect.abilityId, sourceAbilityName: effect.abilityName, round: state.round });
       state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
         text: actor.name + " teve " + ability.name + " counterada por " + effect.abilityName + "." });
       return { countered: true };
