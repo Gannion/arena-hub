@@ -514,8 +514,9 @@
       for (const effect of allyApplications) {
         const appliedName = norm(effect.affected_ability);
         const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === appliedName);
-        if (!alternate || !alternate.support.supported) {
-          item.support = { supported: false, reason: "A habilidade de proteção aleatória não está disponível e validada no catálogo." };
+        if (!alternate || !alternate.support.supported ||
+            !(alternate.support.effects || []).every((entry) => targetKind(entry) === "ally")) {
+          item.support = { supported: false, reason: "A habilidade de proteção aleatória não está disponível, validada ou direcionada a aliado no catálogo." };
           break;
         }
       }
@@ -1154,7 +1155,7 @@
       if (!candidates.length) return [];
       const targetUnit = candidates[Math.floor(state.random() * candidates.length)];
       const outcomes = alternate.support.effects.flatMap((entry) =>
-        applyEffect(state, side, targetUnit, alternate.ability, entry, targetUnit.id));
+        applyEffect(state, side, actor, alternate.ability, entry, targetUnit.id));
       return [{ target: targetUnit.name, effect: type, value: "aplicou " + alternate.ability.name, outcomes }];
     }
     if (type === "effect_application") {
