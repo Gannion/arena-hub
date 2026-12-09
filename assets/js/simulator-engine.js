@@ -1599,12 +1599,19 @@
       .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
       .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
       .filter(Boolean)));
+    const unlockTargets = new Set(unit.skills.flatMap((item) => (item.support.effects || [])
+      .filter((effect) => effect.type === "ability_unlock")
+      .map((effect) => effect.affected_ability_id)));
+    const activeUnlocks = new Set((unit.abilityStates || [])
+      .filter((entry) => entry.until >= state.round)
+      .map((entry) => entry.abilityId));
     return unit.skills.filter((item) => {
       const active = activeReplacements.find((replacement) => replacement.fromAbilityId === item.ability.id);
       const activeTarget = activeReplacements.some((replacement) => replacement.toAbilityId === item.ability.id);
       if (active || (replacementTargets.has(item.ability.id) && !activeTarget)) return false;
       if ((unit.removedAbilityIds || []).includes(item.ability.id)) return false;
       if (replacementTargets.has(item.ability.id) && !activeTarget) return false;
+      if (unlockTargets.has(item.ability.id) && !activeUnlocks.has(item.ability.id)) return false;
       return item.support.supported && requirementsMet(unit, item, state.round) &&
         !unit.usedThisTurn &&
         (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
