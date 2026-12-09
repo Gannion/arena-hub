@@ -1209,7 +1209,7 @@
           "target": "enemy",
           "duration": "3 turnos",
           "suppression": "invulnerability",
-          "evidence": "não poderá <Defense>se tornar invulnerável<Defense>",
+          "evidence": "se tornar invulnerável<Defense>",
           "review_status": "manually_reviewed",
           "confidence": "high"
         },
