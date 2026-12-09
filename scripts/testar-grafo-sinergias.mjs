@@ -185,7 +185,7 @@ assert.ok(graph.candidates.some((item) =>
   "Caso candidato: dano aleatório de Ino só aproveita o bônus de Kurenai se o inimigo aleatório for o inimigo counterado.");
 const damageAmplificationByProvider = new Map([
   ["tsuchi-kin--unnerving-bells-3", 210],
-  ["shizune--poison-mist-2", 372],
+  ["shizune--poison-mist-2", 373],
   ["hatake-kakashi--summoning-ninja-dogs-2", 127],
   ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 29]
 ]);
