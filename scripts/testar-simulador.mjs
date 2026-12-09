@@ -2133,3 +2133,37 @@ assert.equal(delayedCounterState.teams[0].members[0].hp,delayedCounterHp,
   "A primeira habilidade ofensiva do turno seguinte deve ser counterada, sem causar dano.");
 assert.ok(delayedCounterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),
   "O log deve confirmar o counter na rodada seguinte.");
+
+
+// Proteção reativa lançada pelo segundo jogador em um aliado também precisa
+// sobreviver à rodada seguinte: a equipe adversária já agiu quando ela é armada.
+const allyCounterAbility={id:"b1-ally-counter",character_variant_id:"b1",name:"Protective Counter",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const allyCounterIncomingAbility={id:"a1-ally-counter-incoming",character_variant_id:"a1",name:"Attack Protected Ally",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const allyCounterInterpretations=new Map([
+  [allyCounterAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"counter",target:"ally",scope:["offensive"],trigger:"primeira habilidade ofensiva usada no aliado",duration:"1 turno",
+      evidence:"a primeira habilidade ofensiva usada no aliado será counterada",review_status:"manually_reviewed"}
+  ]}],
+  [allyCounterIncomingAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}
+  ]}]
+]);
+const allyCounterData={characters,abilities:[allyCounterAbility,allyCounterIncomingAbility],interpretations:allyCounterInterpretations};
+assert.equal(engine.abilitySupport(allyCounterAbility,allyCounterInterpretations.get(allyCounterAbility.id)).supported,true,
+  "Counter defensivo de aliado precisa ser simulável.");
+const allyCounterState=engine.createMatch({...teams,data:allyCounterData,maxHealth:100,maxRounds:8,seed:924});
+allyCounterState.teams[0].chakra.Tai=10;
+allyCounterState.teams[1].chakra.Tai=10;
+engine.commitTurn(allyCounterState,0,[]);
+engine.commitTurn(allyCounterState,1,[{characterId:"b1",abilityId:allyCounterAbility.id,targetId:"b2"}]);
+assert.equal(allyCounterState.round,2);
+assert.equal(allyCounterState.teams[1].members[1].reactiveEffects[0].until,2,
+  "Counter lançado pelo segundo jogador em aliado deve durar até o próximo turno do adversário.");
+const protectedAllyHp=allyCounterState.teams[1].members[1].hp;
+engine.commitTurn(allyCounterState,0,[{characterId:"a1",abilityId:allyCounterIncomingAbility.id,targetId:"b2"}]);
+assert.equal(allyCounterState.teams[1].members[1].hp,protectedAllyHp,
+  "A primeira ofensiva contra o aliado protegido deve ser counterada na rodada seguinte.");
+assert.ok(allyCounterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),
+  "O log deve registrar o counter defensivo na rodada seguinte.");
