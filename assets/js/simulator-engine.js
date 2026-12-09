@@ -967,10 +967,12 @@
     }
     if (type === "mechanic_suppression") {
       const selected = targets.length ? targets : [];
-      const until = state.round + durationRemaining(effect, state.round) - 1;
-      selected.forEach((targetUnit) => targetUnit.suppressedMechanics.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
+      selected.forEach((targetUnit) => {
+        const until = effectUntil(state, side, targetUnit, durationRemaining(effect, state.round));
+        targetUnit.suppressedMechanics.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
         mechanic: effect.suppression, until
-      }));
+        });
+      });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: effect.suppression + " por " + durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "ability_replacement") {
@@ -1005,27 +1007,26 @@
     }
     if (type === "mark") {
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
-      const until = state.round + durationRemaining(effect, state.round) - 1;
-      selected.forEach((targetUnit) => targetUnit.marks.push({ sourceId: actor.id, sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until }));
+      selected.forEach((targetUnit) => targetUnit.marks.push({ sourceId: actor.id, sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side,
+        until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)) }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "enemy_mark") {
       const selected = targets.length ? targets : [];
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.marks.push({
-        sourceId: actor.id, sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side, until
+        sourceId: actor.id, sourceAbilityId: ability.id, sourceAbilityName: ability.name, sourceSide: side,
+        until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "marcado" }));
     }
     if (type === "reactive_stack_application") {
       const selected = targets.length ? targets : alive(enemy).filter((targetUnit) =>
         targetUnit.marks.some((mark) => mark.sourceAbilityId === ability.id && mark.sourceSide === side));
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
         type: "reactive_stack_application", mode: "marked_actor", sourceId: actor.id,
         sourceSide: side, abilityId: ability.id, abilityName: ability.name,
         affectedAbility: effect.affected_ability, amount, trigger: effect.trigger,
-        scope: ["offensive"], until
+        scope: ["offensive"], until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "gatilho reativo armado" }));
     }
@@ -1064,8 +1065,8 @@
     }
     if (type === "damage_reduction_debuff") {
       const selected = targets.length ? targets : [];
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => {
+        const until = effectUntil(state, side, targetUnit, durationRemaining(effect, state.round));
         addSourceBoundScalar(targetUnit, "damage_dealt_reduction", actor.id, ability.id, amount, until, state.round);
       });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " a menos de dano não-affliction" }));
@@ -1080,19 +1081,18 @@
     }
     if (type === "effect_application" && effect.affected_ability === "Venom Stack" && target === "attacking_enemy") {
       const selected = targets.length ? targets : alive(enemy);
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
         type: "reactive_stack_application", mode: "marked_actor", sourceId: actor.id,
         sourceSide: side, abilityId: ability.id, abilityName: ability.name,
         affectedAbility: "Venom Stack", amount: 1, trigger: effect.trigger,
-        scope: [], until, consumed: false
+        scope: [], until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)), consumed: false
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "Venom Stack reativo armado" }));
     }
     if (type === "effect_application" && effect.affected_ability === "Needle Marks") {
       const selected = targets.length ? targets : [];
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => {
+        const until = effectUntil(state, side, targetUnit, durationRemaining(effect, state.round));
         const existing = targetUnit.stacks.find((item) => norm(item.name) === "needle marks" && item.sourceSide === side);
         if (existing) { existing.count += amount; existing.until = Math.max(existing.until || 0, until); }
         else targetUnit.stacks.push({ name: "Needle Marks", count: amount, sourceSide: side, sourceId: actor.id, sourceAbilityId: ability.id, until });
@@ -1258,13 +1258,14 @@
       }
       if (target === "self_ability") {
         actor.abilityStates.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
-          mode: "damage_bonus", amount, until: state.round + durationRemaining(effect, state.round) - 1 });
+          mode: "damage_bonus", amount, until: effectUntil(state, side, actor, durationRemaining(effect, state.round)) });
         return [{ target: actor.name, effect: type, value: amount + " dano preparado para " + effect.affected_ability_id }];
       }
       if (target === "enemy_marked") {
         const abilityIds = effect.scope.slice();
         const selected = state.teams[1 - side].members.filter((unit) => unit.alive && unit.marks.some((mark) => mark.sourceAbilityId === ability.id && mark.until >= state.round));
-        selected.forEach((targetUnit) => targetUnit.markBonuses.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityIds, amount, until: state.round + durationRemaining(effect, state.round) - 1 }));
+        selected.forEach((targetUnit) => targetUnit.markBonuses.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityIds, amount,
+          until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)) }));
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " dano preparado" }));
       }
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
@@ -1341,16 +1342,16 @@
       const selected = targets.length ? targets : (/self/.test(targetKind(effect)) ? [actor] : []);
       selected.forEach((targetUnit) => targetUnit.damageImmunities.push({
         sourceId: actor.id, sourceAbilityId: ability.id, scope,
-        until: state.round + turns - 1
+        until: effectUntil(state, side, targetUnit, turns)
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
         value: (scope === "all" ? "imune a todo dano" : "imune a dano affliction") + " por " + turns + " turno(s)" }));
     }
     if (type === "death_immunity") {
       const selected = targets.length ? targets : [];
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.deathImmunities.push({
-        sourceId: actor.id, sourceAbilityId: ability.id, sourceSide: side, until
+        sourceId: actor.id, sourceAbilityId: ability.id, sourceSide: side,
+        until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
         value: "não pode ser eliminado por " + durationRemaining(effect, state.round) + " turno(s)" }));
@@ -1372,7 +1373,7 @@
         const suppressed = (target.suppressedMechanics || []).some((item) =>
           item.mechanic === "invulnerability" && item.until >= state.round);
         if (!suppressed) {
-          const until = state.round + durationRemaining(effect, state.round) - 1;
+          const until = effectUntil(state, side, target, durationRemaining(effect, state.round));
           addSourceBoundScalar(target, "invulnerability", actor.id, ability.id, until, until, state.round);
         }
       });
@@ -1393,7 +1394,7 @@
           item.mechanic === "damage_reduction" && item.until >= state.round);
         if (!suppressed) {
           addSourceBoundScalar(target, "damage_reduction", actor.id, ability.id, amount,
-            state.round + durationRemaining(effect, state.round) - 1, state.round);
+            effectUntil(state, side, target, durationRemaining(effect, state.round)), state.round);
         }
       });
       return selected.map((target) => ({ target: target.name, effect: type,
@@ -1403,7 +1404,7 @@
       const selected = targets.length ? targets : [actor];
       selected.forEach((target) => {
         addSourceBoundScalar(target, "shield", actor.id, ability.id, amount,
-          state.round + durationRemaining(effect, state.round) - 1, state.round);
+          effectUntil(state, side, target, durationRemaining(effect, state.round)), state.round);
       });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
@@ -1430,12 +1431,11 @@
     if (type === "reactive_damage" && target === "marked_enemy") {
       const selected = targets.length ? targets : alive(enemy).filter((targetUnit) =>
         (targetUnit.stacks || []).some((item) => norm(item.name) === "needle marks" && item.until >= state.round));
-      const until = state.round + durationRemaining(effect, state.round) - 1;
       selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
         type: "reactive_damage", mode: "marked_target", sourceId: actor.id, sourceSide: side,
         abilityId: ability.id, abilityName: ability.name, amount,
         damageType: effect.damage_type === "affliction" ? "affliction_damage" : "damage",
-        stackName: "Needle Marks", until
+        stackName: "Needle Marks", until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "dano reativo por Needle Mark armado" }));
     }
