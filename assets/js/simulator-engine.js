@@ -865,7 +865,7 @@
     }
     if (type === "ability_unlock") {
       actor.abilityStates.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityId: effect.affected_ability_id, sourceAbilityName: ability.name,
-        until: state.round + durationRemaining(effect, state.round) - 1 });
+        until: effectUntil(state, side, actor, durationRemaining(effect, state.round)) });
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
     if (type === "ability_requirement") return [];
@@ -1448,7 +1448,7 @@
         trigger: String(effect.trigger || "").toLowerCase(), amount: number(effect.amount) || 0,
         damageType: effect.damage_type === "piercing" ? "piercing_damage" : effect.damage_type === "affliction" ? "affliction_damage" : "damage",
         // The opponent has already acted when side 1 arms a reaction, regardless of whether the protected unit is an ally or an enemy.
-        until: state.round + durationRemaining(effect, state.round) - 1 + (side === 1 ? 1 : 0), consumed: false,
+        until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)), consumed: false,
         terminateOnCounter: type === "reactive_counter" && /primeira|first/i.test(String(effect.trigger || ""))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
