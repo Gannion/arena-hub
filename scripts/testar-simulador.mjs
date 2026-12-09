@@ -2525,3 +2525,39 @@ namedAbilityComboState.teams[0].chakra.Tai=2;
 engine.commitTurn(namedAbilityComboState,0,[{characterId:"a1",abilityId:annihilate.id,targetId:"b1"}]);
 assert.equal(namedAbilityComboState.teams[1].members[0].hp,35,
   "Annihilate no mesmo inimigo dentro da janela deve causar 65 de dano condicional.");
+
+
+// Aplicação de habilidade de proteção em aliado aleatório: Concealed Attack
+// causa dano e executa Shield Ally em um único aliado selecionado pelo motor.
+const concealedAttack={id:"a1-concealed-attack",character_variant_id:"a1",name:"Concealed Attack",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const shieldAlly={id:"a1-shield-ally",character_variant_id:"a1",name:"Shield Ally",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Helpful","Instant"]};
+const concealedIncomingAttack={id:"b1-concealed-incoming",character_variant_id:"b1",name:"Incoming Attack",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const concealedData={characters,abilities:[concealedAttack,shieldAlly,concealedIncomingAttack],interpretations:new Map([
+  [concealedAttack.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 de dano",review_status:"manually_reviewed"},
+    {type:"ally_protection_application",target:"random_ally",affected_ability:"Shield Ally",evidence:"aplica Shield Ally em um aliado aleatório",review_status:"manually_reviewed"}
+  ]}],
+  [shieldAlly.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage_immunity",target:"ally",scope:"all",duration:"1 turno",evidence:"ignora todo dano por 1 turno",review_status:"manually_reviewed"}
+  ]}],
+  [concealedIncomingAttack.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(concealedAttack,concealedData.interpretations.get(concealedAttack.id)).supported,true,
+  "Concealed Attack deve ser elegível quando a proteção aleatória referenciada está validada.");
+const concealedState=engine.createMatch({...teams,data:concealedData,maxHealth:100,maxRounds:8,seed:945});
+concealedState.teams[0].chakra.Tai=1;
+engine.commitTurn(concealedState,0,[{characterId:"a1",abilityId:concealedAttack.id,targetId:"b1"}]);
+assert.equal(concealedState.teams[1].members[0].hp,80,
+  "Concealed Attack deve aplicar os 20 de dano ao inimigo.");
+const protectedRandomAlly=concealedState.teams[0].members.filter(unit=>unit.id!=="a1" && unit.damageImmunities.length>0);
+assert.equal(protectedRandomAlly.length,1,
+  "Shield Ally deve ser aplicado a exatamente um aliado aleatório, sem proteger o próprio usuário.");
+concealedState.teams[1].chakra.Tai=1;
+engine.commitTurn(concealedState,1,[{characterId:"b1",abilityId:concealedIncomingAttack.id,targetId:protectedRandomAlly[0].id}]);
+assert.equal(protectedRandomAlly[0].hp,100,
+  "O aliado escolhido aleatoriamente deve ignorar o dano durante a janela de Shield Ally.");
