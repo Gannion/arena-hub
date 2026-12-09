@@ -735,32 +735,149 @@ body.detail-modal-open { overflow: hidden; }
   }
 }
 
-/* Missões organizadas por nível mínimo */
-.mission-level-input{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;white-space:nowrap}
-.mission-level-input .field{width:92px}
-.mission-level-hint{margin:-6px 0 14px;color:var(--gold);font-size:12px}
-.mission-level-group{margin:18px 0 24px}
-.mission-level-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;padding:10px 13px;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:10px;background:var(--surface)}
-.mission-level-heading h3{margin:0;font-size:15px}
-.mission-level-heading span{color:var(--muted);font-size:11px;text-align:right}
-.mission-level-group.is-next-level .mission-level-heading{border-color:var(--gold);border-left-color:var(--gold);background:var(--surface2)}
-@media(max-width:600px){.mission-level-input{justify-content:space-between}.mission-level-input .field{width:105px}.mission-level-heading{align-items:flex-start;flex-direction:column}.mission-level-heading span{text-align:left}}
-
-
-/* Missões agrupadas em pequenos cards recolhidos por nível */
-.mission-level-group{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
-.mission-level-heading{display:flex;align-items:center;gap:11px;min-height:58px;margin:0;padding:9px 12px;cursor:pointer;list-style:none;background:var(--surface);transition:background .15s ease}
-.mission-level-heading::-webkit-details-marker{display:none}
-.mission-level-heading:hover{background:var(--surface2)}
-.mission-level-badge{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid var(--purple);border-radius:9px;background:var(--surface2);color:var(--gold);font-size:15px;font-weight:800}
-.mission-level-title{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
-.mission-level-title strong{color:var(--text);font-size:13px}
-.mission-level-title small{color:var(--muted);font-size:11px}
-.mission-level-toggle{color:var(--muted);font-size:18px;transition:transform .18s ease}
-.mission-level-group[open] .mission-level-toggle{transform:rotate(180deg)}
-.mission-level-group.is-next-level{border-color:var(--gold)}
-.mission-level-group.is-next-level .mission-level-heading{background:var(--surface2)}
-.mission-level-group.is-next-level .mission-level-badge{border-color:var(--gold)}
-.mission-level-cards{padding:0 12px 12px}
-.mission-level-cards .card{margin-top:10px}
-@media(max-width:600px){.mission-level-heading{min-height:54px;padding:8px 10px}.mission-level-badge{width:34px;height:34px;flex-basis:34px}}
+/* Missões — progressão por nível */
+.mission-level-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mission-level-input .field {
+  width: 104px;
+  min-height: 42px;
+}
+.mission-level-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -4px 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.mission-level-group {
+  margin: 8px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  transition: border-color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+.mission-level-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 68px;
+  margin: 0;
+  padding: 11px 15px;
+  cursor: pointer;
+  list-style: none;
+  background: transparent;
+  transition: background .18s ease;
+}
+.mission-level-heading::-webkit-details-marker { display: none; }
+.mission-level-heading:hover { background: var(--surface2); }
+.mission-level-heading:focus-visible {
+  outline: 2px solid var(--purple);
+  outline-offset: -3px;
+}
+.mission-level-badge {
+  display: grid;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.mission-level-title {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+}
+.mission-level-heading .mission-level-title strong {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.mission-level-heading .mission-level-title small {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.3;
+  text-align: left;
+}
+.mission-level-toggle {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  transition: transform .2s ease, color .2s ease, border-color .2s ease;
+}
+.mission-level-group[open] {
+  border-color: var(--purple);
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgba(0,0,0,.12);
+}
+.mission-level-group[open] .mission-level-toggle {
+  transform: rotate(180deg);
+  border-color: var(--purple);
+  color: var(--text);
+}
+.mission-level-group.is-next-level {
+  border-color: var(--gold);
+}
+.mission-level-group.is-next-level .mission-level-badge {
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 10%, var(--surface));
+  color: var(--gold);
+}
+.mission-level-group.is-next-level .mission-level-title small {
+  color: var(--gold);
+}
+.mission-level-group.is-next-level .mission-level-toggle {
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--line));
+}
+.mission-level-cards {
+  display: grid;
+  gap: 9px;
+  padding: 0 15px 15px 71px;
+}
+.mission-level-cards .card {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .mission-level-input {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .mission-level-input .field { width: 112px; }
+  .mission-level-heading {
+    min-height: 62px;
+    gap: 11px;
+    padding: 9px 11px;
+  }
+  .mission-level-badge {
+    flex-basis: 38px;
+    width: 38px;
+    height: 38px;
+  }
+  .mission-level-cards { padding: 0 10px 11px; }
+}
