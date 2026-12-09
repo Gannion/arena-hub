@@ -120,3 +120,23 @@ Cobertura mais recente: **285/1.031 (27,64%)**, com **746 bloqueadas**. A suíte
 Cinco habilidades com stun por classe/escopo foram liberadas. O motor agora distingue habilidades não-Mental, Physical/Chakra, Physical/Mental e ofensivas, e os testes confirmam que o atordoamento não bloqueia habilidades fora do escopo.
 
 Cobertura mais recente: **290/1.031 (28,13%)**, com **741 bloqueadas**. Natural Energy Assault e Mind Body Disturbance permanecem bloqueadas por mecânicas adicionais ainda não suportadas. CI completa aprovada no commit `f0184f07`.
+
+
+## Atualização da cobertura — 09/12/2026
+
+A medição direta do motor sobre o catálogo atual registra **319/1.031 habilidades suportadas (30,94%) e 712 bloqueadas**. Esse número mede elegibilidade estrutural completa em `abilitySupport`; não representa acurácia competitiva nem substitui validação de partidas.
+
+Avanços desta revisão:
+- Janelas temporais agora usam uma regra central sensível à ordem das equipes. Foram adicionadas regressões para imunidade a efeitos, invulnerabilidade ofensiva, redução de dano, marcas e estados ativos com pré-requisitos quando aplicados pelo segundo jogador.
+- A limpeza de efeitos ofensivos também remove supressões hostis de efeitos não-danosos, preservando buffs próprios. A limpeza genérica foi limitada a si/aliado; remoção de habilidades ofensivas/defensivas permanece uma operação separada.
+- O motor passou a representar bônus temporário de dano contra alvos afetados, com origem do atacante e duração rastreadas. Isso liberou **Inuzuka Kiba (S) — Fang Over Fang**: 20 de dano inicial em área e +5 de dano das habilidades de Kiba nos alvos por 2 turnos.
+- Os seis cooldowns ausentes continuam bloqueados e não foram substituídos por zero nem estimados.
+
+Principais bloqueios atuais por motivo:
+- 11 habilidades com efeitos que exigem alvos diferentes na mesma ação.
+- 6 habilidades com dano condicional ainda não reproduzido.
+- 6 habilidades sem custo/cooldown reconhecido — todas estão entre as seis pendências de cooldown listadas acima.
+- 4 habilidades com bônus de dano condicional fora dos subtipos atualmente reproduzidos.
+- 4 habilidades com supressão de mecânica fora do escopo validado.
+
+Validação automatizada: `testar-simulador`, `cobertura-simulador`, Montador, grafo, integridade de missões e demais verificações passaram; **14/14 verificações aprovadas** no workflow do commit `a4f86be7`.
