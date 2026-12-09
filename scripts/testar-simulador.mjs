@@ -934,9 +934,9 @@ assert.equal(engine.abilitySupport(chidori,realInterpretations.get(chidori.id)).
 const realCharacters = JSON.parse(fs.readFileSync(new URL("../data/personagens.json", import.meta.url), "utf8")).records;
 const realCombatData = { characters: realCharacters, abilities: realAbilities, interpretations: realInterpretations };
 const deathTeams = { teamA: ["baki", "sarutobi-asuma-s", "haruno-sakura"], teamB: ["uchiha-sasuke", "rock-lee", "gaara-of-the-desert"] };
-const irukaRandomShieldAttackFixture = realAbilities.find((item) => item.id === "umino-iruka--concealed-attack-5");
-assert.equal(irukaRandomShieldAttackFixture?.cooldown,"0","Concealed Attack deve registrar cooldown None como zero, conforme BU 2.1.3 oficial.");
-assert.notEqual(engine.abilitySupport(irukaRandomShieldAttackFixture,realInterpretations.get(irukaRandomShieldAttackFixture.id)).reason,
+const simulatedIrukaRandomShieldAttack = realAbilities.find((item) => item.id === "umino-iruka--concealed-attack-5");
+assert.equal(simulatedIrukaRandomShieldAttack?.cooldown,"0","Concealed Attack deve registrar cooldown None como zero, conforme BU 2.1.3 oficial.");
+assert.notEqual(engine.abilitySupport(simulatedIrukaRandomShieldAttack,realInterpretations.get(simulatedIrukaRandomShieldAttack.id)).reason,
   "Custo ou cooldown ausente/não reconhecido.","Cooldown de Concealed Attack não pode continuar como campo ausente.");
 const suddenStrike = realAbilities.find((item) => item.id === "baki--sudden-strike-1");
 const decapitate = realAbilities.find((item) => item.id === "sarutobi-asuma-s--decapitate-3");
@@ -2529,35 +2529,35 @@ assert.equal(namedAbilityComboState.teams[1].members[0].hp,35,
 
 // Aplicação de habilidade de proteção em aliado aleatório: Concealed Attack
 // causa dano e executa Shield Ally em um único aliado selecionado pelo motor.
-const irukaRandomShieldAttackFixture={id:"a1-concealed-attack",character_variant_id:"a1",name:"Concealed Attack",status:"confirmed",
+const simulatedIrukaRandomShieldAttack={id:"a1-concealed-attack",character_variant_id:"a1",name:"Concealed Attack",status:"confirmed",
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
-const irukaRandomShieldSkillFixture={id:"a1-shield-ally",character_variant_id:"a1",name:"Shield Ally",status:"confirmed",
+const simulatedIrukaRandomShieldSkill={id:"a1-shield-ally",character_variant_id:"a1",name:"Shield Ally",status:"confirmed",
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Helpful","Instant"]};
-const irukaRandomIncomingAttackFixture={id:"b1-concealed-incoming",character_variant_id:"b1",name:"Incoming Attack",status:"confirmed",
+const simulatedIrukaIncomingAttack={id:"b1-concealed-incoming",character_variant_id:"b1",name:"Incoming Attack",status:"confirmed",
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
-const irukaRandomShieldDataFixture={characters,abilities:[irukaRandomShieldAttackFixture,irukaRandomShieldSkillFixture,irukaRandomIncomingAttackFixture],interpretations:new Map([
-  [irukaRandomShieldAttackFixture.id,{review_status:"manually_reviewed",effects:[
+const simulatedIrukaRandomShieldData={characters,abilities:[simulatedIrukaRandomShieldAttack,simulatedIrukaRandomShieldSkill,simulatedIrukaIncomingAttack],interpretations:new Map([
+  [simulatedIrukaRandomShieldAttack.id,{review_status:"manually_reviewed",effects:[
     {type:"damage",target:"enemy",amount:20,evidence:"20 de dano",review_status:"manually_reviewed"},
     {type:"ally_protection_application",target:"random_ally",affected_ability:"Shield Ally",evidence:"aplica Shield Ally em um aliado aleatório",review_status:"manually_reviewed"}
   ]}],
-  [irukaRandomShieldSkillFixture.id,{review_status:"manually_reviewed",effects:[
+  [simulatedIrukaRandomShieldSkill.id,{review_status:"manually_reviewed",effects:[
     {type:"damage_immunity",target:"ally",scope:"todo dano",duration:"1 turno",evidence:"ignora todo dano por 1 turno",review_status:"manually_reviewed"}
   ]}],
-  [irukaRandomIncomingAttackFixture.id,{review_status:"manually_reviewed",effects:[
+  [simulatedIrukaIncomingAttack.id,{review_status:"manually_reviewed",effects:[
     {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
   ]}]
 ])};
-assert.equal(engine.abilitySupport(irukaRandomShieldAttackFixture,irukaRandomShieldDataFixture.interpretations.get(irukaRandomShieldAttackFixture.id)).supported,true,
+assert.equal(engine.abilitySupport(simulatedIrukaRandomShieldAttack,simulatedIrukaRandomShieldData.interpretations.get(simulatedIrukaRandomShieldAttack.id)).supported,true,
   "Concealed Attack deve ser elegível quando a proteção aleatória referenciada está validada.");
-const irukaRandomShieldStateFixture=engine.createMatch({...teams,data:irukaRandomShieldDataFixture,maxHealth:100,maxRounds:8,seed:945});
-irukaRandomShieldStateFixture.teams[0].chakra.Tai=1;
-engine.commitTurn(irukaRandomShieldStateFixture,0,[{characterId:"a1",abilityId:irukaRandomShieldAttackFixture.id,targetId:"b1"}]);
-assert.equal(irukaRandomShieldStateFixture.teams[1].members[0].hp,80,
+const simulatedIrukaRandomShieldState=engine.createMatch({...teams,data:simulatedIrukaRandomShieldData,maxHealth:100,maxRounds:8,seed:945});
+simulatedIrukaRandomShieldState.teams[0].chakra.Tai=1;
+engine.commitTurn(simulatedIrukaRandomShieldState,0,[{characterId:"a1",abilityId:simulatedIrukaRandomShieldAttack.id,targetId:"b1"}]);
+assert.equal(simulatedIrukaRandomShieldState.teams[1].members[0].hp,80,
   "Concealed Attack deve aplicar os 20 de dano ao inimigo.");
-const irukaRandomProtectedAllyFixture=irukaRandomShieldStateFixture.teams[0].members.filter(unit=>unit.id!=="a1" && unit.damageImmunities.length>0);
-assert.equal(irukaRandomProtectedAllyFixture.length,1,
+const simulatedIrukaProtectedAlly=simulatedIrukaRandomShieldState.teams[0].members.filter(unit=>unit.id!=="a1" && unit.damageImmunities.length>0);
+assert.equal(simulatedIrukaProtectedAlly.length,1,
   "Shield Ally deve ser aplicado a exatamente um aliado aleatório, sem proteger o próprio usuário.");
-irukaRandomShieldStateFixture.teams[1].chakra.Tai=1;
-engine.commitTurn(irukaRandomShieldStateFixture,1,[{characterId:"b1",abilityId:irukaRandomIncomingAttackFixture.id,targetId:irukaRandomProtectedAllyFixture[0].id}]);
-assert.equal(irukaRandomProtectedAllyFixture[0].hp,100,
+simulatedIrukaRandomShieldState.teams[1].chakra.Tai=1;
+engine.commitTurn(simulatedIrukaRandomShieldState,1,[{characterId:"b1",abilityId:simulatedIrukaIncomingAttack.id,targetId:simulatedIrukaProtectedAlly[0].id}]);
+assert.equal(simulatedIrukaProtectedAlly[0].hp,100,
   "O aliado escolhido aleatoriamente deve ignorar o dano durante a janela de Shield Ally.");
