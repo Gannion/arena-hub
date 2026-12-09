@@ -128,6 +128,8 @@
     if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target) &&
       /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
     if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
+    if (type === "cooldown_suppression") return target === "enemy" &&
+      duration(effect.duration) !== null && !effect.trigger;
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(type)) {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
       const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
@@ -464,7 +466,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -575,6 +577,12 @@
     team.ownTurn += 1;
     team.members.forEach((unit) => {
       unit.usedThisTurn = false;
+      unit.cooldownFreezes = (unit.cooldownFreezes || []).filter((effect) => effect.untilOwnTurn >= team.ownTurn);
+      if (unit.cooldownFreezes.length) {
+        Object.keys(unit.cooldownReady || {}).forEach((abilityId) => {
+          if (unit.cooldownReady[abilityId] > team.ownTurn) unit.cooldownReady[abilityId] += 1;
+        });
+      }
       if (unit.damageReductionUntil < state.round) unit.damageReduction = 0;
       if (unit.shieldUntil < state.round) unit.shield = 0;
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
@@ -976,7 +984,7 @@
         const targetSide = sideOf(targetUnit);
         if (targetSide < 0) return;
         const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
-          "costModifiers", "suppressedMechanics", "effectSuppressions", "delayedDamage", "damageOverTime", "reactiveEffects", "damageTakenBonuses", "pendingConditionalDamage"];
+          "costModifiers", "suppressedMechanics", "effectSuppressions", "delayedDamage", "damageOverTime", "reactiveEffects", "damageTakenBonuses", "pendingConditionalDamage", "cooldownFreezes"];
         let count = 0;
         collections.forEach((key) => {
           const entries = Array.isArray(targetUnit[key]) ? targetUnit[key] : [];
@@ -1544,6 +1552,17 @@
         own.chakra[key] += 1;
       }
       return selected.map((target) => ({ target: target.name, effect: type, value: amount + " chakra" }));
+    }
+    if (type === "cooldown_suppression") {
+      const selected = targets.length ? targets : alive(enemy);
+      selected.forEach((targetUnit) => {
+        const targetSide = state.teams.findIndex((team) => team.members.some((member) => member.id === targetUnit.id));
+        if (targetSide < 0) return;
+        targetUnit.cooldownFreezes.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
+          untilOwnTurn: state.teams[targetSide].ownTurn + durationRemaining(effect, state.round) });
+      });
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: "cooldowns ativos paralisados por " + durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "cooldown_reduction") {
       const selected = targets.length ? targets : alive(own).filter((unit) => unit.id !== actor.id);
