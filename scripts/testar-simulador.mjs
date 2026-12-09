@@ -2561,3 +2561,53 @@ randomAllyApplyTestState.teams[1].chakra.Tai=1;
 engine.commitTurn(randomAllyApplyTestState,1,[{characterId:"b1",abilityId:randomAllyApplyTestIncoming.id,targetId:randomAllyApplyTestProtected[0].id}]);
 assert.equal(randomAllyApplyTestProtected[0].hp,100,
   "O aliado escolhido aleatoriamente deve ignorar o dano durante a janela de Shield Ally.");
+
+
+// Follow-up automático de counter: Wall of Air aplica Air Cutter ao atacante
+// counterado e desbloqueia Extreme Air Cutter para o próximo turno de Zaku.
+const zakuWallOfAirFixture={id:"a1-zaku-wall-of-air",character_variant_id:"a1",name:"Wall of Air",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const zakuAirCutterFixture={id:"a1-zaku-air-cutter",character_variant_id:"a1",name:"Air Cutter",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Blood"]},effect_type:["Physical","Instant","Ranged"]};
+const zakuExtremeAirCutterFixture={id:"a1-zaku-extreme-air-cutter",character_variant_id:"a1",name:"Extreme Air Cutter",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Blood","Random","Random"]},effect_type:["Physical","Instant","Ranged"]};
+const zakuIncomingAttackFixture={id:"b1-zaku-incoming",character_variant_id:"b1",name:"Zaku Counter Test Attack",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const zakuFollowupDataFixture={characters,abilities:[zakuWallOfAirFixture,zakuAirCutterFixture,zakuExtremeAirCutterFixture,zakuIncomingAttackFixture],interpretations:new Map([
+  [zakuWallOfAirFixture.id,{review_status:"manually_reviewed",effects:[
+    {type:"counter",target:"ally",scope:["offensive"],duration:"1 turno",trigger:"primeira habilidade ofensiva usada no aliado",
+      evidence:"countera a primeira habilidade ofensiva usada no aliado",review_status:"manually_reviewed"},
+    {type:"skill_application",target:"enemy_countered",affected_ability_id:zakuAirCutterFixture.id,
+      trigger:"counter bem-sucedido",evidence:"aplica Air Cutter no inimigo counterado",review_status:"manually_reviewed"}
+  ]}],
+  [zakuAirCutterFixture.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:25,evidence:"causando 25 de dano",review_status:"manually_reviewed"},
+    {type:"ability_unlock",target:"self_ability",affected_ability_id:zakuExtremeAirCutterFixture.id,duration:"2 turnos",
+      evidence:"No próximo turno, Zaku poderá usar",review_status:"manually_reviewed"}
+  ]}],
+  [zakuExtremeAirCutterFixture.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"all_enemies",amount:45,evidence:"45 damage to all enemies",review_status:"manually_reviewed"},
+    {type:"chakra_gain",target:"self",amount:1,resource:"random_chakra",evidence:"gain 1 random chakra",review_status:"manually_reviewed"}
+  ]}],
+  [zakuIncomingAttackFixture.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(zakuWallOfAirFixture,zakuFollowupDataFixture.interpretations.get(zakuWallOfAirFixture.id)).supported,true,
+  "Wall of Air deve ser elegível com follow-up validado por ID.");
+const zakuFollowupState=engine.createMatch({...teams,data:zakuFollowupDataFixture,maxHealth:100,maxRounds:8,seed:946});
+assert.equal(engine.availableSkills(zakuFollowupState,0,zakuFollowupState.teams[0].members[0])
+  .some((item)=>item.ability.id===zakuExtremeAirCutterFixture.id),false,
+  "Extreme Air Cutter deve permanecer bloqueada antes do desbloqueio.");
+zakuFollowupState.teams[0].chakra.Tai=1;
+engine.commitTurn(zakuFollowupState,0,[{characterId:"a1",abilityId:zakuWallOfAirFixture.id,targetId:"a2"}]);
+zakuFollowupState.teams[1].chakra.Tai=1;
+engine.commitTurn(zakuFollowupState,1,[{characterId:"b1",abilityId:zakuIncomingAttackFixture.id,targetId:"a2"}]);
+assert.equal(zakuFollowupState.teams[0].members[1].hp,100,
+  "O counter deve impedir que o ataque original atinja o aliado protegido.");
+assert.equal(zakuFollowupState.teams[1].members[0].hp,75,
+  "Air Cutter deve ser aplicada automaticamente ao atacante counterado.");
+zakuFollowupState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.availableSkills(zakuFollowupState,0,zakuFollowupState.teams[0].members[0])
+  .some((item)=>item.ability.id===zakuExtremeAirCutterFixture.id),true,
+  "Air Cutter deve desbloquear Extreme Air Cutter para o próximo turno de Zaku.");
