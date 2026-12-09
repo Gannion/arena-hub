@@ -436,8 +436,7 @@
       return { supported: false, reason: "Efeitos exigem alvos diferentes na mesma habilidade." };
     }
     const unsupportedTimedCooldownReduction = effects.find((effect) =>
-      effect.type === "cooldown_reduction" && duration(effect.duration) !== null &&
-      (targetKind(effect) !== "ally_abilities" || Boolean(effect.trigger)));
+      effect.type === "cooldown_reduction" && duration(effect.duration) !== null);
     if (unsupportedTimedCooldownReduction) {
       return { supported: false,
         reason: "Redução temporizada de cooldown só é reproduzida para habilidades de um aliado sem gatilho condicional." };
