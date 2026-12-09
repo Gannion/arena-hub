@@ -2774,3 +2774,34 @@ const vagueDamage=engine.abilitySupport(explicitEvidenceDamage,{review_status:"m
 ]});
 assert.equal(vagueDamage.supported,false,
   "Evidência sem valor numérico explícito não pode receber dano presumido.");
+
+
+// Dano reativo com janela explícita no próprio gatilho: o alvo recebe dano
+// Affliction ao usar uma habilidade dentro do turno descrito.
+const reactiveTrapAbility={id:"a1-reactive-trap",character_variant_id:"a1",name:"Reactive Trap",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const reactiveTrapAttacker={id:"b1-reactive-attacker",character_variant_id:"b1",name:"Reactive Trap Attacker",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const reactiveTrapData={characters,abilities:[reactiveTrapAbility,reactiveTrapAttacker],interpretations:new Map([
+  [reactiveTrapAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"},
+    {type:"reactive_damage",target:"enemy",amount:10,evidence:"10 affliction damage",
+      trigger:"alvo usar uma habilidade durante 1 turno",review_status:"manually_reviewed"}
+  ]}],
+  [reactiveTrapAttacker.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+const reactiveTrapSupport=engine.abilitySupport(reactiveTrapAbility,reactiveTrapData.interpretations.get(reactiveTrapAbility.id));
+assert.equal(reactiveTrapSupport.supported,true,
+  "Dano reativo com janela explícita no gatilho deve ser elegível.");
+assert.equal(reactiveTrapSupport.effects[1].duration,"1 turno");
+assert.equal(reactiveTrapSupport.effects[1].damage_type,"affliction",
+  "A natureza Affliction deve ser preservada pela evidência.");
+const reactiveTrapState=engine.createMatch({...teams,data:reactiveTrapData,maxHealth:100,maxRounds:8,seed:938});
+reactiveTrapState.teams[0].chakra.Tai=1;
+engine.commitTurn(reactiveTrapState,0,[{characterId:"a1",abilityId:reactiveTrapAbility.id,targetId:"b1"}]);
+reactiveTrapState.teams[1].chakra.Tai=1;
+engine.commitTurn(reactiveTrapState,1,[{characterId:"b1",abilityId:reactiveTrapAttacker.id,targetId:"a1"}]);
+assert.equal(reactiveTrapState.teams[1].members[0].hp,80,
+  "O alvo deve receber os 10 de dano inicial e 10 de dano Affliction reativo ao usar habilidade.");
