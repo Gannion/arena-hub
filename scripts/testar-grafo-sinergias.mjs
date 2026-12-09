@@ -688,8 +688,10 @@ for (const id of [
 const globalDefenseConflicts = graph.candidates.filter((item) =>
   item.relation === "global_destructible_defense_suppression_conflict" &&
   item.provider_ability_id === "edo-tensei-hanzo-s--passive-contaminated-battlefield-5");
-assert.equal(globalDefenseConflicts.length, 52,
+assert.equal(globalDefenseConflicts.length, 53,
   "A supressão global de defesa destrutível deve ser cruzada com os 52 provedores de ganho de defesa identificados.");
+assert.ok(globalDefenseConflicts.some((item) => item.consumer_ability_id === "edo-tensei-madara-s--gunbai-deflection-6"),
+  "Gunbai Deflection deve ser reconhecida como nova defesa destrutível em conflito com Contaminated Battlefield.");
 for (const id of [
   "shinobi-alliance-shino-s--bug-barrier-3",
   "haku--demonic-ice-mirrors-3",
