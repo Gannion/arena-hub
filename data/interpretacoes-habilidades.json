@@ -27773,9 +27773,33 @@
       "ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
       "character_variant_id": "mitarashi-anko-s",
       "ability_name": "Cursed Seal of Heaven: Surge",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "self_damage",
+          "target": "self",
+          "amount": 10,
+          "damage_type": "affliction",
+          "nonlethal": true,
+          "evidence": "<Damage>10 de dano aflitivo<Damage> que não pode matá-la",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "O dano não pode eliminar Anko."
+          ]
+        },
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "amount": 2,
+          "resource": "Marca de Selo",
+          "evidence": "<Effects>ganhando 2 Marcas de Selo<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Anko recebe 10 de dano Affliction não letal e ganha 2 Marcas de Selo. A flag nonlethal preserva explicitamente a regra de que o dano não pode eliminá-la.",
       "conditions": []
     },
     {
@@ -28041,9 +28065,33 @@
       "ability_id": "edo-tensei-utakata-s--six-tails-acidic-haze-3",
       "character_variant_id": "edo-tensei-utakata-s",
       "ability_name": "Six-Tails: Acidic Haze",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "damage_over_time",
+          "target": "all_enemies",
+          "amount": 10,
+          "damage_type": "affliction",
+          "duration": "2 turnos",
+          "evidence": "<Damage>10 de dano aflitivo<Damage> a todos os inimigos por 2 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "damage_reduction_debuff",
+          "target": "all_enemies",
+          "amount": 5,
+          "duration": "2 turnos",
+          "evidence": "<Effects>causarão 5 de dano não-aflitivo a menos<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A redução aplica-se apenas a dano não-Affliction, conforme a descrição."
+          ]
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 10 de dano Affliction a todos os inimigos por 2 turnos e reduz em 5 o dano não-Affliction causado por cada inimigo durante os mesmos 2 turnos.",
       "conditions": []
     },
     {
@@ -29262,13 +29310,15 @@
       "edo-tensei-han-s--chakra-skin-barrier-4",
       "edo-tensei-utakata-s--rokubi-s-insightful-dodge-4",
       "edo-tensei-madara-s--gunbai-deflection-6",
-      "edo-tensei-madara-s--battlefield-rampage-7"
+      "edo-tensei-madara-s--battlefield-rampage-7",
+      "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "edo-tensei-utakata-s--six-tails-acidic-haze-3"
     ],
-    "reviewed_count": 1039,
+    "reviewed_count": 1041,
     "reviewed_at": "2026-12-09",
-    "reviewed_effects_count": 1747,
+    "reviewed_effects_count": 1751,
     "reviewed_conditions_count": 5,
-    "reviewed_effects_and_conditions_count": 1752,
+    "reviewed_effects_and_conditions_count": 1756,
     "normalized_target_scopes": 589,
     "generic_targets_remaining": 0,
     "mixed_recipient_effects": 87
