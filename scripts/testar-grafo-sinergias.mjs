@@ -955,8 +955,8 @@ assert.ok(poisonMistPair?.caveats.some((item) => /3 turnos/i.test(item) && /1 tu
 const protectionWindowCandidates = graph.candidates.filter((item) => item.relation === "protection_window");
 assert.ok(protectionWindowCandidates.length < 300,
   "A família de custo próprio deve ser restringida a suporte de cura compatível, não a qualquer defesa/efeito protetor.");
-assert.equal(protectionWindowCandidates.length, 237,
-  "A matriz de cura deve preservar os 237 cruzamentos revisados como candidatos.");
+assert.equal(protectionWindowCandidates.length, 253,
+  "A matriz de proteção pós-custo deve preservar os 253 cruzamentos revisados, incluindo o novo custo não letal de Anko.");
 assert.equal(new Set(protectionWindowCandidates.map((item) => item.consumer_ability_id)).size, 15,
   "A janela de proteção deve cobrir exatamente 15 habilidades com custo de vida próprio.");
 assert.equal(new Set(protectionWindowCandidates.map((item) => item.provider_ability_id)).size, 16,
