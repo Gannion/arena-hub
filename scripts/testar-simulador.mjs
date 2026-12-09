@@ -2805,3 +2805,10 @@ reactiveTrapState.teams[1].chakra.Tai=1;
 engine.commitTurn(reactiveTrapState,1,[{characterId:"b1",abilityId:reactiveTrapAttacker.id,targetId:"a1"}]);
 assert.equal(reactiveTrapState.teams[1].members[0].hp,80,
   "O alvo deve receber os 10 de dano inicial e 10 de dano Affliction reativo ao usar habilidade.");
+
+
+// Interpretação pendente nunca pode virar habilidade simulável vazia.
+const pendingInterpretationAbility={id:"a1-pending-interpretation",character_variant_id:"a1",name:"Pending Interpretation",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+assert.equal(engine.abilitySupport(pendingInterpretationAbility,{review_status:"pending_manual_interpretation",effects:[]}).supported,false,
+  "Habilidade sem revisão semântica manual deve permanecer fora do simulador, mesmo que não tenha efeitos estruturados.");
