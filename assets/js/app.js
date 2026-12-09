@@ -370,6 +370,9 @@ function renderMissions() {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(mission);
   });
+  const previouslyOpen = new Set(
+    [...$("#mission-results").querySelectorAll(".mission-level-group[open]")].map((group) => group.dataset.levelKey)
+  );
   const orderedGroups = [...groups.entries()].sort((a, b) => {
     if (a[0] === "unknown") return 1;
     if (b[0] === "unknown") return -1;
@@ -391,10 +394,14 @@ function renderMissions() {
       return '<article class="card"><h3>' + escapeHtml(mission.name) + '</h3>' +
         '<p class="meta"><strong>' + escapeHtml(rewardTag) + '</strong> · ' + escapeHtml(reward) + '</p>' + required + requirements + '</article>';
     }).join("");
-    const title = level === null ? "Nível mínimo não informado" : "Nível " + level;
-    return '<section class="mission-level-group' + (isNext ? ' is-next-level' : '') + '">' +
-      '<div class="mission-level-heading"><h3>' + title + '</h3><span>' + items.length + ' missão(ões)' +
-      (isNext ? ' · Próximo desbloqueio' : '') + '</span></div><div class="cards">' + cards + '</div></section>';
+    const title = level === null ? "Nível não informado" : "Nível " + level;
+    const isOpen = previouslyOpen.has(key);
+    return '<details class="mission-level-group' + (isNext ? ' is-next-level' : '') + '"' +
+      ' data-level-key="' + escapeHtml(key) + '"' + (isOpen ? ' open' : '') + '>' +
+      '<summary class="mission-level-heading"><span class="mission-level-badge">' + (level === null ? '—' : level) + '</span>' +
+      '<span class="mission-level-title"><strong>' + title + '</strong><small>' + items.length + ' missão(ões)' +
+      (isNext ? ' · Próximo desbloqueio' : '') + '</small></span><span class="mission-level-toggle" aria-hidden="true">⌄</span></summary>' +
+      '<div class="cards mission-level-cards">' + cards + '</div></details>';
   }).join("");
 }
 
