@@ -433,11 +433,12 @@
     if (targetFamilies.size > 1) {
       return { supported: false, reason: "Efeitos exigem alvos diferentes na mesma habilidade." };
     }
-    const timedCooldownReduction = effects.find((effect) =>
-      effect.type === "cooldown_reduction" && duration(effect.duration) !== null);
-    if (timedCooldownReduction) {
+    const unsupportedTimedCooldownReduction = effects.find((effect) =>
+      effect.type === "cooldown_reduction" && duration(effect.duration) !== null &&
+      (targetKind(effect) !== "ally_abilities" || Boolean(effect.trigger)));
+    if (unsupportedTimedCooldownReduction) {
       return { supported: false,
-        reason: "Redução contínua de cooldown por duração ainda não é reproduzida; o motor só modela reduções pontuais." };
+        reason: "Redução temporizada de cooldown só é reproduzida para habilidades de um aliado sem gatilho condicional." };
     }
     const unsupported = effects.filter((effect) =>
       effect.review_status !== "manually_reviewed" || !supportedEffect(effect, ability)
@@ -466,7 +467,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], cooldownAccelerations: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -581,6 +582,15 @@
       if (unit.cooldownFreezes.length) {
         Object.keys(unit.cooldownReady || {}).forEach((abilityId) => {
           if (unit.cooldownReady[abilityId] > team.ownTurn) unit.cooldownReady[abilityId] += 1;
+        });
+      }
+      unit.cooldownAccelerations = (unit.cooldownAccelerations || []).filter((effect) => effect.untilOwnTurn >= team.ownTurn);
+      if (!unit.cooldownFreezes.length && unit.cooldownAccelerations.length) {
+        const reduction = unit.cooldownAccelerations.reduce((sum, effect) => sum + effect.amount, 0);
+        Object.keys(unit.cooldownReady || {}).forEach((abilityId) => {
+          if (unit.cooldownReady[abilityId] > team.ownTurn) {
+            unit.cooldownReady[abilityId] = Math.max(team.ownTurn + 1, unit.cooldownReady[abilityId] - reduction);
+          }
         });
       }
       if (unit.damageReductionUntil < state.round) unit.damageReduction = 0;
@@ -1566,6 +1576,17 @@
     }
     if (type === "cooldown_reduction") {
       const selected = targets.length ? targets : alive(own).filter((unit) => unit.id !== actor.id);
+      const turns = duration(effect.duration);
+      if (turns !== null) {
+        selected.forEach((targetUnit) => {
+          const targetSide = state.teams.findIndex((team) => team.members.some((member) => member.id === targetUnit.id));
+          if (targetSide < 0) return;
+          targetUnit.cooldownAccelerations.push({ sourceId: actor.id, sourceSide: side,
+            sourceAbilityId: ability.id, amount, untilOwnTurn: state.teams[targetSide].ownTurn + turns });
+        });
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: "reduz cooldowns em " + amount + " por " + turns + " turno(s)" }));
+      }
       selected.forEach((target) => Object.keys(target.cooldownReady).forEach((id) => {
         const readyAt = target.cooldownReady[id];
         if (Number.isFinite(readyAt) && readyAt > own.ownTurn) {
