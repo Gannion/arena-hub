@@ -2361,3 +2361,25 @@ fangState.teams[0].chakra={Tai:5,Blood:0,Nin:0,Gen:0};
 engine.commitTurn(fangState,0,[{characterId:"a1",abilityId:kibaFollowUp.id,targetId:"b1"}]);
 assert.equal(fangState.teams[1].members[0].hp,55,
   "O bônus de Fang Over Fang deve expirar após os 2 turnos declarados.");
+
+
+// Bônus de dano imediato condicionado ao próprio uso: o efeito adicional
+// é aplicado junto da habilidade e não fica armazenado como bônus futuro.
+const rasenkyugan={id:"a1-rasenkyugan",character_variant_id:"a1",name:"Rasenkyugan",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Nin"]},effect_type:["Chakra","Instant","Melee"]};
+const rasenkyuganData={characters,abilities:[rasenkyugan],interpretations:new Map([
+  [rasenkyugan.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"all_enemies",amount:15,damage_type:"piercing",duration:"1 turno",evidence:"15 piercing damage",review_status:"manually_reviewed"},
+    {type:"conditional_damage_bonus",target:"all_enemies",amount:5,trigger:"ao usar Rasenkyugan",
+      evidence:"causa 5 de dano adicional ao ser usada",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(rasenkyugan,rasenkyuganData.interpretations.get(rasenkyugan.id)).supported,true,
+  "Bônus adicional explícito no próprio uso deve ser elegível sem virar estado futuro.");
+const rasenkyuganState=engine.createMatch({...teams,data:rasenkyuganData,maxHealth:100,maxRounds:8,seed:939});
+rasenkyuganState.teams[0].chakra.Nin=1;
+engine.commitTurn(rasenkyuganState,0,[{characterId:"a1",abilityId:rasenkyugan.id,targetId:"b1"}]);
+assert.equal(rasenkyuganState.teams[1].members[0].hp,80,
+  "Rasenkyugan deve somar os 15 de dano perfurante e os 5 adicionais no mesmo uso.");
+assert.equal(rasenkyuganState.teams[1].members[0].damageTakenBonuses.length,0,
+  "Bônus imediato não deve permanecer armazenado como amplificação futura.");
