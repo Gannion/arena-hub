@@ -47,3 +47,16 @@ Substituir o matcher amplo de counter/reflection por subtipos explícitos:
 - `counter_triggered_payoff`
 
 Manter candidatos até cruzar classe, destinatário, gatilho, duração e identidade do alvo. Não gerar sinergia só porque duas descrições contêm “counter” ou “refletir”.
+
+
+## Follow-ups vinculados ao counter — 09/12/2026
+
+O motor agora aceita `skill_application` somente quando há um counter reativo explícito e a habilidade aplicada está identificada por ID e validada no mesmo kit. Quando o counter é acionado, a habilidade referenciada é aplicada ao atacante counterado sem consumir uma ação ou custo adicional; se o counter não ocorrer, o follow-up não é executado.
+
+Casos liberados:
+- **Abumi Zaku — Wall of Air:** countera a primeira habilidade ofensiva usada no aliado protegido e aplica Air Cutter ao atacante. Air Cutter causa 25 de dano e habilita Extreme Air Cutter para o turno seguinte.
+- **Aburame Shino (S) — Insect Barricade:** aplica o follow-up Parasitic Giant Beetle Infestation ao inimigo counterado.
+
+O desbloqueio de habilidades agora é controlado por estado ativo: uma habilidade referenciada por `ability_unlock` permanece disponível enquanto a habilidade de origem mantiver o estado, sem ficar visível antes da ativação. A regressão também protege os casos Sharingan → Chidori e Shadow Clones → Rasengan.
+
+Validação: `testar-simulador`, `testar-grafo`, `cobertura-simulador` e demais verificações passaram; **14/14** no commit `c8bde802`.
