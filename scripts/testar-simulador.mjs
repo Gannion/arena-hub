@@ -2099,3 +2099,37 @@ assert.equal(engine.abilityMatchesClassScope({effect_type:["Physical","_$1"]},"n
   "Placeholder não deve alterar a correspondência de escopo non_mental.");
 assert.equal(engine.abilityClassProfile({effect_type:["Physical","Helpful"]}).offensive,false,
   "Helpful não pode ser classificado como ofensivo por inferência apenas da família Physical.");
+
+
+// Counter aplicado pelo segundo jogador precisa sobreviver até o turno seguinte
+// do primeiro jogador: o alvo já agiu na rodada em que a armadilha foi criada.
+const delayedCounterAbility={id:"b1-delayed-counter",character_variant_id:"b1",name:"Delayed Counter Trap",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const delayedCounterTargetAbility={id:"a1-delayed-counter-target",character_variant_id:"a1",name:"Next Offensive Action",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const delayedCounterInterpretations=new Map([
+  [delayedCounterAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"counter",target:"enemy",scope:["offensive"],trigger:"próxima habilidade ofensiva do alvo",duration:"1 turno",
+      evidence:"a próxima habilidade ofensiva do alvo será counterada",review_status:"manually_reviewed"}
+  ]}],
+  [delayedCounterTargetAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}
+  ]}]
+]);
+const delayedCounterData={characters,abilities:[delayedCounterAbility,delayedCounterTargetAbility],interpretations:delayedCounterInterpretations};
+assert.equal(engine.abilitySupport(delayedCounterAbility,delayedCounterInterpretations.get(delayedCounterAbility.id)).supported,true,
+  "A armadilha de counter de 1 turno precisa ser simulável.");
+const delayedCounterState=engine.createMatch({...teams,data:delayedCounterData,maxHealth:100,maxRounds:8,seed:923});
+delayedCounterState.teams[0].chakra.Tai=10;
+delayedCounterState.teams[1].chakra.Tai=10;
+engine.commitTurn(delayedCounterState,0,[]);
+engine.commitTurn(delayedCounterState,1,[{characterId:"b1",abilityId:delayedCounterAbility.id,targetId:"a1"}]);
+assert.equal(delayedCounterState.round,2,"A equipe que agiu primeiro precisa chegar à rodada seguinte.");
+assert.equal(delayedCounterState.teams[0].members[0].reactiveEffects[0].until,2,
+  "A janela de counter lançada pelo segundo jogador deve alcançar o próximo turno do alvo.");
+const delayedCounterHp=delayedCounterState.teams[0].members[0].hp;
+engine.commitTurn(delayedCounterState,0,[{characterId:"a1",abilityId:delayedCounterTargetAbility.id,targetId:"b1"}]);
+assert.equal(delayedCounterState.teams[0].members[0].hp,delayedCounterHp,
+  "A primeira habilidade ofensiva do turno seguinte deve ser counterada, sem causar dano.");
+assert.ok(delayedCounterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),
+  "O log deve confirmar o counter na rodada seguinte.");
