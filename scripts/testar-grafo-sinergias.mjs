@@ -444,8 +444,12 @@ assert.deepEqual(karinTransferInterpretation.effects[0].recipient_options, ["sel
 const karinHealingProtectionCandidates = graph.candidates.filter((item) =>
   item.relation === "protection_window" &&
   item.provider_ability_id === "karin-s--chakra-transfer-3");
-assert.equal(karinHealingProtectionCandidates.length, 14,
+assert.equal(karinHealingProtectionCandidates.length, 15,
   "O ramo de cura aliada de Chakra Transfer deve continuar disponível como proteção pós-custo para 14 consumidores elegíveis.");
+assert.ok(karinHealingProtectionCandidates.some((item) =>
+  item.consumer_ability_id === "mitarashi-anko-s--cursed-seal-of-heaven-surge-2" &&
+  item.consumer_effect_type === "self_damage"),
+  "Chakra Transfer deve ser candidato de proteção para o dano Affliction não letal de Anko.");
 assert.ok(karinHealingProtectionCandidates.every((item) =>
   item.caveats.some((caveat) => /cura o aliado escolhido em 35, mas Karin paga 5 de dano Affliction/i.test(caveat))),
   "A proteção por cura de Chakra Transfer deve registrar o custo próprio de Karin e o destinatário exato da cura.");
