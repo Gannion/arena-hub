@@ -745,3 +745,22 @@ body.detail-modal-open { overflow: hidden; }
 .mission-level-heading span{color:var(--muted);font-size:11px;text-align:right}
 .mission-level-group.is-next-level .mission-level-heading{border-color:var(--gold);border-left-color:var(--gold);background:var(--surface2)}
 @media(max-width:600px){.mission-level-input{justify-content:space-between}.mission-level-input .field{width:105px}.mission-level-heading{align-items:flex-start;flex-direction:column}.mission-level-heading span{text-align:left}}
+
+
+/* Missões agrupadas em pequenos cards recolhidos por nível */
+.mission-level-group{margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.mission-level-heading{display:flex;align-items:center;gap:11px;min-height:58px;margin:0;padding:9px 12px;cursor:pointer;list-style:none;background:var(--surface);transition:background .15s ease}
+.mission-level-heading::-webkit-details-marker{display:none}
+.mission-level-heading:hover{background:var(--surface2)}
+.mission-level-badge{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid var(--purple);border-radius:9px;background:var(--surface2);color:var(--gold);font-size:15px;font-weight:800}
+.mission-level-title{display:flex;flex:1;flex-direction:column;gap:3px;min-width:0}
+.mission-level-title strong{color:var(--text);font-size:13px}
+.mission-level-title small{color:var(--muted);font-size:11px}
+.mission-level-toggle{color:var(--muted);font-size:18px;transition:transform .18s ease}
+.mission-level-group[open] .mission-level-toggle{transform:rotate(180deg)}
+.mission-level-group.is-next-level{border-color:var(--gold)}
+.mission-level-group.is-next-level .mission-level-heading{background:var(--surface2)}
+.mission-level-group.is-next-level .mission-level-badge{border-color:var(--gold)}
+.mission-level-cards{padding:0 12px 12px}
+.mission-level-cards .card{margin-top:10px}
+@media(max-width:600px){.mission-level-heading{min-height:54px;padding:8px 10px}.mission-level-badge{width:34px;height:34px;flex-basis:34px}}
