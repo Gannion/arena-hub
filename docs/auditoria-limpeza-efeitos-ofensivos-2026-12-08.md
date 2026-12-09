@@ -41,3 +41,18 @@ As asserções exigem que o stun inimigo seja removido, que a redução de dano 
 ## Próxima etapa
 
 Implementar remoção de habilidades como uma mecânica separada, com filtros de classe e lado (próprias, aliadas, inimigas, ofensivas, defensivas, Affliction). Depois, modelar imunidades a efeitos e supressões não-danosas, preservando diferenças entre ignorar, remover, impedir aplicação e encerrar um efeito já ativo.
+
+
+## Revisão complementar — 09/12/2026
+
+A revisão encontrou uma lacuna no conjunto de estados removidos: a limpeza de efeitos ofensivos removia stun, marcas, stacks, custos e supressões de mecânica, mas deixava ativa a supressão hostil de efeitos não-danosos (`effect_suppression`). O estado foi incluído na limpeza quando sua origem é a equipe adversária do alvo.
+
+Também foi restringido o escopo genérico `all_offensive_effects` a `self` e `ally`. A remoção genérica de efeitos ofensivos não é aceita em um alvo inimigo, pois isso poderia apagar efeitos aplicados pela própria equipe executora. A remoção de habilidades ofensivas/defensivas continua podendo ter alvo inimigo, por ser uma operação diferente.
+
+Regressões:
+- um inimigo aplica stun e supressão de efeitos não-danosos ao aliado;
+- a limpeza remove os dois estados hostis;
+- buffs próprios permanecem ativos;
+- a limpeza genérica de efeitos ofensivos em alvo inimigo é rejeitada.
+
+Validação: `testar-simulador` e auditoria autônoma passaram no commit `ed7afa0f`; **14/14 verificações aprovadas**.
