@@ -2484,3 +2484,35 @@ defensiveLockAttackState.teams[1].chakra.Tai=1;
 engine.commitTurn(defensiveLockAttackState,1,[{characterId:"b1",abilityId:enemyOffensiveAttack.id,targetId:"a1"}]);
 assert.equal(defensiveLockAttackState.teams[0].members[0].hp,90,
   "O lockout de habilidades defensivas não pode bloquear uma habilidade ofensiva do alvo.");
+
+
+// Combo por marca nomeada: Devastate e Annihilate se habilitam mutuamente
+// apenas quando o segundo golpe atinge o mesmo inimigo dentro da janela.
+const devastate={id:"a1-devastate",character_variant_id:"a1",name:"Devastate",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const annihilate={id:"a1-annihilate",character_variant_id:"a1",name:"Annihilate",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const namedMarkComboData={characters,abilities:[devastate,annihilate],interpretations:new Map([
+  [devastate.id,{review_status:"manually_reviewed",effects:[
+    {type:"mark",target:"enemy",duration:"3 turnos",evidence:"marca um inimigo por 3 turnos",review_status:"manually_reviewed"},
+    {type:"conditional_damage",target:"enemy",amount:65,trigger:"alvo marcado por Annihilate",evidence:"65 damage if target was marked by Annihilate",review_status:"manually_reviewed"}
+  ]}],
+  [annihilate.id,{review_status:"manually_reviewed",effects:[
+    {type:"mark",target:"enemy",duration:"3 turnos",evidence:"marca um inimigo por 3 turnos",review_status:"manually_reviewed"},
+    {type:"conditional_damage",target:"enemy",amount:65,trigger:"alvo marcado por Devastate",evidence:"65 damage if target was marked by Devastate",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(devastate,namedMarkComboData.interpretations.get(devastate.id)).supported,true,
+  "Devastate deve ser elegível com marca nomeada e payoff condicional.");
+assert.equal(engine.abilitySupport(annihilate,namedMarkComboData.interpretations.get(annihilate.id)).supported,true,
+  "Annihilate deve ser elegível com marca nomeada e payoff condicional.");
+const namedMarkComboState=engine.createMatch({...teams,data:namedMarkComboData,maxHealth:100,maxRounds:8,seed:944});
+namedMarkComboState.teams[0].chakra.Tai=2;
+engine.commitTurn(namedMarkComboState,0,[{characterId:"a1",abilityId:devastate.id,targetId:"b1"}]);
+assert.equal(namedMarkComboState.teams[1].members[0].hp,100,
+  "O primeiro setup deve apenas marcar, sem disparar o payoff do outro golpe.");
+engine.commitTurn(namedMarkComboState,1,[]);
+namedMarkComboState.teams[0].chakra.Tai=2;
+engine.commitTurn(namedMarkComboState,0,[{characterId:"a1",abilityId:annihilate.id,targetId:"b1"}]);
+assert.equal(namedMarkComboState.teams[1].members[0].hp,35,
+  "O segundo golpe no mesmo alvo deve ativar exatamente 65 de dano condicional.");
