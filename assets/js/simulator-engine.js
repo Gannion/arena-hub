@@ -153,9 +153,12 @@
       /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger));
     if (type === "effect_immunity") return target === "self" &&
       effect.scope === "all_except_damage" && duration(effect.duration) !== null && !effect.trigger;
-    if (type === "effect_removal") return !effect.trigger &&
-      ["all_offensive_effects", "offensive_abilities", "defensive_abilities"].includes(effect.scope) &&
-      ["self", "ally", "enemy"].includes(target);
+    if (type === "effect_removal") {
+      if (effect.trigger) return false;
+      if (effect.scope === "all_offensive_effects") return ["self", "ally"].includes(target);
+      return ["offensive_abilities", "defensive_abilities"].includes(effect.scope) &&
+        ["self", "ally", "enemy"].includes(target);
+    }
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
       const counterEnd = target === "self_ability" &&
@@ -916,7 +919,7 @@
         const targetSide = sideOf(targetUnit);
         if (targetSide < 0) return;
         const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
-          "costModifiers", "suppressedMechanics", "delayedDamage", "damageOverTime", "reactiveEffects"];
+          "costModifiers", "suppressedMechanics", "effectSuppressions", "delayedDamage", "damageOverTime", "reactiveEffects"];
         let count = 0;
         collections.forEach((key) => {
           const entries = Array.isArray(targetUnit[key]) ? targetUnit[key] : [];
