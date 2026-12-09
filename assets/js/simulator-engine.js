@@ -1497,7 +1497,8 @@
       });
     }
     if (type === "self_damage") {
-      const nonlethal = /n[aã]o pode matar|cannot kill|nonlethal/i.test(String(effect.evidence || "") + " " + String((effect.limitations || []).join(" ")));
+      const nonlethal = effect.nonlethal === true ||
+        /n[aã]o pode matar|n[aã]o pode mat[aá]r?(?:-[a-z]+)?|cannot kill|nonlethal/i.test(String(effect.evidence || "") + " " + String((effect.limitations || []).join(" ")));
       const damageKind = effect.damage_type === "affliction" ? "affliction_damage" :
         effect.damage_type === "piercing" ? "piercing_damage" : "damage";
       const dealt = applyDamage(state, own, actor, amount, damageKind, ability.name, actor, true, nonlethal);
