@@ -2877,8 +2877,8 @@ blastingPalmState.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
 engine.commitTurn(blastingPalmState,0,[{characterId:"a1",abilityId:blastingPalmAbility.id,targetId:"b1"}]);
 assert.equal(blastingPalmState.teams[1].members[0].hp,80,
   "Blasting Palm Chakra Expulsion deve causar 20 de dano.");
-assert.equal(blastingPalmState.teams[1].chakra.Tai,0,
-  "Blasting Palm Chakra Expulsion deve remover exatamente um chakra Taijutsu do pool inimigo.");
+assert.equal(Object.values(blastingPalmState.teams[1].chakra).reduce((sum,value)=>sum+value,0),2,
+  "Blasting Palm deve remover um Taijutsu antes do ganho de 2 chakras do turno inimigo.");
 
 const parasiticOriginal=catalogAbilityById.get("edo-tensei-madara-s--parasitic-blossom-8");
 const parasiticInterpretation=catalogInterpretationById.get("edo-tensei-madara-s--parasitic-blossom-8");
@@ -2889,7 +2889,7 @@ parasiticState.teams[0].chakra={Tai:0,Blood:1,Nin:0,Gen:0};
 parasiticState.teams[1].chakra={Tai:1,Blood:1,Nin:1,Gen:1};
 engine.commitTurn(parasiticState,0,[{characterId:"a1",abilityId:parasiticAbility.id,targetId:"b1"}]);
 const chakraTotal=(pool)=>Object.values(pool).reduce((sum,value)=>sum+value,0);
-assert.equal(chakraTotal(parasiticState.teams[1].chakra),2,
-  "Parasitic Blossom deve remover um chakra e roubar outro do pool inimigo.");
+assert.equal(chakraTotal(parasiticState.teams[1].chakra),4,
+  "Parasitic Blossom deve remover um chakra e roubar outro antes do ganho de 2 chakras do turno inimigo.");
 assert.equal(chakraTotal(parasiticState.teams[0].chakra),1,
   "O chakra roubado por Parasitic Blossom deve ser transferido para a equipe de Madara.");
