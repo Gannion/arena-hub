@@ -335,10 +335,21 @@
           "limitations": [
             "O texto não detalha nesta habilidade quais são os valores aprimorados; eles devem ser lidos nas descrições individuais das habilidades."
           ]
+        },
+        {
+          "type": "ability_upgrade",
+          "target": "self_abilities",
+          "duration": "4 turnos",
+          "evidence": "Durante esse tempo, as habilidades de Sakura serão aprimoradas.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A habilidade aprimorada específica deve ser identificada na interpretação individual da habilidade afetada."
+          ]
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Revisado individualmente contra a descrição oficial literal. Por 4 turnos, Sakura recebe 10 pontos de redução de dano e ignora todos os efeitos exceto dano. Durante o mesmo período, suas habilidades são aprimoradas.",
+      "review_notes": "Revisado individualmente contra a descrição oficial literal. Por 4 turnos, Sakura recebe 10 pontos de redução de dano e ignora todos os efeitos exceto dano. Durante o mesmo período, suas habilidades são aprimoradas. A janela de aprimoramento é registrada como estado próprio por 4 turnos para habilitar apenas bônus condicionais explicitamente associados a Inner Sakura.",
       "conditions": []
     },
     {
