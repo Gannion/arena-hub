@@ -140,3 +140,21 @@ Principais bloqueios atuais por motivo:
 - 4 habilidades com supressão de mecânica fora do escopo validado.
 
 Validação automatizada: `testar-simulador`, `cobertura-simulador`, Montador, grafo, integridade de missões e demais verificações passaram; **14/14 verificações aprovadas** no workflow do commit `e33c51a7`.
+
+
+## Atualização de cobertura — 09/12/2026 (auditoria de duração e evidência literal)
+
+A auditoria automatizada passou a registrar **336/1.031 habilidades suportadas (32,59%) e 695 bloqueadas**, com 14/14 verificações aprovadas no commit `140cc28f`.
+
+Quatro habilidades foram liberadas sem estimar valores ou duração:
+- **Demon Brothers — Puddle Illusion:** defesa destrutível explicitamente identificada na evidência é tratada como persistente até ser consumida, mesmo sem duração em turnos.
+- **Shukaku Gaara — Sand Claw:** dano direto e defesa destrutível persistente são reproduzidos no mesmo uso.
+- **Sakon — Gattling Punch:** dano 40 extraído da evidência revisada que declara literalmente “causando 40 de dano”.
+- **Shizune — Prepared Needle Shot:** dano 15 extraído da evidência revisada que declara literalmente “causando 15 de dano”.
+
+As normalizações têm limites explícitos:
+- Defesa só é considerada persistente quando a interpretação nomeia literalmente defesa destrutível; outros efeitos sem duração continuam bloqueados.
+- Dano só recebe valor quando a evidência revisada contém número e unidade de dano explícitos. Texto genérico não recebe valor presumido.
+- A suíte mantém testes negativos para ausência de valor e para mecânicas temporizadas ainda não reproduzidas.
+
+O restante da fila de bloqueios permanece: 8 habilidades com alvos diferentes na mesma ação, 6 com custo/cooldown ausente, além de efeitos condicionais, reativos, passivas e mecânicas compostas. A cobertura é elegibilidade estrutural do motor, não uma taxa de acerto competitivo.
