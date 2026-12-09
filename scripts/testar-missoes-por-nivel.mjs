@@ -47,6 +47,14 @@ if (!app.includes("function missionMinimumLevel") || !app.includes("mission-leve
     !app.includes("is-next-level") || !app.includes("categoryMissions.map(missionMinimumLevel)")) {
   fail("interface não agrupa por nível ou não calcula próximo nível de forma independente da busca.");
 }
+if (!app.includes('querySelectorAll(".mission-level-group[open]")') ||
+    !app.includes('class="mission-level-heading"') ||
+    !app.includes('class="mission-level-badge"') ||
+    !app.includes('class="mission-level-title"') ||
+    !app.includes('(isOpen ? \' open\' : \'\')') ||
+    !app.includes('class="mission-level-toggle"')) {
+  fail("grupos devem iniciar recolhidos em cards compactos por nível, com badge, contagem e expansão acessível; grupos abertos devem preservar estado ao atualizar a busca.");
+}
 if (!html.includes('id="mission-current-level"') || !html.includes('id="mission-level-hint"')) {
   fail("controle de nível atual não encontrado no HTML.");
 }
