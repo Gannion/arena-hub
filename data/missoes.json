@@ -5893,6 +5893,124 @@
         "official-missions-bundle-2026-12-08"
       ],
       "reward_border_id": "[PremiumSkin]:The Legend"
+    },
+    {
+      "id": "mission-254-a-careful-jounin",
+      "name": "A Careful Jounin",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/PuXjL2S.png",
+      "requirements": [
+        "Nível mínimo: 26",
+        "Concluir missão: Team 8 Scouting at its Best",
+        "Concluir missão: The Master Hyuuga",
+        "Objetivo win — 5 [personagens/condições: Yuhi Kurenai, Hyuuga Hiashi (S)] (mesma equipe)"
+      ],
+      "required_characters": [
+        "Yuhi Kurenai",
+        "Hyuuga Hiashi (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-09"
+      ],
+      "reward_border_id": "[PremiumSkin]:Jounin Clothing"
+    },
+    {
+      "id": "mission-255-the-return-of-the-third",
+      "name": "The Return of the Third",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/3VXC6Ky.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: The God of the Shinobi",
+        "Concluir missão: Masked Man vs Yondaime Minato",
+        "Objetivo win — 5 [personagens/condições: Sandaime Hokage, Masked Man] (mesma equipe)"
+      ],
+      "required_characters": [
+        "Sandaime Hokage",
+        "Masked Man"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-09"
+      ],
+      "reward_border_id": "[PremiumSkin]:The Third Hokage"
+    },
+    {
+      "id": "mission-256-the-usurper",
+      "name": "The Usurper",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/08gGtoy.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: The Will of the Senju",
+        "Concluir missão: Shadow of the Leaf",
+        "Objetivo win — 5 [personagens/condições: Tsunade (S), Shimura Danzo (S)] (mesma equipe)"
+      ],
+      "required_characters": [
+        "Tsunade (S)",
+        "Shimura Danzo (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-09"
+      ],
+      "reward_border_id": "[PremiumSkin]:Temporary Hokage"
+    },
+    {
+      "id": "mission-257-kazekage-in-the-cold",
+      "name": "Kazekage in the Cold",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/NgeqQf6.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: Finding His Purpose",
+        "Concluir missão: Awakening of the Mangekyou Sharingan",
+        "Objetivo win — 5 [personagens/condições: Kazekage Gaara (S), Mangekyou Sasuke (S)] (mesma equipe)"
+      ],
+      "required_characters": [
+        "Kazekage Gaara (S)",
+        "Mangekyou Sasuke (S)"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-09"
+      ],
+      "reward_border_id": "[PremiumSkin]:Kage Summit Clothing"
+    },
+    {
+      "id": "mission-258-hat-with-blood-stains",
+      "name": "Hat with Blood Stains",
+      "description": "Categoria: Skin Missions · Imagem original da missão: https://i.imgur.com/uVMwJnP.png",
+      "requirements": [
+        "Nível mínimo: 31",
+        "Concluir missão: The Bloody Mizukage",
+        "Objetivo win — 5 [personagens/condições: Nohara Rin, Karatachi Yagura] (mesma equipe)"
+      ],
+      "required_characters": [
+        "Nohara Rin",
+        "Karatachi Yagura"
+      ],
+      "required_wins": 5,
+      "reward_character_variant_id": null,
+      "status": "confirmed",
+      "evidence": "proven",
+      "sources": [
+        "official-missions-bundle-2026-12-09"
+      ],
+      "reward_border_id": "[PremiumSkin]:The Fourth Mizukage"
     }
-  ]
+  ],
+  "metadata": {
+    "last_official_sync": "2026-12-09",
+    "official_mission_count": 258
+  }
 }
