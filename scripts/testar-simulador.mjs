@@ -2442,3 +2442,45 @@ otherCounterState.teams[0].chakra.Tai=1;
 engine.commitTurn(otherCounterState,0,[{characterId:"a2",abilityId:tantoSlash.id,targetId:"b1"}]);
 assert.equal(otherCounterState.teams[1].members[0].hp,75,
   "Um counter de outra habilidade não pode ativar o bônus específico de Mind Puppet Switch.");
+
+
+// Lockout de habilidades defensivas: "invulnerável a habilidades Helpful"
+// bloqueia ações defensivas recebidas, mas não impede o alvo de atacar.
+const defensiveAbilityLock={id:"a1-defensive-ability-lock",character_variant_id:"a1",name:"Defensive Ability Lock",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const enemyHelpfulHeal={id:"b1-defensive-helpful-heal",character_variant_id:"b1",name:"Defensive Helpful Heal",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Helpful","Instant"]};
+const enemyOffensiveAttack={id:"b1-defensive-offensive-attack",character_variant_id:"b1",name:"Defensive Lock Test Attack",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const defensiveLockData={characters,abilities:[defensiveAbilityLock,enemyHelpfulHeal,enemyOffensiveAttack],interpretations:new Map([
+  [defensiveAbilityLock.id,{review_status:"manually_reviewed",review_notes:"Causa 10 de dano e torna o alvo invulnerável a habilidades defensivas por 1 turno.",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"},
+    {type:"mechanic_suppression",target:"enemy",scope:"habilidades defensivas",duration:"1 turno",
+      evidence:"torna o alvo invulnerável a habilidades defensivas",review_status:"manually_reviewed"}
+  ]}],
+  [enemyHelpfulHeal.id,{review_status:"manually_reviewed",effects:[
+    {type:"healing",target:"self",amount:20,evidence:"heal self 20",review_status:"manually_reviewed"}
+  ]}],
+  [enemyOffensiveAttack.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(defensiveAbilityLock,defensiveLockData.interpretations.get(defensiveAbilityLock.id)).supported,true,
+  "Bloqueio explícito de habilidades defensivas deve ser elegível como imunidade à classe Helpful.");
+const defensiveLockState=engine.createMatch({...teams,data:defensiveLockData,maxHealth:100,maxRounds:8,seed:942});
+defensiveLockState.teams[0].chakra.Tai=1;
+engine.commitTurn(defensiveLockState,0,[{characterId:"a1",abilityId:defensiveAbilityLock.id,targetId:"b1"}]);
+assert.equal(defensiveLockState.teams[1].members[0].hp,90,
+  "O dano direto da habilidade de lockout deve ser aplicado normalmente.");
+defensiveLockState.teams[1].chakra.Tai=1;
+engine.commitTurn(defensiveLockState,1,[{characterId:"b1",abilityId:enemyHelpfulHeal.id,targetId:"b1"}]);
+assert.equal(defensiveLockState.teams[1].members[0].hp,90,
+  "A habilidade Helpful do alvo deve ser bloqueada durante o lockout defensivo.");
+
+const defensiveLockAttackState=engine.createMatch({...teams,data:defensiveLockData,maxHealth:100,maxRounds:8,seed:943});
+defensiveLockAttackState.teams[0].chakra.Tai=1;
+engine.commitTurn(defensiveLockAttackState,0,[{characterId:"a1",abilityId:defensiveAbilityLock.id,targetId:"b1"}]);
+defensiveLockAttackState.teams[1].chakra.Tai=1;
+engine.commitTurn(defensiveLockAttackState,1,[{characterId:"b1",abilityId:enemyOffensiveAttack.id,targetId:"a1"}]);
+assert.equal(defensiveLockAttackState.teams[0].members[0].hp,90,
+  "O lockout de habilidades defensivas não pode bloquear uma habilidade ofensiva do alvo.");
