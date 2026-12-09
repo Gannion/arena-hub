@@ -9225,17 +9225,25 @@
       "ability_name": "Devastate",
       "effects": [
         {
+          "type": "mark",
+          "target": "enemy",
+          "duration": "3 turnos",
+          "evidence": "marca um inimigo por 3 turnos",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
           "type": "conditional_damage",
           "target": "enemy",
+          "amount": 65,
+          "trigger": "alvo marcado por Annihilate",
           "evidence": "65 de dano",
           "confidence": "high",
-          "review_status": "manually_reviewed",
-          "amount": 65,
-          "trigger": "Annihilate usado no alvo dentro de 3 turnos"
+          "review_status": "manually_reviewed"
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Marca um inimigo por 3 turnos: se Annihilate for usado nesse alvo durante a janela, ele recebe 65 de dano.",
+      "review_notes": "Marca um inimigo por 3 turnos. Se Annihilate for usado nesse alvo durante a janela, causa 65 de dano.",
       "conditions": []
     },
     {
@@ -9293,17 +9301,25 @@
       "ability_name": "Annihilate",
       "effects": [
         {
+          "type": "mark",
+          "target": "enemy",
+          "duration": "3 turnos",
+          "evidence": "marca um inimigo por 3 turnos",
+          "confidence": "high",
+          "review_status": "manually_reviewed"
+        },
+        {
           "type": "conditional_damage",
           "target": "enemy",
+          "amount": 65,
+          "trigger": "alvo marcado por Devastate",
           "evidence": "65 de dano",
           "confidence": "high",
-          "review_status": "manually_reviewed",
-          "amount": 65,
-          "trigger": "Devastate usado no alvo dentro de 3 turnos"
+          "review_status": "manually_reviewed"
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Marca um inimigo por 3 turnos: se Devastate for usado nesse alvo durante a janela, ele recebe 65 de dano.",
+      "review_notes": "Marca um inimigo por 3 turnos. Se Devastate for usado nesse alvo durante a janela, causa 65 de dano.",
       "conditions": []
     },
     {
