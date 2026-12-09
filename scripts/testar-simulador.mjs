@@ -2881,10 +2881,10 @@ assert.ok(controlled.suppressedMechanics.some(item=>item.mechanic==="invulnerabi
 assert.ok(inoState.teams[0].members[0].skillReplacements.some(item=>
   item.fromAbilityId===inoControlOriginal.id && item.toAbilityId===inoValentineOriginal.id),
   "Change of Heart deve substituir a própria habilidade por Art of the Valentine.");
+engine.commitTurn(inoState,1,[]);
 assert.ok(engine.availableSkills(inoState,0,inoState.teams[0].members[0]).some(item=>
   item.ability.id===inoValentineOriginal.id),
-  "Art of the Valentine deve ficar disponível após a substituição.");
-engine.commitTurn(inoState,1,[]);
+  "Art of the Valentine deve ficar disponível após a substituição e no turno de Ino.");
 inoState.teams[0].chakra={Tai:0,Blood:0,Nin:0,Gen:10};
 engine.commitTurn(inoState,0,[{characterId:"a1",abilityId:inoValentineOriginal.id,targetId:"b1"}]);
 assert.equal(controlled.hp,70,
