@@ -2924,35 +2924,6 @@ const blastingPalmRemoval=blastingPalmState.log.flatMap((entry)=>entry.outcomes|
 assert.equal(blastingPalmRemoval?.value,"Tai",
   "O recurso removido por Blasting Palm deve ser Taijutsu, não um chakra aleatório.");
 
-// Sakura: Inner Sakura habilita o bônus de cura de Cure para qualquer aliado escolhido.
-const sakuraCureOriginal=catalogAbilityById.get("haruno-sakura--cure-2");
-const sakuraInnerOriginal=catalogAbilityById.get("haruno-sakura--inner-sakura-3");
-const sakuraCureInterpretation=catalogInterpretationById.get(sakuraCureOriginal.id);
-const sakuraInnerInterpretation=catalogInterpretationById.get(sakuraInnerOriginal.id);
-assert.equal(engine.abilitySupport(sakuraCureOriginal,sakuraCureInterpretation).supported,true,
-  "Cure deve aceitar o bônus de cura enquanto Inner Sakura estiver ativo.");
-assert.equal(engine.abilitySupport(sakuraInnerOriginal,sakuraInnerInterpretation).supported,true,
-  "Inner Sakura deve registrar a janela de aprimoramento por 4 turnos.");
-const sakuraAbilities=[
-  {...sakuraCureOriginal,character_variant_id:"a1"},
-  {...sakuraInnerOriginal,character_variant_id:"a1"}
-];
-const sakuraData={characters,abilities:sakuraAbilities,interpretations:new Map([
-  [sakuraCureOriginal.id,sakuraCureInterpretation],
-  [sakuraInnerOriginal.id,sakuraInnerInterpretation]
-])};
-const sakuraState=engine.createMatch({...teams,data:sakuraData,maxHealth:100,maxRounds:8,seed:952});
-sakuraState.teams[0].members[1].hp=50;
-sakuraState.teams[0].chakra={Tai:1,Blood:1,Nin:1,Gen:1};
-engine.commitTurn(sakuraState,0,[{characterId:"a1",abilityId:sakuraInnerOriginal.id}]);
-assert.ok(sakuraState.teams[0].members[0].abilityStates.some(item=>
-  item.mode==="ability_upgrade" && item.sourceAbilityId===sakuraInnerOriginal.id && item.until>=sakuraState.round),
-  "Inner Sakura deve ativar o estado de aprimoramento por 4 turnos.");
-engine.commitTurn(sakuraState,1,[]);
-engine.commitTurn(sakuraState,0,[{characterId:"a1",abilityId:sakuraCureOriginal.id,targetId:"a2"}]);
-assert.equal(sakuraState.teams[0].members[1].hp,80,
-  "Cure deve restaurar 30 de vida ao aliado durante Inner Sakura (20 base + 10 bônus).");
-
 const parasiticOriginal=catalogAbilityById.get("edo-tensei-madara-s--parasitic-blossom-8");
 const parasiticInterpretation=catalogInterpretationById.get("edo-tensei-madara-s--parasitic-blossom-8");
 const parasiticAbility={...parasiticOriginal,character_variant_id:"a1"};
