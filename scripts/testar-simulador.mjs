@@ -2383,3 +2383,62 @@ assert.equal(rasenkyuganState.teams[1].members[0].hp,80,
   "Rasenkyugan deve somar os 15 de dano perfurante e os 5 adicionais no mesmo uso.");
 assert.equal(rasenkyuganState.teams[1].members[0].damageTakenBonuses.length,0,
   "Bônus imediato não deve permanecer armazenado como amplificação futura.");
+
+
+// Payoff de dano por counter nomeado: o histórico registra quem executou
+// o counter e não confunde counters diferentes.
+const mindPuppetSwitch={id:"a1-mind-puppet-switch",character_variant_id:"a1",name:"Mind Puppet Switch",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const tantoSlash={id:"a2-tanto-slash",character_variant_id:"a2",name:"Tanto Slash",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Tai"]},effect_type:["Physical","Instant","Melee"]};
+const incomingCounterAttack={id:"b1-counter-history-attack",character_variant_id:"b1",name:"Incoming Counter History Attack",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const counterPayoffInterpretations=new Map([
+  [mindPuppetSwitch.id,{review_status:"manually_reviewed",effects:[
+    {type:"reactive_counter",target:"attacking_enemy",scope:["offensive"],duration:"1 turno",
+      trigger:"primeira habilidade ofensiva usada pelo alvo",evidence:"countera a primeira habilidade ofensiva do inimigo",review_status:"manually_reviewed"}
+  ]}],
+  [tantoSlash.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:25,evidence:"25 damage",review_status:"manually_reviewed"},
+    {type:"conditional_damage_bonus",target:"enemy",amount:15,trigger:"alvo counterado por Mind Puppet Switch",
+      evidence:"15 damage adicional se o alvo foi counterado por Mind Puppet Switch",review_status:"manually_reviewed"}
+  ]}],
+  [incomingCounterAttack.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+]);
+const counterPayoffData={characters,abilities:[mindPuppetSwitch,tantoSlash,incomingCounterAttack],interpretations:counterPayoffInterpretations};
+assert.equal(engine.abilitySupport(mindPuppetSwitch,counterPayoffInterpretations.get(mindPuppetSwitch.id)).supported,true,
+  "Mind Puppet Switch deve ser elegível como counter reativo.");
+assert.equal(engine.abilitySupport(tantoSlash,counterPayoffInterpretations.get(tantoSlash.id)).supported,true,
+  "Tanto Slash deve reconhecer o bônus condicionado ao counter nomeado.");
+const counterPayoffState=engine.createMatch({...teams,data:counterPayoffData,maxHealth:100,maxRounds:8,seed:940});
+counterPayoffState.teams[0].chakra.Tai=1;
+engine.commitTurn(counterPayoffState,0,[{characterId:"a1",abilityId:mindPuppetSwitch.id,targetId:"b1"}]);
+counterPayoffState.teams[1].chakra.Tai=1;
+engine.commitTurn(counterPayoffState,1,[{characterId:"b1",abilityId:incomingCounterAttack.id,targetId:"a1"}]);
+assert.equal(counterPayoffState.teams[1].members[0].counterHistory.length,1,
+  "O counter bem-sucedido deve registrar sua habilidade de origem no atacante.");
+counterPayoffState.teams[0].chakra.Tai=1;
+engine.commitTurn(counterPayoffState,0,[{characterId:"a2",abilityId:tantoSlash.id,targetId:"b1"}]);
+assert.equal(counterPayoffState.teams[1].members[0].hp,60,
+  "Tanto Slash deve causar 25 de dano base mais 15 pelo counter de Mind Puppet Switch.");
+
+const otherCounter={...mindPuppetSwitch,id:"a1-other-counter",name:"Other Counter"};
+const otherCounterData={characters,abilities:[otherCounter,tantoSlash,incomingCounterAttack],interpretations:new Map([
+  [otherCounter.id,{review_status:"manually_reviewed",effects:[
+    {type:"reactive_counter",target:"attacking_enemy",scope:["offensive"],duration:"1 turno",
+      trigger:"primeira habilidade ofensiva usada pelo alvo",evidence:"countera a primeira habilidade ofensiva do inimigo",review_status:"manually_reviewed"}
+  ]}],
+  [tantoSlash.id,counterPayoffInterpretations.get(tantoSlash.id)],
+  [incomingCounterAttack.id,counterPayoffInterpretations.get(incomingCounterAttack.id)]
+])};
+const otherCounterState=engine.createMatch({...teams,data:otherCounterData,maxHealth:100,maxRounds:8,seed:941});
+otherCounterState.teams[0].chakra.Tai=1;
+engine.commitTurn(otherCounterState,0,[{characterId:"a1",abilityId:otherCounter.id,targetId:"b1"}]);
+otherCounterState.teams[1].chakra.Tai=1;
+engine.commitTurn(otherCounterState,1,[{characterId:"b1",abilityId:incomingCounterAttack.id,targetId:"a1"}]);
+otherCounterState.teams[0].chakra.Tai=1;
+engine.commitTurn(otherCounterState,0,[{characterId:"a2",abilityId:tantoSlash.id,targetId:"b1"}]);
+assert.equal(otherCounterState.teams[1].members[0].hp,75,
+  "Um counter de outra habilidade não pode ativar o bônus específico de Mind Puppet Switch.");
