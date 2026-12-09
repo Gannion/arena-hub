@@ -2704,3 +2704,28 @@ assert.equal(lateControlState.teams[0].members[0].marks.length,1,
   "Marca de 1 turno aplicada pela equipe 1 deve permanecer na próxima ação da equipe 0.");
 assert.equal(engine.availableSkills(lateControlState,0,lateControlState.teams[0].members[0]).length,0,
   "O stun de equipe 1 deve bloquear a habilidade no próximo turno da equipe 0.");
+
+
+// Buffs defensivos de duração curta aplicados pela equipe 1 precisam alcançar
+// o próximo ataque da equipe 0, incluindo defesa destrutível e redução plana.
+const lateDefense={id:"b1-late-defense",character_variant_id:"b1",name:"Late Defense",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const lateDefenseAttack={id:"a1-late-defense-attack",character_variant_id:"a1",name:"Late Defense Incoming",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const lateDefenseData={characters,abilities:[lateDefense,lateDefenseAttack],interpretations:new Map([
+  [lateDefense.id,{review_status:"manually_reviewed",effects:[
+    {type:"destructible_defense_gain",target:"self",amount:10,duration:"1 turno",evidence:"gains 10 destructible defense for 1 turn",review_status:"manually_reviewed"},
+    {type:"damage_reduction",target:"self",amount:5,duration:"1 turno",evidence:"reduces damage by 5 for 1 turn",review_status:"manually_reviewed"}
+  ]}],
+  [lateDefenseAttack.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+const lateDefenseState=engine.createMatch({...teams,data:lateDefenseData,maxHealth:100,maxRounds:8,seed:936});
+engine.commitTurn(lateDefenseState,0,[]);
+lateDefenseState.teams[1].chakra.Tai=1;
+engine.commitTurn(lateDefenseState,1,[{characterId:"b1",abilityId:lateDefense.id,targetId:"b1"}]);
+lateDefenseState.teams[0].chakra.Tai=1;
+engine.commitTurn(lateDefenseState,0,[{characterId:"a1",abilityId:lateDefenseAttack.id,targetId:"b1"}]);
+assert.equal(lateDefenseState.teams[1].members[0].hp,100,
+  "Defesa destrutível e redução de dano aplicadas pela equipe 1 devem proteger contra o próximo ataque da equipe 0.");
