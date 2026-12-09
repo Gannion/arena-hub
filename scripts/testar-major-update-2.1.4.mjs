@@ -46,9 +46,16 @@ const interpretationData = read("../data/interpretacoes-habilidades.json");
 const pendingInterpretations = interpretationData.records.filter((record) => stagedIds.includes(record.character_variant_id));
 assert.equal(pendingInterpretations.length, 40,
   "Cada habilidade importada precisa ter um registro de interpretação na fila.");
-assert.ok(pendingInterpretations.every((record) => record.review_status === "pending_manual_interpretation" &&
-  record.effects.length === 0),
-  "As 40 habilidades devem permanecer fora do simulador até receberem interpretação manual.");
+const manuallyReviewedNew = pendingInterpretations.filter((record) => record.review_status === "manually_reviewed");
+const stillPendingNew = pendingInterpretations.filter((record) => record.review_status === "pending_manual_interpretation");
+assert.equal(manuallyReviewedNew.length, 8,
+  "As oito habilidades simples revisadas manualmente devem estar identificadas.");
+assert.equal(stillPendingNew.length, 32,
+  "As 32 habilidades complexas devem continuar na fila de revisão.");
+assert.ok(stillPendingNew.every((record) => record.effects.length === 0),
+  "Habilidades ainda não revisadas não podem receber efeitos presumidos.");
+assert.equal(interpretationData.manual_review_summary.reviewed_count, 1039,
+  "O resumo deve contar apenas as habilidades efetivamente revisadas.");
 assert.equal(stagedAbilities.find((ability) => ability.name === "Draconic Flame Assault").cooldown, null,
   "Cooldown ausente não pode ser substituído por zero.");
 
