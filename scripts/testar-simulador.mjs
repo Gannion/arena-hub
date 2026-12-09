@@ -2851,6 +2851,46 @@ assert.ok(pendingMajorUpdate.every((item)=>{
 }),"Nenhuma habilidade sem revisão manual pode ser aceita pelo simulador.");
 
 
+// Sequência de Ino: Change of Heart prepara Art of the Valentine sem inventar efeitos.
+const inoControlOriginal=catalogAbilityById.get("yamanaka-ino--change-of-heart-2");
+const inoValentineOriginal=catalogAbilityById.get("yamanaka-ino--art-of-the-valentine-5");
+const inoControlInterpretation=catalogInterpretationById.get(inoControlOriginal.id);
+const inoValentineInterpretation=catalogInterpretationById.get(inoValentineOriginal.id);
+assert.equal(engine.abilitySupport(inoControlOriginal,inoControlInterpretation).supported,true,
+  "Change of Heart deve decompor o controle, os bloqueios defensivos e a substituição temporária.");
+assert.equal(engine.abilitySupport(inoValentineOriginal,inoValentineInterpretation).supported,true,
+  "Art of the Valentine deve representar 25 de dano base e +5 contra o alvo controlado.");
+const inoAbilities=[
+  {...inoControlOriginal,character_variant_id:"a1"},
+  {...inoValentineOriginal,character_variant_id:"a1"}
+];
+const inoData={characters,abilities:inoAbilities,interpretations:new Map([
+  [inoControlOriginal.id,inoControlInterpretation],
+  [inoValentineOriginal.id,inoValentineInterpretation]
+])};
+const inoState=engine.createMatch({...teams,data:inoData,maxHealth:100,maxRounds:8,seed:952});
+inoState.teams[0].chakra={Tai:0,Blood:0,Nin:0,Gen:10};
+engine.commitTurn(inoState,0,[{characterId:"a1",abilityId:inoControlOriginal.id,targetId:"b1"}]);
+const controlled=inoState.teams[1].members[0];
+assert.ok(controlled.stunned.some(item=>item.sourceAbilityId===inoControlOriginal.id && item.until>=inoState.round),
+  "Change of Heart deve atordoar o alvo por 3 turnos.");
+assert.ok(controlled.suppressedMechanics.some(item=>item.mechanic==="damage_reduction" && item.until>=inoState.round),
+  "Change of Heart deve impedir redução de dano.");
+assert.ok(controlled.suppressedMechanics.some(item=>item.mechanic==="invulnerability" && item.until>=inoState.round),
+  "Change of Heart deve impedir invulnerabilidade.");
+assert.ok(inoState.teams[0].members[0].skillReplacements.some(item=>
+  item.fromAbilityId===inoControlOriginal.id && item.toAbilityId===inoValentineOriginal.id),
+  "Change of Heart deve substituir a própria habilidade por Art of the Valentine.");
+assert.ok(engine.availableSkills(inoState,0,inoState.teams[0].members[0]).some(item=>
+  item.ability.id===inoValentineOriginal.id),
+  "Art of the Valentine deve ficar disponível após a substituição.");
+engine.commitTurn(inoState,1,[]);
+inoState.teams[0].chakra={Tai:0,Blood:0,Nin:0,Gen:10};
+engine.commitTurn(inoState,0,[{characterId:"a1",abilityId:inoValentineOriginal.id,targetId:"b1"}]);
+assert.equal(controlled.hp,70,
+  "Art of the Valentine deve causar 30 de dano (25 base + 5 contra o alvo atordoado por Change of Heart).");
+
+
 // O auto-dano não letal de Anko preserva o limite mínimo de 1 HP.
 const ankoSurgeOriginal=catalogAbilityById.get("mitarashi-anko-s--cursed-seal-of-heaven-surge-2");
 const ankoSurgeInterpretation=catalogInterpretationById.get("mitarashi-anko-s--cursed-seal-of-heaven-surge-2");
