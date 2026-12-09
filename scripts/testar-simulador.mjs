@@ -2207,3 +2207,31 @@ const beforePhysicalProbe=classLimitedTrapState.teams[0].members[0].hp;
 engine.commitTurn(classLimitedTrapState,1,[{characterId:"b1",abilityId:physicalTrapProbe.id,targetId:"a1"}]);
 assert.equal(classLimitedTrapState.teams[0].members[0].hp,beforePhysicalProbe,
   "A primeira habilidade Physical posterior deve acionar o counter.");
+
+
+// Counters descritos como "primeira habilidade usada" são gatilhos universais
+// explícitos e não devem ser bloqueados por falta de uma classe específica.
+const universalCounter={id:"a1-universal-counter",character_variant_id:"a1",name:"Universal First Skill Trap",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const universalCounterTarget={id:"b1-universal-counter-target",character_variant_id:"b1",name:"Universal Counter Target",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Affliction","Instant"]};
+const universalCounterInterpretations=new Map([
+  [universalCounter.id,{review_status:"manually_reviewed",effects:[
+    {type:"reactive_counter",target:"enemy",trigger:"primeira habilidade usada pelo alvo durante o efeito",
+      duration:"1 turno",evidence:"a primeira habilidade usada pelo alvo será counterada",review_status:"manually_reviewed"}
+  ]}],
+  [universalCounterTarget.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}
+  ]}]
+]);
+const universalCounterData={characters,abilities:[universalCounter,universalCounterTarget],interpretations:universalCounterInterpretations};
+assert.equal(engine.abilitySupport(universalCounter,universalCounterInterpretations.get(universalCounter.id)).supported,true,
+  "Counter universal com gatilho explícito de primeira habilidade deve ser elegível.");
+const universalCounterState=engine.createMatch({...teams,data:universalCounterData,maxHealth:100,maxRounds:8,seed:926});
+universalCounterState.teams[0].chakra.Tai=10;
+universalCounterState.teams[1].chakra.Tai=10;
+engine.commitTurn(universalCounterState,0,[{characterId:"a1",abilityId:universalCounter.id,targetId:"b1"}]);
+const universalTargetHp=universalCounterState.teams[1].members[0].hp;
+engine.commitTurn(universalCounterState,1,[{characterId:"b1",abilityId:universalCounterTarget.id,targetId:"a1"}]);
+assert.equal(universalCounterState.teams[1].members[0].hp,universalTargetHp,
+  "Counter universal deve interceptar também habilidade Affliction.");
