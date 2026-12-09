@@ -59,12 +59,14 @@ if (!app.includes('querySelectorAll(".mission-level-group[open]")') ||
 if (!html.includes('id="mission-current-level"') || !html.includes('id="mission-level-hint"')) {
   fail("controle de nível atual não encontrado no HTML.");
 }
-if (!css.includes(".mission-level-heading .mission-level-title {") ||
-    !css.includes("align-items: flex-start;") ||
-    !css.includes("text-align: left;") ||
+if (!css.includes("#mission-results {") ||
+    !css.includes("grid-template-columns: repeat(2, minmax(0, 1fr));") ||
+    !css.includes(".mission-level-group[open]") ||
+    !css.includes("grid-column: 1 / -1;") ||
     !css.includes(".mission-level-group.is-next-level .mission-level-badge") ||
+    !css.includes("@media (max-width: 680px)") ||
     !css.includes(".mission-level-cards {")) {
-  fail("estilo dos níveis precisa manter hierarquia alinhada à esquerda, destaque discreto do próximo nível e espaçamento consistente dos cards.");
+  fail("níveis devem formar uma grade compacta em duas colunas, expandir o grupo selecionado em largura total e voltar a uma coluna no celular.");
 }
 if (newCharacterMissions.length !== newCharacterMissionIds.length) {
   fail("missões de desbloqueio de personagens recentes ausentes: " +
