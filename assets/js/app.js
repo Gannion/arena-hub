@@ -344,7 +344,10 @@ function renderMissions() {
     : !mission.reward_character_variant_id && Boolean(mission.reward_border_id)).length;
   const currentLevelValue = Number($("#mission-current-level")?.value);
   const currentLevel = Number.isFinite(currentLevelValue) && currentLevelValue > 0 ? currentLevelValue : null;
-  const availableLevels = [...new Set(filtered.map(missionMinimumLevel).filter((level) => level !== null))]
+  const categoryMissions = missions.filter((mission) => activeMissionSection === "character"
+    ? Boolean(mission.reward_character_variant_id)
+    : !mission.reward_character_variant_id && Boolean(mission.reward_border_id));
+  const availableLevels = [...new Set(categoryMissions.map(missionMinimumLevel).filter((level) => level !== null))]
     .sort((a, b) => a - b);
   const nextLevel = currentLevel === null ? null : availableLevels.find((level) => level > currentLevel);
   const levelHint = $("#mission-level-hint");
@@ -374,7 +377,7 @@ function renderMissions() {
   });
   $("#mission-results").innerHTML = orderedGroups.map(([key, items]) => {
     const level = key === "unknown" ? null : Number(key);
-    const isNext = nextLevel !== undefined && level === nextLevel;
+    const isNext = currentLevel !== null && nextLevel !== undefined && level === nextLevel;
     const cards = items.map((mission) => {
       const rewardCharacter = characters.find((item) => item.id === mission.reward_character_variant_id);
       const reward = rewardCharacter ? "Desbloqueia: " + rewardCharacter.variant_name
