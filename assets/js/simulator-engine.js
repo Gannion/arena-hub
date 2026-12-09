@@ -302,6 +302,12 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "damage" && number(effect.amount) === null && effect.review_status === "manually_reviewed") {
+        const evidence = String(effect.evidence || "");
+        const explicitDamage = evidence.match(/(?:causando|causa|causar|causing|causes?|dealing|deals?)\\s+(\\d+)\\s+(?:de\\s+)?dano|(?:\\b)(\\d+)\\s+damage/i);
+        const amount = explicitDamage ? Number(explicitDamage[1] || explicitDamage[2]) : null;
+        if (amount !== null) return { ...effect, amount };
+      }
       if (effect.type === "destructible_defense_gain" && !duration(effect.duration)) {
         const evidence = [effect.evidence, interpretation?.review_notes].filter(Boolean).join(" ");
         if (/defesa destrut[ií]vel|destructible defense/i.test(evidence)) {
