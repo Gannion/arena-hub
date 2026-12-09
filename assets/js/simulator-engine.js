@@ -244,7 +244,9 @@
       const consumedWebStackBonus = target === "enemy" && /^por cada web stack consumido$/.test(norm(effect.trigger));
       const lostHealthBonus = target === "enemy" && /^a cada \d+ de vida que .+ tiver perdido$/.test(norm(effect.trigger));
       const shieldScalingBonus = target === "enemy" && /^cada \d+ pontos? de defesa destrut[ií]vel de .+$/.test(norm(effect.trigger));
-      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus);
+      const targetDamageBonus = target === "all_enemies" && /^alvos afetados por .+$/.test(norm(effect.trigger)) &&
+        duration(effect.duration) !== null;
+      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus || targetDamageBonus);
     }
     return false;
   };
@@ -444,7 +446,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -538,6 +540,7 @@
       unit.suppressedMechanics = unit.suppressedMechanics.filter((effect) => effect.until >= state.round);
       unit.stacks = unit.stacks.filter((effect) => effect.until === undefined || effect.until >= state.round);
       unit.reactiveEffects = unit.reactiveEffects.filter((effect) => effect.until === undefined || effect.until >= state.round);
+      unit.damageTakenBonuses = (unit.damageTakenBonuses || []).filter((effect) => effect.until >= state.round);
       unit.deathImmunities = (unit.deathImmunities || []).filter((effect) => effect.until >= state.round);
       unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
@@ -753,7 +756,13 @@
         (effect.scope === "all" || (effect.scope === "affliction" && kind === "affliction_damage")))) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
     if (target.damageReductionUntil < state.round) target.damageReduction = 0;
-    let remaining = amount;
+    const damageSourceSide = sourceUnit
+      ? state.teams.findIndex((team) => team.members.some((unit) => unit.id === sourceUnit.id))
+      : -1;
+    const targetBonus = (target.damageTakenBonuses || []).filter((item) =>
+      item.until >= state.round && item.sourceId === sourceUnit?.id && item.sourceSide === damageSourceSide)
+      .reduce((sum, item) => sum + item.amount, 0);
+    let remaining = amount + targetBonus;
     if (kind !== "affliction_damage" && sourceUnit?.damageDealtReductionUntil >= state.round) {
       remaining = Math.max(0, remaining - (sourceUnit.damageDealtReduction || 0));
     }
@@ -919,7 +928,7 @@
         const targetSide = sideOf(targetUnit);
         if (targetSide < 0) return;
         const collections = ["stunned", "marks", "markBonuses", "damageBonuses", "stacks",
-          "costModifiers", "suppressedMechanics", "effectSuppressions", "delayedDamage", "damageOverTime", "reactiveEffects"];
+          "costModifiers", "suppressedMechanics", "effectSuppressions", "delayedDamage", "damageOverTime", "reactiveEffects", "damageTakenBonuses"];
         let count = 0;
         collections.forEach((key) => {
           const entries = Array.isArray(targetUnit[key]) ? targetUnit[key] : [];
@@ -1270,6 +1279,17 @@
         selected.forEach((targetUnit) => targetUnit.markBonuses.push({ sourceId: actor.id, sourceAbilityId: ability.id, abilityIds, amount,
           until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)) }));
         return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: amount + " dano preparado" }));
+      }
+      const affectedByThisAbility = norm(effect.trigger).match(/^alvos afetados por (.+)$/);
+      if (target === "all_enemies" && affectedByThisAbility &&
+          norm(affectedByThisAbility[1]) === norm(ability.name) && duration(effect.duration) !== null) {
+        const selected = targets.length ? targets : alive(enemy);
+        selected.forEach((targetUnit) => targetUnit.damageTakenBonuses.push({
+          sourceId: actor.id, sourceAbilityId: ability.id, sourceSide: side, amount,
+          until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round))
+        }));
+        return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+          value: "+" + amount + " dano das habilidades de " + actor.name + " por " + durationRemaining(effect, state.round) + " turno(s)" }));
       }
       const selected = targets.length ? targets : parseTarget(targetId, state, side, effect);
       const namedMark = norm(effect.trigger).match(/^alvo (?:afetado|marcado) por (.+)$/);
