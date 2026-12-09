@@ -2235,3 +2235,41 @@ const universalTargetHp=universalCounterState.teams[1].members[0].hp;
 engine.commitTurn(universalCounterState,1,[{characterId:"b1",abilityId:universalCounterTarget.id,targetId:"a1"}]);
 assert.equal(universalCounterState.teams[1].members[0].hp,universalTargetHp,
   "Counter universal deve interceptar também habilidade Affliction.");
+
+
+// Regressão de ordem de turno: uma proteção de 1 turno aplicada pela equipe 1
+// precisa sobreviver ao próximo turno da equipe 0, mesmo quando protege o próprio usuário.
+const lateImmunity={id:"b1-late-immunity",character_variant_id:"b1",name:"Late Effect Immunity",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const lateAttack={id:"a1-late-attack",character_variant_id:"a1",name:"Late Incoming Attack",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const lateImmunityData={characters,abilities:[lateImmunity,lateAttack],interpretations:new Map([
+  [lateImmunity.id,{effects:[{type:"effect_immunity",target:"self",scope:"all_except_damage",duration:"1 turno",evidence:"ignora todos os efeitos exceto dano",review_status:"manually_reviewed"}]}],
+  [lateAttack.id,{effects:[
+    {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"},
+    {type:"stun",target:"enemy",scope:["all"],duration:"1 turno",evidence:"stun all abilities",review_status:"manually_reviewed"}
+  ]}]
+])};
+const lateImmunityState=engine.createMatch({...teams,data:lateImmunityData,maxHealth:100,maxRounds:8,seed:933});
+engine.commitTurn(lateImmunityState,0,[]);
+lateImmunityState.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateImmunityState,1,[{characterId:"b1",abilityId:lateImmunity.id,targetId:"b1"}]);
+lateImmunityState.teams[0].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateImmunityState,0,[{characterId:"a1",abilityId:lateAttack.id,targetId:"b1"}]);
+assert.equal(lateImmunityState.teams[1].members[0].hp,85,
+  "Imunidade a efeitos não-danosos aplicada pela equipe 1 não pode bloquear dano no turno seguinte.");
+assert.equal(lateImmunityState.teams[1].members[0].stunned.length,0,
+  "Imunidade a efeitos não-danosos aplicada pela equipe 1 deve continuar ativa na próxima ação da equipe 0.");
+
+// Invulnerabilidade ofensiva própria aplicada pela equipe 1 também precisa alcançar a ação adversária seguinte.
+const lateInvulnerability={id:"b1-late-invulnerability",character_variant_id:"b1",name:"Late Offensive Invulnerability",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const lateInvulnerabilityData={characters,abilities:[lateInvulnerability,lateAttack],interpretations:new Map([
+  [lateInvulnerability.id,{effects:[{type:"invulnerability",target:"self",scope:["offensive"],duration:"1 turno",evidence:"invulnerável a habilidades ofensivas por 1 turno",review_status:"manually_reviewed"}]}],
+  [lateAttack.id,{effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}]}]
+])};
+const lateInvulnerabilityState=engine.createMatch({...teams,data:lateInvulnerabilityData,maxHealth:100,maxRounds:8,seed:934});
+engine.commitTurn(lateInvulnerabilityState,0,[]);
+lateInvulnerabilityState.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateInvulnerabilityState,1,[{characterId:"b1",abilityId:lateInvulnerability.id,targetId:"b1"}]);
+lateInvulnerabilityState.teams[0].chakra={Tai:1,Blood:0,Nin:0,Gen:0};
+engine.commitTurn(lateInvulnerabilityState,0,[{characterId:"a1",abilityId:lateAttack.id,targetId:"b1"}]);
+assert.equal(lateInvulnerabilityState.teams[1].members[0].hp,100,
+  "Invulnerabilidade ofensiva aplicada pela equipe 1 ao próprio usuário deve sobreviver até a ação adversária seguinte.");
