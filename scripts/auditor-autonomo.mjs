@@ -87,6 +87,14 @@ const officialMissions = readJson("data/importacao-oficial/missoes-extraidas.jso
 const canonicalMissions = readJson("data/missoes.json").records || [];
 const simulator = results.find((item) => item.name === "cobertura-simulador")?.metrics || null;
 const graphMetrics = results.find((item) => item.name === "gerar-grafo")?.metrics || graph.summary || null;
+const stagedCharacterIds = new Set((staging.variants || []).map((item) =>
+  characters.find((character) => character.variant_name === item.name)?.id).filter(Boolean));
+const stagedAbilities = abilities.filter((ability) => stagedCharacterIds.has(ability.character_variant_id));
+const interpretationByAbilityId = new Map(interpretations.map((item) => [item.ability_id, item]));
+const stagedReviewedCount = stagedAbilities.filter((ability) =>
+  interpretationByAbilityId.get(ability.id)?.review_status === "manually_reviewed").length;
+const stagedPendingCount = stagedAbilities.filter((ability) =>
+  interpretationByAbilityId.get(ability.id)?.review_status === "pending_manual_interpretation").length;
 const failed = results.filter((item) => item.status !== "passed");
 const report = {
   generated_at: new Date().toISOString(),
@@ -107,9 +115,12 @@ const report = {
   mission_catalog: { official_snapshot: officialMissions.length, canonical_records: canonicalMissions.length },
   simulator_coverage: simulator || null,
   major_update_2_1_4_queue: {
-    status: staging.status,
+    status: stagedPendingCount > 0 && stagedReviewedCount > 0 ? "partially_reviewed" :
+      stagedPendingCount > 0 ? staging.status : "completed",
     variants: staging.variants?.length || 0,
-    skills: (staging.variants || []).reduce((sum, item) => sum + (item.skills || []).length, 0)
+    skills: stagedAbilities.length,
+    reviewed_skills: stagedReviewedCount,
+    pending_skills: stagedPendingCount
   },
   failed_checks: failed.map(({ name, exit_code, log, stderr_tail }) => ({ name, exit_code, log, stderr_tail })),
   checks: results
@@ -150,7 +161,8 @@ const markdown = [
   "",
   "Fila: " + report.major_update_2_1_4_queue.variants + " variantes / " +
     report.major_update_2_1_4_queue.skills + " habilidades · " +
-    report.major_update_2_1_4_queue.status + ".",
+    report.major_update_2_1_4_queue.reviewed_skills + " revisadas / " +
+    report.major_update_2_1_4_queue.pending_skills + " pendentes.",
   "",
   "## Verificações executadas",
   "",
