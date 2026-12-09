@@ -2828,7 +2828,9 @@ const newlySupportedIds=[
   "edo-tensei-han-s--chakra-skin-barrier-4",
   "edo-tensei-utakata-s--rokubi-s-insightful-dodge-4",
   "edo-tensei-madara-s--gunbai-deflection-6",
-  "edo-tensei-madara-s--battlefield-rampage-7"
+  "edo-tensei-madara-s--battlefield-rampage-7",
+  "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+  "edo-tensei-utakata-s--six-tails-acidic-haze-3"
 ];
 for(const id of newlySupportedIds){
   const ability=catalogAbilityById.get(id);
@@ -2839,9 +2841,23 @@ for(const id of newlySupportedIds){
 }
 const pendingMajorUpdate=catalogInterpretations.filter((item)=>
   item.ability_id && item.review_status==="pending_manual_interpretation");
-assert.equal(pendingMajorUpdate.length,32,
-  "As 32 habilidades complexas da Major Update 2.1.4 devem continuar explicitamente pendentes.");
+assert.equal(pendingMajorUpdate.length,30,
+  "As 30 habilidades complexas da Major Update 2.1.4 devem continuar explicitamente pendentes.");
 assert.ok(pendingMajorUpdate.every((item)=>{
   const ability=catalogAbilityById.get(item.ability_id);
   return ability && engine.abilitySupport(ability,item).supported===false;
 }),"Nenhuma habilidade sem revisão manual pode ser aceita pelo simulador.");
+
+
+// O auto-dano não letal de Anko preserva o limite mínimo de 1 HP.
+const ankoSurgeOriginal=catalogAbilityById.get("mitarashi-anko-s--cursed-seal-of-heaven-surge-2");
+const ankoSurgeInterpretation=catalogInterpretationById.get("mitarashi-anko-s--cursed-seal-of-heaven-surge-2");
+const ankoSurgeAbility={...ankoSurgeOriginal,character_variant_id:"a1"};
+const ankoSurgeData={characters,abilities:[ankoSurgeAbility],interpretations:new Map([[ankoSurgeAbility.id,ankoSurgeInterpretation]])};
+const ankoSurgeState=engine.createMatch({...teams,data:ankoSurgeData,maxHealth:100,maxRounds:8,seed:939});
+ankoSurgeState.teams[0].members[0].hp=10;
+engine.commitTurn(ankoSurgeState,0,[{characterId:"a1",abilityId:ankoSurgeAbility.id,targetId:"a1"}]);
+assert.equal(ankoSurgeState.teams[0].members[0].hp,1,
+  "Self-damage descrito como incapaz de matar não pode reduzir Anko abaixo de 1 HP.");
+assert.equal(ankoSurgeState.teams[0].members[0].stacks.find((item)=>item.name==="Marca de Selo")?.count,2,
+  "Cursed Seal of Heaven: Surge deve conceder as duas Marcas de Selo.");
