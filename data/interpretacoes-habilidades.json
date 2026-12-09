@@ -28157,7 +28157,7 @@
           "type": "invulnerability",
           "target": "self",
           "duration": "1 turno",
-          "evidence": "<Defense>se tornando invulnerável<Defense> por 1 turno",
+          "evidence": "<Defense>tornando invulnerável<Defense> por 1 turno",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": []
