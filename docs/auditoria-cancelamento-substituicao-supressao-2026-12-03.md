@@ -160,3 +160,16 @@ Esses casos não são descartados: permanecem no índice de 27 operações e pod
 - Os utilitários de supressão de efeitos, cura inimiga e proteção contra roubo de chakra foram revisados; permanecem sem pares específicos enquanto não houver consumidor textual explícito.
 
 Manter `ability_replacement` e `ability_unlock` internos ao kit, salvo o caso explícito de Mind Puppet Switch. Toda relação candidata deve conter alvo, classe, gatilho, duração e ressalva, e continuar não confirmada até revisão de par.
+
+
+## Paralisação de cooldown — 09/12/2026
+
+A mecânica `cooldown_suppression` foi implementada como congelamento da progressão dos cooldowns ativos do alvo inimigo. No início do turno próprio do alvo, cada cooldown ainda ativo é deslocado em um turno; habilidades já prontas não são alteradas. A janela é controlada pelo contador de turnos próprios do alvo, evitando erro quando o efeito é aplicado pelo segundo jogador.
+
+Habilidades liberadas:
+- **Shinobi Alliance Sasuke (S) — Lightning Blade**
+- **Shinobi Alliance Sasuke (S) — Flying Corrupt Chidori**
+
+**Great Fire Annihilation** permanece bloqueada: seu texto condiciona a ausência de cooldown a Eternal Mangekyou, e esse ramo não é equivalente a paralisar cooldowns inimigos.
+
+Teste de regressão: cooldown 2 usado pelo inimigo é pausado por um turno e só volta a ficar disponível um turno próprio depois do esperado. Auditoria autônoma: **14/14 verificações aprovadas** no commit `e33c51a7`.
