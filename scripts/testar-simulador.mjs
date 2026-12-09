@@ -2640,3 +2640,44 @@ assert.equal(persistentUnlockState.round,2);
 assert.equal(engine.availableSkills(persistentUnlockState,0,persistentUnlockState.teams[0].members[0])
   .some((item)=>item.ability.id===persistentUnlockedSkill.id),true,
   "A habilidade desbloqueada deve continuar disponível enquanto o estado da origem estiver ativo.");
+
+
+// Paralisação de cooldown: um turno de supressão pausa a progressão do
+// cooldown inimigo e desloca a disponibilidade em exatamente um turno próprio.
+const cooldownFreezeAbility={id:"a1-cooldown-freeze",character_variant_id:"a1",name:"Cooldown Freeze",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const cooldownTrackedAbility={id:"b1-cooldown-tracked",character_variant_id:"b1",name:"Cooldown Tracked Skill",status:"confirmed",
+  cooldown:"2",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const cooldownFreezeData={characters,abilities:[cooldownFreezeAbility,cooldownTrackedAbility],interpretations:new Map([
+  [cooldownFreezeAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"},
+    {type:"cooldown_suppression",target:"enemy",duration:"1 turno",evidence:"cooldowns ativos serão paralisados",review_status:"manually_reviewed"}
+  ]}],
+  [cooldownTrackedAbility.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}]
+])};
+assert.equal(engine.abilitySupport(cooldownFreezeAbility,cooldownFreezeData.interpretations.get(cooldownFreezeAbility.id)).supported,true,
+  "Paralisação explícita de cooldown inimigo por 1 turno deve ser elegível.");
+const cooldownFreezeState=engine.createMatch({...teams,data:cooldownFreezeData,maxHealth:100,maxRounds:10,seed:948});
+engine.commitTurn(cooldownFreezeState,0,[]);
+cooldownFreezeState.teams[1].chakra.Tai=1;
+engine.commitTurn(cooldownFreezeState,1,[{characterId:"b1",abilityId:cooldownTrackedAbility.id,targetId:"a1"}]);
+cooldownFreezeState.teams[0].chakra.Tai=1;
+engine.commitTurn(cooldownFreezeState,0,[{characterId:"a1",abilityId:cooldownFreezeAbility.id,targetId:"b1"}]);
+assert.equal(cooldownFreezeState.teams[1].members[0].cooldownReady[cooldownTrackedAbility.id],5,
+  "A paralisação deve deslocar o cooldown ativo em um turno próprio.");
+engine.commitTurn(cooldownFreezeState,1,[]);
+engine.commitTurn(cooldownFreezeState,0,[]);
+engine.commitTurn(cooldownFreezeState,1,[]);
+engine.commitTurn(cooldownFreezeState,0,[]);
+assert.equal(cooldownFreezeState.teams[1].ownTurn,4);
+assert.equal(engine.availableSkills(cooldownFreezeState,1,cooldownFreezeState.teams[1].members[0])
+  .some((item)=>item.ability.id===cooldownTrackedAbility.id),false,
+  "A habilidade ainda deve estar em cooldown no quarto turno próprio após a paralisação.");
+engine.commitTurn(cooldownFreezeState,1,[]);
+engine.commitTurn(cooldownFreezeState,0,[]);
+assert.equal(cooldownFreezeState.teams[1].ownTurn,5);
+assert.equal(engine.availableSkills(cooldownFreezeState,1,cooldownFreezeState.teams[1].members[0])
+  .some((item)=>item.ability.id===cooldownTrackedAbility.id),true,
+  "A habilidade deve voltar a ficar disponível no quinto turno próprio.");
