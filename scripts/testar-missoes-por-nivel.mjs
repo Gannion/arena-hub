@@ -10,7 +10,7 @@ const fail = (message) => { console.error("Falha na organização das missões: 
 
 const minLevel = (mission) => {
   const line = (mission.requirements || []).find((item) => /nível mínimo/i.test(String(item)));
-  const match = String(line || "").match(/nível mínimo:\\s*(\\d+)/i);
+  const match = String(line || "").match(/nível mínimo:\s*(\d+)/i);
   return match ? Number(match[1]) : null;
 };
 const levels = [...new Set(missions.map(minLevel).filter((level) => level !== null))].sort((a, b) => a - b);
