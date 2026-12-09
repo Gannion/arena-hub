@@ -1,14 +1,14 @@
 {
-  "collected_at": "2026-12-09T11:41:34.413Z",
-  "source": "https://www.naruto-arena.site/api/selection-catalog?v=1481b3310b5695986361723c428dbd8509a913cf",
-  "build_id": "LXLTWCmzUp0FVrs25Hsvs",
-  "catalog_version": "1481b3310b5695986361723c428dbd8509a913cf",
-  "character_count": 235,
+  "collected_at": "2026-12-09T19:56:05.941Z",
+  "source": "https://www.naruto-arena.site/api/selection-catalog?v=73230ad64b4c44e52ae1aa43966f9afe4ee94fc6",
+  "build_id": "499P3S5d9PqVMlxG19nd1",
+  "catalog_version": "73230ad64b4c44e52ae1aa43966f9afe4ee94fc6",
+  "character_count": 236,
   "characters_without_skills_array": 0,
   "duplicate_names": [],
   "note": "Snapshot bruto de staging; não é validação editorial nem substitui os dados canônicos.",
   "missions_status": "collected",
-  "missions_count": 253,
+  "missions_count": 258,
   "mission_groups_count": 35,
-  "missions_chunk": "static/chunks/pages/ninja-missions-2eb570f1f13d85af.js"
+  "missions_chunk": "static/chunks/pages/ninja-missions-0149f1ce71879523.js"
 }

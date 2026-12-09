@@ -7294,6 +7294,30 @@
       ]
     },
     {
+      "name": "A Careful Jounin",
+      "url": "https://i.imgur.com/PuXjL2S.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 26,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Jounin Clothing",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Yuhi Kurenai",
+            "Hyuuga Hiashi (S)"
+          ],
+          "value": 5,
+          "isrow": true,
+          "sameTeam": true
+        }
+      ],
+      "completedRequeriments": [
+        "Team 8 Scouting at its Best",
+        "The Master Hyuuga"
+      ]
+    },
+    {
       "name": "Beyond the Pain",
       "url": "https://i.imgur.com/tjDBfcR.png",
       "anime": "Skin Missions",
@@ -7315,25 +7339,6 @@
         "A Girl Grown Up",
         "Perfection Achieved"
       ]
-    },
-    {
-      "name": "The Leaf's Fastest Shinobi",
-      "url": "https://i.imgur.com/Vu6ElFY.png",
-      "anime": "Skin Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": null,
-      "unlockedBorder": "[PremiumSkin]:The Yellow Flash",
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Namikaze Minato"
-          ],
-          "value": 6,
-          "isrow": true
-        }
-      ],
-      "completedRequeriments": []
     },
     {
       "name": "Han, the Path of Pain",
@@ -7608,6 +7613,25 @@
       ]
     },
     {
+      "name": "The Leaf's Fastest Shinobi",
+      "url": "https://i.imgur.com/Vu6ElFY.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:The Yellow Flash",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Namikaze Minato"
+          ],
+          "value": 6,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": []
+    },
+    {
       "name": "Origins of the Snake",
       "url": "https://i.imgur.com/Ppw24T5.png",
       "anime": "Skin Missions",
@@ -7692,31 +7716,6 @@
       "completedRequeriments": [
         "Tales of Akatsuki",
         "A True Artist"
-      ]
-    },
-    {
-      "name": "To New Directions",
-      "url": "https://i.imgur.com/x1CbBne.png",
-      "anime": "Skin Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": null,
-      "unlockedBorder": "[PremiumSkin]:Recruit Sasori",
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Hiruko Sasori (S)",
-            "Sasori of the Red Sand (S)",
-            "True Form Sasori",
-            "Edo Tensei Sasori (S)"
-          ],
-          "value": 6,
-          "isrow": true
-        }
-      ],
-      "completedRequeriments": [
-        "Tales of Akatsuki",
-        "Master of Puppets"
       ]
     },
     {
@@ -7867,6 +7866,31 @@
           "value": 13,
           "isrow": false
         }
+      ]
+    },
+    {
+      "name": "To New Directions",
+      "url": "https://i.imgur.com/x1CbBne.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Recruit Sasori",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Hiruko Sasori (S)",
+            "Sasori of the Red Sand (S)",
+            "True Form Sasori",
+            "Edo Tensei Sasori (S)"
+          ],
+          "value": 6,
+          "isrow": true
+        }
+      ],
+      "completedRequeriments": [
+        "Tales of Akatsuki",
+        "Master of Puppets"
       ]
     },
     {
@@ -8096,30 +8120,6 @@
       ],
       "completedRequeriments": [
         "Team 7 Fights as a Team"
-      ]
-    },
-    {
-      "name": "Faces of Immortality",
-      "url": "https://i.imgur.com/c5u4JEd.png",
-      "anime": "Skin Missions",
-      "levelRequirement": 31,
-      "unlockedCharacter": null,
-      "unlockedBorder": "[PremiumSkin]:Gen'yuumaru",
-      "missionGoals": [
-        {
-          "type": "win",
-          "with": [
-            "Uchiha Sasuke",
-            "Yakushi Kabuto"
-          ],
-          "value": 35,
-          "isrow": false,
-          "sameTeam": true
-        }
-      ],
-      "completedRequeriments": [
-        "Survival",
-        "Disciples of the Snake"
       ]
     },
     {
@@ -8672,6 +8672,125 @@
       ],
       "completedRequeriments": [
         "Calamity"
+      ]
+    },
+    {
+      "name": "Faces of Immortality",
+      "url": "https://i.imgur.com/c5u4JEd.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Gen'yuumaru",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Uchiha Sasuke",
+            "Yakushi Kabuto"
+          ],
+          "value": 35,
+          "isrow": false,
+          "sameTeam": true
+        }
+      ],
+      "completedRequeriments": [
+        "Survival",
+        "Disciples of the Snake"
+      ]
+    },
+    {
+      "name": "The Return of the Third",
+      "url": "https://i.imgur.com/3VXC6Ky.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:The Third Hokage",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Sandaime Hokage",
+            "Masked Man"
+          ],
+          "value": 5,
+          "isrow": true,
+          "sameTeam": true
+        }
+      ],
+      "completedRequeriments": [
+        "The God of the Shinobi",
+        "Masked Man vs Yondaime Minato"
+      ]
+    },
+    {
+      "name": "The Usurper",
+      "url": "https://i.imgur.com/08gGtoy.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Temporary Hokage",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Tsunade (S)",
+            "Shimura Danzo (S)"
+          ],
+          "value": 5,
+          "isrow": true,
+          "sameTeam": true
+        }
+      ],
+      "completedRequeriments": [
+        "The Will of the Senju",
+        "Shadow of the Leaf"
+      ]
+    },
+    {
+      "name": "Kazekage in the Cold",
+      "url": "https://i.imgur.com/NgeqQf6.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:Kage Summit Clothing",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Kazekage Gaara (S)",
+            "Mangekyou Sasuke (S)"
+          ],
+          "value": 5,
+          "isrow": true,
+          "sameTeam": true
+        }
+      ],
+      "completedRequeriments": [
+        "Finding His Purpose",
+        "Awakening of the Mangekyou Sharingan"
+      ]
+    },
+    {
+      "name": "Hat with Blood Stains",
+      "url": "https://i.imgur.com/uVMwJnP.png",
+      "anime": "Skin Missions",
+      "levelRequirement": 31,
+      "unlockedCharacter": null,
+      "unlockedBorder": "[PremiumSkin]:The Fourth Mizukage",
+      "missionGoals": [
+        {
+          "type": "win",
+          "with": [
+            "Nohara Rin",
+            "Karatachi Yagura"
+          ],
+          "value": 5,
+          "isrow": true,
+          "sameTeam": true
+        }
+      ],
+      "completedRequeriments": [
+        "The Bloody Mizukage"
       ]
     },
     {

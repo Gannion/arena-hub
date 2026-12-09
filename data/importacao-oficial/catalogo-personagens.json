@@ -7590,8 +7590,8 @@
       {
         "name": "Viper Strike",
         "themeName": "Viper Strike",
-        "description": "Anko attacks an enemy using hidden snakes, dealing <Damage>15 damage<Damage> to them, plus <Improvements>5 additional damage<Improvements> for each Seal Mark she currently has.",
-        "descriptionBR": "Anko ataca um inimigo usando cobras escondidas, causando <Damage>15 de dano<Damage> a ele, mais <Improvements>5 de dano adicional<Improvements> para cada Marca de Selo que ela tem.",
+        "description": "Anko attacks an enemy using hidden snakes, dealing <Damage>10 damage<Damage> to them, plus <Improvements>5 additional damage<Improvements> for each Seal Mark she currently has.",
+        "descriptionBR": "Anko ataca um inimigo usando cobras escondidas, causando <Damage>10 de dano<Damage> a ele, mais <Improvements>5 de dano adicional<Improvements> para cada Marca de Selo que ela tem.",
         "energy": [
           "Random"
         ],
@@ -7607,8 +7607,8 @@
       {
         "name": "Cursed Seal of Heaven: Surge",
         "themeName": "Cursed Seal of Heaven: Surge",
-        "description": "Anko unleashes the power of her cursed seal, taking <Damage>10 affliction damage<Damage> that cannot kill her and <Effects>gaining 2 Seal Marks<Effects>.",
-        "descriptionBR": "Anko libera o poder de seu selo amaldiçoado, recebendo <Damage>10 de dano aflitivo<Damage> que não pode matá-la e <Effects>ganhando 2 Marcas de Selo<Effects>.",
+        "description": "Anko unleashes the power of her cursed seal, losing 10 health and <Effects>gaining 2 Seal Marks<Effects>.",
+        "descriptionBR": "Anko libera o poder de seu selo amaldiçoado, perdendo 10 de vida e <Effects>ganhando 2 Marcas de Selo<Effects>.",
         "energy": [],
         "classes": [
           "Affliction",
@@ -7621,8 +7621,8 @@
       {
         "name": "Serpent Hunt",
         "themeName": "Serpent Hunt",
-        "description": "Anko attacks with poisonous snakes, dealing <Damage>15 affliction damage<Damage> to one enemy, plus <Improvements>5 additional affliction damage<Improvements> for each Seal Mark she has. For 1 turn, that enemy will have their <Classes>non-mental skills<Classes> <Effects>stunned<Effects> and will be <Effects>unable to become invulnerable<Effects>. If Anko has 4 or more Seal Marks, that enemy will also have all <Classes>helpful skills<Classes> <Effects>removed<Effects> from them.",
-        "descriptionBR": "Anko ataca com cobras venenosas, causando <Damage>15 de dano aflitivo<Damage> a um inimigo, mais <Improvements>5 de dano aflitivo adicional<Improvements> para cada Marca de Selo que ela tem. Por 1 turno, aquele inimigo terá suas habilidades <Classes>não-mental<Classes> <Effects>atordoadas<Effects> e <Effects>não poderá se tornar invulnerável<Effects>. Se Anko possuir 4 ou mais Marcas de Selo, aquele inimigo também terá todas as habilidades <Classes>benéficas<Classes> <Effects>removidas<Effects> dele.",
+        "description": "Anko attacks with poisonous snakes, dealing <Damage>15 affliction damage<Damage> to one enemy, plus <Improvements>5 additional affliction damage<Improvements> for each Seal Mark she has. For 1 turn, that enemy will have their <Classes>non-mental skills<Classes> <Effects>stunned<Effects> and will be <Effects>unable to become invulnerable<Effects>. If Anko has 4 or more Seal Marks, that enemy will also have all <Classes>helpful skills<Classes> <Effects>removed<Effects> from them. Anko loses 2 Seal Marks.",
+        "descriptionBR": "Anko ataca com cobras venenosas, causando <Damage>15 de dano aflitivo<Damage> a um inimigo, mais <Improvements>5 de dano aflitivo adicional<Improvements> para cada Marca de Selo que ela tem. Por 1 turno, aquele inimigo terá suas habilidades <Classes>não-mental<Classes> <Effects>atordoadas<Effects> e <Effects>não poderá se tornar invulnerável<Effects>. Se Anko possuir 4 ou mais Marcas de Selo, aquele inimigo também terá todas as habilidades <Classes>benéficas<Classes> <Effects>removidas<Effects> dele. Anko perde 2 Marcas de Selo.",
         "energy": [
           "Nin"
         ],
@@ -12740,6 +12740,121 @@
     ]
   },
   {
+    "name": "Kakuzu (S)",
+    "url": "https://i.imgur.com/d6ivMCI.png",
+    "themepic": "https://i.imgur.com/XjrR5fI.jpg",
+    "description": "A missing-nin of mysterious talents and a member of Akatsuki, Kakuzu(s) is certainly older than he appears. He seems to only be concerned with money and the bounties which provide him with it.",
+    "descriptionBR": "Um ninja renegado de talentos misteriosos e membro da Akatsuki, Kakuzu (S) é certamente mais velho do que aparenta. Ele parece se importar apenas com dinheiro e as recompensas que o fornecem.",
+    "isSpecial": false,
+    "isPrivateOnly": false,
+    "skills": [
+      {
+        "name": "Fuuton Atsugai",
+        "themeName": "Fuuton Atsugai",
+        "description": "Fuuton Atsugai deals <Damage>30 damage<Damage> to one enemy and <Effects>stuns <Effects>their<Effects> <Classes>non-affliction skills<Classes><Effects> for 1 turn. The following turn, this skill will be replaced by <SkillName>'Katon Zukokku'<SkillName>.",
+        "descriptionBR": "Fuuton Atsugai causa <Damage>30 de dano <Damage>a um inimigo e <Effects>atordoa <Effects>suas<Effects> <Classes>habilidades não-Affliction<Classes><Effects> por 1 turno. No próximo turno, essa habilidade irá se tornar <SkillName>'Katon Zukokku'<SkillName>.",
+        "energy": [
+          "Nin",
+          "Random"
+        ],
+        "classes": [
+          "Chakra",
+          "Instant",
+          "Ranged"
+        ],
+        "cooldown": 0,
+        "url": "https://i.imgur.com/i3xXppy.png",
+        "themepic": "https://i.imgur.com/xnnPjNp.jpg"
+      },
+      {
+        "name": "Raiton Gian",
+        "themeName": "Raiton Gian",
+        "description": "Raiton Gian <Damage>deals 35 damage<Damage> to one enemy and for 1 turn that enemy skills will <Effects>cost 1 additional random chakra<Effects>. The following turn, this skill will be replaced by <SkillName>'Inferno Gust'<SkillName>.",
+        "descriptionBR": "Raiton Gian <Damage>causa 35 de dano<Damage> a um inimigo e por 1 turno as habilidades desse inimigo irão <Effects>custar 1 adicional random chakra<Effects>. No próximo turno, essa habilidade irá se tornar <SkillName>'Inferno Gust'<SkillName>.",
+        "energy": [
+          "Gen",
+          "Random"
+        ],
+        "classes": [
+          "Chakra",
+          "Instant",
+          "Ranged"
+        ],
+        "cooldown": 0,
+        "url": "https://i.imgur.com/OivT97g.png",
+        "themepic": "https://i.imgur.com/XqDsue7.jpg"
+      },
+      {
+        "name": "Heart Steal",
+        "themeName": "Heart Steal",
+        "description": "Using his tendrils, Kakuzu rips the heart out of one enemy and makes it his own. Kakuzu <Effects>instantly kills<Effects> that enemy and <Defense>heals 35 health<Defense>. This skill can only be used on an <Effects><SkillText>enemy at or below 35 health<SkillText><Effects>. This skill <Invisible>ignores invulnerability.<Invisible>",
+        "descriptionBR": "Usando seus tentáculos, Kakuzu arranca o coração de um inimigo e o torna seu. Kakuzu <Effects>mata instantaneamente<Effects> esse inimigo e <Defense>cura 35 de vida<Defense>. Esta habilidade só pode ser usada em um<Effects> <SkillText>inimigo com 35 de vida ou menos<SkillText><Effects>. Essa habilidade <Defense><Invisible>ignora invulnerabilidade<Invisible><Defense>.",
+        "energy": [
+          "Blood"
+        ],
+        "classes": [
+          "Physical",
+          "Instant",
+          "Melee"
+        ],
+        "cooldown": 4,
+        "url": "https://i.imgur.com/JpEWApN.png",
+        "themepic": "https://i.imgur.com/au3l9TW.jpg"
+      },
+      {
+        "name": "Iron Skin Technique",
+        "themeName": "Iron Skin Technique",
+        "description": "This skill makes Kakuzu (S) <Defense>invulnerable<Defense> for 1 turn.",
+        "descriptionBR": "Essa habilidade faz Kakuzu (S) <Defense>invulnerável<Defense> por 1 turno.",
+        "energy": [
+          "Random"
+        ],
+        "classes": [
+          "Physical",
+          "Instant"
+        ],
+        "cooldown": 4,
+        "url": "https://i.imgur.com/eIVn7u8.png",
+        "themepic": "https://i.imgur.com/h5FVWmK.jpg"
+      },
+      {
+        "name": "Katon Zukokku",
+        "themeName": "Katon Zukokku",
+        "description": "Katon Zukokku deals <Damage>15 affliction damage<Damage> to all enemies.",
+        "descriptionBR": "Katon Zukokku causa <Damage>15 de dano affliction<Damage> a todos os inimigos.",
+        "energy": [
+          "Random"
+        ],
+        "classes": [
+          "Affliction",
+          "Instant",
+          "Ranged"
+        ],
+        "cooldown": 0,
+        "url": "https://i.imgur.com/V13PHjh.png",
+        "themepic": "https://i.imgur.com/1x2XnXN.png"
+      },
+      {
+        "name": "Inferno Gust",
+        "themeName": "Inferno Gust",
+        "description": "Inferno Gust deal <Damage>40 damage to one enemy<Damage> and <Damage>15 to all other enemies<Damage>.",
+        "descriptionBR": "Inferno Gust causa <Damage>40 de dano<Damage> <Damage>a um inimigo<Damage> e <Damage>15 a todos os outros inimigos<Damage>.",
+        "energy": [
+          "Random",
+          "Random"
+        ],
+        "classes": [
+          "Chakra",
+          "Instant",
+          "Ranged"
+        ],
+        "cooldown": 0,
+        "url": "https://i.imgur.com/6EuPRrK.png",
+        "themepic": "https://i.imgur.com/MTuMhez.jpg"
+      }
+    ]
+  },
+  {
     "name": "Hoshigaki Kisame (S)",
     "url": "https://i.imgur.com/bjUbTdZ.png",
     "description": "Hoshigake Kisame (S) is the partner of Uchiha Itachi in Akatsuki. He is an expert swordsman and missing nin from the Hidden Mist Village.",
@@ -16105,8 +16220,8 @@
       {
         "name": "Defense Breaker",
         "themeName": "Defense Breaker",
-        "description": "Ay attacks through his enemy's defenses and leaves them vulnerable, dealing <Damage>30 damage<Damage> to one enemy. For the following 2 turns, this skill <Improvements>will have no cost<Improvements> and <Effects>will instead cause one enemy to ignore all <Classes>helpful effects<Classes> until the end of that turn<Effects>.",
-        "descriptionBR": "Ay ataca através das defesas de um inimigo e o deixa vulnerável, causando <Damage>30 de dano<Damage> a um inimigo. Pelos próximos 2 turnos, essa habilidade <Improvements>não terá custo<Improvements> e terá um novo efeito: <Effects>ela vai fazer um inimigo ignorar todos os <Classes>efeitos benéficos<Classes> até o fim daquele turno<Effects>.",
+        "description": "Ay attacks through his enemy's defenses and leaves them vulnerable, dealing <Damage>30 damage<Damage> to one enemy. If this skill is used again the next turn, it <Improvements>will also make its target ignore all <Improvements><Classes>helpful effects<Classes> for 1 turn.",
+        "descriptionBR": "Ay ataca através das defesas de um inimigo e o deixa vulnerável, causando <Damage>30 de dano<Damage> a um inimigo. Se essa habilidade for usada novamente no próximo turno, ela também <Improvements>fará seu alvo ignorar todos os <Improvements><Classes>efeitos benéficos<Classes> por 1 turno.",
         "energy": [
           "Random",
           "Random"
@@ -16140,11 +16255,10 @@
       {
         "name": "Thunderous Expansion",
         "themeName": "Thunderous Expansion",
-        "description": "Ay channels his lightning chakra into an ally, amplifying the reach of their attacks. If that ally<Effects> uses a new<Effects> <Classes>harmful skill<Classes> the following turn, that skill <Improvements>will target all available enemies instead<Improvements>.",
-        "descriptionBR": "Ay canaliza seu chakra de relâmpago em um aliado, amplificando o alcance dos ataques dele. Se aquele aliado <Effects>usar uma nova<Effects> <Classes>habilidade ofensiva<Classes> no turno seguinte, aquela habilidade <Improvements>alvejará todos os inimigos disponíveis<Improvements>.",
+        "description": "Ay channels his lightning chakra into an ally, making their <Classes>physical and chakra skills<Classes> <Improvements>deal 10 additional damage<Improvements> for 2 turns. During this time, whenever that ally <Effects>uses a <Effects><Classes>physical or chakra skill<Classes>, the duration of <SkillName>'Thunderous Expansion'<SkillName> <Improvements>will be extended by 1 turn<Improvements> on them. This skill does not stack.",
+        "descriptionBR": "Ay canaliza seu chakra de relâmpago em um aliado, fazendo suas habilidades <Classes>physical e chakra<Classes> <Improvements>causarem 10 de dano adicional<Improvements> por 2 turnos. Durante esse tempo, sempre que esse aliado <Effects>usar uma nova habilidade<Effects> <Classes>physical ou chakra<Classes>, a duração de <SkillName>'Thunderous Expansion'<SkillName> <Improvements>será extendida por 1 turno<Improvements> nele. Essa habilidade não se empilha.",
         "energy": [
-          "Tai",
-          "Random"
+          "Tai"
         ],
         "classes": [
           "Chakra",
@@ -16184,8 +16298,8 @@
       {
         "name": "Chakra Pathway Assault",
         "themeName": "Chakra Pathway Assault",
-        "description": "Using the Gentle Fist, Hizashi strikes chakra points, dealing <Damage>20 damage<Damage> to one enemy. For 1 turn, <Effects>if that enemy uses a new<Effects> <Classes>harmful skill<Classes>, the cost of their <Classes>harmful skills<Classes><Effects> will be increased by 1 random chakra<Effects> for 2 turns. The next time <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> is used, <Improvements>it will also remove 1 ninjutsu chakra<Improvements>. This skill does not stack.",
-        "descriptionBR": "Usando o Punho Suave, Hizashi acerta pontos de chakra, causando <Damage>20 de dano<Damage> a um inimigo. Por 1 turno, <Effects>se esse inimigo usar uma nova<Effects> <Classes>habilidade ofensiva<Classes>, o custo das <Classes>habilidades ofensivas<Classes> dele <Effects>será aumentado em 1 chakra aleatório<Effects> por 2 turnos. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 ninjutsu<Improvements>. Essa habilidade não se empilha.",
+        "description": "Using the Gentle Fist, Hizashi strikes chakra points, dealing <Damage>20 damage<Damage> to one enemy. For 1 turn, <Effects>if that enemy uses a new<Effects> <Classes>harmful skill<Classes>, the cost of their <Classes>harmful skills<Classes><Effects> will be increased by 1 random chakra<Effects> for 2 turns. The next time <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> is used, <Improvements>it will also remove 1 ninjutsu chakra<Improvements>.",
+        "descriptionBR": "Usando o Punho Suave, Hizashi acerta pontos de chakra, causando <Damage>20 de dano<Damage> a um inimigo. Por 1 turno, <Effects>se esse inimigo usar uma nova<Effects> <Classes>habilidade ofensiva<Classes>, o custo das <Classes>habilidades ofensivas<Classes> dele <Effects>será aumentado em 1 chakra aleatório<Effects> por 2 turnos. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 ninjutsu<Improvements>.",
         "energy": [
           "Tai"
         ],
@@ -16219,8 +16333,8 @@
       {
         "name": "Byakugan Countermeasure",
         "themeName": "Byakugan Countermeasure",
-        "description": "By using his Byakugan with retaliation tactics, Hizashi gains <Defense>15 points of damage reduction<Defense> for 3 turns. Also for 3 turns, <SkillName>'Chakra Pathway Assault'<SkillName> deals <Improvements>10 additional damage<Improvements> and every time its conditional effect <Effects>does not trigger<Effects>, Hizashi <Effects>gains 1 taijutsu chakra<Effects>. The next time <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> is used, <Effects><Improvements>it will also remove 1 genjutsu chakra<Improvements><Effects>. This skill does not stack.",
-        "descriptionBR": "Usando seu Byakugan com táticas de retaliação, Hizashi ganha <Defense>15 pontos de redução<Defense> de dano por 3 turnos. Também por 3 turnos, <SkillName>'Chakra Pathway Assault'<SkillName> causa <Improvements>10 de dano adicional<Improvements> e sempre que seu efeito condicional <Effects>não for ativado<Effects>, Hizashi <Effects>ganha 1 taijutsu<Effects>. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 genjutsu<Improvements>. Essa habilidade não se empilha.",
+        "description": "By using his Byakugan with retaliation tactics, Hizashi gains <Defense>15 points of damage reduction<Defense> for 4 turns. Also for 4 turns, <SkillName>'Chakra Pathway Assault'<SkillName> deals <Improvements>10 additional damage<Improvements> and every time its conditional effect <Effects>does not trigger<Effects>, Hizashi <Effects>gains 1 taijutsu chakra<Effects>. The next time <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> is used, <Effects><Improvements>it will also remove 1 genjutsu chakra<Improvements><Effects>.",
+        "descriptionBR": "Usando seu Byakugan com táticas de retaliação, Hizashi ganha <Defense>15 pontos de redução<Defense> de dano por 4 turnos. Também por 4 turnos, <SkillName>'Chakra Pathway Assault'<SkillName> causa <Improvements>10 de dano adicional<Improvements> e sempre que seu efeito condicional <Effects>não for ativado<Effects>, Hizashi <Effects>ganha 1 taijutsu<Effects>. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 genjutsu<Improvements>.",
         "energy": [
           "Random"
         ],
@@ -16235,8 +16349,8 @@
       {
         "name": "Eight Trigrams: Guardian Rotation",
         "themeName": "Eight Trigrams: Guardian Rotation",
-        "description": "This skill makes Hizashi <Defense>invulnerable<Defense> for 1 turn. The next time <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> is used, <Effects><Improvements>it will also remove 1 bloodline chakra<Improvements><Effects>. This skill does not stack.",
-        "descriptionBR": "Essa habilidade faz Hizashi <Defense>invulnerável<Defense> por 1 turno. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 bloodline<Improvements>. Essa habilidade não se empilha.",
+        "description": "This skill makes Hizashi <Defense>invulnerable<Defense> for 1 turn. The next time <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> is used, <Effects><Improvements>it will also remove 1 bloodline chakra<Improvements><Effects>.",
+        "descriptionBR": "Essa habilidade faz Hizashi <Defense>invulnerável<Defense> por 1 turno. Na próxima vez que <SkillName>'Blasting Palm Chakra Expulsion'<SkillName> for usada, <Improvements>ela também removerá 1 bloodline<Improvements>.",
         "energy": [
           "Random"
         ],
@@ -17832,8 +17946,8 @@
       {
         "name": "Skeletal Blade",
         "themeName": "Skeletal Blade",
-        "description": "Using his Susanoo's skeletal blade, Itachi <Damage>deals 20 piercing damage<Damage> to one enemy. Permanently, that enemy will <Improvements>receive 5 additional damage<Improvements> from <Classes>harmful skills<Classes>.",
-        "descriptionBR": "Usando a lâmina esquelética de seu Susanoo, Itachi <Damage>causa 20 de dano perfurante<Damage> a um inimigo. Permanentemente, esse inimigo irá <Improvements>receber 5 de dano adicional<Improvements> de <Classes>habilidades ofensivas<Classes>.",
+        "description": "Using his Susanoo's skeletal blade, Itachi <Damage>deals 20 piercing damage<Damage> to one enemy. Permanently, that enemy will <Improvements>receive 5 additional damage<Improvements> from <Classes>non-affliction skills<Classes>.",
+        "descriptionBR": "Usando a lâmina esquelética de seu Susanoo, Itachi <Damage>causa 20 de dano perfurante<Damage> a um inimigo. Permanentemente, esse inimigo irá <Improvements>receber 5 de dano adicional<Improvements> de <Classes>habilidades não-aflitivas<Classes>.",
         "energy": [
           "Blood"
         ],
@@ -19284,8 +19398,8 @@
   },
   {
     "name": "Edo Tensei Utakata (S)",
-    "url": "https://i.imgur.com/DIkdlZJ.png",
-    "themepic": "https://i.imgur.com/DIkdlZJ.png",
+    "url": "https://i.imgur.com/gFZBVfK.png",
+    "themepic": "https://i.imgur.com/gFZBVfK.png",
     "description": "Resurrected through the Edo Tensei, Utakata returns to the battlefield as the former jinchuuriki of the Six-Tails, Saiken. Combining his unique Bubble Release techniques with Saiken's corrosive abilities, Utakata overwhelms his enemies with ease.",
     "descriptionBR": "Revivido através do Edo Tensei, Utakata retorna ao campo de batalha como um antigo jinchuuriki do Seis Caudas, Saiken. Combinando sua liberação única de Bolhas com as habilidades corrosivas de Saiken, Utakata enfrenta seus oponentes com facilidade.",
     "isSpecial": false,
@@ -19504,8 +19618,8 @@
       {
         "name": "Heaven's Calamity",
         "themeName": "Heaven's Calamity",
-        "description": "Madara summons colossal meteors from the heavens, first <Effects>removing all <Classes>helpful skills<Classes> from all enemies<Effects> and then dealing <Damage>20 damage<Damage> to them. After used, this skill is <Effects>re-applied<Effects> every 3 turns and becomes <SkillName>'Battlefield Rampage'<SkillName> permanently. This skill <Effects>ends when Madara dies<Effects>.",
-        "descriptionBR": "Madara invoca meteoros colossais dos céus, primeiro <Effects>removendo todas as <Classes>habilidades benéficas<Classes> de todos os inimigos<Effects> e então causando <Damage>20 de dano<Damage> a eles. Depois de usada, essa habilidade é <Effects>re-aplicada<Effects> a cada 3 turnos e se torna <SkillName>'Battlefield Rampage'<SkillName> permanentemente. Essa habilidade <Effects>acaba se Madara morre<Effects>.",
+        "description": "Madara summons colossal meteors from the heavens, first <Effects>destroying all enemies' destructible defense and removing their damage reduction<Effects> and then dealing <Damage>20 damage<Damage> to them. After used, this skill is <Effects>re-applied<Effects> every 3 turns and becomes <SkillName>'Battlefield Rampage'<SkillName> permanently. This skill <Effects>ends when Madara dies<Effects>.",
+        "descriptionBR": "Madara invoca meteoros colossais dos céus, primeiro <Effects>destruindo toda a defesa destrutível deles e removendo suas reduções de dano<Effects> e então causando <Damage>20 de dano<Damage> a eles. Depois de usada, essa habilidade é <Effects>re-aplicada<Effects> a cada 3 turnos e se torna <SkillName>'Battlefield Rampage'<SkillName> permanentemente. Essa habilidade <Effects>acaba se Madara morre<Effects>.",
         "energy": [
           "Tai",
           "Blood"
@@ -19618,8 +19732,8 @@
       {
         "name": "Susanoo Blade Cleave",
         "themeName": "Susanoo Blade Cleave",
-        "description": "Madara strikes an enemy with overwhelming force, dealing <Damage>35 damage<Damage> to them. For 1 turn, if this enemy <Effects>gets affected by a new <Classes>helpful skill<Classes> from a member of their team<Effects>, they will be <Effects>stunned<Effects> for 1 turn. If this skill kills its target, Madara <Defense>gains 30 Shielding Points<Defense>.",
-        "descriptionBR": "Madara ataca um inimigo com uma força avassaladora, causando <Damage>35 de dano<Damage> a ele. Por 1 turno, se esse inimigo<Effects> for afetado por uma nova <Classes>habilidade benéfica<Classes> vinda de um membro do time dele<Effects>, ele será <Effects>atordoado<Effects> por 1 turno. Se essa habilidade matar seu alvo, Madara <Defense>ganhará 30 Pontos de Escudo<Defense>.",
+        "description": "Madara strikes an enemy with overwhelming force, <Effects>destroying their destructible defense<Effects> and dealing <Damage>35 damage<Damage> to them. For 1 turn, if this enemy <Effects>gets affected by a new <Classes>helpful skill<Classes> from a member of their team<Effects>, they will be <Effects>stunned<Effects> for 1 turn. If this skill kills its target, Madara <Defense>gains 30 Shielding Points<Defense>.",
+        "descriptionBR": "Madara ataca um inimigo com uma força avassaladora, <Effects>destruindo a defesa destrutível<Effects> dele e causando <Damage>35 de dano<Damage> a ele. Por 1 turno, se esse inimigo<Effects> for afetado por uma nova <Classes>habilidade benéfica<Classes> vinda de um membro do time dele<Effects>, ele será <Effects>atordoado<Effects> por 1 turno. Se essa habilidade matar seu alvo, Madara <Defense>ganhará 30 Pontos de Escudo<Defense>.",
         "energy": [
           "Nin",
           "Random"
@@ -19653,8 +19767,8 @@
       {
         "name": "Susanoo Clone Legion",
         "themeName": "Susanoo Clone Legion",
-        "description": "Madara creates multiple clones capable of manifesting their own Susanoo, and then targets himself or an ally, causing that character to <Defense>ignore all <Defense><Classes>harmful effects<Classes><Defense> until 5 new <Defense><Classes>harmful skills<Classes><Defense> are used on them<Defense>. This effect <Effects>ends after 4 turns if not yet<Effects>. If Madara has 15 health or less when this skill is used, for 1 turn the damage of <SkillName>'Quickened Yasaka Magatama'<SkillName> <Improvements>will be quintupled.<Improvements>",
-        "descriptionBR": "Madara cria múltiplos clones capazes de manifestarem seu próprio Susanoo, e então alveja a si mesmo ou a um aliado, fazendo aquele personagem <Defense>ignorar todos os <Defense><Classes>efeitos ofensivos<Classes><Defense> até que 5 novas <Defense><Classes>habilidades ofensivas<Classes><Defense> sejam usadas nele<Defense>. Esse efeito <Effects>termina depois de 4 turnos se não tiver acabado ainda<Effects>. Se Madara possuir 15 de vida ou menos quando essa habilidade é usada, por 1 turno o dano de <SkillName>'Quickened Yasaka Magatama'<SkillName> <Improvements>será quintuplicado<Improvements>.",
+        "description": "Madara creates multiple clones capable of manifesting their own Susanoo, and then targets himself or an ally, causing that character to <Defense>ignore all <Defense><Classes>harmful effects<Classes><Defense> until 5 new <Defense><Classes>harmful skills<Classes><Defense> are used on them<Defense>. This effect <Effects>ends after 3 turns if not yet<Effects>. If Madara has 15 health or less when this skill is used, for 1 turn the damage of <SkillName>'Quickened Yasaka Magatama'<SkillName> <Improvements>will be quintupled.<Improvements> This skill ends when Madara dies.",
+        "descriptionBR": "Madara cria múltiplos clones capazes de manifestarem seu próprio Susanoo, e então alveja a si mesmo ou a um aliado, fazendo aquele personagem <Defense>ignorar todos os <Defense><Classes>efeitos ofensivos<Classes><Defense> até que 5 novas <Defense><Classes>habilidades ofensivas<Classes><Defense> sejam usadas nele<Defense>. Esse efeito <Effects>termina depois de 3 turnos se não tiver acabado ainda<Effects>. Se Madara possuir 15 de vida ou menos quando essa habilidade é usada, por 1 turno o dano de <SkillName>'Quickened Yasaka Magatama'<SkillName> <Improvements>será quintuplicado<Improvements>. Essa habilidade acaba quando Madara morre.",
         "energy": [
           "Blood",
           "Nin"
@@ -19686,8 +19800,8 @@
       {
         "name": "Passive: Everlasting Susanoo",
         "themeName": "Passive: Everlasting Susanoo",
-        "description": "Madara continuously strengthens and reconstructs his Susanoo.\nMadara starts the game with <Defense>0 Shielding Points<Defense>. Every turn, Madara <Defense>gains destructible defense for 1 turn equal to his current amount of Shielding Points<Defense>.",
-        "descriptionBR": "Madara sempre fortifica e reconstrói seu Susanoo. Madara começa a partida com <Defense>0 Pontos de Escudo<Defense>. Todo turno, Madara <Defense>ganhará defesa destrutível por 1 turno igual a sua quantidade atual de Pontos de Escudo<Defense>.",
+        "description": "Madara continuously strengthens and reconstructs his Susanoo.\nMadara starts the game with <Defense>0 Shielding Points<Defense>. Whenever Madara<Effects> uses a new skill<Effects>, he <Defense>gains destructible defense for 1 turn equal to his current amount of Shielding Points<Defense>.",
+        "descriptionBR": "Madara sempre fortifica e reconstrói seu Susanoo. Madara começa a partida com <Defense>0 Pontos de Escudo<Defense>. Sempre que Madara <Effects>usar uma nova habilidade<Effects>, ele <Defense>ganhará defesa destrutível por 1 turno igual a sua quantidade atual de Pontos de Escudo<Defense>.",
         "energy": [],
         "classes": [
           "Instant"

@@ -1,11 +1,11 @@
 {
-  "collected_at": "2026-12-09T11:41:34.413Z",
+  "collected_at": "2026-12-09T19:56:05.941Z",
   "game_site": "https://www.naruto-arena.site",
-  "build_id": "LXLTWCmzUp0FVrs25Hsvs",
-  "manifest_url": "https://www.naruto-arena.site/_next/static/LXLTWCmzUp0FVrs25Hsvs/_buildManifest.js",
-  "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=1481b3310b5695986361723c428dbd8509a913cf",
-  "catalog_version": "1481b3310b5695986361723c428dbd8509a913cf",
-  "character_chunk": "static/chunks/pages/ingame-0ad91442ffddbce0.js",
-  "mission_chunk": "static/chunks/pages/ninja-missions-2eb570f1f13d85af.js",
+  "build_id": "499P3S5d9PqVMlxG19nd1",
+  "manifest_url": "https://www.naruto-arena.site/_next/static/499P3S5d9PqVMlxG19nd1/_buildManifest.js",
+  "catalog_url": "https://www.naruto-arena.site/api/selection-catalog?v=73230ad64b4c44e52ae1aa43966f9afe4ee94fc6",
+  "catalog_version": "73230ad64b4c44e52ae1aa43966f9afe4ee94fc6",
+  "character_chunk": "static/chunks/pages/ingame-15b59f69fe94b917.js",
+  "mission_chunk": "static/chunks/pages/ninja-missions-0149f1ce71879523.js",
   "policy": "Dados públicos sem login; arquivos de staging; nenhum JSON canônico sobrescrito."
 }
