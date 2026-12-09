@@ -2167,3 +2167,43 @@ assert.equal(allyCounterState.teams[1].members[1].hp,protectedAllyHp,
   "A primeira ofensiva contra o aliado protegido deve ser counterada na rodada seguinte.");
 assert.ok(allyCounterState.log.some((entry)=>entry.type==="reactive" && /counterada/.test(entry.text)),
   "O log deve registrar o counter defensivo na rodada seguinte.");
+
+
+// Gatilho "Physical ou Chakra" é uma lista de classes permitidas, não um
+// counter universal: Mental deve passar sem consumir a reação.
+const classLimitedTrap={id:"a1-class-limited-trap",character_variant_id:"a1",name:"Physical or Chakra Trap",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const mentalTrapProbe={id:"b1-mental-trap-probe",character_variant_id:"b1",name:"Mental Trap Probe",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const physicalTrapProbe={id:"b1-physical-trap-probe",character_variant_id:"b1",name:"Physical Trap Probe",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const classLimitedTrapInterpretations=new Map([
+  [classLimitedTrap.id,{review_status:"manually_reviewed",effects:[
+    {type:"reactive_counter",target:"enemy",trigger:"primeira habilidade ofensiva física ou de chakra usada pelo alvo",
+      duration:"2 turnos",evidence:"primeira habilidade física ou de chakra será counterada",review_status:"manually_reviewed"}
+  ]}],
+  [mentalTrapProbe.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:10,evidence:"10 damage",review_status:"manually_reviewed"}
+  ]}],
+  [physicalTrapProbe.id,{review_status:"manually_reviewed",effects:[
+    {type:"damage",target:"enemy",amount:20,evidence:"20 damage",review_status:"manually_reviewed"}
+  ]}]
+]);
+const classLimitedTrapData={characters,abilities:[classLimitedTrap,mentalTrapProbe,physicalTrapProbe],interpretations:classLimitedTrapInterpretations};
+assert.equal(engine.abilitySupport(classLimitedTrap,classLimitedTrapInterpretations.get(classLimitedTrap.id)).supported,true,
+  "Counter com gatilho Physical ou Chakra explícito deve ser elegível.");
+const classLimitedTrapState=engine.createMatch({...teams,data:classLimitedTrapData,maxHealth:100,maxRounds:8,seed:925});
+classLimitedTrapState.teams[0].chakra.Tai=10;
+classLimitedTrapState.teams[1].chakra.Tai=10;
+engine.commitTurn(classLimitedTrapState,0,[{characterId:"a1",abilityId:classLimitedTrap.id,targetId:"b1"}]);
+const beforeMentalProbe=classLimitedTrapState.teams[0].members[0].hp;
+engine.commitTurn(classLimitedTrapState,1,[{characterId:"b1",abilityId:mentalTrapProbe.id,targetId:"a1"}]);
+assert.equal(classLimitedTrapState.teams[0].members[0].hp,beforeMentalProbe-10,
+  "A habilidade Mental não pertence ao gatilho Physical ou Chakra e deve causar dano normalmente.");
+assert.equal(classLimitedTrapState.teams[1].members[0].reactiveEffects.some((item)=>!item.consumed),true,
+  "O gatilho de classe restrita não pode ser consumido por habilidade Mental.");
+engine.commitTurn(classLimitedTrapState,0,[]);
+const beforePhysicalProbe=classLimitedTrapState.teams[0].members[0].hp;
+engine.commitTurn(classLimitedTrapState,1,[{characterId:"b1",abilityId:physicalTrapProbe.id,targetId:"a1"}]);
+assert.equal(classLimitedTrapState.teams[0].members[0].hp,beforePhysicalProbe,
+  "A primeira habilidade Physical posterior deve acionar o counter.");
