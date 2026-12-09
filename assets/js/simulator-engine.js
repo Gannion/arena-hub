@@ -188,6 +188,8 @@
       return number(effect.threshold) !== null && effect.threshold >= 0 && target === "enemy" &&
         /vida|life|hp/i.test(String(effect.trigger || ""));
     }
+    if (type === "ally_protection_application") return target === "random_ally" &&
+      typeof effect.affected_ability === "string" && Boolean(effect.affected_ability.trim());
     if (type === "effect_application") return (effect.affected_ability === "Venom Stack" &&
       ["enemy", "all_other_enemies"].includes(target)) ||
       (effect.affected_ability === "Needle Marks" && target === "all_enemies" &&
@@ -415,7 +417,8 @@
     if (hasDeathTermination && !hasLinkedPersistentState) {
       return { supported: false, reason: "Regra de encerramento por morte sem estado persistente vinculado na mesma habilidade." };
     }
-    const targetFamilies = new Set(effects.filter((effect) => effect.type !== "self_damage").map((effect) => {
+    const targetFamilies = new Set(effects.filter((effect) =>
+      effect.type !== "self_damage" && targetKind(effect) !== "random_ally").map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
       if (/enemy|enemies/.test(target)) return "enemy";
@@ -466,6 +469,7 @@
     };
     unit.skills.forEach((item) => {
       const replacements = (item.support.effects || []).filter((effect) => effect.type === "ability_replacement");
+      const allyApplications = (item.support.effects || []).filter((effect) => effect.type === "ally_protection_application");
       const costReductions = (item.support.effects || []).filter((effect) => effect.type === "cost_reduction" &&
         (effect.affected_ability || effect.affected_abilities));
       const namedBonuses = (item.support.effects || []).filter((effect) =>
@@ -504,6 +508,14 @@
         const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === replacementName);
         if (!alternate || !alternate.support.supported) {
           item.support = { supported: false, reason: "A habilidade substituta não está disponível e validada no catálogo." };
+          break;
+        }
+      }
+      for (const effect of allyApplications) {
+        const appliedName = norm(effect.affected_ability);
+        const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === appliedName);
+        if (!alternate || !alternate.support.supported) {
+          item.support = { supported: false, reason: "A habilidade de proteção aleatória não está disponível e validada no catálogo." };
           break;
         }
       }
@@ -1134,6 +1146,16 @@
         else targetUnit.stacks.push({ name: "Needle Marks", count: amount, sourceSide: side, sourceId: actor.id, sourceAbilityId: ability.id, until });
       });
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "+" + amount + " Needle Marks" }));
+    }
+    if (type === "ally_protection_application") {
+      const alternate = actor.skills.find((item) => norm(item.ability.name) === norm(effect.affected_ability));
+      if (!alternate || !alternate.support.supported) return [];
+      const candidates = alive(own).filter((unit) => unit.id !== actor.id);
+      if (!candidates.length) return [];
+      const targetUnit = candidates[Math.floor(state.random() * candidates.length)];
+      const outcomes = alternate.support.effects.flatMap((entry) =>
+        applyEffect(state, side, targetUnit, alternate.ability, entry, targetUnit.id));
+      return [{ target: targetUnit.name, effect: type, value: "aplicou " + alternate.ability.name, outcomes }];
     }
     if (type === "effect_application") {
       const stackName = String(effect.affected_ability || "");
