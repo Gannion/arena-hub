@@ -195,6 +195,8 @@
     if (type === "skill_application") return target === "enemy_countered" &&
       typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id) &&
       /counter bem-sucedido/.test(norm(effect.trigger));
+    if (type === "reactive_invulnerability") return target === "ally" &&
+      duration(effect.duration) !== null && /usar nova habilidade/.test(norm(effect.trigger));
     if (type === "effect_application") return (effect.affected_ability === "Venom Stack" &&
       ["enemy", "all_other_enemies"].includes(target)) ||
       (effect.affected_ability === "Needle Marks" && target === "all_enemies" &&
@@ -1606,6 +1608,14 @@
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "dano reativo por Needle Mark armado" }));
     }
+    if (type === "reactive_invulnerability") {
+      const selected = targets.length ? targets : [];
+      selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
+        type: "reactive_invulnerability", mode: "source_uses_new_skill", sourceId: actor.id,
+        sourceSide: side, sourceAbilityId: ability.id, duration: effect.duration, trigger: effect.trigger
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "proteção reativa armada" }));
+    }
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter", "reactive_damage", "skill_reflection"].includes(type)) {
       const selected = targets.length ? targets : (target === "attacking_enemy" ? alive(enemy) : []);
       const mode = target.includes("enemy") ? "marked_actor" : "protected_target";
@@ -1849,6 +1859,18 @@
           .find((entry) => entry.sourceId === unit.id && entry.abilityId === record.ability.id &&
             !entry.consumed && ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(entry.type));
         if (reactiveEffect) reactiveEffect.followUpAbilityId = effect.affected_ability_id;
+      });
+      state.teams.flatMap((team) => team.members).forEach((protectedUnit) => {
+        const triggeredProtections = (protectedUnit.reactiveEffects || []).filter((entry) =>
+          entry.type === "reactive_invulnerability" && entry.mode === "source_uses_new_skill" &&
+          entry.sourceId === unit.id && entry.sourceAbilityId !== record.ability.id);
+        triggeredProtections.forEach((entry) => protectedUnit.damageImmunities.push({
+          sourceId: unit.id, sourceSide: side, sourceAbilityId: entry.sourceAbilityId,
+          scope: "all", until: effectUntil(state, side, protectedUnit, durationRemaining(entry, state.round))
+        }));
+        if (triggeredProtections.length) {
+          protectedUnit.reactiveEffects = protectedUnit.reactiveEffects.filter((entry) => !triggeredProtections.includes(entry));
+        }
       });
       const resolvedTargets = reactiveTargetIds.map((id) =>
         state.teams[1 - side].members.find((targetUnit) => targetUnit.id === id && targetUnit.alive)).filter(Boolean);
