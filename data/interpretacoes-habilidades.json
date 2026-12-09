@@ -1185,15 +1185,45 @@
       "ability_name": "Change of Heart",
       "effects": [
         {
-          "type": "enemy_stun_defense_lock_and_skill_replacement",
+          "type": "stun",
           "target": "enemy",
+          "duration": "3 turnos",
           "evidence": "Ino assume o controle da mente de um inimigo. Por 3 turnos, esse inimigo será <Effects>atordoado<Effects> e não poderá <Defense>reduzir dano<Defense> ou <Defense>se tornar invulnerável<Defense>. Nos próximos 2 turnos, essa habilidade será <Improvements>substituída<Improvements> por <SkillName>'Art of the Valentine'<SkillName>.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
-          ],
-          "target_resolution": "normalized_from_literal_description_and_review_notes"
+            "Atordoa o personagem alvo durante 3 turnos, conforme a descrição oficial."
+          ]
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "duration": "3 turnos",
+          "suppression": "damage_reduction",
+          "evidence": "Por 3 turnos, esse inimigo não poderá reduzir dano.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "mechanic_suppression",
+          "target": "enemy",
+          "duration": "3 turnos",
+          "suppression": "invulnerability",
+          "evidence": "Por 3 turnos, esse inimigo não poderá se tornar invulnerável.",
+          "review_status": "manually_reviewed",
+          "confidence": "high"
+        },
+        {
+          "type": "ability_replacement",
+          "target": "self_ability",
+          "affected_ability_name": "Art of the Valentine",
+          "duration": "2 turnos",
+          "evidence": "Nos próximos 2 turnos, essa habilidade será substituída por Art of the Valentine.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A substituição temporária dura 2 turnos."
+          ]
         }
       ],
       "conditions": [],
@@ -1248,20 +1278,32 @@
       "ability_name": "Art of the Valentine",
       "effects": [
         {
-          "type": "conditional_damage_bonus",
+          "type": "damage",
           "target": "enemy",
-          "evidence": "Ino <Damage>causa 25 de dano<Damage> a um inimigo. Se usada em um inimigo afetado por <SkillName>'Change of Heart<SkillName>', essa habilidade irá <Improvements>causar 30 de dano<Improvements>.",
+          "amount": 25,
+          "evidence": "Ino <Damage>causa 25 de dano<Damage> a um inimigo.",
           "review_status": "manually_reviewed",
           "confidence": "high",
           "limitations": [
-            "Efeito composto; detalhes, condições e ressalvas estão discriminados em review_notes. Não extrapolar além da descrição literal."
-          ],
-          "target_resolution": "normalized_from_literal_description_and_review_notes"
+            "Dano base literal; o bônus condicional é representado separadamente."
+          ]
+        },
+        {
+          "type": "conditional_damage_bonus",
+          "target": "enemy",
+          "amount": 5,
+          "trigger": "alvo atordoado por Change of Heart",
+          "evidence": "Se usada em um inimigo afetado por <SkillName>'Change of Heart<SkillName>', essa habilidade irá <Improvements>causar 30 de dano<Improvements>.",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": [
+            "A diferença entre 30 e o dano base de 25 é +5; condição vinculada ao atordoamento aplicado por Change of Heart."
+          ]
         }
       ],
       "conditions": [],
       "review_status": "manually_reviewed",
-      "review_notes": "Causa 25 de dano a um inimigo, ou 30 se o alvo estiver afetado por Change of Heart. É o payoff de dano da sequência de controle."
+      "review_notes": "Causa 25 de dano a um inimigo, ou 30 (+5) se o alvo estiver afetado por Change of Heart. A condição é vinculada ao atordoamento de 3 turnos aplicado por Change of Heart."
     },
     {
       "ability_id": "tenten--twin-rising-dragons-1",
