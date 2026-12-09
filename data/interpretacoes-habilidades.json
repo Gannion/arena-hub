@@ -1986,7 +1986,7 @@
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Causa 25 de dano a um inimigo e habilita Extreme Air Cutter no próximo turno. Quando aplicada por Wall of Air, o dano atinge o inimigo counterado e o desbloqueio pertence a Zaku."
+      "notes": "Causa 25 de dano a um inimigo e habilita Extreme Air Cutter no próximo turno. Quando aplicada por Wall of Air, o dano atinge o inimigo counterado e o desbloqueio pertence a Zaku."
     },
     {
       "ability_id": "abumi-zaku--wall-of-air-2",
@@ -2050,8 +2050,8 @@
         }
       ],
       "review_status": "manually_reviewed",
-      "review_notes": "Causa 45 de dano a todos os inimigos e concede 1 chakra aleatório. O jogo libera esta habilidade por meio de Air Cutter no turno seguinte.",
-      "conditions": []
+      "conditions": [],
+      "notes": "Causa 45 de dano a todos os inimigos e concede 1 chakra aleatório. O jogo libera esta habilidade por meio de Air Cutter no turno seguinte."
     },
     {
       "ability_id": "abumi-zaku--airwave-deflection-4",
