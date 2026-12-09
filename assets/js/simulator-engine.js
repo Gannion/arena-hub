@@ -637,11 +637,11 @@
     const turns = duration(effect.duration);
     return turns === 99 ? 99 : Math.max(1, turns || 1);
   }
-  // Team 0 acts after team 1 in the next round. Effects cast by team 1
-  // on team 0 must survive until that next own turn instead of expiring early.
+  // Team 0 acts before team 1 in each round. When team 1 applies a timed
+  // effect, team 0 has already acted, so the effect must survive into the
+  // next round whether it protects an ally or targets an enemy.
   function effectUntil(state, sourceSide, targetUnit, turns) {
-    const targetSide = state.teams.findIndex((team) => team.members.some((unit) => unit.id === targetUnit.id));
-    const nextRoundOffset = sourceSide === 1 && targetSide === 0 ? 1 : 0;
+    const nextRoundOffset = sourceSide === 1 ? 1 : 0;
     return state.round + turns - 1 + nextRoundOffset;
   }
 
@@ -883,7 +883,7 @@
     }
     if (type === "effect_immunity") {
       if (effect.scope !== "all_except_damage") return [];
-      const until = state.round + durationRemaining(effect, state.round) - 1;
+      const until = effectUntil(state, side, actor, durationRemaining(effect, state.round));
       actor.effectImmunities = (actor.effectImmunities || []).filter((item) =>
         !(item.sourceAbilityId === ability.id && item.sourceId === actor.id));
       actor.effectImmunities.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
