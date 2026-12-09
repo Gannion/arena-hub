@@ -311,6 +311,12 @@ function cosmeticRewardLabel(rewardId) {
   return "Recompensa cosmética";
 }
 
+function missionMinimumLevel(mission) {
+  const requirement = (mission.requirements || []).find((item) => /nível mínimo/i.test(String(item)));
+  const match = String(requirement || "").match(/nível mínimo:\\s*(\\d+)/i);
+  return match ? Number(match[1]) : null;
+}
+
 function renderMissions() {
   // Os totais das abas vêm do catálogo carregado, nunca de números fixos no HTML.
   const characterMissionTotal = missions.filter((mission) => Boolean(mission.reward_character_variant_id)).length;
@@ -336,24 +342,57 @@ function renderMissions() {
   const sectionTotal = missions.filter((mission) => activeMissionSection === "character"
     ? Boolean(mission.reward_character_variant_id)
     : !mission.reward_character_variant_id && Boolean(mission.reward_border_id)).length;
+  const currentLevelValue = Number($("#mission-current-level")?.value);
+  const currentLevel = Number.isFinite(currentLevelValue) && currentLevelValue > 0 ? currentLevelValue : null;
+  const availableLevels = [...new Set(filtered.map(missionMinimumLevel).filter((level) => level !== null))]
+    .sort((a, b) => a - b);
+  const nextLevel = currentLevel === null ? null : availableLevels.find((level) => level > currentLevel);
+  const levelHint = $("#mission-level-hint");
+  if (levelHint) {
+    levelHint.textContent = currentLevel === null
+      ? "Informe seu nível atual para destacar o próximo desbloqueio."
+      : nextLevel !== undefined
+        ? "Próximo nível com novas missões: " + nextLevel + " (faltam " + (nextLevel - currentLevel) + " nível(is))."
+        : "Não há outro nível mínimo acima do seu nível atual nesta categoria.";
+  }
   $("#result-count").textContent = filtered.length + " de " + sectionTotal + " missão(ões)";
   if (!filtered.length) {
     $("#mission-results").innerHTML = '<div class="empty"><div class="empty-mark">⌖</div><h3>Nenhuma missão encontrada</h3><p>Tente outro termo nesta categoria.</p></div>';
     return;
   }
-  $("#mission-results").innerHTML = '<div class="cards">' + filtered.map((mission) => {
-    const rewardCharacter = characters.find((item) => item.id === mission.reward_character_variant_id);
-    const reward = rewardCharacter ? "Desbloqueia: " + rewardCharacter.variant_name
-      : cosmeticRewardLabel(mission.reward_border_id);
-    const required = (mission.required_characters || []).length
-      ? '<p class="meta">Personagens necessários: ' + escapeHtml(mission.required_characters.join(", ")) + '</p>' : "";
-    const requirements = (mission.requirements || []).length
-      ? '<details class="mission-requirements"><summary>Ver requisitos e objetivos (' + mission.requirements.length + ')</summary><ul>' +
-        mission.requirements.map((item) => '<li>' + escapeHtml(formatMissionRequirement(item)) + '</li>').join("") + '</ul></details>' : "";
-    const rewardTag = activeMissionSection === "character" ? "Desbloqueia personagem" : cosmeticRewardLabel(mission.reward_border_id);
-    return '<article class="card"><h3>' + escapeHtml(mission.name) + '</h3>' +
-      '<p class="meta"><strong>' + escapeHtml(rewardTag) + '</strong> · ' + escapeHtml(reward) + '</p>' + required + requirements + '</article>';
-  }).join("") + '</div>';
+  const groups = new Map();
+  filtered.forEach((mission) => {
+    const level = missionMinimumLevel(mission);
+    const key = level === null ? "unknown" : String(level);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(mission);
+  });
+  const orderedGroups = [...groups.entries()].sort((a, b) => {
+    if (a[0] === "unknown") return 1;
+    if (b[0] === "unknown") return -1;
+    return Number(a[0]) - Number(b[0]);
+  });
+  $("#mission-results").innerHTML = orderedGroups.map(([key, items]) => {
+    const level = key === "unknown" ? null : Number(key);
+    const isNext = nextLevel !== undefined && level === nextLevel;
+    const cards = items.map((mission) => {
+      const rewardCharacter = characters.find((item) => item.id === mission.reward_character_variant_id);
+      const reward = rewardCharacter ? "Desbloqueia: " + rewardCharacter.variant_name
+        : cosmeticRewardLabel(mission.reward_border_id);
+      const required = (mission.required_characters || []).length
+        ? '<p class="meta">Personagens necessários: ' + escapeHtml(mission.required_characters.join(", ")) + '</p>' : "";
+      const requirements = (mission.requirements || []).length
+        ? '<details class="mission-requirements"><summary>Ver requisitos e objetivos (' + mission.requirements.length + ')</summary><ul>' +
+          mission.requirements.map((item) => '<li>' + escapeHtml(formatMissionRequirement(item)) + '</li>').join("") + '</ul></details>' : "";
+      const rewardTag = activeMissionSection === "character" ? "Desbloqueia personagem" : cosmeticRewardLabel(mission.reward_border_id);
+      return '<article class="card"><h3>' + escapeHtml(mission.name) + '</h3>' +
+        '<p class="meta"><strong>' + escapeHtml(rewardTag) + '</strong> · ' + escapeHtml(reward) + '</p>' + required + requirements + '</article>';
+    }).join("");
+    const title = level === null ? "Nível mínimo não informado" : "Nível " + level;
+    return '<section class="mission-level-group' + (isNext ? ' is-next-level' : '') + '">' +
+      '<div class="mission-level-heading"><h3>' + title + '</h3><span>' + items.length + ' missão(ões)' +
+      (isNext ? ' · Próximo desbloqueio' : '') + '</span></div><div class="cards">' + cards + '</div></section>';
+  }).join("");
 }
 
 function loadCollection() {
@@ -2053,6 +2092,7 @@ document.querySelectorAll("[data-progress-filter], [data-effect-filter]").forEac
 $("#ability-class-filter")?.addEventListener("change", renderCharacters);
 $("#ability-chakra-filter")?.addEventListener("change", renderCharacters);
 $("#mission-search").addEventListener("input", renderMissions);
+$("#mission-current-level")?.addEventListener("input", renderMissions);
 document.querySelectorAll("[data-mission-section]").forEach((button) => {
   button.addEventListener("click", () => {
     activeMissionSection = button.dataset.missionSection;
