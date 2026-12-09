@@ -2812,3 +2812,36 @@ const pendingInterpretationAbility={id:"a1-pending-interpretation",character_var
   cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
 assert.equal(engine.abilitySupport(pendingInterpretationAbility,{review_status:"pending_manual_interpretation",effects:[]}).supported,false,
   "Habilidade sem revisão semântica manual deve permanecer fora do simulador, mesmo que não tenha efeitos estruturados.");
+
+
+// Integração real da Major Update 2.1.4: somente habilidades cuja revisão
+// semântica foi concluída entram no simulador; as demais permanecem bloqueadas.
+const catalogAbilities=JSON.parse(fs.readFileSync(new URL("../data/habilidades.json",import.meta.url),"utf8")).records;
+const catalogInterpretations=JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json",import.meta.url),"utf8")).records;
+const catalogAbilityById=new Map(catalogAbilities.map((item)=>[item.id,item]));
+const catalogInterpretationById=new Map(catalogInterpretations.map((item)=>[item.ability_id,item]));
+const newlySupportedIds=[
+  "mitarashi-anko-s--serpent-molting-4",
+  "shinobi-alliance-ohnoki-s--dust-release-protective-barrier-4",
+  "shinobi-alliance-ay-s--grounded-guard-4",
+  "edo-tensei-han-s--five-tails-chakra-arms-2",
+  "edo-tensei-han-s--chakra-skin-barrier-4",
+  "edo-tensei-utakata-s--rokubi-s-insightful-dodge-4",
+  "edo-tensei-madara-s--gunbai-deflection-6",
+  "edo-tensei-madara-s--battlefield-rampage-7"
+];
+for(const id of newlySupportedIds){
+  const ability=catalogAbilityById.get(id);
+  const interpretation=catalogInterpretationById.get(id);
+  assert.ok(ability && interpretation,"Habilidade revisada precisa existir no catálogo e na base semântica: "+id);
+  assert.equal(engine.abilitySupport(ability,interpretation).supported,true,
+    "Habilidade simples da Major Update 2.1.4 deve estar habilitada no simulador: "+id);
+}
+const pendingMajorUpdate=catalogInterpretations.filter((item)=>
+  item.ability_id && item.review_status==="pending_manual_interpretation");
+assert.equal(pendingMajorUpdate.length,32,
+  "As 32 habilidades complexas da Major Update 2.1.4 devem continuar explicitamente pendentes.");
+assert.ok(pendingMajorUpdate.every((item)=>{
+  const ability=catalogAbilityById.get(item.ability_id);
+  return ability && engine.abilitySupport(ability,item).supported===false;
+}),"Nenhuma habilidade sem revisão manual pode ser aceita pelo simulador.");
