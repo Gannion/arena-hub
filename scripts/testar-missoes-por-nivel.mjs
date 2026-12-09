@@ -30,6 +30,12 @@ const newCharacterMissionIds = [
   "edo-tensei-madara-s", "et-susanoo-madara-s"
 ];
 const newCharacterMissions = missions.filter((mission) => newCharacterMissionIds.includes(mission.reward_character_variant_id));
+const recentlyAddedOfficialMissionNames = [
+  "A Careful Jounin", "The Return of the Third", "The Usurper",
+  "Kazekage in the Cold", "Hat with Blood Stains"
+];
+const recentlyAddedOfficialMissions = missions.filter((mission) => recentlyAddedOfficialMissionNames.includes(mission.name));
+
 
 if (missions.length !== official.length) fail("contagem canônica diverge do snapshot oficial.");
 if (missingRewards.length) fail("recompensas sem variante cadastrada: " + missingRewards.map((item) => item.name).join(", "));
@@ -48,6 +54,11 @@ if (newCharacterMissions.length !== newCharacterMissionIds.length) {
   fail("missões de desbloqueio de personagens recentes ausentes: " +
     newCharacterMissionIds.filter((id) => !newCharacterMissions.some((mission) => mission.reward_character_variant_id === id)).join(", "));
 }
+if (recentlyAddedOfficialMissions.length !== recentlyAddedOfficialMissionNames.length) {
+  fail("missões cosméticas oficiais recentes ausentes: " +
+    recentlyAddedOfficialMissionNames.filter((name) => !recentlyAddedOfficialMissions.some((mission) => mission.name === name)).join(", "));
+}
+
 if (!process.exitCode) {
   console.log("Missões organizadas por nível: " + missions.length + " registros; níveis " +
     levels.join(", ") + "; " + newCharacterMissions.length + " missões recentes de personagens verificadas.");
