@@ -32,8 +32,9 @@ Os testes anteriores de counters reativos continuam cobrindo armadilhas ofensiva
 
 - `testar-simulador` passou com os novos cenários.
 - Auditoria autônoma: 14/14 verificações aprovadas no commit `13e15eb3` para os cenários de imunidade, invulnerabilidade, redução de dano e marca.
-- A validação adicional do estado de habilidade com pré-requisito está sendo executada no commit subsequente; não é considerada aprovada até a conclusão do workflow.
-- A publicação final deve ser confirmada no workflow Pages após a última alteração.
+- Os cinco cenários de regressão, incluindo o estado de habilidade com pré-requisito, passaram em `testar-simulador` no commit `da0e63be`.
+- Auditoria autônoma: **14/14 verificações aprovadas** no workflow de validação desse commit.
+- A publicação Pages do snapshot subsequente está em build; o deploy ainda precisa ser confirmado.
 
 ## Limite
 
