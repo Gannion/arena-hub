@@ -1651,7 +1651,7 @@
     if (!reactive.countered) {
       const activeDuration = Math.max(0, ...record.support.effects.map((effect) => duration(effect.duration) || 0));
       if (activeDuration > 0) {
-        const until = state.round + activeDuration - 1;
+        const until = effectUntil(state, side, unit, activeDuration);
         const existing = unit.abilityStates.find((item) => item.mode === "active" &&
           item.sourceAbilityName === record.ability.name && item.until === until);
         if (!existing) unit.abilityStates.push({ sourceId: unit.id, sourceAbilityId: record.ability.id,
