@@ -225,7 +225,8 @@
         /^por cada web stack no inimigo$/.test(norm(effect.trigger)) ||
         /^por cada .+ stack atual de .+$/.test(norm(effect.trigger))
       )) ||
-      (target === "all_enemies" && number(effect.amount) !== null && /^inimigo com \d+ de vida ou menos$/.test(norm(effect.trigger)))
+      (target === "all_enemies" && number(effect.amount) !== null && /^inimigo com \d+ de vida ou menos$/.test(norm(effect.trigger))) ||
+      (target === "enemy" && number(effect.amount) !== null && /^alvo marcado por .+$/.test(norm(effect.trigger)))
     );
     if (type === "ability_unlock") return target === "self_ability" && typeof effect.affected_ability_id === "string" && Boolean(effect.affected_ability_id);
     if (type === "ability_requirement") return target === "self_ability" && typeof effect.required_ability === "string" && Boolean(effect.required_ability);
@@ -470,6 +471,17 @@
         effect.type === "conditional_damage_bonus" && effect.target === "enemy" && effect.affected_ability);
       const namedStunBonuses = (item.support.effects || []).filter((effect) =>
         effect.type === "conditional_damage_bonus" && /^alvo atordoado por .+$/.test(norm(effect.trigger)));
+      const namedMarkPayoffs = (item.support.effects || []).filter((effect) =>
+        effect.type === "conditional_damage" && /^alvo marcado por .+$/.test(norm(effect.trigger)));
+      for (const effect of namedMarkPayoffs) {
+        const requiredName = norm(effect.trigger).replace(/^alvo marcado por /, "");
+        const markSkill = unit.skills.find((candidate) => norm(candidate.ability.name) === requiredName);
+        if (!markSkill || !markSkill.support.supported ||
+            !(markSkill.support.effects || []).some((entry) => entry.type === "mark")) {
+          item.support = { supported: false, reason: "A habilidade de marca exigida pelo dano condicional não está disponível ou validada." };
+          break;
+        }
+      }
       for (const effect of namedBonuses) {
         const alternate = unit.skills.find((candidate) => norm(candidate.ability.name) === norm(effect.affected_ability));
         if (!alternate || !alternate.support.supported) {
@@ -1177,6 +1189,17 @@
           " por " + turns + " turno(s)" }];
     }
     if (type === "conditional_damage") {
+      const namedMark = norm(effect.trigger).match(/^alvo marcado por (.+)$/);
+      if (namedMark) {
+        const requiredName = namedMark[1].trim();
+        const selected = targets.length ? targets : [];
+        return selected.filter((targetUnit) => targetUnit.marks.some((mark) =>
+          norm(mark.sourceAbilityName) === requiredName && mark.until >= state.round))
+          .map((targetUnit) => ({ target: targetUnit.name, effect: type,
+            value: applyDamage(state, own, targetUnit, amount, effect.damage_type === "piercing" ? "piercing_damage" :
+              effect.damage_type === "affliction" ? "affliction_damage" : "damage", ability.name, actor),
+            conditional: true }));
+      }
       const healthThreshold = norm(effect.trigger).match(/^inimigo com (\d+) de vida ou menos$/);
       if (healthThreshold) {
         const threshold = Number(healthThreshold[1]);
