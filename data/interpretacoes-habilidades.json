@@ -27791,9 +27791,29 @@
       "ability_id": "mitarashi-anko-s--serpent-molting-4",
       "character_variant_id": "mitarashi-anko-s",
       "ability_name": "Serpent Molting",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "<Defense>invulnerável<Defense> por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "stack_gain",
+          "target": "self",
+          "amount": 1,
+          "resource": "Marca de Selo",
+          "evidence": "<Effects>ganha 1 Marca de Selo<Effects>",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Invulnerabilidade universal por 1 turno e ganho de 1 Marca de Selo para Anko. Não há condição adicional descrita.",
       "conditions": []
     },
     {
@@ -27836,9 +27856,19 @@
       "ability_id": "shinobi-alliance-ohnoki-s--dust-release-protective-barrier-4",
       "character_variant_id": "shinobi-alliance-ohnoki-s",
       "ability_name": "Dust Release: Protective Barrier",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "<Defense>invulnerável<Defense> por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade universal a Ohnoki por 1 turno.",
       "conditions": []
     },
     {
@@ -27872,9 +27902,19 @@
       "ability_id": "shinobi-alliance-ay-s--grounded-guard-4",
       "character_variant_id": "shinobi-alliance-ay-s",
       "ability_name": "Grounded Guard",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "<Defense>invulnerável<Defense> por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade universal a Ay por 1 turno.",
       "conditions": []
     },
     {
@@ -27926,9 +27966,20 @@
       "ability_id": "edo-tensei-han-s--five-tails-chakra-arms-2",
       "character_variant_id": "edo-tensei-han-s",
       "ability_name": "Five-Tails Chakra Arms",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "amount": 15,
+          "damage_type": "affliction",
+          "evidence": "<Damage>15 de dano aflitivo<Damage> a todos os inimigos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano Affliction a todos os inimigos.",
       "conditions": []
     },
     {
@@ -27944,9 +27995,19 @@
       "ability_id": "edo-tensei-han-s--chakra-skin-barrier-4",
       "character_variant_id": "edo-tensei-han-s",
       "ability_name": "Chakra Skin Barrier",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "<Defense>invulnerável<Defense> por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade universal a Han por 1 turno.",
       "conditions": []
     },
     {
@@ -27989,9 +28050,19 @@
       "ability_id": "edo-tensei-utakata-s--rokubi-s-insightful-dodge-4",
       "character_variant_id": "edo-tensei-utakata-s",
       "ability_name": "Rokubi's Insightful Dodge",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "<Defense>invulnerável<Defense> por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede invulnerabilidade universal a Utakata por 1 turno.",
       "conditions": []
     },
     {
@@ -28052,18 +28123,48 @@
       "ability_id": "edo-tensei-madara-s--gunbai-deflection-6",
       "character_variant_id": "edo-tensei-madara-s",
       "ability_name": "Gunbai Deflection",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "destructible_defense_gain",
+          "target": "self",
+          "amount": 50,
+          "duration": "2 turnos",
+          "evidence": "<Defense>50 pontos de defesa destrutível<Defense> por 2 turnos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Concede 50 pontos de defesa destrutível a Madara por 2 turnos.",
       "conditions": []
     },
     {
       "ability_id": "edo-tensei-madara-s--battlefield-rampage-7",
       "character_variant_id": "edo-tensei-madara-s",
       "ability_name": "Battlefield Rampage",
-      "effects": [],
-      "review_status": "pending_manual_interpretation",
-      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "effects": [
+        {
+          "type": "damage",
+          "target": "all_enemies",
+          "amount": 15,
+          "evidence": "<Damage>15 de dano<Damage> a todos os inimigos",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        },
+        {
+          "type": "invulnerability",
+          "target": "self",
+          "duration": "1 turno",
+          "evidence": "<Defense>se tornando invulnerável<Defense> por 1 turno",
+          "review_status": "manually_reviewed",
+          "confidence": "high",
+          "limitations": []
+        }
+      ],
+      "review_status": "manually_reviewed",
+      "review_notes": "Causa 15 de dano a todos os inimigos e torna Madara invulnerável por 1 turno.",
       "conditions": []
     },
     {
@@ -29153,13 +29254,21 @@
       "young-konan-s--winding-paper-shuriken-1",
       "young-konan-s--origami-rose-2",
       "young-konan-s--paper-origami-3",
-      "young-konan-s--marvelous-frog-disguise-4"
+      "young-konan-s--marvelous-frog-disguise-4",
+      "mitarashi-anko-s--serpent-molting-4",
+      "shinobi-alliance-ohnoki-s--dust-release-protective-barrier-4",
+      "shinobi-alliance-ay-s--grounded-guard-4",
+      "edo-tensei-han-s--five-tails-chakra-arms-2",
+      "edo-tensei-han-s--chakra-skin-barrier-4",
+      "edo-tensei-utakata-s--rokubi-s-insightful-dodge-4",
+      "edo-tensei-madara-s--gunbai-deflection-6",
+      "edo-tensei-madara-s--battlefield-rampage-7"
     ],
-    "reviewed_count": 1031,
-    "reviewed_at": "2026-12-03",
-    "reviewed_effects_count": 1737,
+    "reviewed_count": 1039,
+    "reviewed_at": "2026-12-09",
+    "reviewed_effects_count": 1747,
     "reviewed_conditions_count": 5,
-    "reviewed_effects_and_conditions_count": 1742,
+    "reviewed_effects_and_conditions_count": 1752,
     "normalized_target_scopes": 589,
     "generic_targets_remaining": 0,
     "mixed_recipient_effects": 87
