@@ -158,3 +158,16 @@ As normalizações têm limites explícitos:
 - A suíte mantém testes negativos para ausência de valor e para mecânicas temporizadas ainda não reproduzidas.
 
 O restante da fila de bloqueios permanece: 8 habilidades com alvos diferentes na mesma ação, 6 com custo/cooldown ausente, além de efeitos condicionais, reativos, passivas e mecânicas compostas. A cobertura é elegibilidade estrutural do motor, não uma taxa de acerto competitivo.
+
+
+## Atualização de cobertura — 09/12/2026 (revisão parcial ampliada)
+
+No commit `01c4a1f8`, a auditoria passou com **14/14 verificações aprovadas**. O motor reconheceu **348/1.071 habilidades suportadas (32,49%)**, com 723 bloqueadas.
+
+Mais duas habilidades da Major Update 2.1.4 receberam interpretação manual:
+- **Mitarashi Anko (S) — Cursed Seal of Heaven: Surge:** 10 de dano Affliction não letal à própria Anko e ganho de 2 Marcas de Selo. A simulação preserva o mínimo de 1 HP.
+- **Edo Tensei Utakata (S) — Six-Tails: Acidic Haze:** 10 de dano Affliction a todos os inimigos por 2 turnos e redução de 5 no dano não-Affliction causado por eles durante a mesma janela.
+
+O total da Major Update 2.1.4 agora é **10 habilidades revisadas e 30 pendentes**. As pendentes continuam fora do simulador. A auditoria do grafo também passou a registrar os candidatos de proteção pós-custo gerados pelo dano não letal de Anko: 16 consumidores com custo próprio de vida e 253 relações candidatas na família, sem promoção automática a sinergias confirmadas.
+
+A fila é contabilizada a partir das interpretações canônicas, e não apenas do arquivo bruto de staging, para que o relatório distinga habilidades já revisadas das que ainda aguardam revisão.
