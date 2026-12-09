@@ -184,7 +184,7 @@ assert.ok(graph.candidates.some((item) =>
   item.caveats.some((caveat) => /counterado/.test(caveat))),
   "Caso candidato: dano aleatório de Ino só aproveita o bônus de Kurenai se o inimigo aleatório for o inimigo counterado.");
 const damageAmplificationByProvider = new Map([
-  ["tsuchi-kin--unnerving-bells-3", 211],
+  ["tsuchi-kin--unnerving-bells-3", 212],
   ["shizune--poison-mist-2", 374],
   ["hatake-kakashi--summoning-ninja-dogs-2", 127],
   ["yuhi-kurenai--demonic-illusion-tree-binding-death-3", 29]
@@ -194,6 +194,11 @@ assert.ok(graph.candidates.some((item) =>
   item.consumer_ability_id === "edo-tensei-madara-s--battlefield-rampage-7" &&
   item.relation === "damage_amplification"),
   "Battlefield Rampage deve entrar como consumidor Melee do bônus de dano revisado de Unnerving Bells.");
+assert.ok(graph.candidates.some((item) =>
+  item.provider_ability_id === "tsuchi-kin--unnerving-bells-3" &&
+  item.consumer_ability_id === "edo-tensei-hizashi-s--blasting-palm-chakra-expulsion-2" &&
+  item.relation === "damage_amplification"),
+  "Blasting Palm Chakra Expulsion deve entrar como consumidor Chakra/Melee do bônus de Unnerving Bells.");
 assert.ok(graph.candidates.some((item) =>
   item.provider_ability_id === "shizune--poison-mist-2" &&
   item.consumer_ability_id === "edo-tensei-madara-s--battlefield-rampage-7" &&
