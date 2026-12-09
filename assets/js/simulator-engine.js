@@ -88,6 +88,7 @@
     if (!token) return false;
     if (token === "all") return true;
     if (token === "offensive" || token === "new_offensive") return profile.offensive;
+    if (token === "helpful" || token === "defensive") return profile.traits.includes("helpful");
     if (token.startsWith("non_")) return !profile.classes.includes(token.slice(4));
     // Starred modifiers are opaque tokens: exact literal match only.
     return profile.classes.includes(token) ||
@@ -106,8 +107,9 @@
     }
     if (type === "invulnerability") {
       const scope = Array.isArray(effect.scope) ? effect.scope.map(norm) : effect.scope ? [norm(effect.scope)] : [];
-      const validScope = scope.length === 0 || scope.every((item) => ["all", "offensive"].includes(item));
-      return duration(effect.duration) !== null && /self|ally/.test(target) && validScope;
+      const validScope = scope.length === 0 || scope.every((item) => ["all", "offensive", "helpful", "defensive"].includes(item));
+      const helpfulLock = scope.some((item) => ["helpful", "defensive"].includes(item));
+      return duration(effect.duration) !== null && (/self|ally/.test(target) || (target === "enemy" && helpfulLock)) && validScope;
     }
     if (type === "damage_immunity") return duration(effect.duration) !== null &&
       ["self", "ally", "self_and_allies"].includes(target) &&
@@ -309,6 +311,11 @@
           /n[aã]o podem? reduzir dano|n[aã]o poder[aã]o reduzir dano|impede.{0,35}reduzir dano|incapazes? de reduzir dano/.test(notes);
         const blocksInvulnerability = /invulner/.test(evidence) &&
           /n[aã]o podem? (?:ficar|se tornar) invulner[aá]ve(?:l|is)|n[aã]o poder[aã]o se tornar invulner[aá]ve(?:l|is)|nem (?:ficar|se tornar) invulner[aá]ve(?:l|is)|impede.{0,45}(?:ficar|se tornar) invulner[aá]ve(?:l|is)|incapazes? de.{0,25}invulner[aá]ve(?:l|is)/.test(notes);
+        const blocksHelpfulAbilities = /habilidades defensivas|defensive abilities/.test(norm(effect.scope || evidence)) &&
+          /invulner/.test(evidence + " " + notes);
+        if (blocksHelpfulAbilities && duration(effect.duration) !== null) {
+          return { ...effect, type: "invulnerability", scope: ["helpful"] };
+        }
         if (blocksReduction) return { ...effect, suppression: "damage_reduction" };
         if (blocksInvulnerability) return { ...effect, suppression: "invulnerability" };
       }
@@ -1402,15 +1409,18 @@
     if (type === "invulnerability") {
       const selected = targets.length ? targets : [actor];
       const scopes = Array.isArray(effect.scope) ? effect.scope.map(norm) : effect.scope ? [norm(effect.scope)] : [];
-      if (scopes.includes("offensive")) {
+      const scopedImmunities = scopes.filter((item) => ["offensive", "helpful", "defensive"].includes(item));
+      if (scopedImmunities.length) {
         selected.forEach((target) => {
           target.invulnerabilityScopes = (target.invulnerabilityScopes || []).filter((item) =>
             !(item.sourceId === actor.id && item.sourceAbilityId === ability.id));
-          target.invulnerabilityScopes.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
-            scope: "offensive", until: effectUntil(state, side, target, durationRemaining(effect, state.round)) });
+          scopedImmunities.forEach((scope) => target.invulnerabilityScopes.push({ sourceId: actor.id,
+            sourceSide: side, sourceAbilityId: ability.id, scope: scope === "defensive" ? "helpful" : scope,
+            until: effectUntil(state, side, target, durationRemaining(effect, state.round)) }));
         });
+        const scopeLabel = scopedImmunities.includes("offensive") ? "habilidades ofensivas" : "habilidades defensivas";
         return selected.map((target) => ({ target: target.name, effect: type,
-          value: "invulnerável a habilidades ofensivas por " + durationRemaining(effect, state.round) + " turno(s)" }));
+          value: "imune a " + scopeLabel + " por " + durationRemaining(effect, state.round) + " turno(s)" }));
       }
       selected.forEach((target) => {
         const suppressed = (target.suppressedMechanics || []).some((item) =>
