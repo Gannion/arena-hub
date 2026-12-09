@@ -124,19 +124,19 @@ Cobertura mais recente: **290/1.031 (28,13%)**, com **741 bloqueadas**. Natural 
 
 ## Atualização da cobertura — 09/12/2026
 
-A medição direta do motor sobre o catálogo atual registra **324/1.031 habilidades suportadas (31,43%) e 707 bloqueadas**. Esse número mede elegibilidade estrutural completa em `abilitySupport`; não representa acurácia competitiva nem substitui validação de partidas.
+A medição direta do motor sobre o catálogo atual registra **326/1.031 habilidades suportadas (31,62%) e 705 bloqueadas**. Esse número mede elegibilidade estrutural completa em `abilitySupport`; não representa acurácia competitiva nem substitui validação de partidas.
 
 Avanços desta revisão:
 - Janelas temporais agora usam uma regra central sensível à ordem das equipes. Foram adicionadas regressões para imunidade a efeitos, invulnerabilidade ofensiva, redução de dano, marcas e estados ativos com pré-requisitos quando aplicados pelo segundo jogador.
 - A limpeza de efeitos ofensivos também remove supressões hostis de efeitos não-danosos, preservando buffs próprios. A limpeza genérica foi limitada a si/aliado; remoção de habilidades ofensivas/defensivas permanece uma operação separada.
-- O motor passou a representar bônus temporário de dano contra alvos afetados, com origem do atacante e duração rastreadas. Isso liberou **Inuzuka Kiba (S) — Fang Over Fang**: 20 de dano inicial em área e +5 de dano das habilidades de Kiba nos alvos por 2 turnos. Também foi liberado o bônus imediato de **Shinobi Alliance Naruto (S) — Rasenkyugan**, que soma 5 de dano ao uso inicial antes da substituição por Mini-Bijuudama. O histórico de counters passou a registrar a habilidade exata que counterou o alvo, liberando **Yamanaka Fu (S) — Tanto Slash** com +15 somente contra alvos counterados por Mind Puppet Switch. Também foi modelada imunidade temporária à classe Helpful: isso liberou **Yamanaka Fu (S) — Quickened Mind Body Switch**, **Tsuchikage (S) — Detachment of Primitive World** e **Guren (S) — Crystal Prison**, sem bloquear ataques ofensivos.
+- O motor passou a representar bônus temporário de dano contra alvos afetados, com origem do atacante e duração rastreadas. Isso liberou **Inuzuka Kiba (S) — Fang Over Fang**: 20 de dano inicial em área e +5 de dano das habilidades de Kiba nos alvos por 2 turnos. Também foi liberado o bônus imediato de **Shinobi Alliance Naruto (S) — Rasenkyugan**, que soma 5 de dano ao uso inicial antes da substituição por Mini-Bijuudama. O histórico de counters passou a registrar a habilidade exata que counterou o alvo, liberando **Yamanaka Fu (S) — Tanto Slash** com +15 somente contra alvos counterados por Mind Puppet Switch. Também foi modelada imunidade temporária à classe Helpful: isso liberou **Yamanaka Fu (S) — Quickened Mind Body Switch**, **Tsuchikage (S) — Detachment of Primitive World** e **Guren (S) — Crystal Prison**, sem bloquear ataques ofensivos. Janelas condicionais por uso de habilidade nomeada passaram a ser rastreadas no mesmo alvo, liberando a sequência **Devastate ↔ Annihilate** de Izumo e Kotetsu (S), com 65 de dano apenas quando o golpe parceiro atinge o alvo dentro de 3 turnos.
 - Os seis cooldowns ausentes continuam bloqueados e não foram substituídos por zero nem estimados.
 
 Principais bloqueios atuais por motivo:
 - 11 habilidades com efeitos que exigem alvos diferentes na mesma ação.
-- 6 habilidades com dano condicional ainda não reproduzido.
+- 4 habilidades com dano condicional ainda não reproduzido.
 - 6 habilidades sem custo/cooldown reconhecido — todas estão entre as seis pendências de cooldown listadas acima.
 - 3 habilidades com bônus de dano condicional fora dos subtipos atualmente reproduzidos.
 - 4 habilidades com supressão de mecânica fora do escopo validado.
 
-Validação automatizada: `testar-simulador`, `cobertura-simulador`, Montador, grafo, integridade de missões e demais verificações passaram; **14/14 verificações aprovadas** no workflow do commit `cfbedd99`.
+Validação automatizada: `testar-simulador`, `cobertura-simulador`, Montador, grafo, integridade de missões e demais verificações passaram; **14/14 verificações aprovadas** no workflow do commit `cb5fdab0`.
