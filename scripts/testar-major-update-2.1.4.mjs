@@ -36,8 +36,21 @@ const stagedIds = stagingReview.variants.map((item) => {
   return character?.id;
 }).filter(Boolean);
 assert.equal(new Set(stagedIds).size, 8, "Cada personagem em staging deve corresponder a uma variante identificável.");
-assert.ok(abilities.every((ability) => !stagedIds.includes(ability.character_variant_id)),
-  "As 40 habilidades ainda não interpretadas não podem entrar na base ativa.");
+const stagedAbilities = abilities.filter((ability) => stagedIds.includes(ability.character_variant_id));
+assert.equal(stagedAbilities.length, 40,
+  "As 40 habilidades oficiais devem aparecer no catálogo para consulta.");
+assert.ok(stagedAbilities.every((ability) => ability.status === "confirmed" &&
+  ability.evidence === "proven" && ability.sources.includes("major-update-2.1.4")),
+  "As habilidades devem preservar a origem oficial sem confundir importação com revisão semântica.");
+const interpretationData = read("../data/interpretacoes-habilidades.json");
+const pendingInterpretations = interpretationData.records.filter((record) => stagedIds.includes(record.character_variant_id));
+assert.equal(pendingInterpretations.length, 40,
+  "Cada habilidade importada precisa ter um registro de interpretação na fila.");
+assert.ok(pendingInterpretations.every((record) => record.review_status === "pending_manual_interpretation" &&
+  record.effects.length === 0),
+  "As 40 habilidades devem permanecer fora do simulador até receberem interpretação manual.");
+assert.equal(stagedAbilities.find((ability) => ability.name === "Draconic Flame Assault").cooldown, null,
+  "Cooldown ausente não pode ser substituído por zero.");
 
 assert.equal(update.version, "2.1.4");
 assert.equal(update.published_at, "2026-12-02T18:00:00");
