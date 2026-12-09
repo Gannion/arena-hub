@@ -734,3 +734,14 @@ body.detail-modal-open { overflow: hidden; }
     gap: 10px;
   }
 }
+
+/* Missões organizadas por nível mínimo */
+.mission-level-input{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:12px;white-space:nowrap}
+.mission-level-input .field{width:92px}
+.mission-level-hint{margin:-6px 0 14px;color:var(--gold);font-size:12px}
+.mission-level-group{margin:18px 0 24px}
+.mission-level-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;padding:10px 13px;border:1px solid var(--line);border-left:3px solid var(--purple);border-radius:10px;background:var(--surface)}
+.mission-level-heading h3{margin:0;font-size:15px}
+.mission-level-heading span{color:var(--muted);font-size:11px;text-align:right}
+.mission-level-group.is-next-level .mission-level-heading{border-color:var(--gold);border-left-color:var(--gold);background:var(--surface2)}
+@media(max-width:600px){.mission-level-input{justify-content:space-between}.mission-level-input .field{width:105px}.mission-level-heading{align-items:flex-start;flex-direction:column}.mission-level-heading span{text-align:left}}
