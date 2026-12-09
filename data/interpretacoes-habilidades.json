@@ -27759,6 +27759,366 @@
       "conditions": [],
       "review_status": "manually_reviewed",
       "review_notes": "Quando Ibuse morre, causa 15 de dano affliction a todos os inimigos, mais 5 de dano affliction para cada 2 turnos em que Ibuse permaneceu vivo. É a explosão final que recompensa manter a invocação ativa por mais tempo."
+    },
+    {
+      "ability_id": "mitarashi-anko-s--viper-strike-1",
+      "character_variant_id": "mitarashi-anko-s",
+      "ability_name": "Viper Strike",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "mitarashi-anko-s--cursed-seal-of-heaven-surge-2",
+      "character_variant_id": "mitarashi-anko-s",
+      "ability_name": "Cursed Seal of Heaven: Surge",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "mitarashi-anko-s--serpent-hunt-3",
+      "character_variant_id": "mitarashi-anko-s",
+      "ability_name": "Serpent Hunt",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "mitarashi-anko-s--serpent-molting-4",
+      "character_variant_id": "mitarashi-anko-s",
+      "ability_name": "Serpent Molting",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "mitarashi-anko-s--passive-survivor-s-mark-5",
+      "character_variant_id": "mitarashi-anko-s",
+      "ability_name": "Passive: Survivor's Mark",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ohnoki-s--dust-release-atomic-dismantling-1",
+      "character_variant_id": "shinobi-alliance-ohnoki-s",
+      "ability_name": "Dust Release: Atomic Dismantling",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ohnoki-s--earth-release-stone-golem-2",
+      "character_variant_id": "shinobi-alliance-ohnoki-s",
+      "ability_name": "Earth Release: Stone Golem",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ohnoki-s--light-weight-chakra-adaptation-3",
+      "character_variant_id": "shinobi-alliance-ohnoki-s",
+      "ability_name": "Light-Weight Chakra Adaptation",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ohnoki-s--dust-release-protective-barrier-4",
+      "character_variant_id": "shinobi-alliance-ohnoki-s",
+      "ability_name": "Dust Release: Protective Barrier",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ay-s--defense-breaker-1",
+      "character_variant_id": "shinobi-alliance-ay-s",
+      "ability_name": "Defense Breaker",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ay-s--thunderous-chase-2",
+      "character_variant_id": "shinobi-alliance-ay-s",
+      "ability_name": "Thunderous Chase",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ay-s--thunderous-expansion-3",
+      "character_variant_id": "shinobi-alliance-ay-s",
+      "ability_name": "Thunderous Expansion",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "shinobi-alliance-ay-s--grounded-guard-4",
+      "character_variant_id": "shinobi-alliance-ay-s",
+      "ability_name": "Grounded Guard",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-hizashi-s--chakra-pathway-assault-1",
+      "character_variant_id": "edo-tensei-hizashi-s",
+      "ability_name": "Chakra Pathway Assault",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-hizashi-s--blasting-palm-chakra-expulsion-2",
+      "character_variant_id": "edo-tensei-hizashi-s",
+      "ability_name": "Blasting Palm Chakra Expulsion",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-hizashi-s--byakugan-countermeasure-3",
+      "character_variant_id": "edo-tensei-hizashi-s",
+      "ability_name": "Byakugan Countermeasure",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-hizashi-s--eight-trigrams-guardian-rotation-4",
+      "character_variant_id": "edo-tensei-hizashi-s",
+      "ability_name": "Eight Trigrams: Guardian Rotation",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-han-s--erupting-strong-foot-1",
+      "character_variant_id": "edo-tensei-han-s",
+      "ability_name": "Erupting Strong Foot",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-han-s--five-tails-chakra-arms-2",
+      "character_variant_id": "edo-tensei-han-s",
+      "ability_name": "Five-Tails Chakra Arms",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-han-s--kokuou-s-onslaught-3",
+      "character_variant_id": "edo-tensei-han-s",
+      "ability_name": "Kokuou's Onslaught",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-han-s--chakra-skin-barrier-4",
+      "character_variant_id": "edo-tensei-han-s",
+      "ability_name": "Chakra Skin Barrier",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-han-s--horn-breaking-5",
+      "character_variant_id": "edo-tensei-han-s",
+      "ability_name": "Horn Breaking",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-utakata-s--bubble-trap-formation-1",
+      "character_variant_id": "edo-tensei-utakata-s",
+      "ability_name": "Bubble Trap Formation",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-utakata-s--corrosive-retaliation-2",
+      "character_variant_id": "edo-tensei-utakata-s",
+      "ability_name": "Corrosive Retaliation",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-utakata-s--six-tails-acidic-haze-3",
+      "character_variant_id": "edo-tensei-utakata-s",
+      "ability_name": "Six-Tails: Acidic Haze",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-utakata-s--rokubi-s-insightful-dodge-4",
+      "character_variant_id": "edo-tensei-utakata-s",
+      "ability_name": "Rokubi's Insightful Dodge",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-utakata-s--forced-detonation-5",
+      "character_variant_id": "edo-tensei-utakata-s",
+      "ability_name": "Forced Detonation",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--majestic-sea-of-flames-1",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Majestic Sea of Flames",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--rinnegan-celestial-discharge-2",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Rinnegan: Celestial Discharge",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--heaven-s-calamity-3",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Heaven's Calamity",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--nativity-of-a-world-of-trees-4",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Nativity of a World of Trees",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--draconic-flame-assault-5",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Draconic Flame Assault",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--gunbai-deflection-6",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Gunbai Deflection",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--battlefield-rampage-7",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Battlefield Rampage",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "edo-tensei-madara-s--parasitic-blossom-8",
+      "character_variant_id": "edo-tensei-madara-s",
+      "ability_name": "Parasitic Blossom",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "et-susanoo-madara-s--susanoo-blade-cleave-1",
+      "character_variant_id": "et-susanoo-madara-s",
+      "ability_name": "Susanoo Blade Cleave",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "et-susanoo-madara-s--quickened-yasaka-magatama-2",
+      "character_variant_id": "et-susanoo-madara-s",
+      "ability_name": "Quickened Yasaka Magatama",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "et-susanoo-madara-s--susanoo-clone-legion-3",
+      "character_variant_id": "et-susanoo-madara-s",
+      "ability_name": "Susanoo Clone Legion",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "et-susanoo-madara-s--ethereal-aegis-4",
+      "character_variant_id": "et-susanoo-madara-s",
+      "ability_name": "Ethereal Aegis",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
+    },
+    {
+      "ability_id": "et-susanoo-madara-s--passive-everlasting-susanoo-5",
+      "character_variant_id": "et-susanoo-madara-s",
+      "ability_name": "Passive: Everlasting Susanoo",
+      "effects": [],
+      "review_status": "pending_manual_interpretation",
+      "review_notes": "Descrição oficial importada da Major Update 2.1.4. Aguardando interpretação manual de efeitos, destinatários, condições, duração e ordem de resolução.",
+      "conditions": []
     }
   ],
   "manual_review_summary": {
