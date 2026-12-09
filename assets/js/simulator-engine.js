@@ -1447,7 +1447,7 @@
         scope: (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_")),
         trigger: String(effect.trigger || "").toLowerCase(), amount: number(effect.amount) || 0,
         damageType: effect.damage_type === "piercing" ? "piercing_damage" : effect.damage_type === "affliction" ? "affliction_damage" : "damage",
-        until: state.round + durationRemaining(effect, state.round) - 1, consumed: false,
+        until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)), consumed: false,
         terminateOnCounter: type === "reactive_counter" && /primeira|first/i.test(String(effect.trigger || ""))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
