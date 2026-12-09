@@ -1599,9 +1599,13 @@
       .map((effect) => norm(effect.affected_ability_name || effect.affected_ability || effect.evidence))
       .map((name) => unit.skills.find((candidate) => norm(candidate.ability.name) === name)?.ability.id)
       .filter(Boolean)));
-    const unlockTargets = new Set(unit.skills.flatMap((item) => (item.support.effects || [])
+    const unlockSources = new Map();
+    unit.skills.forEach((item) => (item.support.effects || [])
       .filter((effect) => effect.type === "ability_unlock")
-      .map((effect) => effect.affected_ability_id)));
+      .forEach((effect) => {
+        if (!unlockSources.has(effect.affected_ability_id)) unlockSources.set(effect.affected_ability_id, new Set());
+        unlockSources.get(effect.affected_ability_id).add(item.ability.id);
+      }));
     const activeUnlocks = new Set((unit.abilityStates || [])
       .filter((entry) => entry.until >= state.round)
       .map((entry) => entry.abilityId));
@@ -1611,7 +1615,9 @@
       if (active || (replacementTargets.has(item.ability.id) && !activeTarget)) return false;
       if ((unit.removedAbilityIds || []).includes(item.ability.id)) return false;
       if (replacementTargets.has(item.ability.id) && !activeTarget) return false;
-      if (unlockTargets.has(item.ability.id) && !activeUnlocks.has(item.ability.id)) return false;
+      const unlockSourceIds = unlockSources.get(item.ability.id);
+      if (unlockSourceIds && !activeUnlocks.has(item.ability.id) &&
+          ![...unlockSourceIds].some((sourceId) => activeUnlocks.has(sourceId))) return false;
       return item.support.supported && requirementsMet(unit, item, state.round) &&
         !unit.usedThisTurn &&
         (unit.cooldownReady[item.ability.id] || 0) <= team.ownTurn &&
