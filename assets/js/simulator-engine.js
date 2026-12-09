@@ -230,8 +230,9 @@
       /random|aleat/i.test(String(effect.resource || "")) && duration(effect.duration) !== null &&
       (!effect.affected_abilities || (Array.isArray(effect.affected_abilities) && effect.affected_abilities.length > 0)) &&
       (!effect.affected_ability || typeof effect.affected_ability === "string");
-    if (type === "conditional_healing_bonus") return target === "self" &&
-      number(effect.amount) !== null && /^a cada \d+ de vida que .+ tenha perdido$/.test(norm(effect.trigger));
+    if (type === "ability_upgrade") return target === "self_abilities" && duration(effect.duration) !== null;
+    if (type === "conditional_healing_bonus") return target === "self_or_ally" &&
+      number(effect.amount) !== null && /^.+ ativo$/.test(norm(effect.trigger));
     if (type === "conditional_damage") return (
       (target === "all_enemies" && number(effect.amount) !== null && (
         /^por cada web stack no inimigo$/.test(norm(effect.trigger)) ||
@@ -977,6 +978,12 @@
         until: effectUntil(state, side, actor, durationRemaining(effect, state.round)) });
       return [{ target: actor.name, effect: type, value: effect.affected_ability_id }];
     }
+    if (type === "ability_upgrade") {
+      actor.abilityStates.push({ sourceId: actor.id, sourceAbilityId: ability.id,
+        sourceAbilityName: ability.name, mode: "ability_upgrade",
+        until: effectUntil(state, side, actor, durationRemaining(effect, state.round)) });
+      return [{ target: actor.name, effect: type, value: "habilidades aprimoradas por " + durationRemaining(effect, state.round) + " turno(s)" }];
+    }
     if (type === "ability_requirement") return [];
     if (type === "effect_suppression") {
       if (effect.scope !== "non_damage_effects") return [];
@@ -1484,19 +1491,16 @@
       });
     }
     if (type === "conditional_healing_bonus") {
-      const lostHealthMatch = norm(effect.trigger).match(/^a cada (\d+) de vida que .+ tenha perdido$/);
-      if (!lostHealthMatch) return [];
-      const interval = Number(lostHealthMatch[1]);
-      const baseHealing = (actor.skills.find((skill) => skill.ability.id === ability.id)?.support.effects || [])
-        .filter((entry) => entry.type === "healing" && entry.target === "self")
-        .reduce((sum, entry) => sum + (number(entry.amount) || 0), 0);
-      const missingHealth = Math.max(0, actor.maxHp - actor.hp + baseHealing);
-      const bonus = interval > 0 ? Math.floor(missingHealth / interval) * amount : 0;
-      const selected = targets.length ? targets : [actor];
+      const requiredState = norm(effect.trigger).replace(/\\s+ativo$/, "");
+      const stateActive = actor.abilityStates.some((item) =>
+        item.mode === "ability_upgrade" && item.until >= state.round &&
+        norm(item.sourceAbilityName) === requiredState);
+      if (!stateActive) return [];
+      const selected = targets.length ? targets : [];
       return selected.map((targetUnit) => {
         const before = targetUnit.hp;
-        targetUnit.hp = Math.min(targetUnit.maxHp, targetUnit.hp + bonus);
-        return { target: targetUnit.name, effect: type, value: targetUnit.hp - before, bonusHealing: bonus, missingHealth };
+        targetUnit.hp = Math.min(targetUnit.maxHp, targetUnit.hp + amount);
+        return { target: targetUnit.name, effect: type, value: targetUnit.hp - before, bonusHealing: amount };
       });
     }
     if (type === "self_damage") {
