@@ -399,8 +399,15 @@
       }
       if (effect.type === "effect_removal" && !effect.trigger) {
         const scopeText = norm(effect.scope || effect.evidence);
-        if (/habilidades? ofensivas/.test(scopeText)) return { ...effect, scope: "offensive_abilities" };
-        if (/habilidades? defensivas/.test(scopeText)) return { ...effect, scope: "defensive_abilities" };
+        // Class-restricted removals (e.g. Affliction-only or Physical/Mental)
+        // are not equivalent to removing every offensive ability. Keep them
+        // unsupported until the runtime models the exact class subset.
+        const hasNarrowClass = /affliction|aflit|physical|f[ií]sic|mental|chakra|bloodline|ninjutsu|genjutsu|taijutsu/.test(scopeText);
+        const hasForeignOwnership = /aliad[oa]s? do alvo|target(?:'s)? allies/.test(scopeText);
+        if (!hasNarrowClass && !hasForeignOwnership && /habilidades? ofensivas/.test(scopeText))
+          return { ...effect, scope: "offensive_abilities" };
+        if (!hasNarrowClass && !hasForeignOwnership && /habilidades? defensivas/.test(scopeText))
+          return { ...effect, scope: "defensive_abilities" };
         if (/efeitos ofensivos/.test(scopeText) && !/habilidades/.test(scopeText))
           return { ...effect, scope: "all_offensive_effects" };
       }
