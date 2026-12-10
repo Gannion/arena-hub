@@ -346,6 +346,9 @@ assert.equal(izanamiSecondUse[0].ok,false,
   "Izanami não pode ser reutilizada após consumir seu único uso.");
 assert.match(izanamiSecondUse[0].reason,/limite de usos/i,
   "O bloqueio deve informar que o limite de uso foi atingido.");
+assert.equal(engine.availableSkills(izanamiState,0,izanamiState.teams[0].members[0])
+  .some((item)=>item.ability.id===izanamiFixture.id),false,
+  "Izanami deve desaparecer das habilidades disponíveis após consumir seu único uso.");
 
 // Encerramento por morte é uma mecânica de ciclo de vida, não um encerramento genérico.
 const deathTerminationAbility = {
