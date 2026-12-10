@@ -3141,3 +3141,27 @@ assert.equal(bugWallState.teams[0].members[0].hp,100,
 assert.equal(bugWallState.teams[0].members[0].shield,10,
   "A defesa destrutível deve ser consumida pelo dano, sem desaparecer por completo.");
 
+// Dodai: Rubber Ball and Rope marca por 4 turnos e depois protege um aliado aleatório.
+const dodaiRopeOriginal=catalogAbilityById.get("dodai-s--rubber-ball-and-rope-3");
+const dodaiRopeInterpretation=catalogInterpretationById.get("dodai-s--rubber-ball-and-rope-3");
+const dodaiRopeAbility={...dodaiRopeOriginal,character_variant_id:"a1"};
+const dodaiRopeData={characters,abilities:[dodaiRopeAbility],
+  interpretations:new Map([[dodaiRopeAbility.id,dodaiRopeInterpretation]])};
+const dodaiRopeState=engine.createMatch({...teams,data:dodaiRopeData,maxHealth:100,maxRounds:10,seed:950});
+dodaiRopeState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(dodaiRopeOriginal,dodaiRopeInterpretation).supported,true,
+  "Rubber Ball and Rope deve suportar dano, marca de quatro turnos e invulnerabilidade atrasada.");
+engine.commitTurn(dodaiRopeState,0,[{characterId:"a1",abilityId:dodaiRopeAbility.id,targetId:"b1"}]);
+assert.equal(dodaiRopeState.teams[1].members[0].hp,65,
+  "Rubber Ball and Rope deve causar 35 de dano imediatamente.");
+assert.ok(dodaiRopeState.teams[1].members[0].marks.some((mark)=>mark.until===4),
+  "O alvo deve permanecer marcado pelos quatro turnos descritos.");
+assert.equal(dodaiRopeState.teams[0].members.filter((unit)=>unit.invulnerableUntil>=dodaiRopeState.round).length,0,
+  "A invulnerabilidade não deve ser aplicada antes de terminar a janela de quatro turnos.");
+for (let turn=0;turn<4;turn+=1) {
+  engine.commitTurn(dodaiRopeState,1,[]);
+  if (turn<3) engine.commitTurn(dodaiRopeState,0,[]);
+}
+assert.equal(dodaiRopeState.teams[0].members.filter((unit)=>unit.invulnerableUntil>=dodaiRopeState.round).length,1,
+  "Após quatro turnos próprios, exatamente um aliado aleatório deve receber invulnerabilidade.");
+
