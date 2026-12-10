@@ -3266,3 +3266,12 @@ engine.commitTurn(narutoComboTestState,1,[]);
 engine.commitTurn(narutoComboTestState,0,[{characterId:"a1",abilityId:narutoComboAbility.id,targetId:"b1"}]);
 assert.equal(narutoComboTestState.teams[1].members[0].hp,70,
   "Com Shadow Clones ativo, Naruto Combo deve causar 20 de dano base mais 10 de bônus.");
+
+const malformedDamageImmunity = {id:"invalid-damage-immunity",status:"confirmed",cooldown:"0",
+  chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
+const malformedImmunityInterpretation = {review_status:"manually_reviewed",effects:[
+  {type:"damage_immunity",target:"enemy",scope:"unknown",evidence:"enemy ignores all damage",
+    review_status:"manually_reviewed"}
+]};
+assert.equal(engine.abilitySupport(malformedDamageImmunity,malformedImmunityInterpretation).supported,false,
+  "A evidência textual de imunidade não pode ignorar alvo e duração ausentes/inválidos.");
