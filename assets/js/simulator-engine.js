@@ -123,6 +123,13 @@
         ["enemy", "all_enemies", "all_other_enemies", "enemy_abilities"].includes(target) &&
         scopes.every((item) => knownScopes.has(item));
     }
+    if (type === "permanent_damage_reduction") {
+      const scopeText = norm(effect.scope || effect.evidence);
+      const outgoing = /dano .*causad|damage dealt|damage dealt reduction/.test(scopeText);
+      return number(effect.amount) !== null && effect.amount > 0 && duration(effect.duration) === 99 &&
+        ["self", "enemy", "self_and_enemy"].includes(target) &&
+        (!outgoing || /affliction|aflit/i.test(scopeText) || /n[aã]o-affliction|non-affliction|n[aã]o aflit/i.test(scopeText));
+    }
     if (type === "damage_reduction") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "destructible_defense_gain") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
     if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target) &&
@@ -1563,6 +1570,21 @@
       selected.forEach((target) => { target.stunned.push({ sourceId: actor.id, sourceSide: side, classes: scope,
         sourceAbilityId: ability.id, until: effectUntil(state, side, target, durationRemaining(effect, state.round)) }); });
       return selected.map((target) => ({ target: target.name, effect: type, value: durationRemaining(effect, state.round) }));
+    }
+    if (type === "permanent_damage_reduction") {
+      const scopeText = norm(effect.scope || effect.evidence);
+      const outgoing = /dano .*causad|damage dealt|damage dealt reduction/.test(scopeText);
+      const selected = target === "self_and_enemy"
+        ? [actor, ...targets.filter((unit) => unit.id !== actor.id)]
+        : targets.length ? targets : target === "self" ? [actor] : [];
+      const scalarKind = outgoing ? "damage_dealt_reduction" : "damage_reduction";
+      selected.forEach((targetUnit) => {
+        addSourceBoundScalar(targetUnit, scalarKind, actor.id, ability.id, amount,
+          Number.MAX_SAFE_INTEGER, state.round);
+      });
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: amount + (outgoing ? " a menos de dano não-affliction causado permanentemente" :
+          " de redução de dano permanente") }));
     }
     if (type === "damage_reduction") {
       const selected = targets.length ? targets : [actor];
