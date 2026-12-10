@@ -3046,3 +3046,28 @@ engine.commitTurn(tobiKamuiState,1,[
 assert.equal(tobiKamuiState.teams[0].members[0].hp,85,
   "O inimigo escolhido por Kamui não deve causar dano, mas outro inimigo ainda deve causar 15.");
 
+// Chouza (S): Jounin Meat Tank combina dano contínuo em área e defesa destrutível periódica.
+const chozaTankOriginal=catalogAbilityById.get("akimichi-chouza-s--jounin-meat-tank-2");
+const chozaTankInterpretation=catalogInterpretationById.get("akimichi-chouza-s--jounin-meat-tank-2");
+assert.equal(engine.abilitySupport(chozaTankOriginal,chozaTankInterpretation).supported,true,
+  "Jounin Meat Tank deve suportar dano em área e defesa destrutível periódica da equipe.");
+const chozaTankAbility={...chozaTankOriginal,character_variant_id:"a1"};
+const chozaTankData={characters,abilities:[chozaTankAbility],
+  interpretations:new Map([[chozaTankAbility.id,chozaTankInterpretation]])};
+const chozaTankState=engine.createMatch({...teams,data:chozaTankData,maxHealth:100,maxRounds:8,seed:946});
+chozaTankState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+engine.commitTurn(chozaTankState,0,[{characterId:"a1",abilityId:chozaTankAbility.id,targetId:"b1"}]);
+assert.deepEqual(chozaTankState.teams[1].members.map((unit)=>unit.hp),[85,85,85],
+  "Jounin Meat Tank deve causar 15 de dano a todos os inimigos no primeiro tick.");
+assert.equal(chozaTankState.teams[0].members[0].shield,0,
+  "A defesa periódica começa no próximo turno próprio de Chouza.");
+engine.commitTurn(chozaTankState,1,[]);
+assert.deepEqual(chozaTankState.teams[0].members.map((unit)=>unit.shield),[15,15,15],
+  "A equipe de Chouza deve receber 15 de defesa destrutível no primeiro turno periódico.");
+engine.commitTurn(chozaTankState,0,[]);
+assert.deepEqual(chozaTankState.teams[1].members.map((unit)=>unit.hp),[70,70,70],
+  "O dano em área deve ocorrer novamente no segundo turno de duração.");
+engine.commitTurn(chozaTankState,1,[]);
+assert.deepEqual(chozaTankState.teams[0].members.map((unit)=>unit.shield),[30,30,30],
+  "A segunda concessão periódica deve acumular mais 15 de defesa destrutível para cada aliado.");
+
