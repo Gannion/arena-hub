@@ -3198,7 +3198,8 @@ const stunGuardInterpretation={review_status:"manually_reviewed",effects:[
   {type:"stun_immunity",target:"self and allies",amount:"3 turns",evidence:"allies ignore stun effects for 3 turns",
     review_status:"manually_reviewed",confidence:"high"}
 ]};
-const stunGuardData={characters,abilities:[stunGuardAbility,...abilities.filter(item=>item.id==="a3-control")],
+const stunAttackAbility={...abilities.find(item=>item.id==="a3-control"),character_variant_id:"b1"};
+const stunGuardData={characters,abilities:[stunGuardAbility,stunAttackAbility],
   interpretations:new Map([[stunGuardAbility.id,stunGuardInterpretation],
     ["a3-control",interpretations.get("a3-control")]])};
 const stunGuardState=engine.createMatch({...teams,data:stunGuardData,maxHealth:100,maxRounds:6,seed:952});
@@ -3209,7 +3210,7 @@ assert.equal(engine.abilitySupport(stunGuardAbility,stunGuardInterpretation).sup
 engine.commitTurn(stunGuardState,0,[{characterId:"a1",abilityId:stunGuardAbility.id,targetId:"a1"}]);
 assert.equal(stunGuardState.teams[0].members.every(unit=>unit.stunImmunities.some(item=>item.until>=stunGuardState.round)),true,
   "Alvo self and allies deve proteger todos os membros da equipe.");
-engine.commitTurn(stunGuardState,1,[{characterId:"a3",abilityId:"a3-control",targetId:"a2"}]);
+engine.commitTurn(stunGuardState,1,[{characterId:"b1",abilityId:"a3-control",targetId:"a2"}]);
 assert.equal(stunGuardState.teams[0].members[1].stunned.length,0,
   "Imunidade ativa deve impedir a aplicação de stun no aliado.");
 assert.equal(engine.availableSkills(stunGuardState,0,stunGuardState.teams[0].members[1]).length,1,
