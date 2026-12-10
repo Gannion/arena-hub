@@ -538,3 +538,10 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - [x] Adicionada regressão positiva de runtime para cooldown ativo, habilidade não relacionada e turno de prontidão, além de negativos para reset após morte e reset genérico.
 - [ ] Próxima etapa: modelar separadamente o reset reativo de Blazing Sword Stance (Atsui), exigindo nova habilidade ofensiva que tenha Atsui como alvo durante a janela de 4 turnos; não confundir com o reset imediato já suportado.
 - [ ] Testes/CI deste conjunto ainda precisam ser executados em ambiente com Node e workflow disponível.
+
+- [x] Atsui (S) — Blazing Sword Stance: reset reativo dos cooldowns ativos de Blazing Sword Slash e Raging Inferno Sea implementado para nova habilidade ofensiva que tenha Atsui como alvo, durante a janela explícita de 4 turnos.
+- [x] O reset reativo permanece armado durante a janela, não consome o gatilho após a primeira ativação e ignora habilidades não ofensivas; cooldowns inativos e outras habilidades não são alterados.
+- [x] Catálogo enriquecido com `affected_abilities` explícito para os dois nomes; validação exige correspondência única e suporte válido de cada habilidade.
+- [x] Adicionada regressão de runtime cobrindo armamento, não disparo por habilidade Helpful, disparo por ofensiva e preservação de cooldown não nomeado.
+- [ ] Próxima etapa: reset condicional de Spreading Amaterasu quando o alvo morrer; modelar o evento de morte sem misturar com o reset reativo por alvo.
+- [ ] Testes/CI deste conjunto ainda precisam ser executados em ambiente com Node e workflow disponível.
