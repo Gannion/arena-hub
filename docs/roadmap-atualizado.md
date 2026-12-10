@@ -490,3 +490,9 @@ O grafo foi reduzido para **1.478 candidatos**, com 143 variantes consumidoras. 
 As sequências Tayuya — Demonic Flute Illusion → Doki Ghosts e Izumo/Kotetsu (S) — Starch Syrup Capturing Field → Mace Crush são mantidas como combos internos, não como sinergias externas, e verificadas por teste automatizado.
 
 Workflow oficial **#321** passou com as regressões de stun, custo próprio, Montador e combos internos. A próxima auditoria de M2 deve priorizar a família de amplificação de dano (286 candidatos), cooldown aliado (350) e preparação por marca (154), verificando classe, alvo, duração, custo e ordem antes de ampliar as regras confirmadas.
+
+
+### Auditoria do simulador — 10/12/2026
+- Corrigida a precedência lógica na validação de `damage_immunity`: evidência textual não pode contornar validação de alvo e duração.
+- Adicionado teste de regressão para imunidade malformada com alvo inimigo e duração ausente; os casos válidos de imunidade total e Affliction permanecem cobertos pelos testes existentes.
+- Próxima revisão: remoção de efeitos e escopos de remoção, mantendo casos com destinatário/escopo ambíguos fora do simulador até que a regra seja modelada integralmente.
