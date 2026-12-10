@@ -1954,6 +1954,8 @@
       .filter((entry) => entry.until >= state.round)
       .map((entry) => entry.abilityId));
     return unit.skills.filter((item) => {
+      const useLimit = item.support.effects.find((effect) => effect.type === "use_limit");
+      if (useLimit && (unit.abilityUseCounts[item.ability.id] || 0) >= number(useLimit.max_uses)) return false;
       const active = activeReplacements.find((replacement) => replacement.fromAbilityId === item.ability.id);
       const activeTarget = activeReplacements.some((replacement) => replacement.toAbilityId === item.ability.id);
       if (active || (replacementTargets.has(item.ability.id) && !activeTarget)) return false;
