@@ -832,10 +832,10 @@ assert.equal(engine.abilitySupport(narutoCombo,comboRecord).supported,true,
 const narutoData={characters:[...characters,{id:"uzumaki-naruto",base_name:"Naruto",variant_name:"Naruto",status:"confirmed"}],
   abilities:[shadowClones,narutoCombo],interpretations:new Map([[shadowClones.id,shadowRecord],[narutoCombo.id,comboRecord]])};
 const narutoState=engine.createMatch({teamA:["uzumaki-naruto","a2","a3"],teamB:["b1","b2","b3"],data:narutoData,maxHealth:100,maxRounds:8,seed:91});
-engine.commitTurn(narutoState,0,[{characterId:"uzumaki-naruto",abilityId:shadowClones.id}]);
-engine.commitTurn(narutoState,1,[]);
+engine.commitTurn(narutoComboTestState,0,[{characterId:"uzumaki-naruto",abilityId:shadowClones.id}]);
+engine.commitTurn(narutoComboTestState,1,[]);
 engine.commitTurn(narutoState,0,[{characterId:"uzumaki-naruto",abilityId:narutoCombo.id,targetId:"b1"}]);
-assert.equal(narutoState.teams[1].members[0].hp,70,
+assert.equal(narutoComboTestState.teams[1].members[0].hp,70,
   "Naruto Combo deve causar 20 base + 10 enquanto Shadow Clones estiver ativo.");
 const narutoExpired=engine.createMatch({teamA:["uzumaki-naruto","a2","a3"],teamB:["b1","b2","b3"],data:narutoData,maxHealth:100,maxRounds:10,seed:92});
 engine.commitTurn(narutoExpired,0,[{characterId:"uzumaki-naruto",abilityId:shadowClones.id}]);
@@ -3250,12 +3250,12 @@ const narutoComboInterpretation=catalogInterpretationById.get(narutoComboOrigina
 const shadowClonesInterpretation=catalogInterpretationById.get(shadowClonesOriginal.id);
 const narutoComboAbility={...narutoComboOriginal,character_variant_id:"a1"};
 const shadowClonesAbility={...shadowClonesOriginal,character_variant_id:"a1"};
-const narutoData={characters,abilities:[narutoComboAbility,shadowClonesAbility],
+const narutoComboTestData={characters,abilities:[narutoComboAbility,shadowClonesAbility],
   interpretations:new Map([[narutoComboAbility.id,narutoComboInterpretation],
     [shadowClonesAbility.id,shadowClonesInterpretation]])};
-const narutoState=engine.createMatch({...teams,data:narutoData,maxHealth:100,maxRounds:8,seed:954});
-narutoState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
-narutoState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+const narutoComboTestState=engine.createMatch({...teams,data:narutoComboTestData,maxHealth:100,maxRounds:8,seed:954});
+narutoComboTestState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+narutoComboTestState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
 assert.equal(engine.abilitySupport(narutoComboOriginal,narutoComboInterpretation).supported,true,
   "Uzumaki Naruto Combo deve aceitar bônus condicionado ao estado ativo de Shadow Clones.");
 assert.equal(engine.abilitySupport(shadowClonesOriginal,shadowClonesInterpretation).supported,true,
