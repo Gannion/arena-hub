@@ -494,7 +494,7 @@
       !(hasExplicitDualModeAllyProtection && effect.type === "invulnerability" && targetKind(effect) === "ally") &&
       !(hasExplicitAreaAndTeamPeriodicDefense && effect.type === "periodic_defense_grant" && targetKind(effect) === "team") &&
       !(hasExplicitDualModeCounter && ["counter_grant", "conditional_counter"].includes(effect.type) &&
-        ["ally", "ally_or_self"].includes(targetKind(effect))).map((effect) => {
+        ["ally", "ally_or_self"].includes(targetKind(effect)))).map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
       if (/enemy|enemies/.test(target)) return "enemy";
