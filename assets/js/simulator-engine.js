@@ -132,7 +132,7 @@
         (!outgoing || /affliction|aflit/i.test(scopeText) || /n[aã]o-affliction|non-affliction|n[aã]o aflit/i.test(scopeText));
     }
     if (type === "damage_reduction") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
-    if (type === "destructible_defense_gain") return number(effect.amount) !== null && duration(effect.duration) !== null && /self|ally/.test(target);
+    if (type === "destructible_defense_gain") return number(effect.amount) !== null && duration(effect.duration) !== null && (/self|ally/.test(target) || target === "team");
     if (type === "chakra_gain") return number(effect.amount) !== null && /self|ally/.test(target) &&
       /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
     if (["chakra_removal", "chakra_steal"].includes(type)) return number(effect.amount) !== null &&
@@ -331,6 +331,9 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "defense_grant" && /destructible[_ ]defense/i.test(String(effect.resource || ""))) {
+        effect = { ...effect, type: "destructible_defense_gain" };
+      }
       if (effect.type === "counter_grant" && !Array.isArray(effect.scope) &&
           /n[aã]o mentais|non-mental/i.test(String(effect.evidence || ""))) {
         effect = { ...effect, scope: ["non_mental"] };
@@ -1673,8 +1676,9 @@
     if (type === "destructible_defense_gain") {
       const selected = targets.length ? targets : [actor];
       selected.forEach((target) => {
-        addSourceBoundScalar(target, "shield", actor.id, ability.id, amount,
-          effectUntil(state, side, target, durationRemaining(effect, state.round)), state.round);
+        const shieldUntil = duration(effect.duration) === 99 ? Number.MAX_SAFE_INTEGER :
+          effectUntil(state, side, target, durationRemaining(effect, state.round));
+        addSourceBoundScalar(target, "shield", actor.id, ability.id, amount, shieldUntil, state.round);
       });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
     }
