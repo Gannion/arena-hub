@@ -194,7 +194,7 @@
           /piercing|perfurante/i.test(String(effect.evidence || "")) ? "piercing" : "damage")));
     if (type === "periodic_defense_grant") return target === "team" && number(effect.amount) !== null &&
       effect.amount > 0 && duration(effect.duration) !== null &&
-      /defesa destrut[ií]vel|destructible defense/i.test(String(effect.resource || effect.evidence || "")) &&
+      /defesa destrut[ií]vel|destructible[_ ]defense/i.test(String(effect.resource || "") + " " + String(effect.evidence || "")) &&
       /a cada turno|each turn/i.test(String(effect.trigger || ""));
     if (type === "damage_over_time") return number(effect.amount) !== null &&
       ["enemy", "all_enemies", "all_other_enemies", "primary_enemy"].includes(target) &&
