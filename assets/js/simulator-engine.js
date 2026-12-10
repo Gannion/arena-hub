@@ -344,6 +344,10 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "affliction_immunity") effect = { ...effect, type: "damage_immunity", scope: "affliction" };
+      if (effect.type === "stun_immunity" && !effect.duration && duration(effect.amount) !== null) {
+        effect = { ...effect, duration: effect.amount };
+      }
       if (effect.type === "mark" && !duration(effect.duration)) {
         const turns = duration(effect.amount) || duration(effect.evidence);
         if (turns !== null) effect = { ...effect, duration: turns + " turnos" };
@@ -1610,7 +1614,7 @@
       return [{ target: actor.name, effect: type, value: dealt, nonlethal }];
     }
     if (type === "damage_immunity") {
-      const turns = duration(effect.duration);
+      const turns = duration(effect.duration || effect.amount);
       const scopeText = norm(effect.scope || effect.evidence);
       const scope = /todo dano|all damage/.test(scopeText) ? "all" :
         /affliction|aflit/.test(scopeText) ? "affliction" : null;
