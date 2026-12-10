@@ -3071,3 +3071,31 @@ engine.commitTurn(chozaTankState,1,[]);
 assert.deepEqual(chozaTankState.teams[0].members.map((unit)=>unit.shield),[30,30,30],
   "A segunda concessão periódica deve acumular mais 15 de defesa destrutível para cada aliado.");
 
+// Chouji (S): o counter não-mental causa dano perfurante ao atacante counterado.
+const chojiSpikedOriginal=catalogAbilityById.get("akimichi-chouji-s--spiked-meat-tank-2");
+const chojiSpikedInterpretation=catalogInterpretationById.get("akimichi-chouji-s--spiked-meat-tank-2");
+const chojiSpikedAbility={...chojiSpikedOriginal,character_variant_id:"a1"};
+const mentalEnemyAttack={...enemyAttackAbility,id:"test-mental-enemy-attack",character_variant_id:"b2",
+  effect_type:["Mental","Instant","Ranged"]};
+const chojiSpikedData={characters,abilities:[chojiSpikedAbility,enemyAttackAbility,mentalEnemyAttack],
+  interpretations:new Map([[chojiSpikedAbility.id,chojiSpikedInterpretation],
+    [enemyAttackAbility.id,enemyAttackInterpretation],[mentalEnemyAttack.id,enemyAttackInterpretation]])};
+const chojiSpikedState=engine.createMatch({...teams,data:chojiSpikedData,maxHealth:100,maxRounds:8,seed:947});
+chojiSpikedState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+chojiSpikedState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(chojiSpikedOriginal,chojiSpikedInterpretation).supported,true,
+  "Spiked Meat Tank deve suportar o modo de counter não-mental e seu dano perfurante.");
+engine.commitTurn(chojiSpikedState,0,[{characterId:"a1",abilityId:chojiSpikedAbility.id,targetId:"a2"}]);
+assert.equal(chojiSpikedState.teams[0].members[0].invulnerableUntil,0,
+  "O modo de proteção aliado não pode ativar a invulnerabilidade exclusiva do modo ofensivo.");
+engine.commitTurn(chojiSpikedState,1,[
+  {characterId:"b2",abilityId:mentalEnemyAttack.id,targetId:"a2"},
+  {characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a2"}
+]);
+assert.equal(chojiSpikedState.teams[0].members[1].hp,85,
+  "A habilidade Mental não deve ser counterada pelo modo não-mental de Spiked Meat Tank.");
+assert.equal(chojiSpikedState.teams[1].members[0].hp,90,
+  "O atacante Physical counterado deve receber 10 de dano perfurante.");
+assert.equal(chojiSpikedState.teams[0].members[1].hp,85,
+  "A habilidade Physical counterada não deve causar dano ao aliado protegido.");
+
