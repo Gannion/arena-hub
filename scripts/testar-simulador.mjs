@@ -3035,6 +3035,8 @@ tobiKamuiState.teams[1].members[0].invulnerableUntil=1;
 engine.commitTurn(tobiKamuiState,0,[{characterId:"a1",abilityId:tobiKamuiAbility.id,targetId:"b1"}]);
 assert.equal(tobiKamuiState.teams[1].members[0].hp,70,
   "Kamui deve atravessar invulnerabilidade e causar 20 + 10 de dano adicional ao alvo já invulnerável.");
+assert.ok(tobiKamuiState.teams[0].members[0].invulnerableUntil < tobiKamuiState.round,
+  "O modo ofensivo de Kamui não pode transformar Tobi em invulnerável contra todos os inimigos.");
 assert.ok(tobiKamuiState.teams[0].members[0].targetSpecificInvulnerabilities.some((entry)=>entry.enemyId==="b1"),
   "Kamui deve vincular a invulnerabilidade de Tobi ao inimigo selecionado.");
 engine.commitTurn(tobiKamuiState,1,[
