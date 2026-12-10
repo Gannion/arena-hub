@@ -3099,3 +3099,22 @@ assert.equal(chojiSpikedState.teams[1].members[0].hp,90,
 assert.equal(chojiSpikedState.teams[0].members[1].hp,85,
   "A habilidade Physical counterada não deve causar dano ao aliado protegido.");
 
+// Chouza (S): Expansion Smash prepara counter e dano no próximo ataque ofensivo não-mental.
+const expansionSmashOriginal=catalogAbilityById.get("akimichi-chouza-s--expansion-smash-3");
+const expansionSmashInterpretation=catalogInterpretationById.get("akimichi-chouza-s--expansion-smash-3");
+const expansionSmashAbility={...expansionSmashOriginal,character_variant_id:"a1"};
+const expansionSmashData={characters,abilities:[expansionSmashAbility,enemyAttackAbility],
+  interpretations:new Map([[expansionSmashAbility.id,expansionSmashInterpretation],
+    [enemyAttackAbility.id,enemyAttackInterpretation]])};
+const expansionSmashState=engine.createMatch({...teams,data:expansionSmashData,maxHealth:100,maxRounds:8,seed:948});
+expansionSmashState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+expansionSmashState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(expansionSmashOriginal,expansionSmashInterpretation).supported,true,
+  "Expansion Smash deve suportar os dois modos de counter e o dano causado ao atacante counterado.");
+engine.commitTurn(expansionSmashState,0,[{characterId:"a1",abilityId:expansionSmashAbility.id,targetId:"b1"}]);
+engine.commitTurn(expansionSmashState,1,[{characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a2"}]);
+assert.equal(expansionSmashState.teams[0].members[1].hp,100,
+  "O ataque ofensivo não-mental counterado não deve atingir o aliado.");
+assert.equal(expansionSmashState.teams[1].members[0].hp,80,
+  "O inimigo counterado por Expansion Smash deve receber 20 de dano.");
+
