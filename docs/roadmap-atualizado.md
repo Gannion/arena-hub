@@ -543,5 +543,6 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - [x] O reset reativo permanece armado durante a janela, não consome o gatilho após a primeira ativação e ignora habilidades não ofensivas; cooldowns inativos e outras habilidades não são alterados.
 - [x] Catálogo enriquecido com `affected_abilities` explícito para os dois nomes; validação exige correspondência única e suporte válido de cada habilidade.
 - [x] Adicionada regressão de runtime cobrindo armamento, não disparo por habilidade Helpful, disparo por ofensiva e preservação de cooldown não nomeado.
+- [x] Regressão adicional confirma que uma habilidade ofensiva direcionada a outro aliado não dispara o reset de Atsui.
 - [ ] Próxima etapa: reset condicional de Spreading Amaterasu quando o alvo morrer; modelar o evento de morte sem misturar com o reset reativo por alvo.
 - [ ] Testes/CI deste conjunto ainda precisam ser executados em ambiente com Node e workflow disponível.
