@@ -2989,6 +2989,20 @@ engine.commitTurn(kibaPermanentState,1,[{characterId:"b1",abilityId:enemyAttackA
 assert.equal(kibaPermanentState.teams[0].members[0].hp,90,
   "A redução permanente aplicada ao inimigo também deve reduzir seu dano não-affliction causado.");
 
+const itachiPermanentAbility={...itachiPermanentOriginal,character_variant_id:"a1"};
+const itachiPermanentData={characters,abilities:[itachiPermanentAbility,enemyAttackAbility],
+  interpretations:new Map([[itachiPermanentAbility.id,itachiPermanentInterpretation],
+    [enemyAttackAbility.id,enemyAttackInterpretation]])};
+const itachiPermanentState=engine.createMatch({...teams,data:itachiPermanentData,maxHealth:100,maxRounds:8,seed:944});
+itachiPermanentState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+itachiPermanentState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+engine.commitTurn(itachiPermanentState,0,[{characterId:"a1",abilityId:itachiPermanentAbility.id,targetId:"b1"}]);
+assert.equal(itachiPermanentState.teams[1].members[0].damageDealtReduction,5,
+  "Interrupting Slice deve reduzir o dano causado pelo inimigo, não o dano que ele recebe.");
+engine.commitTurn(itachiPermanentState,1,[{characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a1"}]);
+assert.equal(itachiPermanentState.teams[0].members[0].hp,90,
+  "A redução permanente de dano causado por Itachi deve reduzir o ataque posterior do inimigo.");
+
 const raikagePermanentAbility={...raikagePermanentOriginal,character_variant_id:"a1"};
 const raikagePermanentData={characters,abilities:[raikagePermanentAbility,enemyAttackAbility],
   interpretations:new Map([[raikagePermanentAbility.id,raikageWithoutReplacement],
