@@ -170,6 +170,9 @@ assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_revi
   "Paralisação explícita de cooldown de todos os inimigos por duração finita deve ser elegível.");
 for (const unsupportedCooldown of [
   {type:"cooldown_increase",target:"all_enemies",amount:1,duration:"1 turn",evidence:"increase all enemy cooldowns",review_status:"manually_reviewed"},
+  {type:"cooldown_increase",target:"enemy skills",amount:2,duration:"1 turn",evidence:"increase the target's skill cooldowns",review_status:"manually_reviewed"},
+  {type:"cooldown_increase",target:"self_abilities",amount:1,trigger:"each new skill used",evidence:"increase base cooldowns",review_status:"manually_reviewed"},
+  {type:"cooldown_increase",target:"active_cooldowns",amount:1,duration:"1 turn",evidence:"increase active cooldowns",review_status:"manually_reviewed"},
   {type:"cooldown_increase",target:"countered_ability",amount:3,trigger:"successful counter",evidence:"increase the countered ability cooldown",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",evidence:"reset named ability cooldown",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",trigger:"target dies",evidence:"reset cooldown after target death",review_status:"manually_reviewed"},
