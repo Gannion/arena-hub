@@ -463,8 +463,14 @@
     if (hasDeathTermination && !hasLinkedPersistentState) {
       return { supported: false, reason: "Regra de encerramento por morte sem estado persistente vinculado na mesma habilidade." };
     }
+    const hasExplicitDualModeAllyProtection = effects.some((effect) =>
+      effect.type === "invulnerability" && targetKind(effect) === "ally") &&
+      effects.some((effect) => ["damage", "piercing_damage", "affliction_damage"].includes(effect.type) &&
+        targetKind(effect) === "enemy") &&
+      /se usada em (?:um )?aliado|usada nele mesmo ou em um aliado/i.test(String(interpretation.review_notes || ""));
     const targetFamilies = new Set(effects.filter((effect) =>
-      effect.type !== "self_damage" && !["random_ally", "enemy_countered"].includes(targetKind(effect))).map((effect) => {
+      effect.type !== "self_damage" && !["random_ally", "enemy_countered"].includes(targetKind(effect)) &&
+      !(hasExplicitDualModeAllyProtection && effect.type === "invulnerability" && targetKind(effect) === "ally")).map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
       if (/enemy|enemies/.test(target)) return "enemy";
