@@ -144,6 +144,8 @@
       /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
     if (type === "cooldown_reduction") return Number.isInteger(number(effect.amount)) && number(effect.amount) > 0 &&
       ["ally", "ally_abilities"].includes(target);
+    if (type === "cooldown_reset") return target === "self_ability" && Boolean(effect.affected_ability) &&
+      !effect.trigger && /reset|reinici/i.test(String(effect.evidence || ""));
     if (type === "cooldown_increase") return target === "countered_ability" &&
       Number.isInteger(number(effect.amount)) && number(effect.amount) > 0 &&
       /counter bem-sucedido/.test(norm(effect.trigger || ""));
@@ -644,6 +646,15 @@
           break;
         }
       }
+      const namedCooldownResets = (item.support.effects || []).filter((effect) => effect.type === "cooldown_reset");
+      for (const effect of namedCooldownResets) {
+        const matches = unit.skills.filter((candidate) => norm(candidate.ability.name) === norm(effect.affected_ability));
+        if (matches.length !== 1 || !matches[0].support.supported) {
+          item.support = { supported: false,
+            reason: "O reset de cooldown exige uma única habilidade nomeada, presente e validada no kit do usuário." };
+          break;
+        }
+      }
       for (const effect of namedStunBonuses) {
         const requiredName = norm(effect.trigger).replace(/^alvo atordoado por /, "");
         const stunSkill = unit.skills.find((candidate) => norm(candidate.ability.name) === requiredName);
@@ -1057,6 +1068,18 @@
     const requestedTargetCount = targets.length;
     const type = norm(effect.type);
     const amount = number(effect.amount);
+    if (type === "cooldown_reset" && target === "self_ability") {
+      const named = actor.skills.filter((item) => norm(item.ability.name) === norm(effect.affected_ability));
+      if (named.length !== 1) return [];
+      const abilityId = named[0].ability.id;
+      if (Number.isFinite(actor.cooldownReady[abilityId]) && actor.cooldownReady[abilityId] > own.ownTurn) {
+        actor.cooldownReady[abilityId] = own.ownTurn;
+        state.log.push({ type: "effect", round: state.round, side,
+          text: actor.name + " reiniciou o cooldown de " + named[0].ability.name + "." });
+        return [{ target: actor.name, effect: type, value: named[0].ability.name + " pronto para uso" }];
+      }
+      return [];
+    }
     const bypassInvulnerability = (actor.skills.find((item) => item.ability.id === ability.id)?.support.effects || [])
       .some((entry) => entry.type === "mechanic_piercing");
     // effect_immunity is not invulnerability: only non-damage effects from the opposing side are filtered.
