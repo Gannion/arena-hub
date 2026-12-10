@@ -26,6 +26,7 @@
   const targetKind = (effect) => {
     const target = norm(effect.target);
     if (target === "enemies") return "all_enemies";
+    if (target === "random ally") return "random_ally";
     return target;
   };
 
