@@ -111,6 +111,7 @@
       const helpfulLock = scope.some((item) => ["helpful", "defensive"].includes(item));
       return duration(effect.duration) !== null && (/self|ally/.test(target) || (target === "enemy" && helpfulLock)) && validScope;
     }
+    if (type === "target_specific_invulnerability") return target === "self" && duration(effect.duration) !== null;
     if (type === "damage_immunity") return duration(effect.duration) !== null &&
       ["self", "ally", "self_and_allies"].includes(target) &&
       /todo dano|all damage|dano affliction|affliction damage/i.test(String(effect.scope || effect.evidence || ""));
@@ -270,9 +271,10 @@
       const shieldScalingBonus = target === "enemy" && /^cada \d+ pontos? de defesa destrut[ií]vel de .+$/.test(norm(effect.trigger));
       const targetDamageBonus = target === "all_enemies" && /^alvos afetados por .+$/.test(norm(effect.trigger)) &&
         duration(effect.duration) !== null;
+      const invulnerableTargetBonus = target === "enemy" && /^alvo j[aá] invulner[aá]vel$/.test(norm(effect.trigger));
       const immediateUseBonus = ["enemy", "all_enemies"].includes(target) &&
         norm(effect.trigger) === norm("ao usar " + (ability?.name || ""));
-      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedCounterBonus || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus || targetDamageBonus || immediateUseBonus);
+      return number(effect.amount) !== null && (genericStun || namedStunBonus || namedMarkBonus || namedMarkTrigger || namedCounterBonus || namedSelfState || ownAbilityBonus || namedAbilityBonus || namedStackBonus || boneStackBonus || consumedWebStackBonus || lostHealthBonus || shieldScalingBonus || targetDamageBonus || invulnerableTargetBonus || immediateUseBonus);
     }
     return false;
   };
@@ -505,7 +507,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], cooldownAccelerations: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], targetSpecificInvulnerabilities: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], cooldownAccelerations: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -637,6 +639,7 @@
       unit.effectImmunities = (unit.effectImmunities || []).filter((effect) => effect.until >= state.round);
       unit.effectSuppressions = (unit.effectSuppressions || []).filter((effect) => effect.until >= state.round);
       unit.invulnerabilityScopes = (unit.invulnerabilityScopes || []).filter((effect) => effect.until >= state.round);
+      unit.targetSpecificInvulnerabilities = (unit.targetSpecificInvulnerabilities || []).filter((effect) => effect.until >= state.round);
       unit.marks = unit.marks.filter((effect) => effect.until >= state.round);
       unit.markBonuses = unit.markBonuses.filter((effect) => effect.until >= state.round);
       unit.abilityStates = unit.abilityStates.filter((effect) => effect.until >= state.round);
@@ -852,10 +855,12 @@
     state.deathTerminations = state.deathTerminations.filter((item) => item.sourceId !== sourceId);
   }
 
-  function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false, nonlethal = false) {
+  function applyDamage(state, sourceTeam, target, amount, kind, abilityName, sourceUnit = null, skipReactions = false, nonlethal = false, bypassInvulnerability = false) {
     if (!target?.alive) return 0;
     pruneSourceBoundScalars(target, state.round);
-    if (target.invulnerableUntil >= state.round) return 0;
+    if (target.invulnerableUntil >= state.round && !bypassInvulnerability) return 0;
+    if (!bypassInvulnerability && (target.targetSpecificInvulnerabilities || []).some((effect) =>
+        effect.until >= state.round && effect.enemyId === sourceUnit?.id)) return 0;
     if ((target.damageImmunities || []).some((effect) => effect.until >= state.round &&
         (effect.scope === "all" || (effect.scope === "affliction" && kind === "affliction_damage")))) return 0;
     if (target.shieldUntil < state.round) target.shield = 0;
@@ -927,6 +932,8 @@
     const requestedTargetCount = targets.length;
     const type = norm(effect.type);
     const amount = number(effect.amount);
+    const bypassInvulnerability = (actor.skills.find((item) => item.ability.id === ability.id)?.support.effects || [])
+      .some((entry) => entry.type === "mechanic_piercing");
     // effect_immunity is not invulnerability: only non-damage effects from the opposing side are filtered.
     targets = targets.filter((targetUnit) => !(targetUnit.invulnerabilityScopes || []).some((immunity) =>
       immunity.until >= state.round && immunity.sourceSide === 1 - side &&
@@ -943,7 +950,7 @@
       const damageKind = effect.damage_type === "piercing" ? "piercing_damage" :
         effect.damage_type === "affliction" ? "affliction_damage" : type;
       return selected.map((target) => {
-        const base = applyDamage(state, own, target, amount, damageKind, ability.name, actor);
+        const base = applyDamage(state, own, target, amount, damageKind, ability.name, actor, false, false, bypassInvulnerability);
         const markBonuses = (target.markBonuses || []).filter((bonus) => bonus.until >= state.round &&
           bonus.abilityIds.includes(ability.id) && target.marks.some((mark) => mark.sourceAbilityId === bonus.sourceAbilityId && mark.until >= state.round));
         const ownBonuses = actor.abilityStates.filter((bonus) => bonus.mode === "damage_bonus" &&
@@ -1146,7 +1153,7 @@
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "gatilho reativo armado" }));
     }
-    if (type === "mechanic_piercing") return [{ target: actor.name, effect: type, value: "ignora invulnerabilidade ao aplicar marca" }];
+    if (type === "mechanic_piercing") return [{ target: actor.name, effect: type, value: "ignora invulnerabilidade ao causar dano" }];
     if (type === "stack_application") {
       const stackName = String(effect.affected_ability || "");
       const selected = targets.length ? targets : [];
@@ -1340,6 +1347,13 @@
       return [];
     }
     if (type === "conditional_damage_bonus") {
+      if (target === "enemy" && /^alvo j[aá] invulner[aá]vel$/.test(norm(effect.trigger))) {
+        const selected = targets.length ? targets : [];
+        return selected.filter((targetUnit) => targetUnit.invulnerableUntil >= state.round)
+          .map((targetUnit) => ({ target: targetUnit.name, effect: type,
+            value: applyDamage(state, own, targetUnit, amount, effect.damage_type === "piercing" ? "piercing_damage" : "damage", ability.name, actor, false, false, bypassInvulnerability),
+            conditionalBonus: true, trigger: "target_invulnerable" }));
+      }
       if (["enemy", "all_enemies"].includes(target) &&
           norm(effect.trigger) === norm("ao usar " + ability.name)) {
         const selected = targets.length ? targets : (target === "all_enemies" ? alive(enemy) : []);
@@ -1536,6 +1550,13 @@
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
         value: "não pode ser eliminado por " + durationRemaining(effect, state.round) + " turno(s)" }));
+    }
+    if (type === "target_specific_invulnerability") {
+      const protectedEnemy = enemy.members.find((unit) => unit.id === targetId && unit.alive);
+      if (!protectedEnemy) return [];
+      const until = effectUntil(state, side, actor, durationRemaining(effect, state.round));
+      actor.targetSpecificInvulnerabilities.push({ enemyId: protectedEnemy.id, sourceId: actor.id, sourceAbilityId: ability.id, until });
+      return [{ target: actor.name, effect: type, value: "invulnerável a " + protectedEnemy.name + " por " + durationRemaining(effect, state.round) + " turno(s)" }];
     }
     if (type === "invulnerability") {
       const selected = targets.length ? targets : [actor];
