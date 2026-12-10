@@ -12760,7 +12760,11 @@
           "recipient": "Blazing Sword Slash and Raging Inferno Sea",
           "review_status": "manually_reviewed",
           "confidence": "high",
-          "limitations": []
+          "limitations": [],
+          "affected_abilities": [
+            "Blazing Sword Slash",
+            "Raging Inferno Sea"
+          ]
         }
       ],
       "review_status": "manually_reviewed",
