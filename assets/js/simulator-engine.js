@@ -6,7 +6,7 @@
   const norm = (value) => String(value ?? "").toLowerCase();
   const DAMAGE_EFFECT_TYPES = new Set(["damage", "piercing_damage", "affliction_damage", "self_damage",
     "damage_over_time", "delayed_damage", "conditional_damage", "conditional_damage_bonus",
-    "reactive_damage", "execute", "instant_kill", "area_damage_over_time", "counter_damage"]);
+    "reactive_damage", "execute", "instant_kill", "area_damage_over_time", "counter_damage", "life_steal"]);
   const number = (value) => {
     if (typeof value === "number" && Number.isFinite(value)) return value;
     if (typeof value === "string" && /^\s*\d+(?:\.\d+)?\s*$/.test(value)) return Number(value);
@@ -151,6 +151,10 @@
         (target === "enemy" || target === "attacking_enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
     if (type === "invisibility") return target === "self_ability" && /invis[ií]vel/i.test(String(effect.evidence || ""));
+    if (type === "life_steal") return target === "enemy" && number(effect.amount) !== null && effect.amount > 0 && duration(effect.duration) === null;
+    if (type === "chakra_disruption") return target === "enemy" && number(effect.amount) !== null &&
+      effect.amount > 0 && ["taijutsu_or_genjutsu_chakra", "bloodline_or_ninjutsu_chakra"].includes(norm(effect.resource || "")) &&
+      effect.transfer_to_ally !== true && duration(effect.duration) === null;
     if (type === "counter_damage") return target === "enemy" && number(effect.amount) !== null &&
       effect.amount > 0 && /counterad|countered|counterada/i.test(String(effect.trigger || "")) &&
       ["damage", "piercing_damage", "affliction_damage"].includes(norm(effect.resource || "damage"));
@@ -1713,6 +1717,29 @@
         addSourceBoundScalar(target, "shield", actor.id, ability.id, amount, shieldUntil, state.round);
       });
       return selected.map((target) => ({ target: target.name, effect: type, value: amount }));
+    }
+    if (type === "life_steal") {
+      const selected = targets.length ? targets : [];
+      const outcomes = selected.map((targetUnit) => {
+        const dealt = applyDamage(state, own, targetUnit, amount, "damage", ability.name, actor, false, false, bypassInvulnerability);
+        const healed = Math.min(dealt, Math.max(0, actor.maxHp - actor.hp));
+        actor.hp += healed;
+        return { target: targetUnit.name, effect: type, value: dealt, healed };
+      });
+      return outcomes;
+    }
+    if (type === "chakra_disruption") {
+      const selected = targets.length ? targets : [];
+      if (!selected.length) return [];
+      const resource = norm(effect.resource || "");
+      const eligible = resource === "taijutsu_or_genjutsu_chakra" ? ["Tai", "Gen"] :
+        resource === "bloodline_or_ninjutsu_chakra" ? ["Blood", "Nin"] : [];
+      const pool = state.teams[1 - side].chakra;
+      const available = eligible.filter((key) => pool[key] > 0);
+      const chosen = available.length ? available[Math.floor(state.random() * available.length)] : null;
+      if (chosen) pool[chosen] -= Math.min(amount, pool[chosen]);
+      return [{ target: selected[0].name, effect: type,
+        value: chosen ? chosen + " removido" : "nenhum chakra elegível disponível" }];
     }
     if (type === "chakra_removal" || type === "chakra_steal") {
       const selected = targets.length ? targets : [];
