@@ -3260,8 +3260,8 @@ assert.equal(engine.abilitySupport(narutoComboOriginal,narutoComboInterpretation
   "Uzumaki Naruto Combo deve aceitar bônus condicionado ao estado ativo de Shadow Clones.");
 assert.equal(engine.abilitySupport(shadowClonesOriginal,shadowClonesInterpretation).supported,true,
   "Shadow Clones deve preparar o bônus na habilidade identificada por ID.");
-engine.commitTurn(narutoState,0,[{characterId:"a1",abilityId:shadowClonesAbility.id,targetId:"a1"}]);
-engine.commitTurn(narutoState,1,[]);
-engine.commitTurn(narutoState,0,[{characterId:"a1",abilityId:narutoComboAbility.id,targetId:"b1"}]);
-assert.equal(narutoState.teams[1].members[0].hp,70,
+engine.commitTurn(narutoComboTestState,0,[{characterId:"a1",abilityId:shadowClonesAbility.id,targetId:"a1"}]);
+engine.commitTurn(narutoComboTestState,1,[]);
+engine.commitTurn(narutoComboTestState,0,[{characterId:"a1",abilityId:narutoComboAbility.id,targetId:"b1"}]);
+assert.equal(narutoComboTestState.teams[1].members[0].hp,70,
   "Com Shadow Clones ativo, Naruto Combo deve causar 20 de dano base mais 10 de bônus.");
