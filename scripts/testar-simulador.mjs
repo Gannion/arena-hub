@@ -307,6 +307,7 @@ const izanamiFixture={id:"a1-izanami-fixture",character_variant_id:"a1",name:"Iz
 const izanamiTargetSkill={id:"b1-izanami-target-skill",character_variant_id:"b1",name:"Target Skill",status:"confirmed",
   cooldown:"2",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
 const izanamiInterpretation={review_status:"manually_reviewed",effects:[
+  {type:"use_limit",target:"self_ability",max_uses:1,evidence:"só pode ser usada uma vez",review_status:"manually_reviewed"},
   {type:"enemy_mark",target:"enemy",evidence:"marca permanentemente um inimigo",review_status:"manually_reviewed"},
   {type:"reactive_counter",target:"enemy",trigger:"alvo usar nova habilidade",
     evidence:"a próxima habilidade do alvo será counterada",review_status:"manually_reviewed"},
@@ -340,6 +341,11 @@ engine.commitTurn(izanamiState,1,[]);
 assert.equal(engine.availableSkills(izanamiState,1,izanamiState.teams[1].members[0])
   .some((item)=>item.ability.id===izanamiTargetSkill.id),false,
   "A habilidade counterada deve continuar indisponível em turno posterior pelo cooldown aumentado.");
+const izanamiSecondUse=engine.commitTurn(izanamiState,0,[{characterId:"a1",abilityId:izanamiFixture.id,targetId:"b1"}]);
+assert.equal(izanamiSecondUse[0].ok,false,
+  "Izanami não pode ser reutilizada após consumir seu único uso.");
+assert.match(izanamiSecondUse[0].reason,/limite de usos/i,
+  "O bloqueio deve informar que o limite de uso foi atingido.");
 
 // Encerramento por morte é uma mecânica de ciclo de vida, não um encerramento genérico.
 const deathTerminationAbility = {
