@@ -149,6 +149,7 @@
       return duration(effect.duration) !== null && Boolean(effect.trigger) && scopeIsExplicit &&
         (target === "enemy" || target === "attacking_enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
+    if (type === "invisibility") return target === "self_ability" && /invis[ií]vel/i.test(String(effect.evidence || ""));
     if (type === "counter_damage") return target === "enemy" && number(effect.amount) !== null &&
       effect.amount > 0 && /counterad|countered|counterada/i.test(String(effect.trigger || "")) &&
       ["damage", "piercing_damage", "affliction_damage"].includes(norm(effect.resource || "damage"));
@@ -485,8 +486,9 @@
       /se usada em (?:um )?aliado|usada nele mesmo ou em um aliado/i.test(String(interpretation.review_notes || ""));
     const hasExplicitDualModeCounter = effects.some((effect) => ["counter_grant", "conditional_counter"].includes(effect.type) &&
       ["ally", "ally_or_self"].includes(targetKind(effect))) &&
-      effects.some((effect) => ["damage", "piercing_damage", "affliction_damage"].includes(effect.type) && targetKind(effect) === "enemy") &&
-      /dois modos|usada em inimigo.*usada em si ou aliado/i.test(String(interpretation.review_notes || ""));
+      effects.some((effect) => (["damage", "piercing_damage", "affliction_damage"].includes(effect.type) || effect.type === "counter_damage") &&
+        targetKind(effect) === "enemy") &&
+      /dois modos|possui dois modos|usada em inimigo.*usada em si ou aliado/i.test(String(interpretation.review_notes || ""));
     const hasExplicitAreaAndTeamPeriodicDefense = effects.some((effect) => effect.type === "area_damage_over_time" && targetKind(effect) === "all_enemies") &&
       effects.some((effect) => effect.type === "periodic_defense_grant" && targetKind(effect) === "team");
     const targetFamilies = new Set(effects.filter((effect) =>
@@ -1763,6 +1765,7 @@
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "proteção reativa armada" }));
     }
+    if (type === "invisibility") return [{ target: actor.name, effect: type, value: "habilidade invisível; sem efeito adicional de combate modelado" }];
     if (type === "counter_damage") {
       const paired = state.teams.flatMap((team) => team.members).flatMap((unit) => unit.reactiveEffects || [])
         .filter((item) => item.sourceId === actor.id && item.abilityId === ability.id &&
