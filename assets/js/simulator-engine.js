@@ -6,7 +6,7 @@
   const norm = (value) => String(value ?? "").toLowerCase();
   const DAMAGE_EFFECT_TYPES = new Set(["damage", "piercing_damage", "affliction_damage", "self_damage",
     "damage_over_time", "delayed_damage", "conditional_damage", "conditional_damage_bonus",
-    "reactive_damage", "execute", "instant_kill", "area_damage_over_time"]);
+    "reactive_damage", "execute", "instant_kill", "area_damage_over_time", "counter_damage"]);
   const number = (value) => {
     if (typeof value === "number" && Number.isFinite(value)) return value;
     if (typeof value === "string" && /^\s*\d+(?:\.\d+)?\s*$/.test(value)) return Number(value);
@@ -149,6 +149,9 @@
       return duration(effect.duration) !== null && Boolean(effect.trigger) && scopeIsExplicit &&
         (target === "enemy" || target === "attacking_enemy" || /ally|self/.test(target)) && scopes.every((item) => validScopes.has(item));
     }
+    if (type === "counter_damage") return target === "enemy" && number(effect.amount) !== null &&
+      effect.amount > 0 && /counterad|countered|counterada/i.test(String(effect.trigger || "")) &&
+      ["damage", "piercing_damage", "affliction_damage"].includes(norm(effect.resource || "damage"));
     if (type === "reactive_damage") return number(effect.amount) !== null &&
       duration(effect.duration) !== null && Boolean(effect.trigger) &&
       (["enemy", "attacking_enemy"].includes(target) ||
@@ -327,6 +330,10 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "counter_grant" && !Array.isArray(effect.scope) &&
+          /n[aã]o mentais|non-mental/i.test(String(effect.evidence || ""))) {
+        effect = { ...effect, scope: ["non_mental"] };
+      }
       if (effect.type === "reactive_damage") {
         const triggerText = norm(effect.trigger || "");
         const explicitWindow = triggerText.match(/(?:durante|during|for)\s+(\d+)\s+turnos?/i);
@@ -476,12 +483,18 @@
       effects.some((effect) => ["damage", "piercing_damage", "affliction_damage"].includes(effect.type) &&
         targetKind(effect) === "enemy") &&
       /se usada em (?:um )?aliado|usada nele mesmo ou em um aliado/i.test(String(interpretation.review_notes || ""));
+    const hasExplicitDualModeCounter = effects.some((effect) => ["counter_grant", "conditional_counter"].includes(effect.type) &&
+      ["ally", "ally_or_self"].includes(targetKind(effect))) &&
+      effects.some((effect) => ["damage", "piercing_damage", "affliction_damage"].includes(effect.type) && targetKind(effect) === "enemy") &&
+      /dois modos|usada em inimigo.*usada em si ou aliado/i.test(String(interpretation.review_notes || ""));
     const hasExplicitAreaAndTeamPeriodicDefense = effects.some((effect) => effect.type === "area_damage_over_time" && targetKind(effect) === "all_enemies") &&
       effects.some((effect) => effect.type === "periodic_defense_grant" && targetKind(effect) === "team");
     const targetFamilies = new Set(effects.filter((effect) =>
-      effect.type !== "self_damage" && !["random_ally", "enemy_countered"].includes(targetKind(effect)) &&
+      effect.type !== "self_damage" && effect.type !== "counter_damage" && !["random_ally", "enemy_countered"].includes(targetKind(effect)) &&
       !(hasExplicitDualModeAllyProtection && effect.type === "invulnerability" && targetKind(effect) === "ally") &&
-      !(hasExplicitAreaAndTeamPeriodicDefense && effect.type === "periodic_defense_grant" && targetKind(effect) === "team")).map((effect) => {
+      !(hasExplicitAreaAndTeamPeriodicDefense && effect.type === "periodic_defense_grant" && targetKind(effect) === "team") &&
+      !(hasExplicitDualModeCounter && ["counter_grant", "conditional_counter"].includes(effect.type) &&
+        ["ally", "ally_or_self"].includes(targetKind(effect))).map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
       if (/enemy|enemies/.test(target)) return "enemy";
@@ -1585,6 +1598,8 @@
       return [{ target: actor.name, effect: type, value: "invulnerável a " + protectedEnemy.name + " por " + durationRemaining(effect, state.round) + " turno(s)" }];
     }
     if (type === "invulnerability") {
+      if (/habilidade usada em inimigo/i.test(String(effect.trigger || "")) &&
+          !enemy.members.some((unit) => unit.id === targetId && unit.alive)) return [];
       const selected = targets.length ? targets : target === "self" ? [actor] : [];
       const scopes = Array.isArray(effect.scope) ? effect.scope.map(norm) : effect.scope ? [norm(effect.scope)] : [];
       const scopedImmunities = scopes.filter((item) => ["offensive", "helpful", "defensive"].includes(item));
@@ -1748,6 +1763,17 @@
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: "proteção reativa armada" }));
     }
+    if (type === "counter_damage") {
+      const paired = state.teams.flatMap((team) => team.members).flatMap((unit) => unit.reactiveEffects || [])
+        .filter((item) => item.sourceId === actor.id && item.abilityId === ability.id &&
+          ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(item.type) &&
+          !item.consumed && item.until >= state.round);
+      const damageType = norm(effect.resource || "damage") === "piercing_damage" ? "piercing_damage" :
+        norm(effect.resource || "damage") === "affliction_damage" ? "affliction_damage" : "damage";
+      paired.forEach((item) => { item.counterDamage = { amount, damageType }; });
+      return paired.map((item) => ({ target: item.mode === "marked_actor" ? item.targetName || "inimigo counterado" : "inimigo counterado",
+        effect: type, value: amount + " de dano preparado após counter" }));
+    }
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter", "reactive_damage", "skill_reflection"].includes(type)) {
       const selected = targets.length ? targets : (target === "attacking_enemy" ? alive(enemy) : []);
       const mode = target.includes("enemy") ? "marked_actor" : "protected_target";
@@ -1758,6 +1784,7 @@
         damageType: effect.damage_type === "piercing" ? "piercing_damage" : effect.damage_type === "affliction" ? "affliction_damage" : "damage",
         // The opponent has already acted when side 1 arms a reaction, regardless of whether the protected unit is an ally or an enemy.
         until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)), consumed: false,
+        counterDamage: null,
         terminateOnCounter: type === "reactive_counter" && /primeira|first/i.test(String(effect.trigger || ""))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
@@ -1894,6 +1921,13 @@
         state.log.push({ type: "reactive", round: state.round, side: item.sourceSide,
           text: actor.name + " recebeu " + item.amount + " " + stackName + " após ser counterado por " + item.abilityName + "." });
       });
+      if (effect.counterDamage?.amount > 0) {
+        const protector = state.teams[effect.sourceSide].members.find((unit) => unit.id === effect.sourceId);
+        const dealt = applyDamage(state, state.teams[effect.sourceSide], actor, effect.counterDamage.amount,
+          effect.counterDamage.damageType, effect.abilityName, protector, true);
+        state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
+          text: actor.name + " recebeu " + dealt + " de dano do counter de " + effect.abilityName + "." });
+      }
       const pairedDamage = actor.reactiveEffects.filter((item) => item.type === "reactive_damage" &&
         item.sourceId === effect.sourceId && item.sourceSide === effect.sourceSide &&
         item.abilityId === effect.abilityId && !item.consumed && item.until >= state.round);
