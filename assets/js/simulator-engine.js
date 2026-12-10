@@ -6,7 +6,7 @@
   const norm = (value) => String(value ?? "").toLowerCase();
   const DAMAGE_EFFECT_TYPES = new Set(["damage", "piercing_damage", "affliction_damage", "self_damage",
     "damage_over_time", "delayed_damage", "conditional_damage", "conditional_damage_bonus",
-    "reactive_damage", "execute", "instant_kill"]);
+    "reactive_damage", "execute", "instant_kill", "area_damage_over_time"]);
   const number = (value) => {
     if (typeof value === "number" && Number.isFinite(value)) return value;
     if (typeof value === "string" && /^\s*\d+(?:\.\d+)?\s*$/.test(value)) return Number(value);
@@ -188,6 +188,14 @@
       duration(effect.duration) !== null;
     if (type === "mechanic_suppression") return ["enemy", "all_enemies"].includes(target) &&
       duration(effect.duration) !== null && ["damage_reduction", "invulnerability"].includes(effect.suppression);
+    if (type === "area_damage_over_time") return number(effect.amount) !== null && target === "all_enemies" &&
+      duration(effect.duration) !== null && ["damage", "piercing", "affliction"].includes(norm(effect.damage_type ||
+        (/affliction|aflitivo|aflitiva/i.test(String(effect.evidence || "")) ? "affliction" :
+          /piercing|perfurante/i.test(String(effect.evidence || "")) ? "piercing" : "damage")));
+    if (type === "periodic_defense_grant") return target === "team" && number(effect.amount) !== null &&
+      effect.amount > 0 && duration(effect.duration) !== null &&
+      /defesa destrut[ií]vel|destructible defense/i.test(String(effect.resource || effect.evidence || "")) &&
+      /a cada turno|each turn/i.test(String(effect.trigger || ""));
     if (type === "damage_over_time") return number(effect.amount) !== null &&
       ["enemy", "all_enemies", "all_other_enemies", "primary_enemy"].includes(target) &&
       duration(effect.duration) !== null &&
@@ -453,7 +461,7 @@
     const hasLinkedPersistentState = effects.some((effect) => {
       if (["mark", "enemy_mark", "stun", "delayed_damage", "reactive_damage",
         "reactive_counter", "counter", "counter_grant", "conditional_counter", "damage_over_time",
-        "mechanic_suppression", "stack_application", "stack_gain", "effect_application",
+        "area_damage_over_time", "periodic_defense_grant", "mechanic_suppression", "stack_application", "stack_gain", "effect_application",
         "death_immunity", "ability_replacement", "cost_increase", "damage_reduction",
         "invulnerability", "destructible_defense_gain", "damage_reduction_debuff",
         "ability_unlock", "reactive_stack_application", "skill_reflection"].includes(effect.type)) return true;
@@ -468,9 +476,12 @@
       effects.some((effect) => ["damage", "piercing_damage", "affliction_damage"].includes(effect.type) &&
         targetKind(effect) === "enemy") &&
       /se usada em (?:um )?aliado|usada nele mesmo ou em um aliado/i.test(String(interpretation.review_notes || ""));
+    const hasExplicitAreaAndTeamPeriodicDefense = effects.some((effect) => effect.type === "area_damage_over_time" && targetKind(effect) === "all_enemies") &&
+      effects.some((effect) => effect.type === "periodic_defense_grant" && targetKind(effect) === "team");
     const targetFamilies = new Set(effects.filter((effect) =>
       effect.type !== "self_damage" && !["random_ally", "enemy_countered"].includes(targetKind(effect)) &&
-      !(hasExplicitDualModeAllyProtection && effect.type === "invulnerability" && targetKind(effect) === "ally")).map((effect) => {
+      !(hasExplicitDualModeAllyProtection && effect.type === "invulnerability" && targetKind(effect) === "ally") &&
+      !(hasExplicitAreaAndTeamPeriodicDefense && effect.type === "periodic_defense_grant" && targetKind(effect) === "team")).map((effect) => {
       const target = targetKind(effect);
       if (target === "self" || target === "self_ability") return "self";
       if (/enemy|enemies/.test(target)) return "enemy";
@@ -602,7 +613,7 @@
       id: index, name: index === 0 ? (options.nameA || "Sua equipe") : (options.nameB || "Adversários"),
       members: ids.map((id) => makeUnit(id, data, maxHealth)),
       chakra: { Tai: 0, Blood: 0, Nin: 0, Gen: 0 },
-      ownTurn: 0, chakraToDraw: ids.length, damageDealt: 0, damageTaken: 0, skillsUsed: 0,
+      ownTurn: 0, chakraToDraw: ids.length, damageDealt: 0, damageTaken: 0, skillsUsed: 0, periodicDefenseGains: [],
       chakraSpent: 0, knockouts: 0, lastElimination: null
     }));
     const state = { teams, round: 1, activeSide: 0, finished: false, winner: null, log: [], random, maxRounds: options.maxRounds || 20, deathTerminations: [] };
@@ -658,6 +669,15 @@
       unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       pruneSourceBoundScalars(unit, state.round);
+    });
+    const duePeriodicDefense = (team.periodicDefenseGains || []).filter((effect) => effect.nextOwnTurn <= team.ownTurn);
+    duePeriodicDefense.forEach((effect) => {
+      const sourceAlive = team.members.some((unit) => unit.id === effect.sourceId && unit.alive);
+      if (sourceAlive) alive(team).forEach((unit) => addSourceBoundScalar(unit, "shield", effect.sourceId,
+        effect.sourceAbilityId, effect.amount, effectUntil(state, side, unit, effect.remainingTicks), state.round));
+      effect.remainingTicks -= 1;
+      if (effect.remainingTicks > 0) effect.nextOwnTurn = team.ownTurn + 1;
+      else team.periodicDefenseGains = team.periodicDefenseGains.filter((item) => item !== effect);
     });
     team.members.forEach((unit) => {
       const dueOverTime = (unit.damageOverTime || []).filter((effect) => effect.nextOwnTurn <= team.ownTurn);
@@ -1066,7 +1086,7 @@
       });
       return removed;
     }
-    if (type === "damage_over_time") {
+    if (type === "area_damage_over_time" || type === "damage_over_time") {
       const selected = targets.length ? targets : (/all_enemies|all_other_enemies/.test(target) ? alive(enemy) : []);
       const turns = duration(effect.duration);
       const damageType = norm(effect.damage_type ||
@@ -1625,6 +1645,13 @@
       });
       return selected.map((target) => ({ target: target.name, effect: type,
         value: (target.suppressedMechanics || []).some((item) => item.mechanic === "damage_reduction" && item.until >= state.round) ? "suprimida" : amount }));
+    }
+    if (type === "periodic_defense_grant") {
+      const turns = duration(effect.duration);
+      if (turns === null || turns <= 0) return [];
+      own.periodicDefenseGains.push({ sourceId: actor.id, sourceAbilityId: ability.id,
+        amount, remainingTicks: turns, nextOwnTurn: own.ownTurn + 1 });
+      return [{ target: own.name, effect: type, value: amount + " de defesa destrutível por turno durante " + turns + " turnos" }];
     }
     if (type === "destructible_defense_gain") {
       const selected = targets.length ? targets : [actor];
