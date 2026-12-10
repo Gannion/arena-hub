@@ -314,7 +314,8 @@ const izanamiInterpretation={review_status:"manually_reviewed",effects:[
   {type:"effect_termination",target:"self_ability",trigger:"nova habilidade do alvo counterada",
     evidence:"Izanami termina após counterar a nova habilidade do alvo",review_status:"manually_reviewed"},
   {type:"cooldown_increase",target:"countered_ability",amount:3,trigger:"counter bem-sucedido",
-    evidence:"o cooldown atual da habilidade counterada aumenta em 3",review_status:"manually_reviewed"}
+    evidence:"o cooldown atual da habilidade counterada aumenta em 3",review_status:"manually_reviewed"},
+  {type:"invisibility",target:"self_ability",evidence:"Izanami fica invisível até ser ativada",review_status:"manually_reviewed"}
 ]};
 const izanamiInterpretations=new Map(interpretations);
 izanamiInterpretations.set(izanamiFixture.id,izanamiInterpretation);
