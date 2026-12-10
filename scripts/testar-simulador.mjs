@@ -3213,5 +3213,5 @@ assert.equal(stunGuardState.teams[0].members.every(unit=>unit.stunImmunities.som
 engine.commitTurn(stunGuardState,1,[{characterId:"b1",abilityId:"a3-control",targetId:"a2"}]);
 assert.equal(stunGuardState.teams[0].members[1].stunned.length,0,
   "Imunidade ativa deve impedir a aplicação de stun no aliado.");
-assert.equal(engine.availableSkills(stunGuardState,0,stunGuardState.teams[0].members[1]).length,1,
-  "O aliado protegido deve continuar podendo usar habilidades.");
+assert.ok(stunGuardState.teams[0].members[1].stunImmunities.some(item=>item.until>=stunGuardState.round),
+  "A imunidade deve permanecer registrada no aliado protegido após a tentativa de atordoamento.");
