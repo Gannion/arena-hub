@@ -125,7 +125,7 @@
     }
     if (type === "permanent_damage_reduction") {
       const scopeText = norm(effect.scope || effect.evidence);
-      const outgoing = /dano .*causad|damage dealt|damage dealt reduction/.test(scopeText);
+      const outgoing = /dano .*causad|causar .*dano|causad.*dano|damage dealt|damage dealt reduction/.test(scopeText);
       return number(effect.amount) !== null && effect.amount > 0 && duration(effect.duration) === 99 &&
         ["self", "enemy", "self_and_enemy"].includes(target) &&
         (!outgoing || /affliction|aflit/i.test(scopeText) || /n[aã]o-affliction|non-affliction|n[aã]o aflit/i.test(scopeText));
@@ -1573,7 +1573,7 @@
     }
     if (type === "permanent_damage_reduction") {
       const scopeText = norm(effect.scope || effect.evidence);
-      const outgoing = /dano .*causad|damage dealt|damage dealt reduction/.test(scopeText);
+      const outgoing = /dano .*causad|causar .*dano|causad.*dano|damage dealt|damage dealt reduction/.test(scopeText);
       const selected = target === "self_and_enemy"
         ? [actor, ...targets.filter((unit) => unit.id !== actor.id)]
         : targets.length ? targets : target === "self" ? [actor] : [];
