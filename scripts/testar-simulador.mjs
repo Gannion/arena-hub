@@ -3232,8 +3232,9 @@ const rubberWallData={characters,abilities:[rubberWallAbility,afflictionAttack],
 const rubberWallState=engine.createMatch({...teams,data:rubberWallData,maxHealth:100,maxRounds:8,seed:953});
 rubberWallState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
 rubberWallState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
-assert.equal(engine.abilitySupport(rubberWallOriginal,rubberWallInterpretation).supported,true,
-  "Rubber Wall deve ser suportada com imunidade coletiva a stun e dano affliction.");
+const rubberWallSupport=engine.abilitySupport(rubberWallOriginal,rubberWallInterpretation);
+assert.equal(rubberWallSupport.supported,true,
+  "Rubber Wall deve ser suportada com imunidade coletiva a stun e dano affliction. Motivo: "+rubberWallSupport.reason);
 engine.commitTurn(rubberWallState,0,[{characterId:"a1",abilityId:rubberWallAbility.id,targetId:"a1"}]);
 assert.equal(rubberWallState.teams[0].members.every(unit=>
   unit.damageImmunities.some(item=>item.scope==="affliction"&&item.until>=rubberWallState.round)),true,
