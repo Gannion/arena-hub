@@ -164,6 +164,8 @@
         scopes.length > 0 && scopes.every((item) => ["offensive", "new_offensive", "non_mental", "physical", "chakra", "mental"].includes(item));
     }
     if (type === "mark") return target === "enemy" && duration(effect.duration) !== null;
+    if (type === "delayed_invulnerability") return target === "random_ally" &&
+      number(effect.delay_turns) !== null && effect.delay_turns > 0 && duration(effect.duration) !== null;
     if (type === "counter_reflect_immunity") return target === "self_ability" &&
       /counter|reflet|reflect/i.test(String(effect.evidence || ""));
     if (type === "effect_suppression") return target === "enemy" &&
@@ -320,7 +322,8 @@
           evidence: condition.evidence });
       }
     });
-    const markDuration = rawEffects.find((effect) => effect.type === "mark")?.duration;
+    const markRecord = rawEffects.find((effect) => effect.type === "mark");
+    const markDuration = markRecord?.duration || markRecord?.amount;
     const reactiveCounterDuration = rawEffects.find((effect) =>
       ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
@@ -331,6 +334,15 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "mark" && !duration(effect.duration)) {
+        const turns = duration(effect.amount) || duration(effect.evidence);
+        if (turns !== null) effect = { ...effect, duration: turns + " turnos" };
+      }
+      if (effect.type === "delayed_invulnerability") {
+        const delay = duration(markRecord?.duration || markRecord?.amount);
+        const turns = duration(effect.duration) || duration(effect.amount) || 1;
+        if (delay !== null) effect = { ...effect, amount: 1, duration: turns + " turno(s)", delay_turns: delay };
+      }
       if (effect.type === "defense_grant" && /destructible[_ ]defense/i.test(String(effect.resource || ""))) {
         effect = { ...effect, type: "destructible_defense_gain" };
       }
@@ -631,7 +643,7 @@
       id: index, name: index === 0 ? (options.nameA || "Sua equipe") : (options.nameB || "Adversários"),
       members: ids.map((id) => makeUnit(id, data, maxHealth)),
       chakra: { Tai: 0, Blood: 0, Nin: 0, Gen: 0 },
-      ownTurn: 0, chakraToDraw: ids.length, damageDealt: 0, damageTaken: 0, skillsUsed: 0, periodicDefenseGains: [],
+      ownTurn: 0, chakraToDraw: ids.length, damageDealt: 0, damageTaken: 0, skillsUsed: 0, periodicDefenseGains: [], delayedInvulnerabilities: [],
       chakraSpent: 0, knockouts: 0, lastElimination: null
     }));
     const state = { teams, round: 1, activeSide: 0, finished: false, winner: null, log: [], random, maxRounds: options.maxRounds || 20, deathTerminations: [] };
@@ -687,6 +699,18 @@
       unit.costModifiers = unit.costModifiers.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       unit.skillReplacements = unit.skillReplacements.filter((effect) => effect.untilOwnTurn >= team.ownTurn);
       pruneSourceBoundScalars(unit, state.round);
+    });
+    const dueDelayedInvulnerability = (team.delayedInvulnerabilities || []).filter((effect) => effect.dueOwnTurn <= team.ownTurn);
+    dueDelayedInvulnerability.forEach((effect) => {
+      const candidates = alive(team);
+      if (candidates.length) {
+        const target = candidates[Math.floor(state.random() * candidates.length)];
+        const until = effectUntil(state, side, target, effect.duration);
+        addSourceBoundScalar(target, "invulnerability", effect.sourceId, effect.sourceAbilityId, until, until, state.round);
+        state.log.push({ type: "delayed", round: state.round, side,
+          text: target.name + " recebeu invulnerabilidade atrasada de " + effect.abilityName + "." });
+      }
+      team.delayedInvulnerabilities = team.delayedInvulnerabilities.filter((item) => item !== effect);
     });
     const duePeriodicDefense = (team.periodicDefenseGains || []).filter((effect) => effect.nextOwnTurn <= team.ownTurn);
     duePeriodicDefense.forEach((effect) => {
@@ -1665,6 +1689,13 @@
       });
       return selected.map((target) => ({ target: target.name, effect: type,
         value: (target.suppressedMechanics || []).some((item) => item.mechanic === "damage_reduction" && item.until >= state.round) ? "suprimida" : amount }));
+    }
+    if (type === "delayed_invulnerability") {
+      if (!Number.isFinite(effect.delay_turns) || effect.delay_turns <= 0) return [];
+      own.delayedInvulnerabilities.push({ sourceId: actor.id, sourceAbilityId: ability.id,
+        abilityName: ability.name, duration: durationRemaining(effect, state.round),
+        dueOwnTurn: own.ownTurn + effect.delay_turns });
+      return [{ target: own.name, effect: type, value: "invulnerabilidade preparada para daqui a " + effect.delay_turns + " turnos" }];
     }
     if (type === "periodic_defense_grant") {
       const turns = duration(effect.duration);
