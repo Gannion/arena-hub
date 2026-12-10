@@ -3189,3 +3189,28 @@ assert.equal(chakraLeachState.teams[1].chakra.Tai + chakraLeachState.teams[1].ch
 assert.equal(chakraLeachState.teams[0].chakra.Tai + chakraLeachState.teams[0].chakra.Gen,0,
   "O chakra removido não pode ser transferido para Shino.");
 
+
+
+// Imunidade a stun: proteção de equipe impede somente efeitos de atordoamento.
+const stunGuardAbility={id:"a1-stun-guard",character_variant_id:"a1",name:"Stun Guard",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant","Helpful"]};
+const stunGuardInterpretation={review_status:"manually_reviewed",effects:[
+  {type:"stun_immunity",target:"self and allies",amount:"3 turns",evidence:"allies ignore stun effects for 3 turns",
+    review_status:"manually_reviewed",confidence:"high"}
+]};
+const stunGuardData={characters,abilities:[stunGuardAbility,...abilities.filter(item=>item.id==="a3-control")],
+  interpretations:new Map([[stunGuardAbility.id,stunGuardInterpretation],
+    ["a3-control",interpretations.get("a3-control")]])};
+const stunGuardState=engine.createMatch({...teams,data:stunGuardData,maxHealth:100,maxRounds:6,seed:952});
+stunGuardState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+stunGuardState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(stunGuardAbility,stunGuardInterpretation).supported,true,
+  "Imunidade a stun por três turnos deve aceitar duração informada no campo amount.");
+engine.commitTurn(stunGuardState,0,[{characterId:"a1",abilityId:stunGuardAbility.id,targetId:"a1"}]);
+assert.equal(stunGuardState.teams[0].members.every(unit=>unit.stunImmunities.some(item=>item.until>=stunGuardState.round)),true,
+  "Alvo self and allies deve proteger todos os membros da equipe.");
+engine.commitTurn(stunGuardState,1,[{characterId:"a3",abilityId:"a3-control",targetId:"a2"}]);
+assert.equal(stunGuardState.teams[0].members[1].stunned.length,0,
+  "Imunidade ativa deve impedir a aplicação de stun no aliado.");
+assert.equal(engine.availableSkills(stunGuardState,0,stunGuardState.teams[0].members[1]).length,1,
+  "O aliado protegido deve continuar podendo usar habilidades.");
