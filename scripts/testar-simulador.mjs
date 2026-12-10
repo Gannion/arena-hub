@@ -335,9 +335,11 @@ assert.equal(izanamiState.teams[1].members[0].cooldownReady[izanamiTargetSkill.i
   "Após o counter, o cooldown atual da habilidade usada deve receber exatamente +3.");
 assert.equal(izanamiState.teams[1].members[0].reactiveEffects.length,0,
   "Izanami deve terminar após o counter bem-sucedido.");
+engine.commitTurn(izanamiState,0,[]);
+engine.commitTurn(izanamiState,1,[]);
 assert.equal(engine.availableSkills(izanamiState,1,izanamiState.teams[1].members[0])
   .some((item)=>item.ability.id===izanamiTargetSkill.id),false,
-  "A habilidade counterada deve permanecer indisponível pelo cooldown aumentado.");
+  "A habilidade counterada deve continuar indisponível em turno posterior pelo cooldown aumentado.");
 
 // Encerramento por morte é uma mecânica de ciclo de vida, não um encerramento genérico.
 const deathTerminationAbility = {
