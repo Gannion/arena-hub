@@ -177,6 +177,9 @@
       effect.scope === "non_damage_effects" && duration(effect.duration) !== null &&
       ["offensive", "non_mental"].includes(effect.ability_scope) &&
       /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger));
+    if (type === "stun_immunity") return duration(effect.duration) !== null &&
+      ["self", "ally", "self_and_allies", "self_or_ally"].includes(target) &&
+      /atordo|stun/i.test(String(effect.evidence || "")) && !effect.trigger; 
     if (type === "effect_immunity") return target === "self" &&
       effect.scope === "all_except_damage" && duration(effect.duration) !== null && !effect.trigger;
     if (type === "effect_removal") {
@@ -559,7 +562,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
-      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], targetSpecificInvulnerabilities: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], cooldownAccelerations: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
+      invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], stunImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], targetSpecificInvulnerabilities: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], cooldownAccelerations: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
         return { ability, interpretation, support: abilitySupport(ability, interpretation) };
@@ -688,6 +691,7 @@
       if (unit.damageReductionUntil < state.round) unit.damageReduction = 0;
       if (unit.shieldUntil < state.round) unit.shield = 0;
       unit.stunned = unit.stunned.filter((effect) => effect.until >= state.round);
+      unit.stunImmunities = (unit.stunImmunities || []).filter((effect) => effect.until >= state.round);
       unit.effectImmunities = (unit.effectImmunities || []).filter((effect) => effect.until >= state.round);
       unit.effectSuppressions = (unit.effectSuppressions || []).filter((effect) => effect.until >= state.round);
       unit.invulnerabilityScopes = (unit.invulnerabilityScopes || []).filter((effect) => effect.until >= state.round);
@@ -1008,6 +1012,8 @@
     const bypassInvulnerability = (actor.skills.find((item) => item.ability.id === ability.id)?.support.effects || [])
       .some((entry) => entry.type === "mechanic_piercing");
     // effect_immunity is not invulnerability: only non-damage effects from the opposing side are filtered.
+    if (type === "stun") targets = targets.filter((targetUnit) =>
+      !(targetUnit.stunImmunities || []).some((immunity) => immunity.until >= state.round && immunity.sourceSide === 1 - side));
     targets = targets.filter((targetUnit) => !(targetUnit.invulnerabilityScopes || []).some((immunity) =>
       immunity.until >= state.round && immunity.sourceSide === 1 - side &&
       abilityMatchesClassScope(ability, immunity.scope)));
@@ -1659,6 +1665,17 @@
       });
       return selected.map((target) => ({ target: target.name, effect: type,
         value: (target.suppressedMechanics || []).some((item) => item.mechanic === "invulnerability" && item.until >= state.round) ? "suprimida" : durationRemaining(effect, state.round) }));
+    }
+    if (type === "stun_immunity") {
+      const selected = targets.length ? targets : target === "self_and_allies" ? alive(own) : [actor];
+      selected.forEach((targetUnit) => {
+        targetUnit.stunImmunities = (targetUnit.stunImmunities || []).filter((item) =>
+          !(item.sourceId === actor.id && item.sourceAbilityId === ability.id));
+        targetUnit.stunImmunities.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
+          until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)) });
+      });
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: "imune a atordoamento por " + durationRemaining(effect, state.round) + " turno(s)" }));
     }
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
