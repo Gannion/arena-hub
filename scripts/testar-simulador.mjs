@@ -3394,6 +3394,59 @@ assert.equal(namedResetState.teams[0].members[0].cooldownReady[spreadingAmateras
 assert.equal(namedResetState.teams[0].members[0].cooldownReady[unrelatedCooldownAbility.id],4,
   "O reset nomeado não pode zerar cooldowns de outras habilidades.");
 
+// Atsui (S) — Blazing Sword Stance: reactive named cooldown resets on a new offensive skill targeting Atsui.
+const atsuiStance={id:"a1-blazing-sword-stance",character_variant_id:"a1",name:"Blazing Sword Stance",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Chakra","Instant"]};
+const blazingSlash={id:"a1-blazing-sword-slash",character_variant_id:"a1",name:"Blazing Sword Slash",
+  status:"confirmed",cooldown:"3",chakra_cost:{energy:[]},effect_type:["Physical","Instant"]};
+const ragingSea={id:"a1-raging-inferno-sea",character_variant_id:"a1",name:"Raging Inferno Sea",
+  status:"confirmed",cooldown:"4",chakra_cost:{energy:[]},effect_type:["Affliction","Instant"]};
+const atsuiOther={id:"a1-atsui-other",character_variant_id:"a1",name:"Other Atsui Skill",
+  status:"confirmed",cooldown:"2",chakra_cost:{energy:[]},effect_type:["Physical","Instant"]};
+const atsuiStanceInterpretation={review_status:"manually_reviewed",effects:[
+  {type:"cooldown_reset",target:"self_ability",affected_abilities:["Blazing Sword Slash","Raging Inferno Sea"],
+    duration:"4 turnos",trigger:"Atsui é alvejado por nova habilidade ofensiva",
+    evidence:"Durante esse tempo, se Atsui for alvejado por uma nova habilidade ofensiva, os tempos de recarga ativos de Blazing Sword Slash e Raging Inferno Sea serão resetados.",
+    review_status:"manually_reviewed",confidence:"high"}
+]};
+const enemyOffensive={id:"b1-atsui-test-hit",character_variant_id:"b1",name:"Incoming Offensive",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Physical","Instant"]};
+const enemyHelpful={id:"b1-atsui-test-help",character_variant_id:"b1",name:"Incoming Helpful",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Helpful","Instant"]};
+const atsuiTestData={characters,abilities:[atsuiStance,blazingSlash,ragingSea,atsuiOther,enemyOffensive,enemyHelpful],
+  interpretations:new Map([
+    [atsuiStance.id,atsuiStanceInterpretation],
+    ...[blazingSlash,ragingSea,atsuiOther,enemyOffensive,enemyHelpful].map((ability)=>[ability.id,
+      {review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:1,
+        evidence:"1 damage",review_status:"manually_reviewed"}]}])
+  ])};
+const atsuiState=engine.createMatch({...teams,data:atsuiTestData,maxHealth:100,maxRounds:8,seed:956});
+const atsui=atsuiState.teams[0].members[0];
+const opposing=atsuiState.teams[1].members[0];
+assert.equal(atsui.skills.find((item)=>item.ability.id===atsuiStance.id).support.supported,true,
+  "Reset reativo com duração e duas habilidades nomeadas deve ser elegível.");
+atsuiState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+atsuiState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+atsui.cooldownReady[blazingSlash.id]=4;
+atsui.cooldownReady[ragingSea.id]=5;
+atsui.cooldownReady[atsuiOther.id]=4;
+engine.commitTurn(atsuiState,0,[{characterId:"a1",abilityId:atsuiStance.id,targetId:"a1"}]);
+assert.ok(atsui.reactiveEffects.some((item)=>item.type==="reactive_cooldown_reset" && item.until>=atsuiState.round),
+  "Blazing Sword Stance deve armar o reset reativo em Atsui.");
+engine.commitTurn(atsuiState,1,[{characterId:"b1",abilityId:enemyHelpful.id,targetId:"a1"}]);
+assert.equal(atsui.cooldownReady[blazingSlash.id],4,
+  "Habilidade Helpful não deve disparar o reset ofensivo.");
+assert.equal(atsui.cooldownReady[ragingSea.id],5,
+  "Habilidade Helpful não deve alterar o segundo cooldown nomeado.");
+engine.commitTurn(atsuiState,0,[]);
+engine.commitTurn(atsuiState,1,[{characterId:"b1",abilityId:enemyOffensive.id,targetId:"a1"}]);
+assert.equal(atsui.cooldownReady[blazingSlash.id],atsuiState.teams[0].ownTurn,
+  "Habilidade ofensiva nova alvejada em Atsui deve resetar Blazing Sword Slash.");
+assert.equal(atsui.cooldownReady[ragingSea.id],atsuiState.teams[0].ownTurn,
+  "O mesmo gatilho deve resetar Raging Inferno Sea.");
+assert.equal(atsui.cooldownReady[atsuiOther.id],4,
+  "Reset reativo deve preservar cooldowns de habilidades não nomeadas.");
+
 const malformedDamageImmunity = {id:"invalid-damage-immunity",status:"confirmed",cooldown:"0",
   chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
 const malformedImmunityInterpretation = {review_status:"manually_reviewed",effects:[
