@@ -142,9 +142,13 @@
     if (["chakra_removal", "chakra_steal"].includes(type)) return number(effect.amount) !== null &&
       effect.amount > 0 && ["enemy", "primary_enemy"].includes(target) &&
       /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
-    if (type === "cooldown_reduction") return number(effect.amount) !== null && /ally/.test(target);
-    if (type === "cooldown_suppression") return target === "enemy" &&
-      duration(effect.duration) !== null && !effect.trigger;
+    if (type === "cooldown_reduction") return Number.isInteger(number(effect.amount)) && number(effect.amount) > 0 &&
+      ["ally", "ally_abilities"].includes(target);
+    if (type === "cooldown_suppression") {
+      const turns = duration(effect.duration);
+      return ["enemy", "all_enemies"].includes(target) && Number.isInteger(turns) &&
+        turns > 0 && turns < 99 && !effect.trigger;
+    }
     if (["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(type)) {
       const scopes = (Array.isArray(effect.scope) ? effect.scope : []).map((item) => norm(item).replace(/[ -]+/g, "_"));
       const validScopes = new Set(["offensive", "new_offensive", "physical", "chakra", "mental", "non_mental", "non_chakra", "non_physical", "non_affliction"]);
