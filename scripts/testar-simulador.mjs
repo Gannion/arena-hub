@@ -1893,6 +1893,11 @@ assert.equal(cleanseState.teams[0].members[0].stunned.length,1,
   "O stun aplicado pelo adversário deve ficar registrado no alvo.");
 assert.equal(cleanseState.teams[0].members[2].damageReduction,10,
   "O buff próprio precisa permanecer ativo antes da limpeza.");
+// Efeitos aliados e estados sem origem comprovada devem ser preservados.
+cleanseState.teams[0].members[0].stacks.push(
+  {name:"Ally Stack",count:1,sourceId:"a3",sourceSide:0,sourceAbilityId:"ally-stack"},
+  {name:"Unknown Origin",count:1}
+);
 engine.commitTurn(cleanseState,0,[{characterId:"a2",abilityId:cleanseAbility.id,targetId:"a1"}]);
 assert.equal(cleanseState.teams[0].members[0].stunned.length,0,
   "A limpeza deve remover o stun ofensivo aplicado pelo adversário.");
@@ -1900,6 +1905,9 @@ assert.equal(cleanseState.teams[0].members[0].effectSuppressions.length,0,
   "A limpeza de efeitos ofensivos também deve remover a supressão hostil de efeitos não-danosos.");
 assert.equal(cleanseState.teams[0].members[2].damageReduction,10,
   "A limpeza não pode apagar buffs próprios nem estados de origem aliada.");
+assert.deepEqual(Array.from(cleanseState.teams[0].members[0].stacks,entry=>entry.name),
+  ["Ally Stack","Unknown Origin"],
+  "A limpeza deve preservar estados de aliados e entradas cuja origem não está comprovada.");
 assert.ok(cleanseState.log.some((entry)=>entry.type==="action" &&
   entry.ability==="Offensive Effect Cleanse" &&
   entry.outcomes.some((outcome)=>/efeito\(s\) ofensivo\(s\) removido\(s\)/.test(outcome.value))),
