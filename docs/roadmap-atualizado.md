@@ -1,6 +1,6 @@
 # Arena Hub — Roadmap atualizado
 
-**Atualizado em:** 05/12/2026 (auditoria do grafo, novo motor de descoberta e primeira etapa do simulador)  
+**Atualizado em:** 10/12/2026 (auditoria de cooldowns ativos e limites semânticos)  
 **Objetivo do MVP:** apoiar a composição de equipes de três ninjas no Naruto Arena Classic com dados rastreáveis, coleção local e análise tática explicável. O MVP permanece gratuito e sem backend obrigatório.
 
 ## Princípios de desenvolvimento
@@ -65,6 +65,8 @@
 - Implementados os modos Manual (jogador vs. IA) e Automático (IA vs. IA), com lotes de 10 a 1.000 partidas e estatísticas agregadas.
 - Cobertura medida: 89/1.031 habilidades. Habilidades compostas ou com mecânicas fora do motor ficam indisponíveis, não parcialmente simuladas.
 - Próxima etapa: adicionar uma família por vez — dano persistente, condições, custos variáveis, counters/reflexão, cancelamento, substituição, supressão e sequências — sempre com testes de regressão e evidência de regra.
+- Auditoria de cooldown (10/12/2026): aumento de cooldown não pode ser tratado como simples soma em `cooldownReady`. A base distingue aumento do cooldown base de habilidades próprias (Neji), penalidade aplicada a habilidades que o inimigo ainda vai usar (Darui, Zabuza, Ameyuri, Kidoumaru, Kisame, Kinkaku), aumento condicional após counter/uso/morte (Izanami, Spider Web, Sasuke) e alterações de cooldown ativo/nomeado. Nenhum desses grupos deve ser convertido em aumento pontual genérico.
+- Aumento de cooldown ativo só será implementado quando a evidência identificar a habilidade ativa afetada, o momento de aplicação e a quantidade fixa. Os casos condicionais e os aumentos de cooldown base permanecem inelegíveis até haver resolução própria. Testes negativos cobrem alvos `enemy skills`, `self_abilities` e `active_cooldowns` para impedir aceitação acidental.
 - Os 28 cenários do plano de partidas reais continuam pendentes. A simulação não substitui evidência de partida quando a mecânica/ordem ainda não está reproduzida.
 - Critério de aceite: resultados reproduzíveis, limites exibidos e separados de partidas reais; nenhuma mecânica desconhecida é presumida.
 
