@@ -3241,3 +3241,27 @@ assert.equal(rubberWallState.teams[0].members.every(unit=>
 engine.commitTurn(rubberWallState,1,[{characterId:"b1",abilityId:afflictionAttack.id,targetId:"a2"}]);
 assert.equal(rubberWallState.teams[0].members[1].hp,100,
   "A imunidade affliction deve bloquear dano affliction sem bloquear outros tipos de dano.");
+
+
+// Naruto: Shadow Clones habilita o bônus de dano de Uzumaki Naruto Combo.
+const narutoComboOriginal=catalogAbilityById.get("uzumaki-naruto--uzumaki-naruto-combo-1");
+const shadowClonesOriginal=catalogAbilityById.get("uzumaki-naruto--shadow-clones-3");
+const narutoComboInterpretation=catalogInterpretationById.get(narutoComboOriginal.id);
+const shadowClonesInterpretation=catalogInterpretationById.get(shadowClonesOriginal.id);
+const narutoComboAbility={...narutoComboOriginal,character_variant_id:"a1"};
+const shadowClonesAbility={...shadowClonesOriginal,character_variant_id:"a1"};
+const narutoData={characters,abilities:[narutoComboAbility,shadowClonesAbility],
+  interpretations:new Map([[narutoComboAbility.id,narutoComboInterpretation],
+    [shadowClonesAbility.id,shadowClonesInterpretation]])};
+const narutoState=engine.createMatch({...teams,data:narutoData,maxHealth:100,maxRounds:8,seed:954});
+narutoState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+narutoState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(narutoComboOriginal,narutoComboInterpretation).supported,true,
+  "Uzumaki Naruto Combo deve aceitar bônus condicionado ao estado ativo de Shadow Clones.");
+assert.equal(engine.abilitySupport(shadowClonesOriginal,shadowClonesInterpretation).supported,true,
+  "Shadow Clones deve preparar o bônus na habilidade identificada por ID.");
+engine.commitTurn(narutoState,0,[{characterId:"a1",abilityId:shadowClonesAbility.id,targetId:"a1"}]);
+engine.commitTurn(narutoState,1,[]);
+engine.commitTurn(narutoState,0,[{characterId:"a1",abilityId:narutoComboAbility.id,targetId:"b1"}]);
+assert.equal(narutoState.teams[1].members[0].hp,70,
+  "Com Shadow Clones ativo, Naruto Combo deve causar 20 de dano base mais 10 de bônus.");
