@@ -3017,3 +3017,28 @@ engine.commitTurn(raikagePermanentState,1,[{characterId:"b1",abilityId:enemyAtta
 assert.equal(raikagePermanentState.teams[0].members[0].hp,90,
   "A redução permanente de dano recebido deve permanecer ativa e reduzir o dano posterior.");
 
+// Tobi (S): Kamui protege Tobi apenas contra o inimigo escolhido e atravessa invulnerabilidade.
+const tobiKamuiOriginal=catalogAbilityById.get("tobi-s--kamui-1");
+const tobiKamuiInterpretation=catalogInterpretationById.get("tobi-s--kamui-1");
+assert.equal(engine.abilitySupport(tobiKamuiOriginal,tobiKamuiInterpretation).supported,true,
+  "Kamui deve suportar dano perfurante, proteção contra o inimigo escolhido e bônus contra alvo invulnerável.");
+const tobiKamuiAbility={...tobiKamuiOriginal,character_variant_id:"a1"};
+const tobiKamuiData={characters,abilities:[tobiKamuiAbility,enemyAttackAbility],
+  interpretations:new Map([[tobiKamuiAbility.id,tobiKamuiInterpretation],
+    [enemyAttackAbility.id,enemyAttackInterpretation]])};
+const tobiKamuiState=engine.createMatch({...teams,data:tobiKamuiData,maxHealth:100,maxRounds:8,seed:945});
+tobiKamuiState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+tobiKamuiState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+tobiKamuiState.teams[1].members[0].invulnerableUntil=1;
+engine.commitTurn(tobiKamuiState,0,[{characterId:"a1",abilityId:tobiKamuiAbility.id,targetId:"b1"}]);
+assert.equal(tobiKamuiState.teams[1].members[0].hp,70,
+  "Kamui deve atravessar invulnerabilidade e causar 20 + 10 de dano adicional ao alvo já invulnerável.");
+assert.ok(tobiKamuiState.teams[0].members[0].targetSpecificInvulnerabilities.some((entry)=>entry.enemyId==="b1"),
+  "Kamui deve vincular a invulnerabilidade de Tobi ao inimigo selecionado.");
+engine.commitTurn(tobiKamuiState,1,[
+  {characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a1"},
+  {characterId:"b2",abilityId:enemyAttackAbility.id,targetId:"a1"}
+]);
+assert.equal(tobiKamuiState.teams[0].members[0].hp,85,
+  "O inimigo escolhido por Kamui não deve causar dano, mas outro inimigo ainda deve causar 15.");
+
