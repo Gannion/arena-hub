@@ -3215,3 +3215,29 @@ assert.equal(stunGuardState.teams[0].members[1].stunned.length,0,
   "Imunidade ativa deve impedir a aplicação de stun no aliado.");
 assert.ok(stunGuardState.teams[0].members[1].stunImmunities.some(item=>item.until>=stunGuardState.round),
   "A imunidade deve permanecer registrada no aliado protegido após a tentativa de atordoamento.");
+
+
+// Dodai: Rubber Wall protege toda a equipe contra dano affliction e stun.
+const rubberWallOriginal=catalogAbilityById.get("dodai-s--rubber-wall-1");
+const rubberWallInterpretation=catalogInterpretationById.get("dodai-s--rubber-wall-1");
+const rubberWallAbility={...rubberWallOriginal,character_variant_id:"a1"};
+const afflictionAttack={id:"test-affliction-attack",character_variant_id:"b1",name:"Affliction Attack",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Affliction","Instant","Ranged"]};
+const afflictionAttackInterpretation={ability_id:afflictionAttack.id,review_status:"manually_reviewed",
+  effects:[{type:"affliction_damage",target:"enemy",amount:30,evidence:"30 affliction damage",
+    damage_type:"affliction",review_status:"manually_reviewed"}]};
+const rubberWallData={characters,abilities:[rubberWallAbility,afflictionAttack],
+  interpretations:new Map([[rubberWallAbility.id,rubberWallInterpretation],
+    [afflictionAttack.id,afflictionAttackInterpretation]])};
+const rubberWallState=engine.createMatch({...teams,data:rubberWallData,maxHealth:100,maxRounds:8,seed:953});
+rubberWallState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+rubberWallState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(rubberWallOriginal,rubberWallInterpretation).supported,true,
+  "Rubber Wall deve ser suportada com imunidade coletiva a stun e dano affliction.");
+engine.commitTurn(rubberWallState,0,[{characterId:"a1",abilityId:rubberWallAbility.id,targetId:"a1"}]);
+assert.equal(rubberWallState.teams[0].members.every(unit=>
+  unit.damageImmunities.some(item=>item.scope==="affliction"&&item.until>=rubberWallState.round)),true,
+  "Rubber Wall deve registrar imunidade affliction em todos os aliados.");
+engine.commitTurn(rubberWallState,1,[{characterId:"b1",abilityId:afflictionAttack.id,targetId:"a2"}]);
+assert.equal(rubberWallState.teams[0].members[1].hp,100,
+  "A imunidade affliction deve bloquear dano affliction sem bloquear outros tipos de dano.");
