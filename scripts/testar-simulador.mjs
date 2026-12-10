@@ -175,6 +175,8 @@ for (const unsupportedCooldown of [
   {type:"cooldown_increase",target:"active_cooldowns",amount:1,duration:"1 turn",evidence:"increase active cooldowns",review_status:"manually_reviewed"},
   {type:"cooldown_increase",target:"countered_ability",amount:3,trigger:"successful counter",evidence:"increase the countered ability cooldown",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",evidence:"reset named ability cooldown",review_status:"manually_reviewed"},
+  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",trigger:"target dies",evidence:"reset after death",review_status:"manually_reviewed"},
+  {type:"cooldown_reset",target:"self_abilities",affected_ability:"all",evidence:"reset all cooldowns",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",trigger:"target dies",evidence:"reset cooldown after target death",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self",evidence:"reset after a three-turn sequence",review_status:"manually_reviewed"}
 ]) {
@@ -3353,6 +3355,44 @@ engine.commitTurn(narutoComboTestState,1,[]);
 engine.commitTurn(narutoComboTestState,0,[{characterId:"a1",abilityId:narutoComboAbility.id,targetId:"b1"}]);
 assert.equal(narutoComboTestState.teams[1].members[0].hp,70,
   "Com Shadow Clones ativo, Naruto Combo deve causar 20 de dano base mais 10 de bônus.");
+
+// Sasuke Mangekyo Sharingan: reset apenas o cooldown ativo da habilidade nomeada.
+const namedResetAbility={id:"a1-named-reset",character_variant_id:"a1",name:"Sasuke Mangekyo Sharingan",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Chakra","Instant"]};
+const spreadingAmaterasu={id:"a1-spreading-amaterasu",character_variant_id:"a1",name:"Spreading Amaterasu",
+  status:"confirmed",cooldown:"3",chakra_cost:{energy:[]},effect_type:["Ninjutsu","Instant"]};
+const unrelatedCooldownAbility={id:"a1-unrelated-cooldown",character_variant_id:"a1",name:"Unrelated Skill",
+  status:"confirmed",cooldown:"2",chakra_cost:{energy:[]},effect_type:["Ninjutsu","Instant"]};
+const namedResetInterpretation={review_status:"manually_reviewed",effects:[
+  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",
+    evidence:"tempo de recarga de 'Spreading Amaterasu' será reiniciado",review_status:"manually_reviewed",confidence:"high"}
+]};
+const namedResetData={characters,abilities:[namedResetAbility,spreadingAmaterasu,unrelatedCooldownAbility],
+  interpretations:new Map([[namedResetAbility.id,namedResetInterpretation],
+    [spreadingAmaterasu.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:1,
+      evidence:"1 damage",review_status:"manually_reviewed"}]}],
+    [unrelatedCooldownAbility.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:1,
+      evidence:"1 damage",review_status:"manually_reviewed"}]}]])};
+const namedResetState=engine.createMatch({...teams,data:namedResetData,maxHealth:100,maxRounds:8,seed:955});
+namedResetState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+namedResetState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(namedResetAbility,namedResetInterpretation).supported,true,
+  "Reset imediato de uma habilidade nomeada deve ser elegível quando o alvo é explícito e não há gatilho.");
+engine.commitTurn(namedResetState,0,[{characterId:"a1",abilityId:spreadingAmaterasu.id,targetId:"b1"}]);
+assert.equal(namedResetState.teams[0].members[0].cooldownReady[spreadingAmaterasu.id],5,
+  "Spreading Amaterasu deve entrar em cooldown após o uso.");
+engine.commitTurn(namedResetState,1,[]);
+engine.commitTurn(namedResetState,0,[{characterId:"a1",abilityId:unrelatedCooldownAbility.id,targetId:"b1"}]);
+assert.equal(namedResetState.teams[0].members[0].cooldownReady[spreadingAmaterasu.id],5,
+  "Uma habilidade diferente não pode alterar o cooldown nomeado.");
+assert.equal(namedResetState.teams[0].members[0].cooldownReady[unrelatedCooldownAbility.id],4,
+  "O cooldown da habilidade não relacionada deve permanecer intacto.");
+engine.commitTurn(namedResetState,1,[]);
+engine.commitTurn(namedResetState,0,[{characterId:"a1",abilityId:namedResetAbility.id,targetId:"a1"}]);
+assert.equal(namedResetState.teams[0].members[0].cooldownReady[spreadingAmaterasu.id],namedResetState.teams[0].ownTurn,
+  "Sasuke Mangekyo Sharingan deve zerar somente o cooldown ativo de Spreading Amaterasu.");
+assert.equal(namedResetState.teams[0].members[0].cooldownReady[unrelatedCooldownAbility.id],4,
+  "O reset nomeado não pode zerar cooldowns de outras habilidades.");
 
 const malformedDamageImmunity = {id:"invalid-damage-immunity",status:"confirmed",cooldown:"0",
   chakra_cost:{energy:["Random"]},effect_type:["Chakra","Instant"]};
