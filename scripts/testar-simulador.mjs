@@ -152,6 +152,22 @@ assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_revi
     evidence:"reduce cooldowns by 1 for 3 turns",review_status:"manually_reviewed"}
 ]}).supported,false,
   "Redução de cooldown contínua por 3 turnos não pode ser simulada como se fosse uma aplicação pontual.");
+for (const invalid of [
+  {type:"cooldown_reduction",target:"ally",amount:0,evidence:"reduce cooldown by 0",review_status:"manually_reviewed"},
+  {type:"cooldown_reduction",target:"ally",amount:-1,evidence:"reduce cooldown by -1",review_status:"manually_reviewed"},
+  {type:"cooldown_reduction",target:"enemy",amount:1,evidence:"reduce enemy cooldown",review_status:"manually_reviewed"},
+  {type:"cooldown_reduction",target:"self",amount:1,evidence:"reduce own cooldown",review_status:"manually_reviewed"},
+  {type:"cooldown_suppression",target:"enemy",duration:"0 turn",evidence:"freeze cooldown",review_status:"manually_reviewed"},
+  {type:"cooldown_suppression",target:"self",duration:"1 turn",evidence:"freeze cooldown",review_status:"manually_reviewed"},
+  {type:"cooldown_suppression",target:"enemy",duration:"permanent",evidence:"freeze cooldown",review_status:"manually_reviewed"}
+]) {
+  assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_reviewed",effects:[invalid]}).supported,false,
+    "Operação de cooldown com valor, alvo ou duração inválidos deve ficar fora do simulador.");
+}
+assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_reviewed",effects:[
+  {type:"cooldown_suppression",target:"all_enemies",duration:"1 turn",evidence:"freeze enemy cooldowns",review_status:"manually_reviewed"}
+]}).supported,true,
+  "Paralisação explícita de cooldown de todos os inimigos por duração finita deve ser elegível.");
 const cooldownReductionInterpretations=new Map(interpretations);
 cooldownReductionInterpretations.set(longCooldownAbility.id,{review_status:"manually_reviewed",effects:[
   {type:"damage",target:"enemy",amount:5,evidence:"5 damage",review_status:"manually_reviewed"}
