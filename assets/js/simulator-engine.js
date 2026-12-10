@@ -354,7 +354,7 @@
         const durationMatch = norm(durationText).match(/(?:por|durante|for)\s+(\d+)\s+turnos?/);
         if (durationMatch) effect = { ...effect, duration: durationMatch[1] + " turnos" };
       }
-      if (effect.type === "affliction_immunity") effect = { ...effect, type: "damage_immunity", scope: "affliction" };
+      if (effect.type === "affliction_immunity") effect = { ...effect, type: "damage_immunity", scope: "affliction", duration: effect.duration || effect.amount };
       if (effect.type === "stun_immunity" && !effect.duration && duration(effect.amount) !== null) {
         effect = { ...effect, duration: effect.amount };
       }
