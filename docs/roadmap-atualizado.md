@@ -510,3 +510,12 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - O runtime não deve ampliar a limpeza para históricos de counter, imunidades, proteções, alterações de kit/substituições ou estados de habilitação de habilidades sem confirmação de que essas categorias são removíveis pela mecânica oficial. Esses estados permanecem fora da lista de limpeza.
 - A rotina de limpeza de efeitos não deve ser confundida com remoção de habilidades do personagem: são caminhos separados e possuem testes próprios.
 - A execução do workflow continua pendente; o commit de regressão não retornou execução GitHub Actions associada.
+
+
+### Auditoria do simulador — cooldowns (10/12/2026)
+- Restrita a redução pontual de cooldown a valores inteiros positivos e destinatários aliados explícitos (ally/ally_abilities); valores zero/negativos e alvos inimigos ou próprios ficam fora do simulador.
+- A paralisação de cooldown agora exige inimigo (individual ou grupo), duração finita e positiva, sem gatilho condicional. Duração zero, permanente ou alvo próprio não é aproximada como paralisação suportada.
+- Preservada a distinção entre redução pontual, redução contínua temporizada, paralisação, aumento, reset e penalidade condicional. Efeitos compostos ainda não normalizados permanecem fora do simulador.
+- Adicionadas regressões negativas para valor, alvo e duração inválidos, além de caso positivo para paralisação de todos os inimigos.
+- Os arquivos foram relidos após os commits. A consulta de GitHub Actions não encontrou execução associada ao commit de testes; testes/CI ainda não podem ser declarados aprovados.
+- Próxima revisão: aumento e reset de cooldown, especialmente efeitos sobre habilidade nomeada, habilidade recém-usada e gatilhos condicionais, sem generalizar para todo o kit.
