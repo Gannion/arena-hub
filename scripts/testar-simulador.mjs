@@ -3439,6 +3439,12 @@ assert.equal(atsui.cooldownReady[blazingSlash.id],4,
 assert.equal(atsui.cooldownReady[ragingSea.id],5,
   "Habilidade Helpful não deve alterar o segundo cooldown nomeado.");
 engine.commitTurn(atsuiState,0,[]);
+engine.commitTurn(atsuiState,1,[{characterId:"b1",abilityId:enemyOffensive.id,targetId:"a2"}]);
+assert.equal(atsui.cooldownReady[blazingSlash.id],4,
+  "Habilidade ofensiva direcionada a outro aliado não pode disparar o reset de Atsui.");
+assert.equal(atsui.cooldownReady[ragingSea.id],5,
+  "A habilidade precisa ter Atsui como alvo para reiniciar seus cooldowns.");
+engine.commitTurn(atsuiState,0,[]);
 engine.commitTurn(atsuiState,1,[{characterId:"b1",abilityId:enemyOffensive.id,targetId:"a1"}]);
 assert.equal(atsui.cooldownReady[blazingSlash.id],atsuiState.teams[0].ownTurn,
   "Habilidade ofensiva nova alvejada em Atsui deve resetar Blazing Sword Slash.");
