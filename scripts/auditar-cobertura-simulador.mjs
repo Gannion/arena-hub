@@ -83,6 +83,46 @@ const sortGroups = (groups) => [...groups.entries()]
   .map(([name, rows]) => ({ name, count: rows.length, abilities: rows }))
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 
+const abilityIds = new Set(abilities.map((item) => item.id));
+const interpretationIds = interpretations.map((item) => item.ability_id);
+const interpretationIdSet = new Set(interpretationIds);
+const duplicateInterpretationIds = interpretationIds.filter((id, index) => interpretationIds.indexOf(id) !== index);
+const missingInterpretations = abilities
+  .filter((ability) => !interpretationIdSet.has(ability.id))
+  .map((ability) => ({ ability_id: ability.id, ability_name: ability.name }));
+const orphanInterpretations = interpretations
+  .filter((item) => !abilityIds.has(item.ability_id))
+  .map((item) => ({ ability_id: item.ability_id, ability_name: item.ability_name }));
+const reviewedInterpretations = interpretations.filter((item) => item.review_status === "manually_reviewed");
+const pendingInterpretations = interpretations
+  .filter((item) => item.review_status !== "manually_reviewed")
+  .map((item) => ({
+    ability_id: item.ability_id,
+    ability_name: item.ability_name,
+    character_id: item.character_variant_id,
+    review_status: item.review_status || "missing_review_status",
+    effects_count: (item.effects || []).length
+  }));
+const interpretationAudit = {
+  totals: {
+    abilities: abilities.length,
+    interpretation_records: interpretations.length,
+    manually_reviewed: reviewedInterpretations.length,
+    pending_manual_review: pendingInterpretations.length,
+    coverage_percent: abilities.length
+      ? Number((reviewedInterpretations.length / abilities.length * 100).toFixed(2))
+      : 0,
+    effects_without_literal_evidence: interpretations.reduce((count, item) =>
+      count + (item.effects || []).filter((effect) => !effect.evidence).length, 0)
+  },
+  integrity: {
+    missing_interpretations: missingInterpretations,
+    orphan_interpretations: orphanInterpretations,
+    duplicate_interpretation_ids: [...new Set(duplicateInterpretationIds)]
+  },
+  pending: pendingInterpretations
+};
+
 const report = {
   generated_at: new Date().toISOString(),
   totals: {
@@ -92,6 +132,7 @@ const report = {
     blocked: blocked.length,
     coverage_percent: abilities.length ? Number((supported.length / abilities.length * 100).toFixed(2)) : 0
   },
+  interpretation_audit: interpretationAudit,
   class_audit: {
     note: "Auditoria descritiva. Tokens de classe são preservados literalmente; presença de Action/Instant, Helpful/Harmful, Melee/Ranged ou asterisco não autoriza inferir mecânica ausente.",
     abilities_with_class_metadata: abilityRows.filter((row) => row.raw_classes.length > 0).length,
