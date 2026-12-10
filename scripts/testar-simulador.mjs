@@ -301,6 +301,44 @@ engine.commitTurn(oneShotState,1,[{characterId:"b1",abilityId:"b1-hit",targetId:
 assert.equal(oneShotState.teams[0].members[0].hp,85,
   "O segundo ataque não deve ser counterado pelo efeito já encerrado.");
 
+// Izanami: o counter permanente aumenta o cooldown atual da habilidade interceptada em 3.
+const izanamiFixture={id:"a1-izanami-fixture",character_variant_id:"a1",name:"Izanami Fixture",status:"confirmed",
+  cooldown:"0",chakra_cost:{energy:["Random"]},effect_type:["Mental","Instant"]};
+const izanamiTargetSkill={id:"b1-izanami-target-skill",character_variant_id:"b1",name:"Target Skill",status:"confirmed",
+  cooldown:"2",chakra_cost:{energy:["Random"]},effect_type:["Physical","Instant"]};
+const izanamiInterpretation={review_status:"manually_reviewed",effects:[
+  {type:"enemy_mark",target:"enemy",evidence:"marca permanentemente um inimigo",review_status:"manually_reviewed"},
+  {type:"reactive_counter",target:"enemy",trigger:"alvo usar nova habilidade",
+    evidence:"a próxima habilidade do alvo será counterada",review_status:"manually_reviewed"},
+  {type:"effect_termination",target:"self_ability",trigger:"nova habilidade do alvo counterada",
+    evidence:"Izanami termina após counterar a nova habilidade do alvo",review_status:"manually_reviewed"},
+  {type:"cooldown_increase",target:"countered_ability",amount:3,trigger:"counter bem-sucedido",
+    evidence:"o cooldown atual da habilidade counterada aumenta em 3",review_status:"manually_reviewed"}
+]};
+const izanamiInterpretations=new Map(interpretations);
+izanamiInterpretations.set(izanamiFixture.id,izanamiInterpretation);
+izanamiInterpretations.set(izanamiTargetSkill.id,{review_status:"manually_reviewed",effects:[
+  {type:"damage",target:"enemy",amount:15,evidence:"15 damage",review_status:"manually_reviewed"}
+]});
+const izanamiData={characters,abilities:[...abilities,izanamiFixture,izanamiTargetSkill],interpretations:izanamiInterpretations};
+assert.equal(engine.abilitySupport(izanamiFixture,izanamiInterpretation).supported,true,
+  "Izanami com marca permanente, counter e aumento explícito do cooldown counterado deve ser elegível.");
+const izanamiState=engine.createMatch({...teams,data:izanamiData,maxHealth:100,maxRounds:8,seed:932});
+izanamiState.teams[0].chakra.Tai=10;
+izanamiState.teams[1].chakra.Tai=10;
+engine.commitTurn(izanamiState,0,[{characterId:"a1",abilityId:izanamiFixture.id,targetId:"b1"}]);
+assert.equal(izanamiState.teams[1].members[0].reactiveEffects.length,1,
+  "Izanami deve armar um counter no inimigo marcado.");
+engine.commitTurn(izanamiState,1,[{characterId:"b1",abilityId:izanamiTargetSkill.id,targetId:"a1"}]);
+const izanamiExpectedReadyAt=izanamiState.teams[1].ownTurn+Number(izanamiTargetSkill.cooldown)+1+3;
+assert.equal(izanamiState.teams[1].members[0].cooldownReady[izanamiTargetSkill.id],izanamiExpectedReadyAt,
+  "Após o counter, o cooldown atual da habilidade usada deve receber exatamente +3.");
+assert.equal(izanamiState.teams[1].members[0].reactiveEffects.length,0,
+  "Izanami deve terminar após o counter bem-sucedido.");
+assert.equal(engine.availableSkills(izanamiState,1,izanamiState.teams[1].members[0])
+  .some((item)=>item.ability.id===izanamiTargetSkill.id),false,
+  "A habilidade counterada deve permanecer indisponível pelo cooldown aumentado.");
+
 // Encerramento por morte é uma mecânica de ciclo de vida, não um encerramento genérico.
 const deathTerminationAbility = {
   id:"audit-test--death-termination",character_variant_id:"a1",name:"Death Termination",status:"confirmed",
