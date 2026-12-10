@@ -1,7 +1,7 @@
 {
   "version": 2,
   "generated_at": "2026-12-03",
-  "method": "Revisão manual individual concluída para todas as 1.031 habilidades. Cada efeito/condição revisado mantém evidência literal vinculada à descrição original, destinatário/alvo, limitações e status. Os alvos genéricos foram normalizados a partir da descrição literal e review_notes; efeitos compostos são decompostos quando cada componente e sua condição podem ser representados sem perder escopo ou gatilho, mantendo pendentes os componentes ainda não suportados pelo motor.",
+  "method": "Revisão manual individual concluída para 1.043 das 1.071 habilidades. As 28 habilidades restantes permanecem explicitamente pendentes de interpretação manual; nenhuma mecânica é inferida para preencher essa lacuna. Cada efeito/condição revisado mantém evidência literal vinculada à descrição original, destinatário/alvo, limitações e status.",
   "records": [
     {
       "ability_id": "uzumaki-naruto--uzumaki-naruto-combo-1",
