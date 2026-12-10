@@ -144,6 +144,9 @@
       /random|tai|taijutsu|blood|bloodline|nin|ninjutsu|gen|genjutsu/i.test(String(effect.resource || ""));
     if (type === "cooldown_reduction") return Number.isInteger(number(effect.amount)) && number(effect.amount) > 0 &&
       ["ally", "ally_abilities"].includes(target);
+    if (type === "cooldown_increase") return target === "countered_ability" &&
+      Number.isInteger(number(effect.amount)) && number(effect.amount) > 0 &&
+      /counter bem-sucedido/.test(norm(effect.trigger || ""));
     if (type === "cooldown_suppression") {
       const turns = duration(effect.duration);
       return ["enemy", "all_enemies"].includes(target) && Number.isInteger(turns) &&
@@ -247,7 +250,7 @@
       Boolean(effect.resource.trim()) && number(effect.amount) !== null && effect.amount > 0;
     if (type === "stack_application") return target === "all_enemies" && effect.affected_ability === "Web Stack" &&
       number(effect.amount) !== null && effect.amount > 0;
-    if (type === "enemy_mark") return target === "all_enemies" && duration(effect.duration) !== null;
+    if (type === "enemy_mark") return ["enemy", "all_enemies"].includes(target) && duration(effect.duration) !== null;
     if (type === "reactive_stack_application") return target === "enemy" &&
       effect.affected_ability === "Web Stack" && number(effect.amount) !== null &&
       /habilidade ofensiva|offensive ability/i.test(String(effect.trigger || ""));
@@ -337,8 +340,9 @@
           evidence: condition.evidence });
       }
     });
-    const markRecord = rawEffects.find((effect) => effect.type === "mark");
-    const markDuration = markRecord?.duration || markRecord?.amount;
+    const markRecord = rawEffects.find((effect) => ["mark", "enemy_mark"].includes(effect.type));
+    const markDuration = markRecord?.duration || markRecord?.amount ||
+      (/permanent|permanente/.test(norm(markRecord?.evidence || "")) ? "permanente" : null);
     const reactiveCounterDuration = rawEffects.find((effect) =>
       ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
@@ -366,6 +370,13 @@
       if (effect.type === "mark" && !duration(effect.duration)) {
         const turns = duration(effect.amount) || duration(effect.evidence);
         if (turns !== null) effect = { ...effect, duration: turns + " turnos" };
+      }
+      if (effect.type === "enemy_mark" && !duration(effect.duration) &&
+          /permanent|permanente/.test(norm(effect.evidence || ""))) {
+        effect = { ...effect, duration: "permanente" };
+      }
+      if (effect.type === "reactive_counter" && !duration(effect.duration) && duration(markDuration) !== null) {
+        effect = { ...effect, duration: markDuration };
       }
       if (effect.type === "delayed_invulnerability") {
         const delay = duration(markRecord?.duration || markRecord?.amount);
@@ -556,6 +567,12 @@
     }).filter((family) => family !== "self" && family !== "unknown"));
     if (targetFamilies.size > 1) {
       return { supported: false, reason: "Efeitos exigem alvos diferentes na mesma habilidade." };
+    }
+    const unpairedCooldownIncrease = effects.find((effect) => effect.type === "cooldown_increase" &&
+      targetKind(effect) === "countered_ability" &&
+      !effects.some((candidate) => ["counter", "counter_grant", "conditional_counter", "reactive_counter"].includes(candidate.type)));
+    if (unpairedCooldownIncrease) {
+      return { supported: false, reason: "Aumento do cooldown counterado exige um counter reativo na mesma habilidade." };
     }
     const unsupportedTimedCooldownReduction = effects.find((effect) =>
       effect.type === "cooldown_reduction" && duration(effect.duration) !== null);
@@ -1225,7 +1242,7 @@
           state.deathTerminations.push({ sourceId: actor.id, sourceSide: side, abilityId: ability.id });
         }
       }
-      if (/counter bem-sucedido|ap[oó]s counterar o primeiro atacante/.test(trigger)) {
+      if (/counter bem-sucedido|ap[oó]s counterar o primeiro atacante|nova habilidade do alvo counterada/.test(trigger)) {
         state.teams.flatMap((team) => team.members).forEach((unit) => {
           unit.reactiveEffects.forEach((reactive) => {
             if (reactive.abilityId === ability.id && reactive.sourceId === actor.id &&
@@ -1898,6 +1915,8 @@
         // The opponent has already acted when side 1 arms a reaction, regardless of whether the protected unit is an ally or an enemy.
         until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)), consumed: false,
         counterDamage: null,
+        cooldownIncrease: Number(actor.skills.find((item) => item.ability.id === ability.id)?.support.effects
+          .find((entry) => entry.type === "cooldown_increase" && targetKind(entry) === "countered_ability")?.amount) || 0,
         terminateOnCounter: type === "reactive_counter" && /primeira|first/i.test(String(effect.trigger || ""))
       }));
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type, value: durationRemaining(effect, state.round) + " turno(s)" }));
@@ -2074,7 +2093,7 @@
         sourceAbilityId: effect.abilityId, sourceAbilityName: effect.abilityName, round: state.round });
       state.log.push({ type: "reactive", round: state.round, side: effect.sourceSide,
         text: actor.name + " teve " + ability.name + " counterada por " + effect.abilityName + "." });
-      return { countered: true };
+      return { countered: true, cooldownIncrease: Number(effect.cooldownIncrease) || 0 };
     }
     actor.reactiveEffects = actor.reactiveEffects.filter((item) => !item.consumed && item.until >= state.round);
     protectedTargets.forEach((targetUnit) => {
@@ -2128,6 +2147,11 @@
     unit.usedThisTurn = true;
     const cooldown = Number(record.ability.cooldown);
     unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
+    if (reactive.countered && Number.isInteger(reactive.cooldownIncrease) && reactive.cooldownIncrease > 0) {
+      unit.cooldownReady[action.abilityId] += reactive.cooldownIncrease;
+      state.log.push({ type: "reactive", round: state.round, side: 1 - side,
+        text: "O cooldown atual de " + record.ability.name + " aumentou em " + reactive.cooldownIncrease + " após o counter." });
+    }
     team.skillsUsed += 1;
     const outcomes = reactive.countered ? [] :
       effectsToApply.flatMap((effect) => applyEffect(state, side, unit, record.ability, effect, action.targetId));
