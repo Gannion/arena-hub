@@ -3275,3 +3275,21 @@ const malformedImmunityInterpretation = {review_status:"manually_reviewed",effec
 ]};
 assert.equal(engine.abilitySupport(malformedDamageImmunity,malformedImmunityInterpretation).supported,false,
   "A evidência textual de imunidade não pode ignorar alvo e duração ausentes/inválidos.");
+
+
+// Effect removal: class-qualified scopes must not be widened to all offensive abilities.
+const removalFixtureAbility = {id:"test-qualified-effect-removal",character_variant_id:"a1",
+  name:"Qualified Removal",status:"confirmed",cooldown:"0",chakra_cost:{energy:["Random"]},
+  effect_type:["Chakra","Instant"]};
+const broadRemovalInterpretation = {review_status:"manually_reviewed",effects:[
+  {type:"effect_removal",target:"self",scope:"habilidades ofensivas próprias",
+    evidence:"remove todas as habilidades ofensivas",review_status:"manually_reviewed"}
+]};
+const narrowRemovalInterpretation = {review_status:"manually_reviewed",effects:[
+  {type:"effect_removal",target:"self",scope:"habilidades affliction ofensivas próprias",
+    evidence:"remove habilidades affliction ofensivas próprias",review_status:"manually_reviewed"}
+]};
+assert.equal(engine.abilitySupport(removalFixtureAbility,broadRemovalInterpretation).supported,true,
+  "Remoção explícita de todas as habilidades ofensivas próprias deve continuar elegível.");
+assert.equal(engine.abilitySupport(removalFixtureAbility,narrowRemovalInterpretation).supported,false,
+  "Remoção limitada a habilidades Affliction ofensivas não pode ser ampliada para todas as ofensivas.");
