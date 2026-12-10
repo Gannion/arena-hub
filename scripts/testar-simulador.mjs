@@ -3023,9 +3023,11 @@ const tobiKamuiInterpretation=catalogInterpretationById.get("tobi-s--kamui-1");
 assert.equal(engine.abilitySupport(tobiKamuiOriginal,tobiKamuiInterpretation).supported,true,
   "Kamui deve suportar dano perfurante, proteção contra o inimigo escolhido e bônus contra alvo invulnerável.");
 const tobiKamuiAbility={...tobiKamuiOriginal,character_variant_id:"a1"};
-const tobiKamuiData={characters,abilities:[tobiKamuiAbility,enemyAttackAbility],
+const enemyAttackAbilityB2={...enemyAttackAbility,id:"test-permanent-enemy-attack-b2",character_variant_id:"b2"};
+const tobiKamuiData={characters,abilities:[tobiKamuiAbility,enemyAttackAbility,enemyAttackAbilityB2],
   interpretations:new Map([[tobiKamuiAbility.id,tobiKamuiInterpretation],
-    [enemyAttackAbility.id,enemyAttackInterpretation]])};
+    [enemyAttackAbility.id,enemyAttackInterpretation],
+    [enemyAttackAbilityB2.id,enemyAttackInterpretation]])};
 const tobiKamuiState=engine.createMatch({...teams,data:tobiKamuiData,maxHealth:100,maxRounds:8,seed:945});
 tobiKamuiState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
 tobiKamuiState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
@@ -3037,7 +3039,7 @@ assert.ok(tobiKamuiState.teams[0].members[0].targetSpecificInvulnerabilities.som
   "Kamui deve vincular a invulnerabilidade de Tobi ao inimigo selecionado.");
 engine.commitTurn(tobiKamuiState,1,[
   {characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a1"},
-  {characterId:"b2",abilityId:enemyAttackAbility.id,targetId:"a1"}
+  {characterId:"b2",abilityId:enemyAttackAbilityB2.id,targetId:"a1"}
 ]);
 assert.equal(tobiKamuiState.teams[0].members[0].hp,85,
   "O inimigo escolhido por Kamui não deve causar dano, mas outro inimigo ainda deve causar 15.");
