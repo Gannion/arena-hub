@@ -3173,8 +3173,10 @@ const chakraLeachData={characters,abilities:[chakraLeachAbility],
   interpretations:new Map([[chakraLeachAbility.id,chakraLeachInterpretation]])};
 const chakraLeachState=engine.createMatch({...teams,data:chakraLeachData,maxHealth:100,maxRounds:8,seed:951});
 chakraLeachState.teams[0].members[0].hp=80;
-chakraLeachState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+chakraLeachState.teams[0].chakra={Tai:0,Blood:5,Nin:5,Gen:0};
 chakraLeachState.teams[1].chakra={Tai:1,Blood:0,Nin:0,Gen:1};
+chakraLeachState.teams[0].chakraToDraw=0;
+chakraLeachState.teams[1].chakraToDraw=0;
 assert.equal(engine.abilitySupport(chakraLeachOriginal,chakraLeachInterpretation).supported,true,
   "Chakra Leach deve suportar roubo de vida imediato e remoção seletiva de Taijutsu ou Genjutsu.");
 engine.commitTurn(chakraLeachState,0,[{characterId:"a1",abilityId:chakraLeachAbility.id,targetId:"b1"}]);
@@ -3184,6 +3186,6 @@ assert.equal(chakraLeachState.teams[0].members[0].hp,100,
   "Shino deve recuperar os 20 pontos de vida roubados.");
 assert.equal(chakraLeachState.teams[1].chakra.Tai + chakraLeachState.teams[1].chakra.Gen,1,
   "Chakra Leach deve remover exatamente um chakra Taijutsu ou Genjutsu.");
-assert.equal(chakraLeachState.teams[0].chakra.Tai + chakraLeachState.teams[0].chakra.Gen,10,
+assert.equal(chakraLeachState.teams[0].chakra.Tai + chakraLeachState.teams[0].chakra.Gen,0,
   "O chakra removido não pode ser transferido para Shino.");
 
