@@ -3118,3 +3118,26 @@ assert.equal(expansionSmashState.teams[0].members[1].hp,100,
 assert.equal(expansionSmashState.teams[1].members[0].hp,80,
   "O inimigo counterado por Expansion Smash deve receber 20 de dano.");
 
+// Shino: Bug Wall concede defesa destrutível permanente a todos os aliados.
+const bugWallOriginal=catalogAbilityById.get("aburame-shino--bug-wall-3");
+const bugWallInterpretation=catalogInterpretationById.get("aburame-shino--bug-wall-3");
+const bugWallAbility={...bugWallOriginal,character_variant_id:"a1"};
+const bugWallData={characters,abilities:[bugWallAbility,enemyAttackAbility],
+  interpretations:new Map([[bugWallAbility.id,bugWallInterpretation],
+    [enemyAttackAbility.id,enemyAttackInterpretation]])};
+const bugWallState=engine.createMatch({...teams,data:bugWallData,maxHealth:100,maxRounds:8,seed:949});
+bugWallState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+bugWallState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(bugWallOriginal,bugWallInterpretation).supported,true,
+  "Bug Wall deve suportar a concessão de defesa destrutível permanente para toda a equipe.");
+engine.commitTurn(bugWallState,0,[{characterId:"a1",abilityId:bugWallAbility.id,targetId:"a1"}]);
+assert.deepEqual(Array.from(bugWallState.teams[0].members,unit=>unit.shield),[25,25,25],
+  "Bug Wall deve conceder 25 de defesa destrutível a Shino e aos dois aliados.");
+assert.equal(bugWallState.teams[0].members[0].shieldUntil,Number.MAX_SAFE_INTEGER,
+  "A defesa descrita como permanente não pode expirar após 99 turnos.");
+engine.commitTurn(bugWallState,1,[{characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a1"}]);
+assert.equal(bugWallState.teams[0].members[0].hp,100,
+  "A defesa destrutível deve absorver o dano recebido antes de reduzir a vida.");
+assert.equal(bugWallState.teams[0].members[0].shield,10,
+  "A defesa destrutível deve ser consumida pelo dano, sem desaparecer por completo.");
+
