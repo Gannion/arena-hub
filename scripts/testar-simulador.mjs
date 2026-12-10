@@ -2937,3 +2937,69 @@ assert.equal(chakraTotal(parasiticState.teams[1].chakra),5,
   "Parasitic Blossom deve remover um chakra e roubar outro antes do ganho de 3 chakras do turno inimigo.");
 assert.equal(chakraTotal(parasiticState.teams[0].chakra),1,
   "O chakra roubado por Parasitic Blossom deve ser transferido para a equipe de Madara.");
+
+// Redução permanente de dano: dano causado e dano recebido são dimensões distintas.
+const kibaPermanentOriginal=catalogAbilityById.get("shinobi-alliance-kiba-s--tail-rotating-fang-5");
+const kibaPermanentInterpretation=catalogInterpretationById.get("shinobi-alliance-kiba-s--tail-rotating-fang-5");
+const itachiPermanentOriginal=catalogAbilityById.get("et-susanoo-itachi-s--interrupting-slice-2");
+const itachiPermanentInterpretation=catalogInterpretationById.get("et-susanoo-itachi-s--interrupting-slice-2");
+const raikagePermanentOriginal=catalogAbilityById.get("et-sandaime-raikage-s--four-finger-nukite-1");
+const raikagePermanentInterpretation=catalogInterpretationById.get("et-sandaime-raikage-s--four-finger-nukite-1");
+for (const [ability, interpretation] of [
+  [kibaPermanentOriginal,kibaPermanentInterpretation],
+  [itachiPermanentOriginal,itachiPermanentInterpretation]
+]) {
+  assert.equal(engine.abilitySupport(ability,interpretation).supported,true,
+    ability.name + " deve suportar redução permanente do dano não-affliction causado.");
+}
+const raikageWithoutReplacement={...raikagePermanentInterpretation,
+  effects:raikagePermanentInterpretation.effects.filter((effect)=>effect.type!=="ability_replacement")};
+assert.equal(engine.abilitySupport(raikagePermanentOriginal,raikageWithoutReplacement).supported,true,
+  "Four Finger Nukite deve suportar redução permanente de dano recebido independentemente da substituição.");
+
+const followupAbility={id:"test-permanent-followup",character_variant_id:"a1",name:"Follow-up",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Physical","Instant"]};
+const enemyAttackAbility={id:"test-permanent-enemy-attack",character_variant_id:"b1",name:"Enemy Attack",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Physical","Instant"]};
+const followupInterpretation={ability_id:followupAbility.id,review_status:"manually_reviewed",
+  effects:[{type:"damage",target:"enemy",amount:20,evidence:"20 de dano",review_status:"manually_reviewed"}]};
+const enemyAttackInterpretation={ability_id:enemyAttackAbility.id,review_status:"manually_reviewed",
+  effects:[{type:"damage",target:"enemy",amount:15,evidence:"15 de dano",review_status:"manually_reviewed"}]};
+const kibaPermanentAbility={...kibaPermanentOriginal,character_variant_id:"a1"};
+const kibaPermanentData={characters,abilities:[kibaPermanentAbility,followupAbility,enemyAttackAbility],
+  interpretations:new Map([[kibaPermanentAbility.id,kibaPermanentInterpretation],
+    [followupAbility.id,followupInterpretation],[enemyAttackAbility.id,enemyAttackInterpretation]])};
+const kibaPermanentState=engine.createMatch({...teams,data:kibaPermanentData,maxHealth:100,maxRounds:8,seed:942});
+kibaPermanentState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+kibaPermanentState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+engine.commitTurn(kibaPermanentState,0,[{characterId:"a1",abilityId:kibaPermanentAbility.id,targetId:"b1"}]);
+assert.equal(kibaPermanentState.teams[1].members[0].hp,55,
+  "Tail Rotating Fang deve aplicar o dano perfurante antes de ativar as reduções permanentes.");
+assert.equal(kibaPermanentState.teams[0].members[0].damageDealtReduction,5,
+  "Tail Rotating Fang deve reduzir permanentemente o dano causado por Kiba.");
+assert.equal(kibaPermanentState.teams[1].members[0].damageDealtReduction,5,
+  "Tail Rotating Fang deve reduzir permanentemente o dano causado pelo inimigo.");
+assert.equal(kibaPermanentState.teams[0].members[0].damageDealtReductionUntil,Number.MAX_SAFE_INTEGER,
+  "A redução permanente não pode expirar após 99 turnos.");
+engine.commitTurn(kibaPermanentState,1,[]);
+engine.commitTurn(kibaPermanentState,0,[{characterId:"a1",abilityId:followupAbility.id,targetId:"b2"}]);
+assert.equal(kibaPermanentState.teams[1].members[1].hp,85,
+  "A redução permanente de Kiba deve subtrair 5 do dano não-affliction causado em turnos posteriores.");
+engine.commitTurn(kibaPermanentState,1,[{characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a1"}]);
+assert.equal(kibaPermanentState.teams[0].members[0].hp,90,
+  "A redução permanente aplicada ao inimigo também deve reduzir seu dano não-affliction causado.");
+
+const raikagePermanentAbility={...raikagePermanentOriginal,character_variant_id:"a1"};
+const raikagePermanentData={characters,abilities:[raikagePermanentAbility,enemyAttackAbility],
+  interpretations:new Map([[raikagePermanentAbility.id,raikageWithoutReplacement],
+    [enemyAttackAbility.id,enemyAttackInterpretation]])};
+const raikagePermanentState=engine.createMatch({...teams,data:raikagePermanentData,maxHealth:100,maxRounds:8,seed:943});
+raikagePermanentState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+raikagePermanentState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+engine.commitTurn(raikagePermanentState,0,[{characterId:"a1",abilityId:raikagePermanentAbility.id,targetId:"b1"}]);
+assert.equal(raikagePermanentState.teams[0].members[0].damageReduction,5,
+  "Four Finger Nukite deve conceder redução permanente de dano recebido ao Raikage.");
+engine.commitTurn(raikagePermanentState,1,[{characterId:"b1",abilityId:enemyAttackAbility.id,targetId:"a1"}]);
+assert.equal(raikagePermanentState.teams[0].members[0].hp,90,
+  "A redução permanente de dano recebido deve permanecer ativa e reduzir o dano posterior.");
+
