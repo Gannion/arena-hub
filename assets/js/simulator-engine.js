@@ -27,6 +27,8 @@
     const target = norm(effect.target);
     if (target === "enemies") return "all_enemies";
     if (target === "random ally") return "random_ally";
+    if (target === "self and allies") return "self_and_allies";
+    if (target === "self or ally") return "self_or_ally";
     return target;
   };
 
@@ -177,7 +179,7 @@
       effect.scope === "non_damage_effects" && duration(effect.duration) !== null &&
       ["offensive", "non_mental"].includes(effect.ability_scope) &&
       /pr[oó]xima habilidade ofensiva/.test(norm(effect.trigger));
-    if (type === "stun_immunity") return duration(effect.duration) !== null &&
+    if (type === "stun_immunity") return duration(effect.duration || effect.amount) !== null &&
       ["self", "ally", "self_and_allies", "self_or_ally"].includes(target) &&
       /atordo|stun/i.test(String(effect.evidence || "")) && !effect.trigger; 
     if (type === "effect_immunity") return target === "self" &&
@@ -1667,15 +1669,17 @@
         value: (target.suppressedMechanics || []).some((item) => item.mechanic === "invulnerability" && item.until >= state.round) ? "suprimida" : durationRemaining(effect, state.round) }));
     }
     if (type === "stun_immunity") {
-      const selected = targets.length ? targets : target === "self_and_allies" ? alive(own) : [actor];
+      const selected = target === "self_and_allies" ? alive(own) :
+        target === "self_or_ally" ? (targets.length ? targets : [actor]) : targets.length ? targets : [actor];
       selected.forEach((targetUnit) => {
         targetUnit.stunImmunities = (targetUnit.stunImmunities || []).filter((item) =>
           !(item.sourceId === actor.id && item.sourceAbilityId === ability.id));
         targetUnit.stunImmunities.push({ sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
-          until: effectUntil(state, side, targetUnit, durationRemaining(effect, state.round)) });
+          until: effectUntil(state, side, targetUnit, durationRemaining(effect.duration ? effect : { ...effect, duration: effect.amount }, state.round)) });
       });
+      const immunityDuration = durationRemaining(effect.duration ? effect : { ...effect, duration: effect.amount }, state.round);
       return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
-        value: "imune a atordoamento por " + durationRemaining(effect, state.round) + " turno(s)" }));
+        value: "imune a atordoamento por " + immunityDuration + " turno(s)" }));
     }
     if (type === "stun") {
       const selected = targets.length ? targets : alive(enemy);
