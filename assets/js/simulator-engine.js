@@ -344,6 +344,16 @@
       ["damage_reduction", "invulnerability", "shield", "damage_bonus_state"].includes(effect.type) &&
       duration(effect.duration) !== null)?.duration;
     const effects = rawEffects.map((effect) => {
+      if (effect.type === "damage_reduction" && number(effect.amount) === null) {
+        const amountMatch = String(effect.amount || effect.evidence || "").match(/^\\s*(\\d+)/);
+        if (amountMatch) effect = { ...effect, amount: Number(amountMatch[1]) };
+      }
+      if (effect.type === "damage_reduction" && !duration(effect.duration)) {
+        const durationText = [effect.evidence, ...(effect.limitations || []), interpretation?.review_notes]
+          .filter(Boolean).join(" ");
+        const durationMatch = norm(durationText).match(/(?:por|durante|for)\\s+(\\d+)\\s+turnos?/);
+        if (durationMatch) effect = { ...effect, duration: durationMatch[1] + " turnos" };
+      }
       if (effect.type === "affliction_immunity") effect = { ...effect, type: "damage_immunity", scope: "affliction" };
       if (effect.type === "stun_immunity" && !effect.duration && duration(effect.amount) !== null) {
         effect = { ...effect, duration: effect.amount };
