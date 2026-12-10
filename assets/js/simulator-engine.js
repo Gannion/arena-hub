@@ -147,6 +147,8 @@
     if (type === "cooldown_increase") return target === "countered_ability" &&
       Number.isInteger(number(effect.amount)) && number(effect.amount) > 0 &&
       /counter bem-sucedido/.test(norm(effect.trigger || ""));
+    if (type === "use_limit") return target === "self_ability" &&
+      Number.isInteger(number(effect.max_uses)) && number(effect.max_uses) > 0;
     if (type === "cooldown_suppression") {
       const turns = duration(effect.duration);
       return ["enemy", "all_enemies"].includes(target) && Number.isInteger(turns) &&
@@ -607,6 +609,7 @@
     const unit = {
       id: characterId, name: character.variant_name || character.base_name,
       hp: maxHealth, maxHp: maxHealth, alive: true, damageTaken: 0, shield: 0, damageReduction: 0,
+      abilityUseCounts: {},
       invulnerableUntil: 0, damageReductionUntil: 0, shieldUntil: 0, damageDealtReduction: 0, damageDealtReductionUntil: 0, effectImmunities: [], stunImmunities: [], effectSuppressions: [], invulnerabilityScopes: [], targetSpecificInvulnerabilities: [], removedAbilityIds: [], stunned: [], marks: [], markBonuses: [], damageBonuses: [], stacks: [], stackHistory: {}, abilityStates: [], costModifiers: [], suppressedMechanics: [], delayedDamage: [], damageOverTime: [], reactiveEffects: [], damageTakenBonuses: [], counterHistory: [], pendingConditionalDamage: [], cooldownFreezes: [], cooldownAccelerations: [], deathImmunities: [], damageImmunities: [], skillReplacements: [], usedThisTurn: false, cooldownReady: {},
       skills: skills.map((ability) => {
         const interpretation = data.interpretations.get(ability.id);
@@ -2108,6 +2111,10 @@
     if (!unit) return { ok: false, reason: "Personagem indisponível." };
     const record = unit.skills.find((item) => item.ability.id === action.abilityId);
     if (!record || !record.support.supported) return { ok: false, reason: "Habilidade fora do escopo do simulador." };
+    const useLimit = record.support.effects.find((effect) => effect.type === "use_limit");
+    if (useLimit && (unit.abilityUseCounts[action.abilityId] || 0) >= number(useLimit.max_uses)) {
+      return { ok: false, reason: "Limite de usos desta habilidade atingido." };
+    }
     if ((unit.removedAbilityIds || []).includes(action.abilityId))
       return { ok: false, reason: "Esta habilidade foi removida e não pode mais ser usada." };
     const activeReplacements = unit.skillReplacements.filter((item) => item.untilOwnTurn >= team.ownTurn);
@@ -2145,6 +2152,7 @@
       : action.targetId ? [action.targetId] : [];
     const reactive = interceptReactiveEffects(state, side, unit, record.ability, reactiveTargetIds, record.interpretation);
     unit.usedThisTurn = true;
+    unit.abilityUseCounts[action.abilityId] = (unit.abilityUseCounts[action.abilityId] || 0) + 1;
     const cooldown = Number(record.ability.cooldown);
     unit.cooldownReady[action.abilityId] = team.ownTurn + Math.max(0, cooldown) + 1;
     if (reactive.countered && Number.isInteger(reactive.cooldownIncrease) && reactive.cooldownIncrease > 0) {
