@@ -519,3 +519,10 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - Adicionadas regressões negativas para valor, alvo e duração inválidos, além de caso positivo para paralisação de todos os inimigos.
 - Os arquivos foram relidos após os commits. A consulta de GitHub Actions não encontrou execução associada ao commit de testes; testes/CI ainda não podem ser declarados aprovados.
 - Próxima revisão: aumento e reset de cooldown, especialmente efeitos sobre habilidade nomeada, habilidade recém-usada e gatilhos condicionais, sem generalizar para todo o kit.
+
+
+### Auditoria do simulador — aumento e reset de cooldown (10/12/2026)
+- Inventariados os registros explícitos de aumento/reset: Ash Pile Burning (alvos globais, duração não especificada), Black Panther Lightning (inimigo, +2 por 1 turno), Blazing Sword Stance (reset de duas habilidades nomeadas após gatilho ofensivo por 4 turnos), Spreading Amaterasu (reset após morte do alvo), Sasuke Mangekyo Sharingan (reset nomeado de Spreading Amaterasu), Clay Molds (reset após sequência), Izanami (aumento condicional do cooldown da habilidade counterada em +3), além de penalidades compostas de Itachi, Neji e Sakon.
+- Nenhuma dessas operações é equivalente à redução pontual aliada ou à paralisação temporária já suportadas. O motor ainda não possui resolução confiável de habilidade nomeada, aumento do cooldown base versus cooldown ativo, nem aplicação após gatilho/counter/morte/sequência.
+- Adicionadas regressões negativas explícitas para aumento global, aumento da habilidade counterada, reset de habilidade nomeada, reset após morte e reset após sequência. Esses casos permanecem inelegíveis até implementação com alvo, gatilho e temporização reproduzidos.
+- Próxima implementação segura: modelar aumento pontual de cooldown ativo em habilidade nomeada/recém-usada, com escopo e turno de aplicação explícitos; depois tratar reset nomeado sem gatilho e, por último, gatilhos condicionais.
