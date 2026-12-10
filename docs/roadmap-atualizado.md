@@ -531,3 +531,10 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - Nenhuma dessas operações é equivalente à redução pontual aliada ou à paralisação temporária já suportadas. O motor ainda não possui resolução confiável de habilidade nomeada, aumento do cooldown base versus cooldown ativo, nem aplicação após gatilho/counter/morte/sequência.
 - Adicionadas regressões negativas explícitas para aumento global, aumento da habilidade counterada, reset de habilidade nomeada, reset após morte e reset após sequência. Esses casos permanecem inelegíveis até implementação com alvo, gatilho e temporização reproduzidos.
 - Próxima implementação segura: modelar aumento pontual de cooldown ativo em habilidade nomeada/recém-usada, com escopo e turno de aplicação explícitos; depois tratar reset nomeado sem gatilho e, por último, gatilhos condicionais.
+
+
+- [x] Implementado o reset imediato e nomeado de cooldown: `cooldown_reset` só é elegível para `self_ability` com nome explícito, evidência literal de reset e ausência de gatilho; o motor exige exatamente uma habilidade correspondente no kit e já validada.
+- [x] Sasuke Mangekyo Sharingan agora reinicia apenas o cooldown ativo de Spreading Amaterasu, sem alterar cooldown base nem outras habilidades; cooldown inexistente/inativo não é criado nem modificado.
+- [x] Adicionada regressão positiva de runtime para cooldown ativo, habilidade não relacionada e turno de prontidão, além de negativos para reset após morte e reset genérico.
+- [ ] Próxima etapa: modelar separadamente o reset reativo de Blazing Sword Stance (Atsui), exigindo nova habilidade ofensiva que tenha Atsui como alvo durante a janela de 4 turnos; não confundir com o reset imediato já suportado.
+- [ ] Testes/CI deste conjunto ainda precisam ser executados em ambiente com Node e workflow disponível.
