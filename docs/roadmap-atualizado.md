@@ -496,3 +496,10 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - Corrigida a precedência lógica na validação de `damage_immunity`: evidência textual não pode contornar validação de alvo e duração.
 - Adicionado teste de regressão para imunidade malformada com alvo inimigo e duração ausente; os casos válidos de imunidade total e Affliction permanecem cobertos pelos testes existentes.
 - Próxima revisão: remoção de efeitos e escopos de remoção, mantendo casos com destinatário/escopo ambíguos fora do simulador até que a regra seja modelada integralmente.
+
+### Auditoria do simulador — remoção de efeitos (10/12/2026)
+- A rotina existente distingue remoção de habilidades ofensivas/defensivas da limpeza de efeitos ofensivos aplicados pelo time adversário.
+- Corrigida a normalização permissiva: escopos restritos a Affliction, Physical, Mental, Chakra ou habilidades de aliados do alvo não podem ser convertidos em remoção de todas as habilidades ofensivas.
+- Adicionada regressão para preservar a remoção geral de habilidades ofensivas próprias e rejeitar a ampliação indevida de remoção apenas de habilidades Affliction.
+- Permanecem fora do simulador os gatilhos condicionais de Tobi Sharingan e Dust Implode, a remoção de habilidades de aliados do alvo, os escopos físicos/mentais de Kiba e os casos com evidência insuficiente de destinatário.
+- A validação automatizada ainda precisa ser confirmada: não foi localizada execução de GitHub Actions para o commit de testes; não declarar CI aprovada até existir uma execução concluída.
