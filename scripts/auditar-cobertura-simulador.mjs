@@ -123,6 +123,18 @@ const interpretationAudit = {
   pending: pendingInterpretations
 };
 
+const interpretationIntegrityErrors = [
+  ...(missingInterpretations.length ? [`${missingInterpretations.length} habilidades sem interpretação`] : []),
+  ...(orphanInterpretations.length ? [`${orphanInterpretations.length} interpretações sem habilidade correspondente`] : []),
+  ...(duplicateInterpretationIds.length ? [`${new Set(duplicateInterpretationIds).size} IDs de interpretação duplicados`] : []),
+  ...(interpretationAudit.totals.effects_without_literal_evidence
+    ? [`${interpretationAudit.totals.effects_without_literal_evidence} efeitos sem evidência literal`]
+    : [])
+];
+if (interpretationIntegrityErrors.length) {
+  throw new Error(`Integridade da auditoria de interpretações: ${interpretationIntegrityErrors.join("; ")}.`);
+}
+
 const report = {
   generated_at: new Date().toISOString(),
   totals: {
