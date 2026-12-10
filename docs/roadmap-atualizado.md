@@ -503,3 +503,10 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - Adicionada regressão para preservar a remoção geral de habilidades ofensivas próprias e rejeitar a ampliação indevida de remoção apenas de habilidades Affliction.
 - Permanecem fora do simulador os gatilhos condicionais de Tobi Sharingan e Dust Implode, a remoção de habilidades de aliados do alvo, os escopos físicos/mentais de Kiba e os casos com evidência insuficiente de destinatário.
 - A validação automatizada ainda precisa ser confirmada: não foi localizada execução de GitHub Actions para o commit de testes; não declarar CI aprovada até existir uma execução concluída.
+
+### Auditoria do simulador — limites da limpeza por origem (10/12/2026)
+- Revisadas as coleções de estado do runtime e a origem registrada em cada entrada. A limpeza atual remove estados rastreados como originados no time adversário; entradas sem origem identificável permanecem intactas.
+- Adicionada regressão no mesmo alvo para garantir que estados de origem aliada e estados sem proveniência comprovada sobrevivam à limpeza, enquanto stun e supressão hostis são removidos.
+- O runtime não deve ampliar a limpeza para históricos de counter, imunidades, proteções, alterações de kit/substituições ou estados de habilitação de habilidades sem confirmação de que essas categorias são removíveis pela mecânica oficial. Esses estados permanecem fora da lista de limpeza.
+- A rotina de limpeza de efeitos não deve ser confundida com remoção de habilidades do personagem: são caminhos separados e possuem testes próprios.
+- A execução do workflow continua pendente; o commit de regressão não retornou execução GitHub Actions associada.
