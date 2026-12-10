@@ -1565,7 +1565,7 @@
       return [{ target: actor.name, effect: type, value: "invulnerável a " + protectedEnemy.name + " por " + durationRemaining(effect, state.round) + " turno(s)" }];
     }
     if (type === "invulnerability") {
-      const selected = targets.length ? targets : [actor];
+      const selected = targets.length ? targets : target === "self" ? [actor] : [];
       const scopes = Array.isArray(effect.scope) ? effect.scope.map(norm) : effect.scope ? [norm(effect.scope)] : [];
       const scopedImmunities = scopes.filter((item) => ["offensive", "helpful", "defensive"].includes(item));
       if (scopedImmunities.length) {
