@@ -168,6 +168,16 @@ assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_revi
   {type:"cooldown_suppression",target:"all_enemies",duration:"1 turn",evidence:"freeze enemy cooldowns",review_status:"manually_reviewed"}
 ]}).supported,true,
   "Paralisação explícita de cooldown de todos os inimigos por duração finita deve ser elegível.");
+for (const unsupportedCooldown of [
+  {type:"cooldown_increase",target:"all_enemies",amount:1,duration:"1 turn",evidence:"increase all enemy cooldowns",review_status:"manually_reviewed"},
+  {type:"cooldown_increase",target:"countered_ability",amount:3,trigger:"successful counter",evidence:"increase the countered ability cooldown",review_status:"manually_reviewed"},
+  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",evidence:"reset named ability cooldown",review_status:"manually_reviewed"},
+  {type:"cooldown_reset",target:"self_ability",trigger:"target dies",evidence:"reset cooldown after target death",review_status:"manually_reviewed"},
+  {type:"cooldown_reset",target:"self",evidence:"reset after a three-turn sequence",review_status:"manually_reviewed"}
+]) {
+  assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_reviewed",effects:[unsupportedCooldown]}).supported,false,
+    "Aumento e reset de cooldown ainda não modelados não podem ser aceitos como redução ou paralisação.");
+}
 const cooldownReductionInterpretations=new Map(interpretations);
 cooldownReductionInterpretations.set(longCooldownAbility.id,{review_status:"manually_reviewed",effects:[
   {type:"damage",target:"enemy",amount:5,evidence:"5 damage",review_status:"manually_reviewed"}
