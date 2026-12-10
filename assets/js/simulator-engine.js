@@ -117,7 +117,8 @@
     if (type === "target_specific_invulnerability") return target === "self" && duration(effect.duration) !== null;
     if (type === "damage_immunity") return duration(effect.duration) !== null &&
       ["self", "ally", "self_and_allies"].includes(target) &&
-      /^(?:all|affliction)$/.test(norm(effect.scope)) || /todo dano|all damage|dano affliction|affliction damage/i.test(String(effect.scope || effect.evidence || ""));
+      (/^(?:all|affliction)$/.test(norm(effect.scope)) ||
+       /todo dano|all damage|dano affliction|affliction damage/i.test(String(effect.scope || effect.evidence || "")));
     if (type === "death_immunity") return duration(effect.duration) !== null && ["self", "ally"].includes(target) && !effect.trigger;
     if (type === "stun") {
       const scopes = normalizeStunScopes(effect.scope);
