@@ -3509,9 +3509,9 @@ spreadingDeathState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
 spreadingDeathState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
 assert.equal(engine.abilitySupport(spreadingDeathAbility,spreadingDeathInterpretation).supported,true,
   "Reset de cooldown após morte do alvo deve ser elegível com habilidade nomeada.");
-sasukeDeath.cooldownReady[spreadingDeathAbility.id]=8;
 sasukeDeath.cooldownReady[sasukeDeathOther.id]=4;
 engine.commitTurn(spreadingDeathState,0,[{characterId:"a1",abilityId:spreadingDeathAbility.id,targetId:"b1"}]);
+sasukeDeath.cooldownReady[spreadingDeathAbility.id]=8;
 assert.ok(markedEnemy.reactiveEffects.some((item)=>item.type==="target_death_cooldown_reset" &&
   item.sourceId===sasukeDeath.id && item.affectedAbility==="Spreading Amaterasu"),
   "Spreading Amaterasu deve vincular o gatilho de morte somente ao inimigo escolhido.");
