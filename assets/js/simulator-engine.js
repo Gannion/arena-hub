@@ -656,7 +656,8 @@
       }
       const namedCooldownResets = (item.support.effects || []).filter((effect) => effect.type === "cooldown_reset");
       for (const effect of namedCooldownResets) {
-        const names = effect.trigger ? effect.affected_abilities : [effect.affected_ability];
+        const names = effect.trigger && Array.isArray(effect.affected_abilities)
+          ? effect.affected_abilities : [effect.affected_ability];
         const validNames = Array.isArray(names) && names.length > 0 && names.every((name) => {
           const matches = unit.skills.filter((candidate) => norm(candidate.ability.name) === norm(name));
           return matches.length === 1 && matches[0].support.supported;
