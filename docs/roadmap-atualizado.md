@@ -546,3 +546,11 @@ Workflow oficial **#321** passou com as regressões de stun, custo próprio, Mon
 - [x] Regressão adicional confirma que uma habilidade ofensiva direcionada a outro aliado não dispara o reset de Atsui.
 - [ ] Próxima etapa: reset condicional de Spreading Amaterasu quando o alvo morrer; modelar o evento de morte sem misturar com o reset reativo por alvo.
 - [ ] Testes/CI deste conjunto ainda precisam ser executados em ambiente com Node e workflow disponível.
+
+
+- [x] Susanoo Sasuke (S) — Spreading Amaterasu: reset condicional do cooldown da própria habilidade implementado quando o inimigo que recebeu a aplicação morre.
+- [x] O gatilho fica vinculado ao ID do alvo escolhido; a morte de outro personagem não dispara o reset. A morte pode decorrer de qualquer fonte de dano, conforme a descrição ("se o inimigo for morto").
+- [x] O evento é resolvido na transição vivo → morto em dano normal/Affliction e também em execução instantânea; o gatilho é consumido uma única vez.
+- [x] O reset altera somente o cooldown ativo de Spreading Amaterasu, se ainda estiver ativo; não cria cooldown, não modifica cooldown base nem outras habilidades.
+- [x] Adicionada regressão cobrindo armamento no alvo selecionado, sobrevivência sem reset, morte de alvo não marcado, morte do alvo marcado e consumo do gatilho.
+- [ ] Testes/CI desta etapa ainda precisam ser executados em ambiente com Node e workflow disponível; nenhuma execução foi presumida.
