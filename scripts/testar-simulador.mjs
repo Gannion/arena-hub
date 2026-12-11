@@ -3485,7 +3485,7 @@ assert.equal(engine.abilitySupport(removalFixtureAbility,narrowRemovalInterpreta
 const spreadingDeathAbility={id:"a1-spreading-death",character_variant_id:"a1",name:"Spreading Amaterasu",
   status:"confirmed",cooldown:"5",chakra_cost:{energy:[]},effect_type:["Affliction","Instant","Ranged"]};
 const sasukeDeathOther={id:"a1-spreading-other",character_variant_id:"a1",name:"Other Sasuke Skill",
-  status:"confirmed",cooldown:"2",chakra_cost:{energy:[]},effect_type:["Ninjutsu","Instant"]};
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Ninjutsu","Instant"]};
 const lethalEnemyAbility={id:"b1-spreading-lethal",character_variant_id:"b1",name:"Lethal Strike",
   status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Physical","Instant"]};
 const spreadingDeathInterpretation={review_status:"manually_reviewed",effects:[
@@ -3496,7 +3496,7 @@ const spreadingDeathInterpretation={review_status:"manually_reviewed",effects:[
 const spreadingDeathData={characters,abilities:[spreadingDeathAbility,sasukeDeathOther,lethalEnemyAbility],
   interpretations:new Map([
     [spreadingDeathAbility.id,spreadingDeathInterpretation],
-    [sasukeDeathOther.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:1,
+    [sasukeDeathOther.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:100,
       evidence:"1 damage",review_status:"manually_reviewed"}]}],
     [lethalEnemyAbility.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:100,
       evidence:"100 damage",review_status:"manually_reviewed"}]}]
@@ -3518,10 +3518,11 @@ assert.ok(markedEnemy.reactiveEffects.some((item)=>item.type==="target_death_coo
 assert.equal(sasukeDeath.cooldownReady[spreadingDeathAbility.id],8,
   "O cooldown não pode ser reiniciado enquanto o alvo estiver vivo.");
 engine.commitTurn(spreadingDeathState,1,[{characterId:"b1",abilityId:lethalEnemyAbility.id,targetId:"a2"}]);
+engine.commitTurn(spreadingDeathState,0,[{characterId:"a1",abilityId:sasukeDeathOther.id,targetId:"b2"}]);
 assert.equal(sasukeDeath.cooldownReady[spreadingDeathAbility.id],8,
   "Morte de outro inimigo não pode reiniciar o cooldown de Spreading Amaterasu.");
-engine.commitTurn(spreadingDeathState,0,[]);
-engine.commitTurn(spreadingDeathState,1,[{characterId:"b1",abilityId:lethalEnemyAbility.id,targetId:"b1"}]);
+engine.commitTurn(spreadingDeathState,1,[{characterId:"b1",abilityId:lethalEnemyAbility.id,targetId:"a2"}]);
+engine.commitTurn(spreadingDeathState,0,[{characterId:"a1",abilityId:sasukeDeathOther.id,targetId:"b1"}]);
 assert.equal(markedEnemy.alive,false,"O alvo marcado deve morrer no cenário de regressão.");
 assert.equal(sasukeDeath.cooldownReady[spreadingDeathAbility.id],spreadingDeathState.teams[0].ownTurn,
   "A morte do alvo marcado deve reiniciar o cooldown ativo de Spreading Amaterasu.");
