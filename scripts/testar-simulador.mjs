@@ -467,6 +467,21 @@ assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>ite
 assert.equal(engine.availableSkills(replaceState,0,replaceUnit).some((item)=>item.ability.id===replaceAlternate.id),false,
   "A habilidade substituta deve voltar a ficar indisponível após a janela.");
 
+const replacementBoundaryCases=[
+  {id:"a1-replace-multiple",name:"Multiple Replacement",effect:{type:"ability_replacement",target:"self_abilities",
+    affected_abilities:["Base Strike","Enhanced Strike"],duration:"2 turnos",review_status:"manually_reviewed"}},
+  {id:"a1-replace-enemy",name:"Enemy Replacement",effect:{type:"ability_replacement",target:"attacking_enemy",
+    affected_ability:"Enhanced Strike",duration:"2 turnos",review_status:"manually_reviewed"}},
+  {id:"a1-replace-no-window",name:"Unbounded Replacement",effect:{type:"ability_replacement",target:"self_ability",
+    affected_ability:"Enhanced Strike",review_status:"manually_reviewed"}}
+];
+for(const item of replacementBoundaryCases){
+  const ability={...replaceSource,id:item.id,name:item.name};
+  const interpretation={effects:[{type:"damage",target:"enemy",amount:1,evidence:"1 damage",review_status:"manually_reviewed"},item.effect]};
+  assert.equal(engine.abilitySupport(ability,interpretation).supported,false,
+    "Substituições múltiplas, aplicadas ao inimigo ou sem janela temporal explícita devem permanecer bloqueadas até terem runtime próprio: "+item.name);
+}
+
 const officialSasoriAbilities=JSON.parse(fs.readFileSync(new URL("../data/habilidades.json",import.meta.url),"utf8")).records;
 const officialSasoriRecords=JSON.parse(fs.readFileSync(new URL("../data/interpretacoes-habilidades.json",import.meta.url),"utf8")).records;
 const satetsu=officialSasoriAbilities.find((item)=>item.id==="sasori-of-the-red-sand-s--satetsu-kaiho-5");
