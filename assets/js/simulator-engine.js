@@ -147,6 +147,7 @@
     if (type === "cooldown_reset") {
       if (target !== "self_ability" || !/reset|reinici/i.test(String(effect.evidence || ""))) return false;
       if (!effect.trigger) return Boolean(effect.affected_ability);
+      if (/alvo morrer|target dies|target death/.test(norm(effect.trigger))) return Boolean(effect.affected_ability) && !effect.duration;
       const turns = duration(effect.duration);
       const names = Array.isArray(effect.affected_abilities) ? effect.affected_abilities : [];
       return Number.isInteger(turns) && turns > 0 && turns < 99 && names.length >= 1 &&
@@ -978,6 +979,33 @@
     refreshSourceBoundScalars(unit, ["shield"]);
   }
 
+  function resolveTargetDeathCooldownResets(state, target) {
+    const triggers = (target.reactiveEffects || []).filter((item) =>
+      item.type === "target_death_cooldown_reset" && !item.consumed);
+    for (const trigger of triggers) {
+      const source = state.teams[trigger.sourceSide]?.members.find((unit) =>
+        unit.id === trigger.sourceId && unit.alive);
+      if (source) {
+        const matches = source.skills.filter((item) =>
+          norm(item.ability.name) === norm(trigger.affectedAbility));
+        if (matches.length === 1) {
+          const abilityId = matches[0].ability.id;
+          const own = state.teams[trigger.sourceSide];
+          if (Number.isFinite(source.cooldownReady[abilityId]) &&
+              source.cooldownReady[abilityId] > own.ownTurn) {
+            source.cooldownReady[abilityId] = own.ownTurn;
+            state.log.push({ type: "reactive", round: state.round, side: trigger.sourceSide,
+              text: source.name + " reiniciou o cooldown de " + matches[0].ability.name +
+                " porque " + target.name + " foi derrotado." });
+          }
+        }
+      }
+      trigger.consumed = true;
+    }
+    target.reactiveEffects = (target.reactiveEffects || []).filter((item) =>
+      item.type !== "target_death_cooldown_reset");
+  }
+
   function terminateAbilityEffectsOnSourceDeath(state, sourceId) {
     const rules = (state.deathTerminations || []).filter((item) => item.sourceId === sourceId);
     if (!rules.length) return;
@@ -1041,7 +1069,7 @@
     const wasAlive = target.hp > 0;
     target.hp -= dealt;
     target.alive = target.hp > 0;
-    if (wasAlive && !target.alive) { target.deathRound = state.round; terminateAbilityEffectsOnSourceDeath(state, target.id); }
+    if (wasAlive && !target.alive) { target.deathRound = state.round; resolveTargetDeathCooldownResets(state, target); terminateAbilityEffectsOnSourceDeath(state, target.id); }
     sourceTeam.damageDealt += dealt;
     target.damageTaken += dealt;
     if (wasAlive && !target.alive) {
@@ -1079,6 +1107,19 @@
     const requestedTargetCount = targets.length;
     const type = norm(effect.type);
     const amount = number(effect.amount);
+    if (type === "cooldown_reset" && target === "self_ability" &&
+        /alvo morrer|target dies|target death/.test(norm(effect.trigger || ""))) {
+      const named = actor.skills.filter((item) => norm(item.ability.name) === norm(effect.affected_ability));
+      if (named.length !== 1) return [];
+      const selected = targets.filter((targetUnit) => targetUnit.id !== actor.id && targetUnit.alive);
+      selected.forEach((targetUnit) => targetUnit.reactiveEffects.push({
+        type: "target_death_cooldown_reset", mode: "marked_target",
+        sourceId: actor.id, sourceSide: side, sourceAbilityId: ability.id,
+        affectedAbility: named[0].ability.name, consumed: false
+      }));
+      return selected.map((targetUnit) => ({ target: targetUnit.name, effect: type,
+        value: "reset de " + named[0].ability.name + " armado até a morte deste alvo" }));
+    }
     if (type === "cooldown_reset" && target === "self_ability" && !effect.trigger) {
       const named = actor.skills.filter((item) => norm(item.ability.name) === norm(effect.affected_ability));
       if (named.length !== 1) return [];
@@ -1141,6 +1182,7 @@
         targetUnit.hp = 0;
         targetUnit.alive = false;
         targetUnit.deathRound = state.round;
+        resolveTargetDeathCooldownResets(state, targetUnit);
         terminateAbilityEffectsOnSourceDeath(state, targetUnit.id);
         own.knockouts += 1;
         own.lastElimination = { target: targetUnit.name, ability: ability.name };
