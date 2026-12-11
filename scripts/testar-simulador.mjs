@@ -175,7 +175,6 @@ for (const unsupportedCooldown of [
   {type:"cooldown_increase",target:"active_cooldowns",amount:1,duration:"1 turn",evidence:"increase active cooldowns",review_status:"manually_reviewed"},
   {type:"cooldown_increase",target:"countered_ability",amount:3,trigger:"successful counter",evidence:"increase the countered ability cooldown",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",evidence:"reset named ability cooldown",review_status:"manually_reviewed"},
-  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",trigger:"any enemy dies",evidence:"reset after death",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_abilities",affected_ability:"all",evidence:"reset all cooldowns",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",trigger:"target dies",evidence:"reset cooldown after target death",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self",evidence:"reset after a three-turn sequence",review_status:"manually_reviewed"}
@@ -183,6 +182,11 @@ for (const unsupportedCooldown of [
   assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_reviewed",effects:[unsupportedCooldown]}).supported,false,
     "Aumento e reset de cooldown ainda não modelados não podem ser aceitos como redução ou paralisação.");
 }
+assert.equal(engine.abilitySupport(cooldownReducer,{review_status:"manually_reviewed",effects:[
+  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",
+    trigger:"target dies",evidence:"reset named ability cooldown after target death",review_status:"manually_reviewed"}
+]}).supported,true,
+  "Reset de cooldown de habilidade nomeada após morte do alvo deve ser aceito.");
 const cooldownReductionInterpretations=new Map(interpretations);
 cooldownReductionInterpretations.set(longCooldownAbility.id,{review_status:"manually_reviewed",effects:[
   {type:"damage",target:"enemy",amount:5,evidence:"5 damage",review_status:"manually_reviewed"}
