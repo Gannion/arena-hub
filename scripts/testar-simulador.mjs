@@ -175,7 +175,7 @@ for (const unsupportedCooldown of [
   {type:"cooldown_increase",target:"active_cooldowns",amount:1,duration:"1 turn",evidence:"increase active cooldowns",review_status:"manually_reviewed"},
   {type:"cooldown_increase",target:"countered_ability",amount:3,trigger:"successful counter",evidence:"increase the countered ability cooldown",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",evidence:"reset named ability cooldown",review_status:"manually_reviewed"},
-  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",trigger:"target dies",evidence:"reset after death",review_status:"manually_reviewed"},
+  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",trigger:"any enemy dies",evidence:"reset after death",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_abilities",affected_ability:"all",evidence:"reset all cooldowns",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self_ability",trigger:"target dies",evidence:"reset cooldown after target death",review_status:"manually_reviewed"},
   {type:"cooldown_reset",target:"self",evidence:"reset after a three-turn sequence",review_status:"manually_reviewed"}
