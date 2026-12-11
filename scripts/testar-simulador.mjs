@@ -3479,3 +3479,53 @@ assert.equal(engine.abilitySupport(removalFixtureAbility,broadRemovalInterpretat
   "Remoção explícita de todas as habilidades ofensivas próprias deve continuar elegível.");
 assert.equal(engine.abilitySupport(removalFixtureAbility,narrowRemovalInterpretation).supported,false,
   "Remoção limitada a habilidades Affliction ofensivas não pode ser ampliada para todas as ofensivas.");
+
+
+// Susanoo Sasuke (S) — Spreading Amaterasu: reset only when the marked target dies.
+const spreadingDeathAbility={id:"a1-spreading-death",character_variant_id:"a1",name:"Spreading Amaterasu",
+  status:"confirmed",cooldown:"5",chakra_cost:{energy:[]},effect_type:["Affliction","Instant","Ranged"]};
+const sasukeDeathOther={id:"a1-spreading-other",character_variant_id:"a1",name:"Other Sasuke Skill",
+  status:"confirmed",cooldown:"2",chakra_cost:{energy:[]},effect_type:["Ninjutsu","Instant"]};
+const lethalEnemyAbility={id:"b1-spreading-lethal",character_variant_id:"b1",name:"Lethal Strike",
+  status:"confirmed",cooldown:"0",chakra_cost:{energy:[]},effect_type:["Physical","Instant"]};
+const spreadingDeathInterpretation={review_status:"manually_reviewed",effects:[
+  {type:"cooldown_reset",target:"self_ability",affected_ability:"Spreading Amaterasu",
+    trigger:"alvo morrer",evidence:"O tempo de recarga será reiniciado se o inimigo for morto.",
+    review_status:"manually_reviewed",confidence:"high"}
+]};
+const spreadingDeathData={characters,abilities:[spreadingDeathAbility,sasukeDeathOther,lethalEnemyAbility],
+  interpretations:new Map([
+    [spreadingDeathAbility.id,spreadingDeathInterpretation],
+    [sasukeDeathOther.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:1,
+      evidence:"1 damage",review_status:"manually_reviewed"}]}],
+    [lethalEnemyAbility.id,{review_status:"manually_reviewed",effects:[{type:"damage",target:"enemy",amount:100,
+      evidence:"100 damage",review_status:"manually_reviewed"}]}]
+  ])};
+const spreadingDeathState=engine.createMatch({...teams,data:spreadingDeathData,maxHealth:100,maxRounds:8,seed:957});
+const sasukeDeath=spreadingDeathState.teams[0].members[0];
+const markedEnemy=spreadingDeathState.teams[1].members[0];
+const unmarkedEnemy=spreadingDeathState.teams[1].members[1];
+spreadingDeathState.teams[0].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+spreadingDeathState.teams[1].chakra={Tai:5,Blood:5,Nin:5,Gen:5};
+assert.equal(engine.abilitySupport(spreadingDeathAbility,spreadingDeathInterpretation).supported,true,
+  "Reset de cooldown após morte do alvo deve ser elegível com habilidade nomeada.");
+sasukeDeath.cooldownReady[spreadingDeathAbility.id]=8;
+sasukeDeath.cooldownReady[sasukeDeathOther.id]=4;
+engine.commitTurn(spreadingDeathState,0,[{characterId:"a1",abilityId:spreadingDeathAbility.id,targetId:"b1"}]);
+assert.ok(markedEnemy.reactiveEffects.some((item)=>item.type==="target_death_cooldown_reset" &&
+  item.sourceId===sasukeDeath.id && item.affectedAbility==="Spreading Amaterasu"),
+  "Spreading Amaterasu deve vincular o gatilho de morte somente ao inimigo escolhido.");
+assert.equal(sasukeDeath.cooldownReady[spreadingDeathAbility.id],8,
+  "O cooldown não pode ser reiniciado enquanto o alvo estiver vivo.");
+engine.commitTurn(spreadingDeathState,1,[{characterId:"b1",abilityId:lethalEnemyAbility.id,targetId:"a2"}]);
+assert.equal(sasukeDeath.cooldownReady[spreadingDeathAbility.id],8,
+  "Morte de outro inimigo não pode reiniciar o cooldown de Spreading Amaterasu.");
+engine.commitTurn(spreadingDeathState,0,[]);
+engine.commitTurn(spreadingDeathState,1,[{characterId:"b1",abilityId:lethalEnemyAbility.id,targetId:"b1"}]);
+assert.equal(markedEnemy.alive,false,"O alvo marcado deve morrer no cenário de regressão.");
+assert.equal(sasukeDeath.cooldownReady[spreadingDeathAbility.id],spreadingDeathState.teams[0].ownTurn,
+  "A morte do alvo marcado deve reiniciar o cooldown ativo de Spreading Amaterasu.");
+assert.equal(sasukeDeath.cooldownReady[sasukeDeathOther.id],4,
+  "O gatilho de morte não pode alterar cooldowns de outras habilidades.");
+assert.equal(markedEnemy.reactiveEffects.some((item)=>item.type==="target_death_cooldown_reset"),false,
+  "O gatilho deve ser consumido após a morte, sem disparos duplicados.");
