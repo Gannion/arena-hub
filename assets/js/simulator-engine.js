@@ -213,7 +213,7 @@
     if (type === "effect_termination") {
       const trigger = norm(effect.trigger);
       const counterEnd = target === "self_ability" &&
-        /counter bem-sucedido|ap[oó]s counterar o primeiro atacante/i.test(trigger);
+        /counter bem-sucedido|ap[oó]s counterar o primeiro atacante|nova habilidade do alvo counterada/i.test(trigger);
       const deathEnd = ["self", "self_ability", "enemy", "all_enemies", "all_targets", "self_and_allies"].includes(target) &&
         /morte|morrer|morto|dies|death/i.test(trigger);
       return counterEnd || deathEnd;
