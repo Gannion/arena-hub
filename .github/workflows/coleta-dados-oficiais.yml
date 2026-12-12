@@ -1,33 +1,6 @@
 name: Coletar dados oficiais do jogo
-# Semantic graph generation and regression checks run before refreshing official snapshots.
-
+# Execução deliberada ou semanal. Não executar a cada publicação de código.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "scripts/coletar-dados-oficiais.mjs"
-      - "assets/js/app.js"
-      - "data/interpretacoes-habilidades.json"
-      - "data/utilitarios-remocao-efeitos.json"
-      - "data/utilitarios-disrupcao-inimiga.json"
-      - "data/habilidades.json"
-      - "data/personagens.json"
-      - "data/updates/**"
-      - "data/importacao-oficial/revisao-major-update-2.1.4.json"
-      - "scripts/testar-major-update-2.1.4.mjs"
-      - "data/schemas/**"
-      - "data/sinergias.json"
-      - "scripts/validar-sinergias.mjs"
-      - "scripts/validar-interpretacoes.mjs"
-      - "scripts/auditar-cobertura-sinergias.mjs"
-      - "scripts/gerar-grafo-sinergias.mjs"
-      - "scripts/testar-grafo-sinergias.mjs"
-      - "scripts/testar-discovery-sinergias.mjs"
-      - "assets/js/simulator-engine.js"
-      - "assets/js/simulator-ui.js"
-      - "scripts/testar-simulador.mjs"
-      - "scripts/testar-montador-equipes.mjs"
-      - ".github/workflows/coleta-dados-oficiais.yml"
   workflow_dispatch:
   schedule:
     - cron: "17 8 * * 5"

@@ -3,14 +3,14 @@ name: Auditoria autônoma do Arena Hub
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 8 * * *"
+    - cron: "17 8 * * 1"
 
 permissions:
   contents: read
 
 concurrency:
   group: arena-hub-autonomous-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   audit:

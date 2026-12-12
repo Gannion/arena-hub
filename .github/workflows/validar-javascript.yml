@@ -1,13 +1,6 @@
 name: Validar JavaScript e dados semânticos
+# Sem execução automática em cada push para evitar uma fila de notificações durante o desenvolvimento.
 on:
-  push:
-    branches: [main]
-    paths:
-      - "assets/js/**"
-      - "scripts/**"
-      - "data/**"
-      - ".github/workflows/validar-javascript.yml"
-      - ".github/workflows/auditoria-autonoma.yml"
   pull_request:
     paths:
       - "assets/js/**"
@@ -16,8 +9,14 @@ on:
       - ".github/workflows/validar-javascript.yml"
       - ".github/workflows/auditoria-autonoma.yml"
   workflow_dispatch:
+
+concurrency:
+  group: arena-hub-validation-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
+
 jobs:
   validation:
     runs-on: ubuntu-latest

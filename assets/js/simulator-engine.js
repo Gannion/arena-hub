@@ -146,7 +146,7 @@
       ["ally", "ally_abilities"].includes(target);
     if (type === "cooldown_reset") {
       if (target !== "self_ability" || !/reset|reinici/i.test(String(effect.evidence || ""))) return false;
-      if (!effect.trigger) return false;
+      if (!effect.trigger) return Boolean(effect.affected_ability) && norm(effect.evidence).includes(norm(effect.affected_ability));
       if (/alvo morrer|target dies|target death/.test(norm(effect.trigger))) return Boolean(effect.affected_ability) && !effect.duration;
       const turns = duration(effect.duration);
       const names = Array.isArray(effect.affected_abilities) ? effect.affected_abilities : [];
