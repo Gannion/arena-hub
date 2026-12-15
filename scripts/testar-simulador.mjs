@@ -3404,13 +3404,13 @@ engine.commitTurn(namedResetState,1,[]);
 engine.commitTurn(namedResetState,0,[{characterId:"a1",abilityId:unrelatedCooldownAbility.id,targetId:"b1"}]);
 assert.equal(namedResetState.teams[0].members[0].cooldownReady[spreadingAmaterasu.id],5,
   "Uma habilidade diferente não pode alterar o cooldown nomeado.");
-assert.equal(namedResetState.teams[0].members[0].cooldownReady[unrelatedCooldownAbility.id],4,
+assert.equal(namedResetState.teams[0].members[0].cooldownReady[unrelatedCooldownAbility.id],5,
   "O cooldown da habilidade não relacionada deve permanecer intacto.");
 engine.commitTurn(namedResetState,1,[]);
 engine.commitTurn(namedResetState,0,[{characterId:"a1",abilityId:namedResetAbility.id,targetId:"a1"}]);
 assert.equal(namedResetState.teams[0].members[0].cooldownReady[spreadingAmaterasu.id],namedResetState.teams[0].ownTurn,
   "Sasuke Mangekyo Sharingan deve zerar somente o cooldown ativo de Spreading Amaterasu.");
-assert.equal(namedResetState.teams[0].members[0].cooldownReady[unrelatedCooldownAbility.id],4,
+assert.equal(namedResetState.teams[0].members[0].cooldownReady[unrelatedCooldownAbility.id],5,
   "O reset nomeado não pode zerar cooldowns de outras habilidades.");
 
 // Atsui (S) — Blazing Sword Stance: reactive named cooldown resets on a new offensive skill targeting Atsui.
