@@ -548,6 +548,7 @@
           '<div class="synergy-team-members-line">' + members.map((character) => '<span>' + escapeHtml(nameOf(character)) + '</span>').join(' · ') + '</div>' +
           '<section class="analysis-evidence"><strong>Plano estratégico da equipe</strong><p class="meta">' +
           escapeHtml(team.strategy.description) + '</p><p class="meta">' +
+          (team.resourceConflicts ? '<b>Atenção:</b> foram identificados ' + team.resourceConflicts + ' conflito(s) de custo de recurso com base nas interpretações revisadas. ' : '') +
           (team.fallback ? 'Esta composição foi montada por cobertura dos kits; não foi encontrada evidência suficiente para classificá-la como sinergia confirmada.' :
             'A estratégia foi selecionada pelas relações registradas entre os integrantes e pela variedade de recursos encontrados nas habilidades.') +
           '</p></section><h5>Como as habilidades dos integrantes podem interagir</h5>' + relationMarkup +
