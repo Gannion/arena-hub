@@ -272,7 +272,7 @@
             resourceConflicts };
         }).sort((x, y) => y.score - x.score);
         thirdOptions.slice(0, 5).forEach((option) => {
-          seeds.push({ ids: option.ids, strategy, score: option.score });
+          seeds.push({ ids: option.ids, strategy, score: option.score, resourceConflicts: option.resourceConflicts });
         });
       }
     });
