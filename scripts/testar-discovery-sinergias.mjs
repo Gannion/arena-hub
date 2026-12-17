@@ -220,3 +220,8 @@ assert.equal(sandbox.teamResourceConflictCount(["a", "b"], resourceConflictProfi
   "Equipes sem conflito revisado de custo devem permanecer sem penalidade.");
 assert.equal(sandbox.teamResourceConflictCount(["a", "resource-conflict"], resourceConflictProfiles), 1,
   "O motor deve incorporar conflitos revisados de aumento de custo entre aliados.");
+assert.ok(
+  sandbox.teamResourceConflictCount(["a", "resource-conflict"], resourceConflictProfiles) >
+    sandbox.teamResourceConflictCount(["a", "b"], resourceConflictProfiles),
+  "Uma equipe com conflito revisado deve receber uma penalidade maior que uma equipe sem conflito."
+);
