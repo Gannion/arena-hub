@@ -203,6 +203,16 @@
     return [...strongestByRelation.values()].reduce((sum, strength) => sum + strength, 0);
   }
 
+  function teamResourceConflictCount(ids, profiles) {
+    if (typeof pairResourceConflicts !== "function") return 0;
+    try {
+      return pairResourceConflicts(ids.map((id) => profiles.get(id)).filter(Boolean)).length;
+    } catch (error) {
+      console.warn("Não foi possível avaliar conflitos de recurso da equipe:", error);
+      return 0;
+    }
+  }
+
   function teamPairRecords(ids, pairMap) {
     return [[ids[0], ids[1]], [ids[0], ids[2]], [ids[1], ids[2]]]
       .map(([a, b]) => pairMap.get(pairKey(a, b))).filter(Boolean);
@@ -223,11 +233,13 @@
           const ids = [...pinnedIds, character.id];
           const links = teamPairRecords(ids, pairMap);
           const conflicts = links.reduce((sum, record) => sum + record.conflicts, 0);
+          const resourceConflicts = teamResourceConflictCount(ids, profiles);
           const roles = teamCoverage(ids.map((id) => profiles.get(id))).filter((role) => role.count > 0).length;
           const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
           return { ids, score: teamCategoryScore(ids, pairMap, strategy.id) * 10 +
             links.reduce((sum, record) => sum + pairEvidenceScore(record, strategy.id), 0) +
-            roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
+            roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 - resourceConflicts * 10,
+            resourceConflicts };
         }).sort((a, b) => b.score - a.score || a.ids[2].localeCompare(b.ids[2]));
         ranked.slice(0, 12).forEach((option) => seeds.push({ ...option, strategy }));
       });
@@ -250,12 +262,14 @@
           const ids = [a, b, character.id];
           const links = teamPairRecords(ids, pairMap);
           const conflicts = links.reduce((sum, record) => sum + record.conflicts, 0);
+          const resourceConflicts = teamResourceConflictCount(ids, profiles);
           const roles = teamCoverage(ids.map((id) => profiles.get(id))).filter((role) => role.count > 0).length;
           const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
           return { character, ids, score:
             teamCategoryScore(ids, pairMap, strategy.id) * 10 +
             links.reduce((sum, record) => sum + pairEvidenceScore(record, strategy.id), 0) +
-            roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 };
+            roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 - resourceConflicts * 10,
+            resourceConflicts };
         }).sort((x, y) => y.score - x.score);
         thirdOptions.slice(0, 5).forEach((option) => {
           seeds.push({ ids: option.ids, strategy, score: option.score });
@@ -282,7 +296,9 @@
       const utilities = teamUtilityScore(ids);
       const sequences = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
       const skills = teamProfiles.reduce((sum, profile) => sum + profile.skills.length, 0);
-      candidates.push({ key, ids, score: roles * 3 + utilities * 2 + Math.min(sequences, 6) + skills * 0.05 });
+      const resourceConflicts = teamResourceConflictCount(ids, profiles);
+      candidates.push({ key, ids, resourceConflicts,
+        score: roles * 3 + utilities * 2 + Math.min(sequences, 6) + skills * 0.05 - resourceConflicts * 10 });
     };
     if (pinnedIds.length === 2) {
       ranked.filter((entry) => !pinnedIds.includes(entry.character.id)).slice(0, 24)
@@ -305,7 +321,7 @@
       ids: candidate.ids,
       strategy: { label: index === 0 ? "Cobertura complementar" : "Alternativa de cobertura",
         description: "Composição alternativa baseada na variedade de funções e recursos dos kits. Não foi encontrada evidência suficiente para classificá-la como sinergia confirmada." },
-      score: candidate.score, fallback: true
+      score: candidate.score, resourceConflicts: candidate.resourceConflicts, fallback: true
     }));
   }
 
