@@ -41,6 +41,7 @@ const extracted = [
   extractFunction(discoverySource, "relationStrength"),
   extractFunction(discoverySource, "pairEvidenceScore"),
   extractFunction(discoverySource, "selectDiversePairSeeds"),
+  extractFunction(discoverySource, "teamResourceConflictCount"),
   extractFunction(discoverySource, "teamPairRecords"),
   extractFunction(discoverySource, "teamCategoryScore"),
   extractFunction(discoverySource, "buildTeamSeeds"),
@@ -56,7 +57,8 @@ const sandbox = {
   pairKey: (a, b) => [a, b].sort().join("|"),
   teamCoverage: () => [{ count: 1 }, { count: 1 }],
   explicitInternalCombos: () => [],
-  teamUtilityScore: () => 0
+  teamUtilityScore: () => 0,
+  pairResourceConflicts: (profiles) => profiles.some((profile) => profile.character.id === "resource-conflict") ? [{ type: "reviewed-cost-conflict" }] : []
 };
 vm.createContext(sandbox);
 vm.runInContext(extracted, sandbox);
@@ -207,3 +209,14 @@ assert.ok(discoverySource.includes("Sugestão inicial") &&
 assert.ok(simulatorUI.includes('kind: "simulation_batch"') &&
   simulatorUI.includes('kind: "simulation"'),
   "As simulações manuais e em lote precisam ser registradas localmente como evidência simulada.");
+
+
+const resourceConflictProfiles = new Map([
+  ["a", { character: { id: "a" }, skills: [] }],
+  ["b", { character: { id: "b" }, skills: [] }],
+  ["resource-conflict", { character: { id: "resource-conflict" }, skills: [] }]
+]);
+assert.equal(sandbox.teamResourceConflictCount(["a", "b"], resourceConflictProfiles), 0,
+  "Equipes sem conflito revisado de custo devem permanecer sem penalidade.");
+assert.equal(sandbox.teamResourceConflictCount(["a", "resource-conflict"], resourceConflictProfiles), 1,
+  "O motor deve incorporar conflitos revisados de aumento de custo entre aliados.");
