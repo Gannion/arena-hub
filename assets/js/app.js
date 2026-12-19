@@ -630,12 +630,31 @@ function decodeCollectionCode(code) {
   })) : [];
   return { unlocked_character_ids: unlocked, in_progress_character_ids: inProgress, saved_teams: teams };
 }
+function showCollectionCopyFeedback(message, success = true) {
+  const previous = document.getElementById("collection-copy-feedback");
+  if (previous) previous.remove();
+  const feedback = document.createElement("div");
+  feedback.id = "collection-copy-feedback";
+  feedback.setAttribute("role", "status");
+  feedback.setAttribute("aria-live", "polite");
+  feedback.textContent = (success ? "✓ " : "⚠ ") + message;
+  Object.assign(feedback.style, {
+    position: "fixed", left: "50%", bottom: "24px", transform: "translateX(-50%)",
+    zIndex: "9999", maxWidth: "min(92vw, 440px)", padding: "12px 18px",
+    borderRadius: "10px", background: success ? "#173d31" : "#59401b",
+    color: "#fff", boxShadow: "0 8px 28px rgba(0,0,0,.28)",
+    fontSize: "14px", fontWeight: "600", textAlign: "center"
+  });
+  document.body.appendChild(feedback);
+  window.setTimeout(() => feedback.remove(), 3600);
+}
+
 async function exportCollection() {
   const code = encodeCollectionCode();
   try {
     if (navigator.clipboard?.writeText && window.isSecureContext) {
       await navigator.clipboard.writeText(code);
-      window.alert("Backup do Arena Hub copiado! O código começa com AH2-. Guarde-o para restaurar sua coleção em outro navegador ou aparelho.");
+      showCollectionCopyFeedback("Código do Arena Hub copiado para a área de transferência.");
       return;
     }
 
@@ -652,7 +671,7 @@ async function exportCollection() {
     field.remove();
 
     if (copied) {
-      window.alert("Backup do Arena Hub copiado! Confira se o código começa com AH2-.");
+      showCollectionCopyFeedback("Código do Arena Hub copiado para a área de transferência.");
       return;
     }
     throw new Error("O navegador bloqueou a cópia automática.");
