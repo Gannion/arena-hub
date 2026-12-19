@@ -92,26 +92,31 @@
   }
 
   function selectDiversePairSeeds(records, category, anchorId = "", limit = 24) {
-    const ranked = records
-      .filter((record) => relationStrength(record, category) > 0)
-      .sort((a, b) => relationStrength(b, category) - relationStrength(a, category) ||
-        b.reviewed - a.reviewed || a.ids.join("|").localeCompare(b.ids.join("|")));
+    const remaining = records.filter((record) => relationStrength(record, category) > 0);
     const selected = [];
     const selectedKeys = new Set();
     const endpointCounts = new Map();
     const endpointUse = (record) => record.ids.filter((id) => id !== anchorId);
-    for (const maxUse of [1, 2, 3]) {
-      for (const record of ranked) {
-        if (selected.length >= limit) break;
-        const key = record.ids.slice().sort().join("|");
-        if (selectedKeys.has(key)) continue;
-        const endpoints = endpointUse(record);
-        if (endpoints.some((id) => (endpointCounts.get(id) || 0) >= maxUse)) continue;
-        selected.push(record);
-        selectedKeys.add(key);
-        endpoints.forEach((id) => endpointCounts.set(id, (endpointCounts.get(id) || 0) + 1));
-      }
-      if (selected.length >= limit) break;
+    // Seleção gulosa com penalidade de concentração: pares com força equivalente
+    // alternam entre personagens em vez de favorecer sempre o mesmo consumidor
+    // de uma regra revisada. A âncora fica fora da contagem, pois é obrigatória.
+    while (selected.length < limit && remaining.length) {
+      remaining.sort((a, b) => {
+        const adjusted = (record) => {
+          const endpoints = endpointUse(record);
+          const concentration = endpoints.reduce((sum, id) => sum + (endpointCounts.get(id) || 0), 0);
+          return relationStrength(record, category) / (1 + concentration);
+        };
+        return adjusted(b) - adjusted(a) ||
+          relationStrength(b, category) - relationStrength(a, category) ||
+          a.ids.slice().sort().join("|").localeCompare(b.ids.slice().sort().join("|"));
+      });
+      const next = remaining.shift();
+      const key = next.ids.slice().sort().join("|");
+      if (selectedKeys.has(key)) continue;
+      selected.push(next);
+      selectedKeys.add(key);
+      endpointUse(next).forEach((id) => endpointCounts.set(id, (endpointCounts.get(id) || 0) + 1));
     }
     return selected;
   }
@@ -196,7 +201,9 @@
       if (GRAPH_CONFLICT_RELATIONS.has(item.relation) || /conflict|suppression_conflict|trigger_conflict/i.test(item.relation || "")) return;
       const match = category ? Boolean(strategyDefinitions.find((strategy) => strategy.id === category)?.relations.test(item.relation || "")) : true;
       if (!match) return;
-      const strength = item.reviewed ? 5 : 1;
+      // Evidência revisada vale mais, mas não pode dominar sozinha o ranking:
+      // uma regra curada como exemplo não deve transformar seu consumidor em favorito.
+      const strength = item.reviewed ? 2 : 1;
       strongestByRelation.set(item.relation, Math.max(strongestByRelation.get(item.relation) || 0, strength));
     });
     // Várias habilidades gerando candidatos da mesma família não devem inflar a nota do par.
@@ -236,8 +243,7 @@
           const resourceConflicts = teamResourceConflictCount(ids, profiles);
           const roles = teamCoverage(ids.map((id) => profiles.get(id))).filter((role) => role.count > 0).length;
           const internal = ids.reduce((sum, id) => sum + explicitInternalCombos(id).length, 0);
-          return { ids, score: teamCategoryScore(ids, pairMap, strategy.id) * 10 +
-            links.reduce((sum, record) => sum + pairEvidenceScore(record, strategy.id), 0) +
+          return { ids, score: teamCategoryScore(ids, pairMap, strategy.id) * 2 +
             roles * 2 + Math.min(internal, 4) + teamUtilityScore(ids) - conflicts * 8 - resourceConflicts * 10,
             resourceConflicts };
         }).sort((a, b) => b.score - a.score || a.ids[2].localeCompare(b.ids[2]));
