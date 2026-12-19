@@ -1,5 +1,10 @@
 const $ = (selector) => document.querySelector(selector);
 
+// Ponto de entrada prioritário: a exportação não depende da inicialização do restante do app.
+window.ArenaHubExportCollection = () => exportCollection();
+const earlyExportButton = document.getElementById("export-collection");
+if (earlyExportButton) earlyExportButton.addEventListener("click", () => window.ArenaHubExportCollection());
+
 let characters = [];
 let gameImages = { characters: {}, abilities: {} };
 let abilities = [];
@@ -736,8 +741,6 @@ function exportCollection() {
 
 // Registra o botão de backup junto da própria função, antes dos demais módulos.
 // Assim, um erro posterior na inicialização de outra área não desativa a exportação.
-const collectionExportButton = $("#export-collection");
-if (collectionExportButton) collectionExportButton.addEventListener("click", exportCollection);
 
 async function importCollection(source) {
   if (!source) return;
