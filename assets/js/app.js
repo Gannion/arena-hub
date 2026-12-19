@@ -733,6 +733,12 @@ function exportCollection() {
   field.focus();
   field.select();
 }
+
+// Registra o botão de backup junto da própria função, antes dos demais módulos.
+// Assim, um erro posterior na inicialização de outra área não desativa a exportação.
+const collectionExportButton = $("#export-collection");
+if (collectionExportButton) collectionExportButton.addEventListener("click", exportCollection);
+
 async function importCollection(source) {
   if (!source) return;
   try {
@@ -2211,7 +2217,6 @@ loadData();
 
 $("#collection-search").addEventListener("input", renderCollection);
 
-$("#export-collection").addEventListener("click", exportCollection);
 $("#import-collection-button").addEventListener("click", () => {
   const code = window.prompt("Cole aqui o código de backup do Arena Hub:");
   if (code) importCollection(code);
