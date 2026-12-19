@@ -633,11 +633,31 @@ function decodeCollectionCode(code) {
 async function exportCollection() {
   const code = encodeCollectionCode();
   try {
-    if (!navigator.clipboard?.writeText) throw new Error("Área de transferência indisponível");
-    await navigator.clipboard.writeText(code);
-    window.alert("Código da coleção copiado! Guarde-o para restaurar sua coleção em outro navegador ou aparelho.");
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText(code);
+      window.alert("Backup do Arena Hub copiado! O código começa com AH2-. Guarde-o para restaurar sua coleção em outro navegador ou aparelho.");
+      return;
+    }
+
+    const field = document.createElement("textarea");
+    field.value = code;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    field.style.pointerEvents = "none";
+    document.body.appendChild(field);
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+    const copied = document.execCommand("copy");
+    field.remove();
+
+    if (copied) {
+      window.alert("Backup do Arena Hub copiado! Confira se o código começa com AH2-.");
+      return;
+    }
+    throw new Error("O navegador bloqueou a cópia automática.");
   } catch (error) {
-    window.prompt("Copie o código de backup da sua coleção:", code);
+    window.prompt("Não foi possível copiar automaticamente. Copie o backup do Arena Hub abaixo (ele deve começar com AH2-):", code);
   }
 }
 
