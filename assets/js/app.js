@@ -1,10 +1,5 @@
 const $ = (selector) => document.querySelector(selector);
 
-// Ponto de entrada prioritário: a exportação não depende da inicialização do restante do app.
-window.ArenaHubExportCollection = () => exportCollection();
-const earlyExportButton = document.getElementById("export-collection");
-if (earlyExportButton) earlyExportButton.addEventListener("click", () => window.ArenaHubExportCollection());
-
 let characters = [];
 let gameImages = { characters: {}, abilities: {} };
 let abilities = [];
@@ -654,93 +649,36 @@ function showCollectionCopyFeedback(message, success = true) {
   window.setTimeout(() => feedback.remove(), 3600);
 }
 
-function exportCollection() {
+async function exportCollection() {
   const code = encodeCollectionCode();
-  const previous = document.getElementById("collection-export-dialog");
-  if (previous) previous.remove();
+  try {
+    if (navigator.clipboard?.writeText && window.isSecureContext) {
+      await navigator.clipboard.writeText(code);
+      window.alert("Backup do Arena Hub copiado! O código começa com AH2-. Guarde-o para restaurar sua coleção em outro navegador ou aparelho.");
+      return;
+    }
 
-  const overlay = document.createElement("div");
-  overlay.id = "collection-export-dialog";
-  Object.assign(overlay.style, {
-    position: "fixed", inset: "0", zIndex: "10000", background: "rgba(8,6,14,.78)",
-    display: "grid", placeItems: "center", padding: "20px"
-  });
-
-  const panel = document.createElement("section");
-  panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-modal", "true");
-  panel.setAttribute("aria-labelledby", "collection-export-title");
-  Object.assign(panel.style, {
-    width: "min(100%, 560px)", padding: "22px", borderRadius: "16px",
-    background: "#17121f", color: "#fff", border: "1px solid #51445f",
-    boxShadow: "0 20px 70px rgba(0,0,0,.45)"
-  });
-
-  const title = document.createElement("h2");
-  title.id = "collection-export-title";
-  title.textContent = "Backup da sua coleção";
-  title.style.margin = "0 0 8px";
-
-  const description = document.createElement("p");
-  description.textContent = "Confira se o código começa com AH2-. Copie e guarde em um local seguro.";
-  description.style.cssText = "margin:0 0 14px;color:#c9bfd3;font-size:14px;line-height:1.5";
-
-  const field = document.createElement("textarea");
-  field.id = "collection-export-code";
-  field.value = code;
-  field.readOnly = true;
-  field.setAttribute("aria-label", "Código de backup do Arena Hub");
-  Object.assign(field.style, {
-    display: "block", width: "100%", minHeight: "116px", boxSizing: "border-box",
-    padding: "12px", borderRadius: "9px", border: "1px solid #665675",
-    background: "#0d0a14", color: "#fff", font: "12px/1.5 monospace",
-    overflowWrap: "anywhere", resize: "vertical", marginBottom: "14px"
-  });
-
-  const actions = document.createElement("div");
-  actions.style.cssText = "display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end";
-
-  const copy = document.createElement("button");
-  copy.type = "button";
-  copy.textContent = "Copiar código";
-  copy.className = "action-button";
-  copy.addEventListener("click", async () => {
-    field.focus();
+    const field = document.createElement("textarea");
+    field.value = code;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    field.style.pointerEvents = "none";
+    document.body.appendChild(field);
     field.select();
     field.setSelectionRange(0, field.value.length);
-    try {
-      if (navigator.clipboard?.writeText && window.isSecureContext) {
-        await navigator.clipboard.writeText(code);
-        copy.textContent = "Copiado!";
-      } else if (document.execCommand("copy")) {
-        copy.textContent = "Copiado!";
-      } else {
-        copy.textContent = "Código selecionado — copie manualmente";
-      }
-    } catch {
-      copy.textContent = "Código selecionado — copie manualmente";
+    const copied = document.execCommand("copy");
+    field.remove();
+
+    if (copied) {
+      window.alert("Backup do Arena Hub copiado! Confira se o código começa com AH2-.");
+      return;
     }
-  });
-
-  const close = document.createElement("button");
-  close.type = "button";
-  close.textContent = "Fechar";
-  close.className = "action-button";
-  close.addEventListener("click", () => overlay.remove());
-
-  actions.append(copy, close);
-  panel.append(title, description, field, actions);
-  overlay.append(panel);
-  overlay.addEventListener("click", (event) => {
-    if (event.target === overlay) overlay.remove();
-  });
-  document.body.append(overlay);
-  field.focus();
-  field.select();
+    throw new Error("O navegador bloqueou a cópia automática.");
+  } catch (error) {
+    window.prompt("Não foi possível copiar automaticamente. Copie o backup do Arena Hub abaixo (ele deve começar com AH2-):", code);
+  }
 }
-
-// Registra o botão de backup junto da própria função, antes dos demais módulos.
-// Assim, um erro posterior na inicialização de outra área não desativa a exportação.
 
 async function importCollection(source) {
   if (!source) return;
@@ -2220,6 +2158,7 @@ loadData();
 
 $("#collection-search").addEventListener("input", renderCollection);
 
+$("#export-collection").addEventListener("click", exportCollection);
 $("#import-collection-button").addEventListener("click", () => {
   const code = window.prompt("Cole aqui o código de backup do Arena Hub:");
   if (code) importCollection(code);
