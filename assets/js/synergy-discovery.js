@@ -346,10 +346,12 @@
     });
     const ranked = [...unique.values()].sort((a, b) => b.score - a.score);
     const selected = [], extras = [], usedKeys = new Set(), usedStrategies = new Set();
-    // Nas três sugestões principais, não repetimos uma dupla-base.
-    // Sem personagens fixados, equipes principais podem compartilhar no máximo um ninja.
-    // Com dupla obrigatória, a sobreposição de dois é inevitável e só o terceiro varia.
-    const primaryMaxOverlap = pinnedIds.length === 2 ? 2 : (anchorId ? 0 : 1);
+    // As três sugestões principais devem ser composições realmente distintas.
+    // Sem dupla obrigatória, nenhum integrante se repete entre as três equipes:
+    // isso evita que um personagem favorecido por regras revisadas ou por heurísticas
+    // genéricas ocupe várias vagas principais em toda busca.
+    // Com dupla obrigatória, os dois fixados se repetem por definição; o terceiro varia.
+    const primaryMaxOverlap = pinnedIds.length === 2 ? 2 : 0;
     for (const seed of ranked) {
       if (selected.length >= 3) break;
       const key = seed.ids.slice().sort().join("|");
