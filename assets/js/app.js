@@ -612,7 +612,7 @@ function encodeCollectionCode() {
       .filter((team) => team.slice(1).every(Number.isInteger))
   };
   const binary = unescape(encodeURIComponent(JSON.stringify(payload)));
-  return "AH2-" + btoa(binary).replace(/=/g, "").replace(/\\+/g, "-").replace(/\\//g, "_");
+  return "AH2-" + btoa(binary).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
 }
 
 function decodeCollectionCode(code) {
