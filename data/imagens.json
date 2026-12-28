@@ -1,7 +1,7 @@
 {
   "source": "https://www.naruto-arena.site/api/selection-catalog",
-  "catalog_version": "f871839dc99ae10da60500dc902f1959e71b23cb",
-  "generated_at": "2026-12-21T07:43:57.322Z",
+  "catalog_version": "04b2bcb67502159e4a236e656fa285af16c0ddd4",
+  "generated_at": "2026-12-28T07:48:58.015Z",
   "characters": {
     "uzumaki naruto": "https://i.imgur.com/B52DL1t.png",
     "haruno sakura": "https://i.imgur.com/TWShCf2.png",
@@ -238,7 +238,10 @@
     "young yahiko s": "https://i.imgur.com/PAnIQHG.png",
     "young nagato s": "https://i.imgur.com/CacsZEv.png",
     "young konan s": "https://i.imgur.com/FCjYu6R.png",
-    "hanzo of the salamander s": "https://i.imgur.com/rsaKszh.png"
+    "hanzo of the salamander s": "https://i.imgur.com/rsaKszh.png",
+    "snow mission naruto": "https://i.imgur.com/ZVh2Kwv.png",
+    "snow mission sakura": "https://i.imgur.com/8U8vem3.png",
+    "snow mission sasuke": "https://i.imgur.com/kTFlhqs.png"
   },
   "abilities": {
     "uzumaki naruto|uzumaki naruto combo": "https://i.imgur.com/Uy1TKG3.png",
@@ -1311,6 +1314,21 @@
     "hanzo of the salamander s|antidote": "https://i.imgur.com/MOn8c1E.png",
     "hanzo of the salamander s|summoning ibuse": "https://i.imgur.com/p2lEi5h.png",
     "hanzo of the salamander s|hanzo body flicker jutsu": "https://i.imgur.com/uO2Yemv.png",
-    "hanzo of the salamander s|explosive tag wrap": "https://i.imgur.com/OBajZFy.png"
+    "hanzo of the salamander s|explosive tag wrap": "https://i.imgur.com/OBajZFy.png",
+    "snow mission naruto|clone assisted headbutt": "https://i.imgur.com/4yhcGx1.png",
+    "snow mission naruto|seven colored rasengan": "https://i.imgur.com/9qSBiKp.png",
+    "snow mission naruto|fox chakra surge": "https://i.imgur.com/XnSF9mu.png",
+    "snow mission naruto|leaf like dodge": "https://i.imgur.com/tDrS5Tb.png",
+    "snow mission naruto|first pawn winter readiness": "https://i.imgur.com/GyQkvsO.png",
+    "snow mission sakura|explosive arsenal": "https://i.imgur.com/ZG9Mcs2.png",
+    "snow mission sakura|kunai bombardment": "https://i.imgur.com/ly0VLUs.png",
+    "snow mission sakura|close quarters retaliation": "https://i.imgur.com/0aEW0Tj.png",
+    "snow mission sakura|agile kunai work": "https://i.imgur.com/b1e8A6a.png",
+    "snow mission sakura|second pawn winter readiness": "https://i.imgur.com/GyQkvsO.png",
+    "snow mission sasuke|special shuriken strike": "https://i.imgur.com/4BMfrnb.png",
+    "snow mission sasuke|steel wire restraint": "https://i.imgur.com/qkjSGcf.png",
+    "snow mission sasuke|fire release flame burst": "https://i.imgur.com/GYqtBOI.png",
+    "snow mission sasuke|swift repositioning": "https://i.imgur.com/UDkrAHg.png",
+    "snow mission sasuke|third pawn winter readiness": "https://i.imgur.com/GyQkvsO.png"
   }
 }
